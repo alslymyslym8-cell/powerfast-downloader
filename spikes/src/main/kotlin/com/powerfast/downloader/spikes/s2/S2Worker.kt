@@ -12,6 +12,7 @@ import android.os.Process
 import android.os.SystemClock
 import android.provider.MediaStore
 import androidx.core.app.ServiceCompat
+import com.powerfast.core.engine.CheckpointTiming
 import com.powerfast.core.engine.DownloadConfig
 import com.powerfast.core.engine.DownloadListener
 import com.powerfast.core.engine.DownloadStatus
@@ -32,7 +33,11 @@ import java.util.concurrent.atomic.AtomicLong
 object S2Files {
     fun dir(c: Context) = File(c.filesDir, "s2").apply { mkdirs() }
     fun progress(c: Context) = File(dir(c), "progress.properties")
+    /** One line per checkpoint of the task, all runs: seq,cause,syncMicros,tailCrcMicros,commitMicros,totalMicros. */
     fun checkpoints(c: Context, task: String) = File(dir(c), "ckpt_$task.txt")
+
+    /** Wall time of each run of the task (key = run start, value = ms so far), rewritten every 250 ms by the worker. */
+    fun wallTimes(c: Context, task: String) = File(dir(c), "wall_$task.properties")
     fun dataFile(c: Context) = File(dir(c), "data.bin")
     fun fileJournalDir(c: Context) = File(dir(c), "journal")
 
@@ -72,19 +77,29 @@ class S2WorkerService : Service() {
         val backend = intent.getStringExtra("backend") ?: "file"
         val uri = intent.getStringExtra("uri")?.let(Uri::parse)
         val journalType = intent.getStringExtra("journal") ?: "sqlite"
-        Thread({ runDownload(url, task, backend, uri, journalType) }, "s2-worker").start()
+        val ckpt = S2Checkpoint.fromExtras(intent)
+        Thread({ runDownload(url, task, backend, uri, journalType, ckpt) }, "s2-worker").start()
         return START_NOT_STICKY
     }
 
-    private fun runDownload(url: String, task: String, backend: String, uri: Uri?, journalType: String) {
+    private fun runDownload(url: String, task: String, backend: String, uri: Uri?, journalType: String, ckpt: S2Checkpoint) {
         val runStart = SystemClock.elapsedRealtime()
         val props = java.util.Properties()
         val received = AtomicLong()
         val committed = AtomicLong()
         val ckptCount = AtomicLong()
         val ckptSum = AtomicLong()
+        val ckptSyncCommitSum = AtomicLong()
+        val runSyncCommit = java.util.Collections.synchronizedList(ArrayList<Long>())
+        val wallFile = S2Files.wallTimes(this, task)
+        val wall = S2Files.readProps(wallFile)
+        val wallKey = "r${System.currentTimeMillis()}_$runStart" // unique per run, across reboots too
         fun publish(status: String, message: String = "") {
             synchronized(props) {
+                val elapsed = SystemClock.elapsedRealtime() - runStart
+                // Per-download wall time across runs: a SIGKILL loses at most the last 250 ms of a run.
+                wall[wallKey] = elapsed.toString()
+                S2Files.writeProps(wallFile, wall)
                 props["task"] = task
                 props["pid"] = Process.myPid().toString()
                 props["runStartElapsed"] = runStart.toString()
@@ -94,7 +109,11 @@ class S2WorkerService : Service() {
                 props["committed"] = committed.get().toString()
                 props["ckptCount"] = ckptCount.get().toString()
                 props["ckptSumMicros"] = ckptSum.get().toString()
-                props["runElapsedMs"] = (SystemClock.elapsedRealtime() - runStart).toString()
+                props["ckptSyncCommitSumMicros"] = ckptSyncCommitSum.get().toString()
+                props["runCheckpointP95Micros"] = S2Stats.p95(synchronized(runSyncCommit) { runSyncCommit.toList() }).toString()
+                props["runCheckpointCostFraction"] = "%.4f".format(java.util.Locale.ROOT, ckptSyncCommitSum.get() / 1000.0 / elapsed.coerceAtLeast(1))
+                props["checkpointTrigger"] = ckpt.label
+                props["runElapsedMs"] = elapsed.toString()
                 S2Files.writeProps(S2Files.progress(this), props)
             }
         }
@@ -116,11 +135,16 @@ class S2WorkerService : Service() {
             committed.set(props["resumedFrom"].toString().toLong())
             publish("RUNNING")
             val ckptFile = S2Files.checkpoints(this, task)
+            // The listener must reach the engine: without it the first device run reported committed = start and
+            // checkpoint cost 0 (S2 SM-T970, finding 2).
             val listener = object : DownloadListener {
-                override fun onCheckpoint(seq: Long, latencyMicros: Long) {
+                override fun onCheckpointTiming(timing: CheckpointTiming) {
                     ckptCount.incrementAndGet()
-                    ckptSum.addAndGet(latencyMicros)
-                    ckptFile.appendText("$latencyMicros\n")
+                    ckptSum.addAndGet(timing.totalMicros)
+                    ckptSyncCommitSum.addAndGet(timing.syncCommitMicros)
+                    runSyncCommit += timing.syncCommitMicros
+                    // Written after the timed part: this file I/O is not counted as checkpoint cost.
+                    ckptFile.appendText("${timing.seq},${timing.cause},${timing.syncMicros},${timing.tailCrcMicros},${timing.commitMicros},${timing.totalMicros}\n")
                 }
 
                 override fun onProgress(committedOrWritten: Long, total: Long) {
@@ -134,9 +158,24 @@ class S2WorkerService : Service() {
                     publish("RUNNING")
                 }
             }.apply { isDaemon = true; start() }
-            val r = SegmentedDownloader(task, url, counting, storage, journal, DownloadConfig(checkpointIntervalMs = 2_000)).run()
+            val config = DownloadConfig(checkpointIntervalMs = ckpt.intervalMs, checkpointEveryBytes = ckpt.everyBytes)
+            val r = SegmentedDownloader(task, url, counting, storage, journal, config, listener).run()
             ticker.interrupt() // the ticker does no file I/O on a shared channel, so interrupting it is safe
             completed = r.status == DownloadStatus.COMPLETE
+            if (completed) {
+                // Per download (all runs): p95 and cost of fdatasync + journal commit over the download's wall time.
+                val d = S2Stats.forTask(this, task)
+                synchronized(props) {
+                    props["dlCheckpointP95Micros"] = d.p95SyncCommitMicros.toString()
+                    props["dlCheckpointCostFraction"] = "%.4f".format(java.util.Locale.ROOT, d.costFraction)
+                    props["dlCheckpointP95MicrosInclCrc"] = d.p95TotalMicros.toString()
+                    props["dlCheckpointCostFractionInclCrc"] = "%.4f".format(java.util.Locale.ROOT, d.costFractionInclCrc)
+                    props["dlCheckpoints"] = d.checkpoints.toString()
+                    props["dlCheckpointsByBytes"] = d.byBytes.toString()
+                    props["dlCheckpointsByTime"] = d.byTime.toString()
+                    props["dlWallMs"] = d.wallMs.toString()
+                }
+            }
             publish(r.status.name, r.message ?: "")
         } catch (t: Throwable) {
             publish("FAILED", "${t.javaClass.simpleName}: ${t.message}")
@@ -177,5 +216,89 @@ private class CountingTransport(
 
             override fun cancel() = call.cancel()
         }
+    }
+}
+
+/** Checkpoint trigger chosen in S2: time only (2 s), or time OR bytes (2 s or 16 MiB), both configurable. */
+data class S2Checkpoint(val mode: String, val intervalMs: Long, val everyBytes: Long) {
+    val label: String get() = if (mode == TIME) "time-only ${intervalMs} ms" else "time-or-bytes ${intervalMs} ms or ${everyBytes / (1024 * 1024)} MiB"
+
+    fun putExtras(i: Intent): Intent = i.putExtra("ckptMode", mode).putExtra("ckptIntervalMs", intervalMs).putExtra("ckptEveryBytes", everyBytes)
+
+    companion object {
+        const val TIME = "time"
+        const val TIME_OR_BYTES = "time-or-bytes"
+        const val DEFAULT_INTERVAL_MS = 2_000L
+        const val DEFAULT_EVERY_BYTES = 16L * 1024 * 1024
+
+        fun of(mode: String, intervalMs: Long = DEFAULT_INTERVAL_MS, everyMiB: Long = DEFAULT_EVERY_BYTES shr 20): S2Checkpoint =
+            S2Checkpoint(mode, intervalMs.coerceAtLeast(1), if (mode == TIME) 0L else everyMiB.coerceAtLeast(1) shl 20)
+
+        fun fromExtras(i: Intent): S2Checkpoint {
+            val mode = i.getStringExtra("ckptMode") ?: TIME_OR_BYTES
+            return S2Checkpoint(
+                mode,
+                i.getLongExtra("ckptIntervalMs", DEFAULT_INTERVAL_MS).coerceAtLeast(1),
+                if (mode == TIME) 0L else i.getLongExtra("ckptEveryBytes", DEFAULT_EVERY_BYTES),
+            )
+        }
+    }
+}
+
+/** Per-download checkpoint statistics from the files both processes share. */
+object S2Stats {
+    data class Download(
+        val checkpoints: Int,
+        val byTime: Int,
+        val byBytes: Int,
+        val p95SyncCommitMicros: Long,
+        val p95TotalMicros: Long,
+        val syncCommitSumMicros: Long,
+        val totalSumMicros: Long,
+        val wallMs: Long,
+    ) {
+        /** fdatasync + journal commit ÷ wall time (the S2 criterion: ≤ 5 %). */
+        val costFraction: Double get() = syncCommitSumMicros / 1000.0 / wallMs.coerceAtLeast(1)
+        val costFractionInclCrc: Double get() = totalSumMicros / 1000.0 / wallMs.coerceAtLeast(1)
+    }
+
+    fun p95(v: List<Long>): Long {
+        if (v.isEmpty()) return 0
+        val s = v.sorted()
+        return s[((s.size - 1) * 95) / 100]
+    }
+
+    fun forTask(c: Context, task: String): Download {
+        val f = S2Files.checkpoints(c, task)
+        // A line cut by SIGKILL has fewer fields and is skipped.
+        val lines = if (f.exists()) f.readLines().map { it.trim().split(',') }.filter { it.size == 6 && it[5].toLongOrNull() != null } else emptyList()
+        val syncCommit = lines.mapNotNull { l -> val s = l[2].toLongOrNull(); val m = l[4].toLongOrNull(); if (s != null && m != null) s + m else null }
+        val total = lines.map { it[5].toLong() }
+        val wall = S2Files.readProps(S2Files.wallTimes(c, task)).values.sumOf { it.toString().toLongOrNull() ?: 0L }
+        return Download(
+            checkpoints = lines.size,
+            byTime = lines.count { it[1] == "TIME" },
+            byBytes = lines.count { it[1] == "BYTES" },
+            p95SyncCommitMicros = p95(syncCommit),
+            p95TotalMicros = p95(total),
+            syncCommitSumMicros = syncCommit.sum(),
+            totalSumMicros = total.sum(),
+            wallMs = wall,
+        )
+    }
+}
+
+/** Reads the task's journal from the controller (UI) process — only while no worker runs. */
+object S2JournalReader {
+    /** Committed bytes in the journal now, or 0 if there is none. */
+    fun committed(c: Context, journalType: String, task: String): Long = if (journalType == "sqlite") {
+        val j = SqliteJournal(c, task)
+        try {
+            j.load()?.committedBytes ?: 0L
+        } finally {
+            j.close()
+        }
+    } else {
+        FileJournal(S2Files.fileJournalDir(c), task).load()?.committedBytes ?: 0L
     }
 }

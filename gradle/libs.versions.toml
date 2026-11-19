@@ -20,6 +20,7 @@ junit4 = "4.13.2"              # :downloads JVM unit tests only (test classpath)
 lifecycle = "2.8.7"
 appcompat = "1.7.0"
 libtorrent4j = "2.1.0-38"      # R1b :torrent (ADR-007, S3): libtorrent 2.1.0.0, MIT; 2.1.0-39 needs API 28 > minSdk 26
+media3 = "1.8.0"               # R1b :streams — ADR-011 Media3 first (Apache-2.0); TO VERIFY IN CI
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -49,6 +50,8 @@ libtorrent4j = { module = "org.libtorrent4j:libtorrent4j", version.ref = "libtor
 libtorrent4j-android-arm64 = { module = "org.libtorrent4j:libtorrent4j-android-arm64", version.ref = "libtorrent4j" }
 libtorrent4j-android-arm = { module = "org.libtorrent4j:libtorrent4j-android-arm", version.ref = "libtorrent4j" }
 libtorrent4j-android-x64 = { module = "org.libtorrent4j:libtorrent4j-android-x86_64", version.ref = "libtorrent4j" }
+media3-transformer = { module = "androidx.media3:media3-transformer", version.ref = "media3" }
+media3-common = { module = "androidx.media3:media3-common", version.ref = "media3" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

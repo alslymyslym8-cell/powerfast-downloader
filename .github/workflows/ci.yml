@@ -72,6 +72,9 @@ jobs:
       - name: R1b torrent module (:torrent, D-104) — JVM tests, AAR, packaging APK with libtorrent4j natives
         run: ./gradlew :torrent:testDebugUnitTest :torrent:assembleDebug :torrent:assembleDebugAndroidTest --stacktrace
 
+      - name: R1b streams tests (HLS/DASH parsers, protection classes, segment journal resume)
+        run: ./gradlew :streams-core:test :streams:assembleDebug --continue --stacktrace
+
       - name: Collect APKs
         run: |
           mkdir -p dist
@@ -118,6 +121,8 @@ jobs:
             downloads/build/reports/tests/
             torrent/build/reports/tests/
             torrent/build/test-results/
+            streams-core/build/reports/tests/test/
+            streams-core/build/test-results/test/
           if-no-files-found: warn
 
       - name: Upload Room schema (main.db; commit it to downloads/schemas when it changes)
@@ -164,7 +169,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -175,9 +180,11 @@ jobs:
             app/build/reports/dependency-license/
             downloads/build/reports/dependency-license/
             torrent/build/reports/dependency-license/
+            streams-core/build/reports/dependency-license/
+            streams/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

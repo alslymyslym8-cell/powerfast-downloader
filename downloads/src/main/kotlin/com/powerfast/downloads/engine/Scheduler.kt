@@ -65,6 +65,9 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val zone = ZoneId.systemDefault()
         val window = DailyWindow.parse(settings.dailyWindow)
         val windowOpen = window == null || window.isOpen(now, zone)
+        fun allowed(task: TaskEntity) = net.allows(settings.networkRule) && net.allows(rule(task))
+        fun needsUnmetered(task: TaskEntity) =
+            settings.networkRule == NetworkRule.UNMETERED_ONLY || rule(task) == NetworkRule.UNMETERED_ONLY
         val tasks = rt.dao.inStates(WORK_STATES)
         val lowSpacePaused = rt.dao.inStates(listOf(DownloadState.PAUSED.name)).filter { it.waitReason == WaitReason.LOW_SPACE.name }
         rt.unfinishedWork = tasks.isNotEmpty()
@@ -78,7 +81,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         for ((id, r) in running) {
             val t = byId[id] ?: continue
             when {
-                !rt.network.satisfies(rule(t), net) -> r.stop(TaskRunner.Stop.NETWORK, rt.network.waitState(net))
+                !allowed(t) -> r.stop(TaskRunner.Stop.NETWORK, rt.network.waitState(net))
                 !windowOpen -> r.stop(TaskRunner.Stop.WINDOW)
                 SpaceRule.shouldPause(free, threshold, null) -> r.stop(TaskRunner.Stop.LOW_SPACE)
             }
@@ -122,14 +125,17 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             if (state == DownloadState.WAITING_NETWORK && t.waitReason == WaitReason.CAPTIVE_PORTAL.name) {
                 if (!PortalWait.canResume(net.validated, t.portalEpoch, rt.network.validationEpoch, now, t.portalRecheckAt)) {
                     t.portalRecheckAt?.let { wakeAt(it) }
-                    if (!net.validated) waitingForNetwork = true
+                    if (!net.validated) {
+                        waitingForNetwork = true
+                        if (!needsUnmetered(t)) unmeteredOnly = false
+                    }
                     continue
                 }
                 rt.events.info(t.id, "PORTAL_CLEARED", "network validated; resuming")
             }
-            if (!rt.network.satisfies(rule(t), net)) {
+            if (!allowed(t)) {
                 waitingForNetwork = true
-                if (rule(t) == NetworkRule.ANY) unmeteredOnly = false
+                if (!needsUnmetered(t)) unmeteredOnly = false
                 val wait = rt.network.waitState(net)
                 if (state != wait || t.waitReason != null) rt.mutate(t.id, { it.state == t.state }) { it.copy(state = wait.name, waitReason = null) }
                 continue
@@ -194,9 +200,12 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
 
         // System alarm for scheduled starts and daily-window changes (exact when allowed; B-0591).
         val scheduledStarts = tasks.filter { it.state == DownloadState.SCHEDULED.name && it.waitReason == null }.mapNotNull { it.scheduledAt }
-        val alarmAt = AlarmPlan.nextWake(now, scheduledStarts, window, zone, hasWork = tasks.isNotEmpty())
+        val calendarAlarm = AlarmPlan.nextWake(now, scheduledStarts, window, zone, hasWork = tasks.isNotEmpty())
+        // A network waiter can constrain JOB_WAKE while a different task's retry comes due.
+        // Persist both deadlines independently so a killed process still wakes for the retry.
+        val alarmAt = listOfNotNull(calendarAlarm, nextWake).minOrNull()
         if (alarmAt != null) {
-            val mode = rt.alarms.set(alarmAt, settings.exactAlarms)
+            val mode = rt.alarms.set(alarmAt, settings.exactAlarms && alarmAt == calendarAlarm)
             if (mode == AlarmPlan.Mode.INEXACT_NO_PERMISSION && !inexactNoticeShown) {
                 inexactNoticeShown = true
                 rt.events.warn(null, "ALARM_INEXACT", "exact alarms not allowed; scheduled starts may be late")

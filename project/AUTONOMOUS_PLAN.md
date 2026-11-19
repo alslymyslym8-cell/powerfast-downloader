@@ -155,3 +155,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 07:54 R1b torrent green on r1b-torrent (run 44460843661): libtorrent4j 2.1.0-38 MIT, 16KB pass arm64/x86_64; 34/44 rows done, 3 partial, 1 not yet, 6 unstated. Wiring list in agent report; S3 doc docs/S3_Torrent_Wrapper.md.
 - 08:12 main = R1a inc1 (CI 44462646973 green, published); APK sent to sponsor. Streams green (44461465980). Emulator fix 2 (AVD path) pushed. Worktrees integrate + r1a-inc2.
 - 08:14 R1b browser green (44462917778): 54 rows mostly done; D-105 browser parts folded. Integration agent told to merge browser too.
+- 08:37 :discovery green (44465741118, 1186 tests; 420 formats, 470 signatures, 29 DRM IDs verified vs DASH-IF). Wiring into probe assigned to r1a-inc2 agent.

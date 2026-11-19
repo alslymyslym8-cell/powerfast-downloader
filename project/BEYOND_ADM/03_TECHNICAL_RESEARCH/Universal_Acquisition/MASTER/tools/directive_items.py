@@ -39,7 +39,7 @@ def items():
         m = re.match(r'^(\d+)\. (.+)$', s)
         if m:
             add('N', m.group(2)); continue
-        if '. ' in s.rstrip('.') and sec.startswith('3.'):
+        if ('. ' in s.rstrip('.') or s.startswith('Do not')) and sec.startswith('3.'):
             add('R', s); continue
         if sec.startswith('3.') and ',' in s and s.endswith('.') and len(s.split(',')) >= 3:
             for part in s.rstrip('.').split(','):

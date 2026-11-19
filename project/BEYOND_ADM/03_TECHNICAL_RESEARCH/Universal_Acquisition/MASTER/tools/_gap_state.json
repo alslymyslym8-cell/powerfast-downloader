@@ -1,0 +1,121 @@
+{
+ "verdicts": {
+  "COVERED": 465,
+  "PARTIAL": 669,
+  "NEW": 209
+ },
+ "items": 1343,
+ "proposals": 64,
+ "tests": 82,
+ "first_S": "S-0108",
+ "last_S": "S-0171",
+ "first_TC": "TC-01152",
+ "last_TC": "TC-01233",
+ "by_type": [
+  [
+   [
+    "LIST",
+    "PARTIAL"
+   ],
+   360
+  ],
+  [
+   [
+    "FEAT",
+    "COVERED"
+   ],
+   225
+  ],
+  [
+   [
+    "FEAT",
+    "PARTIAL"
+   ],
+   202
+  ],
+  [
+   [
+    "FEAT",
+    "NEW"
+   ],
+   148
+  ],
+  [
+   [
+    "RES",
+    "COVERED"
+   ],
+   95
+  ],
+  [
+   [
+    "PROC",
+    "COVERED"
+   ],
+   86
+  ],
+  [
+   [
+    "RULE",
+    "COVERED"
+   ],
+   53
+  ],
+  [
+   [
+    "TEST",
+    "PARTIAL"
+   ],
+   53
+  ],
+  [
+   [
+    "RES",
+    "PARTIAL"
+   ],
+   38
+  ],
+  [
+   [
+    "RES",
+    "NEW"
+   ],
+   37
+  ],
+  [
+   [
+    "TEST",
+    "NEW"
+   ],
+   16
+  ],
+  [
+   [
+    "RULE",
+    "PARTIAL"
+   ],
+   14
+  ],
+  [
+   [
+    "RULE",
+    "NEW"
+   ],
+   8
+  ],
+  [
+   [
+    "CTX",
+    "COVERED"
+   ],
+   6
+  ],
+  [
+   [
+    "PROC",
+    "PARTIAL"
+   ],
+   2
+  ]
+ ]
+}

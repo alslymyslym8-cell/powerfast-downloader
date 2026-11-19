@@ -1,0 +1,18 @@
+<resources>
+  <string name="pf_updates">PowerFast updates</string>
+  <string name="pf_check_opt_in">Allow periodic update checks over unmetered Wi-Fi</string>
+  <string name="pf_check_now">Check for an update</string>
+  <string name="pf_feed_loaded">Release information loaded.</string>
+  <string name="pf_releases">Open PowerFast releases</string>
+  <string name="pf_pick_manifest">Choose official release manifest</string>
+  <string name="pf_pick_apk">Choose APK to verify and install</string>
+  <string name="pf_install_help">To continue, allow PowerFast to install apps in Android settings, then choose the APK again.</string>
+  <string name="pf_installed">Android completed the update.</string>
+  <string name="pf_refused">The update did not finish. You can keep using the installed version. Open Releases to get the official APK. If Android blocks installation, review the advanced install options on your device or use adb install -r from a trusted computer.</string>
+  <string name="pf_update_help">Download the official APK and select it here. You can also choose the matching powerfast-update.json from that release.</string>
+  <string name="pf_no_manifest">Check for updates or choose a release manifest.</string>
+  <string name="pf_current">The release manifest has no newer version.</string>
+  <string name="pf_changes">Version %1$d\n%2$s</string>
+  <string name="pf_feed_failed">Could not read release information or the selected file. Use the official manifest and its matching APK, or open Releases.</string>
+  <string name="pf_wrong_apk">File refused. Its checksum and signer must match the release and the installed app, and it must be a newer PowerFast APK.</string>
+</resources>

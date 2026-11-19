@@ -34,6 +34,19 @@ def audit(path):
             findings.append((name, "REVIEW", verdict))
         elif status.upper() in ("N/A", "N\u002fA"):
             findings.append((name, "NOT_APPLICABLE", verdict))
+        if name == "S2A":
+            details = item.get("details", {})
+            triggers = details.get("perTrigger", {}) if isinstance(details, dict) else {}
+            if isinstance(triggers, dict):
+                for trigger, metrics in triggers.items():
+                    if not isinstance(metrics, dict):
+                        continue
+                    try:
+                        cost = float(metrics["checkpointCostFractionMax"])
+                    except (KeyError, ValueError, TypeError):
+                        continue
+                    if cost > 0.05:
+                        findings.append((name, "THRESHOLD", f"{trigger}: checkpoint cost {cost:.2%} exceeds 5%"))
     return findings
 
 

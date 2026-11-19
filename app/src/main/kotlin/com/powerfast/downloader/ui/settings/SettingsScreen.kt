@@ -1,5 +1,6 @@
 package com.powerfast.downloader.ui.settings
 
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -101,9 +102,9 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
                 value = Fmt.num(s.defaultConnections),
                 supporting = stringResource(R.string.settings_connections_note),
                 canDecrease = s.defaultConnections > 1,
-                canIncrease = s.defaultConnections < 16,
+                canIncrease = s.defaultConnections < MAX_DOWNLOAD_CONNECTIONS,
                 onDecrease = { vm.update { it.copy(defaultConnections = (it.defaultConnections - 1).coerceAtLeast(1)) } },
-                onIncrease = { vm.update { it.copy(defaultConnections = (it.defaultConnections + 1).coerceAtMost(16)) } },
+                onIncrease = { vm.update { it.copy(defaultConnections = (it.defaultConnections + 1).coerceAtMost(MAX_DOWNLOAD_CONNECTIONS)) } },
             )
             val limit = s.globalSpeedLimitBytesPerSecond
             ValueRow(

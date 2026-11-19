@@ -1,5 +1,6 @@
 package com.powerfast.downloader.ui.settings
 
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import android.app.AlarmManager
 import android.content.Intent
 import android.net.Uri
@@ -206,7 +207,7 @@ internal fun parseHostRules(text: String): List<HostRule>? {
         if (line.isEmpty()) continue
         val host = line.substringBefore('=', "").trim()
         val n = line.substringAfter('=', "").trim().toIntOrNull()
-        if (host.isEmpty() || host.contains(' ') || n == null || n !in 1..16) return null
+        if (host.isEmpty() || host.contains(' ') || n == null || n !in 1..MAX_DOWNLOAD_CONNECTIONS) return null
         out += HostRule(host, n)
     }
     return out

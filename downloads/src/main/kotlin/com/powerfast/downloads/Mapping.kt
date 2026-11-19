@@ -1,5 +1,6 @@
 package com.powerfast.downloads
 
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import com.powerfast.downloads.db.SettingsEntity
 import com.powerfast.model.NetworkRule
 import com.powerfast.model.Settings
@@ -115,7 +116,7 @@ internal object Mapping {
             .distinctBy { it.name.lowercase() },
     )
 
-    const val MAX_CONNECTIONS = 16
+    const val MAX_CONNECTIONS = MAX_DOWNLOAD_CONNECTIONS
 
     inline fun <reified E : Enum<E>> enumOr(code: String?, fallback: E): E =
         code?.let { c -> enumValues<E>().firstOrNull { it.name == c } } ?: fallback

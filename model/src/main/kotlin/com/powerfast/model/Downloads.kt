@@ -110,6 +110,9 @@ data class AddRequest(
     val onDuplicate: ConflictPolicy? = null,
 )
 
+/** Upper bound for the R1a 1/4/16/32-part transfer profiles. */
+const val MAX_DOWNLOAD_CONNECTIONS = 32
+
 data class Settings(
     val defaultConnections: Int = 8,          // S1 Tab S7+: ≤ 8 writers on FUSE
     val maxParallelDownloads: Int = 3,

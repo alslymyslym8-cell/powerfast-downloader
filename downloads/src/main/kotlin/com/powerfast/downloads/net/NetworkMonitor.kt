@@ -24,6 +24,9 @@ internal class NetworkMonitor(private val context: Context, private val onChange
         val validated: Boolean = connected,
         val captivePortal: Boolean = false,
     ) {
+        fun allowsDownload(global: NetworkRule, task: NetworkRule, size: Long?, wifiAboveBytes: Long?): Boolean =
+            allows(global) && allows(task) && (wifi || size == null || wifiAboveBytes == null || size <= wifiAboveBytes)
+
         fun allows(rule: NetworkRule): Boolean = connected && when (rule) {
             NetworkRule.ANY -> true
             NetworkRule.WIFI_ONLY -> wifi

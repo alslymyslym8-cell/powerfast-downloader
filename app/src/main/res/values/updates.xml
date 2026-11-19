@@ -15,4 +15,6 @@
   <string name="pf_changes">إصدار %1$d\n%2$s</string>
   <string name="pf_feed_failed">تعذّر قراءة معلومات الإصدار أو الملف. استخدم ملف الإصدار الرسمي وAPK المطابق، أو افتح صفحة الإصدارات.</string>
   <string name="pf_wrong_apk">رُفض الملف. يجب أن يطابق بصمة الإصدار وتوقيع النسخة المثبتة وأن يكون تحديثًا أحدث لتطبيق PowerFast.</string>
+  <string name="pf_download_apk">تنزيل التحديث وتثبيته</string>
+  <string name="pf_install_guide">دليل التثبيت</string>
 </resources>

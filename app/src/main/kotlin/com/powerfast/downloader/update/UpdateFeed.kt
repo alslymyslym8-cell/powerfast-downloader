@@ -7,6 +7,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
+import com.powerfast.downloader.BuildConfig
 import com.powerfast.downloader.AppGraph
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -45,7 +46,7 @@ internal fun readManifest(input: InputStream): String {
     return out.toString("UTF-8")
 }
 
-internal suspend fun checkRelease(context: Context): Release = withContext(Dispatchers.IO) {
+private suspend fun <T> fetchReleaseFile(context: Context, name: String, read: suspend (InputStream) -> T): T = withContext(Dispatchers.IO) {
     check(context.updatePrefs.getBoolean("enabled", false))
     // Manifest checks use a validated, unmetered Wi-Fi network. Bind the request to that
     // network so a disconnect cannot silently switch the check to cellular.
@@ -56,10 +57,14 @@ internal suspend fun checkRelease(context: Context): Release = withContext(Dispa
     val caps = requireNotNull(cm.getNetworkCapabilities(network))
     require(caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
         && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
-    var url = URL("$RELEASES/latest/download/powerfast-update.json")
+    val base = URL(BuildConfig.UPDATE_BASE_URL)
+    var url = URL(base, name)
     repeat(6) {
         check(context.updatePrefs.getBoolean("enabled", false))
-        require(url.protocol == "https" && url.userInfo == null)
+        require(url.protocol == "https" && url.userInfo == null && url.port in setOf(-1, 443))
+        val ownHost = url.host.equals(base.host, ignoreCase = true)
+        val githubAsset = base.host.equals("github.com", ignoreCase = true) && url.host.endsWith(".githubusercontent.com", ignoreCase = true)
+        require(ownHost || githubAsset)
         val conn = network.openConnection(url) as HttpsURLConnection
         try {
             conn.instanceFollowRedirects = false
@@ -67,19 +72,31 @@ internal suspend fun checkRelease(context: Context): Release = withContext(Dispa
             conn.readTimeout = 15000
             when (conn.responseCode) {
                 301, 302, 303, 307, 308 -> url = URL(url, requireNotNull(conn.getHeaderField("Location")))
-                200 -> {
-                    val raw = conn.inputStream.use(::readManifest)
-                    val release = Release.parse(raw)
-                    ensureActive()
-                    check(context.updatePrefs.getBoolean("enabled", false))
-                    context.updatePrefs.edit().putString("manifest", raw).apply()
-                    return@withContext release
-                }
+                200 -> return@withContext conn.inputStream.use { read(it) }
                 else -> error("HTTP ${conn.responseCode}")
             }
         } finally { conn.disconnect() }
     }
     error("redirect limit")
+}
+
+internal suspend fun checkRelease(context: Context): Release =
+    fetchReleaseFile(context, "powerfast-update.json") { input ->
+        val raw = readManifest(input)
+        val release = Release.parse(raw)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        check(context.updatePrefs.getBoolean("enabled", false))
+        context.updatePrefs.edit().putString("manifest", raw).apply()
+        release
+    }
+
+internal suspend fun downloadApk(context: Context, release: Release): File =
+    fetchReleaseFile(context, "powerfast-${release.version}-release.apk") { input ->
+        stageApk(context, input, release)
+    }
+
+internal suspend fun readApk(context: Context, uri: Uri, release: Release): File = withContext(Dispatchers.IO) {
+    requireNotNull(context.contentResolver.openInputStream(uri)).use { stageApk(context, it, release) }
 }
 
 @Suppress("DEPRECATION")
@@ -92,26 +109,24 @@ private fun PackageInfo.signers(): Set<String> {
 }
 
 @Suppress("DEPRECATION")
-internal suspend fun stageApk(context: Context, inputUri: Uri, release: Release): File = withContext(Dispatchers.IO) {
+private suspend fun stageApk(context: Context, source: InputStream, release: Release): File = withContext(Dispatchers.IO) {
     val dir = File(context.cacheDir, "verified-updates").also { it.mkdirs() }
     dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86400000L }?.forEach { it.delete() }
     val file = File.createTempFile("update-", ".apk", dir)
     var verified = false
     try {
         val hash = MessageDigest.getInstance("SHA-256")
-        requireNotNull(context.contentResolver.openInputStream(inputUri)).use { source ->
-            file.outputStream().use { dest ->
-                val buf = ByteArray(65536)
-                var total = 0L
-                while (true) {
-                    ensureActive()
-                    val n = source.read(buf)
-                    if (n < 0) break
-                    total += n
-                    require(total <= 512L * 1024 * 1024)
-                    hash.update(buf, 0, n)
-                    dest.write(buf, 0, n)
-                }
+        file.outputStream().use { dest ->
+            val buf = ByteArray(65536)
+            var total = 0L
+            while (true) {
+                ensureActive()
+                val n = source.read(buf)
+                if (n < 0) break
+                total += n
+                require(total <= 512L * 1024 * 1024)
+                hash.update(buf, 0, n)
+                dest.write(buf, 0, n)
             }
         }
         val actual = hash.digest().joinToString("") { "%02x".format(it) }

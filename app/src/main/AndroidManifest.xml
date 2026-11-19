@@ -21,6 +21,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PowerFast">
 
+        <activity android:name=".update.UpdateHelpActivity" android:exported="false" />
         <activity android:name=".update.UpdateActivity" android:exported="false" />
         <service android:name=".update.UpdateCheckJob" android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />

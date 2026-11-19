@@ -19,6 +19,8 @@ import android.widget.TextView
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.R
 import com.powerfast.model.AddRequest
+import com.powerfast.model.DownloadState
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
@@ -79,19 +81,54 @@ class WidgetAcceptance : Instrumentation() {
                         scheduledAtMillis = if (schedule) System.currentTimeMillis() + 3_600_000 else null))
                 }
             }
-            val start = SystemClock.elapsedRealtime()
+            val activeId = runBlocking {
+                AppGraph.api.add(AddRequest(
+                    url = "http://127.0.0.1:18080/f/widget/8388608?rate=131072&nofault=1",
+                    fileName = "widget-active.bin", connections = 1,
+                ))
+            }
+            ids += activeId
             add("widget-scheduled.bin", true)
-            await(2_000 - (SystemClock.elapsedRealtime() - start), "queue change within two seconds") {
+            for (i in 1..5) add("paused-$i.bin", false)
+            val runningLabel = app.getString(R.string.state_running)
+            fun labelAt(i: Int): String {
                 val rows = widget.findViewById<LinearLayout>(R.id.widget_items)
-                val schedule = widget.findViewById<TextView>(R.id.widget_schedule)
-                (rows?.getChildAt(0) as? TextView)?.text?.contains("widget-scheduled.bin") == true &&
-                    schedule?.text == app.getString(R.string.widget_schedule, 1)
+                return (rows?.getChildAt(i) as? TextView)?.text?.toString().orEmpty()
+            }
+            runBlocking {
+                withTimeout(30_000) {
+                    AppGraph.api.downloads.first { list ->
+                        list.size == 7 && list.any {
+                            it.id == activeId && it.state == DownloadState.RUNNING &&
+                                it.totalBytes == 8388608L && it.downloadedBytes > 0
+                        }
+                    }
+                }
+            }
+            await(2_000, "running download, five rows and scheduler indicator") {
+                widget.findViewById<LinearLayout>(R.id.widget_items)?.childCount == 5 &&
+                    labelAt(0).contains("widget-active.bin") && labelAt(0).contains(runningLabel) &&
+                    widget.findViewById<TextView>(R.id.widget_schedule)?.text == app.getString(R.string.widget_schedule, 1)
+            }
+            val start = SystemClock.elapsedRealtime()
+            runBlocking { AppGraph.api.pause(activeId) }
+            val pausedLabel = app.getString(R.string.state_paused)
+            await(2_000 - (SystemClock.elapsedRealtime() - start), "pause visible within two seconds") {
+                labelAt(0).contains("widget-active.bin") && labelAt(0).contains(pausedLabel)
             }
             result.putLong("widget_latency_ms", SystemClock.elapsedRealtime() - start)
-            for (i in 1..5) add("paused-$i.bin", false)
-            await(2_000, "five rows from six downloads") {
-                widget.findViewById<LinearLayout>(R.id.widget_items)?.childCount == 5
+            // Wait for the final checkpoint after stop, then compare the displayed percentage to engine bytes.
+            val locale = app.resources.configuration.locales[0]
+            val deadline = SystemClock.elapsedRealtime() + 2_000
+            var matches = false
+            while (!matches && SystemClock.elapsedRealtime() < deadline) {
+                val current = runBlocking { AppGraph.api.downloads.first().first { it.id == activeId } }
+                val percent = java.text.NumberFormat.getPercentInstance(locale)
+                    .format(current.downloadedBytes.toDouble() / requireNotNull(current.totalBytes))
+                runOnMainSync { matches = labelAt(0).contains(percent) }
+                if (!matches) SystemClock.sleep(35)
             }
+            check(matches) { "Widget progress disagrees with the paused queue" }
         } finally {
             runCatching { host.stopListening() }
             host.deleteHost()

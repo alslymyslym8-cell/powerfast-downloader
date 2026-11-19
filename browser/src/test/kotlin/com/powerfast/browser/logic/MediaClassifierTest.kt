@@ -1,0 +1,95 @@
+package com.powerfast.browser.logic
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MediaClassifierTest {
+    @Test
+    fun byExtension() {
+        assertEquals(MediaKind.HLS, MediaClassifier.classify("https://cdn.example/v/12/master.m3u8"))
+        assertEquals(MediaKind.HLS, MediaClassifier.classify("https://cdn.example/v/master.M3U8?token=abc&x=1#t=3"))
+        assertEquals(MediaKind.DASH, MediaClassifier.classify("https://cdn.example/manifest.mpd"))
+        assertEquals(MediaKind.VIDEO, MediaClassifier.classify("https://cdn.example/clip.mp4"))
+        assertEquals(MediaKind.VIDEO, MediaClassifier.classify("https://cdn.example/clip.webm?sig=1"))
+        assertEquals(MediaKind.AUDIO, MediaClassifier.classify("https://cdn.example/song.mp3"))
+        assertEquals(MediaKind.AUDIO, MediaClassifier.classify("https://cdn.example/a.opus"))
+        assertEquals(MediaKind.SEGMENT, MediaClassifier.classify("https://cdn.example/seg-00012.ts"))
+        assertEquals(MediaKind.SEGMENT, MediaClassifier.classify("https://cdn.example/chunk-1.m4s"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("https://cdn.example/player.js"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("https://cdn.example/"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("https://cdn.example/v.mp4.html"))
+    }
+
+    @Test
+    fun byMimeType() {
+        assertEquals(MediaKind.HLS, MediaClassifier.classify("https://cdn.example/play?id=1", "application/vnd.apple.mpegurl"))
+        assertEquals(MediaKind.HLS, MediaClassifier.classify("https://cdn.example/play?id=1", "application/x-mpegURL; charset=utf-8"))
+        assertEquals(MediaKind.DASH, MediaClassifier.classify("https://cdn.example/play", "application/dash+xml"))
+        assertEquals(MediaKind.VIDEO, MediaClassifier.classify("https://cdn.example/stream", "video/mp4"))
+        assertEquals(MediaKind.AUDIO, MediaClassifier.classify("https://cdn.example/stream", "audio/mpeg"))
+        assertEquals(MediaKind.SEGMENT, MediaClassifier.classify("https://cdn.example/s", "video/mp2t"))
+        // Generic MIME falls back to the extension; a specific non-media MIME wins over the extension.
+        assertEquals(MediaKind.VIDEO, MediaClassifier.classify("https://cdn.example/a.mp4", "application/octet-stream"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("https://cdn.example/a.mp4", "text/html"))
+    }
+
+    @Test
+    fun nonHttpSchemesAreNeverMedia() {
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("blob:https://site.example/1234-5678", "video/mp4"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("data:video/mp4;base64,AAAA"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("file:///sdcard/a.mp4"))
+    }
+
+    @Test
+    fun extensionParsing() {
+        assertEquals("m3u8", MediaClassifier.extensionOf("https://h.example/a/b/index.m3u8?x=y.mp4"))
+        assertNull(MediaClassifier.extensionOf("https://h.example.mp4/"))
+        assertNull(MediaClassifier.extensionOf("https://h.example"))
+        assertNull(MediaClassifier.extensionOf("https://h.example/.hidden"))
+    }
+
+    @Test
+    fun snifferListsMediaOnceAndCountsSegments() {
+        val s = SnifferStore()
+        assertTrue(s.add("https://cdn.example/master.m3u8", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 1))
+        assertFalse(s.add("https://cdn.example/master.m3u8", null, "https://site.example/p", "Page", CaptureSource.PAGE_SCRIPT, 2))
+        assertFalse(s.add("https://cdn.example/seg1.ts", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 3))
+        assertFalse(s.add("https://cdn.example/app.js", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 3))
+        assertTrue(s.add("https://cdn.example/file.mp4", "video/mp4", "https://site.example/p", "Page", CaptureSource.REQUEST, 4))
+        assertEquals(2, s.size())
+        assertEquals(1, s.segmentCount)
+        assertEquals(2, s.offerableCount())
+        s.clear()
+        assertEquals(0, s.size())
+    }
+
+    @Test
+    fun emeMarksEverythingOnThePageProtected() {
+        val s = SnifferStore()
+        s.add("https://cdn.example/a.mpd", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 1)
+        s.markEme("com.widevine.alpha")
+        s.add("https://cdn.example/b.mp4", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 2)
+        val items = s.snapshot()
+        assertTrue(items.all { it.protection == Protection.DRM && !it.downloadable })
+        assertTrue(items.all { "Widevine" in it.drmSystems })
+        assertEquals(0, s.offerableCount())
+    }
+
+    @Test
+    fun scriptReportsAreValidated() {
+        val r = ScriptReports.parse("""{"t":"el","u":"https://cdn.example/v.mp4","p":"https://site.example/","mime":"video/mp4"}""")!!
+        assertEquals("el", r.type)
+        assertEquals("https://cdn.example/v.mp4", r.url)
+        assertEquals("video/mp4", r.mime)
+        assertEquals("com.widevine.alpha", ScriptReports.parse("""{"t":"eme","u":"","ks":"com.widevine.alpha"}""")!!.keySystem)
+        val meta = ScriptReports.parse("""{"t":"meta","u":"https:\/\/cdn.example\/v.mp4","w":1920,"h":1080,"d":12.5}""")!!
+        assertEquals("https://cdn.example/v.mp4", meta.url)
+        assertEquals(1080, meta.height)
+        assertNull(ScriptReports.parse("""{"t":"el","u":"javascript:alert(1)"}"""))
+        assertNull(ScriptReports.parse("""{"t":"evil","u":"https://x.example/"}"""))
+        assertNull(ScriptReports.parse("not json"))
+    }
+}

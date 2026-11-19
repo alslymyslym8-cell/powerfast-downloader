@@ -52,7 +52,7 @@ internal object Backup {
                     maxConnections = s.maxConnections, speedLimit = s.speedLimit, expectedHash = s.expectedHash,
                     hashState = if (s.expectedHash != null && !done) "PENDING" else "NONE", createdAt = s.createdAt,
                     scheduledAt = s.scheduledAt, proxyName = s.proxyName, totalBytes = if (done) s.totalBytes else null,
-                    doneBytes = if (done) s.totalBytes ?: 0 else 0, dataComplete = done, probed = done,
+                    doneBytes = if (done) (s.totalBytes ?: 0L) else 0L, dataComplete = done, probed = done,
                     destinationRef = if (done) s.destinationRef else null, completedAt = s.completedAt,
                     errorDetail = if (done) null else "recovered after a database problem; restarting from the beginning",
                     origin = "RECOVERED",

@@ -37,8 +37,8 @@ internal object Mapping {
         )
     }
 
-    fun hostRulesFrom(json: String?): List<HostRule> = try {
-        (Json.parse(json ?: return emptyList()) as? List<*>).orEmpty().mapNotNull { m ->
+    fun hostRulesFrom(json: String?): List<HostRule> = if (json == null) emptyList() else try {
+        (Json.parse(json) as? List<*>).orEmpty().mapNotNull { m ->
             val o = m as? Map<*, *> ?: return@mapNotNull null
             val p = o["pattern"] as? String ?: return@mapNotNull null
             val n = (o["max"] as? Number)?.toInt() ?: return@mapNotNull null
@@ -51,8 +51,8 @@ internal object Mapping {
     fun hostRulesJson(rules: List<HostRule>): String? =
         if (rules.isEmpty()) null else Json.stringify(rules.map { mapOf("pattern" to it.pattern, "max" to it.maxConnections) })
 
-    fun proxiesFrom(json: String?): List<NamedProxy> = try {
-        (Json.parse(json ?: return emptyList()) as? List<*>).orEmpty().mapNotNull { m ->
+    fun proxiesFrom(json: String?): List<NamedProxy> = if (json == null) emptyList() else try {
+        (Json.parse(json) as? List<*>).orEmpty().mapNotNull { m ->
             val o = m as? Map<*, *> ?: return@mapNotNull null
             NamedProxy(o["name"] as? String ?: return@mapNotNull null, o["spec"] as? String ?: return@mapNotNull null)
         }

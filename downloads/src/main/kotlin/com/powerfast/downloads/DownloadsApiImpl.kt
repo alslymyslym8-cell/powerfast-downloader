@@ -370,7 +370,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                             validator = if (progress) r.validator else cur.validator,
                             probed = progress || cur.dataComplete,
                             headersJson = if (plain.isEmpty()) cur.headersJson else Mapping.toJson(Mapping.fromJson(cur.headersJson) + plain),
-                            secretHeaders = if (secret.isEmpty()) cur.secretHeaders else SecretBox.encrypt(Mapping.toJson(Mapping.fromJson(SecretBox.decrypt(cur.secretHeaders)) + secret)!!),
+                            secretHeaders = if (secret.isEmpty()) cur.secretHeaders else SecretBox.encrypt(Mapping.toJson(Mapping.fromJson(SecretBox.decrypt(cur.secretHeaders)) + secret)!!) ?: cur.secretHeaders,
                             state = if (wasActive || cur.state == DownloadState.FAILED.name) DownloadState.QUEUED.name else cur.state,
                             stateReason = null, errorDetail = null, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null,
                             sizeRechecks = 0, waitReason = null,

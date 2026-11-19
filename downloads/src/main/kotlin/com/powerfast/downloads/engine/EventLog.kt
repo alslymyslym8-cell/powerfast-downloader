@@ -28,7 +28,7 @@ internal class EventLog(private val dao: EventDao) {
             code = code.take(40),
             message = Redactor.redact(message.orEmpty()).take(maxLength),
         )
-        if (scheduled.compareAndSet(false, true)) writer.execute { flush() }
+        if (scheduled.compareAndSet(false, true)) writer.execute(Runnable { flush() })
     }
 
     fun info(taskId: Long?, code: String, message: String? = null) = log(taskId, Level.INFO, code, message)
@@ -37,7 +37,7 @@ internal class EventLog(private val dao: EventDao) {
 
     /** Waits until queued events are written (diagnostic export, tests). */
     fun sync() {
-        writer.submit { flush() }.get()
+        writer.submit(Runnable { flush() }).get()
     }
 
     fun recent(limit: Int): List<EventEntity> {

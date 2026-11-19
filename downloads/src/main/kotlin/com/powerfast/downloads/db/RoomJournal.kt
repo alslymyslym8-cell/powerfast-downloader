@@ -2,7 +2,6 @@ package com.powerfast.downloads.db
 
 import com.powerfast.core.journal.BlockHash
 import com.powerfast.core.journal.Journal
-import com.powerfast.core.journal.BlockHash
 import com.powerfast.core.journal.JournalState
 import com.powerfast.core.journal.SegmentRecord
 

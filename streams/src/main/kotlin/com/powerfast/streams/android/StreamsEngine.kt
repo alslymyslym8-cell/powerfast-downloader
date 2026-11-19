@@ -112,7 +112,7 @@ class StreamsEngine(
         manifest.refusal?.let { throw it.toException() }
         val subs = if (config.subtitleSideFiles) subtitles else emptyList()
         if (jobId != null) {
-            require(jobId !in running) { "job $jobId is already running" }
+            require(!running.containsKey(jobId)) { "job $jobId is already running" }
             ids.updateAndGet { maxOf(it, jobId) }
         }
         val id = jobId ?: ids.incrementAndGet()

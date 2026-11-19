@@ -290,7 +290,7 @@ private fun Properties(item: DownloadItem) {
     val rows = buildList {
         add(R.string.details_status to stateLabel(item))
         add(R.string.details_name to item.fileName)
-        add(R.string.details_path to "${item.destinationLabel}/${item.fileName}")
+        add(R.string.details_path to "${com.powerfast.downloader.ui.common.folderLabel(item.destinationLabel)}/${item.fileName}")
         add(R.string.details_link to item.url)
         add(R.string.details_percent to (percent?.let { "$it%" } ?: none))
         add(R.string.details_size to (total?.let { Fmt.bytes(it) } ?: stringResource(R.string.value_unknown)))

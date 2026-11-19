@@ -1,5 +1,6 @@
 package com.powerfast.downloader.ui.add
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -88,6 +89,7 @@ fun AddSheet(
 ) {
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showFolderPicker by rememberSaveable { mutableStateOf(false) }
     var showTimePicker by rememberSaveable { mutableStateOf(false) }
     val free = remember { Platform.freeBytes(context) }
     val onError: (String) -> Unit = { Platform.toast(context, context.getString(R.string.add_failed, it)) }
@@ -142,14 +144,25 @@ fun AddSheet(
                 TextButton(onClick = vm::keepOriginalName) { Text(stringResource(R.string.add_keep_original)) }
             }
 
-            // Folder (C-0100; picker comes with the storage increment)
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            val folder = vm.selectedFolder ?: settings.destinationLabel
+            Row(modifier = Modifier.fillMaxWidth().clickable { showFolderPicker = true }.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.size(8.dp))
                 Column {
                     Text(stringResource(R.string.add_folder_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(settings.destinationLabel, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
+                    Text(com.powerfast.downloader.ui.common.folderLabel(folder), style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
                 }
+            }
+
+            if (vm.selectedFolder != null && vm.selectedFolder != settings.destinationLabel) {
+                SwitchRow(stringResource(R.string.folder_save_default), vm.rememberFolder) { vm.rememberFolder = it }
+            }
+            if (showFolderPicker) {
+                com.powerfast.downloader.ui.common.DestinationChooser(
+                    current = folder,
+                    onSelect = { vm.selectedFolder = it; showFolderPicker = false },
+                    onDismiss = { showFolderPicker = false },
+                )
             }
 
             BeforeItStarts(vm, free)

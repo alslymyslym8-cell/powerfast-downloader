@@ -108,6 +108,8 @@ data class AddRequest(
     val proxyName: String? = null,
     /** Duplicate-link policy for this add; null = the setting (an interactive ASK has already asked). */
     val onDuplicate: ConflictPolicy? = null,
+    /** Saved SAF tree, or Download/PowerFast for the public collection. Null inherits settings. */
+    val destination: String? = null,
 )
 
 data class Settings(

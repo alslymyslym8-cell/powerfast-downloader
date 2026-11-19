@@ -274,4 +274,46 @@
     </plurals>
     <string name="err_portal_title">وصلت صفحة دخول بدل الملف</string>
     <string name="err_portal_body">ردّت الشبكة أو الموقع بصفحة ويب (غالباً صفحة تسجيل دخول لشبكة واي فاي أو للموقع) بدلاً من الملف، فلم يُكتب شيء. سجّل الدخول من صفحة الرابط ثم أعد المحاولة.</string>
+    <!-- R1a increment 2 -->
+    <string name="more_group_rules">الروابط والملفات</string>
+    <string name="more_duplicate">رابط موجود في القائمة</string>
+    <string name="more_file_exists">يوجد ملف بالاسم نفسه</string>
+    <string name="more_file_exists_note">في الخلفية يحفظ خيار «اسأل» باسم جديد حتى لا يضيع شيء.</string>
+    <string name="more_policy_ask">اسأل</string>
+    <string name="more_policy_rename">استخدم اسماً جديداً</string>
+    <string name="more_policy_overwrite">استبدل</string>
+    <string name="more_policy_skip">تخطَّ</string>
+    <string name="more_per_host">التنزيلات المتزامنة لكل موقع</string>
+    <string name="more_no_limit">بلا حد</string>
+    <string name="more_host_rules">الاتصالات لكل موقع</string>
+    <string name="more_host_rules_note">قاعدة في كل سطر: example.com = 2</string>
+    <string name="more_host_rules_invalid">اكتب قاعدة في كل سطر: الموقع = رقم من 1 إلى 16</string>
+    <string name="more_none">لا شيء</string>
+    <string name="more_low_space">أوقف مؤقتاً عندما تقل المساحة الحرة عن</string>
+    <string name="more_low_space_note">تتوقف التنزيلات مؤقتاً وتستأنف وحدها عند توفر المساحة.</string>
+    <string name="more_mb">%1$s ميغابايت</string>
+    <string name="more_group_schedule">الجدولة</string>
+    <string name="more_window">نافذة التنزيل اليومية</string>
+    <string name="more_window_off">في أي وقت</string>
+    <string name="more_window_note">تعمل التنزيلات بين هذين الوقتين فقط، مثل 01:00-07:00. اتركه فارغاً لأي وقت.</string>
+    <string name="more_window_invalid">اكتب النافذة بالشكل HH:MM-HH:MM</string>
+    <string name="more_exact">ابدأ التنزيلات المجدولة في موعدها</string>
+    <string name="more_exact_allowed">المنبّهات الدقيقة مسموح بها.</string>
+    <string name="more_exact_denied">لا يسمح أندرويد بالمنبّهات الدقيقة: قد تبدأ التنزيلات المجدولة متأخرة بضع دقائق.</string>
+    <string name="more_exact_grant">السماح بالمنبّهات والتذكيرات</string>
+    <string name="more_group_proxies">قائمة الوكلاء</string>
+    <string name="more_proxies">وكلاء بأسماء</string>
+    <string name="more_proxies_note">وكيل في كل سطر: الاسم = socks5://المضيف:المنفذ. التنزيل الذي يستخدم وكيلاً محذوفاً يتوقف ولا يتصل مباشرة.</string>
+    <string name="more_proxies_invalid">اكتب وكيلاً في كل سطر: الاسم = socks5://المضيف:المنفذ أو http://المضيف:المنفذ</string>
+    <string name="more_group_data">الاستيراد والتصدير والتشخيص</string>
+    <string name="more_import">استيراد روابط من ملف</string>
+    <string name="more_import_note">قائمة نصية أو CSV برابط في كل سطر، أو ملف تصدير من PowerFast.</string>
+    <string name="more_export_json">تصدير التنزيلات والإعدادات</string>
+    <string name="more_export_json_note">لا تُضمَّن كلمات المرور وملفات تعريف الارتباط وبيانات الدخول.</string>
+    <string name="more_export_links">تصدير الروابط كنص</string>
+    <string name="more_diagnostics">حفظ تقرير تشخيصي</string>
+    <string name="more_diagnostics_note">الأحداث الأخيرة وتفاصيل الجهاز للدعم؛ بلا روابط أو أسماء أو كلمات مرور.</string>
+    <string name="more_import_done">أُضيف %1$d، موجود مسبقاً %2$d، أسطر غير مقروءة %3$d</string>
+    <string name="more_export_done">تم الحفظ</string>
+    <string name="more_failed">تعذّر الإكمال: %1$s</string>
 </resources>

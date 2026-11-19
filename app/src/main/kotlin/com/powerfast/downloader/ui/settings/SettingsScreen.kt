@@ -157,6 +157,9 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit) {
             ) { on -> vm.update { it.copy(dynamicColor = on) } }
             HorizontalDivider()
 
+            MoreSettingsSection(s, vm)
+            HorizontalDivider()
+
             SectionTitle(stringResource(R.string.settings_group_about))
             ValueRow(stringResource(R.string.settings_version), BuildConfig.VERSION_NAME, ltrValue = true, onClick = null)
             ValueRow(stringResource(R.string.settings_licences), null, onClick = onLicences)

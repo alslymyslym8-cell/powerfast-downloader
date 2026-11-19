@@ -269,4 +269,46 @@
     </plurals>
     <string name="err_portal_title">A login page came back instead of the file</string>
     <string name="err_portal_body">The network or the site answered with a web page (often a Wi-Fi or site sign-in page) instead of the file, so nothing was written. Sign in from the link\'s page, then retry.</string>
+    <!-- R1a increment 2 -->
+    <string name="more_group_rules">Links and files</string>
+    <string name="more_duplicate">Link already in the list</string>
+    <string name="more_file_exists">File with the same name exists</string>
+    <string name="more_file_exists_note">In the background \"Ask\" saves under a new name, so nothing is lost.</string>
+    <string name="more_policy_ask">Ask</string>
+    <string name="more_policy_rename">Use a new name</string>
+    <string name="more_policy_overwrite">Replace</string>
+    <string name="more_policy_skip">Skip</string>
+    <string name="more_per_host">Downloads at once per site</string>
+    <string name="more_no_limit">No limit</string>
+    <string name="more_host_rules">Connections per site</string>
+    <string name="more_host_rules_note">One rule per line: example.com = 2</string>
+    <string name="more_host_rules_invalid">Write one rule per line: site = number from 1 to 16</string>
+    <string name="more_none">None</string>
+    <string name="more_low_space">Pause when free space is below</string>
+    <string name="more_low_space_note">Downloads pause and continue by themselves when space returns.</string>
+    <string name="more_mb">%1$s MB</string>
+    <string name="more_group_schedule">Schedule</string>
+    <string name="more_window">Daily download window</string>
+    <string name="more_window_off">Any time</string>
+    <string name="more_window_note">Downloads run only between these times, e.g. 01:00-07:00. Leave empty for any time.</string>
+    <string name="more_window_invalid">Write the window as HH:MM-HH:MM</string>
+    <string name="more_exact">Start scheduled downloads on time</string>
+    <string name="more_exact_allowed">Exact alarms are allowed.</string>
+    <string name="more_exact_denied">Android does not allow exact alarms: scheduled downloads may start a few minutes late.</string>
+    <string name="more_exact_grant">Allow alarms and reminders</string>
+    <string name="more_group_proxies">Proxy list</string>
+    <string name="more_proxies">Named proxies</string>
+    <string name="more_proxies_note">One per line: name = socks5://host:port. A download that uses a missing proxy stops; it never goes direct.</string>
+    <string name="more_proxies_invalid">Write one proxy per line: name = socks5://host:port or http://host:port</string>
+    <string name="more_group_data">Import, export and diagnostics</string>
+    <string name="more_import">Import links from a file</string>
+    <string name="more_import_note">Text or CSV list, one link per line, or a PowerFast export.</string>
+    <string name="more_export_json">Export downloads and settings</string>
+    <string name="more_export_json_note">Passwords, cookies and logins are not included.</string>
+    <string name="more_export_links">Export links as text</string>
+    <string name="more_diagnostics">Save a diagnostic report</string>
+    <string name="more_diagnostics_note">Recent events and device details for support; no links, names or passwords.</string>
+    <string name="more_import_done">Added %1$d, already listed %2$d, unreadable lines %3$d</string>
+    <string name="more_export_done">Saved</string>
+    <string name="more_failed">Could not complete: %1$s</string>
 </resources>

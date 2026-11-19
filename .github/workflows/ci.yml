@@ -31,6 +31,8 @@ jobs:
 
       - name: Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Gradle (wrapper validation + cache)
         uses: gradle/actions/setup-gradle@v4
@@ -106,6 +108,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports

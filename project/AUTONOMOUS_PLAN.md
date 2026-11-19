@@ -146,3 +146,7 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 06:46 D-100: lead runs all spikes on CI emulators (API 30/34/35) incl. S2 Mode B by host kill; agent building device-tests.yml in worktree /home/claude/pf-powercut (branch powercut-emulator).
 - 06:48 S7 Tab S7+: FGS ok 15 min, 0 crash; 0 bytes — Hetzner URL fails from sponsor network (end of stream / connect timeout); loop retried every 2 s without back-off. Need another URL.
 - 06:54 D-101: sponsor approved R1a start in parallel. Branch r1a (contract :model), worktrees r1a-engine and r1a-ui; two build agents.
+- 07:05 D-102: signing key pushed to private repo branch signing-key at sponsor request.
+- 07:12 main 73a3bad CI green (44456327061), APKs republished. D-103: sponsor does no tests; emulator evidence.
+- 07:15 D-104: R1b started; branches r1b-torrent, r1b-browser, r1b-streams; 3 agents.
+- 07:27 R1a UI increment 1 green on r1a-ui (run 44457888775); fake API seam in PowerFastApp. Device tests run 44457946640 started (push trigger added). Contract additions sent to engine agent.

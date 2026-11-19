@@ -1,0 +1,528 @@
+{
+ "libs": [
+  {
+   "key": "okhttp",
+   "repo": "square/okhttp",
+   "src": "SRC-01020",
+   "commit": "080d51b4def074c863afa672a56950d965887c92",
+   "last_commit": "2026-11-18T20:10:25-05:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "media3",
+   "repo": "androidx/media",
+   "src": "SRC-01021",
+   "commit": "8c6678b657ede1e7883fc164ef73ed483c7796c3",
+   "last_commit": "2026-09-08T09:23:28+00:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "libtorrent",
+   "repo": "arvidn/libtorrent",
+   "src": "SRC-01022",
+   "commit": "a53f32a8e65d74f1f9730e32dbed7a68c9573dc9",
+   "last_commit": "2026-11-16T12:13:38+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Copyright (c) 2003-2020, Arvid Norberg All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provi"
+  },
+  {
+   "key": "jlibtorrent",
+   "repo": "frostwire/frostwire-jlibtorrent",
+   "src": "SRC-01023",
+   "commit": "e80d9ba3184afc1beeee6534dc1017eae1f8ca01",
+   "last_commit": "2026-11-13T07:23:12-07:00",
+   "licence_file": "LICENSE.md",
+   "licence_head": "The MIT License =============== Copyright (C) 2016 FrostWire, LLC. Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
+  },
+  {
+   "key": "libtorrent4j",
+   "repo": "aldenml/libtorrent4j",
+   "src": "SRC-01024",
+   "commit": "da7d2403f06a0939bc2c51a88e67a6c4a85512ef",
+   "last_commit": "2026-02-07T17:35:02-05:00",
+   "licence_file": "LICENSE.md",
+   "licence_head": "Copyright (c) 2018-2025 Alden Torres Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"
+  },
+  {
+   "key": "ffmpeg",
+   "repo": "FFmpeg/FFmpeg",
+   "src": "SRC-01025",
+   "commit": "4da74f951349f82e77cebc00be64423ccf8f6844",
+   "last_commit": "2026-11-19T03:51:55+00:00",
+   "licence_file": "LICENSE.md",
+   "licence_head": "# License Most files in FFmpeg are under the GNU Lesser General Public License version 2.1 or later (LGPL v2.1+). Read the file `COPYING.LGPLv2.1` for details."
+  },
+  {
+   "key": "commons-net",
+   "repo": "apache/commons-net",
+   "src": "SRC-01026",
+   "commit": "d88a662d05b4b1e6639aad8b0d0ffd7b1bdf1ced",
+   "last_commit": "2026-11-17T08:20:39-05:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "sshj",
+   "repo": "hierynomus/sshj",
+   "src": "SRC-01027",
+   "commit": "6fad160fe36605a68847ac8a527750c615b4bd04",
+   "last_commit": "2026-09-21T15:30:23+02:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "smbj",
+   "repo": "hierynomus/smbj",
+   "src": "SRC-01028",
+   "commit": "1c5b9345df2898b8d57cf34d50ae599cab07b2b8",
+   "last_commit": "2026-10-21T14:25:12+02:00",
+   "licence_file": "",
+   "licence_head": "404: Not Found"
+  },
+  {
+   "key": "jcifs-ng",
+   "repo": "AgNO3/jcifs-ng",
+   "src": "SRC-01029",
+   "commit": "8df7abd7fbba839f7654e028853c5903be5e17d0",
+   "last_commit": "2025-11-18T18:32:27+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin Street, Fifth Floor, Boston, M"
+  },
+  {
+   "key": "sardine-android",
+   "repo": "thegrizzlylabs/sardine-android",
+   "src": "SRC-01030",
+   "commit": "d0af7ae8e7ee0654a763c4c6f638a5e98b1782e9",
+   "last_commit": "2024-02-14T18:05:12+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "adblock-rust",
+   "repo": "brave/adblock-rust",
+   "src": "SRC-01031",
+   "commit": "1108c61472dd5a29ae56388ee936048c4fe5a69f",
+   "last_commit": "2026-11-17T12:19:46-08:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha"
+  },
+  {
+   "key": "appauth",
+   "repo": "openid/AppAuth-Android",
+   "src": "SRC-01032",
+   "commit": "e5f51842fd1d3c7e49d9b6642e346f43f495dac8",
+   "last_commit": "2026-03-22T20:54:07+00:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "zxing",
+   "repo": "zxing/zxing",
+   "src": "SRC-01033",
+   "commit": "16ef4322b619b02d716c4ada40b0fefd719168d9",
+   "last_commit": "2026-11-18T20:47:29-06:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "conscrypt",
+   "repo": "google/conscrypt",
+   "src": "SRC-01034",
+   "commit": "055868f6925bd57aede76b102d136ba864e13249",
+   "last_commit": "2026-11-09T13:57:46+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "tus-java-client",
+   "repo": "tus/tus-java-client",
+   "src": "SRC-01035",
+   "commit": "9bc7241ca3ef1ace9e4892a68e2ca4793d75dfb8",
+   "last_commit": "2026-10-11T12:27:10+02:00",
+   "licence_file": "LICENSE",
+   "licence_head": "The MIT License (MIT) Copyright (c) 2015 tus - Resumable File Uploads Permission is hereby granted, free of charge, to any person obtaining a copy of this softw"
+  },
+  {
+   "key": "commons-compress",
+   "repo": "apache/commons-compress",
+   "src": "SRC-01036",
+   "commit": "aed5bab1ae4fee9d096108681f7e946f34a2b873",
+   "last_commit": "2026-11-17T08:19:40-05:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "xz-java",
+   "repo": "tukaani-project/xz-java",
+   "src": "SRC-01037",
+   "commit": "f14a603924233993c245efc85ae4aca320bf360e",
+   "last_commit": "2026-10-29T20:09:03+02:00",
+   "licence_file": "COPYING",
+   "licence_head": "Copyright (C) The XZ for Java authors and contributors Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is h"
+  },
+  {
+   "key": "zstd-jni",
+   "repo": "luben/zstd-jni",
+   "src": "SRC-01038",
+   "commit": "032b96a65bcac481466d9ea04b5580dcac780f53",
+   "last_commit": "2026-11-14T02:02:46+00:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Copyright (c) 2015-present, Luben Karavelov/ All rights reserved. BSD-2-Clause License https://opensource.org/license/bsd-2-clause Redistribution and use in sou"
+  },
+  {
+   "key": "junrar",
+   "repo": "junrar/junrar",
+   "src": "SRC-01039",
+   "commit": "51ea7dc09262bd56cd191159acddea31bee65c5b",
+   "last_commit": "2026-11-03T08:33:13+08:00",
+   "licence_file": "LICENSE",
+   "licence_head": " ****** ***** ****** UnRAR - free utility for RAR archives ** ** ** ** ** ** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ****** ******* ****** License for use and dis"
+  },
+  {
+   "key": "7zipjbinding",
+   "repo": "borisbrodski/sevenzipjbinding",
+   "src": "SRC-01040",
+   "commit": "52b903c41cb73c509f47e69c41bf0c14c294ef58",
+   "last_commit": "2026-11-18T16:33:32+01:00",
+   "licence_file": "COPYING",
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021"
+  },
+  {
+   "key": "libarchive",
+   "repo": "libarchive/libarchive",
+   "src": "SRC-01041",
+   "commit": "432ab464725aa99c53de7572979bd9bbbf382ed1",
+   "last_commit": "2026-11-16T21:15:21-08:00",
+   "licence_file": "COPYING",
+   "licence_head": "The libarchive distribution as a whole is Copyright by Tim Kientzle and is subject to the copyright notice reproduced at the bottom of this file. Each individua"
+  },
+  {
+   "key": "tika",
+   "repo": "apache/tika",
+   "src": "SRC-01042",
+   "commit": "6ef8f501b1610fcb36d275332d2337e3113de74d",
+   "last_commit": "2026-11-18T11:23:24-05:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "mime-db",
+   "repo": "jshttp/mime-db",
+   "src": "SRC-01043",
+   "commit": "ba120a7f71bc8ab7d5299e88c0049063239029a7",
+   "last_commit": "2026-06-21T08:08:25+02:00",
+   "licence_file": "LICENSE",
+   "licence_head": "(The MIT License) Copyright (c) 2014 Jonathan Ong <me@jongleberry.com> Copyright (c) 2015-2022 Douglas Christopher Wilson <doug@somethingdoug.com> Permission is"
+  },
+  {
+   "key": "file",
+   "repo": "file/file",
+   "src": "SRC-01044",
+   "commit": "bbffb78dc8d764a707aa20f5c7a3b74c40c2b27c",
+   "last_commit": "2026-11-14T15:33:35+00:00",
+   "licence_file": "COPYING",
+   "licence_head": "$File: COPYING,v 1.2 2018/09/09 20:33:28 christos Exp $ Copyright (c) Ian F. Darwin 1986, 1987, 1989, 1990, 1991, 1992, 1994, 1995. Software written by Ian F. D"
+  },
+  {
+   "key": "metadata-extractor",
+   "repo": "drewnoakes/metadata-extractor",
+   "src": "SRC-01045",
+   "commit": "4d5cd46935c1987d8b19bfb49f3a24eb1d832e53",
+   "last_commit": "2026-11-05T21:03:33+11:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "juniversalchardet",
+   "repo": "albfernandez/juniversalchardet",
+   "src": "SRC-01046",
+   "commit": "806921f650aca7f14a9c48d7ad8d2d55fd8f4d99",
+   "last_commit": "2026-10-23T21:38:17+02:00",
+   "licence_file": "LICENSE",
+   "licence_head": "SPDX-License-Identifier: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later The library is subject to the Mozilla Public License Version 1.1. Alternatively, the l"
+  },
+  {
+   "key": "jsoup",
+   "repo": "jhy/jsoup",
+   "src": "SRC-01047",
+   "commit": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+   "last_commit": "2026-11-04T17:53:44+11:00",
+   "licence_file": "LICENSE",
+   "licence_head": "The MIT License Copyright (c) 2009-2026 Jonathan Hedley <https://jsoup.org/> Permission is hereby granted, free of charge, to any person obtaining a copy of thi"
+  },
+  {
+   "key": "yt-dlp",
+   "repo": "yt-dlp/yt-dlp",
+   "src": "SRC-01048",
+   "commit": "2d596f4882a2d6e6414836bccd9fd3fb1e1534a2",
+   "last_commit": "2026-11-17T16:08:47+00:00",
+   "licence_file": "LICENSE",
+   "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software"
+  },
+  {
+   "key": "streamlink",
+   "repo": "streamlink/streamlink",
+   "src": "SRC-01049",
+   "commit": "34ac0c5ff4f70b0c9b2183e899024bf8e13ec15f",
+   "last_commit": "2026-11-18T22:42:24+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Copyright (c) 2011-2016, Christopher Rosell Copyright (c) 2016-2026, Streamlink Team All rights reserved. Redistribution and use in source and binary forms, wit"
+  },
+  {
+   "key": "aria2",
+   "repo": "aria2/aria2",
+   "src": "SRC-01050",
+   "commit": "9e7273583f83e881e3ec067b523ba88724088d2f",
+   "last_commit": "2026-06-25T23:49:27+09:00",
+   "licence_file": "COPYING",
+   "licence_head": " GNU GENERAL PUBLIC LICENSE Version 2, June 1991 Copyright (C) 1989, 1991 Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301"
+  },
+  {
+   "key": "bento4",
+   "repo": "axiomatic-systems/Bento4",
+   "src": "SRC-01051",
+   "commit": "b8c50a078356a1c3444ce0a8744634ed488424a4",
+   "last_commit": "2026-06-27T12:29:30+02:00",
+   "licence_file": "",
+   "licence_head": "404: Not Found"
+  },
+  {
+   "key": "gpac",
+   "repo": "gpac/gpac",
+   "src": "SRC-01052",
+   "commit": "f1991b1b0437182b66e710a4da22d8f081c76c95",
+   "last_commit": "2026-11-18T18:48:39+01:00",
+   "licence_file": "COPYING",
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021"
+  },
+  {
+   "key": "mkvtoolnix",
+   "repo": "mbunkus/mkvtoolnix",
+   "src": "SRC-01053",
+   "commit": "",
+   "last_commit": "",
+   "licence_file": "",
+   "licence_head": "<a href=\"/mbunkus/mkvtoolnix/COPYING.md\">Temporary Redirect</a>."
+  },
+  {
+   "key": "mediainfolib",
+   "repo": "MediaArea/MediaInfoLib",
+   "src": "SRC-01054",
+   "commit": "9af603f77e74eeb8c1f7fddb1a48627e194d1563",
+   "last_commit": "2026-11-18T23:09:16+09:00",
+   "licence_file": "LICENSE",
+   "licence_head": "BSD 2-Clause License Copyright (c) 2002-2025, MediaArea.net SARL All rights reserved. Redistribution and use in source and binary forms, with or without modific"
+  },
+  {
+   "key": "gstreamer",
+   "repo": "GStreamer/gstreamer",
+   "src": "SRC-01055",
+   "commit": "4ba823bb40cad5bc6516ec4b905a2a04a99e711a",
+   "last_commit": "2026-11-19T01:56:40+00:00",
+   "licence_file": "LICENSE",
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin St, Fifth Floor, Boston, MA 02"
+  },
+  {
+   "key": "curl",
+   "repo": "curl/curl",
+   "src": "SRC-01056",
+   "commit": "0a108352bf16e8dbd0e077c46fa3929681335a84",
+   "last_commit": "2026-11-18T15:56:59+01:00",
+   "licence_file": "COPYING",
+   "licence_head": "COPYRIGHT AND PERMISSION NOTICE Copyright (c) 1996 - 2026, Daniel Stenberg, <daniel@haxx.se>, and many contributors, see the THANKS file. All rights reserved. P"
+  },
+  {
+   "key": "rclone",
+   "repo": "rclone/rclone",
+   "src": "SRC-01057",
+   "commit": "a6779f3d79e0dfb71d08149f0ba35ba5568daab6",
+   "last_commit": "2026-11-18T11:28:54+00:00",
+   "licence_file": "COPYING",
+   "licence_head": "Copyright (C) 2012 by Nick Craig-Wood http://www.craig-wood.com/nick/ Permission is hereby granted, free of charge, to any person obtaining a copy of this softw"
+  },
+  {
+   "key": "shaka-player",
+   "repo": "shaka-project/shaka-player",
+   "src": "SRC-01058",
+   "commit": "e100dc506413bcbdeeed8dd21ffea4558a478b13",
+   "last_commit": "2026-11-18T20:23:35+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "shaka-packager",
+   "repo": "shaka-project/shaka-packager",
+   "src": "SRC-01059",
+   "commit": "323ac9edf1720356e5f5da8bca4f8a9801635fcd",
+   "last_commit": "2026-11-04T11:05:16-08:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Copyright 2014, Google LLC. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that th"
+  },
+  {
+   "key": "libsrt",
+   "repo": "Haivision/srt",
+   "src": "SRC-01060",
+   "commit": "98ac9998f9ba8db41e7118fa867180c1536d1b74",
+   "last_commit": "2026-11-18T11:00:17+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha"
+  },
+  {
+   "key": "librist",
+   "repo": "rist/librist",
+   "src": "SRC-01061",
+   "commit": "",
+   "last_commit": "",
+   "licence_file": "",
+   "licence_head": "<a href=\"/rist/librist/COPYING.md\">Temporary Redirect</a>."
+  },
+  {
+   "key": "mp4parser",
+   "repo": "sannies/mp4parser",
+   "src": "SRC-01062",
+   "commit": "ff137905f8f7334c3013fa5fa461a438de49c7e1",
+   "last_commit": "2022-04-26T13:54:20+02:00",
+   "licence_file": "LICENSE",
+   "licence_head": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "jvm-libp2p",
+   "repo": "libp2p/jvm-libp2p",
+   "src": "SRC-01063",
+   "commit": "77570129c4d06689a1dd2b5ff31b6fcb0fb35e54",
+   "last_commit": "2026-10-22T01:13:12+00:00",
+   "licence_file": "LICENSE-MIT",
+   "licence_head": "The MIT License (MIT) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Sof"
+  },
+  {
+   "key": "dcm4che",
+   "repo": "dcm4che/dcm4che",
+   "src": "SRC-01064",
+   "commit": "03127a1d99f1534fba6d465df4dc235ec0a01bc0",
+   "last_commit": "2026-11-18T19:15:06+01:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " MOZILLA PUBLIC LICENSE Version 1.1 --------------- 1. Definitions. 1.0.1. \"Commercial Use\" means distribution or otherwise making the Covered Code available to"
+  },
+  {
+   "key": "commons-imaging",
+   "repo": "apache/commons-imaging",
+   "src": "SRC-01065",
+   "commit": "013d079df6bdb5979b020cb5a80299a99cf7a4a1",
+   "last_commit": "2026-11-17T08:20:15-05:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "pdfbox",
+   "repo": "apache/pdfbox",
+   "src": "SRC-01066",
+   "commit": "bd0c9c0a7c905f8618d56cefd2740846c406cc7f",
+   "last_commit": "2026-11-18T18:20:37+00:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "quickjs-ng",
+   "repo": "quickjs-ng/quickjs",
+   "src": "SRC-01067",
+   "commit": "a71d444be5f72cb6b3418aff4f05cffb8af3690f",
+   "last_commit": "2026-11-16T09:02:19+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": "The MIT License (MIT) Copyright (c) 2017-2026 Fabrice Bellard Copyright (c) 2017-2024 Charlie Gordon Copyright (c) 2023-2026 Ben Noordhuis Copyright (c) 2023-20"
+  },
+  {
+   "key": "chaquopy",
+   "repo": "chaquo/chaquopy",
+   "src": "SRC-01068",
+   "commit": "502ad46fe81532150b74fb6d299c4d85f5c61b03",
+   "last_commit": "2026-11-10T19:21:23+00:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": "Copyright (c) 2017-2025 Chaquo Ltd and contributors Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated"
+  },
+  {
+   "key": "nanohttpd",
+   "repo": "NanoHttpd/nanohttpd",
+   "src": "SRC-01069",
+   "commit": "efb2ebf85a2b06f7c508aba9eaad5377e3a01e81",
+   "last_commit": "2019-07-03T19:16:33+01:00",
+   "licence_file": "LICENSE.md",
+   "licence_head": "Copyright (c) 2012-2013 by Paul S. Hawke, 2001,2005-2013 by Jarno Elonen, 2010 by Konstantinos Togias All rights reserved. Redistribution and use in source and"
+  },
+  {
+   "key": "mockwebserver",
+   "repo": "square/okhttp",
+   "src": "SRC-01070",
+   "commit": "080d51b4def074c863afa672a56950d965887c92",
+   "last_commit": "2026-11-18T20:10:25-05:00",
+   "licence_file": "LICENSE.txt",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "jhdf",
+   "repo": "jamesmudd/jhdf",
+   "src": "SRC-01071",
+   "commit": "ef65019fc6f6fe14c147394e04e10b614e196267",
+   "last_commit": "2026-11-16T21:04:11+00:00",
+   "licence_file": "LICENSE",
+   "licence_head": "MIT License Copyright (c) 2018-2023 James Mudd Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated docu"
+  },
+  {
+   "key": "netcdf-java",
+   "repo": "Unidata/netcdf-java",
+   "src": "SRC-01072",
+   "commit": "880a3ced7f0ace05670ca1b6c99f4533b6f04d3e",
+   "last_commit": "2026-11-13T08:59:23-07:00",
+   "licence_file": "LICENSE",
+   "licence_head": "BSD 3-Clause License Copyright (c) 1998-2025, University Corporation for Atmospheric Research/Unidata All rights reserved. Redistribution and use in source and"
+  },
+  {
+   "key": "nom-tam-fits",
+   "repo": "nom-tam-fits/nom-tam-fits",
+   "src": "SRC-01073",
+   "commit": "6101b34d52440b8a32bfbb23f97e66cf646371de",
+   "last_commit": "2026-11-17T10:30:21+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software"
+  },
+  {
+   "key": "webrtc-android",
+   "repo": "GetStream/webrtc-android",
+   "src": "SRC-01074",
+   "commit": "71c975da4a5261964b605eb86a2df5d4f8551466",
+   "last_commit": "2026-11-17T10:47:58+01:00",
+   "licence_file": "LICENSE",
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+  },
+  {
+   "key": "icu4j",
+   "repo": "unicode-org/icu",
+   "src": "SRC-01075",
+   "commit": "dd2fbe1822d2ed0dafcd2c659c5e923e854c834d",
+   "last_commit": "2026-11-18T13:50:15-08:00",
+   "licence_file": "LICENSE",
+   "licence_head": "UNICODE LICENSE V3 COPYRIGHT AND PERMISSION NOTICE Copyright \u00a9 1991-2026 Unicode, Inc. NOTICE TO USER: Carefully read the following legal agreement. BY DOWNLOA"
+  }
+ ],
+ "written": {
+  "MASTER_FORMAT_REGISTRY.csv": 435,
+  "MASTER_EXTENSION_REGISTRY.csv": 1958,
+  "MASTER_MIME_TYPE_REGISTRY.csv": 3327,
+  "MASTER_FILE_SIGNATURE_REGISTRY.csv": 1287,
+  "MASTER_MEDIA_CONTAINER_REGISTRY.csv": 30,
+  "MASTER_VIDEO_CODEC_REGISTRY.csv": 71,
+  "MASTER_AUDIO_CODEC_REGISTRY.csv": 56,
+  "MASTER_PROTOCOL_REGISTRY.csv": 100,
+  "MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv": 38,
+  "MASTER_MANIFEST_REGISTRY.csv": 28,
+  "MASTER_MEDIA_SEGMENT_REGISTRY.csv": 38,
+  "MASTER_BROWSER_RESOURCE_REGISTRY.csv": 31,
+  "MASTER_ENCRYPTION_REGISTRY.csv": 25,
+  "MASTER_DRM_REGISTRY.csv": 33,
+  "MASTER_ARCHIVE_REGISTRY.csv": 38,
+  "MASTER_SPECIALIZED_FORMAT_REGISTRY.csv": 23,
+  "MASTER_ADAPTER_REGISTRY.csv": 50,
+  "SOURCE_REGISTRY_staging_D105.csv": 68
+ }
+}

@@ -22,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -89,7 +90,7 @@ private fun SpikesRoot() {
 @Composable
 private fun SpikeList(onOpen: (Spike) -> Unit) {
     val context = LocalContext.current
-    var url by remember { mutableStateOf(SpikeSettings.testUrl(context)) }
+    val urls = remember { mutableStateListOf(*Array(SpikeSettings.TEST_URL_SLOTS) { SpikeSettings.testUrlSlot(context, it) }) }
     Text("PowerFast — قياسات الأجهزة (R0)", style = MaterialTheme.typography.headlineSmall)
     Text("PowerFast device spikes · core ${PowerFastCore.VERSION}", style = MaterialTheme.typography.bodySmall)
     val d = DeviceInfo.map()
@@ -98,9 +99,12 @@ private fun SpikeList(onOpen: (Spike) -> Unit) {
         "يعمل على أي هاتف أندرويد 8 فأحدث، من أي شركة. يُسجَّل نوع الجهاز وإصدار أندرويد مع كل نتيجة. / Works on any Android 8+ phone from any manufacturer; the device and Android version are recorded with every result (D-099).",
         style = MaterialTheme.typography.bodySmall,
     )
-    Field("رابط الاختبار (https) / Test URL for S6, S7, S16", url) {
-        url = it
-        SpikeSettings.setTestUrl(context, it)
+    Text("روابط الاختبار (https) لـ S6 و S7 و S16 — يُجرَّب التالي عند تكرار الفشل / Test URLs for S6, S7, S16 — the next is used after repeated failures", style = MaterialTheme.typography.labelLarge)
+    for (i in 0 until SpikeSettings.TEST_URL_SLOTS) {
+        Field("Test URL ${i + 1}", urls[i]) {
+            urls[i] = it
+            SpikeSettings.setTestUrlSlot(context, i, it)
+        }
     }
     SpikeCatalog.all.forEach { s ->
         Card(Modifier.fillMaxWidth().clickable { onOpen(s) }) {

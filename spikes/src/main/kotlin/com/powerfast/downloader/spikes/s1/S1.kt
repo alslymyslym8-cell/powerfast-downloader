@@ -6,15 +6,20 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.powerfast.downloader.spikes.CheckRow
@@ -44,7 +49,12 @@ object S1 {
         backends += "direct-internal (filesDir)" to { Targets.file("direct-internal", File(c.filesDir, "s1/s1.bin")) }
         backends += "direct-app-external (FUSE)" to { c.getExternalFilesDir(null)?.let { Targets.file("app-external", File(it, "s1/s1.bin")) } }
         if (includeMediaStore) backends += "MediaStore Downloads" to { Targets.mediaStore(c, "s1-${System.nanoTime()}.bin") }
-        if (tree != null) backends += "SAF tree [$medium]" to { Targets.safCreate(c, tree, "s1-${System.nanoTime()}.bin")?.first }
+        // SAF rows run only after the folder was chosen with the «اختر مجلداً / Choose folder» button on this screen.
+        if (tree != null) {
+            backends += "SAF tree [$medium]" to { Targets.safCreate(c, tree, "s1-${System.nanoTime()}.bin")?.first }
+        } else {
+            console.log("SAF: not chosen — press «اختر مجلداً / Choose folder» before Run to measure SAF. SAF rows skipped.")
+        }
         for ((name, open) in backends) {
             for (writers in WRITERS) {
                 val row = linkedMapOf<String, Any?>("backend" to name, "medium" to medium, "writers" to writers, "sizeBytes" to size)
@@ -72,6 +82,7 @@ object S1 {
             }
         }
         val summary = linkedMapOf<String, Any?>("sizeMiB" to sizeMiB, "medium" to medium, "chunkBytes" to CHUNK)
+        summary["saf"] = if (tree == null) "SAF: not chosen" else "SAF: chosen ($tree)"
         for (w in WRITERS) {
             val direct = rows.firstOrNull { it["backend"] == "direct-internal (filesDir)" && it["writers"] == w }?.get("MBps")?.toString()?.toDoubleOrNull()
             val saf = rows.firstOrNull { (it["backend"] as String).startsWith("SAF") && it["writers"] == w }?.get("MBps")?.toString()?.toDoubleOrNull()
@@ -134,7 +145,9 @@ fun S1Screen() {
     val console = remember { SpikeConsole.of("S1") }
     var size by remember { mutableStateOf(2048L) }
     var medium by remember { mutableStateOf(SpikeSettings.get(context, "s1Medium", "internal")) }
-    var tree by remember { mutableStateOf(SpikeSettings.get(context, "s1Tree").takeIf { it.isNotEmpty() }?.let(Uri::parse)) }
+    // Not restored from an earlier session: the folder must be chosen on this screen before the SAF rows run.
+    var tree by remember { mutableStateOf<Uri?>(null) }
+    val lastTree = remember { SpikeSettings.get(context, "s1Tree") }
     var mediaStore by remember { mutableStateOf(true) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
@@ -149,10 +162,25 @@ fun S1Screen() {
         medium = it
         SpikeSettings.put(context, "s1Medium", it)
     }
-    Text("SAF folder: ${tree ?: "none"}")
     CheckRow("Include MediaStore Downloads", mediaStore) { mediaStore = it }
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("الخطوة 1 / Step 1 — SAF folder", style = MaterialTheme.typography.labelLarge)
+            Button(enabled = !console.running.value, onClick = { picker.launch(lastTree.takeIf { it.isNotEmpty() }?.let(Uri::parse)) }) {
+                Text("اختر مجلداً / Choose folder")
+            }
+            if (tree == null) {
+                Text(
+                    "لم يُختر مجلد: ستُتخطّى صفوف SAF ويُسجَّل «SAF: not chosen».\nNo folder chosen: the SAF rows are skipped and the result records 'SAF: not chosen'.",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            } else {
+                Text("SAF folder: $tree", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { picker.launch(null) }) { Text("اختيار مجلد SAF") }
         Button(enabled = !console.running.value, onClick = {
             console.launch("s1") { S1.run(context, size, medium, tree, mediaStore, console) }
         }) { Text(if (console.running.value) "يعمل…" else "تشغيل / Run") }

@@ -30,6 +30,7 @@ import com.powerfast.downloader.spikes.common.LocalContentServer
 import com.powerfast.downloader.spikes.common.LocalSocks5Server
 import com.powerfast.downloader.spikes.common.ResultWriter
 import com.powerfast.downloader.spikes.common.SpikeSettings
+import com.powerfast.downloader.spikes.common.TransferLoop
 import okhttp3.Call
 import okhttp3.Connection
 import okhttp3.EventListener
@@ -60,10 +61,41 @@ class ConnectionCounter : EventListener() {
 object S16 {
     private val rows = ArrayList<Map<String, Any?>>()
 
+    @Volatile private var urlUsed: String? = null
+
+    /**
+     * The first test URL that answers a 1-byte ranged GET with 2xx, trying each up to
+     * [TransferLoop.FAILURES_BEFORE_FALLBACK] times with the transfer loop's back-off, then the next.
+     */
+    private fun pickUrl(c: Context, console: SpikeConsole): String? {
+        val urls = SpikeSettings.testUrls(c).filter { it.startsWith("https://") }
+        if (urls.isEmpty()) { console.log("Set an https test URL on the first screen."); return null }
+        val t = OkHttpTransport(OkHttpClient(), readTimeoutMs = 30_000)
+        val rnd = java.util.Random()
+        urls.forEachIndexed { i, url ->
+            for (attempt in 1..TransferLoop.FAILURES_BEFORE_FALLBACK) {
+                try {
+                    t.newCall(TransportRequest(url, 0, 0)).execute().use { r ->
+                        console.log("url#${i + 1} ${TransferLoop.hostOf(url)} attempt $attempt: protocol=${r.protocol} code=${r.code} Server=${r.header("Server") ?: "-"} Content-Length=${r.header("Content-Length") ?: "-"}")
+                        if (r.code in 200..299) {
+                            urlUsed = url
+                            return url
+                        }
+                    }
+                } catch (e: Exception) {
+                    console.log("url#${i + 1} ${TransferLoop.hostOf(url)} attempt $attempt: ${e.javaClass.name}: ${e.message}")
+                }
+                if (attempt < TransferLoop.FAILURES_BEFORE_FALLBACK) Thread.sleep(TransferLoop.backoffMs(attempt, rnd))
+            }
+            console.log("url#${i + 1} failed ${TransferLoop.FAILURES_BEFORE_FALLBACK} times; trying the next")
+        }
+        console.log("No test URL answered.")
+        return null
+    }
+
     /** Part 1: N parallel ranged segments with three connection modes toward the test URL. */
     fun part1(c: Context, n: Int, segMiB: Long, console: SpikeConsole) {
-        val url = SpikeSettings.testUrl(c)
-        if (!url.startsWith("https://")) { console.log("Set an https test URL on the first screen."); return }
+        val url = pickUrl(c, console) ?: return
         for (mode in listOf(ConnectionMode.SHARED_MULTIPLEXED, ConnectionMode.HTTP11_SHARED_POOL, ConnectionMode.POOL_PER_SEGMENT)) {
             val counter = ConnectionCounter()
             val base = OkHttpClient.Builder().eventListener(counter).build()
@@ -92,7 +124,7 @@ object S16 {
             threads.forEach { it.join() }
             val secs = (System.nanoTime() - start) / 1e9
             val row = linkedMapOf<String, Any?>(
-                "part" to 1, "mode" to mode.name, "segments" to n, "segmentBytes" to seg, "httpCodes" to codes.sorted().joinToString(),
+                "part" to 1, "url" to url, "mode" to mode.name, "segments" to n, "segmentBytes" to seg, "httpCodes" to codes.sorted().joinToString(),
                 "tcpConnects" to counter.connects.get(), "distinctConnections" to counter.connections.size,
                 "protocols" to counter.protocols.joinToString(), "MBps" to "%.1f".format(bytes.get() / 1e6 / secs),
                 "connectionsEqualN" to (counter.connects.get() == n),
@@ -134,8 +166,8 @@ object S16 {
                 rows += linkedMapOf("part" to 2, "test" to "socks5-wrong-password", "refused" to refused, "directOriginConnections" to (origin.connections.get() - before), "proxyAuthFail" to socks.authFail.get())
                 console.log("Wrong password refused=$refused, direct connections=${origin.connections.get() - before}")
 
-                val url = SpikeSettings.testUrl(c)
-                if (url.startsWith("https://")) {
+                val url = urlUsed ?: pickUrl(c, console)
+                if (url != null) {
                     val before2 = socks.upstream.get()
                     val code = try {
                         OkHttpTransport(OkHttpClient(), ProxyRoute.Socks5("127.0.0.1", socks.port, "pf-user", "pf-pass"))
@@ -143,7 +175,7 @@ object S16 {
                     } catch (e: Exception) {
                         -1
                     }
-                    rows += linkedMapOf("part" to 2, "test" to "socks5-internet", "httpCode" to code, "proxyUpstreamForThisCall" to (socks.upstream.get() - before2), "destinations" to socks.destinations.joinToString())
+                    rows += linkedMapOf("part" to 2, "test" to "socks5-internet", "url" to url, "httpCode" to code, "proxyUpstreamForThisCall" to (socks.upstream.get() - before2), "destinations" to socks.destinations.joinToString())
                     console.log("Internet URL via in-app SOCKS5: HTTP $code")
                 }
             }
@@ -156,6 +188,8 @@ object S16 {
             "note" to "Connection counts are client side (OkHttp EventListener). Attach the PCAPdroid capture as the packet-level proof.",
             "protocolOfTestUrl" to rows.firstOrNull { it["mode"] == ConnectionMode.SHARED_MULTIPLEXED.name }?.get("protocols"),
             "h2Expected" to Protocol.HTTP_2.toString(),
+            "testUrls" to SpikeSettings.testUrls(c).joinToString(" | "),
+            "testUrlUsed" to (urlUsed ?: "none answered / not run"),
         )
         val files = ResultWriter.write(c, "S16", summary, rows.toList())
         console.setFiles(files)
@@ -170,7 +204,7 @@ fun S16Screen() {
     var n by remember { mutableStateOf("4") }
     var seg by remember { mutableStateOf("8") }
     SpikeHeader(SpikeCatalog.S16)
-    Text("Test URL: ${SpikeSettings.testUrl(context).ifBlank { "NOT SET — set it on the first screen" }}")
+    Text("Test URLs (in order, next after repeated failures): ${SpikeSettings.testUrls(context).joinToString(" · ").ifBlank { "NOT SET — set them on the first screen" }}")
     Field("Segments N", n) { n = it }
     Field("MiB per segment (file must be at least N × this)", seg) { seg = it }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

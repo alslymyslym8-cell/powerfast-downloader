@@ -42,7 +42,7 @@ object S6 {
     @RequiresApi(34)
     fun schedule(c: Context, targetBytes: Long, persisted: Boolean, reset: Boolean): String {
         SpikeSettings.putLong(c, "s6Target", targetBytes)
-        if (reset) TransferLoop(c, "s6", SpikeSettings.testUrl(c), targetBytes) {}.reset()
+        if (reset) TransferLoop(c, "s6", SpikeSettings.testUrls(c), targetBytes) {}.reset()
         val job = JobInfo.Builder(JOB_ID, ComponentName(c, S6UidtJobService::class.java))
             .setUserInitiated(true)
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
@@ -57,12 +57,14 @@ object S6 {
 
     fun summarize(c: Context, console: SpikeConsole) {
         val lines = EventLog(c, LOG).lines()
-        val loop = TransferLoop(c, "s6", SpikeSettings.testUrl(c), target(c)) {}
+        val loop = TransferLoop(c, "s6", SpikeSettings.testUrls(c), target(c)) {}
         val starts = lines.count { it.contains("onStartJob") }
         val stops = lines.filter { it.contains("onStopJob") }
         val summary = linkedMapOf<String, Any?>(
             "targetBytes" to target(c),
             "bytesTransferred" to loop.total,
+            "testUrls" to SpikeSettings.testUrls(c).joinToString(" | "),
+            "urlInUse" to loop.currentUrl,
             "completed" to lines.any { it.contains("TARGET REACHED") },
             "jobStarts" to starts,
             "jobStops" to stops.size,
@@ -86,7 +88,7 @@ class S6UidtJobService : JobService() {
         val log = EventLog(this, S6.LOG)
         val pm = getSystemService(PowerManager::class.java)
         log.log("onStartJob network=${if (Build.VERSION.SDK_INT >= 28) params.network else null} interactive=${pm.isInteractive} idle=${pm.isDeviceIdleMode}")
-        if (com.powerfast.downloader.spikes.common.SpikeSettings.testUrl(this).isBlank()) {
+        if (com.powerfast.downloader.spikes.common.SpikeSettings.testUrls(this).isEmpty()) {
             log.log("No test URL set: job ends without work") // IR-10 #21: never hold a job with nothing to do
             return false
         }
@@ -94,7 +96,7 @@ class S6UidtJobService : JobService() {
             setNotification(params, 6, Notifications.build(this, "S6 UIDT", "Downloading test data"), JOB_END_NOTIFICATION_POLICY_DETACH)
         }
         val target = S6.target(this)
-        val l = TransferLoop(this, "s6", com.powerfast.downloader.spikes.common.SpikeSettings.testUrl(this), target) { log.log(it) }
+        val l = TransferLoop(this, "s6", com.powerfast.downloader.spikes.common.SpikeSettings.testUrls(this), target) { log.log(it) }
         loop = l
         Thread({
             val done = l.runLoop { t ->
@@ -137,7 +139,7 @@ fun S6Screen() {
     if (Build.VERSION.SDK_INT < 34) {
         Text("UIDT jobs need Android 14 or later; this device runs SDK ${Build.VERSION.SDK_INT}. Record it as not applicable.")
     }
-    Text("Test URL: ${SpikeSettings.testUrl(context).ifBlank { "NOT SET — set it on the first screen" }}")
+    Text("Test URLs (in order, next after repeated failures): ${SpikeSettings.testUrls(context).joinToString(" · ").ifBlank { "NOT SET — set them on the first screen" }}")
     Field("Target in GB", gb) { gb = it }
     CheckRow("Persisted (survives reboot)", persisted) { persisted = it }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

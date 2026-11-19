@@ -68,6 +68,9 @@ object S7 {
         val fgsStartFailures = lines.count { it.contains("startForeground FAILED") || it.contains("startForegroundService refused") }
         val summary = linkedMapOf<String, Any?>(
             "fgsStarts" to lines.count { it.contains("startForeground ok") },
+            "testUrls" to SpikeSettings.testUrls(c).joinToString(" | "),
+            "transferAttemptsFailed" to lines.count { it.contains("; retry in ") || it.contains("; switching to url#") },
+            "urlSwitches" to lines.count { it.contains("; switching to url#") },
             "timeoutsSeen" to timeouts.size,
             "crashesOrAnrsInExitInfo" to crashes.size,
             "fgsStartFailures" to fgsStartFailures,
@@ -111,7 +114,7 @@ class S7FgsService : Service() {
         if (running) return START_NOT_STICKY
         running = true
         startedElapsed = SystemClock.elapsedRealtime()
-        val l = TransferLoop(this, "s7", SpikeSettings.testUrl(this), Long.MAX_VALUE) { log.log(it) }
+        val l = TransferLoop(this, "s7", com.powerfast.downloader.spikes.common.SpikeSettings.testUrls(this), Long.MAX_VALUE) { log.log(it) }
         l.reset()
         loop = l
         Thread({ l.runLoop() }, "s7-transfer").start()
@@ -156,7 +159,7 @@ fun S7Screen() {
     val context = LocalContext.current
     val console = remember { SpikeConsole.of("S7") }
     SpikeHeader(SpikeCatalog.S7)
-    Text("Test URL: ${SpikeSettings.testUrl(context).ifBlank { "NOT SET — set it on the first screen" }}")
+    Text("Test URLs (in order, next after repeated failures): ${SpikeSettings.testUrls(context).joinToString(" · ").ifBlank { "NOT SET — set them on the first screen" }}")
     if (Build.VERSION.SDK_INT < 35) Text("The 6-hour dataSync limit exists from Android 15; this device runs SDK ${Build.VERSION.SDK_INT}. The Doze part still applies.")
     Text("adb (optional, needs a PC):", style = MaterialTheme.typography.labelLarge)
     S7.adbCommands.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }

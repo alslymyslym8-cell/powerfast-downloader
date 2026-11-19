@@ -11,8 +11,6 @@ import com.powerfast.core.transport.TransportCall
 import com.powerfast.core.transport.TransportRequest
 import java.io.IOException
 import java.nio.ByteBuffer
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -26,8 +24,11 @@ data class DownloadConfig(
     val bufferSize: Int = 64 * 1024,
     /** ADR-004 decision 3: about every 2 s. */
     val checkpointIntervalMs: Long = 2_000,
-    /** S2 device result: also checkpoint after this many bytes received, whichever comes first (16 MiB). */
-    val checkpointBytes: Long = 16L shl 20,
+    /**
+     * Also checkpoint after this many bytes were written since the last checkpoint, whichever comes first
+     * ([CheckpointTrigger]). 0 or less = time only. Default 16 MiB (S2 finding on the first device run).
+     */
+    val checkpointEveryBytes: Long = 16L shl 20,
     val speedFloorBytesPerSec: Long = 1_024,
     val speedFloorWindowMs: Long = 10_000,
     /** Failed attempts in a row without real progress, per segment (and for the probe) before the task fails. */
@@ -74,21 +75,54 @@ data class DownloadResult(
     val stallsDetected: Long,
     val segmentsAtEnd: Int,
     val message: String? = null,
+    /** Per checkpoint: time in fdatasync + journal commit only (the tail-CRC read-back excluded), µs. */
+    val checkpointSyncCommitMicros: List<Long> = emptyList(),
+    /** Periodic checkpoints by cause (the start and final checkpoints are in neither). */
+    val checkpointsByTime: Int = 0,
+    val checkpointsByBytes: Int = 0,
 ) {
-    fun checkpointP95Micros(): Long {
-        if (checkpointLatenciesMicros.isEmpty()) return 0
-        val s = checkpointLatenciesMicros.sorted()
+    /** Fraction of wall time spent in whole checkpoints, tail-CRC read-back included. */
+    fun checkpointCostFractionInclCrc(): Double =
+        if (elapsedMs <= 0) 0.0 else checkpointLatenciesMicros.sum() / 1000.0 / elapsedMs
+
+    /** S2 measure: time in fdatasync + journal commit ÷ wall time (device pass: ≤ 5 %). */
+    fun checkpointCostFraction(): Double =
+        if (elapsedMs <= 0) 0.0 else checkpointSyncCommitMicros.sum() / 1000.0 / elapsedMs
+
+    /** p95 of fdatasync + journal commit, µs. */
+    fun checkpointP95Micros(): Long = p95(checkpointSyncCommitMicros)
+
+    /** p95 of the whole checkpoint (incl. the tail-CRC read-back), µs. */
+    fun checkpointP95MicrosInclCrc(): Long = p95(checkpointLatenciesMicros)
+
+    private fun p95(v: List<Long>): Long {
+        if (v.isEmpty()) return 0
+        val s = v.sorted()
         return s[((s.size - 1) * 95) / 100]
     }
+}
 
-    /** Fraction of wall time spent in checkpoints (S2 device pass: ≤ 5 %). */
-    fun checkpointCostFraction(): Double =
-        if (elapsedMs <= 0) 0.0 else checkpointLatenciesMicros.sum() / 1000.0 / elapsedMs
+/** Why a checkpoint ran: the first one at task start, a periodic one (time or bytes), or the final one. */
+enum class CheckpointCause { START, TIME, BYTES, FINAL }
+
+/** Timing of one checkpoint, µs. [syncMicros] + [commitMicros] is the S2 checkpoint cost. */
+data class CheckpointTiming(
+    val seq: Long,
+    val cause: CheckpointCause,
+    val syncMicros: Long,
+    val tailCrcMicros: Long,
+    val commitMicros: Long,
+    val totalMicros: Long,
+    val committedBytes: Long,
+) {
+    val syncCommitMicros: Long get() = syncMicros + commitMicros
 }
 
 interface DownloadListener {
     fun onProgress(committedOrWritten: Long, total: Long) {}
     fun onCheckpoint(seq: Long, latencyMicros: Long) {}
+    /** Called after [onCheckpoint] with the split of the same checkpoint. */
+    fun onCheckpointTiming(timing: CheckpointTiming) {}
     fun onEvent(message: String) {}
 }
 
@@ -118,6 +152,10 @@ class SegmentedDownloader(
     private val bytesReceived = AtomicLong()
     private val retries = AtomicLong()
     private val latencies = java.util.Collections.synchronizedList(ArrayList<Long>())
+    private val syncCommitLatencies = java.util.Collections.synchronizedList(ArrayList<Long>())
+    private val byTime = AtomicInteger()
+    private val byBytes = AtomicInteger()
+    private val trigger = CheckpointTrigger(config.checkpointIntervalMs.coerceAtLeast(1), config.checkpointEveryBytes)
     private val failure = AtomicReference<Pair<FailReason, String>?>(null)
     private var seq = 0L
     private var totalSize = -1L
@@ -192,26 +230,20 @@ class SegmentedDownloader(
             }
             rangeMode = computeRangeMode()
             if (config.presize) storage.presize(totalSize)
-            checkpoint(complete = false) // ADR-004 rule 9: the first journal write at task start
+            checkpoint(complete = false, CheckpointCause.START) // ADR-004 rule 9: the first journal write at task start
         }
 
         val watchdog = SpeedFloorWatchdog(config.speedFloorBytesPerSec, config.speedFloorWindowMs).start()
-        // Stopped through a latch and joined before the final commit (IR-10 #5). Never interrupted: it syncs the
-        // shared file channel, and an interrupt during FileChannel I/O would close the channel (SR-1).
-        val stopCheckpoints = CountDownLatch(1)
+        // Every N ms OR every M bytes, whichever first (CheckpointTrigger). Stopped through the trigger and joined
+        // before the final commit (IR-10 #5). Never interrupted: it syncs the shared file channel, and an interrupt
+        // during FileChannel I/O would close the channel (SR-1).
+        trigger.restart()
         val checkpointer = Thread({
-            try {
-                val trigger = CheckpointTrigger(config.checkpointIntervalMs, config.checkpointBytes)
-                trigger.reset(nowMs(), bytesReceived.get())
-                val poll = config.checkpointIntervalMs.coerceIn(1, CHECKPOINT_POLL_MS)
-                while (!stopCheckpoints.await(poll, TimeUnit.MILLISECONDS)) {
-                    if (!trigger.due(nowMs(), bytesReceived.get())) continue
-                    runCatching { checkpoint(complete = false) }
-                        .onFailure { failure.compareAndSet(null, FailReason.STORAGE_ERROR to "checkpoint: ${it.message}"); pause() }
-                    trigger.reset(nowMs(), bytesReceived.get())
-                }
-            } catch (_: InterruptedException) {
-                // nobody interrupts this thread; end quietly if something does
+            while (true) {
+                val reason = trigger.awaitDue() ?: break
+                val cause = if (reason == CheckpointTrigger.Reason.BYTES) CheckpointCause.BYTES else CheckpointCause.TIME
+                runCatching { checkpoint(complete = false, cause) }
+                    .onFailure { failure.compareAndSet(null, FailReason.STORAGE_ERROR to "checkpoint: ${it.message}"); pause() }
             }
         }, "pf-checkpoint-$taskId").apply { isDaemon = true }
         checkpointer.start()
@@ -222,14 +254,14 @@ class SegmentedDownloader(
         }
         workers.forEach { it.start() }
         workers.forEach { it.join() }
-        stopCheckpoints.countDown()
+        trigger.stop()
         checkpointer.join()
         watchdog.stop()
 
         val allDone = synchronized(segLock) { segments.all { it.done } }
         val fail = failure.get()
         return try {
-            checkpoint(complete = allDone && fail == null)
+            checkpoint(complete = allDone && fail == null, CheckpointCause.FINAL)
             when {
                 fail != null -> result(DownloadStatus.FAILED, fail.first, t0, totalSize, resumedFrom, fail.second, watchdog)
                 allDone -> result(DownloadStatus.COMPLETE, FailReason.NONE, t0, totalSize, resumedFrom, null, watchdog)
@@ -261,25 +293,43 @@ class SegmentedDownloader(
         stallsDetected = watchdog?.stallsDetected?.get() ?: 0,
         segmentsAtEnd = synchronized(segLock) { segments.size },
         message = msg,
+        checkpointSyncCommitMicros = synchronized(syncCommitLatencies) { syncCommitLatencies.toList() },
+        checkpointsByTime = byTime.get(),
+        checkpointsByBytes = byBytes.get(),
     )
 
     /**
      * write → fdatasync → journal. The offsets are copied BEFORE the sync, so every committed offset
      * covers only bytes whose write call had returned before the sync started.
      */
-    private fun checkpoint(complete: Boolean) {
+    private fun checkpoint(complete: Boolean, cause: CheckpointCause) {
         synchronized(checkpointLock) {
             val copied = synchronized(segLock) { segments.map { it.toRecord() } }
             val started = System.nanoTime()
             storage.sync()
+            val synced = System.nanoTime()
             // The CRC covers only bytes below the copied offsets, which were written before the sync began.
             val records = if (rangeMode) copied.map { withTailCrc(it) } else copied
+            val crcDone = System.nanoTime()
             seq += 1
             journal.commit(JournalState(taskId, url, totalSize, validator, records, complete, seq))
-            val micros = (System.nanoTime() - started) / 1_000
+            val ended = System.nanoTime()
+            val micros = (ended - started) / 1_000
+            val syncMicros = (synced - started) / 1_000
+            val commitMicros = (ended - crcDone) / 1_000
             latencies += micros
+            syncCommitLatencies += syncMicros + commitMicros
+            when (cause) {
+                CheckpointCause.TIME -> byTime.incrementAndGet()
+                CheckpointCause.BYTES -> byBytes.incrementAndGet()
+                else -> Unit
+            }
+            val committedBytes = records.sumOf { it.committed - it.start }
             listener.onCheckpoint(seq, micros)
-            listener.onProgress(records.sumOf { it.committed - it.start }, totalSize)
+            listener.onCheckpointTiming(
+                CheckpointTiming(seq, cause, syncMicros, (crcDone - synced) / 1_000, commitMicros, micros, committedBytes),
+            )
+            listener.onProgress(committedBytes, totalSize)
         }
     }
 
@@ -495,6 +545,7 @@ class SegmentedDownloader(
                         seg.offset = minOf(seg.offset + n, seg.end)
                         watch.bytes.addAndGet(n.toLong())
                         bytesReceived.addAndGet(n.toLong())
+                        trigger.onBytesWritten(n.toLong())
                     }
                     if (!paused && !seg.done && seg.offset >= responseEnd) {
                         listener.onEvent("segment ${seg.index}: short 206 ended at ${seg.offset}; requesting the rest")
@@ -521,9 +572,6 @@ class SegmentedDownloader(
 
     private companion object {
         val RETRYABLE_CODES = setOf(408, 429, 500, 502, 503, 504)
-        const val CHECKPOINT_POLL_MS = 100L
-
-        fun nowMs(): Long = System.nanoTime() / 1_000_000
     }
 
     private fun sleepQuietly(ms: Long) {

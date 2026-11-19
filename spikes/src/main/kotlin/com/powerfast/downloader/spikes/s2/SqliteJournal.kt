@@ -93,4 +93,7 @@ class SqliteJournal(context: Context, private val taskId: String) : Journal {
     override fun clear() {
         db.delete("journal", "task = ?", arrayOf(taskId))
     }
+
+    /** Closes the database (the S2 controller reads the journal between runs, then lets the worker open it). */
+    fun close() = helper.close()
 }

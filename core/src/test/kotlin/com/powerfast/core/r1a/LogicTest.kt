@@ -73,13 +73,21 @@ class LogicTest {
 
     @Test
     fun checkpointEveryTwoSecondsOrSixteenMiB() {
-        val t = CheckpointTrigger(2_000, 16L shl 20)
-        t.reset(0, 0)
-        assertFalse(t.due(1_999, (16L shl 20) - 1))
-        assertTrue(t.due(2_000, 0))
-        assertTrue(t.due(10, 16L shl 20))
-        t.reset(10, 16L shl 20)
-        assertFalse(t.due(20, (16L shl 20) + 5))
+        // The R1a values used by :downloads (TaskRunner) on main's single CheckpointTrigger.
+        var now = 0L
+        val ms = 1_000_000L
+        val t = CheckpointTrigger(2_000, 16L shl 20) { now }
+        t.restart(0)
+        t.onBytesWritten((16L shl 20) - 1)
+        now = 1_999 * ms
+        assertNull(t.dueReason(now))
+        now = 2_000 * ms
+        assertEquals(CheckpointTrigger.Reason.TIME, t.dueReason(now))
+        t.restart(now)
+        t.onBytesWritten(16L shl 20)
+        assertEquals(CheckpointTrigger.Reason.BYTES, t.dueReason(now + 10 * ms))
+        t.restart(now + 10 * ms)
+        assertNull(t.dueReason(now + 20 * ms))
     }
 
     @Test

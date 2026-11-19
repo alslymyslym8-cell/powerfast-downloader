@@ -7,6 +7,7 @@ import com.powerfast.core.engine.PortalWait
 import com.powerfast.core.engine.QueueSelector
 import com.powerfast.core.engine.SpaceRule
 import com.powerfast.core.util.UrlKey
+import com.powerfast.downloads.storage.StagingStorage
 import com.powerfast.downloads.DownloadsRuntime
 import com.powerfast.downloads.Mapping
 import com.powerfast.downloads.db.TaskEntity
@@ -91,7 +92,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
 
         // 1b. Tasks paused for low space resume when space returns (API §2.2).
         for (t in lowSpacePaused) {
-            val remaining = t.totalBytes?.let { it - t.doneBytes }
+            val remaining = StagingStorage.remaining(rt.publisher.tempFile(t.publicId), t.totalBytes, t.doneBytes)
             if (SpaceRule.canResume(free, threshold, remaining)) {
                 rt.mutate(t.id, { it.state == DownloadState.PAUSED.name && it.waitReason == WaitReason.LOW_SPACE.name }) {
                     it.copy(state = DownloadState.QUEUED.name, waitReason = null, errorDetail = null)
@@ -146,7 +147,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 }
                 continue
             }
-            val remaining = t.totalBytes?.let { it - t.doneBytes }
+            val remaining = StagingStorage.remaining(rt.publisher.tempFile(t.publicId), t.totalBytes, t.doneBytes)
             if (!t.dataComplete && SpaceRule.shouldPause(free, threshold, remaining)) {
                 rt.mutate(t.id, { it.state == t.state }) {
                     it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = "free space ${free shr 20} MiB is below the limit")

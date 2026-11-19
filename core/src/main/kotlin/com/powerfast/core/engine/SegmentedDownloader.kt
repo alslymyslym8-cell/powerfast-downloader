@@ -193,9 +193,6 @@ class SegmentedDownloader(
         var resumedFrom = 0L
         val existing = journal.load()
         if (existing != null && existing.url == url && existing.taskId == taskId) {
-            if (existing.complete) {
-                return result(DownloadStatus.COMPLETE, FailReason.NONE, t0, existing.totalSize, existing.totalSize, null)
-            }
             totalSize = existing.totalSize
             validator = existing.validator
             seq = existing.seq
@@ -204,10 +201,17 @@ class SegmentedDownloader(
                 nextIndex.set(segments.size)
             }
             rangeMode = computeRangeMode()
+            val length = storage.length()
+            if (length > totalSize) {
+                return result(DownloadStatus.FAILED, FailReason.STORAGE_ERROR, t0, totalSize, 0, "staging file exceeds journal length")
+            }
+            if (existing.complete && !rangeMode && length == totalSize) {
+                return result(DownloadStatus.COMPLETE, FailReason.NONE, t0, totalSize, totalSize, null)
+            }
             if (!rangeMode) {
                 listener.onEvent("no ranges or no strong validator: restarting the single stream from zero")
                 synchronized(segLock) { segments.forEach { it.offset = it.start } }
-            } else if (storage.length() < existing.segments.maxOf { it.committed }) {
+            } else if (length < existing.segments.maxOf { it.committed }) {
                 listener.onEvent("file shorter than journal; restarting from zero")
                 synchronized(segLock) { segments.forEach { it.offset = it.start } }
             } else {
@@ -215,6 +219,9 @@ class SegmentedDownloader(
                 if (ledgerOn) verifyLedger()
             }
             resumedFrom = synchronized(segLock) { segments.sumOf { it.offset - it.start } }
+            if (existing.complete && resumedFrom == totalSize) {
+                return result(DownloadStatus.COMPLETE, FailReason.NONE, t0, totalSize, totalSize, null)
+            }
             listener.onEvent("resume: $resumedFrom of $totalSize bytes committed")
         } else {
             // Finding IR-10 #9: continue the sequence of an old journal for this task so the new state wins in load().
@@ -244,7 +251,13 @@ class SegmentedDownloader(
             }
             rangeMode = computeRangeMode()
             if (ledgerOn) journal.clearBlocks()
-            if (config.presize) storage.presize(totalSize)
+            if (config.presize) {
+                try {
+                    storage.presize(totalSize)
+                } catch (e: IOException) {
+                    return result(DownloadStatus.FAILED, FailReason.STORAGE_ERROR, t0, totalSize, 0, e.message)
+                }
+            }
             checkpoint(complete = false, CheckpointCause.START) // ADR-004 rule 9: the first journal write at task start
         }
 

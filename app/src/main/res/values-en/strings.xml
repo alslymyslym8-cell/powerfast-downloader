@@ -282,7 +282,7 @@
     <string name="more_no_limit">No limit</string>
     <string name="more_host_rules">Connections per site</string>
     <string name="more_host_rules_note">One rule per line: example.com = 2</string>
-    <string name="more_host_rules_invalid">Write one rule per line: site = number from 1 to 16</string>
+    <string name="more_host_rules_invalid">Write one rule per line: site = number from 1 to 32</string>
     <string name="more_none">None</string>
     <string name="more_low_space">Pause when free space is below</string>
     <string name="more_low_space_note">Downloads pause and continue by themselves when space returns.</string>

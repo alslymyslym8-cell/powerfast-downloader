@@ -1,6 +1,7 @@
 package com.powerfast.downloader.ui.add
 
 import androidx.compose.foundation.clickable
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -311,9 +312,9 @@ private fun AdvancedOptions(vm: AddViewModel, onPickTime: () -> Unit) {
         SectionTitle(stringResource(R.string.add_connections, Fmt.num(vm.connections)))
         Slider(
             value = vm.connections.toFloat(),
-            onValueChange = { vm.connections = it.toInt().coerceIn(1, 16) },
-            valueRange = 1f..16f,
-            steps = 14,
+            onValueChange = { vm.connections = it.toInt().coerceIn(1, MAX_DOWNLOAD_CONNECTIONS) },
+            valueRange = 1f..MAX_DOWNLOAD_CONNECTIONS.toFloat(),
+            steps = MAX_DOWNLOAD_CONNECTIONS - 2,
             enabled = resumable,
         )
         Text(stringResource(R.string.add_connections_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
+      - name: Reserve disk for emulator userdata on the hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup
+          df -h /home/runner
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
         with:
@@ -44,6 +48,7 @@ jobs:
         with:
           api-level: 30
           arch: x86_64
+          disk-size: 2G
           disable-animations: true
           script: |
             mkdir -p r1a-evidence

@@ -1,0 +1,661 @@
+package com.powerfast.browser.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.powerfast.browser.BrowserDeps
+import com.powerfast.browser.R
+import com.powerfast.browser.adblock.AdBlocker
+import com.powerfast.browser.data.BookmarkEntity
+import com.powerfast.browser.data.BrowserDb
+import com.powerfast.browser.data.BrowserSettings
+import com.powerfast.browser.data.HistoryEntity
+import com.powerfast.browser.data.SitePermissionEntity
+import com.powerfast.browser.data.TabEntity
+import com.powerfast.browser.engine.DownloadInfo
+import com.powerfast.browser.engine.EngineTabListener
+import com.powerfast.browser.engine.EngineUnavailableException
+import com.powerfast.browser.engine.HitInfo
+import com.powerfast.browser.engine.TabConfig
+import com.powerfast.browser.engine.WebViewEngine
+import com.powerfast.browser.logic.AdBlockPolicy
+import com.powerfast.browser.logic.AddressInput
+import com.powerfast.browser.logic.AddressResult
+import com.powerfast.browser.logic.CapturedItem
+import com.powerfast.browser.logic.DetectionMethod
+import com.powerfast.browser.logic.DownloadCandidate
+import com.powerfast.browser.logic.DownloadHandOff
+import com.powerfast.browser.logic.FileNames
+import com.powerfast.browser.logic.ManifestInspector
+import com.powerfast.browser.logic.MediaClassifier
+import com.powerfast.browser.logic.MediaKind
+import com.powerfast.browser.logic.NetEntry
+import com.powerfast.browser.logic.PopupDecision
+import com.powerfast.browser.logic.PopupPolicy
+import com.powerfast.browser.logic.Protection
+import com.powerfast.browser.logic.Redact
+import com.powerfast.browser.logic.ScriptReports
+import com.powerfast.browser.logic.UserAgents
+import com.powerfast.browser.logic.Urls
+import com.powerfast.browser.net.InspectFetcher
+import com.powerfast.model.DownloadsApi
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.UUID
+
+enum class Screen { BROWSER, BOOKMARKS, HISTORY, ADBLOCK, SITES, SETTINGS, NETWORK, ABOUT }
+
+data class AuthRequest(val host: String, val realm: String?, val retry: Boolean, val proceed: (String, String) -> Unit, val cancel: () -> Unit)
+data class NewWindowRequest(val url: String, val incognito: Boolean)
+data class PendingDownload(val candidate: DownloadCandidate, val site: String?, val cookieDefault: Boolean, val origin: String)
+data class FullscreenState(val view: View, val exit: () -> Unit)
+
+/**
+ * Main-thread state holder of the browser screen. Owns the engine, the tabs and every sheet or dialog.
+ * Lives as long as BrowserActivity (configuration changes do not recreate the activity; see the manifest).
+ */
+class BrowserController(val activity: BrowserActivity, private val scope: CoroutineScope) {
+    private val ctx: Context = activity.applicationContext
+    private val main = Handler(Looper.getMainLooper())
+    val settings = BrowserSettings.get(ctx)
+    val db = BrowserDb.get(ctx)
+    val adBlocker = AdBlocker.get(ctx)
+    val engine = WebViewEngine(activity)
+    private val downloads: DownloadsApi? by lazy { BrowserDeps.downloads(ctx) }
+    val downloadsConnected: Boolean get() = downloads != null
+
+    val tabs = mutableStateListOf<TabState>()
+    var current by mutableIntStateOf(0)
+    var screen by mutableStateOf(Screen.BROWSER)
+    var tabsPanel by mutableStateOf(false)
+    var optionsPanel by mutableStateOf(false)
+    var mediaSheet by mutableStateOf(false)
+    var longPress by mutableStateOf<HitInfo?>(null)
+    var pendingDownload by mutableStateOf<PendingDownload?>(null)
+    var auth by mutableStateOf<AuthRequest?>(null)
+    var newWindow by mutableStateOf<NewWindowRequest?>(null)
+    var findOpen by mutableStateOf(false)
+    var findResult by mutableStateOf<Pair<Int, Int>?>(null)
+    var fullscreen by mutableStateOf<FullscreenState?>(null)
+    var engineUnavailable by mutableStateOf<String?>(null)
+    var proxyFailed by mutableStateOf(false)
+    var adblockOutdated by mutableStateOf(false)
+    var adblockAgeDays by mutableStateOf<Int?>(null)
+    var adblockUpdating by mutableStateOf(false)
+    var incognitoNotice by mutableStateOf(false)
+    var confirmCloseAll by mutableStateOf(false)
+    var message by mutableStateOf<String?>(null)
+    var sitePerms by mutableStateOf<Map<String, SitePermissionEntity>>(emptyMap())
+    private var lastAuthHost: String? = null
+    private var lastAuthAt = 0L
+    private var proxySpec: String? = null
+
+    val tab: TabState? get() = tabs.getOrNull(current)
+
+    fun str(id: Int, vararg args: Any): String = activity.getString(id, *args)
+    fun say(id: Int, vararg args: Any) { message = str(id, *args) }
+
+    // ---------- start-up ----------
+
+    fun start(initialUrl: String?) {
+        scope.launch {
+            sitePerms = withContext(Dispatchers.IO) { db.sites().allNow().associateBy { it.site } }
+            adBlocker.reload()
+            refreshAdblockBanner()
+            applyProxy()
+            val restored = if (settings.current.rememberTabs) withContext(Dispatchers.IO) { db.tabs().all() } else emptyList()
+            for (t in restored) tabs.add(TabState(t.id, false, t.url, t.title).also { it.desktop = t.desktopMode })
+            current = restored.indexOfFirst { it.selected }.coerceAtLeast(0)
+            if (initialUrl != null) newTab(initialUrl, incognito = false, background = false)
+            if (tabs.isEmpty()) newTab(null, incognito = false, background = false)
+            ensureEngine(tabs[current])
+            adBlocker.updateIfDue(BrowserDeps.listFetcher, proxySpec)
+            refreshAdblockBanner()
+        }
+        scope.launch { db.sites().all().collect { list -> sitePerms = list.associateBy { it.site } } }
+    }
+
+    private suspend fun applyProxy() {
+        val api = downloads ?: return
+        val spec = withTimeoutOrNull(3000) { try { api.settings.first().proxy } catch (e: Exception) { null } }
+        proxySpec = spec
+        engine.setProxy(spec) { ok -> proxyFailed = !ok }
+    }
+
+    suspend fun refreshAdblockBanner() {
+        adblockOutdated = adBlocker.isOutdated()
+        adblockAgeDays = com.powerfast.browser.logic.AdBlockSchedule.ageDays(adBlocker.lastSuccess(), System.currentTimeMillis())
+    }
+
+    fun updateAdblockNow() {
+        if (adblockUpdating) return
+        adblockUpdating = true
+        scope.launch {
+            val failed = adBlocker.updateAll(BrowserDeps.listFetcher, proxySpec)
+            adblockUpdating = false
+            refreshAdblockBanner()
+            say(if (failed == 0) R.string.adblock_updated else R.string.adblock_update_failed)
+        }
+    }
+
+    // ---------- tabs ----------
+
+    fun newTab(url: String?, incognito: Boolean, background: Boolean) {
+        if (incognito && !engine.capabilities.multiProfile && !settings.current.incognitoNoticeShown) {
+            incognitoNotice = true
+            settings.update { it.copy(incognitoNoticeShown = true) }
+        }
+        val t = TabState(UUID.randomUUID().toString(), incognito, url ?: "about:blank")
+        val index = if (tabs.isEmpty()) 0 else (current + 1).coerceAtMost(tabs.size)
+        tabs.add(index, t)
+        if (!background || tabs.size == 1) select(index) else saveTabs()
+    }
+
+    fun select(index: Int) {
+        if (index !in tabs.indices) return
+        tab?.engineTab?.onPause()
+        current = index
+        val t = tabs[index]
+        ensureEngine(t)
+        t.engineTab?.onResume()
+        findOpen = false
+        saveTabs()
+    }
+
+    fun ensureEngine(t: TabState) {
+        if (t.engineTab != null) return
+        try {
+            t.engineTab = engine.createTab(t.id, t.incognito, configFor(t), Listener(t))
+            engineUnavailable = null
+            val u = t.pendingUrl
+            t.pendingUrl = null
+            if (u != null) t.engineTab?.load(u)
+        } catch (e: EngineUnavailableException) {
+            engineUnavailable = e.message ?: "WebView"
+        }
+    }
+
+    fun close(t: TabState) {
+        val i = tabs.indexOf(t)
+        if (i < 0) return
+        t.engineTab?.destroy(); t.engineTab = null
+        tabs.removeAt(i)
+        if (t.incognito && tabs.none { it.incognito }) engine.clearIncognitoData { }
+        if (tabs.isEmpty()) newTab(null, false, false)
+        else select(if (current >= tabs.size) tabs.size - 1 else if (i < current) current - 1 else current)
+        saveTabs()
+    }
+
+    fun closeAll() {
+        val hadIncognito = tabs.any { it.incognito }
+        tabs.forEach { it.engineTab?.destroy(); it.engineTab = null }
+        tabs.clear()
+        if (hadIncognito) engine.clearIncognitoData { }
+        newTab(null, false, false)
+    }
+
+    fun closeSeveral(ids: Set<String>) { tabs.filter { it.id in ids }.forEach { close(it) } }
+
+    fun saveTabs() {
+        if (!settings.current.rememberTabs) { scope.launch(Dispatchers.IO) { db.tabs().clear() }; return }
+        val now = System.currentTimeMillis()
+        val list = tabs.filter { !it.incognito }.mapIndexed { i, t ->
+            TabEntity(t.id, if (t.isBlank) "about:blank" else t.url, t.title, i, t.desktop, tabs.indexOf(t) == current, now)
+        }
+        scope.launch(Dispatchers.IO) { db.tabs().replaceAll(list) }
+    }
+
+    fun finishActivity() { onActivityFinishing(); activity.finish() }
+
+    fun onActivityFinishing() {
+        if (tabs.any { it.incognito }) engine.clearIncognitoData { }
+        saveTabs()
+    }
+
+    // ---------- navigation ----------
+
+    fun submitAddress(text: String) {
+        val p = settings.current
+        when (val r = AddressInput.parse(text, p.searchEngine, p.customSearchTemplate)) {
+            is AddressResult.Load -> load(r.url)
+            is AddressResult.Search -> load(r.url)
+            is AddressResult.External -> openExternal(r.uri)
+            is AddressResult.Rejected -> say(when (r.reason) {
+                AddressResult.Reason.UNSAFE_SCHEME -> R.string.address_unsafe
+                AddressResult.Reason.BAD_SEARCH_TEMPLATE -> R.string.address_bad_template
+                AddressResult.Reason.EMPTY -> R.string.address_empty
+            })
+        }
+    }
+
+    fun load(url: String) {
+        val t = tab ?: return
+        ensureEngine(t)
+        t.error = null
+        if (url == "about:blank") { t.url = url; t.title = ""; t.sniffer.clear(); t.snifferVersion++ }
+        t.engineTab?.load(url)
+    }
+
+    fun home() = load(settings.current.homePage.ifBlank { "about:blank" })
+    fun back() { tab?.engineTab?.goBack() }
+    fun forward() { tab?.engineTab?.goForward() }
+    fun reload() { val t = tab ?: return; t.error = null; if (t.engineTab == null) { ensureEngine(t); t.engineTab?.load(t.url) } else t.engineTab?.reload() }
+    fun stop() { tab?.engineTab?.stop() }
+
+    /** Back key: fullscreen > sheets > panels > history > (false: let the activity finish). */
+    fun handleBack(): Boolean {
+        fullscreen?.let { it.exit(); return true }
+        if (screen != Screen.BROWSER) { screen = Screen.BROWSER; return true }
+        if (tabsPanel || optionsPanel) { tabsPanel = false; optionsPanel = false; return true }
+        if (findOpen) { closeFind(); return true }
+        val t = tab ?: return false
+        if (t.canBack) { t.engineTab?.goBack(); return true }
+        return false
+    }
+
+    // ---------- per-tab configuration ----------
+
+    fun site(url: String?): SitePermissionEntity? = Urls.siteKey(url)?.let { sitePerms[it] }
+
+    private fun systemDark(): Boolean = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+    fun configFor(t: TabState): TabConfig {
+        val p = settings.current
+        val s = site(t.url)
+        return TabConfig(
+            javascript = s?.javascript ?: p.javascript,
+            blockImages = s?.images?.not() ?: p.blockImages,
+            userAgent = UserAgents.effective(p.userAgentMode, p.customUserAgent, t.desktop, engine.defaultUserAgent),
+            desktop = t.desktop,
+            darken = p.webDarkMode.darken(systemDark()),
+            captureMedia = p.captureMedia,
+        )
+    }
+
+    fun userAgentFor(t: TabState): String? = configFor(t).userAgent ?: engine.defaultUserAgent
+
+    fun reapply(target: TabState? = tab, reload: Boolean = true) {
+        val t = target ?: return
+        t.capture = settings.current.captureMedia
+        t.engineTab?.applyConfig(configFor(t))
+        if (reload && !t.isBlank) t.engineTab?.reload()
+    }
+
+    fun reapplyAll() { tabs.forEach { reapply(it, reload = it == tab) } }
+
+    fun toggleDesktop() {
+        val t = tab ?: return
+        t.desktop = !t.desktop
+        reapply(t)
+        saveTabs()
+    }
+
+    fun updateSite(url: String?, transform: (SitePermissionEntity) -> SitePermissionEntity) {
+        val key = Urls.siteKey(url) ?: return
+        val next = transform(sitePerms[key] ?: SitePermissionEntity(key)).copy(updatedAtMillis = System.currentTimeMillis())
+        sitePerms = sitePerms + (key to next)
+        scope.launch(Dispatchers.IO) { db.sites().put(next) }
+        tabs.filter { Urls.siteKey(it.url) == key }.forEach { it.siteAdblock = next.adblock ?: true }
+    }
+
+    fun toggleSiteJavascript() { val t = tab ?: return; val cur = configFor(t).javascript; updateSite(t.url) { it.copy(javascript = !cur) }; reapply(t) }
+    fun toggleSiteImages() { val t = tab ?: return; val blocked = configFor(t).blockImages; updateSite(t.url) { it.copy(images = blocked) }; reapply(t) }
+    fun toggleSiteAdblock() { val t = tab ?: return; val on = site(t.url)?.adblock ?: true; updateSite(t.url) { it.copy(adblock = !on) }; t.siteAdblock = !on; reapply(t) }
+
+    // ---------- find in page ----------
+
+    fun find(q: String) { if (q.isEmpty()) { tab?.engineTab?.clearFind(); findResult = null } else tab?.engineTab?.find(q) }
+    fun findNext(forward: Boolean) { tab?.engineTab?.findNext(forward) }
+    fun closeFind() { findOpen = false; findResult = null; tab?.engineTab?.clearFind() }
+
+    // ---------- page actions ----------
+
+    fun copy(text: String) {
+        val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        cm.setPrimaryClip(ClipData.newPlainText("URL", text))
+        say(R.string.copied)
+    }
+
+    fun share(url: String, title: String?) {
+        val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, url)
+        if (!title.isNullOrBlank()) i.putExtra(Intent.EXTRA_SUBJECT, title)
+        try { activity.startActivity(Intent.createChooser(i, str(R.string.action_send))) } catch (e: Exception) { say(R.string.no_app) }
+    }
+
+    /** B-0266 "Open": hand the page to another browser chosen by the user (never back to us). */
+    fun openInOtherBrowser(url: String) {
+        val i = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)
+        try { activity.startActivity(Intent.createChooser(i, str(R.string.action_open_external))) } catch (e: Exception) { say(R.string.no_app) }
+    }
+
+    fun openExternal(uri: String) {
+        val i = try {
+            if (uri.startsWith("intent:", true)) Intent.parseUri(uri, Intent.URI_INTENT_SCHEME).apply {
+                // Never let a page start a non-exported or arbitrary component of ours or others (NFR-SAF-04).
+                component = null; selector = null; addCategory(Intent.CATEGORY_BROWSABLE)
+            } else Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addCategory(Intent.CATEGORY_BROWSABLE)
+        } catch (e: Exception) { null } ?: return
+        try { activity.startActivity(i) } catch (e: Exception) {
+            // intent: URIs may carry a browser_fallback_url (http/https only).
+            val fallback = try { Intent.parseUri(uri, Intent.URI_INTENT_SCHEME).getStringExtra("browser_fallback_url") } catch (x: Exception) { null }
+            if (fallback != null && Urls.isHttp(fallback)) load(fallback) else say(R.string.no_app)
+        }
+    }
+
+    // ---------- bookmarks and history ----------
+
+    fun bookmarkCurrent() {
+        val t = tab ?: return
+        if (t.isBlank) return
+        scope.launch(Dispatchers.IO) {
+            val existing = db.bookmarks().byUrl(t.url)
+            if (existing != null) { db.bookmarks().deleteOne(existing.id); withContext(Dispatchers.Main) { say(R.string.bookmark_removed) } }
+            else {
+                db.bookmarks().insert(BookmarkEntity(parentId = null, isFolder = false, title = t.title.ifBlank { t.url }, url = t.url, position = db.bookmarks().nextPosition(null), createdAtMillis = System.currentTimeMillis()))
+                withContext(Dispatchers.Main) { say(R.string.bookmark_added) }
+            }
+        }
+    }
+
+    private fun recordHistory(t: TabState, url: String) {
+        if (t.incognito || !settings.current.historyEnabled || !Urls.isHttp(url)) return
+        scope.launch(Dispatchers.IO) {
+            val last = db.history().latest()
+            if (last?.url != url) db.history().insert(HistoryEntity(url = url, title = t.title, visitedAtMillis = System.currentTimeMillis()))
+        }
+    }
+
+    // ---------- downloads ----------
+
+    fun offerDownload(c: DownloadCandidate) {
+        if (!c.protection.downloadable) { say(R.string.media_protected_short); return }
+        if (!Urls.isHttp(c.url)) { say(R.string.download_scheme_unsupported); return }
+        val siteKey = Urls.siteKey(c.url)
+        val consent = siteKey?.let { sitePerms[it]?.cookieConsent } ?: "ASK"
+        pendingDownload = PendingDownload(c, siteKey, consent == "ALLOW", Urls.host(c.url) ?: "")
+    }
+
+    fun confirmDownload(p: PendingDownload, fileName: String, sendCookies: Boolean, remember: Boolean) {
+        pendingDownload = null
+        val api = downloads
+        if (api == null) { say(R.string.downloads_not_connected); return }
+        if (remember && p.site != null) {
+            val key = Urls.siteKey(p.candidate.url) ?: p.site
+            val next = (sitePerms[key] ?: SitePermissionEntity(key)).copy(cookieConsent = if (sendCookies) "ALLOW" else "DENY", updatedAtMillis = System.currentTimeMillis())
+            sitePerms = sitePerms + (key to next)
+            scope.launch(Dispatchers.IO) { db.sites().put(next) }
+        }
+        val incognito = tab?.incognito == true
+        val cookie = if (sendCookies) engine.cookiesFor(p.candidate.url, incognito) else null
+        scope.launch {
+            try {
+                DownloadHandOff(api).add(p.candidate.copy(fileName = fileName), cookie, sendCookies)
+                say(R.string.download_added, fileName)
+            } catch (e: Exception) {
+                message = str(R.string.download_failed_to_add) + " " + (e.message?.let { Redact.url(it) } ?: "")
+            }
+        }
+    }
+
+    fun candidateFor(item: CapturedItem, t: TabState): DownloadCandidate {
+        val name = FileNames.guess(item.url, null, item.mimeType).let { n ->
+            if (item.kind.isManifest && !n.contains('.')) n + if (item.kind == MediaKind.HLS) ".m3u8" else ".mpd" else n
+        }
+        return DownloadCandidate(item.url, name, item.mimeType, item.displaySize, t.url, userAgentFor(t), item.protection.takeIf { item.downloadable } ?: if (item.protection == Protection.NONE) Protection.UNKNOWN else item.protection)
+    }
+
+    /** Fills in sizes of progressive files when the media list opens (FR-107 B-0198 "size where known"). */
+    fun probeSizes(t: TabState) {
+        val api = downloads ?: return
+        val items = t.sniffer.topLevel().filter { (it.kind == MediaKind.VIDEO || it.kind == MediaKind.AUDIO) && it.sizeBytes == null && it.downloadable }.take(10)
+        for (i in items) scope.launch {
+            val r = try { withContext(Dispatchers.IO) { api.probe(i.url, mapOfNotNull("Referer" to t.url, "User-Agent" to userAgentFor(t))) } } catch (e: Exception) { null }
+            if (r != null && t.sniffer.attachSize(i.url, r.totalBytes, r.mimeType)) t.snifferVersion++
+        }
+    }
+
+    private fun mapOfNotNull(vararg pairs: Pair<String, String?>): Map<String, String> = pairs.mapNotNull { (k, v) -> v?.let { k to it } }.toMap()
+
+    // ---------- B-0269 ----------
+
+    private val systemAlias get() = ComponentName(activity.packageName, "com.powerfast.browser.ui.SystemBrowserEntry")
+
+    fun isSystemBrowserEnabled(): Boolean = activity.packageManager.getComponentEnabledSetting(systemAlias) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+
+    fun setSystemBrowserEnabled(on: Boolean) {
+        activity.packageManager.setComponentEnabledSetting(systemAlias,
+            if (on) PackageManager.COMPONENT_ENABLED_STATE_DEFAULT else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+    }
+
+    fun clearBrowsingData(history: Boolean, cookies: Boolean, cache: Boolean) {
+        engine.clearBrowsingData(cookies, cache) {}
+        if (history) scope.launch(Dispatchers.IO) { db.history().clear() }
+        say(R.string.cleared)
+    }
+
+    // ---------- the tab listener ----------
+
+    private inner class Listener(private val t: TabState) : EngineTabListener {
+        private fun ui(block: () -> Unit) = main.post(block)
+        private fun bump() { t.snifferVersion++ }
+
+        override fun onPageStarted(url: String) {
+            val newSite = Urls.siteKey(url) != Urls.siteKey(t.url)
+            t.url = url
+            t.loading = true
+            t.error = null
+            t.pageUrlForThreads = url
+            t.pageHost = Urls.host(url)
+            val s = site(url)
+            t.siteAdblock = s?.adblock ?: true
+            t.capture = settings.current.captureMedia
+            t.sniffer.clear(); t.net.clear(); t.blockedCounter.set(0); t.blockedOnPage = 0
+            bump()
+            if (newSite) {
+                s?.desktopMode?.let { t.desktop = it }
+                t.engineTab?.applyConfig(configFor(t))
+            }
+        }
+
+        override fun onPageFinished(url: String) {
+            t.loading = false
+            t.canBack = t.engineTab?.canGoBack() == true
+            t.canForward = t.engineTab?.canGoForward() == true
+            recordHistory(t, url)
+            saveTabs()
+        }
+
+        override fun onUrlChanged(url: String, isReload: Boolean) {
+            t.url = url
+            t.pageUrlForThreads = url
+            t.canBack = t.engineTab?.canGoBack() == true
+            t.canForward = t.engineTab?.canGoForward() == true
+        }
+
+        override fun onProgress(percent: Int) { t.progress = percent; if (percent >= 100) t.loading = false }
+
+        override fun onTitle(title: String) {
+            t.title = title
+            t.pageTitleForThreads = title
+            if (!t.incognito && settings.current.historyEnabled && Urls.isHttp(t.url)) {
+                val u = t.url
+                scope.launch(Dispatchers.IO) { db.history().updateLatestTitle(u, title) }
+            }
+        }
+
+        override fun shouldBlockRequest(url: Uri, isMainFrame: Boolean): Boolean {
+            val s = settings.current
+            val block = AdBlockPolicy.shouldBlock(s.adblockEnabled, t.siteAdblock, isMainFrame, url.host, t.pageHost, adBlocker.matcher)
+            if (block) {
+                t.blockedCounter.incrementAndGet()
+                ui { t.blockedOnPage = t.blockedCounter.get(); settings.addBlocked(1) }
+            }
+            return block
+        }
+
+        override fun onRequestObserved(url: String, isMainFrame: Boolean, method: String?, headers: Map<String, String>?, blocked: Boolean) {
+            t.net.request(System.currentTimeMillis(), method, url, isMainFrame, blocked, headers)
+            if (blocked || isMainFrame || !t.capture) return
+            val ranged = headers?.keys?.any { it.equals("Range", true) } == true
+            val kind = MediaClassifier.classify(url, null)
+            if (kind == MediaKind.NONE || kind == MediaKind.IMAGE && headers?.get("Accept")?.contains("image") != true) return
+            val changed = t.sniffer.add(url, null, t.pageUrlForThreads, t.pageTitleForThreads, DetectionMethod.NETWORK_REQUEST, System.currentTimeMillis(), hasRangeHeader = ranged)
+            if (changed) ui { bump(); if (kind.isManifest) inspect(t, url, kind) }
+            else if (kind == MediaKind.SEGMENT) ui { bump() }
+        }
+
+        override fun onScriptMessage(json: String, isMainFrame: Boolean) {
+            val r = ScriptReports.parse(json) ?: return
+            ui {
+                if (!t.capture) return@ui
+                val now = System.currentTimeMillis()
+                when (r.type) {
+                    "eme" -> t.sniffer.markEme(r.keySystem)
+                    "mse" -> t.sniffer.markMse()
+                    "blob" -> t.sniffer.markBlobMedia()
+                    "sb" -> t.sniffer.addSourceBufferType(r.mime)
+                    "net", "el" -> {
+                        val method = if (r.type == "net") DetectionMethod.FETCH_XHR else DetectionMethod.MEDIA_ELEMENT
+                        val kind = MediaClassifier.classify(r.url, r.mime)
+                        if (t.sniffer.add(r.url, r.mime?.takeIf { it.isNotBlank() }, t.url, t.title, method, now, inFrame = !isMainFrame) && kind.isManifest) inspect(t, r.url, kind)
+                    }
+                    "meta" -> t.sniffer.attachMediaInfo(r.url, r.width, r.height, r.duration)
+                }
+                bump()
+            }
+        }
+
+        override fun onDownloadRequested(info: DownloadInfo) {
+            if (!Urls.isHttp(info.url)) { say(R.string.download_scheme_unsupported); return }
+            val kind = MediaClassifier.classify(info.url, info.mimeType).let { if (it == MediaKind.NONE || it == MediaKind.SEGMENT) MediaKind.FILE else it }
+            val size = info.contentLength.takeIf { it > 0 }
+            if (t.capture) { t.sniffer.add(info.url, info.mimeType, t.url, t.title, DetectionMethod.DOWNLOAD_LISTENER, System.currentTimeMillis(), size, forceKind = kind); bump() }
+            if (!settings.current.tappedLinksToEditor) { say(R.string.tapped_links_off); return }
+            val protected = t.sniffer.snapshot().firstOrNull { it.url == info.url }?.protection ?: Protection.NONE
+            offerDownload(DownloadCandidate(info.url, FileNames.guess(info.url, info.contentDisposition, info.mimeType), info.mimeType, size, t.url.takeIf { Urls.isHttp(it) } ?: info.pageUrl, info.userAgent ?: userAgentFor(t), protected))
+        }
+
+        override fun onNewWindow(url: String, isUserGesture: Boolean) {
+            val p = settings.current
+            when (PopupPolicy.decide(isUserGesture, p.popupBlocker, site(t.url)?.popups, p.newWindowAction)) {
+                PopupDecision.BLOCK -> { settings.addBlocked(1); say(R.string.popup_blocked) }
+                PopupDecision.ASK -> newWindow = NewWindowRequest(url, t.incognito)
+                PopupDecision.NEW_TAB -> newTab(url, t.incognito, background = false)
+                PopupDecision.BACKGROUND_TAB -> { newTab(url, t.incognito, background = true); say(R.string.opened_in_background) }
+                PopupDecision.SAME_TAB -> load(url)
+            }
+        }
+
+        override fun onHttpAuth(host: String, realm: String?, proceed: (String, String) -> Unit, cancel: () -> Unit) {
+            val now = System.currentTimeMillis()
+            val retry = host == lastAuthHost && now - lastAuthAt < 60_000
+            lastAuthHost = host; lastAuthAt = now
+            auth = AuthRequest(host, realm, retry, proceed, cancel)
+        }
+
+        override fun onMainFrameError(url: String?, code: Int, description: String) {
+            t.loading = false
+            t.error = PageError(ErrorKind.NETWORK, url, description)
+        }
+
+        override fun onSslError(url: String?) {
+            t.loading = false
+            t.error = PageError(ErrorKind.SSL, url, str(R.string.error_ssl))
+        }
+
+        override fun onRendererGone(crashed: Boolean) {
+            t.engineTab?.destroy(); t.engineTab = null
+            t.pendingUrl = null
+            t.loading = false
+            t.error = PageError(ErrorKind.CRASH, t.url, str(if (crashed) R.string.error_renderer_crashed else R.string.error_renderer_killed))
+        }
+
+        override fun onShowFileChooser(intent: Intent, deliver: (Array<Uri>?) -> Unit): Boolean = activity.pickFiles(intent, deliver)
+
+        override fun onLongPress(hit: HitInfo) { longPress = hit }
+
+        override fun onEnterFullscreen(view: View, exit: () -> Unit) {
+            fullscreen = FullscreenState(view, exit)
+            if (settings.current.landscapeVideo) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            activity.setFullscreen(true)
+        }
+
+        override fun onExitFullscreen() {
+            fullscreen = null
+            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            activity.setFullscreen(false)
+        }
+
+        override fun onExternalScheme(url: String): Boolean {
+            if (url.startsWith("magnet:", true)) { openExternal(url); return true }
+            openExternal(url)
+            return true
+        }
+
+        override fun onFindResult(activeIndex: Int, count: Int) { findResult = (if (count == 0) 0 else activeIndex + 1) to count }
+    }
+
+    // ---------- manifest inspection (DRM detection, qualities) ----------
+
+    private fun inspect(t: TabState, url: String, kind: MediaKind) {
+        val referer = t.url
+        val ua = userAgentFor(t)
+        val consent = site(url)?.cookieConsent == "ALLOW"
+        val cookie = if (consent) engine.cookiesFor(url, t.incognito) else null
+        val proxy = proxySpec
+        if (proxyFailed) { t.sniffer.markInspectFailed(url, null, "Proxy not applied"); t.snifferVersion++; return }
+        scope.launch {
+            val (r, info, child) = withContext(Dispatchers.IO) {
+                val r = InspectFetcher.fetch(url, referer, ua, cookie, proxy)
+                val info = r.text?.let { ManifestInspector.inspect(kind, it) }
+                // HLS keys live in the media playlists: read the first variant too, so DRM is detected before offering.
+                var child: Triple<String, com.powerfast.browser.logic.ManifestInfo?, com.powerfast.browser.net.InspectResult>? = null
+                if (info != null && kind == MediaKind.HLS && info.isMaster) {
+                    val first = info.variants.firstOrNull { !it.audioOnly }?.uri ?: info.variants.firstOrNull()?.uri
+                    val childUrl = first?.let { com.powerfast.browser.logic.SnifferStore.resolve(r.finalUrl, it) }
+                    if (childUrl != null && Urls.isHttp(childUrl)) {
+                        val cr = InspectFetcher.fetch(childUrl, referer, ua, if (consent) engine.cookiesFor(childUrl, t.incognito) else null, proxy)
+                        child = Triple(childUrl, cr.text?.let { ManifestInspector.inspectHls(it) }, cr)
+                    }
+                }
+                Triple(r, info, child)
+            }
+            logInspect(t, url, r)
+            if (info == null) {
+                t.sniffer.markInspectFailed(url, r.status, r.error?.let { Redact.url(it) } ?: "Not a manifest")
+            } else {
+                t.sniffer.attachManifest(url, info)
+                if (child != null) {
+                    logInspect(t, child.first, child.third)
+                    t.sniffer.add(child.first, null, t.url, t.title, DetectionMethod.MANIFEST, System.currentTimeMillis())
+                    val ci = child.second
+                    if (ci != null) t.sniffer.attachManifest(child.first, ci) else t.sniffer.markInspectFailed(child.first, child.third.status, child.third.error)
+                }
+            }
+            t.snifferVersion++
+        }
+    }
+
+    private fun logInspect(t: TabState, url: String, r: com.powerfast.browser.net.InspectResult) {
+        t.net.add(NetEntry(System.currentTimeMillis(), "GET", Redact.url(url), Urls.host(url), false, MediaClassifier.classify(url, r.contentType), false, null, null,
+            r.status, r.contentType?.take(80), r.contentLength, r.redirects, r.elapsedMillis, Redact.url(r.finalUrl), str(R.string.net_note_inspection)))
+    }
+}

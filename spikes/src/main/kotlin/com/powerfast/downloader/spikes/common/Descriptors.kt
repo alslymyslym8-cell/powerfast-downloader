@@ -37,7 +37,7 @@ object Targets {
     fun file(label: String, f: java.io.File): OpenedTarget {
         f.parentFile?.mkdirs()
         val raf = java.io.RandomAccessFile(f, "rw")
-        return OpenedTarget(label, raf.channel, raf) { f.delete() }
+        return OpenedTarget(label, raf.channel, raf, remover = { f.delete() })
     }
 
     private fun fromPfd(label: String, pfd: ParcelFileDescriptor, remover: () -> Unit): OpenedTarget {

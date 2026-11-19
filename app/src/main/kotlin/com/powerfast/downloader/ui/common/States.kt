@@ -109,6 +109,7 @@ fun FailureKind?.info(): FailureInfo = when (this) {
     FailureKind.SIZE_CHANGED -> FailureInfo(R.string.err_size_title, R.string.err_size_body, listOf(ErrorAction.REDOWNLOAD))
     FailureKind.PROXY_FAILED_CLOSED -> FailureInfo(R.string.err_proxy_title, R.string.err_proxy_body, listOf(ErrorAction.APP_SETTINGS, ErrorAction.RETRY))
     FailureKind.CANCELLED_BY_USER -> FailureInfo(R.string.err_cancelled_title, R.string.err_cancelled_body, listOf(ErrorAction.REDOWNLOAD))
+    FailureKind.CAPTIVE_PORTAL -> FailureInfo(R.string.err_portal_title, R.string.err_portal_body, listOf(ErrorAction.OPEN_PAGE, ErrorAction.RETRY))
     FailureKind.UNKNOWN, null -> FailureInfo(R.string.err_unknown_title, R.string.err_unknown_body, listOf(ErrorAction.RETRY))
 }
 

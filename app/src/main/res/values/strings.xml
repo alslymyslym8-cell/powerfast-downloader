@@ -272,4 +272,6 @@
         <item quantity="many">حذف %1$s تنزيلاً؟</item>
         <item quantity="other">حذف %1$s تنزيل؟</item>
     </plurals>
+    <string name="err_portal_title">وصلت صفحة دخول بدل الملف</string>
+    <string name="err_portal_body">ردّت الشبكة أو الموقع بصفحة ويب (غالباً صفحة تسجيل دخول لشبكة واي فاي أو للموقع) بدلاً من الملف، فلم يُكتب شيء. سجّل الدخول من صفحة الرابط ثم أعد المحاولة.</string>
 </resources>

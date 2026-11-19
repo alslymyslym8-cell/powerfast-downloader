@@ -267,4 +267,6 @@
         <item quantity="one">Delete 1 download?</item>
         <item quantity="other">Delete %1$s downloads?</item>
     </plurals>
+    <string name="err_portal_title">A login page came back instead of the file</string>
+    <string name="err_portal_body">The network or the site answered with a web page (often a Wi-Fi or site sign-in page) instead of the file, so nothing was written. Sign in from the link's page, then retry.</string>
 </resources>

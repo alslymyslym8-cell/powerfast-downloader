@@ -67,6 +67,8 @@ class DownloadsViewModel : ViewModel() {
     fun selectAll(ids: Collection<Long>) { _selection.value = ids.toSet() }
     fun invertSelection(visible: Collection<Long>) = _selection.update { sel -> visible.filter { it !in sel }.toSet() }
 
+    fun move(id: Long, position: Int) = act { api.move(id, position) }
+
     fun pause(id: Long) = act { api.pause(id) }
     fun resume(id: Long) = act { api.resume(id) }
     fun retry(id: Long) = act { api.retry(id) }

@@ -151,6 +151,28 @@ fun DetailsScreen(
 
             ActionButtons(item, vm, onOpen)
 
+            if (item.state != DownloadState.COMPLETED) {
+                val queue = items.orEmpty().withIndex().filter { it.value.state != DownloadState.COMPLETED }
+                val rank = queue.indexOfFirst { it.value.id == item.id }
+                if (rank >= 0 && queue.size > 1) {
+                    SectionTitle(stringResource(R.string.queue_order))
+                    val destinations = listOf(
+                        R.string.queue_to_top to 0,
+                        R.string.queue_up to rank - 1,
+                        R.string.queue_down to rank + 1,
+                        R.string.queue_to_bottom to queue.lastIndex,
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        destinations.forEach { (label, destination) ->
+                            TextButton(
+                                enabled = destination in queue.indices && destination != rank,
+                                onClick = { vm.move(item.id, queue[destination].index) },
+                            ) { Text(stringResource(label)) }
+                        }
+                    }
+                }
+            }
+
             SectionTitle(stringResource(R.string.details_segments))
             if (item.segments.isEmpty()) {
                 Text(stringResource(R.string.details_no_segments), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

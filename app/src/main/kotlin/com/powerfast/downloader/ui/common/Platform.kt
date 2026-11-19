@@ -51,6 +51,21 @@ object Platform {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) toast(context, context.getString(R.string.link_copied))
     }
 
+    fun shareFile(context: Context, target: String?, mime: String?) {
+        val uri = target?.let(Uri::parse)
+        if (uri == null || uri.scheme != "content") {
+            toast(context, context.getString(R.string.open_unavailable))
+            return
+        }
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = mime ?: "*/*"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri(null, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startSafely(context, Intent.createChooser(send, null))
+    }
+
     fun shareText(context: Context, text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         try {

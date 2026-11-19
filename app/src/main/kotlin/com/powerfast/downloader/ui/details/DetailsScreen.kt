@@ -38,6 +38,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -201,6 +203,7 @@ fun DetailsScreen(
 @Composable
 private fun ActionButtons(item: DownloadItem, vm: DownloadsViewModel, onOpen: (DownloadItem) -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when (primaryAction(item)) {
             RowAction.PAUSE -> Button(onClick = { vm.pause(item.id) }) { Text(stringResource(R.string.action_pause)) }
@@ -208,6 +211,14 @@ private fun ActionButtons(item: DownloadItem, vm: DownloadsViewModel, onOpen: (D
             RowAction.RETRY -> Button(onClick = { vm.retry(item.id) }) { Text(stringResource(R.string.action_retry)) }
             RowAction.OPEN -> Button(onClick = { onOpen(item) }) { Text(stringResource(R.string.action_open)) }
             null -> Unit
+        }
+        if (item.state == DownloadState.COMPLETED) {
+            OutlinedButton(onClick = {
+                scope.launch {
+                    val target = vm.openTarget(item.id)
+                    Platform.shareFile(context, target, item.mimeType)
+                }
+            }) { Text(stringResource(R.string.share_saved_file)) }
         }
         val label = stringResource(R.string.details_link)
         OutlinedButton(onClick = { Platform.copyText(context, label, item.url) }) {

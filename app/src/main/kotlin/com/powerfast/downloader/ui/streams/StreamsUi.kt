@@ -1,0 +1,192 @@
+package com.powerfast.downloader.ui.streams
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.powerfast.downloader.AppGraph
+import com.powerfast.downloader.R
+import com.powerfast.downloader.integration.StreamEntry
+import com.powerfast.downloader.integration.StreamsHost
+import com.powerfast.downloader.ui.common.FileNameText
+import com.powerfast.downloader.ui.common.Fmt
+import com.powerfast.downloader.ui.common.Platform
+import com.powerfast.downloader.ui.common.SectionTitle
+import com.powerfast.downloader.ui.common.speedText
+import com.powerfast.streams.android.StreamJobState
+import com.powerfast.streams.android.StreamProbe
+import com.powerfast.streams.android.ui.QualityPickerSheet
+import com.powerfast.streams.android.ui.refusalText
+import com.powerfast.streams.model.Refusal
+import com.powerfast.streams.model.RefusalReason
+import kotlinx.coroutines.launch
+
+/** A stream link waiting for the quality picker: from the add sheet or the browser (headers in memory only). */
+data class StreamPick(val url: String, val headers: Map<String, String>, val fileName: String? = null, val nonce: Long = System.nanoTime())
+
+/** "Streams" section above the downloads tabs (HLS / DASH jobs with progress, pause, resume, cancel). */
+@Composable
+fun StreamsSection() {
+    val entries by AppGraph.streams.entries.collectAsStateWithLifecycle()
+    if (entries.isEmpty()) return
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth()) {
+        SectionTitle(stringResource(R.string.streams_title), modifier = Modifier.padding(horizontal = 16.dp))
+        Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState())) {
+            for (e in entries) {
+                StreamRow(
+                    e,
+                    onPause = { scope.launch { runCatching { AppGraph.streams.pause(e.job.id) } } },
+                    onResume = { scope.launch { runCatching { AppGraph.streams.resume(e.job.id) } } },
+                    onCancel = { scope.launch { runCatching { AppGraph.streams.cancel(e.job.id) } } },
+                    onOpen = { Platform.openFile(context, e.publishedUris.firstOrNull(), null) },
+                    onDismiss = { AppGraph.streams.dismiss(e.job.id) },
+                )
+            }
+        }
+        HorizontalDivider()
+    }
+}
+
+@Composable
+private fun stateText(e: StreamEntry): String = stringResource(
+    when {
+        e.restoreFailed -> R.string.stream_restore_failed
+        else -> when (e.job.state) {
+            StreamJobState.QUEUED -> R.string.stream_state_queued
+            StreamJobState.RESOLVING -> R.string.stream_state_resolving
+            StreamJobState.DOWNLOADING -> R.string.stream_state_downloading
+            StreamJobState.PAUSED -> R.string.stream_state_paused
+            StreamJobState.MERGING -> R.string.stream_state_merging
+            StreamJobState.COMPLETED -> if (e.publishFailed) R.string.stream_publish_failed else R.string.stream_state_completed
+            StreamJobState.FAILED -> R.string.stream_state_failed
+            StreamJobState.CANCELLED -> R.string.stream_state_cancelled
+        }
+    },
+)
+
+@Composable
+private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit, onCancel: () -> Unit, onOpen: () -> Unit, onDismiss: () -> Unit) {
+    val j = e.job
+    val state = stateText(e)
+    val parts = if (j.partsTotal > 0) stringResource(R.string.stream_parts, Fmt.num(j.partsDone), Fmt.num(j.partsTotal)) else null
+    val failure = j.failureCode?.let { code -> runCatching { RefusalReason.valueOf(code) }.getOrNull() }?.let { refusalText(it) }
+    val description = listOfNotNull(j.fileName, j.qualityLabel, state, parts).joinToString(", ")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = description }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FileNameText(j.fileName)
+            if (j.state == StreamJobState.DOWNLOADING || j.state == StreamJobState.PAUSED || j.state == StreamJobState.QUEUED) {
+                LinearProgressIndicator(progress = { j.fraction.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            } else if (j.state == StreamJobState.RESOLVING || j.state == StreamJobState.MERGING) {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            }
+            val line = listOfNotNull(
+                Fmt.isolate(j.qualityLabel),
+                state,
+                parts?.let { Fmt.isolate(it) },
+                Fmt.isolate(Fmt.bytes(j.bytes)).takeIf { j.bytes > 0 },
+                if (j.state == StreamJobState.DOWNLOADING && j.bytesPerSecond > 0) Fmt.isolate(speedText(j.bytesPerSecond)) else null,
+            ).joinToString(" · ")
+            Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (failure != null && j.state == StreamJobState.FAILED) {
+                Text(failure, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            }
+        }
+        when {
+            j.state in StreamsHost.ACTIVE && j.state != StreamJobState.MERGING ->
+                IconButton(onClick = onPause) { Icon(Icons.Filled.Pause, contentDescription = stringResource(R.string.action_pause)) }
+            j.state == StreamJobState.PAUSED || j.state == StreamJobState.FAILED ->
+                IconButton(onClick = onResume) { Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.action_resume)) }
+            j.state == StreamJobState.COMPLETED && e.publishedUris.isNotEmpty() ->
+                IconButton(onClick = onOpen) { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = stringResource(R.string.action_open)) }
+        }
+        if (j.state == StreamJobState.COMPLETED || j.state == StreamJobState.CANCELLED) {
+            IconButton(onClick = onDismiss) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_remove_from_list)) }
+        } else if (j.state != StreamJobState.MERGING) {
+            IconButton(onClick = onCancel) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_cancel)) }
+        }
+    }
+}
+
+/**
+ * Probes [pick] with :streams and shows QualityPickerSheet (MediaChoice artboard). Refused streams (the seven
+ * protection classes of D-105 §7.5 and the other refusal reasons) are shown with their reason; nothing starts
+ * without the user's tap on Download.
+ */
+@Composable
+fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String) -> Unit) {
+    var probe by remember(pick) { mutableStateOf<StreamProbe?>(null) }
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    LaunchedEffect(pick) {
+        probe = runCatching { AppGraph.streams.probe(pick.url, pick.headers) }
+            .getOrElse { StreamProbe(null, Refusal(RefusalReason.MALFORMED, it.message ?: "")) }
+    }
+    val p = probe
+    if (p == null) {
+        AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.stream_reading), modifier = Modifier.semantics { heading() }) },
+            text = { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } },
+            confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+        )
+        return
+    }
+    QualityPickerSheet(
+        manifest = p.manifest,
+        refusal = p.refusal,
+        onDownload = { choice ->
+            val name = pick.fileName?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: StreamsHost.defaultName(pick.url)
+            scope.launch {
+                runCatching { AppGraph.streams.start(pick.url, pick.headers, choice.variant, choice.audio, choice.subtitles, name) }
+                    .onSuccess { onStarted(name) }
+                    .onFailure { Platform.toast(context, context.getString(R.string.add_failed, it.message ?: it.javaClass.simpleName)) }
+                onDismiss()
+            }
+        },
+        onDismiss = onDismiss,
+    )
+}

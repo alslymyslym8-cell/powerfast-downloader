@@ -273,4 +273,42 @@
     </plurals>
     <string name="err_portal_title">وصلت صفحة دخول بدل الملف</string>
     <string name="err_portal_body">ردّت الشبكة أو الموقع بصفحة ويب (غالباً صفحة تسجيل دخول لشبكة واي فاي أو للموقع) بدلاً من الملف، فلم يُكتب شيء. سجّل الدخول من صفحة الرابط ثم أعد المحاولة.</string>
+
+    <!-- R1b integration (torrent, streams, browser) -->
+    <string name="nav_torrents">تورنت</string>
+    <string name="nav_browser">المتصفح</string>
+    <string name="torrents_title">التورنت</string>
+    <string name="torrents_empty">لا توجد ملفات تورنت بعد</string>
+    <string name="torrents_empty_body">أضف رابط magnet أو افتح ملف تورنت (‎.torrent)</string>
+    <string name="torrent_add_magnet">إضافة رابط magnet</string>
+    <string name="torrent_open_file">فتح ملف تورنت</string>
+    <string name="torrent_magnet_label">رابط magnet</string>
+    <string name="torrent_magnet_invalid">يجب أن يبدأ الرابط بـ magnet:?</string>
+    <string name="torrent_added">أُضيف التورنت</string>
+    <string name="torrent_details_title">تفاصيل التورنت</string>
+    <string name="torrent_speeds">تنزيل %1$s · رفع %2$s</string>
+    <string name="torrent_row_description">%1$s، %2$s، %3$s</string>
+    <string name="action_add_torrent">إضافة تورنت</string>
+    <string name="action_remove_from_list">إزالة من القائمة</string>
+    <string name="settings_group_r1b">التورنت والمتصفح</string>
+    <string name="settings_torrent">إعدادات التورنت</string>
+    <string name="settings_torrent_note">البذر، الحدود، المتتبعات، مجلد المراقبة</string>
+    <string name="settings_browser">المتصفح المدمج</string>
+    <string name="settings_browser_note">فتح المتصفح لالتقاط الروابط والوسائط</string>
+    <string name="settings_overlay">نافذة التقدم العائمة</string>
+    <string name="settings_overlay_note">تعرض تقدم التنزيلات فوق التطبيقات الأخرى</string>
+    <string name="streams_title">البث (HLS / DASH)</string>
+    <string name="stream_state_queued">في الانتظار</string>
+    <string name="stream_state_resolving">جارٍ تحليل البث</string>
+    <string name="stream_state_downloading">جارٍ التنزيل</string>
+    <string name="stream_state_paused">متوقف مؤقتًا</string>
+    <string name="stream_state_merging">جارٍ الدمج</string>
+    <string name="stream_state_completed">اكتمل</string>
+    <string name="stream_state_failed">فشل</string>
+    <string name="stream_state_cancelled">أُلغي</string>
+    <string name="stream_restore_failed">تعذّر الاستئناف بعد إعادة التشغيل؛ اضغط استئناف للمحاولة</string>
+    <string name="stream_publish_failed">اكتمل، لكن تعذّر نسخه إلى Download/PowerFast</string>
+    <string name="stream_parts">%1$s من %2$s جزء</string>
+    <string name="stream_reading">جارٍ قراءة البث…</string>
+    <string name="stream_added">بدأ تنزيل البث: %1$s</string>
 </resources>

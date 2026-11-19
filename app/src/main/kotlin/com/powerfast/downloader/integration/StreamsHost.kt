@@ -1,0 +1,281 @@
+package com.powerfast.downloader.integration
+
+import android.content.Context
+import com.powerfast.core.util.FileNames
+import com.powerfast.downloads.DownloadsShared
+import com.powerfast.downloads.HostedWork
+import com.powerfast.streams.android.StreamJob
+import com.powerfast.streams.android.StreamJobState
+import com.powerfast.streams.android.StreamProbe
+import com.powerfast.streams.android.StreamsConfig
+import com.powerfast.streams.android.StreamsEngine
+import com.powerfast.streams.model.Refusal
+import com.powerfast.streams.model.RefusalReason
+import com.powerfast.streams.model.StreamPolicy
+import com.powerfast.streams.model.StreamRendition
+import com.powerfast.streams.model.StreamVariant
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+
+/** A stream job as the list shows it: the engine's job plus where its files were published. */
+data class StreamEntry(
+    val job: StreamJob,
+    val publishedUris: List<String> = emptyList(),
+    val publishFailed: Boolean = false,
+    /** True when the job could not be started again after a restart (link expired, refused, offline). */
+    val restoreFailed: Boolean = false,
+)
+
+/**
+ * HLS / DASH in the main process (FR-384, FR-143). The engine uses the downloads module's transport, so the
+ * proxy rules (ADR-019) and the global speed limit (ADR-017) apply; parts live in app-private storage, final
+ * files land in app-specific storage and are then published to Download/PowerFast by the same Publisher as
+ * HTTP downloads. Start requests are persisted (no cookies/headers in clear: headers only encrypted with
+ * SecretBox, else dropped) so jobs start again after process death and resume from their segment journal.
+ * Policy: [StreamPolicy] defaults — plain AES-128 HLS allowed under D-106 ([StreamPolicy.CLEAR_KEY_AES128]).
+ */
+class StreamsHost(context: Context) {
+    private val app = context.applicationContext
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val store = StreamRequestStore(app)
+    private val publishLock = Mutex()
+
+    val engine = StreamsEngine(
+        app,
+        DownloadsShared.transport(app),
+        StreamsConfig(
+            workRoot = File(app.filesDir, "streams/work").apply { mkdirs() },
+            outputDir = File(app.getExternalFilesDir(null) ?: app.filesDir, "streams/out").apply { mkdirs() },
+            policy = StreamPolicy(),
+        ),
+    )
+
+    private val published = MutableStateFlow<Map<Long, List<String>>>(emptyMap())
+    private val publishFailed = MutableStateFlow<Set<Long>>(emptySet())
+    private val orphans = MutableStateFlow<List<StreamRequest>>(emptyList())
+    private val handled = ConcurrentHashMap.newKeySet<Long>()
+
+    private val entriesState = MutableStateFlow<List<StreamEntry>>(emptyList())
+    val entries: StateFlow<List<StreamEntry>> = entriesState.asStateFlow()
+
+    /** Keeps the downloads host (foreground service) while a stream job runs. */
+    val hostedWork: HostedWork = object : HostedWork {
+        override val needsHost: StateFlow<Boolean> = engine.jobs
+            .map { list -> list.any { it.state in ACTIVE } }
+            .stateIn(scope, SharingStarted.Eagerly, false)
+        override suspend fun onHostAttached() {}
+        override suspend fun onHostReleased() {}
+        override suspend fun checkpoint() {} // the segment journal commits itself
+        override fun applyRateBudget(downloadBytesPerSecond: Long?) {} // the shared transport uses the global limiter
+        override suspend fun onProxy(proxy: String?) {} // the shared transport follows Settings.proxy
+    }
+
+    init {
+        scope.launch {
+            kotlinx.coroutines.flow.combine(engine.jobs, published, publishFailed, orphans) { jobs, pub, failed, orph ->
+                val live = jobs.map { StreamEntry(it, pub[it.id].orEmpty(), it.id in failed) }
+                val dead = orph.filter { o -> jobs.none { it.id == o.id } }.map { o ->
+                    StreamEntry(StreamJob(o.id, o.url, o.fileName, o.qualityLabel, StreamJobState.FAILED, failureCode = "RESTORE"), restoreFailed = true)
+                }
+                (live + dead).sortedByDescending { it.job.id }
+            }.collect { entriesState.value = it }
+        }
+        scope.launch { engine.jobs.collect { onJobs(it) } }
+        scope.launch { restore() }
+    }
+
+    suspend fun probe(url: String, headers: Map<String, String>): StreamProbe =
+        try {
+            engine.probe(url, headers)
+        } catch (e: Exception) {
+            StreamProbe(null, Refusal(RefusalReason.MALFORMED, e.message ?: e.javaClass.simpleName))
+        }
+
+    /** Starts the chosen streams and persists the request. Returns the job id. */
+    suspend fun start(
+        url: String,
+        headers: Map<String, String>,
+        variant: StreamVariant,
+        audio: StreamRendition?,
+        subtitles: List<StreamRendition>,
+        fileName: String,
+    ): Long {
+        val name = FileNames.sanitize(fileName.ifBlank { defaultName(url) })
+        val id = engine.start(variant, audio, subtitles, name)
+        store.put(StreamRequest(id, url, variant.id, variant.qualityLabel, audio?.id, subtitles.map { it.id }, name, headers, paused = false))
+        return id
+    }
+
+    suspend fun pause(id: Long) { engine.pause(id); store.update(id) { it.copy(paused = true) } }
+
+    suspend fun resume(id: Long) {
+        val orphan = orphans.value.firstOrNull { it.id == id }
+        if (orphan != null) {
+            orphans.update { l -> l.filterNot { it.id == id } }
+            restoreOne(orphan.copy(paused = false))
+            return
+        }
+        engine.resume(id)
+        store.update(id) { it.copy(paused = false) }
+    }
+
+    suspend fun cancel(id: Long) {
+        orphans.update { l -> l.filterNot { it.id == id } }
+        runCatching { engine.cancel(id) }
+        File(app.filesDir, "streams/work/stream-$id").deleteRecursively()
+        store.remove(id)
+    }
+
+    /** Removes a finished or failed entry from the list (files stay in Download/PowerFast). */
+    fun dismiss(id: Long) {
+        orphans.update { l -> l.filterNot { it.id == id } }
+        published.update { it - id }
+        entriesState.update { l -> l.filterNot { it.job.id == id } }
+        store.remove(id)
+    }
+
+    private fun onJobs(jobs: List<StreamJob>) {
+        for (j in jobs) {
+            when (j.state) {
+                StreamJobState.COMPLETED -> if (handled.add(j.id)) scope.launch { publish(j) }
+                StreamJobState.CANCELLED -> store.remove(j.id)
+                else -> {}
+            }
+        }
+    }
+
+    private suspend fun publish(j: StreamJob) = publishLock.withLock {
+        val uris = ArrayList<String>()
+        var failed = false
+        for (path in j.outputFiles + j.subtitleFiles) {
+            val f = File(path)
+            if (!f.isFile) continue
+            try {
+                uris += DownloadsShared.publish(app, f, f.name, null).uri
+            } catch (e: Exception) {
+                failed = true // the file stays in app-specific storage; the row says so
+            }
+        }
+        published.update { it + (j.id to uris) }
+        if (failed) publishFailed.update { it + j.id }
+        store.remove(j.id)
+    }
+
+    /** After process death: probe again and start each persisted request with its old id (journal resume). */
+    private suspend fun restore() {
+        for (r in store.all()) restoreOne(r)
+    }
+
+    private suspend fun restoreOne(r: StreamRequest) {
+        try {
+            val probe = engine.probe(r.url, r.headers)
+            val m = probe.manifest
+            if (m == null || probe.refusal != null) throw IllegalStateException(probe.refusal?.message ?: "probe failed")
+            val variant = m.variants.firstOrNull { it.id == r.variantId } ?: throw IllegalStateException("variant gone")
+            val audio = r.audioId?.let { a -> m.audio.firstOrNull { it.id == a } }
+            val subs = m.subtitles.filter { it.id in r.subtitleIds }
+            engine.start(variant, audio, subs, r.fileName, jobId = r.id)
+            if (r.paused) engine.pause(r.id)
+        } catch (e: Exception) {
+            orphans.update { l -> l.filterNot { it.id == r.id } + r }
+        }
+    }
+
+    companion object {
+        val ACTIVE = setOf(StreamJobState.QUEUED, StreamJobState.RESOLVING, StreamJobState.DOWNLOADING, StreamJobState.MERGING)
+
+        fun defaultName(url: String): String {
+            val last = FileNames.fromUrl(url) ?: "stream"
+            return last.substringBeforeLast('.').ifBlank { "stream" }
+        }
+    }
+}
+
+/** A persisted start request (the variant, audio and subtitle choice by id). */
+data class StreamRequest(
+    val id: Long,
+    val url: String,
+    val variantId: String,
+    val qualityLabel: String,
+    val audioId: String?,
+    val subtitleIds: List<String>,
+    val fileName: String,
+    /** In memory; on disk only as SecretBox cipher text (dropped when the Keystore is unusable). */
+    val headers: Map<String, String>,
+    val paused: Boolean,
+)
+
+/** SharedPreferences store of [StreamRequest]s; app-private, excluded from backup (allowBackup=false). */
+internal class StreamRequestStore(context: Context) {
+    private val prefs = context.getSharedPreferences("pf_stream_requests", Context.MODE_PRIVATE)
+    private val lock = Any()
+
+    fun all(): List<StreamRequest> = synchronized(lock) {
+        prefs.all.values.mapNotNull { v -> (v as? String)?.let { runCatching { decode(it) }.getOrNull() } }.sortedBy { it.id }
+    }
+
+    fun update(id: Long, f: (StreamRequest) -> StreamRequest) {
+        synchronized(lock) {
+            val cur = prefs.getString(id.toString(), null)?.let { runCatching { decode(it) }.getOrNull() } ?: return
+            prefs.edit().putString(id.toString(), encode(f(cur))).apply()
+        }
+    }
+
+    fun remove(id: Long) {
+        synchronized(lock) { prefs.edit().remove(id.toString()).apply() }
+    }
+
+    fun put(r: StreamRequest) {
+        synchronized(lock) { prefs.edit().putString(r.id.toString(), encode(r)).apply() }
+    }
+
+    private fun encode(r: StreamRequest): String = JSONObject().apply {
+        put("id", r.id)
+        put("url", r.url)
+        put("variant", r.variantId)
+        put("quality", r.qualityLabel)
+        r.audioId?.let { put("audio", it) }
+        put("subs", JSONArray(r.subtitleIds))
+        put("name", r.fileName)
+        put("paused", r.paused)
+        if (r.headers.isNotEmpty()) {
+            val cipher = DownloadsShared.encrypt(JSONObject(r.headers as Map<*, *>).toString())
+            if (cipher != null) put("headers", cipher) // never in clear
+        }
+    }.toString()
+
+    private fun decode(s: String): StreamRequest {
+        val o = JSONObject(s)
+        val subs = o.optJSONArray("subs")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
+        val headers = DownloadsShared.decrypt(o.optString("headers").takeIf { it.isNotEmpty() })?.let { plain ->
+            val h = JSONObject(plain)
+            h.keys().asSequence().associateWith { h.getString(it) }
+        }.orEmpty()
+        return StreamRequest(
+            id = o.getLong("id"),
+            url = o.getString("url"),
+            variantId = o.getString("variant"),
+            qualityLabel = o.optString("quality"),
+            audioId = o.optString("audio").takeIf { o.has("audio") },
+            subtitleIds = subs,
+            fileName = o.getString("name"),
+            headers = headers,
+            paused = o.optBoolean("paused"),
+        )
+    }
+}

@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.powerfast.downloader.AppGraph
+import com.powerfast.downloader.integration.StreamHandoff
 import com.powerfast.model.AddRequest
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadsApi
@@ -21,6 +22,12 @@ sealed interface ProbeUi {
     data object Loading : ProbeUi
     data class Done(val result: ProbeResult) : ProbeUi
     data class Failed(val message: String) : ProbeUi
+}
+
+/** The add sheet hands the link to another engine (R1b): a magnet link, or an HLS/DASH manifest. */
+sealed interface AddRoute {
+    data class Magnet(val uri: String) : AddRoute
+    data class Stream(val url: String, val headers: Map<String, String>, val fileName: String?) : AddRoute
 }
 
 /** Hash algorithms offered in the add sheet; [hexLength] validates the pasted value. */
@@ -58,6 +65,11 @@ class AddViewModel : ViewModel() {
         private set
     var busy by mutableStateOf(false)
         private set
+    /** Set when the link belongs to the torrent or streams engine; AppRoot opens their sheet. */
+    var route by mutableStateOf<AddRoute?>(null)
+        private set
+
+    fun consumeRoute() { route = null }
 
     private var probeJob: Job? = null
 
@@ -81,6 +93,7 @@ class AddViewModel : ViewModel() {
         advancedOpen = false
         duplicate = null
         busy = false
+        route = null
         if (prefill != null) onUrlChange(prefill)
     }
 
@@ -97,6 +110,10 @@ class AddViewModel : ViewModel() {
     fun onUrlChange(value: String) {
         url = value
         probeJob?.cancel()
+        if (com.powerfast.downloader.ui.torrent.isMagnet(value)) {
+            route = AddRoute.Magnet(value.trim())
+            return
+        }
         if (!isHttpUrl(value)) {
             probe = ProbeUi.Idle
             return
@@ -104,6 +121,11 @@ class AddViewModel : ViewModel() {
         // C-0110: connect as soon as a link is there, after a short pause in typing.
         probeJob = viewModelScope.launch {
             delay(500)
+            // .m3u8 / .mpd: no plain probe, the quality picker reads the manifest (FR-143).
+            if (StreamHandoff.isManifest(url.trim(), null)) {
+                route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
+                return@launch
+            }
             runProbe()
         }
     }
@@ -121,6 +143,11 @@ class AddViewModel : ViewModel() {
             onFailure = { e -> ProbeUi.Failed(e.message ?: e.javaClass.simpleName) },
         )
         val done = probe as? ProbeUi.Done
+        if (done != null && StreamHandoff.isManifest(done.result.finalUrl, done.result.mimeType)) {
+            // Content-Type says HLS / DASH (application/vnd.apple.mpegurl, application/x-mpegURL, application/dash+xml).
+            route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
+            return
+        }
         if (done != null && name.isBlank()) name = done.result.fileName
     }
 
@@ -144,6 +171,10 @@ class AddViewModel : ViewModel() {
         if (!canSubmit) return
         val cleanUrl = url.trim()
         val finalName = name.trim()
+        if (StreamHandoff.isManifest(cleanUrl, (probe as? ProbeUi.Done)?.result?.mimeType)) {
+            route = AddRoute.Stream(cleanUrl, headers(), finalName.ifBlank { null })
+            return
+        }
         if (!force) {
             val dup = existing.firstOrNull { it.url == cleanUrl } ?: existing.firstOrNull { finalName.isNotEmpty() && it.fileName.equals(finalName, ignoreCase = true) }
             if (dup != null) {

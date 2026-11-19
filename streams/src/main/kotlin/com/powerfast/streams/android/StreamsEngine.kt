@@ -99,12 +99,23 @@ class StreamsEngine(
         }
     }
 
-    override suspend fun start(variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String): Long {
+    override suspend fun start(variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String): Long =
+        start(variant, audio, subtitles, fileName, jobId = null)
+
+    /**
+     * As [start], with a fixed [jobId] (lead integration): a request persisted by the app is started again
+     * after process death with its old id, so the same work folder and segment journal are reused (resume).
+     */
+    suspend fun start(variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String, jobId: Long?): Long {
         val (manifest, headers) = probed.values.firstOrNull { (m, _) -> variant in m.variants }
             ?: throw IllegalArgumentException("variant ${variant.id} was not returned by probe()")
         manifest.refusal?.let { throw it.toException() }
         val subs = if (config.subtitleSideFiles) subtitles else emptyList()
-        val id = ids.incrementAndGet()
+        if (jobId != null) {
+            require(jobId !in running) { "job $jobId is already running" }
+            ids.updateAndGet { maxOf(it, jobId) }
+        }
+        val id = jobId ?: ids.incrementAndGet()
         val r = Running(Request(manifest, headers, variant, audio, subs, fileName))
         running[id] = r
         put(StreamJob(id, manifest.sourceUrl, fileName, variant.qualityLabel, StreamJobState.QUEUED))

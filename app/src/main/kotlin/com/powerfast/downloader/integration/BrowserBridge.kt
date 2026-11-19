@@ -1,0 +1,260 @@
+package com.powerfast.downloader.integration
+
+import android.app.Service
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Bundle
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.IBinder
+import android.os.Message
+import android.os.Messenger
+import android.os.Process
+import com.powerfast.downloader.AppGraph
+import com.powerfast.downloader.MainActivity
+import com.powerfast.model.AddRequest
+import com.powerfast.model.DownloadItem
+import com.powerfast.model.DownloadsApi
+import com.powerfast.model.ProbeResult
+import com.powerfast.model.Settings
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+/**
+ * Cross-process link from the browser (process ":browser", ADR-008) to the download service in the main process.
+ * A bound service, not exported (only this app's uid can bind) and every message is checked against our own uid.
+ * Carries url, file name, Referer, User-Agent and — only after the per-site consent the browser asks for — Cookie.
+ * Nothing of it is logged or written anywhere; HLS/DASH manifests open the quality picker in the main process,
+ * with their headers kept in memory only ([StreamHandoff]).
+ */
+internal object BridgeProtocol {
+    const val SETTINGS = 1
+    const val PROBE = 2
+    const val ADD = 3
+
+    const val K_URL = "url"
+    const val K_NAME = "name"
+    const val K_HEADERS_KEYS = "hk"
+    const val K_HEADERS_VALUES = "hv"
+    const val K_PROXY = "proxy"
+    const val K_ERROR = "error"
+    const val K_ID = "id"
+    const val K_FINAL_URL = "finalUrl"
+    const val K_MIME = "mime"
+    const val K_TOTAL = "total"
+    const val K_RESUMABLE = "resumable"
+
+    fun putHeaders(b: Bundle, h: Map<String, String>) {
+        b.putStringArray(K_HEADERS_KEYS, h.keys.toTypedArray())
+        b.putStringArray(K_HEADERS_VALUES, h.values.toTypedArray())
+    }
+
+    fun headers(b: Bundle): Map<String, String> {
+        val k = b.getStringArray(K_HEADERS_KEYS) ?: return emptyMap()
+        val v = b.getStringArray(K_HEADERS_VALUES) ?: return emptyMap()
+        return k.indices.filter { it < v.size }.associate { k[it] to v[it] }
+    }
+}
+
+/** HLS/DASH links handed over from the browser: kept in memory until the picker opens (never in an intent). */
+object StreamHandoff {
+    data class Pending(val url: String, val headers: Map<String, String>, val fileName: String?)
+
+    private val pending = ConcurrentHashMap<Long, Pending>()
+    private val random = java.security.SecureRandom()
+
+    /** Random token: MainActivity is exported, so another app must not be able to guess a pending hand-off. */
+    fun put(p: Pending): Long {
+        var t: Long
+        do { t = random.nextLong() and Long.MAX_VALUE } while (t == 0L || pending.putIfAbsent(t, p) != null)
+        return t
+    }
+
+    fun take(token: Long): Pending? = pending.remove(token)
+
+    fun isManifest(url: String, mime: String?): Boolean {
+        val m = mime?.substringBefore(';')?.trim()?.lowercase()
+        if (m in MANIFEST_MIMES) return true
+        val path = url.substringBefore('#').substringBefore('?').lowercase()
+        return path.endsWith(".m3u8") || path.endsWith(".mpd")
+    }
+
+    private val MANIFEST_MIMES = setOf(
+        "application/vnd.apple.mpegurl", "application/x-mpegurl", "audio/mpegurl", "audio/x-mpegurl", "application/dash+xml",
+    )
+}
+
+/** Main process side. */
+class BrowserBridgeService : Service() {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private lateinit var messenger: Messenger
+
+    override fun onCreate() {
+        super.onCreate()
+        val thread = HandlerThread("pf-browser-bridge").apply { start() }
+        messenger = Messenger(object : Handler(thread.looper) {
+            override fun handleMessage(msg: Message) {
+                if (msg.sendingUid != Process.myUid()) return // own uid only (the service is not exported either)
+                val reply = msg.replyTo ?: return
+                val what = msg.what
+                val seq = msg.arg1
+                val data = Bundle(msg.data)
+                scope.launch {
+                    val out = runCatching { handle(what, data) }.getOrElse { e -> Bundle().apply { putString(BridgeProtocol.K_ERROR, e.message ?: e.javaClass.simpleName) } }
+                    runCatching { reply.send(Message.obtain(null, what, seq, 0).apply { this.data = out }) }
+                }
+            }
+        })
+    }
+
+    override fun onBind(intent: Intent?): IBinder = messenger.binder
+
+    private suspend fun handle(what: Int, b: Bundle): Bundle {
+        val api = AppGraph.api
+        val out = Bundle()
+        when (what) {
+            BridgeProtocol.SETTINGS -> {
+                val s = api.settings.first()
+                out.putString(BridgeProtocol.K_PROXY, s.proxy)
+            }
+            BridgeProtocol.PROBE -> {
+                val r = api.probe(b.getString(BridgeProtocol.K_URL).orEmpty(), BridgeProtocol.headers(b))
+                out.putString(BridgeProtocol.K_FINAL_URL, r.finalUrl)
+                out.putString(BridgeProtocol.K_NAME, r.fileName)
+                out.putString(BridgeProtocol.K_MIME, r.mimeType)
+                r.totalBytes?.let { out.putLong(BridgeProtocol.K_TOTAL, it) }
+                out.putBoolean(BridgeProtocol.K_RESUMABLE, r.resumable)
+                r.error?.let { out.putString(BridgeProtocol.K_ERROR, it) }
+            }
+            BridgeProtocol.ADD -> {
+                val url = b.getString(BridgeProtocol.K_URL).orEmpty()
+                val name = b.getString(BridgeProtocol.K_NAME)
+                val headers = BridgeProtocol.headers(b)
+                if (StreamHandoff.isManifest(url, null)) {
+                    // HLS/DASH: the user picks the quality in the main app (QualityPickerSheet); no silent start.
+                    val token = StreamHandoff.put(StreamHandoff.Pending(url, headers, name))
+                    startActivity(
+                        Intent(this, MainActivity::class.java)
+                            .setAction(MainActivity.ACTION_PICK_STREAM)
+                            .putExtra(MainActivity.EXTRA_STREAM_TOKEN, token)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                    out.putLong(BridgeProtocol.K_ID, 0)
+                } else {
+                    out.putLong(BridgeProtocol.K_ID, api.add(AddRequest(url = url, fileName = name, headers = headers)))
+                }
+            }
+            else -> throw IllegalArgumentException("unknown request $what")
+        }
+        return out
+    }
+}
+
+/** ":browser" side: the [DownloadsApi] the browser gets through BrowserHost. Only settings, probe and add. */
+class BrowserBridgeClient private constructor(context: Context) : DownloadsApi {
+    private val app = context.applicationContext
+    private val pending = ConcurrentHashMap<Int, CompletableDeferred<Bundle>>()
+    private val seq = AtomicInteger(1)
+    @Volatile private var service: CompletableDeferred<Messenger> = CompletableDeferred()
+    @Volatile private var bound = false
+
+    private val replies = Messenger(object : Handler(HandlerThread("pf-bridge-client").apply { start() }.looper) {
+        override fun handleMessage(msg: Message) {
+            pending.remove(msg.arg1)?.complete(Bundle(msg.data))
+        }
+    })
+
+    private val connection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
+            if (binder != null) service.complete(Messenger(binder))
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            service = CompletableDeferred()
+            pending.values.forEach { it.completeExceptionally(IllegalStateException("download service disconnected")) }
+            pending.clear()
+        }
+    }
+
+    private fun ensureBound() {
+        if (bound) return
+        synchronized(this) {
+            if (bound) return
+            bound = app.bindService(Intent(app, BrowserBridgeService::class.java), connection, Context.BIND_AUTO_CREATE)
+        }
+    }
+
+    private suspend fun call(what: Int, data: Bundle): Bundle {
+        ensureBound()
+        return withTimeout(TIMEOUT_MS) {
+            val m = service.await()
+            val id = seq.getAndIncrement()
+            val d = CompletableDeferred<Bundle>()
+            pending[id] = d
+            m.send(Message.obtain(null, what, id, 0).apply { this.data = data; replyTo = replies })
+            d.await()
+        }
+    }
+
+    override val downloads: Flow<List<DownloadItem>> = flowOf(emptyList())
+
+    override val settings: Flow<Settings> = flow {
+        val r = call(BridgeProtocol.SETTINGS, Bundle())
+        r.getString(BridgeProtocol.K_ERROR)?.let { throw IllegalStateException(it) }
+        emit(Settings(proxy = r.getString(BridgeProtocol.K_PROXY)))
+    }
+
+    override suspend fun probe(url: String, headers: Map<String, String>): ProbeResult {
+        val r = call(BridgeProtocol.PROBE, Bundle().apply { putString(BridgeProtocol.K_URL, url); BridgeProtocol.putHeaders(this, headers) })
+        return ProbeResult(
+            finalUrl = r.getString(BridgeProtocol.K_FINAL_URL) ?: url,
+            fileName = r.getString(BridgeProtocol.K_NAME) ?: "download",
+            mimeType = r.getString(BridgeProtocol.K_MIME),
+            totalBytes = if (r.containsKey(BridgeProtocol.K_TOTAL)) r.getLong(BridgeProtocol.K_TOTAL) else null,
+            resumable = r.getBoolean(BridgeProtocol.K_RESUMABLE),
+            error = r.getString(BridgeProtocol.K_ERROR),
+        )
+    }
+
+    override suspend fun add(request: AddRequest): Long {
+        val r = call(BridgeProtocol.ADD, Bundle().apply {
+            putString(BridgeProtocol.K_URL, request.url)
+            request.fileName?.let { putString(BridgeProtocol.K_NAME, it) }
+            BridgeProtocol.putHeaders(this, request.headers)
+        })
+        r.getString(BridgeProtocol.K_ERROR)?.let { throw IllegalStateException(it) }
+        return r.getLong(BridgeProtocol.K_ID)
+    }
+
+    private fun unsupported(): Nothing = throw UnsupportedOperationException("not available in the browser process")
+    override suspend fun pause(id: Long) = unsupported()
+    override suspend fun resume(id: Long) = unsupported()
+    override suspend fun retry(id: Long) = unsupported()
+    override suspend fun cancel(id: Long) = unsupported()
+    override suspend fun delete(id: Long, deleteFile: Boolean) = unsupported()
+    override suspend fun move(id: Long, toPosition: Int) = unsupported()
+    override suspend fun pauseAll() = unsupported()
+    override suspend fun resumeAll() = unsupported()
+    override suspend fun updateSettings(transform: (Settings) -> Settings) = unsupported()
+    override suspend fun openTarget(id: Long): String? = unsupported()
+
+    companion object {
+        private const val TIMEOUT_MS = 30_000L
+        @Volatile private var instance: BrowserBridgeClient? = null
+
+        fun get(context: Context): BrowserBridgeClient =
+            instance ?: synchronized(this) { instance ?: BrowserBridgeClient(context).also { instance = it } }
+    }
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="file_digests_action">Calculate file checksums</string>
+    <string name="file_digests_busy">Calculating checksums…</string>
+    <string name="file_digests_unavailable">Could not read the file to calculate its checksums.</string>
+</resources>

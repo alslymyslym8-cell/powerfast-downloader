@@ -160,6 +160,9 @@ fun DetailsScreen(
 
             SectionTitle(stringResource(R.string.details_overview))
             Properties(item)
+            if (item.state == DownloadState.COMPLETED) {
+                FileDigests(item.id, vm::openTarget)
+            }
         }
     }
 

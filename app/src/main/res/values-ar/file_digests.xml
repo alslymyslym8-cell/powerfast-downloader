@@ -1,0 +1,5 @@
+<resources>
+    <string name="file_digests_action">احسب بصمات الملف</string>
+    <string name="file_digests_busy">جارٍ حساب البصمات…</string>
+    <string name="file_digests_unavailable">تعذّرت قراءة الملف لحساب بصماته.</string>
+</resources>

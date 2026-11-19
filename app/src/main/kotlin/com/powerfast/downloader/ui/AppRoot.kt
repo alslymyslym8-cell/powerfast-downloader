@@ -165,11 +165,39 @@ fun AppRoot(
             addOpen = true
         }
 
-        val openItem: (DownloadItem) -> Unit = { item ->
-            scope.launch {
-                val target = runCatching { downloadsVm.openTarget(item.id) }.getOrNull()
-                Platform.openFile(context, target, item.mimeType)
+        var completedChoice by remember { mutableStateOf<DownloadItem?>(null) }
+        val openItem: (DownloadItem) -> Unit = { item -> completedChoice = item }
+        completedChoice?.let { item ->
+            var resolved by remember(item.id) { mutableStateOf(false) }
+            var target by remember(item.id) { mutableStateOf<String?>(null) }
+            LaunchedEffect(item.id) {
+                val candidate = downloadsVm.openTarget(item.id)
+                target = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    candidate?.takeIf { value ->
+                        runCatching {
+                            context.contentResolver.openFileDescriptor(android.net.Uri.parse(value), "r")?.use { true } ?: false
+                        }.getOrDefault(false)
+                    }
+                }
+                resolved = true
             }
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { completedChoice = null },
+                title = { Text(item.fileName) },
+                text = { Text(stringResource(if (resolved && target == null) R.string.finished_unavailable else R.string.finished_choose)) },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(enabled = target != null, onClick = {
+                        completedChoice = null
+                        Platform.openFile(context, target, item.mimeType)
+                    }) { Text(stringResource(R.string.action_open)) }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        completedChoice = null
+                        openAdd(item.url, shared = false)
+                    }) { Text(stringResource(R.string.finished_again)) }
+                },
+            )
         }
 
         // Links from the share sheet, "open with" and the launcher shortcut (B1).

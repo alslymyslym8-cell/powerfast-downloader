@@ -1,0 +1,5 @@
+<resources>
+    <string name="finished_choose">هل تريد فتح الملف أم تنزيله مجددًا؟</string>
+    <string name="finished_unavailable">الملف المحفوظ مفقود أو تعذّرت قراءته.</string>
+    <string name="finished_again">تنزيل مجددًا</string>
+</resources>

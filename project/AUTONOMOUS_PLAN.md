@@ -156,3 +156,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 08:12 main = R1a inc1 (CI 44462646973 green, published); APK sent to sponsor. Streams green (44461465980). Emulator fix 2 (AVD path) pushed. Worktrees integrate + r1a-inc2.
 - 08:14 R1b browser green (44462917778): 54 rows mostly done; D-105 browser parts folded. Integration agent told to merge browser too.
 - 08:37 :discovery green (44465741118, 1186 tests; 420 formats, 470 signatures, 29 DRM IDs verified vs DASH-IF). Wiring into probe assigned to r1a-inc2 agent.
+- 08:53 main = 0.2.0-r1b.1 (integrate; CI 44467087826) APK sent. Registries/gap analysis done (1343 items: 535 covered, 634 partial, 174 new; 17 registries; 7 xlsx). D-107 status rule. Emulator run 44463496358 jobs running.

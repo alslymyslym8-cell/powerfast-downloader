@@ -83,6 +83,14 @@ data class ProbeResult(
     val totalBytes: Long?,
     val resumable: Boolean,
     val error: String?,
+    /** Discovery engine summary (D-105; added in R1a increment 2, defaulted): best candidate, e.g. "ZIP archive (zip)". */
+    val detectedType: String? = null,
+    /** Directive §22 status of DOWNLOAD for this resource, e.g. "Fully Supported", "Detection Only". */
+    val supportStatus: String? = null,
+    /** Identification conflicts, e.g. "HTML_INSTEAD_OF_FILE: …" (a login page or captive portal). */
+    val conflicts: List<String> = emptyList(),
+    /** Why the resource will not be downloaded (Refused / NotAvailable), when it will not. */
+    val blockedReason: String? = null,
 )
 
 data class AddRequest(

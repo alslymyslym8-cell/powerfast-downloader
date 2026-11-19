@@ -20,6 +20,8 @@ data class ProbeResult(
     val contentDisposition: String? = null,
     /** URL after redirects, if the transport reports it. */
     val finalUrl: String? = null,
+    /** All response headers (R1a inc2: discovery evidence, D-105 §8). */
+    val headers: Map<String, List<String>> = emptyMap(),
 )
 
 /**
@@ -50,6 +52,7 @@ class Probe(private val transport: Transport) {
                 r.code, total, ranged, validator, r.header("Content-Type"), r.protocol, retryAfter,
                 contentDisposition = r.header("Content-Disposition"),
                 finalUrl = r.finalUrl,
+                headers = r.allHeaders(),
             )
         }
     }

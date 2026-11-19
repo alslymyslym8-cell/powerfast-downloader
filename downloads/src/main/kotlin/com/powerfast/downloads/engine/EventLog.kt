@@ -20,13 +20,13 @@ internal class EventLog(private val dao: EventDao) {
     private val writer = Executors.newSingleThreadExecutor { r -> Thread(r, "pf-events").apply { isDaemon = true } }
     private var sincePrune = 0
 
-    fun log(taskId: Long?, level: Level, code: String, message: String? = null) {
+    fun log(taskId: Long?, level: Level, code: String, message: String? = null, maxLength: Int = MAX_MESSAGE) {
         pending += EventEntity(
             time = System.currentTimeMillis(),
             taskId = taskId,
             level = level.name,
             code = code.take(40),
-            message = Redactor.redact(message.orEmpty()).take(MAX_MESSAGE),
+            message = Redactor.redact(message.orEmpty()).take(maxLength),
         )
         if (scheduled.compareAndSet(false, true)) writer.execute { flush() }
     }
@@ -66,5 +66,7 @@ internal class EventLog(private val dao: EventDao) {
         const val KEEP = 5_000
         const val PRUNE_EVERY = 200
         const val MAX_MESSAGE = 500
+        /** A discovery report (already redacted by :discovery) may be longer. */
+        const val MAX_REPORT = 16 * 1024
     }
 }

@@ -52,6 +52,7 @@ room {
 dependencies {
     api(project(":model"))
     implementation(project(":core"))
+    implementation(project(":discovery"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.room.runtime)

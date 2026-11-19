@@ -108,7 +108,9 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             val clean = cleanHeaders(headers)
             val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT) + clean)
             val p = Probe(transport).probe(u)
-            val name = rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
+            val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
+            val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
+            val name = suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
             ProbeResult(
                 finalUrl = p.finalUrl ?: u,
                 fileName = name,
@@ -116,6 +118,10 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                 totalBytes = p.totalSize.takeIf { it > 0 },
                 resumable = p.rangeSupported && p.validator != null,
                 error = if (p.code in 200..299) null else "HTTP ${p.code}",
+                detectedType = dv?.detectedType,
+                supportStatus = dv?.supportStatus,
+                conflicts = dv?.conflicts.orEmpty(),
+                blockedReason = dv?.blockReason,
             )
         } catch (e: ProxySpec.InvalidProxyException) {
             err("proxy setting is invalid (downloads are blocked until it is fixed): ${e.message}")

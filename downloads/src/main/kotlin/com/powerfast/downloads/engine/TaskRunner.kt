@@ -141,7 +141,24 @@ internal class TaskRunner(
                 p.code == 401 || p.code == 403 || p.code == 410 -> return failOrFailover(FailureKind.LINK_EXPIRED, "HTTP ${p.code}", p.code)
                 else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
-            val name = if (t.nameFromUser) t.displayName else rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
+            // Universal Resource Discovery (D-105, architecture §8): identify the resource and let the engine selection decide.
+            val dv = Discovery.run(transport, t.url, p) { c ->
+                pauseHook = { c.cancel() }
+                if (stopped) c.cancel()
+            }
+            if (stopped) return endStopped(null)
+            if (dv != null) {
+                rt.events.log(taskId, EventLog.Level.INFO, "DISCOVERY", dv.reportJson, maxLength = EventLog.MAX_REPORT)
+                if (dv.htmlInsteadOfFile) {
+                    val net = rt.network.state
+                    if (net.captivePortal || !net.validated || t.probed) return portalWait("discovery: HTML instead of the file")
+                    return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file (${dv.conflicts.firstOrNull() ?: "HTML"}); sign in or open the link in a browser")
+                }
+                // Refused (e.g. DRM, expired signed URL) or NotAvailable (e.g. a streaming manifest until R1b): never overridden.
+                if (dv.blockReason != null) return fail(FailureKind.UNKNOWN, "not downloaded — ${dv.blockReason}")
+            }
+            val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
+            val name = if (t.nameFromUser) t.displayName else suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
             val size = p.totalSize.takeIf { it > 0 }
             t = rt.mutateRunning(taskId) {
                 it.copy(

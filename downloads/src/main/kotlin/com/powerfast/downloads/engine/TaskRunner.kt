@@ -263,7 +263,7 @@ internal class TaskRunner(
             return transient("partial file missing; starting again", 0, committedBefore, 0)
         }
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy)
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, t.destinationLabel)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)

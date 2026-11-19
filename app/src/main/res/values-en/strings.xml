@@ -311,4 +311,42 @@
     <string name="more_import_done">Added %1$d, already listed %2$d, unreadable lines %3$d</string>
     <string name="more_export_done">Saved</string>
     <string name="more_failed">Could not complete: %1$s</string>
+
+    <!-- R1b integration (torrent, streams, browser) -->
+    <string name="nav_torrents">Torrents</string>
+    <string name="nav_browser">Browser</string>
+    <string name="torrents_title">Torrents</string>
+    <string name="torrents_empty">No torrents yet</string>
+    <string name="torrents_empty_body">Add a magnet link or open a .torrent file</string>
+    <string name="torrent_add_magnet">Add magnet link</string>
+    <string name="torrent_open_file">Open .torrent file</string>
+    <string name="torrent_magnet_label">Magnet link</string>
+    <string name="torrent_magnet_invalid">The link must start with magnet:?</string>
+    <string name="torrent_added">Torrent added</string>
+    <string name="torrent_details_title">Torrent details</string>
+    <string name="torrent_speeds">Down %1$s · Up %2$s</string>
+    <string name="torrent_row_description">%1$s, %2$s, %3$s</string>
+    <string name="action_add_torrent">Add torrent</string>
+    <string name="action_remove_from_list">Remove from list</string>
+    <string name="settings_group_r1b">Torrent and browser</string>
+    <string name="settings_torrent">Torrent settings</string>
+    <string name="settings_torrent_note">Seeding, limits, trackers, watch folder</string>
+    <string name="settings_browser">Built-in browser</string>
+    <string name="settings_browser_note">Open the browser to catch links and media</string>
+    <string name="settings_overlay">Floating progress window</string>
+    <string name="settings_overlay_note">Shows download progress over other apps</string>
+    <string name="streams_title">Streams (HLS / DASH)</string>
+    <string name="stream_state_queued">Queued</string>
+    <string name="stream_state_resolving">Reading the stream</string>
+    <string name="stream_state_downloading">Downloading</string>
+    <string name="stream_state_paused">Paused</string>
+    <string name="stream_state_merging">Merging</string>
+    <string name="stream_state_completed">Completed</string>
+    <string name="stream_state_failed">Failed</string>
+    <string name="stream_state_cancelled">Cancelled</string>
+    <string name="stream_restore_failed">Could not continue after a restart; tap Resume to try again</string>
+    <string name="stream_publish_failed">Completed, but it could not be copied to Download/PowerFast</string>
+    <string name="stream_parts">%1$s of %2$s parts</string>
+    <string name="stream_reading">Reading the stream…</string>
+    <string name="stream_added">Stream download started: %1$s</string>
 </resources>

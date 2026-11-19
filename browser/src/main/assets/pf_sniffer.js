@@ -1,0 +1,92 @@
+// PowerFast browser sniffer (ADR-008): observes media on the page and reports it. It never blocks,
+// changes or delays the page, never reads page content beyond media URLs, and never touches keys.
+// EME use (requestMediaKeySystemAccess / setMediaKeys / "encrypted") is reported so the app can mark
+// the page's media as DRM-protected and refuse to download it (NFR-LEG-01).
+(function () {
+  try { if (window.__pfSniffer) return; window.__pfSniffer = true; } catch (e) { return; }
+  var bridge = window.pfBridge;
+  if (!bridge || !bridge.postMessage) return;
+  var sent = {};
+  function post(type, url, extra) {
+    try {
+      var key = type + '|' + (url || '') + '|' + (extra && extra.mime || '');
+      if (sent[key] && type !== 'meta') return;
+      sent[key] = 1;
+      var m = { t: type, u: url || '' };
+      if (extra) for (var k in extra) m[k] = extra[k];
+      bridge.postMessage(JSON.stringify(m));
+    } catch (e) {}
+  }
+  function abs(u) { try { return new URL(String(u), location.href).href; } catch (e) { return null; } }
+  var MEDIA = /\.(m3u8|mpd|mp4|m4v|webm|mkv|mov|mp3|m4a|aac|ogg|oga|opus|flac|wav)(\?|#|$)/i;
+  function maybe(u) { if (!u) return; var a = abs(u); if (a && /^https?:/i.test(a) && MEDIA.test(a)) post('net', a, null); }
+
+  // EME (DRM) detection only: the original function is always called unchanged.
+  try {
+    if (navigator.requestMediaKeySystemAccess) {
+      var rmksa = navigator.requestMediaKeySystemAccess;
+      navigator.requestMediaKeySystemAccess = function (ks, cfg) { post('eme', '', { ks: String(ks) }); return rmksa.apply(navigator, arguments); };
+    }
+  } catch (e) {}
+  try {
+    var smk = HTMLMediaElement.prototype.setMediaKeys;
+    if (smk) HTMLMediaElement.prototype.setMediaKeys = function (k) { if (k) post('eme', '', { ks: 'setMediaKeys' }); return smk.apply(this, arguments); };
+  } catch (e) {}
+  try { document.addEventListener('encrypted', function () { post('eme', '', { ks: 'encrypted' }); }, true); } catch (e) {}
+
+  // MSE: a MediaSource attached to an element means the real media comes from requests we observe natively.
+  try {
+    var coURL = URL.createObjectURL;
+    URL.createObjectURL = function (o) {
+      try { if (window.MediaSource && o instanceof MediaSource) post('mse', '', null); } catch (e) {}
+      return coURL.apply(URL, arguments);
+    };
+  } catch (e) {}
+
+  // SourceBuffer MIME types carry the codecs an MSE player uses.
+  try {
+    if (window.MediaSource && MediaSource.prototype.addSourceBuffer) {
+      var asb = MediaSource.prototype.addSourceBuffer;
+      MediaSource.prototype.addSourceBuffer = function (mime) { post('sb', '', { mime: String(mime).slice(0, 200) }); return asb.apply(this, arguments); };
+    }
+  } catch (e) {}
+
+  // fetch / XHR URLs that look like manifests or media files (service-worker requests may not reach WebView).
+  try {
+    var of = window.fetch;
+    if (of) window.fetch = function (i) { try { maybe(typeof i === 'string' ? i : (i && i.url)); } catch (e) {} return of.apply(this, arguments); };
+  } catch (e) {}
+  try {
+    var oo = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (m, u) { try { maybe(u); } catch (e) {} return oo.apply(this, arguments); };
+  } catch (e) {}
+
+  function scan() {
+    try {
+      var els = document.querySelectorAll('video,audio,video source,audio source');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var src = el.currentSrc || el.src || el.getAttribute('src');
+        if (src && /^(blob|mediasource):/i.test(src)) { post('blob', '', null); continue; }
+        if (!src || /^data:/i.test(src)) continue;
+        var a = abs(src);
+        if (a && /^https?:/i.test(a)) post('el', a, { mime: el.type || el.getAttribute('type') || '' });
+      }
+    } catch (e) {}
+  }
+  try {
+    document.addEventListener('loadedmetadata', function (ev) {
+      var el = ev.target;
+      if (!el || (el.tagName !== 'VIDEO' && el.tagName !== 'AUDIO')) return;
+      scan();
+      var src = el.currentSrc;
+      if (src && /^https?:/i.test(src)) post('meta', abs(src), { w: el.videoWidth || 0, h: el.videoHeight || 0, d: isFinite(el.duration) ? el.duration : 0 });
+    }, true);
+    document.addEventListener('play', scan, true);
+    document.addEventListener('DOMContentLoaded', scan);
+    setTimeout(scan, 1500);
+    var timer = 0;
+    new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(scan, 600); })
+      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  } catch (e) {}
+})();

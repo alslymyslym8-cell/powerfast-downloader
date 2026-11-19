@@ -72,6 +72,14 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
           echo "Room schema OK"
+      - name: R1b torrent module (:torrent, D-104) — JVM tests, AAR, packaging APK with libtorrent4j natives
+        run: ./gradlew :torrent:testDebugUnitTest :torrent:assembleDebug :torrent:assembleDebugAndroidTest --stacktrace
+
+      - name: R1b streams tests (HLS/DASH parsers, protection classes, segment journal resume)
+        run: ./gradlew :streams-core:test :streams:assembleDebug --continue --stacktrace
+
+      - name: R1b browser module (:browser, ADR-008/ADR-018)
+        run: ./gradlew :browser:assembleDebug :browser:testDebugUnitTest --stacktrace
 
       - name: Collect APKs
         run: |
@@ -90,6 +98,7 @@ jobs:
           ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-app.txt
           ./gradlew -q :spikes:dependencies --configuration debugRuntimeClasspath > dist/dependencies-spikes.txt
           ./gradlew -q :downloads:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-downloads.txt
+          ./gradlew -q :torrent:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-torrent.txt
 
       - name: Upload debug APKs
         if: always()
@@ -118,6 +127,11 @@ jobs:
             discovery/build/reports/tests/test/
             discovery/build/test-results/test/
             downloads/build/reports/tests/
+            torrent/build/reports/tests/
+            torrent/build/test-results/
+            streams-core/build/reports/tests/test/
+            streams-core/build/test-results/test/
+            browser/build/reports/tests/
           if-no-files-found: warn
 
       - name: Upload Room schema (main.db; commit it to downloads/schemas when it changes)
@@ -125,7 +139,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: room-schema
-          path: downloads/schemas/
+          path: |
+            downloads/schemas/
+            browser/schemas/
           if-no-files-found: warn
 
       - name: 16 KB page alignment check (zipalign -P 16)
@@ -137,6 +153,16 @@ jobs:
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null || { echo "::error::$apk is not 16 KB aligned"; exit 1; }
             echo "16 KB OK: $apk"
           done
+
+      - name: 16 KB check of the torrent native libraries (zipalign -P 16 + ELF PT_LOAD, ADR-007 S3)
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          APK=$(ls torrent/build/outputs/apk/androidTest/debug/*.apk | head -1)
+          "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$APK" | grep -E "\.so|Verification" || true
+          "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$APK" > /dev/null || { echo "::error::$APK is not 16 KB aligned"; exit 1; }
+          python3 torrent/scripts/check_so_alignment.py "$APK" | tee torrent-16k.txt
+          echo "### Torrent native libraries (16 KB)" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' torrent-16k.txt >> "$GITHUB_STEP_SUMMARY"
 
   licence:
     name: Licence scan (NFR-COMP-08)
@@ -154,7 +180,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -164,9 +190,13 @@ jobs:
             core/build/reports/dependency-license/
             app/build/reports/dependency-license/
             downloads/build/reports/dependency-license/
+            torrent/build/reports/dependency-license/
+            streams-core/build/reports/dependency-license/
+            streams/build/reports/dependency-license/
+            browser/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

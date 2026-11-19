@@ -25,7 +25,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
-        versionName = "0.1.0-r1a.1"
+        versionName = "0.3.0-r1a.2"
     }
 
     signingConfigs {
@@ -64,6 +64,8 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        // 16 KB pages (AD10): libtorrent4j natives stay uncompressed and page-aligned in the APK.
+        jniLibs.useLegacyPackaging = false
     }
 }
 
@@ -77,6 +79,10 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":model"))
     implementation(project(":downloads"))
+    // R1b (D-104): torrent (libtorrent4j), HLS/DASH streams, built-in browser (process ":browser").
+    implementation(project(":torrent"))
+    implementation(project(":streams"))
+    implementation(project(":browser"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

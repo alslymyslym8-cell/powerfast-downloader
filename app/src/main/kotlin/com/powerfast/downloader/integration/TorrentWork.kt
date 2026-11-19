@@ -1,0 +1,130 @@
+package com.powerfast.downloader.integration
+
+import android.content.Context
+import android.os.SystemClock
+import com.powerfast.downloads.DownloadsShared
+import com.powerfast.downloads.HostedWork
+import com.powerfast.torrent.AddTorrentOptions
+import com.powerfast.torrent.FilePriority
+import com.powerfast.torrent.SeedingOverride
+import com.powerfast.torrent.TorrentApi
+import com.powerfast.torrent.TorrentMetadata
+import com.powerfast.torrent.TorrentSource
+import com.powerfast.torrent.engine.TorrentEngine
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+/**
+ * The one [TorrentEngine] of the main process (ADR-007) and its adapter to the downloads host (D-104):
+ *  - the downloads foreground service starts the session when it attaches and stops it when it goes away;
+ *  - the service stays while the engine has active work (downloading, seeding, metadata, checking);
+ *  - a user action, or torrents restored at app start, keep the host for [GRACE_MS] so the session can restore
+ *    and the action can run before the engine reports active work;
+ *  - journal tick → [TorrentEngine.checkpoint]; global speed limit → [TorrentEngine.applyRateBudget];
+ *    Settings.proxy → [TorrentEngine.setProxy] (fail-closed in the engine, ADR-019).
+ */
+class TorrentWork(context: Context) : HostedWork {
+    private val app = context.applicationContext
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val engine = TorrentEngine(app)
+
+    private val pinned = MutableStateFlow(false)
+    @Volatile private var pinnedUntil = 0L
+    private var pinTimer: Job? = null
+    @Volatile private var hostAttached = false
+
+    override val needsHost: StateFlow<Boolean> =
+        combine(engine.hasActiveWork, pinned) { active, pin -> active || pin }
+            .stateIn(scope, SharingStarted.Eagerly, false)
+
+    /** What the UI uses: every call first makes sure the session runs (see [ensureRunning]). */
+    val api: TorrentApi = HostedTorrentApi()
+
+    init {
+        // Torrents from an earlier run: give the session a chance to restore and resume them.
+        scope.launch { if (engine.torrents.first().isNotEmpty()) ensureRunning() }
+    }
+
+    /** Keeps the host for a while, asks the queue for it, and starts the session at once (start is idempotent). */
+    suspend fun ensureRunning() {
+        pin()
+        DownloadsShared.kick(app)
+        engine.start()
+    }
+
+    private fun pin() {
+        pinnedUntil = SystemClock.elapsedRealtime() + GRACE_MS
+        pinned.value = true
+        if (pinTimer?.isActive == true) return
+        pinTimer = scope.launch {
+            while (true) {
+                val left = pinnedUntil - SystemClock.elapsedRealtime()
+                if (left <= 0) break
+                delay(left)
+            }
+            pinned.value = false
+            // No host and nothing to do: do not leave a session running without the service.
+            if (!hostAttached && !engine.hasActiveWork.value) runCatching { engine.stop() }
+        }
+    }
+
+    override suspend fun onHostAttached() {
+        hostAttached = true
+        engine.start()
+    }
+
+    override suspend fun onHostReleased() {
+        hostAttached = false
+        // A pending user action keeps the session until its grace time ends (then the timer stops it).
+        if (!pinned.value) engine.stop()
+    }
+
+    override suspend fun checkpoint() {
+        engine.checkpoint()
+    }
+
+    override fun applyRateBudget(downloadBytesPerSecond: Long?) {
+        engine.applyRateBudget(downloadBytesPerSecond, null)
+    }
+
+    override suspend fun onProxy(proxy: String?) {
+        engine.setProxy(proxy)
+    }
+
+    private inner class HostedTorrentApi : TorrentApi by engine {
+        private suspend fun <T> run(block: suspend () -> T): T {
+            ensureRunning()
+            return block()
+        }
+
+        override suspend fun inspect(source: TorrentSource, metadataTimeoutSeconds: Int): TorrentMetadata =
+            run { engine.inspect(source, metadataTimeoutSeconds) }
+
+        override suspend fun add(source: TorrentSource, options: AddTorrentOptions): String = run { engine.add(source, options) }
+        override suspend fun setFilePriorities(id: String, priorities: Map<Int, FilePriority>) = run { engine.setFilePriorities(id, priorities) }
+        override suspend fun setSequential(id: String, sequential: Boolean) = run { engine.setSequential(id, sequential) }
+        override suspend fun pause(id: String) = run { engine.pause(id) }
+        override suspend fun resume(id: String) = run { engine.resume(id) }
+        override suspend fun remove(id: String, deleteData: Boolean) = run { engine.remove(id, deleteData) }
+        override suspend fun pauseAll() = run { engine.pauseAll() }
+        override suspend fun resumeAll() = run { engine.resumeAll() }
+        override suspend fun forceRecheck(id: String) = run { engine.forceRecheck(id) }
+        override suspend fun announce(id: String) = run { engine.announce(id) }
+        override suspend fun setLimits(id: String, downloadLimit: Long?, uploadLimit: Long?) = run { engine.setLimits(id, downloadLimit, uploadLimit) }
+        override suspend fun setSeeding(id: String, override: SeedingOverride?) = run { engine.setSeeding(id, override) }
+    }
+
+    companion object {
+        const val GRACE_MS = 45_000L
+    }
+}

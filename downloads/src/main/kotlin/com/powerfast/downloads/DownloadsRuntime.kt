@@ -29,7 +29,9 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
+import com.powerfast.core.transport.Transport
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
 
 /**
@@ -62,7 +64,48 @@ internal class DownloadsRuntime(val context: Context) {
     val publisher = Publisher(context)
     val scheduler = Scheduler(this, scope, brain)
     val network = NetworkMonitor(context) { scheduler.kick() }
-    val hosts = HostManager(context, onAttached = { scheduler.kick() }, onAllDetached = { scheduler.stopAll(TaskRunner.Stop.HOST_LOST); scheduler.kick() })
+    val hosts = HostManager(
+        context,
+        onAttached = { scheduler.kick(); worksAttached() },
+        onAllDetached = { scheduler.stopAll(TaskRunner.Stop.HOST_LOST); worksReleased(); scheduler.kick() },
+    )
+    val sharedTransport: Transport by lazy { SettingsTransport(this) }
+
+    /** Other engines hosted by the service (torrent; R1b). */
+    val works = CopyOnWriteArrayList<HostedWork>()
+
+    fun registerWork(work: HostedWork) {
+        if (!works.addIfAbsent(work)) return
+        scope.launch {
+            runCatching { work.onProxy(settingsNow().proxy) }
+            if (hosts.ready) runCatching { work.onHostAttached() }
+        }
+        scope.launch { work.needsHost.collect { scheduler.kick() } }
+    }
+
+    fun worksNeedHost(): Boolean = works.any { it.needsHost.value }
+
+    private fun worksAttached() {
+        for (w in works) scope.launch { runCatching { w.onHostAttached() } }
+    }
+
+    private fun worksReleased() {
+        for (w in works) scope.launch { runCatching { w.onHostReleased() } }
+    }
+
+    /** Settings changed: proxy to hosted work (ADR-019); the budget follows on the next tick. */
+    fun onSettingsChanged(old: Settings, next: Settings) {
+        if (old.proxy != next.proxy) for (w in works) scope.launch { runCatching { w.onProxy(next.proxy) } }
+    }
+
+    /**
+     * ADR-017 budget for hosted work: the whole global limit while no HTTP transfer runs, half of it otherwise
+     * (the HTTP transfers share the other half through [globalLimiter]). Null = no limit.
+     */
+    private fun hostedBudget(): Long? {
+        val limit = cachedSettings?.globalSpeedLimitBytesPerSecond?.takeIf { it > 0 } ?: return null
+        return if (activeCount() > 0) (limit / 2).coerceAtLeast(1024) else limit
+    }
     val api: DownloadsApi by lazy { DownloadsApiImpl(this) }
 
     /** Secret headers that could not be encrypted (Keystore unusable): kept in memory only, never on disk. */
@@ -87,9 +130,21 @@ internal class DownloadsRuntime(val context: Context) {
             var n = 0
             while (true) {
                 delay(1_000)
-                tickNotifications()
+                runCatching { tickNotifications() }
                 // Low-space watch (StatFs) and window/portal re-checks while there is work: a cheap periodic kick.
                 if (++n % SPACE_WATCH_SECONDS == 0 && (activeCount() > 0 || spaceWatch)) scheduler.kick()
+            }
+        }
+        // Hosted work (torrent): journal tick every 2 s while a host is attached, and the ADR-017 budget.
+        scope.launch {
+            while (true) {
+                delay(Downloads.CHECKPOINT_MS)
+                if (works.isEmpty()) continue
+                val budget = hostedBudget()
+                for (w in works) {
+                    runCatching { w.applyRateBudget(budget) }
+                    if (hosts.ready) runCatching { w.checkpoint() }
+                }
             }
         }
     }
@@ -159,7 +214,7 @@ internal class DownloadsRuntime(val context: Context) {
     /** Updated by the scheduler on every pass; safe to read on the main thread (JobService.onStopJob). */
     @Volatile var unfinishedWork = true
 
-    fun hasUnfinishedWork(): Boolean = unfinishedWork
+    fun hasUnfinishedWork(): Boolean = unfinishedWork || worksNeedHost()
 
     private fun ensureSettings() {
         synchronized(dbLock) {

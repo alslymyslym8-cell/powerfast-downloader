@@ -157,7 +157,8 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
 
         val stillRunning = synchronized(runners) { runners.toMap() }
         val soon = nextWake != null && nextWake!! - now <= KEEP_HOST_FOR_WAKE_MS
-        val wantHost = stillRunning.isNotEmpty() || candidates.isNotEmpty() || soon
+        // Hosted work (torrent, streams) keeps whichever host is attached alive: UIDT job, dataSync service or job.
+        val wantHost = stillRunning.isNotEmpty() || candidates.isNotEmpty() || soon || rt.worksNeedHost()
 
         if (wantHost && !rt.hosts.ready) {
             rt.hosts.request(fromBoot)

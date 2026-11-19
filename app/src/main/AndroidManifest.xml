@@ -3,6 +3,10 @@
 
     <!-- R1a UI. Notifications: progress and completion (asked with a rationale on Android 13+). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 8–9 only: publishing to Download/PowerFast (HTTP, torrents, streams); API 29+ uses MediaStore. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <application
         android:name=".PowerFastApp"
@@ -138,10 +142,58 @@
                 <data android:pathPattern=".*\\..*\\..*\\.epub" />
             </intent-filter>
 
+            <!-- R1b torrent (FR-046, A-0293): magnet links. -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="magnet" />
+            </intent-filter>
+
+            <!-- R1b torrent (A-0294): .torrent files by type (file managers, downloads, share sheet). -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/x-bittorrent" />
+            </intent-filter>
+
+            <!-- .torrent files whose provider reports a generic type: matched by the file extension. -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\..*\\.torrent" />
+            </intent-filter>
+
+            <!-- Untyped file:// links to a .torrent (Android 8–9 file managers). -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\..*\\.torrent" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- R1b: the browser (process ":browser") hands downloads to the main process through this bound service.
+             Not exported: only this app's uid can bind; each message is also checked against our own uid. -->
+        <service
+            android:name=".integration.BrowserBridgeService"
+            android:exported="false" />
 
         <!-- Per-app language storage for Android 12 and below (AppCompat). -->
         <service

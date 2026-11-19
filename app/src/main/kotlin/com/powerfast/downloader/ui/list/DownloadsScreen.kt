@@ -101,6 +101,8 @@ fun DownloadsScreen(
     onDetails: (Long) -> Unit,
     onAdd: () -> Unit,
     onOpen: (DownloadItem) -> Unit,
+    /** R1b: the Streams section (HLS / DASH jobs) above the tabs. */
+    header: @Composable () -> Unit = {},
 ) {
     val itemsOrNull by vm.items.collectAsStateWithLifecycle()
     val items = itemsOrNull ?: emptyList()
@@ -166,6 +168,7 @@ fun DownloadsScreen(
         ) {
             if (AppGraph.isDemo) DemoBanner()
             SummaryHeader(items, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll)
+            header()
             PrimaryTabRow(selectedTabIndex = pager.currentPage) {
                 tabs.forEachIndexed { index, tab ->
                     val count = searched.count { DownloadsViewModel.inTab(it, tab) }

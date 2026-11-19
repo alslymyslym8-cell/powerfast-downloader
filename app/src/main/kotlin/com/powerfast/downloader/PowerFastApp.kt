@@ -52,6 +52,7 @@ class PowerFastApp : Application(), BrowserHost {
         AppGraph.torrentWork = TorrentWork(this).also { Downloads.register(this, it) }
         AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
         BrowserDeps.host = this
+        com.powerfast.downloader.widget.DownloadWidget.refresh(this)
         // FR-221 floating window: start or stop the overlay service according to its saved setting.
         runCatching { OverlayControl.sync(this) }
     }

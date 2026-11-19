@@ -1,0 +1,13 @@
+<resources>
+    <string name="widget_title">تنزيلات PowerFast</string>
+    <string name="widget_settings">إعدادات أداة التنزيلات</string>
+    <string name="widget_dark">خلفية داكنة</string>
+    <string name="widget_transparency">خلفية شبه شفافة</string>
+    <string name="widget_show_stats">عرض الإجمالي والسرعة</string>
+    <string name="widget_apply">تطبيق</string>
+    <string name="widget_empty">لا توجد تنزيلات</string>
+    <string name="widget_item">%1$s · %2$s</string>
+    <string name="widget_schedule">مجدولة: %1$d</string>
+    <string name="widget_window">%1$s · %2$s</string>
+    <string name="widget_summary">%1$d تنزيلات · %2$s/ث</string>
+</resources>

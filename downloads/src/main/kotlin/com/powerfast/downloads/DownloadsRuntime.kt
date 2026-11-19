@@ -253,19 +253,48 @@ internal class DownloadsRuntime(val context: Context) {
         memoryProxies = if (list != null && listCipher == null) list else null
         settingsDao.put(Mapping.entityFrom(s, cipher, listCipher))
         cachedSettings = s
+        hostLimiters.keys.retainAll(s.hostRules.filter { it.speedBytesPerSecond != null }.map { it.pattern }.toSet())
     }
 
     /**
      * Request headers of [t]. Cookie/Authorization go only to the host of the task's primary source: a mirror on
      * another host never receives the user's login (credentials stay with the site they belong to).
      */
+    fun hostRule(url: String): com.powerfast.model.HostRule? {
+        val host = com.powerfast.core.util.UrlKey.host(url) ?: return null
+        return settingsNow().hostRules.filter { com.powerfast.core.engine.HostLimits.matches(it.pattern, host) }
+            .maxWithOrNull(compareBy<com.powerfast.model.HostRule> { it.pattern.removePrefix("*.").length }
+                .thenBy { it.pattern.equals(host, ignoreCase = true) })
+    }
+
+    private val hostLimiters = ConcurrentHashMap<String, com.powerfast.core.engine.RateLimiter>()
+
+    fun hostLimiter(url: String): com.powerfast.core.engine.RateLimiter? {
+        val rule = hostRule(url) ?: return null
+        val speed = rule.speedBytesPerSecond ?: return null
+        return hostLimiters.computeIfAbsent(rule.pattern) { com.powerfast.core.engine.RateLimiter(speed) }
+            .also { if (it.bytesPerSecond != speed) it.bytesPerSecond = speed }
+    }
+
+    fun profileHeaders(url: String): Map<String, String> {
+        val profile = hostRule(url)
+        val out = linkedMapOf("User-Agent" to (profile?.userAgent ?: DEFAULT_USER_AGENT))
+        val host = com.powerfast.core.util.UrlKey.host(url)
+        // Existing bare-domain cap rules can apply to subdomains. Credentials require an exact host or explicit wildcard.
+        val auth = profile?.credentialCipher
+        if (profile != null && auth != null && url.startsWith("https://", true) &&
+            (profile.pattern.equals(host, true) || profile.pattern.startsWith("*."))) {
+            out["Authorization"] = SecretBox.decrypt(auth) ?: throw IllegalStateException("could not read site credentials")
+        }
+        return out
+    }
+
     fun headersFor(t: TaskEntity, url: String = t.url): Map<String, String> {
-        val out = LinkedHashMap<String, String>()
-        out["User-Agent"] = DEFAULT_USER_AGENT
-        out.putAll(Mapping.fromJson(t.headersJson))
-        val primary = runCatching { dao.sources(t.id).firstOrNull { it.mirrorRank == 0 }?.url }.getOrNull() ?: t.url
-        val sameHost = com.powerfast.core.util.UrlKey.host(primary) == com.powerfast.core.util.UrlKey.host(url)
-        if (sameHost) {
+        val out = java.util.TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER)
+        out.putAll(profileHeaders(url))
+        val primary = dao.sources(t.id).firstOrNull { it.mirrorRank == 0 }?.url ?: t.url
+        if (com.powerfast.core.util.UrlKey.sameOrigin(primary, url)) {
+            out.putAll(Mapping.fromJson(t.headersJson))
             out.putAll(Mapping.fromJson(SecretBox.decrypt(t.secretHeaders)))
             memorySecrets[t.id]?.let { out.putAll(it) }
         }

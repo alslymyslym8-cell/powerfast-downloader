@@ -110,6 +110,9 @@ class DatabaseTest {
             assertEquals("RENAME", s.fileExistsPolicy)
             assertEquals(200L shl 20, s.lowSpaceBytes)
             assertTrue(s.exactAlarms)
+            assertEquals(2, s.checkpointSeconds)
+            assertNull(s.maxRetries)
+            assertNull(s.wifiAboveBytes)
             // The resume point survives the migration (Database_Design §6 rule 2).
             val j = RoomJournal(db.tasks(), 7, "abcd").load()!!
             assertEquals(1000L, j.committedBytes)

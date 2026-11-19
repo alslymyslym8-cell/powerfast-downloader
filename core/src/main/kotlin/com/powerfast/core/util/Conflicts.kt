@@ -11,6 +11,12 @@ object UrlKey {
         return "${u.scheme}://${u.host.lowercase()}$port${u.encodedPath}$query"
     }
 
+    fun sameOrigin(left: String, right: String): Boolean {
+        val a = left.toHttpUrlOrNull() ?: return false
+        val b = right.toHttpUrlOrNull() ?: return false
+        return a.scheme == b.scheme && a.host == b.host && a.port == b.port
+    }
+
     fun host(url: String?): String? = url?.trim()?.toHttpUrlOrNull()?.host?.lowercase()
 }
 

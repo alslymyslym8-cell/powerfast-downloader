@@ -124,6 +124,9 @@ data class SettingsEntity(
     @ColumnInfo(defaultValue = "209715200") val lowSpaceBytes: Long = 200L shl 20,
     @ColumnInfo(defaultValue = "1") val exactAlarms: Boolean = true,
     val dailyWindow: String? = null,
+    @ColumnInfo(defaultValue = "2") val checkpointSeconds: Int = 2,
+    val maxRetries: Int? = null,
+    val wifiAboveBytes: Long? = null,
 )
 
 /** `source` (Database_Design §4.2): every URL of a task; rank 0 = primary. The task row's url is the active one. */

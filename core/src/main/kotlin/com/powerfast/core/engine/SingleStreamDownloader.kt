@@ -45,6 +45,9 @@ class SingleStreamDownloader(
             val watch = watchdog.watch { c.cancel() }
             try {
                 c.execute().use { r ->
+                    if (r.code == 206) {
+                        return result(DownloadStatus.FAILED, FailReason.RESOURCE_CHANGED, "partial response to a full-file request")
+                    }
                     if (r.code !in 200..299) return result(DownloadStatus.FAILED, FailReason.HTTP_ERROR, "HTTP ${r.code}")
                     val buffer = ByteArray(config.bufferSize)
                     var lastSync = System.nanoTime()

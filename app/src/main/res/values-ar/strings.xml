@@ -286,7 +286,7 @@
     <string name="more_no_limit">بلا حد</string>
     <string name="more_host_rules">الاتصالات لكل موقع</string>
     <string name="more_host_rules_note">قاعدة في كل سطر: example.com = 2</string>
-    <string name="more_host_rules_invalid">اكتب قاعدة في كل سطر: الموقع = رقم من 1 إلى 16</string>
+    <string name="more_host_rules_invalid">اكتب قاعدة في كل سطر: الموقع = رقم من 1 إلى 32</string>
     <string name="more_none">لا شيء</string>
     <string name="more_low_space">أوقف مؤقتاً عندما تقل المساحة الحرة عن</string>
     <string name="more_low_space_note">تتوقف التنزيلات مؤقتاً وتستأنف وحدها عند توفر المساحة.</string>

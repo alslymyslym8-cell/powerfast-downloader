@@ -1,5 +1,6 @@
 package com.powerfast.downloads
 
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import com.powerfast.downloads.db.SettingsEntity
 import com.powerfast.model.NetworkRule
 import com.powerfast.model.Settings
@@ -34,6 +35,9 @@ internal object Mapping {
             lowSpaceThresholdBytes = e.lowSpaceBytes,
             exactAlarms = e.exactAlarms,
             dailyWindow = e.dailyWindow,
+            checkpointSeconds = e.checkpointSeconds,
+            maxRetries = e.maxRetries,
+            wifiAboveBytes = e.wifiAboveBytes,
         )
     }
 
@@ -42,14 +46,17 @@ internal object Mapping {
             val o = m as? Map<*, *> ?: return@mapNotNull null
             val p = o["pattern"] as? String ?: return@mapNotNull null
             val n = (o["max"] as? Number)?.toInt() ?: return@mapNotNull null
-            HostRule(p, n)
+            HostRule(p, n, (o["speed"] as? Number)?.toLong(), o["ua"] as? String, o["credentialCipher"] as? String)
         }
     } catch (e: Json.ParseException) {
         emptyList()
     }
 
     fun hostRulesJson(rules: List<HostRule>): String? =
-        if (rules.isEmpty()) null else Json.stringify(rules.map { mapOf("pattern" to it.pattern, "max" to it.maxConnections) })
+        if (rules.isEmpty()) null else Json.stringify(rules.map { mapOf(
+            "pattern" to it.pattern, "max" to it.maxConnections, "speed" to it.speedBytesPerSecond,
+            "ua" to it.userAgent, "credentialCipher" to it.credentialCipher,
+        ) })
 
     fun proxiesFrom(json: String?): List<NamedProxy> = if (json == null) emptyList() else try {
         (Json.parse(json) as? List<*>).orEmpty().mapNotNull { m ->
@@ -84,19 +91,27 @@ internal object Mapping {
         lowSpaceBytes = s.lowSpaceThresholdBytes,
         exactAlarms = s.exactAlarms,
         dailyWindow = s.dailyWindow,
+        checkpointSeconds = s.checkpointSeconds,
+        maxRetries = s.maxRetries,
+        wifiAboveBytes = s.wifiAboveBytes,
     )
 
-    /** Keeps settings inside safe bounds (S1: ≤ 8 writers on FUSE is the default; 16 is the ceiling). */
+    /** Keeps settings inside safe bounds (S1: ≤ 8 writers on FUSE is the default; 32 is the ceiling). */
     fun clamp(s: Settings): Settings = s.copy(
         defaultConnections = s.defaultConnections.coerceIn(1, MAX_CONNECTIONS),
         maxParallelDownloads = s.maxParallelDownloads.coerceIn(1, 10),
         globalSpeedLimitBytesPerSecond = s.globalSpeedLimitBytesPerSecond?.takeIf { it > 0 },
         retryBudgetMinutes = s.retryBudgetMinutes.coerceIn(1, 24 * 60),
+        checkpointSeconds = s.checkpointSeconds.coerceIn(1, 5),
+        maxRetries = s.maxRetries?.coerceIn(0, 128),
+        wifiAboveBytes = s.wifiAboveBytes?.takeIf { it > 0 },
         proxy = s.proxy?.trim()?.takeIf { it.isNotEmpty() },
         maxDownloadsPerHost = s.maxDownloadsPerHost.coerceIn(0, 10),
         lowSpaceThresholdBytes = s.lowSpaceThresholdBytes.coerceIn(0L, 64L shl 30),
         dailyWindow = s.dailyWindow?.let { DailyWindow.parse(it)?.format() },
-        hostRules = s.hostRules.map { HostRule(it.pattern.trim().lowercase(), it.maxConnections.coerceIn(1, MAX_CONNECTIONS)) }
+        hostRules = s.hostRules.map { it.copy(pattern = it.pattern.trim().lowercase(), maxConnections = it.maxConnections.coerceIn(1, MAX_CONNECTIONS),
+            speedBytesPerSecond = it.speedBytesPerSecond?.takeIf { cap -> cap > 0 },
+            userAgent = it.userAgent?.trim()?.takeIf { ua -> ua.isNotEmpty() && validHeader("User-Agent", ua) }) }
             .filter { it.pattern.isNotEmpty() }.distinctBy { it.pattern },
         proxies = s.proxies.map { NamedProxy(it.name.trim(), it.spec.trim()) }
             .filter { p ->
@@ -106,7 +121,7 @@ internal object Mapping {
             .distinctBy { it.name.lowercase() },
     )
 
-    const val MAX_CONNECTIONS = 16
+    const val MAX_CONNECTIONS = MAX_DOWNLOAD_CONNECTIONS
 
     inline fun <reified E : Enum<E>> enumOr(code: String?, fallback: E): E =
         code?.let { c -> enumValues<E>().firstOrNull { it.name == c } } ?: fallback

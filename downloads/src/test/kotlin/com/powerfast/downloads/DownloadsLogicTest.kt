@@ -8,6 +8,13 @@ import org.junit.Test
 
 /** JVM tests for the Android module's pure rules (the shared engine logic is tested in :core). */
 class DownloadsLogicTest {
+    @Test fun siteProfilesReadOldRowsAndRoundTripCurrentOptions() {
+        val legacy = Mapping.hostRulesFrom("""[{"pattern":"example.test","max":4}]""").single()
+        assertEquals(com.powerfast.model.HostRule("example.test", 4), legacy)
+        val profile = legacy.copy(speedBytesPerSecond = 131072, userAgent = "PowerFast", credentialCipher = "opaque")
+        assertEquals(listOf(profile), Mapping.hostRulesFrom(Mapping.hostRulesJson(listOf(profile))))
+    }
+
     @Test
     fun secretHeadersAreRecognised() {
         assertTrue(Mapping.isSecretHeader("Cookie"))

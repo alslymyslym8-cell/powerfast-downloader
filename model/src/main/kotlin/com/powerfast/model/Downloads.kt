@@ -31,7 +31,14 @@ enum class ConflictPolicy { ASK, RENAME, OVERWRITE, SKIP }
 data class NamedProxy(val name: String, val spec: String)
 
 /** Per-server connection exception (A-0026, C-0338): at most [maxConnections] per download from hosts matching [pattern]. */
-data class HostRule(val pattern: String, val maxConnections: Int)
+data class HostRule(
+    val pattern: String,
+    val maxConnections: Int,
+    val speedBytesPerSecond: Long? = null,
+    val userAgent: String? = null,
+    /** Android Keystore ciphertext. Never exported or used as a request header directly. */
+    val credentialCipher: String? = null,
+)
 
 /** Result of [DownloadsApi.importLinks]. */
 data class ImportResult(val added: Int, val duplicatesSkipped: Int, val rejectedLines: Int, val errors: List<String> = emptyList())
@@ -110,6 +117,9 @@ data class AddRequest(
     val onDuplicate: ConflictPolicy? = null,
 )
 
+/** Upper bound for the R1a 1/4/16/32-part transfer profiles. */
+const val MAX_DOWNLOAD_CONNECTIONS = 32
+
 data class Settings(
     val defaultConnections: Int = 8,          // S1 Tab S7+: ≤ 8 writers on FUSE
     val maxParallelDownloads: Int = 3,
@@ -137,6 +147,11 @@ data class Settings(
     val exactAlarms: Boolean = true,
     /** Daily download window "HH:MM-HH:MM" (B-0596); null = always. */
     val dailyWindow: String? = null,
+    val checkpointSeconds: Int = 2,
+    /** Null uses the default time budget. Zero disables retries. */
+    val maxRetries: Int? = null,
+    /** When set, require Wi-Fi for tasks larger than this many bytes. */
+    val wifiAboveBytes: Long? = null,
 )
 
 /** Everything the UI may ask of the download service. Implemented in :downloads. */
@@ -153,6 +168,10 @@ interface DownloadsApi {
     suspend fun move(id: Long, toPosition: Int)
     suspend fun pauseAll()
     suspend fun resumeAll()
+    /** Adds or updates a per-host profile. Keeping credentials never requires revealing the old password. */
+    suspend fun saveHostRule(rule: HostRule, username: String?, password: String?, removeCredential: Boolean): Unit =
+        throw UnsupportedOperationException("saveHostRule")
+
     suspend fun updateSettings(transform: (Settings) -> Settings)
     /** Content URI or file path the UI can open with ACTION_VIEW; null until completed. */
     suspend fun openTarget(id: Long): String?

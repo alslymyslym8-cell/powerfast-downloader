@@ -14,13 +14,13 @@ object SpaceRule {
     fun shouldPause(freeBytes: Long, thresholdBytes: Long, remainingBytes: Long?): Boolean {
         if (freeBytes < 0) return false
         if (freeBytes < thresholdBytes) return true
-        return remainingBytes != null && remainingBytes > 0 && freeBytes < remainingBytes + NEED_MARGIN
+        return remainingBytes != null && remainingBytes > 0 && freeBytes - maxOf(thresholdBytes, NEED_MARGIN) < remainingBytes
     }
 
     fun canResume(freeBytes: Long, thresholdBytes: Long, remainingBytes: Long?): Boolean {
         if (freeBytes < 0) return true
         if (freeBytes < thresholdBytes + HYSTERESIS) return false
-        return remainingBytes == null || remainingBytes <= 0 || freeBytes >= remainingBytes + NEED_MARGIN + HYSTERESIS
+        return remainingBytes == null || remainingBytes <= 0 || freeBytes - maxOf(thresholdBytes, NEED_MARGIN) - HYSTERESIS >= remainingBytes
     }
 }
 

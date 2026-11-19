@@ -1,0 +1,9 @@
+<resources>
+    <string name="source_link_manage">إدارة روابط التنزيل</string>
+    <string name="source_link_address">رابط جديد من نفس المصدر</string>
+    <string name="source_link_refresh">تحقق واستبدل الرابط</string>
+    <string name="source_link_mirror">إضافة رابط بديل</string>
+    <string name="source_link_remove">إزالة الرابط البديل</string>
+    <string name="source_link_saved">تم تحديث الروابط.</string>
+    <string name="source_link_failed">تعذّر تحديث الروابط. تحقق من العنوان ومن تطابق الملف.</string>
+</resources>

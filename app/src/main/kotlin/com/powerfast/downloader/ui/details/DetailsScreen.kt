@@ -152,6 +152,7 @@ fun DetailsScreen(
             }
 
             ActionButtons(item, vm, onOpen)
+            if (item.state != DownloadState.COMPLETED) SourceLinks(item)
 
             if (item.state != DownloadState.COMPLETED) {
                 val queue = items.orEmpty().withIndex().filter { it.value.state != DownloadState.COMPLETED }

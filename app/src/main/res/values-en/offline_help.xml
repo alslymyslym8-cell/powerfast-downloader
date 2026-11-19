@@ -1,0 +1,14 @@
+<resources>
+    <string name="about_privacy">Privacy and data use</string>
+    <string name="about_data_flows">Checking or downloading a link contacts its source server and can follow redirects or use your selected proxy. Browser pages contact sites and their resources. Torrent peers and trackers may see your IP address. The update checker contacts the release source when run. The app stores download history and settings on this device. Exported lists contain links, which may themselves include access tokens; review them before sharing.</string>
+    <string name="about_help">Offline help</string>
+    <string name="about_search_help">Search help</string>
+    <string name="help_add">Add a link: paste it in the add dialog or share it from another app. Review the file name and confirm the download.</string>
+    <string name="help_resume">Resume: open a paused task in the queue and choose Resume. Continuing at the saved position depends on server support and the file remaining the same.</string>
+    <string name="help_wifi">Wi-Fi: choose a network rule in the add dialog or settings. A waiting task shows why the required connection is unavailable.</string>
+    <string name="help_folders">Save folder: review the destination in the add dialog. When choosing a folder with the Android picker, grant access to that folder.</string>
+    <string name="help_hash">Checksums: open details for a completed file and calculate MD5, SHA-1 and SHA-256. Copy a reference checksum and select Compare.</string>
+    <string name="help_browser">Browser: play media on the page, open detected resources, choose an available resource and quality, then confirm.</string>
+    <string name="help_update">Update: open the update checker in Settings. Review the release and confirm installation in the Android installer.</string>
+    <string name="help_no_results">No matching topics.</string>
+</resources>

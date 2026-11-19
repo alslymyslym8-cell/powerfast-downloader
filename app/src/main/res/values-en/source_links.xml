@@ -1,0 +1,9 @@
+<resources>
+    <string name="source_link_manage">Manage download links</string>
+    <string name="source_link_address">New URL on the same origin</string>
+    <string name="source_link_refresh">Verify and replace link</string>
+    <string name="source_link_mirror">Add mirror</string>
+    <string name="source_link_remove">Remove mirror</string>
+    <string name="source_link_saved">Links updated.</string>
+    <string name="source_link_failed">Could not update the links. Check the address and file identity.</string>
+</resources>

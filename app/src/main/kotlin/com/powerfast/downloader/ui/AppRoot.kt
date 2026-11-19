@@ -47,6 +47,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
@@ -193,6 +194,29 @@ fun AppRoot(
                 is Incoming.Stream -> { addOpen = false; streamPick = i.pick }
             }
             onIncomingConsumed()
+        }
+
+        // B-0029: Android only permits clipboard access while our activity has window focus.
+        val foreground = LocalWindowInfo.current.isWindowFocused
+        var lastClipboardTime by rememberSaveable { mutableStateOf<Long?>(null) }
+        val canOfferClipboard = foreground && settings.clipboardOnOpen && capture == null && inc == null &&
+            !addOpen && torrentAdd == null && streamPick == null && addVm.pendingSharedLinks.isEmpty() &&
+            stack.last() == Route.Home && homeTab == TAB_DOWNLOADS
+        LaunchedEffect(canOfferClipboard) {
+            if (!canOfferClipboard) return@LaunchedEffect
+            val timestamp = Platform.clipboardTimestamp(context) ?: return@LaunchedEffect
+            if (timestamp == lastClipboardTime) return@LaunchedEffect
+            val link = Platform.clipboardUrl(context) ?: return@LaunchedEffect
+            lastClipboardTime = timestamp
+            val result = snackbar.showSnackbar(
+                message = context.getString(R.string.capture_clipboard_offer),
+                actionLabel = context.getString(R.string.action_add_download),
+                withDismissAction = true,
+                duration = SnackbarDuration.Long,
+            )
+            if (result == SnackbarResult.ActionPerformed && Platform.clipboardTimestamp(context) == timestamp) {
+                openAdd(link, shared = false)
+            }
         }
 
         // The add sheet hands a magnet link or a manifest to the torrent / streams sheet.

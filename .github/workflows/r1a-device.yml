@@ -1,0 +1,51 @@
+name: R1a APK download acceptance
+on:
+  push:
+    branches: [r1a-complete-integration]
+  pull_request:
+    branches: [main, r1a-complete-integration]
+    paths:
+      - 'tools/test_r1a_device_download.py'
+      - '.github/workflows/r1a-device.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Assemble tested APK
+        run: bash gradlew :app:assembleDebug --stacktrace
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y libpulse0
+      - name: Compile reference server
+        run: javac -d "$RUNNER_TEMP" core/src/test/java/com/powerfast/testserver/FaultServer.java
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          disable-animations: true
+          script: |
+            mkdir -p r1a-evidence
+            java -cp "$RUNNER_TEMP" com.powerfast.testserver.FaultServer port=18080 >r1a-evidence/server.log 2>&1 &
+            adb reverse tcp:18080 tcp:18080
+            adb install -g app/build/outputs/apk/debug/app-debug.apk
+            bash -c 'set -o pipefail; rc=0; for mode in https interrupted-http multi-share; do python3 tools/test_r1a_device_download.py "$mode" 2>&1 | tee "r1a-evidence/$mode.log" || rc=1; done; adb logcat -d -t 3000 >r1a-evidence/logcat.txt; exit "$rc"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1a-api30-download-evidence
+          path: r1a-evidence/

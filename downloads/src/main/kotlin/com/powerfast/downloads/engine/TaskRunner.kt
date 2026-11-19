@@ -17,6 +17,9 @@ import com.powerfast.core.transport.OkHttpTransport
 import com.powerfast.core.transport.ProxyAuthException
 import com.powerfast.core.transport.ProxyUnsupportedException
 import com.powerfast.core.transport.Transport
+import com.powerfast.core.transport.TransportCall
+import com.powerfast.core.transport.TransportRequest
+import com.powerfast.core.transport.TransportResponse
 import com.powerfast.core.util.Checksums
 import com.powerfast.downloads.DownloadsRuntime
 import com.powerfast.downloads.db.RoomJournal
@@ -101,6 +104,7 @@ internal class TaskRunner(
         }
         val committedBefore = t.doneBytes
         val temp = rt.publisher.tempFile(t.publicId)
+        val portal = PortalGuard(transport)
 
         // 1. Probe (FR-035: size, name, type, resumability before the transfer).
         if (!t.probed && !t.dataComplete) {
@@ -116,6 +120,9 @@ internal class TaskRunner(
                 return transient(e.message ?: e.javaClass.simpleName, 0, committedBefore, live.session.get())
             }
             if (stopped) return endStopped(null)
+            if (p.code in 200..299 && isHtml(p.contentType) && expectsBinary(t.displayName, null)) {
+                return fail(FailureKind.CAPTIVE_PORTAL, "a web page (${p.contentType}) came back instead of the file; sign in to the network or open the link in a browser")
+            }
             when {
                 p.code in 200..299 -> Unit
                 p.code in RETRYABLE -> return transient("HTTP ${p.code}", p.retryAfterMs, committedBefore, 0)
@@ -161,9 +168,10 @@ internal class TaskRunner(
                 }
             }
             dir.mkdirs()
+            portal.expectBinary = expectsBinary(t.displayName, t.mimeType)
             val result: DownloadResult = if (total != null && total > 0) {
                 FileChannelStorage.open(temp).use { storage ->
-                    val d = SegmentedDownloader(t.publicId, t.url, transport, storage, RoomJournal(rt.dao, taskId, t.publicId, rt.dbLock), config, listener)
+                    val d = SegmentedDownloader(t.publicId, t.url, portal, storage, RoomJournal(rt.dao, taskId, t.publicId, rt.dbLock), config, listener)
                     pauseHook = { d.pause() }
                     if (stopped) d.pause()
                     d.run()
@@ -171,7 +179,7 @@ internal class TaskRunner(
             } else {
                 temp.delete() // not resumable: always from zero
                 FileChannelStorage.open(temp).use { storage ->
-                    val d = SingleStreamDownloader(t.url, transport, storage, config, listener)
+                    val d = SingleStreamDownloader(t.url, portal, storage, config, listener)
                     pauseHook = { d.pause() }
                     if (stopped) d.pause()
                     d.run()
@@ -179,6 +187,9 @@ internal class TaskRunner(
             }
             pauseHook = null
             if (result.status != DownloadStatus.COMPLETE && stopped) return endStopped(temp)
+            if (result.status != DownloadStatus.COMPLETE && portal.tripped) {
+                return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file; sign in to the network, then retry")
+            }
             when (result.status) {
                 DownloadStatus.COMPLETE -> {
                     t = rt.mutateRunning(taskId) {
@@ -306,6 +317,32 @@ internal class TaskRunner(
         }
     }
 
+    /**
+     * Captive-portal guard (API §2.1a row 2): a 2xx HTML answer where a non-HTML file is expected is never
+     * written; the call fails and the task ends with CAPTIVE_PORTAL instead of saving a login page.
+     */
+    private class PortalGuard(private val inner: Transport) : Transport {
+        @Volatile var expectBinary = false
+        @Volatile var tripped = false
+
+        override fun newCall(request: TransportRequest): TransportCall {
+            val c = inner.newCall(request)
+            return object : TransportCall {
+                override fun execute(): TransportResponse {
+                    val r = c.execute()
+                    if (expectBinary && r.code in 200..299 && isHtml(r.header("Content-Type"))) {
+                        tripped = true
+                        r.close()
+                        throw IOException("captive portal suspected: HTML instead of the file")
+                    }
+                    return r
+                }
+
+                override fun cancel() = c.cancel()
+            }
+        }
+    }
+
     private fun isProxyConfigError(e: Throwable): Boolean {
         var t: Throwable? = e
         val seen = HashSet<Throwable>()
@@ -321,6 +358,20 @@ internal class TaskRunner(
         const val SPEED_FLOOR = 4L * 1024 // API §2.1b: F = 4 KiB/s over W = 10 s
         const val SPACE_MARGIN = 16L shl 20
         const val PROGRESS_BYTES = 1L shl 20
+        private val HTML_EXTENSIONS = setOf("html", "htm", "xhtml", "shtml", "php", "asp", "aspx", "jsp", "cgi")
+
+        fun isHtml(contentType: String?): Boolean {
+            val ct = contentType?.substringBefore(';')?.trim()?.lowercase() ?: return false
+            return ct == "text/html" || ct == "application/xhtml+xml"
+        }
+
+        /** A file is expected (not a web page) when the probed type is not HTML, or the name has a non-web extension. */
+        fun expectsBinary(name: String, probedMime: String?): Boolean {
+            if (probedMime != null && probedMime.contains('/')) return !isHtml(probedMime)
+            val ext = name.substringAfterLast('.', "").lowercase()
+            return ext.isNotEmpty() && ext != name.lowercase() && ext !in HTML_EXTENSIONS
+        }
+
         fun floorFor(globalLimit: Long?, taskLimit: Long?): Long =
             if ((globalLimit ?: 0) > 0 || (taskLimit ?: 0) > 0) 0 else SPEED_FLOOR
 

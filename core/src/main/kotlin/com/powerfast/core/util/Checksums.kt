@@ -16,12 +16,13 @@ object Checksums {
         if (!hex.all { it in '0'..'9' || it in 'a'..'f' }) return null
         val alg = when (prefix) {
             "sha256" -> "SHA-256"
+            "sha512" -> "SHA-512"
             "sha1" -> "SHA-1"
             "md5" -> "MD5"
-            "" -> when (hex.length) { 64 -> "SHA-256"; 40 -> "SHA-1"; 32 -> "MD5"; else -> return null }
+            "" -> when (hex.length) { 128 -> "SHA-512"; 64 -> "SHA-256"; 40 -> "SHA-1"; 32 -> "MD5"; else -> return null }
             else -> return null
         }
-        val expectedLen = when (alg) { "SHA-256" -> 64; "SHA-1" -> 40; else -> 32 }
+        val expectedLen = when (alg) { "SHA-512" -> 128; "SHA-256" -> 64; "SHA-1" -> 40; else -> 32 }
         if (hex.length != expectedLen) return null
         return Expected(alg, hex)
     }

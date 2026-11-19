@@ -6,7 +6,9 @@ import kotlinx.coroutines.flow.Flow
 enum class DownloadState { QUEUED, PROBING, RUNNING, PAUSED, WAITING_NETWORK, WAITING_WIFI, SCHEDULED, RETRYING, VERIFYING, COMPLETED, FAILED, CANCELLED }
 
 /** Why a task stopped; shown by the error explainer (ErrorExplainer artboard). */
-enum class FailureKind { NETWORK, HTTP, LINK_EXPIRED, NO_SPACE, STORAGE_DENIED, CHECKSUM_MISMATCH, SIZE_CHANGED, PROXY_FAILED_CLOSED, CANCELLED_BY_USER, UNKNOWN }
+enum class FailureKind { NETWORK, HTTP, LINK_EXPIRED, NO_SPACE, STORAGE_DENIED, CHECKSUM_MISMATCH, SIZE_CHANGED, PROXY_FAILED_CLOSED, CANCELLED_BY_USER, UNKNOWN,
+    /** A login/portal web page came back instead of the file (API §2.1a). Added in R1a increment 1. */
+    CAPTIVE_PORTAL }
 
 enum class NetworkRule { ANY, WIFI_ONLY, UNMETERED_ONLY }
 
@@ -32,8 +34,10 @@ data class DownloadItem(
     val destinationLabel: String,   // human path, e.g. "Download/PowerFast"
     val createdAtMillis: Long,
     val completedAtMillis: Long?,
-    val checksum: String?,          // "sha256:…" when the user gave one
+    val checksum: String?,          // "<algo>:<hex>", algo sha256|sha512|sha1|md5, when the user gave one
     val checksumVerified: Boolean?,
+    /** Planned start for SCHEDULED tasks (added in R1a increment 1; defaulted, keep new fields last). */
+    val scheduledAtMillis: Long? = null,
 )
 
 data class ProbeResult(

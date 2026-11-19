@@ -75,6 +75,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             completedAtMillis = t.completedAt,
             checksum = t.expectedHash,
             checksumVerified = when (t.hashState) { "MATCH" -> true; "MISMATCH" -> false; else -> null },
+            scheduledAtMillis = t.scheduledAt,
         )
     }
 
@@ -110,7 +111,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val url = request.url.trim()
         require(isHttpUrl(url)) { "only http:// and https:// links are supported" }
         val checksum = request.checksum?.takeIf { it.isNotBlank() }?.let {
-            Checksums.parse(it) ?: throw IllegalArgumentException("checksum must be sha256:<64 hex>, sha1:<40 hex> or md5:<32 hex>")
+            Checksums.parse(it) ?: throw IllegalArgumentException("checksum must be <algo>:<hex> with algo sha256, sha512, sha1 or md5")
         }
         val s = rt.settingsNow()
         val headers = cleanHeaders(request.headers)

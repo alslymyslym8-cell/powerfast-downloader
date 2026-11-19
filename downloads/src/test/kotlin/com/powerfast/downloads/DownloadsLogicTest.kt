@@ -34,6 +34,17 @@ class DownloadsLogicTest {
     }
 
     @Test
+    fun captivePortalExpectation() {
+        assertTrue(TaskRunner.isHtml("text/html; charset=utf-8"))
+        assertFalse(TaskRunner.isHtml("application/zip"))
+        assertTrue(TaskRunner.expectsBinary("movie.mp4", null))
+        assertFalse(TaskRunner.expectsBinary("index.html", null))
+        assertFalse(TaskRunner.expectsBinary("download", null))
+        assertTrue(TaskRunner.expectsBinary("download", "application/octet-stream"))
+        assertFalse(TaskRunner.expectsBinary("page", "text/html"))
+    }
+
+    @Test
     fun settingsAreClamped() {
         val s = Mapping.clamp(com.powerfast.model.Settings(defaultConnections = 99, maxParallelDownloads = 0, globalSpeedLimitBytesPerSecond = -5, proxy = "  "))
         assertEquals(Mapping.MAX_CONNECTIONS, s.defaultConnections)

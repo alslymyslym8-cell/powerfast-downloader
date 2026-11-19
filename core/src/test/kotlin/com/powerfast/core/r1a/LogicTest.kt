@@ -114,6 +114,11 @@ class LogicTest {
         assertEquals("SHA-256", e.algorithm)
         assertEquals(e.hex, Checksums.digest(f, e.algorithm))
         assertEquals("MD5", Checksums.parse("900150983cd24fb0d6963f7d28e17f72")!!.algorithm)
+        val e512 = Checksums.parse("sha512:ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f")!!
+        assertEquals("SHA-512", e512.algorithm)
+        assertEquals(e512.hex, Checksums.digest(f, e512.algorithm))
+        assertEquals("sha512:${e512.hex}", e512.toString())
+        assertEquals("SHA-1", Checksums.parse("sha1:a9993e364706816aba3e25717850c26c9cd0d89d")!!.algorithm)
         assertNull(Checksums.parse("sha256:1234"))
         assertNull(Checksums.parse("crc:abcd"))
         assertNull(Checksums.parse("sha256:zz"))

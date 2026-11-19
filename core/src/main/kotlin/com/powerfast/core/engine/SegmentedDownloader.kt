@@ -594,6 +594,18 @@ class SegmentedDownloader(
                                 failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "Content-Range total ${cr.total} != $totalSize")
                                 return
                             }
+                            val expected = request.ifRange
+                            if (expected != null) {
+                                val header = if (expected.startsWith("\"")) "ETag" else "Last-Modified"
+                                val actual = r.header(header)
+                                if (actual != null && actual != expected) {
+                                    failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "$header changed during range transfer")
+                                    return
+                                }
+                            }
+                            if (cr.endInclusive > requireNotNull(request.rangeEndInclusive)) {
+                                throw IOException("Content-Range exceeds requested end: ${cr.endInclusive}")
+                            }
                             // A server may answer with less than the requested range (IR-10 #4): read to its end, then ask again.
                             responseEnd = cr.endInclusive + 1
                         }
@@ -602,7 +614,13 @@ class SegmentedDownloader(
                             failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "200 to a ranged request with If-Range")
                             return
                         }
-                        !rangeMode && r.code == 200 -> Unit
+                        !rangeMode && r.code == 200 -> {
+                            val length = r.header("Content-Length")?.trim()?.toLongOrNull()
+                            if (length != null && length != totalSize) {
+                                failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "Content-Length $length != $totalSize")
+                                return
+                            }
+                        }
                         r.code == 416 -> {
                             failure.compareAndSet(null, FailReason.RANGE_NOT_SATISFIABLE to "416")
                             return
@@ -611,14 +629,22 @@ class SegmentedDownloader(
                             retryAfterMs = Probe.retryAfterMs(r.header("Retry-After"))
                             throw IOException("HTTP ${r.code}")
                         }
+                        r.code in 400..499 && r.code !in RETRYABLE_CODES -> {
+                            failure.compareAndSet(null, FailReason.HTTP_ERROR to "HTTP ${r.code}")
+                            return
+                        }
                         else -> throw IOException("HTTP ${r.code}")
                     }
                     val body = r.body
-                    while (!paused) {
+                    while (!paused && failure.get() == null) {
                         val want = minOf(buffer.capacity().toLong(), minOf(seg.end, responseEnd) - seg.offset).toInt()
                         if (want <= 0) break
                         val n = body.read(buffer.array(), 0, want)
                         if (n < 0) throw IOException("early end of stream at ${seg.offset} (segment end ${seg.end})")
+                        if (!rangeMode && seg.offset + n == seg.end && r.header("Content-Length") == null && body.read() != -1) {
+                            failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "stream exceeded probed size $totalSize")
+                            return
+                        }
                         (buffer as java.nio.Buffer).position(0).limit(n) // Buffer cast: Android < 31 lacks ByteBuffer covariant overloads
                         try {
                             storage.write(seg.offset, buffer)

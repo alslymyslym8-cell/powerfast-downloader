@@ -1,0 +1,5 @@
+<resources>
+    <string name="settings_retry_limit">الحد الأقصى لإعادة المحاولة</string>
+    <string name="settings_retry_default">تلقائي</string>
+    <string name="settings_checkpoint_seconds">فترة حفظ التقدم بالثواني</string>
+</resources>

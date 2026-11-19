@@ -34,6 +34,9 @@ internal object Mapping {
             lowSpaceThresholdBytes = e.lowSpaceBytes,
             exactAlarms = e.exactAlarms,
             dailyWindow = e.dailyWindow,
+            checkpointSeconds = e.checkpointSeconds,
+            maxRetries = e.maxRetries,
+            wifiAboveBytes = e.wifiAboveBytes,
         )
     }
 
@@ -84,6 +87,9 @@ internal object Mapping {
         lowSpaceBytes = s.lowSpaceThresholdBytes,
         exactAlarms = s.exactAlarms,
         dailyWindow = s.dailyWindow,
+        checkpointSeconds = s.checkpointSeconds,
+        maxRetries = s.maxRetries,
+        wifiAboveBytes = s.wifiAboveBytes,
     )
 
     /** Keeps settings inside safe bounds (S1: ≤ 8 writers on FUSE is the default; 16 is the ceiling). */
@@ -92,6 +98,9 @@ internal object Mapping {
         maxParallelDownloads = s.maxParallelDownloads.coerceIn(1, 10),
         globalSpeedLimitBytesPerSecond = s.globalSpeedLimitBytesPerSecond?.takeIf { it > 0 },
         retryBudgetMinutes = s.retryBudgetMinutes.coerceIn(1, 24 * 60),
+        checkpointSeconds = s.checkpointSeconds.coerceIn(1, 5),
+        maxRetries = s.maxRetries?.coerceIn(0, 128),
+        wifiAboveBytes = s.wifiAboveBytes?.takeIf { it > 0 },
         proxy = s.proxy?.trim()?.takeIf { it.isNotEmpty() },
         maxDownloadsPerHost = s.maxDownloadsPerHost.coerceIn(0, 10),
         lowSpaceThresholdBytes = s.lowSpaceThresholdBytes.coerceIn(0L, 64L shl 30),

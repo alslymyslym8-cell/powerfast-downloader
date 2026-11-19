@@ -17,5 +17,6 @@ dependencyResolutionManagement {
 rootProject.name = "PowerFastDownloader"
 
 include(":core")
+include(":model")
 include(":app")
 include(":spikes")

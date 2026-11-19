@@ -151,3 +151,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 07:15 D-104: R1b started; branches r1b-torrent, r1b-browser, r1b-streams; 3 agents.
 - 07:27 R1a UI increment 1 green on r1a-ui (run 44457888775); fake API seam in PowerFastApp. Device tests run 44457946640 started (push trigger added). Contract additions sent to engine agent.
 - 07:31 D-105: Universal Acquisition Master Directive + 10 additions added to plan. Agents: registries/gap analysis; :discovery module.
+- 07:53 r1a = engine+ui merged, real API, CI green 44460415671. Merging main into r1a via r1a-engine (option B). Emulator run 1 failed: libpulse0 missing on runner → fixed, rerun 44461366426. Sponsor asleep: continue autonomously, send APK when ready.

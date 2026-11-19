@@ -127,3 +127,25 @@ jobs:
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
         run: ./gradlew :core:checkLicense :app:checkLicense --stacktrace
+
+  publish:
+    name: Publish test APKs (direct download link)
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: debug-apks
+          path: dist
+      - name: Update the 'r0-test-latest' pre-release with this run's APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          NOTES="R0 test build — commit ${GITHUB_SHA::7}, run ${GITHUB_RUN_NUMBER}. Debug-signed test APKs, not the release app. Install powerfast-spikes-debug.apk on the Samsung devices (D-096) and follow the steps on each screen. / نسخة اختبار R0 — ثبّت powerfast-spikes-debug.apk على أجهزة Samsung واتبع الخطوات في كل شاشة."
+          gh release delete r0-test-latest --repo "$REPO" --yes --cleanup-tag || true
+          gh release create r0-test-latest dist/*.apk --repo "$REPO" --prerelease --target "$GITHUB_SHA" --title "R0 test APKs (latest)" --notes "$NOTES"

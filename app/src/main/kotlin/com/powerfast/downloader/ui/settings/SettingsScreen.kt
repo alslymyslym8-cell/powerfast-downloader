@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.filled.Brightness6
 import com.powerfast.downloader.ui.theme.appearanceToolbarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -75,9 +76,20 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
         if (!granted) Platform.openNotificationSettings(context)
     }
     val language = SettingsViewModel.currentLanguage()
+    val dark = com.powerfast.downloader.ui.theme.isDarkTheme(s.theme)
 
     Scaffold(
-        topBar = { TopAppBar(colors = appearanceToolbarColors(), title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
+        topBar = {
+            TopAppBar(
+                colors = appearanceToolbarColors(),
+                title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) },
+                actions = {
+                    IconButton(onClick = { vm.update { it.copy(theme = if (dark) "light" else "dark") } }) {
+                        Icon(Icons.Filled.Brightness6, contentDescription = stringResource(R.string.ap_toggle_theme))
+                    }
+                },
+            )
+        },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { padding ->
         Column(

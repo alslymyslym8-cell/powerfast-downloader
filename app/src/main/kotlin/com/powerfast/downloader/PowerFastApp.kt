@@ -40,6 +40,10 @@ object AppGraph {
 }
 
 class PowerFastApp : Application(), BrowserHost {
+
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(com.powerfast.downloader.ui.theme.supportedLocaleContext(base))
+    }
     override fun onCreate() {
         super.onCreate()
         if (isBrowserProcess(this)) {

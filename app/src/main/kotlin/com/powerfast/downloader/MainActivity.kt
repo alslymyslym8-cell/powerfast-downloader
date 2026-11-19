@@ -19,6 +19,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 class MainActivity : AppCompatActivity() {
 
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(com.powerfast.downloader.ui.theme.supportedLocaleContext(base))
+    }
+
     private val captured = MutableStateFlow<CaptureRequest?>(null)
     private val incoming = MutableStateFlow<Incoming?>(null)
 

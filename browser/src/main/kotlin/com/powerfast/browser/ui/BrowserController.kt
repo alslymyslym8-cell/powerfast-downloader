@@ -292,7 +292,8 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
 
     fun userAgentFor(t: TabState): String? = configFor(t).userAgent ?: engine.defaultUserAgent
 
-    fun reapply(t: TabState = tab ?: return, reload: Boolean = true) {
+    fun reapply(target: TabState? = tab, reload: Boolean = true) {
+        val t = target ?: return
         t.capture = settings.current.captureMedia
         t.engineTab?.applyConfig(configFor(t))
         if (reload && !t.isBlank) t.engineTab?.reload()

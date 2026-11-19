@@ -267,7 +267,7 @@ private fun MediaDetails(c: BrowserController, t: TabState, i: CapturedItem) {
         line(R.string.f_source, Urls.host(i.url) + if (i.inFrame) " (" + stringResource(R.string.f_in_frame) + ")" else "")
         line(R.string.f_url, Redact.url(i.url))
         line(R.string.f_type, kindText(i) + if (i.role != MediaRole.MAIN) " · " + roleText(i.role) else "")
-        line(R.string.f_method, i.methods.joinToString { methodText(it) })
+        line(R.string.f_method, i.methods.map { methodText(it) }.joinToString())
         line(R.string.f_protocol, i.protocol)
         line(R.string.f_container, i.container)
         line(R.string.f_codec, i.codecs.joinToString().ifBlank { null })
@@ -286,14 +286,14 @@ private fun MediaDetails(c: BrowserController, t: TabState, i: CapturedItem) {
             i.drmClass == DrmClass.UNKNOWN -> R.string.media_checking
             else -> R.string.compat_refused
         }))
-        line(R.string.f_unsupported, i.unsupported.joinToString { unsupportedText(it) }.ifBlank { null })
+        line(R.string.f_unsupported, i.unsupported.map { unsupportedText(it) }.joinToString().ifBlank { null })
         line(R.string.f_diag, listOfNotNull(
             if (i.segmentCount > 0) stringResource(R.string.diag_segments, i.segmentCount) else null,
             if (i.rangeRequests > 0) stringResource(R.string.diag_ranges, i.rangeRequests) else null,
             i.inspectHttpStatus?.let { "HTTP $it" }, i.inspectError,
         ).joinToString(" · ").ifBlank { null })
         val kids = t.sniffer.children(i.url)
-        if (kids.isNotEmpty()) Text(stringResource(R.string.f_group, kids.size) + ": " + kids.joinToString { roleText(it.role) + " " + (FileNames.fromUrl(it.url) ?: "") }, style = MaterialTheme.typography.bodySmall)
+        if (kids.isNotEmpty()) Text(stringResource(R.string.f_group, kids.size) + ": " + kids.map { roleText(it.role) + " " + (FileNames.fromUrl(it.url) ?: "") }.joinToString(), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { c.copy(i.url) }) { Text(stringResource(R.string.copy_link)) }
         }

@@ -38,7 +38,8 @@ class UpdateActivity : ComponentActivity() {
                 return@work
             }
             val content = FileProvider.getUriForFile(this, "$packageName.updates", apk)
-            val request = Intent(Intent.ACTION_INSTALL_PACKAGE, content)
+            val request = Intent(Intent.ACTION_INSTALL_PACKAGE)
+                .setDataAndType(content, "application/vnd.android.package-archive")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 .putExtra(Intent.EXTRA_RETURN_RESULT, true)
             updatePrefs.edit().putBoolean("awaitingInstaller", true).apply()

@@ -59,7 +59,8 @@ internal suspend fun checkRelease(context: Context): Release = withContext(Dispa
     var url = URL("$RELEASES/latest/download/powerfast-update.json")
     repeat(6) {
         check(context.updatePrefs.getBoolean("enabled", false))
-        require(url.protocol == "https" && url.userInfo == null)
+        require(url.protocol == "https" && url.userInfo == null && url.port in setOf(-1, 443))
+        require(url.host.equals("github.com", ignoreCase = true) || url.host.endsWith(".githubusercontent.com", ignoreCase = true))
         val conn = network.openConnection(url) as HttpsURLConnection
         try {
             conn.instanceFollowRedirects = false

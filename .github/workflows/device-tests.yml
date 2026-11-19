@@ -140,7 +140,10 @@ jobs:
           AVDM="$(dirname "$SDKM")/avdmanager"
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" --install "platform-tools" "emulator" "$IMG"
-          echo no | "$AVDM" create avd --force -n "$AVD" -k "$IMG" --tag google_apis --abi x86_64
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo no | "$AVDM" create avd --force -n "$AVD" -k "$IMG" --tag google_apis --abi x86_64 -p "$ANDROID_AVD_HOME/$AVD.avd"
+          ls -la "$ANDROID_AVD_HOME" "$ANDROID_AVD_HOME/$AVD.avd" | head -20
           "$ANDROID_HOME/emulator/emulator" -version | head -1
           "$ANDROID_HOME/emulator/mksdcard" -l PFSD 5G "$RUNNER_TEMP/sdcard-${API}.img"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"

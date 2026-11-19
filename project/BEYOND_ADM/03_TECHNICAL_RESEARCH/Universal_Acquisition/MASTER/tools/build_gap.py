@@ -395,6 +395,13 @@ for r in rows:
     if ids:
         r['registry_ids'] = ids
         r['gap_note'] = (r['gap_note'] + ' | ' if r['gap_note'] else '') + 'registry_ids filled by review D105 M-7'
+_PARTIAL_REPORTS = {'MASTER_DRM_TEST_REPORT.xlsx': 'produced JVM-ONLY (review D105 M-5); §19.6 lab rows NOT RUN until the R4 DRM lab exists',
+                    'MASTER_REGRESSION_TEST_REPORT.xlsx': 'produced PARTIAL from main run 44467087826 (review D105 M-5); :discovery, emulator and device suites NOT RUN'}
+for r in rows:
+    for f, why in _PARTIAL_REPORTS.items():
+        if r['rules_or_deliverables'].strip() == f and r['verdict'] == 'COVERED':
+            CNT['COVERED'] -= 1; CNT['PARTIAL'] += 1
+            r['verdict'] = 'PARTIAL'; r['gap_note'] = (r['gap_note'] + ' | ' if r['gap_note'] else '') + why
 for r in rows:
     if r['req_id'] == '§11.1-05' and not r['proposal_id']:
         r['gap_note'] = (r['gap_note'] + ' | ' if r['gap_note'] else '') + 'backlog: row for the FMT "Image sequence (numbered frames)" in Implementation_Backlog_D105.csv (review D105 M-7)'

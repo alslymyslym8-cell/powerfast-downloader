@@ -14,7 +14,7 @@
 أنشأنا في هذا المجلد كل ما يطلبه البند (ج) من القرار D-105: السجلات الرئيسية السبعة عشر بصيغة CSV، وتحليل الفجوات، وسجل الأعمال المتراكمة، وحالات اختبار مقترحة، وصفوفاً مقترحة لقاعدة الميزات، وسبعة تقارير Excel، وعشر وثائق معمارية وتقارير حالة. **كل حالة دعم مبنية على دليل:** لا توجد أي قدرة «مدعومة بالكامل» لأن أي اختبار وظيفي على جهاز أو مختبر لم يُشغَّل بعد؛ ما اجتاز اختبارات JVM في GitHub Actions على فروع المشروع (محرك HTTP، وحدة الاكتشاف، محلّلات HLS/DASH، منطق المتصفح والتورنت) سُجّل «مدعوماً جزئياً» أو «اكتشاف فقط/تحليل فقط».
 
 - السجلات: 435 صيغة (320 منها مذكورة في التوجيه و115 إضافة)، 1958 امتداداً، 3327 نوع MIME، 1757 توقيعاً، 30 حاوية، 71 ترميز فيديو و56 ترميز صوت، 100 بروتوكولاً، 38 تقنية بث، 28 ملف بث، 38 تمثيلاً للمقاطع، 31 نوع مورد في المتصفح، 25 مخطط تشفير، 33 نظام DRM، 38 صيغة أرشيف، 23 فئة متخصصة، 50 محوّلاً ومحركاً.
-- تحليل الفجوات: 1343 متطلباً مرقّماً — مغطّى 540، جزئي 631، جديد 172.
+- تحليل الفجوات: 1343 متطلباً مرقّماً — مغطّى 538، جزئي 633، جديد 172.
 - صفوف مقترحة: 64 (S-0108…S-0171)؛ حالات اختبار مقترحة: 82 (TC-01152…TC-01233)؛ تغييرات إصدار مقترحة: 16.
 - سجل الأعمال: 1061 قدرة (قابلة للتنفيذ 899، جزئياً 95، غير قابلة 64 مع الإجابات الست لـ §23، غير منطبق 2).
 - بعد المراجعة المستقلة: كل قاعدة توقيع يشحنها :discovery فُحصت مقابل Tika وlibmagic؛ القواعد بلا مصدر أولي صارت فئة F و«غير مدعوم»، وقائمتها لفريق الكود في DISCOVERY_SIGNATURE_SOURCING_D105.csv. وخُفّض كل ما يستشهد باختبار لا يختبره فعلاً، وفُصلت عناصر الالتفاف (الفئة أ) عن خدمات debrid إلى صف «مستبعد».
@@ -63,6 +63,7 @@ Everything §20 asks for that can hold real, validated content today is here. **
 | `MASTER_UNKNOWN_FORMATS_REPORT.xlsx` | sheets: Legend, Procedure, Report fields, Not yet reliable - class F, Not identifiable by signature, Ambiguous extensions |
 | `ANDROID_COMPATIBILITY_GUIDE.md` | document |
 | `BROWSER_MEDIA_INSTRUMENTATION.md` | document |
+| `D105_Fix_Log.md` | document |
 | `DOWNLOAD_ENGINE_ARCHITECTURE.md` | document |
 | `DRM_RESEARCH_ARCHITECTURE.md` | document |
 | `Directive_Gap_Analysis.md` | document |
@@ -80,7 +81,7 @@ Everything §20 asks for that can hold real, validated content today is here. **
 
 | COVERED | PARTIAL | NEW | Total |
 |---|---|---|---|
-| 540 | 631 | 172 | 1343 |
+| 538 | 633 | 172 | 1343 |
 
 ### Not produced, and why (Directive §20 "no empty placeholders")
 

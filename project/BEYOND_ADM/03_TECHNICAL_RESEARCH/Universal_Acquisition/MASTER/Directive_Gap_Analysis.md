@@ -7,7 +7,7 @@
 | Date | 2026-11-19 |
 | Status | DRAFT — NOT INDEPENDENTLY VERIFIED; mapping by curated patterns, a reviewer should sample-check rows |
 
-**ملخص عربي.** رُقِّم كل متطلب في التوجيه الرئيسي والمتطلبات العشرة الإضافية (1343 بنداً) وقُورن بقاعدة الميزات (2,970 صفاً) والمتطلبات الوظيفية والاختبارات. النتيجة: مغطّى 540، مغطّى جزئياً 631، جديد 172. البنود الجديدة لها 64 صفاً مقترحاً (S-0108…S-0171) و82 حالة اختبار مقترحة (TC-01152…TC-01233)، ولم يُشغَّل خط الدمج (يقوم به القائد).
+**ملخص عربي.** رُقِّم كل متطلب في التوجيه الرئيسي والمتطلبات العشرة الإضافية (1343 بنداً) وقُورن بقاعدة الميزات (2,970 صفاً) والمتطلبات الوظيفية والاختبارات. النتيجة: مغطّى 538، مغطّى جزئياً 633، جديد 172. البنود الجديدة لها 64 صفاً مقترحاً (S-0108…S-0171) و82 حالة اختبار مقترحة (TC-01152…TC-01233)، ولم يُشغَّل خط الدمج (يقوم به القائد).
 
 ## 1. Verdict rules
 
@@ -21,8 +21,8 @@
 
 | Verdict | Items |
 |---|---|
-| COVERED | 540 |
-| PARTIAL | 631 |
+| COVERED | 538 |
+| PARTIAL | 633 |
 | NEW | 172 |
 | **Total** | **1343** |
 
@@ -31,7 +31,7 @@
 | FEAT | 225 | 202 | 148 |
 | LIST | 0 | 360 | 0 |
 | RULE | 53 | 14 | 8 |
-| RES | 169 | 0 | 1 |
+| RES | 167 | 2 | 1 |
 | PROC | 86 | 2 | 0 |
 | TEST | 1 | 53 | 15 |
 | CTX | 6 | 0 | 0 |
@@ -131,7 +131,7 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | 19.7 | Stress and Regression Tests | 11 | 1 | 9 | 1 |
 | 20 | REQUIRED DELIVERABLES | 1 | 1 | 0 | 0 |
 | 20.1 | Master Registries | 17 | 17 | 0 | 0 |
-| 20.2 | Compatibility and Testing Reports | 10 | 9 | 0 | 1 |
+| 20.2 | Compatibility and Testing Reports | 10 | 7 | 2 | 1 |
 | 20.3 | Technical Documentation | 15 | 15 | 0 | 0 |
 | 21 | REGISTRY DATA STRUCTURE | 27 | 27 | 0 | 0 |
 | 22 | SUPPORT STATUS DEFINITIONS | 11 | 11 | 0 | 0 |

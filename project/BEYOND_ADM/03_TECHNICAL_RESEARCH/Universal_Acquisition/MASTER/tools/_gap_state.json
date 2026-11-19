@@ -1,7 +1,7 @@
 {
  "verdicts": {
-  "COVERED": 540,
-  "PARTIAL": 631,
+  "COVERED": 538,
+  "PARTIAL": 633,
   "NEW": 172
  },
  "items": 1343,
@@ -38,7 +38,7 @@
     "RES",
     "COVERED"
    ],
-   169
+   167
   ],
   [
    [
@@ -95,6 +95,13 @@
     "COVERED"
    ],
    6
+  ],
+  [
+   [
+    "RES",
+    "PARTIAL"
+   ],
+   2
   ],
   [
    [

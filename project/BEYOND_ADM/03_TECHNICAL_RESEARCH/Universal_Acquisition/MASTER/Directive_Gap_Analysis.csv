@@ -1191,10 +1191,10 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §20.2-04,20.2,Compatibility and Testing Reports,,MASTER_STREAMING_SUPPORT_MATRIX.xlsx,RES,COVERED,,,,,,,MASTER_STREAMING_SUPPORT_MATRIX.xlsx,,,,,,,
 §20.2-05,20.2,Compatibility and Testing Reports,,MASTER_BROWSER_DETECTION_TESTS.xlsx,RES,NEW,,,,,,,MASTER_BROWSER_DETECTION_TESTS.xlsx,,,,,,,
 §20.2-06,20.2,Compatibility and Testing Reports,,MASTER_UNKNOWN_FORMATS_REPORT.xlsx,RES,COVERED,,,,,,,MASTER_UNKNOWN_FORMATS_REPORT.xlsx,,,,,,,
-§20.2-07,20.2,Compatibility and Testing Reports,,MASTER_DRM_TEST_REPORT.xlsx,RES,COVERED,,,,,,,MASTER_DRM_TEST_REPORT.xlsx,,,,,,,
+§20.2-07,20.2,Compatibility and Testing Reports,,MASTER_DRM_TEST_REPORT.xlsx,RES,PARTIAL,,,,,,,MASTER_DRM_TEST_REPORT.xlsx,,,,,,,produced JVM-ONLY (review D105 M-5); §19.6 lab rows NOT RUN until the R4 DRM lab exists
 §20.2-08,20.2,Compatibility and Testing Reports,,MASTER_ANDROID_COMPATIBILITY.xlsx,RES,COVERED,,,,,,,MASTER_ANDROID_COMPATIBILITY.xlsx,,,,,,,
 §20.2-09,20.2,Compatibility and Testing Reports,,MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx,RES,COVERED,,,,,,,MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx,,,,,,,
-§20.2-10,20.2,Compatibility and Testing Reports,,MASTER_REGRESSION_TEST_REPORT.xlsx,RES,COVERED,,,,,,,MASTER_REGRESSION_TEST_REPORT.xlsx,,,,,,,
+§20.2-10,20.2,Compatibility and Testing Reports,,MASTER_REGRESSION_TEST_REPORT.xlsx,RES,PARTIAL,,,,,,,MASTER_REGRESSION_TEST_REPORT.xlsx,,,,,,,"produced PARTIAL from main run 44467087826 (review D105 M-5); :discovery, emulator and device suites NOT RUN"
 §20.3-01,20.3,Technical Documentation,,UNIVERSAL_ACQUISITION_ARCHITECTURE.md,RES,COVERED,,,,,,,UNIVERSAL_ACQUISITION_ARCHITECTURE.md,,,,,,,
 §20.3-02,20.3,Technical Documentation,,UNIVERSAL_MEDIA_DISCOVERY_ARCHITECTURE.md,RES,COVERED,,,,,,,UNIVERSAL_MEDIA_DISCOVERY_ARCHITECTURE.md,,,,,,,
 §20.3-03,20.3,Technical Documentation,,DOWNLOAD_ENGINE_ARCHITECTURE.md,RES,COVERED,,,,,,,DOWNLOAD_ENGINE_ARCHITECTURE.md,,,,,,,

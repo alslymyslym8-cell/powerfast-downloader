@@ -152,3 +152,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 07:27 R1a UI increment 1 green on r1a-ui (run 44457888775); fake API seam in PowerFastApp. Device tests run 44457946640 started (push trigger added). Contract additions sent to engine agent.
 - 07:31 D-105: Universal Acquisition Master Directive + 10 additions added to plan. Agents: registries/gap analysis; :discovery module.
 - 07:53 r1a = engine+ui merged, real API, CI green 44460415671. Merging main into r1a via r1a-engine (option B). Emulator run 1 failed: libpulse0 missing on runner → fixed, rerun 44461366426. Sponsor asleep: continue autonomously, send APK when ready.
+- 07:54 R1b torrent green on r1b-torrent (run 44460843661): libtorrent4j 2.1.0-38 MIT, 16KB pass arm64/x86_64; 34/44 rows done, 3 partial, 1 not yet, 6 unstated. Wiring list in agent report; S3 doc docs/S3_Torrent_Wrapper.md.

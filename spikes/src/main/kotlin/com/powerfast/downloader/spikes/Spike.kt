@@ -27,7 +27,7 @@ object SpikeCatalog {
         measures = "Writes one file with 8, 16 and 32 concurrent positional writers (64 KiB chunks) through the app-private path, the app-specific external path (FUSE), a MediaStore Downloads URI and a SAF tree URI (internal, SD card or USB-OTG). Records MB/s including the final sync and whether positional writes work on the descriptor.",
         passCriterion = "SAF ≥ 70% of direct-path throughput on the same medium [estimate].",
         scopeNote = "$SCOPE_ALL Run the SAF part twice: once with a folder on internal storage (same medium as the direct path) and once on the SD card / USB stick if available; type the medium (e.g. 'internal', 'SD exFAT', 'OTG FAT32') before each run.",
-        stepsAr = "1) اختر الحجم (2048 MiB هو المطلوب). 2) اضغط «اختيار مجلد SAF» واختر مجلداً في الذاكرة الداخلية. 3) اكتب نوع الوسيط ثم اضغط «تشغيل». 4) كرّر مع مجلد على بطاقة SD أو USB إن وُجدت. 5) شارك ملف النتائج.",
+        stepsAr = "1) اختر الحجم (2048 MiB هو المطلوب). 2) اضغط الزر «اختر مجلداً / Choose folder» واختر مجلداً في الذاكرة الداخلية — بدون هذه الخطوة لا تُقاس SAF ويُسجَّل «SAF: not chosen». 3) اكتب نوع الوسيط ثم اضغط «تشغيل». 4) كرّر مع مجلد على بطاقة SD أو USB إن وُجدت (اضغط «اختر مجلداً» مرة أخرى). 5) شارك ملف النتائج.",
     )
 
     val S2 = Spike(
@@ -35,10 +35,10 @@ object SpikeCatalog {
         title = "S2 (device part) — Kill -9 and power cut vs. journal durability",
         titleAr = "S2 (جزء الجهاز) — القتل القسري وانقطاع الطاقة ومتانة السجل",
         gate = "R0 exit, before the R1a freeze (ADR-004)",
-        measures = "Runs the :core segmented engine in a separate process against an in-app loopback server with deterministic content. Mode A kills the worker with SIGKILL at random times (Process.killProcess) and resumes; mode B asks you to force-restart the phone during the download and resumes after boot. Each finished file is checked by SHA-256. Records mismatches, re-download per interruption, boot-to-resume time and checkpoint (fdatasync + journal) p95 latency on this phone's flash.",
+        measures = "Runs the :core segmented engine in a separate process against an in-app loopback server with deterministic content. Mode A kills the worker with SIGKILL at random times (Process.killProcess) and resumes; mode B asks you to force-restart the phone during the download and resumes after boot. Each finished file is checked by SHA-256. Records mismatches, re-download per interruption (journal read by the controller after each kill), boot-to-resume time, and per download the checkpoint (fdatasync + journal commit) p95 latency and its share of wall time, for a time-only (2 s) or time-or-bytes (2 s or 16 MiB) checkpoint trigger.",
         passCriterion = "50 power cuts with zero byte differences and checkpoint cost ≤ 5% of throughput. (Also requested: 1,000 kill -9 cycles.)",
         scopeNote = "$SCOPE_ALL Most phones have no removable battery: a forced restart is used as the power cut (on Samsung hold Side key + Volume Down about 7 s; on most other phones hold Power, or Power + Volume Down/Up, about 10 s — see your phone's manual); it drops the page cache but is not a true power loss — recorded as such. Storage back-ends: app-private file, MediaStore Downloads, SAF folder (R0 exit 5).",
-        stepsAr = "الوضع A: اختر الواجهة الخلفية ثم «بدء دورات القتل» واترك الشاشة مفتوحة. الوضع B: اضغط «بدء تنزيل لاختبار انقطاع الطاقة»، ثم أثناء التنزيل اضغط زر الجانب + خفض الصوت 7 ثوانٍ لإعادة التشغيل القسري، ثم افتح التطبيق واضغط «استئناف بعد الانقطاع». كرّر 50 مرة ثم شارك النتائج.",
+        stepsAr = "الوضع A: اختر الواجهة الخلفية ومشغّل نقطة الحفظ (وقت فقط 2 ث، أو وقت أو 16 MiB) وهدف عدد مرات القتل (1000) ونافذة وقت القتل، ثم «بدء دورات القتل» واترك الشاشة مفتوحة. للمقارنة شغّل الوضعين. الوضع B: اضغط «بدء تنزيل لاختبار الانقطاع»، ثم أثناء التنزيل أعد تشغيل الهاتف قسرياً بتركيبة أزراره (انظر الملاحظة أعلاه)، ثم افتح التطبيق واضغط «استئناف بعد الانقطاع». كرّر 50 مرة ثم شارك النتائج.",
     )
 
     val S6 = Spike(

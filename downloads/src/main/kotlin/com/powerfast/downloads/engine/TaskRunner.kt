@@ -157,7 +157,7 @@ internal class TaskRunner(
             val config = DownloadConfig(
                 connections = t.maxConnections.coerceIn(1, 16),
                 checkpointIntervalMs = 2_000,
-                checkpointBytes = 16L shl 20,
+                checkpointEveryBytes = 16L shl 20,
                 speedFloorBytesPerSec = floorBytesPerSec,
                 speedFloorWindowMs = 10_000,
                 maxRetriesPerSegment = 6,

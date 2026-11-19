@@ -129,7 +129,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_storage))
-            ValueRow(stringResource(R.string.settings_destination), s.destinationLabel, ltrValue = true) { dialog = SettingDialog.DESTINATION }
+            ValueRow(stringResource(R.string.settings_destination), com.powerfast.downloader.ui.common.folderLabel(s.destinationLabel), ltrValue = true) { dialog = SettingDialog.DESTINATION }
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_notifications))
@@ -205,13 +205,12 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             onConfirm = { v -> vm.update { it.copy(proxy = v.ifBlank { null }) } },
             onDismiss = { dialog = null },
         )
-        SettingDialog.DESTINATION -> TextInputDialog(
-            title = stringResource(R.string.settings_destination),
-            initial = s.destinationLabel,
-            label = stringResource(R.string.settings_destination),
-            ltr = true,
-            validate = { v -> if (v.isNotBlank()) null else "" },
-            onConfirm = { v -> vm.update { it.copy(destinationLabel = v.trim().trim('/')) } },
+        SettingDialog.DESTINATION -> com.powerfast.downloader.ui.common.DestinationChooser(
+            current = s.destinationLabel,
+            onSelect = { folder ->
+                vm.update { it.copy(destinationLabel = folder) }
+                dialog = null
+            },
             onDismiss = { dialog = null },
         )
         SettingDialog.LANGUAGE -> ChoiceDialog(

@@ -133,6 +133,8 @@ class AddViewModel : ViewModel() {
             probe = ProbeUi.Idle
             return
         }
+        // Keep confirmation disabled during debounce as the new URL may be an HTML page.
+        probe = ProbeUi.Loading
         // C-0110: connect as soon as a link is there, after a short pause in typing.
         probeJob = viewModelScope.launch {
             delay(500)

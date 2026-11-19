@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -33,7 +34,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun ShellScreen() {
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        // targetSdk 36 draws edge to edge: keep content out of the status and navigation bars (IR-10 #23)
+        modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(R.string.shell_title), style = MaterialTheme.typography.headlineMedium)

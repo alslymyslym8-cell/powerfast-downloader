@@ -86,6 +86,10 @@ class S6UidtJobService : JobService() {
         val log = EventLog(this, S6.LOG)
         val pm = getSystemService(PowerManager::class.java)
         log.log("onStartJob network=${if (Build.VERSION.SDK_INT >= 28) params.network else null} interactive=${pm.isInteractive} idle=${pm.isDeviceIdleMode}")
+        if (com.powerfast.downloader.spikes.common.SpikeSettings.testUrl(this).isBlank()) {
+            log.log("No test URL set: job ends without work") // IR-10 #21: never hold a job with nothing to do
+            return false
+        }
         if (Build.VERSION.SDK_INT >= 34) {
             setNotification(params, 6, Notifications.build(this, "S6 UIDT", "Downloading test data"), JOB_END_NOTIFICATION_POLICY_DETACH)
         }

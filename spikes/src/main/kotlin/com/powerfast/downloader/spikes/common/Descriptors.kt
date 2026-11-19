@@ -8,11 +8,22 @@ import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import java.io.Closeable
+import java.io.FileInputStream
 import java.nio.channels.FileChannel
 
-/** A writable file on one storage back-end, opened as a FileChannel (ADR-006 back-ends). */
-class OpenedTarget(val label: String, val channel: FileChannel, private val closer: Closeable, private val remover: () -> Unit) : Closeable {
+/**
+ * A writable file on one storage back-end, opened as a FileChannel (ADR-006 back-ends). [readChannel] reads the
+ * same file when [channel] is write-only (descriptor back-ends); the engine's resume check reads through it.
+ */
+class OpenedTarget(
+    val label: String,
+    val channel: FileChannel,
+    private val closer: Closeable,
+    private val remover: () -> Unit,
+    val readChannel: FileChannel? = null,
+) : Closeable {
     override fun close() {
+        try { readChannel?.close() } catch (_: Exception) { }
         try { channel.close() } catch (_: Exception) { }
         try { closer.close() } catch (_: Exception) { }
     }
@@ -31,7 +42,10 @@ object Targets {
 
     private fun fromPfd(label: String, pfd: ParcelFileDescriptor, remover: () -> Unit): OpenedTarget {
         val os = ParcelFileDescriptor.AutoCloseOutputStream(pfd)
-        return OpenedTarget(label, os.channel, os, remover)
+        // The output stream's channel is write-only; a FileInputStream on the same descriptor (opened "rw") reads.
+        // It does not own the descriptor; the output stream closes it.
+        val reader = FileInputStream(pfd.fileDescriptor).channel
+        return OpenedTarget(label, os.channel, os, remover, reader)
     }
 
     /** MediaStore Downloads entry, IS_PENDING until closed (Android 10+). [volume] null = primary. */

@@ -43,7 +43,12 @@ object S7 {
 
     fun start(c: Context) {
         EventLog(c, LOG).log("start requested from UI")
-        c.startForegroundService(Intent(c, S7FgsService::class.java))
+        try {
+            c.startForegroundService(Intent(c, S7FgsService::class.java))
+        } catch (e: Exception) {
+            // e.g. ForegroundServiceStartNotAllowedException (Android 12+): no service, no crash (IR-10 #20)
+            EventLog(c, LOG).log("startForegroundService refused ${e.javaClass.simpleName}: ${e.message} (run not counted)")
+        }
     }
 
     fun stop(c: Context) {
@@ -59,15 +64,22 @@ object S7 {
         val idleBeats = heartbeats.count { it.contains("idle=true") }
         val exits = ExitInfo.recent(c, 20)
         val crashes = exits.filter { it["reason"] == "CRASH" || it["reason"] == "ANR" }
+        // A failed foreground start can end in a platform crash ("did not then call startForeground"); such a run is not counted.
+        val fgsStartFailures = lines.count { it.contains("startForeground FAILED") || it.contains("startForegroundService refused") }
         val summary = linkedMapOf<String, Any?>(
             "fgsStarts" to lines.count { it.contains("startForeground ok") },
             "timeoutsSeen" to timeouts.size,
             "crashesOrAnrsInExitInfo" to crashes.size,
+            "fgsStartFailures" to fgsStartFailures,
             "heartbeatsInDoze" to idleBeats,
             "heartbeatsInDozeWithBytes" to idleWithBytes,
             "q1_networkUpUnderFgsInDoze" to if (idleBeats == 0) "no Doze observed yet" else if (idleWithBytes > 0) "yes ($idleWithBytes of $idleBeats Doze minutes moved bytes)" else "no (0 bytes in Doze minutes)",
             "q2_window" to "Derive from the start/onTimeout timestamps in rows: if the limit counts total FGS time over a rolling 24 h it is sliding; if it resets at fixed times it is fixed.",
-            "verdictSoFar" to if (timeouts.size >= 20 && crashes.isEmpty()) "PASS: 20 timeouts, no crash" else "${timeouts.size}/20 timeouts, ${crashes.size} crash/ANR",
+            "verdictSoFar" to when {
+                fgsStartFailures > 0 -> "NOT COUNTED: $fgsStartFailures foreground start failure(s); clear the log and repeat the run"
+                timeouts.size >= 20 && crashes.isEmpty() -> "PASS: 20 timeouts, no crash"
+                else -> "${timeouts.size}/20 timeouts, ${crashes.size} crash/ANR"
+            },
             "criterion" to SpikeCatalog.S7.passCriterion,
         )
         val rows = lines.map { l -> l.split('\t').let { mapOf("time" to it.getOrNull(0), "elapsedMs" to it.getOrNull(1), "event" to it.getOrNull(2)) } } +
@@ -92,7 +104,7 @@ class S7FgsService : Service() {
             ServiceCompat.startForeground(this, 7, Notifications.build(this, "S7 FGS", "dataSync test running"), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
             log.log("startForeground ok")
         } catch (e: Exception) {
-            log.log("startForeground FAILED ${e.javaClass.simpleName}: ${e.message}")
+            log.log("startForeground FAILED ${e.javaClass.simpleName}: ${e.message} (run not counted; the system may record a crash for it)")
             stopSelf()
             return START_NOT_STICKY
         }

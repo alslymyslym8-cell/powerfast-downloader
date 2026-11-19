@@ -1,16 +1,20 @@
 package com.powerfast.downloader.spikes.s2
 
 import android.app.Service
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.net.Uri
+import android.os.Build
 import android.os.IBinder
 import android.os.Process
 import android.os.SystemClock
+import android.provider.MediaStore
 import androidx.core.app.ServiceCompat
 import com.powerfast.core.engine.DownloadConfig
 import com.powerfast.core.engine.DownloadListener
+import com.powerfast.core.engine.DownloadStatus
 import com.powerfast.core.engine.SegmentedDownloader
 import com.powerfast.core.journal.FileJournal
 import com.powerfast.core.journal.Journal
@@ -57,8 +61,14 @@ class S2WorkerService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        val url = intent.getStringExtra("url") ?: return START_NOT_STICKY
-        val task = intent.getStringExtra("task") ?: return START_NOT_STICKY
+        val url = intent.getStringExtra("url")
+        val task = intent.getStringExtra("task")
+        if (url == null || task == null) {
+            // IR-10 #21: never stay in the foreground with no work
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         val backend = intent.getStringExtra("backend") ?: "file"
         val uri = intent.getStringExtra("uri")?.let(Uri::parse)
         val journalType = intent.getStringExtra("journal") ?: "sqlite"
@@ -89,16 +99,18 @@ class S2WorkerService : Service() {
             }
         }
         var storage: Storage? = null
+        var completed = false
         try {
             storage = when (backend) {
                 "file" -> FileChannelStorage.open(S2Files.dataFile(this))
                 else -> {
                     val t = Targets.reopen(this, backend, uri ?: error("uri missing")) ?: error("cannot open $uri")
-                    FileChannelStorage(t.channel) { t.close() }
+                    FileChannelStorage(t.channel, t.readChannel) { t.close() }
                 }
             }
             val journal: Journal = if (journalType == "sqlite") SqliteJournal(this, task) else FileJournal(S2Files.fileJournalDir(this), task)
             props["journalInfo"] = if (journal is SqliteJournal) "sqlite journal_mode=${journal.journalMode} synchronous=${journal.synchronousMode}" else "file journal (two slots, force(true))"
+            props["journalSyncFull"] = if (journal is SqliteJournal) journal.isSynchronousFull.toString() else "n/a"
             props["resumedFrom"] = (journal.load()?.committedBytes ?: 0L).toString()
             props["resumedAtElapsed"] = SystemClock.elapsedRealtime().toString()
             committed.set(props["resumedFrom"].toString().toLong())
@@ -124,14 +136,26 @@ class S2WorkerService : Service() {
             }.apply { isDaemon = true; start() }
             val r = SegmentedDownloader(task, url, counting, storage, journal, DownloadConfig(checkpointIntervalMs = 2_000)).run()
             ticker.interrupt() // the ticker does no file I/O on a shared channel, so interrupting it is safe
+            completed = r.status == DownloadStatus.COMPLETE
             publish(r.status.name, r.message ?: "")
         } catch (t: Throwable) {
             publish("FAILED", "${t.javaClass.simpleName}: ${t.message}")
         } finally {
             try { storage?.close() } catch (_: Exception) { }
+            if (completed && backend == "mediastore" && uri != null) publishMediaStoreEntry(uri)
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
+    }
+}
+
+/** IR-10 #22: a finished MediaStore download leaves the pending state, so the system does not remove it after ~7 days. */
+private fun android.content.Context.publishMediaStoreEntry(uri: Uri) {
+    if (Build.VERSION.SDK_INT < 29) return
+    try {
+        contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+    } catch (_: Exception) {
+        // best effort; the S2 result already holds the SHA-256 check
     }
 }
 

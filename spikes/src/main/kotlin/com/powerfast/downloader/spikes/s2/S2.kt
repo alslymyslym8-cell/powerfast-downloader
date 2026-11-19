@@ -147,9 +147,14 @@ object S2 {
             "sizeBytes" to p["size"], "interruptions" to p["interruptions"], "sha256Match" to ok, "actualSha256" to actual,
             "checkpointP95Micros" to p95, "checkpointCostFraction" to "%.4f".format(sumMicros / 1000.0 / runMs),
             "journalInfo" to progress(c)["journalInfo"],
+            "journalSyncFull" to progress(c)["journalSyncFull"],
         )
         addRow(c, row)
         console.log("Download $task: SHA-256 ${if (ok) "MATCH" else "MISMATCH"}, interruptions=${p["interruptions"]}, ckpt p95=${p95} µs")
+        if (progress(c)["journalSyncFull"]?.toString() == "false") {
+            // IR-10 #7: the run did not measure ADR-004 rule 4
+            console.log("WARNING: the SQLite journal was not synchronous=FULL on the writing connection (${progress(c)["journalInfo"]}); this run does not count for S2.")
+        }
         EventLog(c, "s2").log("complete $row")
         clearCurrent(c)
     }

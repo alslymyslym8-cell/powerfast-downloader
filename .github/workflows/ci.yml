@@ -49,6 +49,16 @@ jobs:
       - name: R1a download service module (:downloads, D-101)
         run: ./gradlew :model:build :downloads:assembleDebug :downloads:testDebugUnitTest --stacktrace
 
+      - name: Room schema history is committed (migration safety, Database_Design)
+        run: |
+          git add -N downloads/schemas || true
+          if ! git diff --quiet -- downloads/schemas; then
+            echo "::error::downloads/schemas differs from the generated Room schema; commit the file below"
+            find downloads/schemas -name '*.json' -print -exec cat {} \;
+            exit 1
+          fi
+          echo "Room schema OK"
+
       - name: Collect APKs
         run: |
           mkdir -p dist

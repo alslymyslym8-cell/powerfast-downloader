@@ -3,12 +3,24 @@ package com.powerfast.streams.model
 /** Manifest family (FR-384: A-0156 HLS, A-0157 MPEG-DASH). */
 enum class StreamProtocol { HLS, DASH }
 
+/** Streaming technologies recognised by [com.powerfast.streams.plan.StreamDetector] (D-105 §5.1). */
+enum class StreamTechnology(val downloadable: Boolean) {
+    HLS(true),
+    LOW_LATENCY_HLS(true),
+    DASH(true),
+    LOW_LATENCY_DASH(true),
+    SMOOTH_STREAMING(false),
+    HDS(false),
+    UNKNOWN(false),
+}
+
 /** What one selectable track carries. */
 enum class MediaKind { MUXED, VIDEO, AUDIO, SUBTITLE }
 
 /** Segment container; decides how the parts are joined (FR-143 B-0366). */
 enum class Container(val extension: String) {
     MPEG_TS("ts"),
+    WEBM("webm"),
     FMP4("mp4"),
     ADTS_AAC("aac"),
     WEBVTT("vtt"),
@@ -78,24 +90,41 @@ data class StreamRendition(
     val channels: String? = null,
 )
 
-/** Result of the DRM / encryption classification (NFR-LEG-01, FR-384, FR-149 refusal rule, X-8). */
-enum class ProtectionClass {
+/**
+ * Protection classification, exactly the seven classes of sponsor directive D-105 §7.5
+ * (Universal_Acquisition_Master_Directive_2026-11-19). Ordinary encryption, access authentication and
+ * commercial DRM are kept apart. Only [UNENCRYPTED] and [ENCRYPTED_AUTHORIZED_KEY] are downloaded.
+ */
+enum class ProtectionClass(val downloadable: Boolean) {
     /** No encryption signal. */
-    NONE,
+    UNENCRYPTED(true),
 
     /**
-     * HLS METHOD=AES-128, KEYFORMAT absent or "identity", key from the playlist's own http(s) key URI:
-     * Circumvention_Exclusions class (b), B-0357 (not DRM). Allowed only while [StreamPolicy.allowClearKeyAes128].
+     * HLS METHOD=AES-128, KEYFORMAT absent or "identity", key served by the playlist's own http(s) key URI
+     * to the same session: Circumvention_Exclusions class (b), B-0357 (not DRM). Downloaded only while
+     * [StreamPolicy.allowClearKeyAes128] (counsel referral of FR-149 pending).
      */
-    CLEAR_KEY_AES128,
+    ENCRYPTED_AUTHORIZED_KEY(true),
 
-    /** A DRM signal: refused before any key is fetched or used. */
-    PROTECTED,
+    /** A commercial DRM system is signalled (Widevine, PlayReady, FairPlay, Marlin, ChinaDRM, Primetime…). */
+    DRM_PROTECTED(false),
+
+    /** The key is only delivered through a licence exchange (W3C EME ClearKey, or a licence server URL). */
+    REQUIRES_LICENSE(false),
+
+    /** The key or the media needs an authorisation the session does not have (401/403 on the key URI). */
+    AUTHENTICATION_REQUIRED(false),
+
+    /** Encryption that is not DRM but that this build does not handle (SAMPLE-AES identity, inline data: key). */
+    UNSUPPORTED_ENCRYPTION(false),
+
+    /** An encryption or protection signal that cannot be identified (unknown METHOD, KEYFORMAT or scheme). */
+    UNKNOWN_PROTECTION(false),
 }
 
 data class Protection(val cls: ProtectionClass, val system: String? = null, val detail: String? = null) {
     companion object {
-        val NONE = Protection(ProtectionClass.NONE)
+        val NONE = Protection(ProtectionClass.UNENCRYPTED)
     }
 }
 
@@ -109,7 +138,16 @@ data class StreamManifest(
     val live: Boolean,
     val durationSec: Double?,
     val protection: Protection,
+    val technology: StreamTechnology = if (protocol == StreamProtocol.HLS) StreamTechnology.HLS else StreamTechnology.DASH,
+    /** Time-shift (DVR) window in seconds when the manifest declares one (DASH timeShiftBufferDepth, HLS EVENT). */
+    val dvrWindowSec: Double? = null,
+    /** Consistency findings of the manifest analysis (D-105 §5.3); not fatal. */
+    val warnings: List<String> = emptyList(),
+    /** Why this manifest is analysed but not downloaded (D-105 §13: detectable ≠ downloadable); null = downloadable. */
+    val refusal: Refusal? = null,
 ) {
+    val downloadable: Boolean get() = refusal == null
+
     /** Audio renditions usable with [variant] (its HLS group, or every DASH audio set). */
     fun audioFor(variant: StreamVariant): List<StreamRendition> = when (protocol) {
         StreamProtocol.HLS -> audio.filter { it.groupId != null && it.groupId == variant.audioGroupId }
@@ -124,8 +162,17 @@ data class StreamManifest(
 
 /** Why a stream is not downloaded. */
 enum class RefusalReason {
-    /** DRM signal (NFR-LEG-01). */
+    /** A protection class that is not downloaded (see [StreamRefusedException.protection]; NFR-LEG-01). */
     DRM_PROTECTED,
+
+    /** The server wants an authorisation the session does not have (401/403). Never bypassed. */
+    AUTHENTICATION_REQUIRED,
+
+    /** The link answered 403/404/410 as expired; a fresh link from the page is needed. */
+    LINK_EXPIRED,
+
+    /** The technology is recognised (Smooth Streaming, HDS, …) but not downloaded in this build. */
+    DETECTED_ONLY,
 
     /** Clear-key AES-128 while the policy switch is off (counsel referral of FR-149). */
     ENCRYPTION_NOT_ALLOWED,
@@ -143,7 +190,18 @@ enum class RefusalReason {
     MALFORMED,
 }
 
-class StreamRefusedException(val reason: RefusalReason, message: String) : Exception(message)
+data class Refusal(val reason: RefusalReason, val message: String, val protection: Protection? = null) {
+    fun toException() = StreamRefusedException(reason, message, protection)
+}
+
+class StreamRefusedException(
+    val reason: RefusalReason,
+    message: String,
+    /** Set when the refusal comes from the protection classification. */
+    val protection: Protection? = null,
+) : Exception(message) {
+    fun toRefusal() = Refusal(reason, message ?: reason.name, protection)
+}
 
 /** Policy switches; defaults follow FR-384 and Circumvention_Exclusions.md as of 2026-11-19. */
 data class StreamPolicy(
@@ -157,6 +215,9 @@ data class StreamPolicy(
 object RefusalMessages {
     fun english(reason: RefusalReason): String = when (reason) {
         RefusalReason.DRM_PROTECTED -> "Protected content (DRM) cannot be downloaded."
+        RefusalReason.AUTHENTICATION_REQUIRED -> "This stream needs you to sign in on the site first."
+        RefusalReason.LINK_EXPIRED -> "The link has expired. Open the page again to get a fresh link."
+        RefusalReason.DETECTED_ONLY -> "This streaming format was recognised but cannot be downloaded in this version."
         RefusalReason.ENCRYPTION_NOT_ALLOWED -> "This encrypted stream is not downloaded in this build."
         RefusalReason.LIVE_NOT_SUPPORTED -> "Live streams cannot be recorded in this version."
         RefusalReason.UNSUPPORTED -> "This stream's format cannot be saved as one file in this version."
@@ -166,6 +227,9 @@ object RefusalMessages {
 
     fun arabic(reason: RefusalReason): String = when (reason) {
         RefusalReason.DRM_PROTECTED -> "المحتوى المحمي بنظام إدارة الحقوق (DRM) لا يُنزَّل."
+        RefusalReason.AUTHENTICATION_REQUIRED -> "يحتاج هذا البث إلى تسجيل الدخول في الموقع أولاً."
+        RefusalReason.LINK_EXPIRED -> "انتهت صلاحية الرابط. افتح الصفحة مرة أخرى للحصول على رابط جديد."
+        RefusalReason.DETECTED_ONLY -> "تم التعرّف على صيغة البث هذه لكن لا يمكن تنزيلها في هذا الإصدار."
         RefusalReason.ENCRYPTION_NOT_ALLOWED -> "هذا البث المشفّر لا يُنزَّل في هذا الإصدار."
         RefusalReason.LIVE_NOT_SUPPORTED -> "تسجيل البث المباشر غير متاح في هذا الإصدار."
         RefusalReason.UNSUPPORTED -> "لا يمكن حفظ صيغة هذا البث كملف واحد في هذا الإصدار."

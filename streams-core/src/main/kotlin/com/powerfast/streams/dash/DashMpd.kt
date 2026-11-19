@@ -13,7 +13,7 @@ import java.io.StringReader
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.math.ceil
 
-data class DashContentProtection(val schemeIdUri: String, val value: String?, val defaultKid: String?)
+data class DashContentProtection(val schemeIdUri: String, val value: String?, val defaultKid: String?, val licenseUrl: String? = null)
 
 /** SegmentTemplate after inheritance (Period → AdaptationSet → Representation, ISO/IEC 23009-1 §5.3.9.1). */
 data class DashSegmentTemplate(
@@ -91,6 +91,7 @@ data class DashAdaptationSet(
         val mime = (rep.mimeType ?: mimeType ?: "").lowercase()
         return when {
             mime == "video/mp2t" -> Container.MPEG_TS
+            mime == "video/webm" || mime == "audio/webm" -> Container.WEBM
             mime == "text/vtt" -> Container.WEBVTT
             mime.contains("ttml") -> Container.TTML
             mime.endsWith("/mp4") || mime == "application/mp4" -> Container.FMP4
@@ -118,6 +119,9 @@ data class DashMpd(
     val type: String,
     val mediaPresentationDurationSec: Double?,
     val periods: List<DashPeriod>,
+    /** Time-shift (DVR) window of a dynamic MPD. */
+    val timeShiftBufferDepthSec: Double? = null,
+    val profiles: String? = null,
 ) {
     val live: Boolean get() = type == "dynamic"
 
@@ -180,7 +184,11 @@ object DashParser {
             val duration = explicit ?: next?.let { it - start } ?: mpdDuration?.let { it - start }
             parsePeriod(p, mpdBase, start, duration)
         }
-        return DashMpd(mpdUrl, type, mpdDuration, periods)
+        return DashMpd(
+            mpdUrl, type, mpdDuration, periods,
+            timeShiftBufferDepthSec = root.attr("timeShiftBufferDepth")?.let { IsoDuration.seconds(it) },
+            profiles = root.attr("profiles"),
+        )
     }
 
     private fun parsePeriod(p: Element, parentBase: String, start: Double, duration: Double?): DashPeriod {
@@ -238,7 +246,17 @@ object DashParser {
             val n = attrs.item(i)
             if ((n.localName ?: n.nodeName).endsWith("default_KID")) kid = n.nodeValue
         }
-        DashContentProtection(cp.attr("schemeIdUri") ?: "", cp.attr("value"), kid)
+        var laurl: String? = null
+        for (i in 0 until attrs.length) {
+            val n = attrs.item(i)
+            if ((n.localName ?: n.nodeName).equals("laurl", true)) laurl = n.nodeValue
+        }
+        var c: Node? = cp.firstChild
+        while (c != null) {
+            if (c is Element && (c.local().equals("Laurl", true) || c.local() == "licenseAcquisitionUrl")) laurl = c.textContent?.trim()
+            c = c.nextSibling
+        }
+        DashContentProtection(cp.attr("schemeIdUri") ?: "", cp.attr("value"), kid, laurl)
     }
 
     /** Lower levels override attributes of higher ones; a SegmentTimeline is inherited when absent below. */

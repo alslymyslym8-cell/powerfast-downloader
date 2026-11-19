@@ -17,6 +17,8 @@ import com.powerfast.streams.model.ByteRange
 import com.powerfast.streams.model.Container
 import com.powerfast.streams.model.MediaKind
 import com.powerfast.streams.model.Protection
+import com.powerfast.streams.model.Refusal
+import com.powerfast.streams.model.StreamTechnology
 import com.powerfast.streams.model.RefusalReason
 import com.powerfast.streams.model.StreamManifest
 import com.powerfast.streams.model.StreamPolicy
@@ -39,34 +41,66 @@ class StreamResolver(
 ) {
     // ---------------------------------------------------------------- probe
 
+    /**
+     * Reads and analyses the manifest at [url] (D-105 §5.3). A manifest that is understood but must not be
+     * downloaded (protection class, live, detection-only technology) comes back with [StreamManifest.refusal]
+     * set, so the picker can show what was found and why it is refused.
+     * @throws StreamRefusedException NOT_A_STREAM, MALFORMED, LINK_EXPIRED, AUTHENTICATION_REQUIRED.
+     */
     fun probe(url: String, headers: Map<String, String> = emptyMap()): StreamManifest {
         val text = fetchText(url, headers)
-        val trimmed = text.trimStart('﻿', ' ', '\n', '\r', '\t')
-        return when {
-            trimmed.startsWith("#EXTM3U") -> probeHls(url, trimmed, headers)
-            trimmed.startsWith("<") && Regex("<(\\w+:)?MPD[\\s>]").containsMatchIn(trimmed.take(4096)) -> probeDash(url, trimmed)
-            else -> throw StreamRefusedException(RefusalReason.NOT_A_STREAM, "not an HLS playlist or DASH MPD")
+        val detected = StreamDetector.detect(text, url)
+            ?: throw StreamRefusedException(RefusalReason.NOT_A_STREAM, "not an HLS playlist, DASH MPD, Smooth Streaming or HDS manifest")
+        val trimmed = text.trimStart('\uFEFF', ' ', '\n', '\r', '\t')
+        return when (detected.technology) {
+            StreamTechnology.HLS, StreamTechnology.LOW_LATENCY_HLS -> probeHls(url, trimmed, headers).copy(technology = detected.technology)
+            StreamTechnology.DASH, StreamTechnology.LOW_LATENCY_DASH -> probeDash(url, trimmed).copy(technology = detected.technology)
+            else -> {
+                val protection = detected.protection
+                val refusal = if (!protection.cls.downloadable) {
+                    Refusal(RefusalReason.DRM_PROTECTED, "${protection.cls} (${protection.system ?: protection.detail})", protection)
+                } else {
+                    Refusal(RefusalReason.DETECTED_ONLY, "${detected.technology} is detected but not downloaded in this build")
+                }
+                StreamManifest(
+                    url, StreamProtocol.DASH, emptyList(), emptyList(), emptyList(), detected.live == true, null, protection,
+                    technology = detected.technology, warnings = detected.evidence, refusal = refusal,
+                )
+            }
         }
+    }
+
+    /** Runs [block]; a refusal it throws becomes the returned value instead. */
+    private inline fun refusalOf(block: () -> Unit): Refusal? = try {
+        block(); null
+    } catch (e: StreamRefusedException) {
+        e.toRefusal()
     }
 
     private fun probeHls(url: String, text: String, headers: Map<String, String>): StreamManifest {
         return when (val pl = HlsParser.parse(text, url)) {
             is HlsMediaPlaylist -> {
-                val protection = checkMedia(pl)
+                val protection = ProtectionClassifier.classifyHls(pl.keys)
+                val refusal = refusalOf { checkMedia(pl) }
                 val variant = StreamVariant(
                     id = "hls:0", protocol = StreamProtocol.HLS, kind = MediaKind.MUXED,
                     playlistUrl = url, durationSec = pl.durationSec,
                 )
-                StreamManifest(url, StreamProtocol.HLS, listOf(variant), emptyList(), emptyList(), false, pl.durationSec, protection)
+                StreamManifest(
+                    url, StreamProtocol.HLS, listOf(variant), emptyList(), emptyList(), pl.live, pl.durationSec, protection,
+                    dvrWindowSec = if (pl.live) pl.durationSec else null, warnings = ManifestValidator.hlsMedia(pl), refusal = refusal,
+                )
             }
             is HlsMasterPlaylist -> {
-                var protection = ProtectionClassifier.classifyHls(pl.sessionKeys)
-                ProtectionClassifier.enforce(protection, policy)
                 if (pl.variants.isEmpty()) throw StreamRefusedException(RefusalReason.MALFORMED, "master playlist without variants")
+                var protection = ProtectionClassifier.classifyHls(pl.sessionKeys)
+                var refusal = refusalOf { ProtectionClassifier.enforce(protection, policy) }
                 // The first variant's media playlist gives duration, live flag and keys.
-                val first = HlsParser.parse(fetchText(pl.variants.first().uri, headers), pl.variants.first().uri) as? HlsMediaPlaylist
+                val firstUrl = pl.variants.first().uri
+                val first = HlsParser.parse(fetchText(firstUrl, headers), firstUrl) as? HlsMediaPlaylist
                     ?: throw StreamRefusedException(RefusalReason.MALFORMED, "variant URI is not a media playlist")
-                protection = ProtectionClassifier.worst(protection, checkMedia(first))
+                protection = ProtectionClassifier.worst(protection, ProtectionClassifier.classifyHls(first.keys))
+                if (refusal == null) refusal = refusalOf { checkMedia(first) }
                 val duration = first.durationSec
                 val audio = pl.media.filter { it.type == "AUDIO" }.mapIndexed { i, m ->
                     StreamRendition(
@@ -82,23 +116,29 @@ class StreamResolver(
                 }
                 val variants = pl.variants.mapIndexed { i, v ->
                     val separateAudio = audio.any { it.groupId == v.audioGroup && it.uri != null }
+                    val audioOnly = v.height == null && v.codecs != null && v.codecs.split(',').all { c -> AUDIO_CODEC_PREFIXES.any { c.trim().startsWith(it) } }
                     StreamVariant(
                         id = "hls:$i", protocol = StreamProtocol.HLS,
-                        kind = if (separateAudio) MediaKind.VIDEO else if (v.height == null && v.codecs?.startsWith("mp4a") == true) MediaKind.AUDIO else MediaKind.MUXED,
+                        kind = if (audioOnly) MediaKind.AUDIO else if (separateAudio) MediaKind.VIDEO else MediaKind.MUXED,
                         bandwidth = v.bandwidth, averageBandwidth = v.averageBandwidth, width = v.width, height = v.height,
                         frameRate = v.frameRate, codecs = v.codecs, audioGroupId = v.audioGroup, subtitleGroupId = v.subtitleGroup,
                         playlistUrl = v.uri, durationSec = duration,
                     )
                 }.sortedWith(compareByDescending<StreamVariant> { it.height ?: 0 }.thenByDescending { it.bandwidth ?: 0 })
-                StreamManifest(url, StreamProtocol.HLS, variants, audio, subs, false, duration, protection)
+                StreamManifest(
+                    url, StreamProtocol.HLS, variants, audio, subs, first.live, duration, protection,
+                    dvrWindowSec = if (first.live) first.durationSec else null,
+                    warnings = ManifestValidator.hlsMaster(pl) + ManifestValidator.hlsMedia(first),
+                    refusal = refusal,
+                )
             }
         }
     }
 
-    /** DRM, live and shape checks of one media playlist. */
+    /** Protection, live and shape checks of one media playlist; throws the refusal. */
     private fun checkMedia(pl: HlsMediaPlaylist): Protection {
         val p = ProtectionClassifier.classifyHls(pl.keys)
-        ProtectionClassifier.enforce(p, policy) // DRM is refused before the live check: the reason shown must be DRM
+        ProtectionClassifier.enforce(p, policy) // protection is checked before live: the reason shown must be the protection
         if (pl.live && !policy.allowLive) throw StreamRefusedException(RefusalReason.LIVE_NOT_SUPPORTED, "live HLS playlist (no EXT-X-ENDLIST)")
         if (pl.iFramesOnly) throw StreamRefusedException(RefusalReason.UNSUPPORTED, "I-frame-only playlist")
         if (pl.segments.isEmpty()) throw StreamRefusedException(RefusalReason.MALFORMED, "media playlist without segments")
@@ -107,7 +147,8 @@ class StreamResolver(
 
     private fun probeDash(url: String, text: String): StreamManifest {
         val mpd = DashParser.parse(text, url)
-        val protection = checkDash(mpd)
+        val protection = ProtectionClassifier.classifyDash(mpd.allContentProtections)
+        val refusal = refusalOf { checkDash(mpd) }
         val p0 = mpd.periods.first()
         val dur = mpd.durationSec
         val variants = ArrayList<StreamVariant>()
@@ -144,7 +185,10 @@ class StreamResolver(
         if (variants.isEmpty()) throw StreamRefusedException(RefusalReason.MALFORMED, "MPD without audio or video representations")
         variants.sortWith(compareByDescending<StreamVariant> { it.height ?: 0 }.thenByDescending { it.bandwidth ?: 0 })
         audio.sortWith(compareByDescending<StreamRendition> { it.isDefault }.thenByDescending { it.bandwidth ?: 0 })
-        return StreamManifest(url, StreamProtocol.DASH, variants, audio, subs, false, dur, protection)
+        return StreamManifest(
+            url, StreamProtocol.DASH, variants, audio, subs, mpd.live, dur, protection,
+            dvrWindowSec = mpd.timeShiftBufferDepthSec, warnings = ManifestValidator.dash(mpd), refusal = refusal,
+        )
     }
 
     private fun checkDash(mpd: DashMpd): Protection {
@@ -167,6 +211,17 @@ class StreamResolver(
         audio: StreamRendition?,
         subtitles: List<StreamRendition>,
         headers: Map<String, String> = emptyMap(),
+    ): StreamPlan {
+        manifest.refusal?.let { throw it.toException() }
+        return planFor(manifest, variant, audio, subtitles, headers)
+    }
+
+    private fun planFor(
+        manifest: StreamManifest,
+        variant: StreamVariant,
+        audio: StreamRendition?,
+        subtitles: List<StreamRendition>,
+        headers: Map<String, String>,
     ): StreamPlan = when (manifest.protocol) {
         StreamProtocol.HLS -> planHls(variant, audio, subtitles, headers)
         StreamProtocol.DASH -> planDash(manifest.sourceUrl, variant, audio, subtitles, headers)
@@ -192,6 +247,8 @@ class StreamResolver(
     }
 
     companion object {
+        internal val AUDIO_CODEC_PREFIXES = listOf("mp4a", "ac-3", "ec-3", "ac-4", "opus", "flac", "mp3", "vorbis", "alac")
+
         /** Pure mapping of a parsed media playlist to parts; public for tests. */
         fun hlsTrackPlan(name: String, kind: MediaKind, pl: HlsMediaPlaylist, codecs: String? = null, language: String? = null): TrackPlan {
             val maps = pl.segments.mapNotNull { it.map }.distinct()
@@ -297,7 +354,15 @@ class StreamResolver(
 
     // ---------------------------------------------------------------- fetch
 
-    internal fun fetchText(url: String, headers: Map<String, String>): String = String(fetch(url, null, headers), Charsets.UTF_8)
+    internal fun fetchText(url: String, headers: Map<String, String>): String = try {
+        String(fetch(url, null, headers), Charsets.UTF_8)
+    } catch (e: HttpStatusException) {
+        throw when (e.code) {
+            401 -> StreamRefusedException(RefusalReason.AUTHENTICATION_REQUIRED, "HTTP 401: the site needs a sign-in for $url")
+            403, 404, 410 -> StreamRefusedException(RefusalReason.LINK_EXPIRED, "HTTP ${e.code}: the manifest link is expired or no longer valid")
+            else -> StreamRefusedException(RefusalReason.MALFORMED, "HTTP ${e.code} for the manifest")
+        }
+    }
 
     private fun fetchBytes(url: String, range: ByteRange, headers: Map<String, String>): ByteArray = fetch(url, range, headers)
 

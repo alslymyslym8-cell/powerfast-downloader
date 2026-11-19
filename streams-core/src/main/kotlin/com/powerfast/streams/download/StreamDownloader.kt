@@ -49,7 +49,7 @@ data class StreamDownloadConfig(
 
 enum class StreamStatus { COMPLETE, PAUSED, CANCELLED, FAILED }
 
-enum class StreamFailure { NETWORK, HTTP, LINK_EXPIRED, DRM_PROTECTED, KEY, STORAGE }
+enum class StreamFailure { NETWORK, HTTP, LINK_EXPIRED, AUTHENTICATION_REQUIRED, DRM_PROTECTED, KEY, STORAGE }
 
 data class StreamProgress(
     val partsDone: Int,
@@ -307,6 +307,7 @@ class StreamDownloader(
                     call.execute().use { r ->
                         when {
                             r.code == 200 || r.code == 206 -> Unit
+                            r.code == 401 -> return Fetch.Fail(StreamFailure.AUTHENTICATION_REQUIRED, "HTTP 401 for part $pi of track $ti: sign-in required")
                             r.code == 403 || r.code == 410 -> return Fetch.Fail(StreamFailure.LINK_EXPIRED, "HTTP ${r.code} for part $pi of track $ti (link expired or refused)")
                             r.code == 429 || r.code == 503 -> {
                                 retryAfter = Probe.retryAfterMs(r.header("Retry-After"))
@@ -333,6 +334,8 @@ class StreamDownloader(
                 } finally {
                     activeCalls -= call
                 }
+            } catch (e: AuthException) {
+                return Fetch.Fail(StreamFailure.AUTHENTICATION_REQUIRED, e.message ?: "authorisation required")
             } catch (e: KeyException) {
                 return Fetch.Fail(StreamFailure.KEY, e.message ?: "key error")
             } catch (e: DrmInInitException) {
@@ -348,6 +351,7 @@ class StreamDownloader(
     }
 
     private class KeyException(message: String) : Exception(message)
+    private class AuthException(message: String) : Exception(message)
     private class DrmInInitException(message: String) : Exception(message)
 
     private fun writePart(ti: Int, pi: Int, body: InputStream, skipBytes: Long, expected: Long?, cipher: Cipher?, scanInit: Boolean): Fetch {
@@ -392,9 +396,9 @@ class StreamDownloader(
         }
         if (initCopy != null) {
             val p = ProtectionClassifier.classifyInitSegment(initCopy.toByteArray())
-            if (p.cls == ProtectionClass.PROTECTED) {
+            if (!p.cls.downloadable) {
                 tmp.delete()
-                throw DrmInInitException("DRM-protected stream refused (${p.detail})")
+                throw DrmInInitException("${p.cls} refused (${p.system ?: "unknown system"}; ${p.detail})")
             }
         }
         val dst = partFile(ti, pi)
@@ -421,6 +425,7 @@ class StreamDownloader(
         activeCalls += call
         try {
             call.execute().use { r ->
+                if (r.code == 401 || r.code == 403) throw AuthException("key URI answered HTTP ${r.code}: AUTHENTICATION_REQUIRED (the session is not authorised; never bypassed)")
                 if (r.code in 400..499 && r.code != 408 && r.code != 429) throw KeyException("key URI answered HTTP ${r.code}")
                 if (r.code !in 200..299) throw IOException("key URI answered HTTP ${r.code}")
                 val b = r.body.readNBytesCompat(64)

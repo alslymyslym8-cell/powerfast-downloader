@@ -34,77 +34,112 @@ object ProtectionClassifier {
 
     private val DRM_METHODS = setOf("SAMPLE-AES", "SAMPLE-AES-CTR", "SAMPLE-AES-CENC", "ISO-23001-7")
 
-    fun systemName(id: String?): String? = id?.let { SYSTEMS[it.lowercase()] }
+    fun systemName(id: String?): String? = id?.let { SYSTEMS[it.trim().lowercase()] }
+
+    /** DRM system for a name, or REQUIRES_LICENSE for the W3C EME ClearKey licence flow, or UNKNOWN. */
+    private fun classOfSystem(name: String?): ProtectionClass = when {
+        name == null -> ProtectionClass.UNKNOWN_PROTECTION
+        name.startsWith("ClearKey") -> ProtectionClass.REQUIRES_LICENSE
+        name.startsWith("Common") -> ProtectionClass.UNKNOWN_PROTECTION
+        else -> ProtectionClass.DRM_PROTECTED
+    }
 
     /** HLS: EXT-X-KEY and EXT-X-SESSION-KEY tags of every playlist read. */
     fun classifyHls(keys: List<HlsKey>): Protection {
-        var clear = false
+        var result = Protection.NONE
         for (k in keys) {
             val method = k.method.uppercase()
             if (method == "NONE") continue
             val format = k.keyFormat?.trim()
-            if (format != null && !format.equals("identity", ignoreCase = true)) {
-                return Protection(ProtectionClass.PROTECTED, systemName(format) ?: format, "KEYFORMAT=$format")
+            val p = when {
+                format != null && !format.equals("identity", ignoreCase = true) -> {
+                    val name = systemName(format)
+                    Protection(classOfSystem(name), name ?: format, "KEYFORMAT=$format")
+                }
+                // FR-149 refusal rule: SAMPLE-AES and SAMPLE-AES-CTR are DRM signals.
+                method in DRM_METHODS -> Protection(ProtectionClass.DRM_PROTECTED, "SAMPLE-AES", "METHOD=$method")
+                method != "AES-128" -> Protection(ProtectionClass.UNKNOWN_PROTECTION, null, "unknown METHOD=$method")
+                else -> {
+                    val uri = k.uri ?: throw StreamRefusedException(RefusalReason.MALFORMED, "AES-128 key without URI")
+                    when (val scheme = uri.substringBefore(':').lowercase()) {
+                        "http", "https" -> Protection(ProtectionClass.ENCRYPTED_AUTHORIZED_KEY, null, "METHOD=AES-128, KEYFORMAT=identity, key from the playlist's key URI")
+                        "skd" -> Protection(ProtectionClass.DRM_PROTECTED, "FairPlay", "skd:// key URI")
+                        "data" -> Protection(ProtectionClass.UNSUPPORTED_ENCRYPTION, null, "AES-128 key inline in a data: URI")
+                        else -> Protection(ProtectionClass.UNKNOWN_PROTECTION, null, "AES-128 key URI scheme '$scheme'")
+                    }
+                }
             }
-            if (method in DRM_METHODS) {
-                return Protection(ProtectionClass.PROTECTED, systemName(format) ?: "SAMPLE-AES", "METHOD=$method")
-            }
-            if (method != "AES-128") {
-                return Protection(ProtectionClass.PROTECTED, null, "unknown METHOD=$method (fail-closed)")
-            }
-            val uri = k.uri ?: throw StreamRefusedException(RefusalReason.MALFORMED, "AES-128 key without URI")
-            val scheme = uri.substringBefore(':').lowercase()
-            if (scheme == "skd") return Protection(ProtectionClass.PROTECTED, "FairPlay", "skd:// key URI")
-            if (scheme != "http" && scheme != "https") {
-                return Protection(ProtectionClass.PROTECTED, null, "AES-128 key URI scheme '$scheme' is not the playlist's own http(s) key URI (fail-closed)")
-            }
-            clear = true
+            result = worst(result, p)
         }
-        return if (clear) Protection(ProtectionClass.CLEAR_KEY_AES128, null, "METHOD=AES-128, KEYFORMAT=identity") else Protection.NONE
+        return result
     }
 
-    /** DASH: any ContentProtection element is a DRM signal (FR-384 A-0157, FR-149). */
+    /** DASH: every ContentProtection element is a protection signal (FR-384 A-0157, FR-149). */
     fun classifyDash(protections: List<DashContentProtection>): Protection {
-        if (protections.isEmpty()) return Protection.NONE
-        val named = protections.firstNotNullOfOrNull { systemName(it.schemeIdUri)?.takeIf { n -> !n.startsWith("Common") } }
-        return Protection(ProtectionClass.PROTECTED, named ?: systemName(protections.first().schemeIdUri) ?: protections.first().schemeIdUri, "ContentProtection")
+        var result = Protection.NONE
+        for (cp in protections) {
+            val name = systemName(cp.schemeIdUri)
+            var cls = classOfSystem(name)
+            if (cls == ProtectionClass.UNKNOWN_PROTECTION && cp.licenseUrl != null) cls = ProtectionClass.REQUIRES_LICENSE
+            result = worst(result, Protection(cls, name ?: cp.schemeIdUri, "ContentProtection ${cp.schemeIdUri}"))
+        }
+        return result
     }
 
     /**
-     * Scans an ISO-BMFF init segment for protection boxes: `pssh`, `sinf`/`tenc`, protected sample entries
-     * (`encv`, `enca`, `enct`, `encs`). Catches DRM that the manifest did not declare.
+     * Scans an ISO-BMFF init segment for protection boxes: `pssh` (system id read), `sinf`/`tenc`,
+     * protected sample entries (`encv`, `enca`, `enct`, `encs`). Catches protection the manifest did not declare.
      */
     fun classifyInitSegment(bytes: ByteArray): Protection {
         val found = Mp4BoxScanner.findProtection(bytes) ?: return Protection.NONE
-        return Protection(ProtectionClass.PROTECTED, "Common Encryption (CENC)", "init segment box '$found'")
+        val name = found.second?.let { systemName("urn:uuid:$it") }
+        return Protection(if (name != null) classOfSystem(name) else ProtectionClass.UNKNOWN_PROTECTION, name, "init segment box '${found.first}'")
     }
 
     /** Throws the refusal for [p] under [policy]; returns normally when the stream may be downloaded. */
     fun enforce(p: Protection, policy: StreamPolicy) {
         when (p.cls) {
-            ProtectionClass.NONE -> Unit
-            ProtectionClass.CLEAR_KEY_AES128 -> if (!policy.allowClearKeyAes128) {
-                throw StreamRefusedException(RefusalReason.ENCRYPTION_NOT_ALLOWED, "clear-key AES-128 is switched off by policy")
+            ProtectionClass.UNENCRYPTED -> Unit
+            ProtectionClass.ENCRYPTED_AUTHORIZED_KEY -> if (!policy.allowClearKeyAes128) {
+                throw StreamRefusedException(RefusalReason.ENCRYPTION_NOT_ALLOWED, "clear-key AES-128 is switched off by policy", p)
             }
-            ProtectionClass.PROTECTED -> throw StreamRefusedException(
-                RefusalReason.DRM_PROTECTED,
-                "DRM-protected stream refused (${p.system ?: "unknown system"}; ${p.detail ?: ""})",
+            ProtectionClass.AUTHENTICATION_REQUIRED -> throw StreamRefusedException(RefusalReason.AUTHENTICATION_REQUIRED, "authorisation required (${p.detail})", p)
+            else -> throw StreamRefusedException(
+                if (p.cls == ProtectionClass.UNSUPPORTED_ENCRYPTION) RefusalReason.UNSUPPORTED else RefusalReason.DRM_PROTECTED,
+                "${p.cls} refused (${p.system ?: "unknown system"}; ${p.detail ?: ""})",
+                p,
             )
         }
     }
 
-    /** Joins two results: PROTECTED wins over CLEAR_KEY_AES128, which wins over NONE. */
-    fun worst(a: Protection, b: Protection): Protection = if (b.cls.ordinal > a.cls.ordinal) b else a
+    private fun rank(c: ProtectionClass): Int = when (c) {
+        ProtectionClass.UNENCRYPTED -> 0
+        ProtectionClass.ENCRYPTED_AUTHORIZED_KEY -> 1
+        ProtectionClass.UNKNOWN_PROTECTION -> 2
+        ProtectionClass.UNSUPPORTED_ENCRYPTION -> 3
+        ProtectionClass.AUTHENTICATION_REQUIRED -> 4
+        ProtectionClass.REQUIRES_LICENSE -> 5
+        ProtectionClass.DRM_PROTECTED -> 6
+    }
+
+    /** Joins two results: the more specific refusal wins; DRM_PROTECTED wins over everything. */
+    fun worst(a: Protection, b: Protection): Protection = if (rank(b.cls) > rank(a.cls)) b else a
 }
 
 internal object Mp4BoxScanner {
     private val CONTAINERS = setOf("moov", "trak", "mdia", "minf", "stbl", "mvex", "moof", "traf", "edts", "dinf", "schi", "sinf")
     private val PROTECTED_ENTRIES = setOf("encv", "enca", "enct", "encs")
-    private val PROTECTION_BOXES = setOf("pssh", "tenc", "sinf", "senc")
+    private val PROTECTION_BOXES = setOf("tenc", "sinf", "senc")
 
-    fun findProtection(b: ByteArray): String? = walk(b, 0, b.size, 0)
+    /** (box type, pssh system id as a lower-case UUID or null). */
+    fun findProtection(b: ByteArray): Pair<String, String?>? = walk(b, 0, b.size, 0)
 
-    private fun walk(b: ByteArray, from: Int, to: Int, depth: Int): String? {
+    private fun uuid(b: ByteArray, p: Int): String {
+        val h = (0 until 16).joinToString("") { "%02x".format(b[p + it]) }
+        return "${h.substring(0, 8)}-${h.substring(8, 12)}-${h.substring(12, 16)}-${h.substring(16, 20)}-${h.substring(20)}"
+    }
+
+    private fun walk(b: ByteArray, from: Int, to: Int, depth: Int): Pair<String, String?>? {
         if (depth > 10) return null
         var pos = from
         while (pos + 8 <= to) {
@@ -120,7 +155,8 @@ internal object Mp4BoxScanner {
             }
             if (size < header || pos + size > to) return null
             val end = (pos + size).toInt()
-            if (type in PROTECTION_BOXES) return type
+            if (type == "pssh") return type to (if (pos + header + 20 <= end) uuid(b, pos + header + 4) else null)
+            if (type in PROTECTION_BOXES) return type to null
             if (type in CONTAINERS) walk(b, pos + header, end, depth + 1)?.let { return it }
             if (type == "stsd" && pos + header + 8 <= end) {
                 // full box (4) + entry_count (4), then sample entries
@@ -128,7 +164,7 @@ internal object Mp4BoxScanner {
                 while (e + 8 <= end) {
                     val es = u32(b, e).toInt()
                     val et = String(b, e + 4, 4, Charsets.ISO_8859_1)
-                    if (et in PROTECTED_ENTRIES) return et
+                    if (et in PROTECTED_ENTRIES) return et to null
                     if (es < 8) break
                     e += es
                 }

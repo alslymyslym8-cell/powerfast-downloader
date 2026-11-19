@@ -25,8 +25,13 @@ import java.util.concurrent.atomic.*;
  *   ignorerange=1           always answer 200 with the full body
  *   mode=silent             send headers, then nothing (OT-4)
  *   mode=slowloris&interval={ms}   send one byte every interval (OT-4)
- *   dropOnceAt={bytes}      the first response for this file that reaches this many body bytes is cut (retry tests)
+ *   dropOnceAt={offset}     the first ranged response starting above byte 0 (never the probe's bytes=0-) that
+ *                           reaches this file offset is cut (retry tests)
  *   closeAfterHeadersOnce=1 the first request of this file gets a hard close right after its headers
+ *   fail503Once=1           the first request of this file (the probe) gets 503 with Retry-After: 1
+ *   cutEvery={bytes}        every response ends cleanly (FIN) after this many body bytes; Content-Length promises more
+ *   maxChunk={bytes}        a ranged 206 carries at most this many bytes; Content-Range shows the shorter range
+ *   novalidator=1           no ETag and no Last-Modified; If-Range is ignored (ranges still served)
  */
 public final class FaultServer implements Closeable {
     /** Random faults (probabilities per request unless noted). */
@@ -42,6 +47,7 @@ public final class FaultServer implements Closeable {
     private final ConcurrentHashMap<String, long[]> files = new ConcurrentHashMap<>(); // id -> {version, size, changes, bytesSent}
     private final ConcurrentHashMap<String, AtomicBoolean> dropDone = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, AtomicBoolean> closeDone = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, AtomicBoolean> fail503Done = new ConcurrentHashMap<>();
     private final Set<Socket> open = ConcurrentHashMap.newKeySet();
     public final AtomicLong connections = new AtomicLong(), requests = new AtomicLong();
     public final ConcurrentHashMap<String, AtomicLong> stats = new ConcurrentHashMap<>();
@@ -192,6 +198,13 @@ public final class FaultServer implements Closeable {
                 long[] f = files.computeIfAbsent(id, k -> new long[]{1, initSize, 0, 0});
                 if (seg[1].equals("meta")) { synchronized (f) { simple(out, 200, "text/plain", f[0] + " " + f[1] + " " + f[3], null); } continue; }
                 boolean noFaults = qp.containsKey("nofault");
+                if (qp.containsKey("fail503Once") && fail503Done.computeIfAbsent(id, k -> new AtomicBoolean()).compareAndSet(false, true)) {
+                    count("inj_503_once");
+                    String b = "busy";
+                    out.write(("HTTP/1.1 503 Service Unavailable\r\nRetry-After: 1\r\nContent-Length: " + b.length() + "\r\n\r\n" + b).getBytes(StandardCharsets.ISO_8859_1));
+                    out.flush();
+                    continue;
+                }
                 if (!noFaults) {
                     if (rnd.nextDouble() < faults.e429) { count("inj_429"); retryAfter(out, 429, rnd); continue; }
                     if (rnd.nextDouble() < faults.e503) { count("inj_503"); retryAfter(out, 503, rnd); continue; }
@@ -211,7 +224,8 @@ public final class FaultServer implements Closeable {
                 long ver, size;
                 synchronized (f) { ver = f[0]; size = f[1]; }
                 String et = etag(ver, size);
-                String range = h.get("range"), ifRange = h.get("if-range");
+                boolean noValidator = "1".equals(qp.get("novalidator"));
+                String range = h.get("range"), ifRange = noValidator ? null : h.get("if-range");
                 long start = 0, end = size - 1;
                 boolean partial = false;
                 boolean ignoreRange = "1".equals(qp.get("ignorerange"));
@@ -228,6 +242,8 @@ public final class FaultServer implements Closeable {
                     if (rnd.nextDouble() < faults.e416) { count("inj_416"); r416(out, size); continue; }
                     if (rnd.nextDouble() < faults.ignoreRange) { count("inj_ignorerange"); partial = false; start = 0; end = size - 1; }
                 }
+                long maxChunk = Long.parseLong(qp.getOrDefault("maxChunk", "0"));
+                if (partial && maxChunk > 0 && end - start + 1 > maxChunk) { count("short_206"); end = start + maxChunk - 1; }
                 long reportedStart = start;
                 if (!noFaults && partial && start > 0 && rnd.nextDouble() < faults.badContentRange) { count("inj_badcr"); start = 0; reportedStart = 0; }
                 long len = end - start + 1;
@@ -237,7 +253,7 @@ public final class FaultServer implements Closeable {
                 StringBuilder hdr = new StringBuilder();
                 hdr.append(partial ? "HTTP/1.1 206 Partial Content\r\n" : "HTTP/1.1 200 OK\r\n");
                 hdr.append("Content-Type: application/octet-stream\r\nAccept-Ranges: bytes\r\n");
-                hdr.append("ETag: ").append(et).append("\r\nLast-Modified: Tue, 17 Nov 2026 0").append(ver % 10).append(":00:00 GMT\r\n");
+                if (!noValidator) hdr.append("ETag: ").append(et).append("\r\nLast-Modified: Tue, 17 Nov 2026 0").append(ver % 10).append(":00:00 GMT\r\n");
                 if (partial) hdr.append("Content-Range: bytes ").append(reportedStart).append('-').append(end).append('/').append(size).append("\r\n");
                 hdr.append("Content-Length: ").append(cl).append("\r\n");
                 boolean closeAfter = wrongCL || "close".equalsIgnoreCase(h.get("connection"));
@@ -268,12 +284,19 @@ public final class FaultServer implements Closeable {
                     return;
                 }
                 long rate = Long.parseLong(qp.getOrDefault("rate", "0"));
-                long dropOnceAt = Long.parseLong(qp.getOrDefault("dropOnceAt", "-1"));
+                // Only ranged responses that start above 0: the probe (bytes=0-) is cancelled after its headers, and if it
+                // could use up the one-time drop, no segment would be cut (IR-10 #1).
+                long dropOnceAt = (partial && start > 0) ? Long.parseLong(qp.getOrDefault("dropOnceAt", "-1")) : -1;
+                long cutEvery = Long.parseLong(qp.getOrDefault("cutEvery", "0"));
                 long stallAt = (!noFaults && rnd.nextDouble() < faults.stall) ? (long) (rnd.nextDouble() * len) : -1;
                 long sent = 0, nextMiB = 1 << 20;
                 long t0 = System.nanoTime();
                 while (sent < len) {
                     int n = (int) Math.min(buf.length, len - sent);
+                    if (cutEvery > 0) {
+                        if (sent >= cutEvery) { count("inj_cut"); out.flush(); return; } // clean close (FIN): every byte sent arrives
+                        n = (int) Math.min(n, cutEvery - sent);
+                    }
                     if (dropOnceAt >= 0 && start + sent + n > dropOnceAt && start + sent <= dropOnceAt
                             && dropDone.computeIfAbsent(id, k -> new AtomicBoolean()).compareAndSet(false, true)) {
                         count("inj_drop_once"); out.flush(); s.setSoLinger(true, 0); return;

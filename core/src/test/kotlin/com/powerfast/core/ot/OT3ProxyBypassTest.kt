@@ -34,7 +34,8 @@ class OT3ProxyBypassTest {
             FaultServer().use { b ->
                 Socks5TestServer(null, null).use { socks ->
                     val size = 8 * MIB
-                    // Host A (127.0.0.1) redirects to host B under another name (localhost); B cuts one response once → engine retry.
+                    // Host A (127.0.0.1) redirects to host B under another name (localhost); B cuts one segment response once → engine retry.
+                    // dropOnceAt only hits ranged responses starting above 0, so the probe (bytes=0-) cannot use it up (IR-10 #1).
                     val target = "http://localhost:${b.port()}/f/ot3/$size?dropOnceAt=3000000"
                     val url = a.url("/r?to=" + URLEncoder.encode(target, Charsets.UTF_8))
                     val t = OkHttpTransport(OkHttpClient(), ProxyRoute.Socks5("127.0.0.1", socks.port()))

@@ -14,7 +14,7 @@ class JournalTest {
     @TempDir lateinit var dir: File
 
     private fun state(seq: Long, committed: Long) = JournalState(
-        "task", "http://x/y", 100, "\"e\"", listOf(SegmentRecord(0, 50, committed), SegmentRecord(50, 100, 60)), false, seq,
+        "task", "http://x/y", 100, "\"e\"", listOf(SegmentRecord(0, 50, committed, 0x1234L), SegmentRecord(50, 100, 60)), false, seq,
     )
 
     @Test
@@ -49,6 +49,14 @@ class JournalTest {
         val loaded = FileJournal(dir, "task").load()!!
         assertEquals(4L, loaded.seq)
         assertEquals(40L, loaded.segments[0].committed)
+    }
+
+    /** A slot of the older format (no format marker, no tail CRC) is ignored, so the task starts afresh. */
+    @Test
+    fun olderFormatIsIgnored() {
+        val old = java.io.ByteArrayOutputStream()
+        java.io.DataOutputStream(old).use { o -> o.writeLong(1); o.writeUTF("task"); o.writeUTF("u"); o.writeLong(1); o.writeBoolean(false); o.writeBoolean(false); o.writeInt(0) }
+        org.junit.jupiter.api.Assertions.assertThrows(java.io.IOException::class.java) { FileJournal.decode(old.toByteArray()) }
     }
 
     @Test

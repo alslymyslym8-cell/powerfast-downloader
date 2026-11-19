@@ -54,3 +54,6 @@ interface Transport {
 
 /** ADR-019 rule 4: a transport that cannot honour the resolved proxy refuses; it never connects directly. */
 class ProxyUnsupportedException(message: String) : IOException(message)
+
+/** The proxy refused our method or credentials: a configuration error, never retried as a transient fault. */
+class ProxyAuthException(message: String) : IOException(message)

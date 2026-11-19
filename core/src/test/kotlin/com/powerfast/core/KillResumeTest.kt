@@ -33,7 +33,8 @@ class KillResumeTest {
         assumeTrue(cp != null && java != null, "run through Gradle")
         FaultServer().use { server ->
             val size = 24 * MIB
-            val url = server.url("/f/kill/$size?rate=1500000")
+            // 4 × 500 kB/s: the transfer outlasts the eight kills, so every kill hits a running task (IR-10 #24).
+            val url = server.url("/f/kill/$size?rate=500000")
             val out = File(dir, "out.bin")
             val jdir = File(dir, "journal")
             val rnd = Random(7)
@@ -54,6 +55,7 @@ class KillResumeTest {
             }
             assertEquals(DownloadStatus.COMPLETE, r.status, r.message)
             assertTrue(progress.last() > 0, "the killed children made committed progress")
+            assertTrue(progress.last() < size, "the last kill hit an unfinished task: ${progress.last()} of $size")
             assertEquals(TestSupport.expected(size), TestSupport.sha256(file))
         }
     }

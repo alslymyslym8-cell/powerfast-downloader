@@ -2,15 +2,21 @@ package com.powerfast.core.engine
 
 import com.powerfast.core.journal.Journal
 import com.powerfast.core.journal.JournalState
+import com.powerfast.core.journal.SegmentRecord
 import com.powerfast.core.storage.Storage
+import com.powerfast.core.transport.ProxyAuthException
+import com.powerfast.core.transport.ProxyUnsupportedException
 import com.powerfast.core.transport.Transport
 import com.powerfast.core.transport.TransportCall
 import com.powerfast.core.transport.TransportRequest
 import java.io.IOException
 import java.nio.ByteBuffer
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
+import java.util.zip.CRC32
 
 data class DownloadConfig(
     /** ADR-003 decision 4: default ceiling 4 per download. */
@@ -22,7 +28,10 @@ data class DownloadConfig(
     val checkpointIntervalMs: Long = 2_000,
     val speedFloorBytesPerSec: Long = 1_024,
     val speedFloorWindowMs: Long = 10_000,
+    /** Failed attempts in a row without real progress, per segment (and for the probe) before the task fails. */
     val maxRetriesPerSegment: Int = 20,
+    /** An attempt that moved its segment forward by at least this many bytes resets the retry count (ADR-003 decision 3). */
+    val retryResetProgressBytes: Long = 256L * 1024,
     val retryBackoffMs: Long = 300,
     val maxRetryAfterMs: Long = 30_000,
     val dynamicSplit: Boolean = true,
@@ -30,6 +39,23 @@ data class DownloadConfig(
 )
 
 enum class DownloadStatus { COMPLETE, PAUSED, FAILED }
+
+/** `Content-Range: bytes start-end/total` of a 206; [total] is -1 for `*`. */
+internal data class ContentRange(val start: Long, val endInclusive: Long, val total: Long) {
+    companion object {
+        fun parse(value: String?): ContentRange? {
+            val v = value?.trim() ?: return null
+            if (!v.startsWith("bytes ")) return null
+            val spec = v.removePrefix("bytes ").trim()
+            val range = spec.substringBefore('/')
+            val start = range.substringBefore('-', "").trim().toLongOrNull() ?: return null
+            val end = range.substringAfter('-', "").trim().toLongOrNull() ?: return null
+            val total = spec.substringAfter('/', "").trim().let { if (it == "*") -1L else it.toLongOrNull() ?: return null }
+            if (start < 0 || end < start || (total >= 0 && end >= total)) return null
+            return ContentRange(start, end, total)
+        }
+    }
+}
 
 enum class FailReason { NONE, RESOURCE_CHANGED, RANGE_NOT_SATISFIABLE, TOO_MANY_RETRIES, HTTP_ERROR, SIZE_UNKNOWN, STORAGE_ERROR }
 
@@ -94,10 +120,14 @@ class SegmentedDownloader(
     private var seq = 0L
     private var totalSize = -1L
     private var validator: String? = null
+    private var rangeMode = false
+
+    /** Buffer for the tail CRC of the resume check; used only under [checkpointLock] or before workers start. */
+    private val tailBuf = ByteBuffer.allocate(SegmentRecord.TAIL_CHECK_BYTES.toInt())
+
+    @Volatile private var tailCheckSupported = true
 
     @Volatile private var paused = false
-
-    @Volatile private var stopped = false
 
     /** Stops all transfers by closing their calls. Storage stays open (OT-6). */
     fun pause() {
@@ -120,63 +150,73 @@ class SegmentedDownloader(
                 existing.segments.forEachIndexed { i, r -> segments += Segment(i, r.start, r.end, r.committed) }
                 nextIndex.set(segments.size)
             }
-            resumedFrom = existing.committedBytes
-            if (storage.length() < existing.segments.maxOf { it.committed }) {
+            rangeMode = computeRangeMode()
+            if (!rangeMode) {
+                listener.onEvent("no ranges or no strong validator: restarting the single stream from zero")
+                synchronized(segLock) { segments.forEach { it.offset = it.start } }
+            } else if (storage.length() < existing.segments.maxOf { it.committed }) {
                 listener.onEvent("file shorter than journal; restarting from zero")
                 synchronized(segLock) { segments.forEach { it.offset = it.start } }
-                resumedFrom = 0
+            } else {
+                verifyCommittedTails(existing.segments)
             }
+            resumedFrom = synchronized(segLock) { segments.sumOf { it.offset - it.start } }
             listener.onEvent("resume: $resumedFrom of $totalSize bytes committed")
         } else {
-            val probe = try {
-                Probe(transport).probe(url)
-            } catch (e: IOException) {
-                return result(DownloadStatus.FAILED, FailReason.HTTP_ERROR, t0, -1, 0, "probe failed: ${e.message}")
+            // Finding IR-10 #9: continue the sequence of an old journal for this task so the new state wins in load().
+            seq = existing?.seq ?: 0L
+            val probe = when (val p = probeWithRetry()) {
+                is ProbeOutcome.Ok -> p.result
+                is ProbeOutcome.Stop -> return result(p.status, p.reason, t0, -1, 0, p.message)
             }
             listener.onEvent("probe: ${probe.code} ${probe.protocol} size=${probe.totalSize} ranges=${probe.rangeSupported}")
-            if (probe.code !in 200..299) {
-                return result(DownloadStatus.FAILED, FailReason.HTTP_ERROR, t0, -1, 0, "probe HTTP ${probe.code}")
-            }
             if (probe.totalSize <= 0) {
                 return result(DownloadStatus.FAILED, FailReason.SIZE_UNKNOWN, t0, -1, 0, "size unknown (R0 skeleton needs a size)")
             }
             totalSize = probe.totalSize
-            validator = if (probe.rangeSupported) probe.validator else null
-            val plan = if (probe.rangeSupported) {
+            // ADR-004 rule 5: ranges without a strong validator could mix two versions of a changed resource.
+            // Until verified resume (N-003, R1a) exists, such files use one stream from zero and are never resumed.
+            val useRanges = probe.rangeSupported && probe.validator != null
+            if (probe.rangeSupported && !useRanges) listener.onEvent("ranges supported but no strong validator: one stream, no resume")
+            validator = if (useRanges) probe.validator else null
+            val plan = if (useRanges) {
                 SegmentPlanner.plan(totalSize, config.connections, config.minSegmentSize)
             } else {
-                listOf(Segment(0, 0, totalSize, 0)) // range ignored: one stream from zero
+                listOf(Segment(0, 0, totalSize, 0)) // one stream from zero
             }
             synchronized(segLock) {
                 segments += plan
                 nextIndex.set(segments.size)
             }
+            rangeMode = computeRangeMode()
             if (config.presize) storage.presize(totalSize)
             checkpoint(complete = false) // ADR-004 rule 9: the first journal write at task start
         }
 
         val watchdog = SpeedFloorWatchdog(config.speedFloorBytesPerSec, config.speedFloorWindowMs).start()
+        // Stopped through a latch and joined before the final commit (IR-10 #5). Never interrupted: it syncs the
+        // shared file channel, and an interrupt during FileChannel I/O would close the channel (SR-1).
+        val stopCheckpoints = CountDownLatch(1)
         val checkpointer = Thread({
-            while (!stopped) {
-                try {
-                    Thread.sleep(config.checkpointIntervalMs)
-                } catch (_: InterruptedException) {
-                    return@Thread
+            try {
+                while (!stopCheckpoints.await(config.checkpointIntervalMs, TimeUnit.MILLISECONDS)) {
+                    runCatching { checkpoint(complete = false) }
+                        .onFailure { failure.compareAndSet(null, FailReason.STORAGE_ERROR to "checkpoint: ${it.message}"); pause() }
                 }
-                if (!stopped) runCatching { checkpoint(complete = false) }
-                    .onFailure { failure.compareAndSet(null, FailReason.STORAGE_ERROR to "checkpoint: ${it.message}"); pause() }
+            } catch (_: InterruptedException) {
+                // nobody interrupts this thread; end quietly if something does
             }
         }, "pf-checkpoint-$taskId").apply { isDaemon = true }
         checkpointer.start()
 
-        val rangeMode = validator != null || segments.size > 1 || (segments.firstOrNull()?.start ?: 0L) > 0L
         val workerCount = if (rangeMode) config.connections.coerceAtLeast(1) else 1
         val workers = List(workerCount) { n ->
             Thread({ workerLoop(watchdog, rangeMode) }, "pf-seg-$taskId-$n")
         }
         workers.forEach { it.start() }
         workers.forEach { it.join() }
-        stopped = true
+        stopCheckpoints.countDown()
+        checkpointer.join()
         watchdog.stop()
 
         val allDone = synchronized(segLock) { segments.all { it.done } }
@@ -222,9 +262,11 @@ class SegmentedDownloader(
      */
     private fun checkpoint(complete: Boolean) {
         synchronized(checkpointLock) {
-            val records = synchronized(segLock) { segments.map { it.toRecord() } }
+            val copied = synchronized(segLock) { segments.map { it.toRecord() } }
             val started = System.nanoTime()
             storage.sync()
+            // The CRC covers only bytes below the copied offsets, which were written before the sync began.
+            val records = if (rangeMode) copied.map { withTailCrc(it) } else copied
             seq += 1
             journal.commit(JournalState(taskId, url, totalSize, validator, records, complete, seq))
             val micros = (System.nanoTime() - started) / 1_000
@@ -232,6 +274,123 @@ class SegmentedDownloader(
             listener.onCheckpoint(seq, micros)
             listener.onProgress(records.sumOf { it.committed - it.start }, totalSize)
         }
+    }
+
+    private fun computeRangeMode(): Boolean = synchronized(segLock) {
+        validator != null || segments.size > 1 || (segments.firstOrNull()?.start ?: 0L) > 0L
+    }
+
+    private fun withTailCrc(r: SegmentRecord): SegmentRecord {
+        if (!tailCheckSupported || r.committed <= r.start) return r
+        return try {
+            r.copy(tailCrc = crcOf(r.tailStart, r.committed))
+        } catch (_: UnsupportedOperationException) {
+            tailCheckSupported = false
+            listener.onEvent("storage cannot read back: resume check disabled for this task")
+            r
+        }
+    }
+
+    /** CRC32 of the file bytes [from, to). */
+    private fun crcOf(from: Long, to: Long): Long {
+        val crc = CRC32()
+        var pos = from
+        while (pos < to) {
+            val buf = tailBuf as java.nio.Buffer // Buffer cast: Android < 31 lacks ByteBuffer covariant overloads
+            buf.clear()
+            buf.limit(minOf(tailBuf.capacity().toLong(), to - pos).toInt())
+            val n = storage.read(pos, tailBuf)
+            if (n < 0) throw IOException("end of file at $pos (expected data up to $to)")
+            crc.update(tailBuf.array(), 0, n)
+            pos += n
+        }
+        return crc.value
+    }
+
+    /**
+     * Resume check (ADR-004 rule 5, IR-10 #8): the last committed bytes of each segment must still have the
+     * CRC recorded at commit time. A segment whose bytes changed (truncated, replaced, zeroed) starts again.
+     */
+    private fun verifyCommittedTails(records: List<SegmentRecord>) {
+        records.forEachIndexed { i, r ->
+            if (r.committed <= r.start) return@forEachIndexed
+            if (r.tailCrc == SegmentRecord.NO_CRC) {
+                listener.onEvent("segment $i: no tail CRC in the journal; not checked")
+                return@forEachIndexed
+            }
+            val ok = try {
+                crcOf(r.tailStart, r.committed) == r.tailCrc
+            } catch (_: UnsupportedOperationException) {
+                listener.onEvent("segment $i: storage cannot read back; not checked")
+                true
+            } catch (e: IOException) {
+                listener.onEvent("segment $i: resume check read failed: ${e.message}")
+                false
+            }
+            if (!ok) {
+                listener.onEvent("segment $i: resume check failed (file bytes differ from the journal); segment restarts")
+                synchronized(segLock) { segments[i].offset = segments[i].start }
+            }
+        }
+    }
+
+    private sealed class ProbeOutcome {
+        class Ok(val result: ProbeResult) : ProbeOutcome()
+
+        class Stop(val status: DownloadStatus, val reason: FailReason, val message: String) : ProbeOutcome()
+    }
+
+    /** The probe uses the same retry policy as segments (IR-10 #2, ADR-003 decision 3): 408/429/5xx and I/O errors. */
+    private fun probeWithRetry(): ProbeOutcome {
+        var attempts = 0
+        while (true) {
+            if (paused) return ProbeOutcome.Stop(DownloadStatus.PAUSED, FailReason.NONE, "paused during probe")
+            var call: TransportCall? = null
+            var retryAfterMs = 0L
+            var error: String
+            try {
+                val p = Probe(transport).probe(url) { c ->
+                    call = c
+                    activeCalls += c
+                    if (paused) c.cancel()
+                }
+                if (p.code in 200..299) return ProbeOutcome.Ok(p)
+                if (p.code !in RETRYABLE_CODES) {
+                    return ProbeOutcome.Stop(DownloadStatus.FAILED, FailReason.HTTP_ERROR, "probe HTTP ${p.code}")
+                }
+                retryAfterMs = p.retryAfterMs
+                error = "HTTP ${p.code}"
+            } catch (e: IOException) {
+                if (paused) return ProbeOutcome.Stop(DownloadStatus.PAUSED, FailReason.NONE, "paused during probe")
+                if (isConfigurationError(e)) {
+                    return ProbeOutcome.Stop(DownloadStatus.FAILED, FailReason.HTTP_ERROR, "probe failed: ${e.message}")
+                }
+                error = e.message ?: e.javaClass.simpleName
+            } finally {
+                call?.let { activeCalls -= it }
+            }
+            attempts++
+            retries.incrementAndGet()
+            listener.onEvent("probe attempt $attempts failed: $error")
+            if (attempts > config.maxRetriesPerSegment) {
+                return ProbeOutcome.Stop(DownloadStatus.FAILED, FailReason.HTTP_ERROR, "probe failed after $attempts attempts: $error")
+            }
+            sleepQuietly(if (retryAfterMs > 0) minOf(retryAfterMs, config.maxRetryAfterMs) else config.retryBackoffMs * attempts.coerceAtMost(10))
+        }
+    }
+
+    /** Proxy refusals are not transient. OkHttp may wrap or suppress the original, so the whole chain is searched. */
+    private fun isConfigurationError(e: Throwable): Boolean {
+        val seen = HashSet<Throwable>()
+        val todo = ArrayDeque<Throwable>().apply { add(e) }
+        while (todo.isNotEmpty()) {
+            val t = todo.removeFirst()
+            if (!seen.add(t)) continue
+            if (t is ProxyAuthException || t is ProxyUnsupportedException) return true
+            t.cause?.let { todo.add(it) }
+            todo.addAll(t.suppressed)
+        }
+        return false
     }
 
     private fun claimSegment(): Segment? {
@@ -265,7 +424,7 @@ class SegmentedDownloader(
     }
 
     private fun transferSegment(seg: Segment, buffer: ByteBuffer, watchdog: SpeedFloorWatchdog, rangeMode: Boolean) {
-        var attempts = 0
+        var attempts = 0 // failed attempts in a row without real progress (IR-10 #3)
         while (!seg.done && !paused && failure.get() == null) {
             if (!rangeMode && seg.offset > seg.start) seg.offset = seg.start // no ranges: restart stream from zero
             val request = TransportRequest(
@@ -280,12 +439,21 @@ class SegmentedDownloader(
             if (paused) call.cancel()
             val watch = watchdog.watch { call.cancel() }
             var retryAfterMs = 0L
+            val offsetBefore = seg.offset
             try {
                 call.execute().use { r ->
+                    var responseEnd = Long.MAX_VALUE // exclusive end of the bytes this response carries
                     when {
                         rangeMode && r.code == 206 -> {
-                            val crStart = r.header("Content-Range")?.removePrefix("bytes ")?.substringBefore('-')?.trim()?.toLongOrNull()
-                            if (crStart != seg.offset) throw IOException("Content-Range start $crStart != ${seg.offset}")
+                            val cr = ContentRange.parse(r.header("Content-Range"))
+                                ?: throw IOException("bad Content-Range: ${r.header("Content-Range")}")
+                            if (cr.start != seg.offset) throw IOException("Content-Range start ${cr.start} != ${seg.offset}")
+                            if (cr.total >= 0 && cr.total != totalSize) {
+                                failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "Content-Range total ${cr.total} != $totalSize")
+                                return
+                            }
+                            // A server may answer with less than the requested range (IR-10 #4): read to its end, then ask again.
+                            responseEnd = cr.endInclusive + 1
                         }
                         rangeMode && r.code == 200 -> {
                             // With If-Range a 200 means the resource changed (or the server ignores ranges): never mix versions (SR-13, S2 defect 6).
@@ -298,14 +466,14 @@ class SegmentedDownloader(
                             return
                         }
                         r.code == 429 || r.code == 503 -> {
-                            retryAfterMs = (r.header("Retry-After")?.trim()?.toLongOrNull() ?: 1L) * 1000
+                            retryAfterMs = Probe.retryAfterMs(r.header("Retry-After"))
                             throw IOException("HTTP ${r.code}")
                         }
                         else -> throw IOException("HTTP ${r.code}")
                     }
                     val body = r.body
                     while (!paused) {
-                        val want = minOf(buffer.capacity().toLong(), seg.end - seg.offset).toInt()
+                        val want = minOf(buffer.capacity().toLong(), minOf(seg.end, responseEnd) - seg.offset).toInt()
                         if (want <= 0) break
                         val n = body.read(buffer.array(), 0, want)
                         if (n < 0) throw IOException("early end of stream at ${seg.offset} (segment end ${seg.end})")
@@ -321,9 +489,14 @@ class SegmentedDownloader(
                         watch.bytes.addAndGet(n.toLong())
                         bytesReceived.addAndGet(n.toLong())
                     }
+                    if (!paused && !seg.done && seg.offset >= responseEnd) {
+                        listener.onEvent("segment ${seg.index}: short 206 ended at ${seg.offset}; requesting the rest")
+                    }
                 }
+                attempts = 0 // the response was read to its end: not a failure
             } catch (e: IOException) {
                 if (paused) return
+                if (seg.offset - offsetBefore >= config.retryResetProgressBytes) attempts = 0
                 attempts++
                 retries.incrementAndGet()
                 listener.onEvent("segment ${seg.index} attempt $attempts failed: ${e.message}")
@@ -337,6 +510,10 @@ class SegmentedDownloader(
                 activeCalls -= call
             }
         }
+    }
+
+    private companion object {
+        val RETRYABLE_CODES = setOf(408, 429, 500, 502, 503, 504)
     }
 
     private fun sleepQuietly(ms: Long) {

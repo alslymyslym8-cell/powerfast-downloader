@@ -8,11 +8,25 @@ import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption
 import java.util.zip.CRC32
 
-/** Committed progress of one segment. [committed] is an absolute file offset in [start, end]. */
-data class SegmentRecord(val start: Long, val end: Long, val committed: Long) {
+/**
+ * Committed progress of one segment. [committed] is an absolute file offset in [start, end].
+ * [tailCrc] is the CRC32 of the file bytes [[tailStart], [committed]) at commit time, checked on resume
+ * (ADR-004 rule 5 "re-check the last committed blocks"); [NO_CRC] if none was taken.
+ */
+data class SegmentRecord(val start: Long, val end: Long, val committed: Long, val tailCrc: Long = NO_CRC) {
     val done: Boolean get() = committed >= end
+
+    /** Start of the resume-check window: the last [TAIL_CHECK_BYTES] committed bytes of the segment. */
+    val tailStart: Long get() = maxOf(start, committed - TAIL_CHECK_BYTES)
+
+    companion object {
+        const val NO_CRC = -1L
+        const val TAIL_CHECK_BYTES = 64L * 1024
+    }
 }
 
 data class JournalState(
@@ -55,18 +69,32 @@ class FileJournal(private val dir: File, private val taskId: String) : Journal {
     override fun load(): JournalState? =
         slots.mapNotNull { readSlot(it) }.filter { it.taskId == taskId }.maxByOrNull { it.seq }
 
+    /** Synchronized: the engine's checkpoint thread and its final commit must never write one slot at once. */
+    @Synchronized
     override fun commit(state: JournalState) {
         val payload = encode(state)
         val crc = CRC32().apply { update(payload) }.value
         val buf = ByteBuffer.allocate(4 + 4 + payload.size + 8)
         buf.putInt(MAGIC).putInt(payload.size).put(payload).putLong(crc)
         (buf as java.nio.Buffer).flip() // Buffer cast: covariant ByteBuffer overloads are missing on older Android
-        RandomAccessFile(slots[(state.seq and 1L).toInt()], "rw").use { raf ->
+        val slot = slots[(state.seq and 1L).toInt()]
+        val created = !slot.exists()
+        RandomAccessFile(slot, "rw").use { raf ->
             val ch = raf.channel
             var pos = 0L
             while (buf.hasRemaining()) pos += ch.write(buf, pos)
             ch.truncate(pos)
             ch.force(true)
+        }
+        if (created) syncDirectory()
+    }
+
+    /** Makes a new slot's directory entry durable (Linux/Android). Not possible on every platform: best effort. */
+    private fun syncDirectory() {
+        try {
+            FileChannel.open(dir.toPath(), StandardOpenOption.READ).use { it.force(true) }
+        } catch (_: IOException) {
+        } catch (_: UnsupportedOperationException) {
         }
     }
 
@@ -93,12 +121,16 @@ class FileJournal(private val dir: File, private val taskId: String) : Journal {
     }
 
     companion object {
-        private const val MAGIC = 0x50464a31 // "PFJ1"
+        private const val MAGIC = 0x50464a32 // "PFJ2": slot format with per-segment tail CRC
         private const val MAX_PAYLOAD = 16 * 1024 * 1024
+
+        /** First field of every encoded state (also stored as-is by the S2 SQLite journal). */
+        private const val FORMAT = 0x50460002
 
         fun encode(s: JournalState): ByteArray {
             val bos = ByteArrayOutputStream()
             DataOutputStream(bos).use { o ->
+                o.writeInt(FORMAT)
                 o.writeLong(s.seq)
                 o.writeUTF(s.taskId)
                 o.writeUTF(s.url)
@@ -107,13 +139,15 @@ class FileJournal(private val dir: File, private val taskId: String) : Journal {
                 if (s.validator != null) o.writeUTF(s.validator)
                 o.writeBoolean(s.complete)
                 o.writeInt(s.segments.size)
-                s.segments.forEach { o.writeLong(it.start); o.writeLong(it.end); o.writeLong(it.committed) }
+                s.segments.forEach { o.writeLong(it.start); o.writeLong(it.end); o.writeLong(it.committed); o.writeLong(it.tailCrc) }
             }
             return bos.toByteArray()
         }
 
+        /** @throws IOException if [b] is not a state in the current format (an older journal starts the task afresh). */
         fun decode(b: ByteArray): JournalState {
             DataInputStream(ByteArrayInputStream(b)).use { i ->
+                if (b.size < 4 || i.readInt() != FORMAT) throw IOException("unsupported journal format")
                 val seq = i.readLong()
                 val task = i.readUTF()
                 val url = i.readUTF()
@@ -121,7 +155,8 @@ class FileJournal(private val dir: File, private val taskId: String) : Journal {
                 val validator = if (i.readBoolean()) i.readUTF() else null
                 val complete = i.readBoolean()
                 val n = i.readInt()
-                val segs = List(n) { SegmentRecord(i.readLong(), i.readLong(), i.readLong()) }
+                if (n < 0 || n > 1_000_000) throw IOException("bad segment count $n")
+                val segs = List(n) { SegmentRecord(i.readLong(), i.readLong(), i.readLong(), i.readLong()) }
                 return JournalState(task, url, size, validator, segs, complete, seq)
             }
         }

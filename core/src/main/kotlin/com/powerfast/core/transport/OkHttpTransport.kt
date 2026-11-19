@@ -82,7 +82,8 @@ class OkHttpTransport(
     private class OkHttpTransportCall(private val call: Call) : TransportCall {
         override fun execute(): TransportResponse {
             val response: Response = call.execute()
-            val stream: InputStream = response.body?.byteStream() ?: InputStream.nullInputStream()
+            // OkHttp 5: Response.body is non-null. (InputStream.nullInputStream() would need Android API 33; IR-10 #13.)
+            val stream: InputStream = response.body.byteStream()
             return TransportResponse(
                 code = response.code,
                 protocol = response.protocol.toString(),

@@ -1,0 +1,123 @@
+# R0 CI (Development_Roadmap §4.1 exit 8): module-graph check, JVM tests incl. OkHttp OT-1…OT-6,
+# debug APKs of :app and :spikes, an S15 update APK, dependency lists, 16 KB alignment check,
+# and a separate licence job (NFR-COMP-08).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test, package
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle (wrapper validation + cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make wrapper executable
+        run: chmod +x gradlew
+
+      - name: Module-graph check (ADR-001)
+        run: ./gradlew checkModuleGraph --stacktrace
+
+      - name: Core tests (incl. OT-1…OT-6) and debug APKs
+        run: ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
+
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/powerfast-app-debug.apk
+          cp spikes/build/outputs/apk/debug/spikes-debug.apk dist/powerfast-spikes-debug.apk
+
+      - name: S15 update APK (versionCode 2, same debug key as the spikes APK of this run)
+        run: |
+          ./gradlew :spikes:assembleDebug -PspikesVersionCode=2 --stacktrace
+          cp spikes/build/outputs/apk/debug/spikes-debug.apk dist/powerfast-spikes-update-debug.apk
+
+      - name: Dependency lists (simple SBOM input)
+        run: |
+          ./gradlew -q :core:dependencies --configuration runtimeClasspath > dist/dependencies-core.txt
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-app.txt
+          ./gradlew -q :spikes:dependencies --configuration debugRuntimeClasspath > dist/dependencies-spikes.txt
+
+      - name: Upload debug APKs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apks
+          path: dist/*.apk
+          if-no-files-found: warn
+
+      - name: Upload dependency lists
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lists
+          path: dist/*.txt
+          if-no-files-found: warn
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-test-reports
+          path: |
+            core/build/reports/tests/test/
+            core/build/test-results/test/
+          if-no-files-found: warn
+
+      - name: 16 KB page alignment check (zipalign -P 16)
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          echo "Using build-tools $BT"
+          for apk in dist/*.apk; do
+            "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null && echo "16 KB OK: $apk"
+          done
+
+  licence:
+    name: Licence scan (NFR-COMP-08)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Generate licence reports
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport --stacktrace
+      - name: Upload licence reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: licence-reports
+          path: |
+            core/build/reports/dependency-license/
+            app/build/reports/dependency-license/
+          if-no-files-found: warn
+      - name: Check every dependency is on the permissive allow-list
+        run: ./gradlew :core:checkLicense :app:checkLicense --stacktrace

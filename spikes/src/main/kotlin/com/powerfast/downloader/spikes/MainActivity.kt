@@ -1,0 +1,114 @@
+package com.powerfast.downloader.spikes
+
+import android.Manifest
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.powerfast.core.PowerFastCore
+import com.powerfast.downloader.spikes.common.DeviceInfo
+import com.powerfast.downloader.spikes.common.EventLog
+import com.powerfast.downloader.spikes.common.SpikeSettings
+import com.powerfast.downloader.spikes.s1.S1Screen
+import com.powerfast.downloader.spikes.s15.S15Screen
+import com.powerfast.downloader.spikes.s16.S16Screen
+import com.powerfast.downloader.spikes.s19.S19Screen
+import com.powerfast.downloader.spikes.s2.S2Screen
+import com.powerfast.downloader.spikes.s6.S6Screen
+import com.powerfast.downloader.spikes.s7.S7Screen
+import com.powerfast.downloader.spikes.s8.S8Screen
+
+/**
+ * PowerFast spikes: one screen per R0 device spike. Measurement only — nothing in this app is
+ * product functionality, and nothing in it bypasses any site's access controls.
+ */
+class MainActivity : ComponentActivity() {
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val created = android.os.SystemClock.elapsedRealtime()
+        EventLog(this, "app").log("UI opened")
+        com.powerfast.downloader.spikes.s8.S8.onUiOpen(this, created)
+        if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        setContent {
+            MaterialTheme {
+                Surface(Modifier.fillMaxSize()) { SpikesRoot() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SpikesRoot() {
+    var current by remember { mutableStateOf<Spike?>(null) }
+    BackHandler(enabled = current != null) { current = null }
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        when (current) {
+            null -> SpikeList { current = it }
+            SpikeCatalog.S1 -> S1Screen()
+            SpikeCatalog.S2 -> S2Screen()
+            SpikeCatalog.S6 -> S6Screen()
+            SpikeCatalog.S7 -> S7Screen()
+            SpikeCatalog.S8 -> S8Screen()
+            SpikeCatalog.S15 -> S15Screen()
+            SpikeCatalog.S16 -> S16Screen()
+            SpikeCatalog.S19 -> S19Screen()
+            else -> SpikeList { current = it }
+        }
+    }
+}
+
+@Composable
+private fun SpikeList(onOpen: (Spike) -> Unit) {
+    val context = LocalContext.current
+    var url by remember { mutableStateOf(SpikeSettings.testUrl(context)) }
+    Text("PowerFast — قياسات الأجهزة (R0)", style = MaterialTheme.typography.headlineSmall)
+    Text("PowerFast device spikes · core ${PowerFastCore.VERSION}", style = MaterialTheme.typography.bodySmall)
+    val d = DeviceInfo.map()
+    Text("${d["manufacturer"]} ${d["model"]} · Android ${d["release"]} (SDK ${d["sdkInt"]})", style = MaterialTheme.typography.bodyMedium)
+    if (!DeviceInfo.isSamsung) {
+        Text(
+            "This device is not a Samsung device. Results from it are outside the agreed device set (D-096/D-097) and are recorded as such.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+    Field("رابط الاختبار (https) / Test URL for S6, S7, S16", url) {
+        url = it
+        SpikeSettings.setTestUrl(context, it)
+    }
+    SpikeCatalog.all.forEach { s ->
+        Card(Modifier.fillMaxWidth().clickable { onOpen(s) }) {
+            Column(Modifier.padding(12.dp)) {
+                Text(s.titleAr, style = MaterialTheme.typography.titleMedium)
+                Text(s.title, style = MaterialTheme.typography.bodySmall)
+                Text("Gate: ${s.gate}", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}

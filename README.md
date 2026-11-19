@@ -1,0 +1,101 @@
+# PowerFast Downloader — R0 Foundations
+
+Package `com.powerfast.downloader` (permanent, D-094). Phase 11 is approved for **R0 only** (D-095): this repository holds engineering foundations and measurement tools, **no product features**.
+
+[العربية](#العربية) · [English](#english)
+
+---
+
+## العربية
+
+### ما هي مرحلة R0؟
+R0 هي مرحلة «الأساس» قبل أي ميزة للمستخدم. تحتوي هذه المستودع على:
+
+| الوحدة | المحتوى |
+|---|---|
+| `:core` | نواة Kotlin/JVM نقية (ADR-001): هيكل محرك التنزيل المقسّم فوق OkHttp 5 (ADR-002/003)، وسجل التقدّم بترتيب «كتابة ← fdatasync ← سجل» (ADR-004)، ومسار SOCKS5 خاص بنا يرفض بدلاً من الاتصال المباشر (ADR-019)، واختبارات JUnit ومنها اختبارات OkHttp من OT-1 إلى OT-6، وخادم محلي لحقن الأعطال. |
+| `:app` | هيكل تطبيق PowerFast Downloader فقط (Compose، العربية أولاً مع اتجاه من اليمين إلى اليسار، minSdk 26، targetSdk 36). لا ميزات. |
+| `:spikes` | تطبيق قياس منفصل `com.powerfast.downloader.spikes`، فيه شاشة لكل اختبار جهاز: S1، S2 (جزء الجهاز)، S6، S7، S8، S15، S16 (جزء الجهاز)، S19. كل شاشة تعرض معيار النجاح وتكتب ملف نتائج JSON و CSV يمكنك مشاركته. |
+
+الأجهزة المعتمدة: Galaxy Tab S7+ و Galaxy S23 Ultra و Galaxy S24 Ultra (D-096). أجهزة شاومي وأوبو وهواوي وغيرها خارج النطاق بقرارك D-097، وتُسجَّل «لم تُفحص».
+
+### كيف يُبنى المشروع؟
+لا يمكن البناء في بيئة العمل هذه (لا وصول إلى Maven و Google Maven). البناء يتم في GitHub Actions على مستودع خاص تنشئه أنت:
+1. أنشئ مستودعاً **خاصاً** على GitHub وارفع إليه محتوى هذا المجلد.
+2. كل `push` يشغّل `CI`: فحص بنية الوحدات، ثم `./gradlew :core:test :app:assembleDebug :spikes:assembleDebug`، ثم يرفع الملفات:
+   - `debug-apks`: ‏`powerfast-app-debug.apk` و `powerfast-spikes-debug.apk` و `powerfast-spikes-update-debug.apk` (لاختبار S15).
+   - `core-test-reports`: تقارير الاختبارات (ومنها OT-1…OT-6).
+   - `dependency-lists` و `licence-reports`: قائمة المكتبات وفحص التراخيص (NFR-COMP-08).
+3. للتحميل: صفحة المستودع ← Actions ← آخر تشغيل ناجح ← قسم Artifacts.
+
+### تثبيت تطبيق القياس على أجهزة سامسونج وإرجاع النتائج
+1. من الهاتف أو الحاسوب نزّل `debug-apks` من آخر تشغيل ناجح، وفك الضغط، وانقل `powerfast-spikes-debug.apk` إلى الهاتف.
+2. في سامسونج (One UI 6 وما بعده): إذا ظهر حظر «Auto Blocker» فأوقفه مؤقتاً: الإعدادات ← الأمان والخصوصية ← Auto Blocker. أعد تشغيله بعد التثبيت.
+3. افتح الملف من «ملفاتي» واسمح لـ«ملفاتي» بتثبيت التطبيقات المجهولة. إذا حذّر Play Protect فاختر «مزيد من التفاصيل ← التثبيت على أي حال». هذا البناء خرج من مستودعك ومن CI الخاص بك.
+4. افتح «PowerFast Spikes»، واسمح بالإشعارات. في الشاشة الأولى ضع **رابط اختبار https** لملف كبير يدعم Range (يفضّل خادماً يتحكم فيه الفريق) — مطلوب لـ S6 و S7 و S16.
+5. نفّذ كل اختبار من شاشته باتباع «الخطوات» المكتوبة فيه. كل شاشة تعرض «معيار النجاح».
+6. لإرجاع النتائج: زر «مشاركة» في أسفل الشاشة (بريد أو واتساب أو Drive)، أو «نسخ إلى التنزيلات» فتجدها في `Download/PowerFastSpikes`. أرسل الملفات مع اسم الجهاز.
+7. لا تثبّت `powerfast-spikes-update-debug.apk` مباشرة؛ يُستخدم فقط من داخل شاشة S15. يجب أن يكون من **نفس تشغيل CI** الذي جاء منه تطبيق القياس المثبَّت.
+
+### حفظ مفاتيح التوقيع (شرط خروج R0 رقم 4 / S13)
+لا يحتوي المستودع أي مفتاح ولا ينشئ أي مفتاح. تُنشأ المفاتيح **مرة واحدة** عندك:
+1. على حاسوب موثوق مثبّت عليه JDK 17:
+   `keytool -genkeypair -v -keystore powerfast-release.jks -alias powerfast -keyalg RSA -keysize 4096 -validity 36500`
+   ثم مفتاح ثانٍ مستقل لحزمة Extractor Pack لاحقاً بنفس الطريقة (`powerfast-extractor.jks`).
+2. اكتب كلمات المرور في مدير كلمات مرور، **منفصلة** عن ملف المفتاح.
+3. احفظ نسختين في مكانين مختلفين: (أ) ذاكرة USB مشفّرة تُحفظ دون اتصال، (ب) تخزين سحابي مشفّر أو خزنة كلمات المرور. سجّل التاريخ والمكانين وبصمة SHA-256 للشهادة (`keytool -list -v -keystore powerfast-release.jks`) في سجل الحفظ.
+4. حوّل الملف إلى base64 (لينكس: `base64 -w0 powerfast-release.jks`؛ ويندوز PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("powerfast-release.jks"))`) وضعه مع كلمات المرور في: إعدادات المستودع ← Secrets and variables ← Actions بالأسماء `KEYSTORE_BASE64` و `KEYSTORE_PASSWORD` و `KEY_ALIAS` و `KEY_PASSWORD`.
+5. **اختبار الاسترجاع مرة واحدة:** على جهاز نظيف استرجع المفتاح من النسخة (ب) فقط، وشغّل `keytool -list -v` وقارن البصمة، ثم شغّل سير العمل `Release (signed APK)` يدوياً وتأكد أن البصمة التي يطبعها تطابق السجل. سجّل النتيجة.
+6. لا تسجيل مطوّر ولا محاولة تسجيل (D-077).
+
+---
+
+## English
+
+### What R0 is
+R0 is the foundations release that precedes any user-facing feature (Development_Roadmap §4.1). This repository contains:
+
+| Module | Contents |
+|---|---|
+| `:core` | Pure Kotlin/JVM (ADR-001). Segmented HTTP engine skeleton on OkHttp 5 (ADR-002/003): streaming probe, block-aligned planner, dynamic split, If-Range on every ranged request, minimum-speed watchdog, cancellation by closing calls (never by interrupt). Progress journal (ADR-004) with the write → fdatasync → journal order and a torn-write-safe two-slot file journal. Own SOCKS5 socket factory with remote name resolution, fail closed (ADR-019). JUnit 5 tests incl. OkHttp OT-1…OT-6, a kill -9 resume test and a fault-injection server fixture. |
+| `:app` | PowerFast Downloader shell only: Compose, Arabic-first resources (`values/` = Arabic, `values-en/` = English), RTL, per-app language config, minSdk 26, targetSdk 36. |
+| `:spikes` | Separate measurement app `com.powerfast.downloader.spikes` with one screen per R0 device spike (S1, S2 device part, S6, S7, S8, S15, S16 device part, S19). Each screen shows its pass criterion from `SPIKES/DEVICE_SPIKE_REQUESTS.md` and writes JSON + CSV results that can be shared. Measurement only; nothing circumvention-related. |
+
+Device set: Galaxy Tab S7+, Galaxy S23 Ultra, Galaxy S24 Ultra (D-096). Non-Samsung brands are out of scope (D-097) and recorded as NOT INVESTIGATED.
+
+### How CI builds
+Nothing can be built in the authoring workspace (Maven Central, Google Maven and the Gradle distribution server are blocked there). Builds run in GitHub Actions on the sponsor's private repository:
+
+- `.github/workflows/ci.yml` (every push / PR / manual): JDK 17 (Temurin), Android SDK, Gradle wrapper 8.14.3 with wrapper validation, then
+  1. `./gradlew checkModuleGraph` — `:core` stays pure JVM (ADR-001);
+  2. `./gradlew :core:test :app:assembleDebug :spikes:assembleDebug`;
+  3. a second `:spikes:assembleDebug -PspikesVersionCode=2` → the S15 update APK, signed by the same debug key in the same job;
+  4. dependency lists of `:core`, `:app`, `:spikes`;
+  5. uploads `debug-apks`, `core-test-reports`, `dependency-lists`;
+  6. 16 KB page-alignment check of every APK (`zipalign -c -P 16`).
+  A separate `licence` job runs the jk1 licence report and `checkLicense` against `config/licence/allowed-licenses.json` (NFR-COMP-08) and uploads `licence-reports`.
+- `.github/workflows/release.yml` (manual): decodes the keystore from secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`, builds `:app:assembleRelease`, verifies it with `apksigner` (prints the certificate digest), uploads the signed APK and deletes the keystore from the runner.
+
+Local build (on a machine with internet and the Android SDK): `./gradlew :core:test :app:assembleDebug :spikes:assembleDebug`. Manual fault server: `./gradlew :core:runFaultServer --args="port=18080 drop=0.01"`.
+
+Library versions in `gradle/libs.versions.toml` are the newest the engineer knew and are **to be verified by the first CI run**.
+
+### Installing the spikes APK on the Samsung devices and returning results
+1. Download the `debug-apks` artifact of the latest green run (repository → Actions → run → Artifacts), unzip, copy `powerfast-spikes-debug.apk` to the device.
+2. One UI 6+: if **Auto Blocker** blocks the install, turn it off temporarily (Settings → Security and privacy → Auto Blocker) and back on afterwards.
+3. Open the APK from *My Files*, allow *My Files* to install unknown apps; if Play Protect warns, choose *More details → Install anyway* (the build came from your own repository's CI).
+4. Open *PowerFast Spikes*, allow notifications, and set an **https test URL** on the first screen (a large file on a Range-capable server, ideally one the team controls). S6, S7 and S16 need it.
+5. Run each spike by following the steps on its screen; each screen shows its pass criterion.
+6. Return results with **Share** (e-mail, WhatsApp, Drive) or **Copy to Downloads** (`Download/PowerFastSpikes`), naming the device.
+7. `powerfast-spikes-update-debug.apk` is only for the S15 screen and must come from the **same CI run** as the installed spikes APK (same debug key).
+
+### Key custody (R0 exit 4 / S13)
+The repository contains no key and creates none. Keys are generated **once** by the sponsor:
+1. On a trusted computer with JDK 17: `keytool -genkeypair -v -keystore powerfast-release.jks -alias powerfast -keyalg RSA -keysize 4096 -validity 36500`; a second, separate key for the Extractor Pack the same way (`powerfast-extractor.jks`).
+2. Store the passwords in a password manager, **separately** from the keystore file.
+3. Back up in **two places**: (a) an encrypted USB drive kept offline, (b) encrypted cloud storage or the password manager's vault. Record date, both locations and the certificate SHA-256 fingerprint (`keytool -list -v -keystore powerfast-release.jks`) in the custody log.
+4. Base64-encode the keystore (Linux `base64 -w0 powerfast-release.jks`; Windows PowerShell `[Convert]::ToBase64String([IO.File]::ReadAllBytes("powerfast-release.jks"))`) and add the four repository secrets (Settings → Secrets and variables → Actions).
+5. **Recovery test, once:** on a clean machine restore the keystore from backup (b) only, check the fingerprint with `keytool -list -v`, run *Release (signed APK)* and confirm the digest printed by `apksigner` matches the log. Record the result.
+6. No developer registration and no registration attempt (D-077).
+
+See `docs/R0_PLAN.md` for the mapping of every R0 exit condition to files, workflows and spikes.

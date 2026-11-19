@@ -1,0 +1,71 @@
+# Manual release build: signs the :app release APK with the key held in repository secrets.
+# No key is created or stored by this repository. Key custody: README "Key custody" (R0 exit 4).
+name: Release (signed APK)
+
+on:
+  workflow_dispatch:
+    inputs:
+      versionCode:
+        description: 'versionCode for this build (integer, must increase)'
+        required: true
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      PF_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      PF_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      PF_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      PF_VERSION_CODE: ${{ github.event.inputs.versionCode }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that all four secrets are set
+        run: |
+          missing=0
+          for v in KEYSTORE_BASE64 PF_KEYSTORE_PASSWORD PF_KEY_ALIAS PF_KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::secret for $v is not set"; missing=1; fi
+          done
+          case "$PF_VERSION_CODE" in (*[!0-9]*|'') echo "::error::versionCode must be an integer"; missing=1;; esac
+          exit $missing
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+
+      - name: Decode keystore to the runner's temp folder
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "PF_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        run: ./gradlew :app:assembleRelease --stacktrace
+
+      - name: Verify signature and print certificate digest (record it in the key-custody log)
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          APK=app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK"
+          mkdir -p dist
+          cp "$APK" "dist/powerfast-${PF_VERSION_CODE}-release.apk"
+          sha256sum dist/*.apk | tee dist/SHA256SUMS.txt
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk-${{ github.event.inputs.versionCode }}
+          path: dist/
+
+      - name: Remove keystore from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

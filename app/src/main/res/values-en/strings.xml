@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PowerFast Downloader</string>
+    <string name="shell_title">PowerFast Downloader</string>
+    <string name="shell_subtitle">R0 foundation build — no features yet</string>
+    <string name="shell_body">This is the application shell only. R0 builds the engineering base: the segmented download engine, the progress journal, the tests, and the measurement (spikes) app for the Samsung devices.</string>
+    <string name="shell_core_version">Core version: %1$s</string>
+    <string name="shell_app_version">App version: %1$s</string>
+    <string name="shell_direction_check">Layout direction: left to right in English</string>
+</resources>

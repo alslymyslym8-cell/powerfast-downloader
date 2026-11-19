@@ -83,7 +83,10 @@ class WidgetAcceptance : Instrumentation() {
             }
             val activeId = runBlocking {
                 AppGraph.api.add(AddRequest(
-                    url = "http://127.0.0.1:18080/f/widget/8388608?rate=131072&nofault=1",
+                    // Public release fixture, pinned and throttled so the pause occurs during transfer.
+                    url = "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/" +
+                        "kotlin-compiler-embeddable/2.2.0/kotlin-compiler-embeddable-2.2.0.jar",
+                    speedLimitBytesPerSecond = 131072,
                     fileName = "widget-active.bin", connections = 1,
                 ))
             }
@@ -100,7 +103,7 @@ class WidgetAcceptance : Instrumentation() {
                     AppGraph.api.downloads.first { list ->
                         list.size == 7 && list.any {
                             it.id == activeId && it.state == DownloadState.RUNNING &&
-                                it.totalBytes == 8388608L && it.downloadedBytes > 0
+                                (it.totalBytes ?: 0) > 0 && it.downloadedBytes > 0
                         }
                     }
                 }

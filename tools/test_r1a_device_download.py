@@ -29,15 +29,49 @@ def snapshot():
     return ET.fromstring(xml)
 
 
+def tap_node(node):
+    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
+    if right <= left or bottom <= top:
+        return False
+    shell("input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+    return True
+
+
+def check_multi_share():
+    links = ["https://example.test/item-one", "https://example.test/item-two"]
+    shell("am", "start", "-W", "-n", PACKAGE + "/.MainActivity", "-a",
+          "android.intent.action.SEND_MULTIPLE", "-t", "text/plain", "--esal",
+          "android.intent.extra.TEXT", ",".join(links))
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        nodes = list(snapshot().iter("node"))
+        for link in links:
+            if not any(link in node.get("text", "") for node in nodes):
+                break
+        else:
+            selected = next(node for node in nodes if links[1] in node.get("text", ""))
+            if tap_node(selected):
+                break
+    else:
+        raise AssertionError("Shared links did not appear as two selectable choices")
+
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        if any(node.get("class") == "android.widget.EditText" and links[1] in node.get("text", "")
+               for node in snapshot().iter("node")):
+            print("Selected second shared link in download editor", flush=True)
+            shell("input", "keyevent", "KEYCODE_BACK")
+            return
+    raise AssertionError("Selected link missing from download editor")
+
+
 def confirm():
     width, height = map(int, re.findall(r"(\d+)x(\d+)", shell("wm", "size"))[-1])
     for _ in range(15):
         for node in snapshot().iter("node"):
             if node.get("text") not in {"Start download", "بدء التنزيل"}:
                 continue
-            left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
-            if right > left and bottom > top:
-                shell("input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+            if tap_node(node):
                 return
         shell("input", "swipe", str(width // 2), str(height * 4 // 5),
               str(width // 2), str(height // 3), "400")
@@ -77,7 +111,9 @@ if __name__ == "__main__":
     EVIDENCE.mkdir(exist_ok=True)
     # A public, versioned HTTPS artifact also exercises Android's normal certificate trust store.
     https = "https://raw.githubusercontent.com/gradle/gradle/v8.14.3/gradle/wrapper/gradle-wrapper.jar"
-    if sys.argv[1] == "https":
+    if sys.argv[1] == "multi-share":
+        check_multi_share()
+    elif sys.argv[1] == "https":
         check_share(https, digest(https))
     elif sys.argv[1] == "interrupted-http":
         endpoint = "http://127.0.0.1:18080/f/r1a/33554432"
@@ -89,4 +125,4 @@ if __name__ == "__main__":
         if not re.search(r"inj_drop_once\D+1\b", stats):
             raise AssertionError("Reference file matched but interruption was never injected: " + stats)
     else:
-        raise SystemExit("Expected https or interrupted-http")
+        raise SystemExit("Expected https, interrupted-http, or multi-share")

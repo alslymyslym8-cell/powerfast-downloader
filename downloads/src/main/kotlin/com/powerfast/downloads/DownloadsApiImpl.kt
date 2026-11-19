@@ -103,12 +103,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         fun err(msg: String) = ProbeResult(u, FileNames.sanitize(FileNames.fromUrl(u)), null, null, false, msg)
         if (!isHttpUrl(u)) return@withContext err("only http:// and https:// links are supported")
         val s = rt.settingsNow()
+        if (!rt.network.satisfies(s.networkRule)) return@withContext err("waiting for an allowed network")
         try {
             val route = ProxySpec.parse(s.proxy)
             val clean = cleanHeaders(headers)
             val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT) + clean)
             val p = Probe(transport).probe(u)
-            val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
+            val allowDiscovery = rt.network.state.allowsDownload(s.networkRule, NetworkRule.ANY, p.totalSize.takeIf { it > 0 }, s.wifiAboveBytes)
+            val dv = if (p.code in 200..299 && allowDiscovery) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
             val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
             ProbeResult(

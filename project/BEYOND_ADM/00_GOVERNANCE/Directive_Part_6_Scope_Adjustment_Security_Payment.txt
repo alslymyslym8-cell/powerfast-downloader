@@ -1,0 +1,36 @@
+One important scope adjustment:
+
+I want you to SKIP the dedicated Security and Payment research domains for now.
+
+1. Security
+
+- Do not create a dedicated security research workstream.
+- Do not conduct extensive cybersecurity competitor audits.
+- Do not make security research a separate phase or a dependency that delays the project.
+- Keep only essential security considerations that are unavoidable for the application to function safely, such as secure credential storage, safe network connections, and basic data protection.
+
+2. Payment
+
+- Exclude payment systems, payment gateways, billing infrastructure, subscriptions, in-app purchases, and payment processing from the current research scope.
+- Do not create dedicated payment teams or payment-related deliverables.
+- Do not investigate payment integrations or monetization infrastructure at this stage.
+
+3. Important distinction
+
+This does not mean removing security-related functionality that is intrinsic to downloading and managing files.
+
+For example, basic TLS certificate validation, authentication compatibility, secure credential handling, and file integrity verification remain part of their respective technical domains where necessary.
+
+However, do not expand these into a separate cybersecurity research project.
+
+4. Update the project documentation
+
+Review the Board of Directors, Team Registry, Agent Assignments, Six-Wave Plan, Research Execution Plan, Requirement Traceability Matrix, and all affected deliverables.
+
+Remove or defer the dedicated Security and Payment workstreams and their dependencies.
+
+Do not delete unrelated requirements or silently discard previous research findings. Record excluded items as OUT OF CURRENT SCOPE or DEFERRED.
+
+Priority: Focus resources on Universal Acquisition, download engines, website compatibility, file formats, protocols, browser integration, media acquisition, file management, document processing, automation, AI, and desktop-class Android capabilities.
+
+This scope adjustment must not authorize coding or automatically authorize Phase 1. Continue following the existing approval gates.

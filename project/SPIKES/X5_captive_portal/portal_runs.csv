@@ -1,0 +1,11 @@
+scenario,rep,args,size,secs,wall,MBps,max_tcp_conns,segs,splits,verify,rc
+portal20pct,1,mode=dynamic conns=4,16777216,1.754,2.359,9.57,4,5,4,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,1.748,2.353,9.60,5,5,4,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,2.774,3.374,6.05,4,4,3,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,2.762,3.383,6.07,3,6,5,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,8.265,8.902,2.03,3,5,4,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,1.760,2.366,9.53,4,5,4,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,3.425,4.018,4.90,4,7,6,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,1.268,1.840,13.23,4,4,3,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,1.764,2.430,9.51,4,4,3,MATCH,0
+portal20pct,1,mode=dynamic conns=4,16777216,1.307,2.053,12.84,4,4,3,MATCH,0

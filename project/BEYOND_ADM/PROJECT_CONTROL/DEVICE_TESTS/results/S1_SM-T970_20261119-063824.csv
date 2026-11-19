@@ -1,0 +1,10 @@
+backend,medium,writers,sizeBytes,positionalWriteWorks,seconds,MBps
+direct-internal (filesDir),internal,8,2147483648,yes,2.830,758.9
+direct-internal (filesDir),internal,16,2147483648,yes,3.099,692.9
+direct-internal (filesDir),internal,32,2147483648,yes,3.285,653.6
+direct-app-external (FUSE),internal,8,2147483648,yes,2.865,749.6
+direct-app-external (FUSE),internal,16,2147483648,yes,47.662,45.1
+direct-app-external (FUSE),internal,32,2147483648,yes,82.481,26.0
+MediaStore Downloads,internal,8,2147483648,yes,34.990,61.4
+MediaStore Downloads,internal,16,2147483648,yes,94.173,22.8
+MediaStore Downloads,internal,32,2147483648,yes,74.048,29.0

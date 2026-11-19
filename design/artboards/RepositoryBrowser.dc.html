@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>متصفح المستودعات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5F86}a:hover{color:#084766}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 2102px; box-sizing: border-box; background: #F5F6F8; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #15202B; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; padding: 16px 12px 14px 12px; border-bottom: 1px solid #E3E6EA; display: flex; align-items: center; gap: 8px">
+<a href="Main.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15202B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h1 style="margin: 0; font-size: 20px; font-weight: 700">متصفح المستودعات</h1>
+<span style="font-size: 12px; color: #4A5560">النماذج ومجموعات البيانات والإصدارات ومعرّفات DOI</span>
+</div>
+</header>
+<main style="padding: 12px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #E3E6EA; padding: 14px; display: flex; flex-direction: column; gap: 10px"><label for="rq" style="font-size: 13px; color: #4A5560">اسم المستودع أو المعرّف</label><input id="rq" type="text" placeholder="owner/name أو 10.xxxx/…" style="height: 44px; border: 1px solid #B9C3CC; border-radius: 10px; padding: 0 12px; font: inherit; direction: ltr; text-align: left"></section>
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #E3E6EA; overflow: hidden">
+<h2 style="margin: 0; padding: 12px 14px; font-size: 13px; font-weight: 700; color: #4A5560; background: #F8F9FA; border-bottom: 1px solid #EEF0F3">كل عناصر هذه الشاشة</h2>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">تنزيل مستودع Git عبر HTTPS/SSH مع shallow clone</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Git clone / fetch</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">A-0213</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">جلب ملفات Git LFS الكبيرة عبر batch API</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Git LFS</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">A-0214</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">سحب manifests و blobs من سجلات OCI مع التحقق من digest</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">OCI / Docker registry pulls</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">A-0215</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">جلب الحزم من npm و PyPI و Maven و apt و F-Droid مع التحقق</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Package registries</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">A-0216</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">بحث في arXiv عبر الـ API الرسمي وجلب رابط PDF لكل ورقة مع احترام فاصل 3 ثوانٍ…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">arXiv API search and PDF fetch with pacing</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0065</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">جلب سجلات وملفات Zenodo عبر الـ API مع احترام حدود الطلبات وقراءة MD5 المنشور…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Zenodo records API with rate-limit handling and MD5 checksums</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0066</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">حصاد metadata من المستودعات المؤسسية عبر OAI-PMH مع resumptionToken، ثم…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">OAI-PMH harvesting of repository metadata</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0067</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">نقطة OAI-PMH في Zenodo حيث صيغة dcat هي الوحيدة التي تكشف روابط الملفات…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Zenodo OAI-PMH endpoint with DCAT distribution links</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0068</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">حل DOI إلى صفحة الناشر أو طلب metadata بصيغ مثل CSL-JSON و BibTeX عبر ترويسة…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">DOI resolution with content negotiation for metadata</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0069</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">البحث عن نسخة open-access قانونية لورقة عبر DOI من خلال Unpaywall API</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Legal open-access copy lookup by DOI (Unpaywall API)</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0070</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">تنزيل ملفات محددة أو مستودع كامل من Hugging Face مع أنماط include و exclude…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Hugging Face Hub repository download with file patterns, revision pinning and dry run</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0071</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">تنزيل datasets وملفات المسابقات من Kaggle عبر الـ API الرسمي باستخدام API…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Kaggle API dataset and competition download with token</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0073</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">قراءة assets لكل release عبر GitHub API وتنزيلها مباشرة مع قراءة digest…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">GitHub Releases API: list assets, direct asset download, published SHA-256 digest</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0074</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">قراءة ملفات كل إصدار من PyPI JSON API مع digests وعلامة yanked</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">PyPI JSON API file list with digests and yanked flag</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0075</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">قراءة قائمة ملفات أي item في Internet Archive مع الحجم والصيغة و MD5 و SHA-1…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Internet Archive item metadata API with per-file checksums</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0076</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">تنزيل ملفات item من Internet Archive باسم الملف مع استخدام الخوادم البديلة…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Internet Archive download by item and file name with alternative servers</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0077</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">متصفح كتالوجات OPDS يعرض الكتب ويميّز الروابط open-access عن borrow و buy و…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">OPDS 1.2 catalogue client with acquisition-type filtering</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0078</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">تنزيل مواد المقررات من منصات التعليم (LMS) عبر واجهاتها الرسمية وبحساب الطالب…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Course-material download from learning platforms through their official interfaces</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0079</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">عميل لبوابات البيانات المفتوحة الحكومية يبحث في datasets وينزّل resources</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Open-data portal client (dataset search and resource download)</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0080</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #B9C3CC; border-radius: 10px; background: #FFFFFF; color: #0B5F86; font: inherit; font-size: 13px; font-weight: 600; flex-shrink: 0">تنفيذ</button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">جمع مرفقات موضوع في منتدى عبر الـ API الرسمي للمنتدى بدل كشط الصفحات</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Forum thread attachment harvest through official forum APIs</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">R-0081</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R4</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">وضع مستودعات النماذج والبيانات</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4">تصفّح مستودعاً واختر ملفات بعينها، مع استئناف كل ملف والتحقق من البصمة المنشورة</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">N-047</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R5+</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+</section>
+</main>
+</div>
+<section aria-label="خيارات أخرى في هذه الشاشة" style="width: 390px; box-sizing: border-box; background: #F5F6F8; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #15202B; padding: 16px 0 24px 0"><h2 style="margin: 0; padding: 0 16px 10px 16px; font-size: 16px; font-weight: 700; color: #33404C">خيارات أخرى في هذه الشاشة</h2><div style="border-radius: 16px; margin: 0 12px; overflow: hidden; border: 1px solid #E3E6EA"><div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border-bottom: 1px solid #EEF1F4; background: #FFFFFF"><label for="g87" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; color: #15202B; line-height: 1.45">عميل مستودعات متوافق مع F-Droid يتحقق من الفهرس الموقَّع ويسلّم…<span style="display: inline-flex; padding: 1px 8px; border-radius: 999px; background: #EEF1F4; color: #33404C; font-size: 11px; font-weight: 600; margin-inline-start: 6px; vertical-align: middle">الإصدار R3</span><span dir="ltr" style="display: inline-flex; padding: 0 6px; border-radius: 6px; background: #F1F3F5; color: #4A5560; font-size: 10px; font-family: ui-monospace, monospace; margin-inline-start: 6px; vertical-align: middle">S-0076 · R3</span></span><span style="font-size: 12px; color: #4A5560; line-height: 1.45">عميل مستودعات متوافق مع F-Droid يتحقق من الفهرس الموقَّع ويسلّم الحزمة لمثبّت النظام</span></label><input id="g87" type="checkbox" style="width: 22px; height: 22px; accent-color: #0B5F86; flex-shrink: 0"></div></div></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2333}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

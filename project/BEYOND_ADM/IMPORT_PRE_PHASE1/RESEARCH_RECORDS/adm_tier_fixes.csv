@@ -1,0 +1,113 @@
+baseline_id,current_tier,new_tier,change,evidence_adm_id,corrected_description_en,corrected_description_ar
+A-0006,T1,T0,upgrade_to_T0,ADM-0193,,
+A-0026,T1,T0,upgrade_to_T0,ADM-0176,,
+A-0032,T1,T0,upgrade_to_T0,ADM-0159;ADM-0335;ADM-0046,,
+A-0059,T1,T0,upgrade_to_T0,ADM-0274,,
+A-0065,T1,T0,upgrade_to_T0,ADM-0194,,
+A-0088,T1,T0,upgrade_to_T0,ADM-0442,,
+A-0091,T1,T0,upgrade_to_T0,ADM-0202,,
+A-0094,T1,T0,upgrade_to_T0,ADM-0108;ADM-0158,,
+A-0095,T1,T0,upgrade_to_T0,ADM-0108;ADM-0471,,
+A-0142,T1,T0,upgrade_to_T0,ADM-0116;ADM-0091;ADM-0440,,
+A-0143,T1,T0,upgrade_to_T0,ADM-0032,,
+A-0148,T1,T0,upgrade_to_T0,ADM-0115,,
+A-0208,T1,T0,upgrade_to_T0,ADM-0519,,
+A-0225,T1,T0,upgrade_to_T0,ADM-0105,,
+A-0237,T1,T0,upgrade_to_T0,ADM-0186,"HTTP proxy for downloads. ADM 14.0.38: global proxy in Settings > Downloading with a saved proxy list, entered as host:port; no proxy type and no user/password field appear in its strings. 1DM+ proxy with or without auth; IDM; AB DM manual proxy (type, address, port, auth); Gopeed custom proxy; aria2 --all-proxy; Seal; YTDLnis; DAP (likely).",استخدام HTTP proxy للتحميلات. في ADM 14.0.38 يوجد proxy عام بصيغة host:port مع قائمة محفوظة، دون حقل نوع أو اسم مستخدم وكلمة مرور؛ أما المصادقة فموجودة في 1DM+ و IDM و AB DM وغيرها.
+A-0246,T1,T0,upgrade_to_T0,ADM-0110,,
+A-0248,T2,T0,upgrade_to_T0,ADM-0186,,
+A-0268,T1,T0,upgrade_to_T0,ADM-0198;ADM-0199,,
+A-0269,T1,T0,upgrade_to_T0,ADM-0198,,
+A-0270,T1,T0,upgrade_to_T0,ADM-0109,,
+A-0271,T2,T0,upgrade_to_T0,ADM-0198,,
+A-0306,T1,T0,upgrade_to_T0,ADM-0221,,
+A-0310,T1,T0,upgrade_to_T0,ADM-0222,,
+A-0316,T1,T0,upgrade_to_T0,ADM-0206,,
+A-0326,T1,T0,upgrade_to_T0,ADM-0223,,
+A-0327,T1,T0,upgrade_to_T0,ADM-0228;ADM-0230;ADM-0231,,
+A-0328,T1,T0,upgrade_to_T0,ADM-0224;ADM-0225,,
+A-0329,T1,T0,upgrade_to_T0,ADM-0232;ADM-0233;ADM-0234,,
+A-0334,T2,T0,upgrade_to_T0,ADM-0227,,
+A-0338,T1,T0,upgrade_to_T0,ADM-0218;ADM-0219;ADM-0220,,
+A-0347,T1,T0,upgrade_to_T0,ADM-0205,,
+A-0363,T2,T0,upgrade_to_T0,ADM-0215;ADM-0217,,
+A-0370,T1,T0,upgrade_to_T0,ADM-0208,,
+A-0374,T1,T0,upgrade_to_T0,ADM-0209;ADM-0192,,
+A-0381,T1,T0,upgrade_to_T0,ADM-0210,,
+A-0382,T1,T0,upgrade_to_T0,ADM-0211,,
+A-0392,T1,T0,upgrade_to_T0,ADM-0137;ADM-0138;ADM-0143;ADM-0145;ADM-0146;ADM-0147,,
+A-0507,T1,T0,upgrade_to_T0,ADM-0516;ADM-0527,,
+A-0513,T2,T0,upgrade_to_T0,ADM-0175,,
+A-0514,T1,T0,upgrade_to_T0,ADM-0190,,
+A-0518,T2,T0,upgrade_to_T0,ADM-0049,,
+A-0544,T1,T0,upgrade_to_T0,ADM-0037;ADM-0038,,
+B-0002,T1,T0,upgrade_to_T0,ADM-0516,,
+B-0063,T1,T0,upgrade_to_T0,ADM-0086,,
+B-0065,T1,T0,upgrade_to_T0,ADM-0270,,
+B-0070,T1,T0,upgrade_to_T0,ADM-0123,,
+B-0078,T1,T0,upgrade_to_T0,ADM-0109,,
+B-0083,T1,T0,upgrade_to_T0,ADM-0110,,
+B-0087,T1,T0,upgrade_to_T0,ADM-0114,,
+B-0088,T1,T0,upgrade_to_T0,ADM-0046;ADM-0435,,
+B-0093,T1,T0,upgrade_to_T0,ADM-0104;ADM-0125,,
+B-0098,T1,T0,upgrade_to_T0,ADM-0116,,
+B-0110,T1,T0,upgrade_to_T0,ADM-0119;ADM-0120;ADM-0121,,
+B-0111,T1,T0,upgrade_to_T0,ADM-0120,,
+B-0177,T1,T0,upgrade_to_T0,ADM-0351,,
+B-0178,T1,T0,upgrade_to_T0,ADM-0390;ADM-0359,,
+B-0183,T1,T0,upgrade_to_T0,ADM-0395;ADM-0353,"Bookmark folders. ADM 14.0.38: bookmark Folder / New folder and the setting ""Folders with bookmarks at top""; custom sort and item-width settings (1DM) were not seen in ADM.",تنظيم المفضلة في مجلدات. في ADM 14.0.38: مجلد / مجلد جديد للمفضلة مع إعداد «المجلدات في الأعلى»؛ أما الترتيب المخصّص وإعداد عرض العنصر (1DM) فلم يظهرا في ADM.
+B-0191,T1,T0,upgrade_to_T0,ADM-0394,,
+B-0194,T1,T0,upgrade_to_T0,ADM-0116;ADM-0440;ADM-0441,,
+B-0198,T1,T0,upgrade_to_T0,ADM-0386,,
+B-0205,T1,T0,upgrade_to_T0,ADM-0384,,
+B-0208,T1,T0,upgrade_to_T0,ADM-0385,,
+B-0223,T1,T0,upgrade_to_T0,ADM-0360;ADM-0549,"Ad blocker. ADM 14.0.38: hosts-file blocker only (""Block Ads"", bundled alive_hosts.txt, user-editable host sources); no network-rule or cosmetic filters seen. 1DM hosts + network + cosmetic; Turbo ""content block manager"" blocks images, ads and scripts.",حاجب إعلانات. في ADM 14.0.38 الحجب بقوائم hosts فقط (قائمة مضمّنة ومصادر قابلة للتعديل) دون قواعد شبكة أو فلاتر تجميلية؛ في 1DM قوائم hosts وقواعد شبكة وفلاتر تجميلية.
+B-0224,T1,T0,upgrade_to_T0,ADM-0361;ADM-0362,,
+B-0244,T1,T0,upgrade_to_T0,ADM-0176,,
+B-0252,T1,T0,upgrade_to_T0,ADM-0354,,
+B-0255,T1,T0,upgrade_to_T0,ADM-0349;ADM-0350,,
+B-0257,T1,T0,upgrade_to_T0,ADM-0355;ADM-0548,,
+B-0261,T1,T0,upgrade_to_T0,ADM-0370,,
+B-0496,T1,T0,upgrade_to_T0,ADM-0108,,
+B-0497,T1,T0,upgrade_to_T0,ADM-0108,,
+B-0498,T1,T0,upgrade_to_T0,ADM-0108,,
+B-0501,T1,T0,upgrade_to_T0,ADM-0108;ADM-0471,,
+B-0502,T1,T0,upgrade_to_T0,ADM-0489;ADM-0470,,
+B-0593,T1,T0,upgrade_to_T0,ADM-0297;ADM-0298,,
+B-0595,T2,T0,upgrade_to_T0,ADM-0302,,
+B-0596,T1,T0,upgrade_to_T0,ADM-0297;ADM-0298,,
+B-0614,T1,T0,upgrade_to_T0,ADM-0274,,
+B-0621,T1,T0,upgrade_to_T0,ADM-0283,,
+B-0625,T1,T0,upgrade_to_T0,ADM-0105,,
+B-0627,T1,T0,upgrade_to_T0,ADM-0190,,
+B-0653,T2,T0,upgrade_to_T0,ADM-0107,,
+B-0654,T2,T0,upgrade_to_T0,ADM-0107;ADM-0267,,
+B-0681,T2,T0,upgrade_to_T0,ADM-0215;ADM-0217,,
+B-0683,T1,T0,upgrade_to_T0,ADM-0516;ADM-0527,,
+C-0015,T1,T0,upgrade_to_T0,ADM-0334,,
+C-0148,T1,T0,upgrade_to_T0,ADM-0247,,
+C-0184,T2,T0,upgrade_to_T0,ADM-0107,,
+C-0338,T1,T0,upgrade_to_T0,ADM-0176,,
+C-0357,T1,T0,upgrade_to_T0,ADM-0404;ADM-0405,,
+A-0017,T0,T1,remove_ADM_claim,ADM-0196;ADM-0197,"""Turbo mode"": Turbo DM toggle unlocks the maximum thread count (likely). Not present in ADM 14.0.38, whose only algorithm options are Multi-Threading Classic / Smart and the Smart download toggle.",وضع Turbo يفتح أقصى عدد من الاتصالات (Turbo DM). غير موجود في ADM 14.0.38؛ خيارات ADM هي Multi-Threading بنمط Classic أو Smart ومفتاح Smart download فقط.
+A-0113,T0,T1,remove_ADM_claim,ADM-0192;ADM-0062,"Speed presets / traffic modes: FDM three traffic modes that cap speed and adjust simultaneous downloads. ADM 14.0.38 has no named presets, only a speed slider whose top step is MAX.",أوضاع سرعة جاهزة (Fast/Moderate/Slow في FDM). لا توجد أوضاع مسمّاة في ADM 14.0.38، بل شريط سرعة أعلى درجاته MAX.
+A-0547,T0,T2,remove_ADM_claim,ADM-0098;ADM-0035,Per-download priority: JDownloader priorities HIGHEST…LOWEST per link/package; SABnzbd per-job priority. The ADM 14.0.38 Editor has no priority field; ADM orders the queue by position (Up / Down / To top / To bottom).,أولوية لكل تحميل (JDownloader و SABnzbd). لا يوجد حقل أولوية في محرّر ADM 14.0.38؛ الترتيب في ADM يتم بموضع العنصر في القائمة (أعلى / أسفل / إلى الأعلى / إلى الأسفل).
+B-0074,T0,T2,remove_ADM_claim,ADM-0098;ADM-0035,Priority per download; JDownloader has HIGHEST to LOWEST per link/package. The ADM 14.0.38 Editor has no priority field; ADM orders the queue by position.,أولوية لكل تنزيل (JDownloader). لا يوجد حقل أولوية في محرّر ADM 14.0.38؛ الترتيب يتم بموضع العنصر في القائمة.
+B-0587,T0,T1,remove_ADM_claim,ADM-0515,Install APK after download: YTDLnis offers install with installer choice. ADM 14.0.38 does not declare REQUEST_INSTALL_PACKAGES; it only opens the file through the system chooser.,تثبيت APK بعد التنزيل (YTDLnis مع اختيار المثبّت). لا يعلن ADM 14.0.38 صلاحية REQUEST_INSTALL_PACKAGES ويكتفي بفتح الملف عبر منتقي النظام.
+C-0440,T0,T0,correct_description,ADM-0520;ADM-0519,"Extra scheme handlers. ADM 14.0.38 registers magnet: (plus file/content for .torrent) and no ftp:// or sftp:// filter; ftp is handled by Navi, ftp and sftp by Aria2App; magnet also by Gopeed and Aria2App. Only the magnet part is ADM parity.",معالجة مخططات إضافية: ADM 14.0.38 يسجّل magnet فقط (مع file و content لملفات torrent) ولا يسجّل ftp أو sftp؛ ftp في Navi و ftp/sftp في Aria2App. جزء magnet وحده مطابق لـ ADM.
+C-0484,T0,T0,correct_description,ADM-0417;ADM-0416,"Remove-ads purchase. ADM ""Disable Ads"" opens a purchase dialog with five options (ids monthly, annual, lifetime, cheap, expensive), so it is not a single one-time unlock; lifetime is one of the choices. Reported prices about USD 1.99 (2023), about USD 4, Rs 130 in India.",شراء إزالة الإعلانات: زر Disable Ads في ADM يفتح نافذة شراء بخمسة خيارات (شهري، سنوي، دائم، وخياران آخران)، فهو ليس شراءً واحداً لمرة واحدة فقط؛ الخيار الدائم أحدها.
+C-0499,T0,T0,correct_description,ADM-0417,Price benchmarks. ADM ad removal about USD 1.99 to 4 (reported for the lifetime option; the 14.0.38 dialog also has monthly and annual options whose prices are unknown); 1DM+ 3.99 one-time; IDM lifetime 24.95; Folx PRO from 19.95; typical Android Pro unlock about USD 2 to 5.,أسعار مرجعية: إزالة الإعلانات في ADM نحو 1.99 إلى 4 دولارات للخيار الدائم (وتوجد في 14.0.38 خيارات شهرية وسنوية غير معروفة السعر)؛ 1DM+ ‏3.99 لمرة واحدة؛ IDM الدائم 24.95؛ Folx PRO من 19.95.
+B-0029,T0,T0,correct_description,ADM-0269,"Background service offers a download whenever a URL is copied. ADM 14.0.38 still has the Automation setting ""Auto-interception links from clipboard"" (the 8.5 changelog said it was removed for Android 10+; whether it works there is unverified).",خدمة تراقب الحافظة clipboard وتعرض تنزيل أي رابط يُنسخ. ما زال في ADM 14.0.38 إعداد «الالتقاط التلقائي للروابط من الحافظة» ضمن Automation، وعمله على Android 10 وما بعده غير مؤكد.
+B-0592,T0,T0,correct_description,ADM-0300;ADM-0497,"Scheduler option ""Turn on/off Wi-Fi after starting/stopping"" is still present in ADM 14.0.38 (CHANGE_WIFI_STATE declared), alongside a mobile-internet variant; the 8.5 changelog said it was removed for Android 10+, where apps cannot toggle Wi-Fi.",خيار المجدول «تشغيل/إطفاء Wi-Fi عند البدء/الإيقاف» ما زال موجوداً في ADM 14.0.38 مع خيار مماثل لبيانات الجوال؛ فعاليته على Android 10 وما بعده غير مضمونة.
+B-0641,T0,T0,correct_description,ADM-0268;ADM-0107,"ADM 14.0.38 still lists ""turn off Wi-Fi"" and ""turn off mobile internet"" among the After-finishing actions (global and per download); effect depends on the Android version (blocked for apps since Android 10). 1DM automation (11.4).",ما زال ADM 14.0.38 يعرض «إطفاء Wi-Fi» و«إطفاء بيانات الجوال» ضمن إجراءات ما بعد الانتهاء (عامة ولكل تنزيل)؛ الأثر يعتمد على إصدار Android. موجود أيضاً في أتمتة 1DM.
+A-0232,T0,T0,correct_description,ADM-0300;ADM-0268;ADM-0299,"ADM 14.0.38 still has scheduler options to turn Wi-Fi and mobile internet on/off and After-finishing actions to turn them off (CHANGE_WIFI_STATE / CHANGE_NETWORK_STATE declared); effect depends on the Android version. 1DM automation ""Wi-Fi off after downloads"".",ما زال ADM 14.0.38 يحتوي خيارات المجدول لتشغيل وإطفاء Wi-Fi وبيانات الجوال وإجراءات إطفائهما بعد انتهاء التحميل؛ الأثر يعتمد على إصدار Android.
+B-0186,T0,T0,correct_description,ADM-0397,"ADM 14.0.38: ""Import list / Export list"" inside the browser (bookmarks or hosts list; format unverified), not under Settings > Data, which only handles the download list and settings; 1DM HTML import/export.",استيراد المفضلة وتصديرها: في ADM 14.0.38 عبر «استيراد قائمة / تصدير قائمة» داخل المتصفح وليس من الإعدادات > Data (الصيغة غير مؤكدة)؛ في 1DM بصيغة HTML.
+B-0120,T0,T0,correct_description,ADM-0074,"""Export downloads in txt file"": in ADM 14.0.38 under the options drawer > Tools (it was under Settings > Data in 6.2.4); 1DM export links.",تصدير روابط التنزيلات إلى ملف txt: في ADM 14.0.38 من درج الخيارات > Tools (وكان ضمن الإعدادات > Data في 6.2.4).
+A-0129,T0,T0,correct_description,ADM-0280;ADM-0281,"ADM Automation ""Auto-stop downloads if file size is big for mobile internet"" with a size threshold (the 6.3.5 ""auto-cancel large size"" option): the download is stopped, not removed, and can auto-start after connecting to Wi-Fi.",إيقاف تلقائي للتحميلات التي يتجاوز حجمها حداً معيناً على بيانات الجوال في ADM (لا تُلغى، ويمكن استئنافها تلقائياً عند الاتصال بـ Wi-Fi).
+B-0619,T0,T0,correct_description,ADM-0280;ADM-0281,"Automation option ""Auto-stop downloads if file size is big for mobile internet"" with a size threshold (named ""Auto-cancel downloads large size"" in 6.3.5); stopped items can auto-start after connecting to Wi-Fi.",إيقاف التنزيلات كبيرة الحجم تلقائياً على بيانات الجوال مع حد للحجم، مع إمكانية استئنافها تلقائياً عند الاتصال بـ Wi-Fi.
+C-0209,T0,T0,correct_description,ADM-0321;ADM-0324,"Pure black theme (Navi, AB DM, YTDLnis and others). ADM 12.3 changelog mentioned it, but the 14.0.38 Theme setting offers only light / dark; black is reachable only by setting the background colours under Individual settings.",سمة سوداء تماماً لشاشات AMOLED. في ADM 14.0.38 خيار السمة فاتح / داكن فقط، والأسود يُحصَّل بضبط ألوان الخلفية يدوياً من Individual settings.
+C-0369,T0,T0,correct_description,ADM-0515;ADM-0494,"ADM 14.0.38 declares INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE, CHANGE_NETWORK_STATE, SCHEDULE_EXACT_ALARM, WRITE/READ_EXTERNAL_STORAGE, RECEIVE_BOOT_COMPLETED, SYSTEM_ALERT_WINDOW, WAKE_LOCK, VIBRATE, FOREGROUND_SERVICE (+DATA_SYNC), POST_NOTIFICATIONS, plus six permissions merged from ad SDKs (AD_ID and others). It does not declare REQUEST_INSTALL_PACKAGES, MANAGE_EXTERNAL_STORAGE or REQUEST_IGNORE_BATTERY_OPTIMIZATIONS.",الصلاحيات المطلوبة في ADM 14.0.38: الإنترنت وحالة الشبكة و Wi-Fi، التخزين، الإشعارات، الـ overlay، المنبّهات الدقيقة، التشغيل عند الإقلاع، wake lock، الاهتزاز والخدمة الأمامية، مع ست صلاحيات من حزم الإعلانات. لا توجد صلاحية تثبيت التطبيقات ولا الوصول لكل الملفات.
+A-0375,T0,T0,correct_description,ADM-0103;ADM-0209;ADM-0179,"ADM sets upload speed in three places: Settings > Torrent (global, default = MAX), the Editor advanced row per torrent, and the torrent profile in Site manager; step table not readable. aria2 --max-upload-limit per torrent.",ضبط سرعة الرفع أثناء الـ seeding: في ADM من الإعدادات > Torrent (عام)، ومن المحرّر لكل torrent، ومن ملف torrent في Site manager.
+A-0064,T0,T0,correct_description,ADM-0194;ADM-0195,"ADM retries after errors with two settings per connection profile: ""Maximum number of errors"" (default 128, then ""too many errors"") and ""Pause after error"" in seconds (default 16); Turbo DM automatic retry.",إعادة المحاولة تلقائياً بعد الأخطاء: في ADM إعدادان لكل ملف اتصال هما «أقصى عدد للأخطاء» (الافتراضي 128) و«التوقف بعد الخطأ» بالثواني (الافتراضي 16).
+A-0093,T0,T0,correct_description,ADM-0108;ADM-0489,"ADM ""Checksum"" option in the Editor (6.3.5) with MD5, SHA-1 and SHA-256, a Check button and a ""checksum does not match"" message.",خيار Checksum في محرّر ADM بخوارزميات MD5 و SHA-1 و SHA-256 مع زر Check ورسالة عند عدم التطابق.
+B-0495,T0,T0,correct_description,ADM-0108;ADM-0489,"Added in ADM 6.3.5; in 14.0.38 the algorithms are MD5, SHA-1 and SHA-256, with a Check button.",خيار Checksum في المحرّر (منذ ADM 6.3.5) بخوارزميات MD5 و SHA-1 و SHA-256 مع زر Check.

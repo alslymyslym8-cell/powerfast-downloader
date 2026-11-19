@@ -1,0 +1,9 @@
+conns=992 reqs=1091
+inj_416=12
+inj_429=21
+inj_503=31
+inj_badcr=9
+inj_drop=411
+inj_ignorerange=8
+inj_stall=1
+inj_wrongcl=9

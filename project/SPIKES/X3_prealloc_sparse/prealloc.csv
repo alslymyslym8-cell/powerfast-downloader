@@ -1,0 +1,16 @@
+test,method,size,writers,secs,write_secs,MBps,allocated_bytes,extents,drop_caches
+alloc_4GiB+,sparse_truncate,4294979641,,0.001,,,0,0,True
+alloc_4GiB+,posix_fallocate,4294979641,,0.009,,,4294987776,35,True
+alloc_4GiB+,zero_fill,4294979641,,6.195,,,4294987776,35,True
+pwrite_2GiB_rep1,sparse_truncate,2147483648,1,1.926,1.376,1115.0,2147487744,18,True
+pwrite_2GiB_rep2,sparse_truncate,2147483648,1,1.717,1.068,1250.4,2147487744,18,True
+pwrite_2GiB_rep1,sparse_truncate,2147483648,8,1.903,1.387,1128.5,2147487744,35,True
+pwrite_2GiB_rep2,sparse_truncate,2147483648,8,2.946,2.171,728.9,2147487744,30,True
+pwrite_2GiB_rep1,sparse_truncate,2147483648,32,2.601,1.829,825.5,2147487744,65,True
+pwrite_2GiB_rep2,sparse_truncate,2147483648,32,2.275,1.459,943.9,2147487744,49,True
+pwrite_2GiB_rep1,posix_fallocate,2147483648,1,1.831,0.517,1172.5,2147487744,18,True
+pwrite_2GiB_rep2,posix_fallocate,2147483648,1,1.415,0.556,1518.1,2147487744,18,True
+pwrite_2GiB_rep1,posix_fallocate,2147483648,8,2.372,0.481,905.4,2147487744,18,True
+pwrite_2GiB_rep2,posix_fallocate,2147483648,8,1.686,0.542,1274.0,2147487744,18,True
+pwrite_2GiB_rep1,posix_fallocate,2147483648,32,2.533,0.520,847.8,2147487744,18,True
+pwrite_2GiB_rep2,posix_fallocate,2147483648,32,2.663,0.606,806.5,2147487744,18,True

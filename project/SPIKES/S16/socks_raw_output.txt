@@ -1,0 +1,8 @@
+# Measured on server workspace (Linux VM, 2 vCPU Xeon 2.1 GHz, OpenJDK 21.0.13), NOT an Android phone. 2026-11-18.
+# java SocksTest http://127.0.0.1:18110/f/socks1/67108864 11080 spike s3cret 67108864 4
+baseline socks stats: conns=0 authOk=0 authFail=0 bytes=0
+T1 HttpClient+SOCKS selector: status=206 bytes=1024 | socks after: conns=0 authOk=0 authFail=0 bytes=0
+T2 wrong password: refused as expected: SocketException: SOCKS : authentication failed | conns=1 authOk=0 authFail=1 bytes=0
+T3 HttpURLConnection+SOCKS5 userpass, 4 parallel ranges: codes=[206, 206, 206, 206] secs=0.540 MBps=124.2 | conns=5 authOk=4 authFail=1 bytes=67109877
+# Verify socks_out.bin against generator v1-67108864:
+MATCH expected=e8bed7ffedbe03a2e0ea0d2d33ef5a1eada0861b7aac0717cfd97aa16308950c actual=e8bed7ffedbe03a2e0ea0d2d33ef5a1eada0861b7aac0717cfd97aa16308950c size=67108864 fileLen=67108864 firstDiff=-1

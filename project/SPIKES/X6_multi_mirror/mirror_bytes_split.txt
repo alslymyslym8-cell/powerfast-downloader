@@ -1,0 +1,4 @@
+# Measured on server workspace, not an Android phone. mirror0=A (1 MB/s/conn, listed first), mirror1=C (3 MB/s/conn, 50% 503 + 20%/MiB drops), mirror2=B (4 MB/s/conn). 64 MiB, dynamic, 6 conns. Rep 4 of each policy.
+policy=first RESULT etag="v1-67108864" size=67108864 secs=12.903 netBytes=67138431 segs=10 ckpt=9 split=9 mirror0_bytes=67138431 mirror1_bytes=0 mirror2_bytes=0
+policy=rr RESULT etag="v1-67108864" size=67108864 secs=6.567 netBytes=67147791 segs=10 body_ioerr=2 ckpt=6 http_503=1 split=9 mirror0_bytes=21435475 mirror1_bytes=13991700 mirror2_bytes=31720616
+policy=adaptive RESULT etag="v1-67108864" size=67108864 secs=6.268 netBytes=67127858 segs=11 body_ioerr=2 ckpt=6 http_503=1 mirror_demoted=1 split=10 mirror0_bytes=16710763 mirror1_bytes=5242569 mirror2_bytes=45174526

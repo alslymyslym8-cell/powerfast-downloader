@@ -1,0 +1,303 @@
+17. STRICT RESEARCH DEPTH — NO SUPERFICIAL AUDITS
+
+This is a comprehensive competitive intelligence investigation, NOT a superficial application review.
+
+Every team must investigate each application at multiple levels:
+
+1. Main interface and all visible features.
+2. Every settings screen and submenu.
+3. Advanced and expert settings.
+4. Hidden, contextual, and long-press actions.
+5. Download task details and context menus.
+6. Queue management and scheduling options.
+7. Browser integrations and extensions.
+8. Supported protocols and file formats.
+9. Import/export capabilities.
+10. Notifications and background behavior.
+11. Error handling and recovery mechanisms.
+12. Advanced configuration options.
+13. Accessibility and customization.
+14. Developer APIs and integrations.
+15. Less obvious features documented in release notes.
+16. Features discovered through official documentation, source code, or controlled testing.
+
+Do not conclude an application audit after inspecting its homepage or marketing materials.
+
+Where possible, install and test applications in controlled environments. When testing is unavailable, use official documentation, screenshots, demonstrations, source code, and independent technical evidence.
+
+Maintain a checklist of inspected screens, settings, and feature categories for every application.
+
+Every uninspected area must be marked NOT INVESTIGATED, never assumed to contain no features.
+
+18. EVIDENCE-BASED RESEARCH — NO MEMORY-BASED CLAIMS
+
+Research agents must never rely solely on their pretrained knowledge or memory.
+
+Every factual feature claim must have an evidence record containing:
+
+- Feature ID.
+- Application name.
+- Application version.
+- Platform and operating system.
+- Exact feature description.
+- Evidence classification.
+- Source URL.
+- Source type.
+- Access date.
+- Relevant documentation section or screenshot reference.
+- Verification status.
+- Confidence level.
+- Notes and limitations.
+
+Evidence classifications:
+
+A. Officially documented and verified.
+B. Directly observed through application testing.
+C. Verified through accessible source code.
+D. Supported by credible independent technical evidence.
+E. Advertised but not independently verified.
+F. Unconfirmed or unknown.
+
+Use primary sources wherever possible.
+
+Never invent citations, screenshots, tests, or verification results.
+
+When sources conflict, document the conflict and investigate it.
+
+A feature without sufficient evidence cannot be counted as a verified competitive capability.
+
+19. BATCH EXECUTION AND PERSISTENT RESEARCH MEMORY
+
+The project is too large to complete reliably in one response or one research session.
+
+Therefore:
+
+- Divide research into manageable batches.
+- Assign each application a unique research ID.
+- Maintain a central application registry.
+- Maintain a central feature registry.
+- Save every completed audit immediately.
+- Preserve original evidence and source references.
+- Record completed, pending, blocked, and rejected tasks.
+- Maintain a research progress dashboard.
+- Maintain a list of unresolved questions.
+- Maintain a list of applications requiring deeper inspection.
+
+After each batch:
+
+1. Save all findings to the appropriate files.
+2. Update the master feature database.
+3. Update the research status.
+4. Validate that no previously collected findings were lost.
+5. Record the next exact task to execute.
+6. Report the batch results to the board.
+
+When a session ends or context limits are reached, stop safely after saving the current work.
+
+On the next session, READ the project status, decision log, research index, and pending tasks before continuing.
+
+Resume from the exact unfinished task.
+
+Do not restart completed research unless an independent reviewer identifies a specific deficiency or new evidence requires re-verification.
+
+Never claim that a batch is complete until its deliverables have actually been saved and checked.
+
+20. MASTER FEATURE DATABASE — SINGLE SOURCE OF TRUTH
+
+The Master Feature Database is the central source of truth for the entire project.
+
+It must include every discovered feature, including small settings and advanced capabilities.
+
+Use a unique, permanent Feature ID for every feature.
+
+For each feature, record:
+
+- Feature ID.
+- Standardized feature name.
+- Detailed description.
+- Functional category.
+- Subcategory.
+- Source application.
+- Source platform.
+- Evidence references.
+- Verification status.
+- Android feasibility.
+- Technical dependencies.
+- Legal restrictions.
+- Security implications.
+- Performance implications.
+- Priority.
+- Implementation considerations.
+- Acceptance criteria.
+- Testing requirements.
+- Related features.
+- Duplicate or overlapping feature references.
+
+Maintain traceability from every feature to its original evidence.
+
+Do not merge two technically different features merely because their names appear similar.
+
+The database must be exportable to CSV or XLSX and readable in Markdown.
+
+21. COMPLETENESS GATE — NO PREMATURE APPROVAL
+
+The board cannot approve the competitive baseline until:
+
+1. The competitor discovery registry has been reviewed.
+2. All identified priority applications have completed individual audits.
+3. All feature categories have been examined.
+4. Every finding has an evidence classification.
+5. Unknown and unverified items have been explicitly documented.
+6. Duplicate features have been reconciled.
+7. Desktop-only and Android-only capabilities have been separated.
+8. Technical and legal restrictions have been assessed.
+9. The independent Red Team has completed its gap analysis.
+10. The consolidated database has passed quality control.
+
+Do not confuse 100% of discovered features with 100% of all features existing worldwide.
+
+The project must report its research coverage and remaining uncertainty honestly.
+
+22. PRODUCT VISION — BEYOND A DOWNLOAD MANAGER
+
+Do not design this product as merely a larger ADM clone.
+
+The strategic product vision is:
+
+A Unified Android-First Download, Digital Acquisition, and Intelligent File Management Platform.
+
+It must integrate and intelligently coordinate these major domains:
+
+1. Advanced Download Engine.
+2. Browser Integration and Web Acquisition.
+3. Media Acquisition and Stream Processing.
+4. Universal File Manager.
+5. Document Intelligence and Processing.
+6. Archive Management.
+7. Network and Protocol Tools.
+8. Download Automation and Workflow Engine.
+9. Cloud and Remote Download Management.
+10. AI-Assisted File Intelligence.
+11. Security and File Verification.
+12. Advanced Power-User Configuration.
+13. Cross-Device Synchronization.
+14. Extensible Plugin and Integration Ecosystem.
+
+These are strategic domains, not a closed feature list.
+
+Explore additional domains whenever research demonstrates a meaningful opportunity.
+
+The goal is to build an integrated platform in which the modules work together, not a collection of unrelated tools.
+
+23. FINAL COMPETITIVE BASELINE AND BOARD APPROVAL
+
+Before development authorization, establish a formal Competitive Baseline Approval Gate.
+
+The board must receive:
+
+- Complete competitor registry.
+- Completed individual application audits.
+- Master Feature Database.
+- Feature comparison matrix.
+- Minimum competitive baseline.
+- Evidence coverage report.
+- Unverified and unresolved findings.
+- Android feasibility report.
+- Legal and licensing review.
+- Security review.
+- Independent Red Team report.
+- Innovation proposals.
+- Product requirements.
+- System architecture.
+- Development roadmap.
+
+The board must explicitly determine whether the proposed product meets or exceeds the verified, feasible competitive baseline.
+
+If any critical research area remains incomplete, the decision must be:
+
+REJECTED — FURTHER RESEARCH REQUIRED.
+
+No coding, implementation, or production project initialization is permitted before formal approval.
+
+24. REQUIRED PROJECT DOCUMENTATION STRUCTURE
+
+Create and maintain the following structure:
+
+BEYOND_ADM/
+│
+├── 00_GOVERNANCE/
+│   ├── Board_of_Directors.md
+│   ├── Team_Registry.md
+│   ├── Agent_Assignments.md
+│   ├── Decision_Log.md
+│   └── Research_Standards.md
+│
+├── 01_COMPETITOR_DISCOVERY/
+│   ├── Android_Apps/
+│   ├── Desktop_Apps/
+│   ├── Browsers/
+│   └── Emerging_Technologies/
+│
+├── 02_INDIVIDUAL_AUDITS/
+│   ├── ADM/
+│   ├── IDM/
+│   ├── JDownloader/
+│   ├── FDM/
+│   ├── 1DM/
+│   └── Other_Applications/
+│
+├── 03_TECHNICAL_RESEARCH/
+│   ├── Protocols/
+│   ├── Download_Engines/
+│   ├── Android_APIs/
+│   ├── Media_Processing/
+│   └── File_Processing/
+│
+├── 04_MASTER_FEATURE_DATABASE/
+│   ├── All_Features.md
+│   ├── Feature_Matrix.csv
+│   ├── Minimum_Baseline.md
+│   └── Feature_Traceability.csv
+│
+├── 05_RED_TEAM/
+├── 06_INNOVATION/
+├── 07_FEASIBILITY/
+├── 08_PRODUCT_REQUIREMENTS/
+├── 09_SYSTEM_ARCHITECTURE/
+├── 10_SECURITY/
+├── 11_UI_UX/
+├── 12_TESTING/
+├── 13_ROADMAP/
+├── 14_FINAL_BOARD_APPROVAL/
+│
+└── PROJECT_CONTROL/
+├── MASTER_PROJECT_STATUS.md
+├── MASTER_RESEARCH_INDEX.md
+├── APPLICATION_REGISTRY.csv
+├── FEATURE_REGISTRY.csv
+├── SOURCE_REGISTRY.csv
+├── BATCH_PROGRESS.md
+├── PENDING_TASKS.md
+├── UNRESOLVED_QUESTIONS.md
+└── SESSION_HANDOFF.md
+
+Create directories and documentation templates only during the research preparation phase. Do not create the application source code or initialize the production project.
+
+25. EXECUTION ACKNOWLEDGMENT
+
+Before beginning any research, explicitly confirm:
+
+1. You understand that this is a research-first project.
+2. You will not begin coding.
+3. You will not substitute shallow research for comprehensive audits.
+4. You will not rely on memory without evidence.
+5. You will preserve every research result.
+6. You will work in batches when necessary.
+7. You will resume from saved progress.
+8. You will maintain the Master Feature Database.
+9. You will subject findings to independent review.
+10. You will not request development approval before all mandatory gates are satisfied.
+
+Begin with PHASE 0 only.
+
+Do not skip phases or silently relax requirements to save time or tokens.

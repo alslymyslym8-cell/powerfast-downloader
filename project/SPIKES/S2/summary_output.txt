@@ -1,0 +1,12 @@
+s2_a: jobs=12 kills=291 match=12 mismatch=0 other=[] crashmodel_viol_jobs=0
+s2_b: jobs=12 kills=292 match=12 mismatch=0 other=[] crashmodel_viol_jobs=0
+s2_c: jobs=12 kills=281 match=12 mismatch=0 other=[] crashmodel_viol_jobs=0
+s2_d: jobs=11 kills=292 match=11 mismatch=0 other=[] crashmodel_viol_jobs=0
+s2_e_2gib: jobs=8 kills=150 match=8 mismatch=0 other=[] crashmodel_viol_jobs=0
+s2_neg_journal_ahead: jobs=3 kills=72 match=1 mismatch=2 other=[] crashmodel_viol_jobs=0
+s2_neg_journal_ahead2: jobs=4 kills=47 match=0 mismatch=4 other=[] crashmodel_viol_jobs=2
+s2_neg_no_ifrange2: jobs=2 kills=49 match=1 mismatch=1 other=[] crashmodel_viol_jobs=0
+kills by size: {'128MiB': 273, '16MiB': 364, '512MiB': 218, '2GiB': 220, '1MiB': 231}
+kills by mode: {'single': 300, 'fixed': 238, 'dynamic': 768}
+final-run events (summed): {'body_ioerr': 248, 'ckpt': 416, 'content_length_mismatch': 7, 'resumed': 55, 'split': 181, 'http_503': 21, 'watchdog_stall_abort': 6, 'http_416': 4, 'http_429': 9, 'content_range_mismatch': 2, 'crashmodel_points_ok': 199, 'range_ignored_200': 1}
+re-download per kill, in seconds of transfer at the job's rate: median=0.80 p90=1.80

@@ -1,0 +1,6 @@
+app_id,old_baseline_ids,new_decision,new_baseline_ids,verdict,reason
+FLD-0071,A-0398,NEW,,TOO BROAD,A-0398 TOO BROAD: A-0398 only names clients that have RSS auto-download; a regex match filter for feed items is not described anywhere in master
+FLD-0074,A-0398,NEW,,TOO BROAD,A-0398 TOO BROAD: A-0398 only names clients that have RSS auto-download; the feed refresh interval setting (5-2880 min) is not described
+TTL-0052,C-0193,MATCH,C-0141,WRONG,C-0193 WRONG: C-0193 is a multi-choice of six statistics; tTorrent item is an expanded-layout on/off switch (replace with C-0141)
+TTL-0056,A-0487,NEW,,TOO BROAD,A-0487 TOO BROAD: A-0487 covers serving a web UI; UPnP mapping of the web-UI port is not described there
+TTL-0062,A-0398,NEW,,TOO BROAD,A-0398 TOO BROAD: A-0398 only names clients that have RSS auto-download; the refresh interval choice is not described

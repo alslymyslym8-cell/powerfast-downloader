@@ -1,0 +1,54 @@
+our_category,our_subcategory,target_domain,rule,rows
+A1 Download engine,*,ENG,engine,165
+A2 Protocols and sources,*,PRO,protocols,77
+A3 Network,*,NET,network,102
+A4 Torrent/P2P,*,PRO,torrent and P2P are protocol work,175
+"A5 Cloud, hosters, debrid, remote control and sync",Cross-device,SYN,cross-device sync,9
+"A5 Cloud, hosters, debrid, remote control and sync",Reconnect,NET,router reconnect is network work,4
+"A5 Cloud, hosters, debrid, remote control and sync",*,CLD,"cloud, hosters, debrid, remote control",84
+A6 Queues and concurrency,*,ENG,queues are engine work,53
+B1 Link capture and adding downloads,*,BRW,link capture and browser integration,186
+B2 Built-in browser,*,BRW,built-in browser,421
+B3 Media and stream download,*,MED,media and streams,200
+B4 Site and content capture,Comics and e-books,DOC,documents and e-books,4
+B4 Site and content capture,Galleries and social,MED,media galleries,6
+B4 Site and content capture,Podcasts,MED,media,1
+B4 Site and content capture,*,BRW,site capture is browser-side work,80
+B5 Post-download processing,Archive extraction,ARC,archive work,15
+B5 Post-download processing,File joining,ARC,split-archive joining,1
+B5 Post-download processing,Virus scan,MSC,malware scanning: security research DEFERRED,2
+B5 Post-download processing,Install,AOS,package install is platform integration,3
+B5 Post-download processing,Conversion,MED,media conversion,9
+B5 Post-download processing,Converter dialogs,MED,media conversion,2
+B5 Post-download processing,Player and viewer,MED,media playback,17
+B5 Post-download processing,Casting,MED,media casting,2
+B5 Post-download processing,Video+audio,MED,media,2
+B5 Post-download processing,ffmpeg,MED,media,1
+B5 Post-download processing,Media Library,MED,media,1
+B5 Post-download processing,Browser media,MED,media,1
+B5 Post-download processing,Tagging and library,MED,media tagging,6
+B5 Post-download processing,Thumbnails > Advanced,MED,media thumbnails,1
+B5 Post-download processing,*,FIL,post-processing that is file work,34
+B6 Scheduling and automation,Extensions and plugins,PLG,plugins,11
+B6 Scheduling and automation,*,AUT,scheduling and automation,81
+B7 Hoster/account and captcha features,Reconnect,NET,router reconnect,2
+B7 Hoster/account and captcha features,*,CLD,"hosters, debrid and accounts",25
+C1 Main interface and download list,*,UIX,interface,233
+"C2 Notifications, widgets, tiles, overlays and dialogs",*,UIX,notifications and surfaces,93
+C3 Appearance and personalisation,*,UIX,appearance,94
+C4 File management and storage,*,FIL,files and storage,95
+C5 Settings and profiles,*,CFG,"settings, profiles, backup",82
+C6 Security and privacy,Virus scanning,MSC,malware scanning: security research DEFERRED (§25),5
+C6 Security and privacy,*,SEC/CFG,SEC only when the row matches one of the six §24 essential considerations; otherwise CFG with scope DEFERRED: security where the feature belongs to dedicated security research,62
+"C7 Statistics, logs and diagnostics",Analytics,MSC,telemetry/analytics,1
+"C7 Statistics, logs and diagnostics",*,UIX,"statistics, logs and error display",120
+C8 Platform integration and accessibility,*,AOS,platform integration and accessibility,70
+C9 Monetisation and distribution,Distribution,MSC,distribution channels (in scope per §12; not payment),10
+C9 Monetisation and distribution,Rating,MSC,store rating prompt (not payment),1
+C9 Monetisation and distribution,*,MSC,monetisation: scope OUT OF CURRENT SCOPE: payment (§25),35
+NEW: Content detection and file identification,*,FIL,content detection,22
+"NEW: Research, education and open-data sources",*,CLD,remote open-data sources,17
+NEW: Transfer modes and resumable upload,*,ENG,transfer modes,9
+NEW: Enterprise and managed-device transfer,High-speed transfer protocols,PRO,protocols,2
+NEW: Enterprise and managed-device transfer,Managed devices,MSC,managed-device policy,2
+NEW: Enterprise and managed-device transfer,*,ENG,managed transfer services,2

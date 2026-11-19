@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فكّ ضغط الأرشيف</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B5F86}a:hover{color:#084766}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; min-height: 1762px; box-sizing: border-box; background: #F5F6F8; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #15202B; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; padding: 16px 12px 14px 12px; border-bottom: 1px solid #E3E6EA; display: flex; align-items: center; gap: 8px">
+<a href="Main.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15202B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h1 style="margin: 0; font-size: 20px; font-weight: 700">فكّ ضغط الأرشيف</h1>
+<span style="font-size: 12px; color: #4A5560">استخراج الملفات بعد التنزيل</span>
+</div>
+</header>
+<main style="padding: 12px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #E3E6EA; padding: 14px; display: flex; flex-direction: column; gap: 10px"><label for="pw" style="font-size: 13px; color: #4A5560">كلمة مرور الأرشيف (إن وُجدت)</label><input id="pw" type="password" style="height: 44px; border: 1px solid #B9C3CC; border-radius: 10px; padding: 0 12px; font: inherit"><div role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="الاستخراج ٦٤٪" style="height: 8px; background: #E3E6EA; border-radius: 4px; display: flex"><div style="width: 64%; background: #0B5F86; border-radius: 4px"></div></div><div style="display: flex; gap: 8px; flex-wrap: wrap"><button style="height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #0B5F86; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">استخراج</button><button style="height: 44px; padding: 0 16px; border: 1px solid #B9C3CC; border-radius: 12px; background: #FFFFFF; color: #15202B; font: inherit; font-size: 14px; font-weight: 600">إلغاء</button></div></section>
+<section style="background: #FFFFFF; border-radius: 16px; border: 1px solid #E3E6EA; overflow: hidden">
+<h2 style="margin: 0; padding: 12px 14px; font-size: 13px; font-weight: 700; color: #4A5560; background: #F8F9FA; border-bottom: 1px solid #EEF0F3">كل عناصر هذه الشاشة</h2>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">فك ضغط الأرشيف تلقائياً بعد اكتمال التنزيل</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Auto-extract after download</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0508</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">صيغ الاستخراج المدعومة: zip و tar و 7z و gzip و bzip2 و xz وغيرها</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Supported archive formats</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0509</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">استخراج أرشيفات RAR و RAR5</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">RAR / RAR5 extraction</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0510</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">اكتشاف الأرشيفات متعددة الأجزاء وانتظار اكتمال كل الأجزاء قبل الاستخراج</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Multi-part archives</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0511</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">إدخال كلمة مرور للأرشيف المحمي</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Archive password</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0512</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">قائمة كلمات مرور محفوظة تُجرَّب تلقائياً مع سؤال المستخدم عن المجهول</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Password list with auto-try</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0513</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">حذف ملفات الأرشيف بعد الاستخراج (لا/سلة/حذف) مع إزالة الروابط من القائمة</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Delete archives after extraction</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0514</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #B9C3CC; border-radius: 10px; background: #FFFFFF; color: #0B5F86; font: inherit; font-size: 13px; font-weight: 600; flex-shrink: 0">تنفيذ</button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">مسار استخراج مخصّص ونمط مجلد فرعي (%PACKAGENAME%) يُستخدم فقط إذا احتوى الجذر…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Custom extraction path and sub-folder pattern</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0515</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">استخراج الأرشيفات المتداخلة مع قائمة سوداء للمحتوى التنفيذي</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Deep extraction</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0516</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">قائمة regex للملفات التي لا تُستخرج</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Do-not-extract file blacklist</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0517</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">سياسة التعامل مع الملفات الموجودة وأولوية CPU للاستخراج مع استعادة التواريخ…</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Extraction overwrite policy and CPU priority</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0518</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #B9C3CC; border-radius: 10px; background: #FFFFFF; color: #0B5F86; font: inherit; font-size: 13px; font-weight: 600; flex-shrink: 0">تنفيذ</button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">طابور استخراج مع عرض التقدم ودعم أسماء GBK</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Extraction queue and progress</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0519</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #B9C3CC; border-radius: 10px; background: #FFFFFF; color: #0B5F86; font: inherit; font-size: 13px; font-weight: 600; flex-shrink: 0">تنفيذ</button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">معاينة واستخراج ZIP أثناء التنزيل</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">ZIP preview and extract during download</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0520</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5560" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"/></svg>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">إنشاء أرشيفات 7z/Zip/Tar/GZip/BZip2</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Archive creation</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0521</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">تخطي ملفات</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4"><bdi dir="ltr">Skip recovery volumes</bdi></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">B-0523</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R3</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+<div style="min-height: 64px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-weight: 600; line-height: 1.45">طبيب الأرشيفات متعددة الأجزاء</span>
+<span style="font-size: 12px; color: #4A5560; line-height: 1.4">قبل فك أرشيف متعدد الأجزاء يتأكد التطبيق من اكتمال المجموعة</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 11px; color: #5F6B76; background: #F1F3F5; border: 1px solid #DDE2E7; border-radius: 6px; padding: 1px 6px"><bdi dir="ltr">N-044</bdi></span><span style="font-size: 11px; color: #4A5560; background: #EEF1F4; border-radius: 6px; padding: 2px 6px">الإصدار R5+</span></span>
+</div>
+<button aria-pressed="false" aria-label="تشغيل أو إيقاف" style="width: 48px; height: 28px; border: 0; border-radius: 999px; background: #C9D1D8; padding: 3px; display: flex; justify-content: flex-start; flex-shrink: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1762}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "spike": "S1",
+  "writtenAt": "2026-11-19T06:38:24.442+0300",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "samsung",
+    "skin": "One UI",
+    "brand": "samsung",
+    "model": "SM-T970",
+    "device": "gts7xlwifi",
+    "sdkInt": 33,
+    "release": "13",
+    "securityPatch": "2024-08-01",
+    "buildDisplay": "TP1A.220624.014.T970XXS7DXH1",
+    "fingerprint": "samsung\/gts7xlwifixx\/gts7xlwifi:13\/TP1A.220624.014\/T970XXS7DXH1:user\/release-keys",
+    "supportedAbis": "arm64-v8a,armeabi-v7a,armeabi",
+    "elapsedSinceBootMs": 91304047
+  },
+  "summary": {
+    "sizeMiB": "2048",
+    "medium": "internal",
+    "chunkBytes": "65536",
+    "note": "The criterion compares the same medium: use the run whose SAF folder is on internal storage for the verdict; SD\/OTG runs are recorded for the behaviour matrix."
+  },
+  "rows": [
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "2.830",
+      "MBps": "758.9"
+    },
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "3.099",
+      "MBps": "692.9"
+    },
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "3.285",
+      "MBps": "653.6"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "2.865",
+      "MBps": "749.6"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "47.662",
+      "MBps": "45.1"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "82.481",
+      "MBps": "26.0"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "34.990",
+      "MBps": "61.4"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "94.173",
+      "MBps": "22.8"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "74.048",
+      "MBps": "29.0"
+    }
+  ],
+  "eventLogs": {}
+}

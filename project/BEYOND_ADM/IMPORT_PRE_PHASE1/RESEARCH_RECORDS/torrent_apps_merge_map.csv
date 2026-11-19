@@ -1,0 +1,275 @@
+app_id,decision,baseline_ids,target_category,reason
+FLD-0001,MATCH,C-0316,C5 Settings and profiles,Same idea: settings grouped into named sections
+FLD-0002,MATCH,C-0247,C4 File management and storage,Default download folder
+FLD-0003,MATCH,A-0357,A4 Torrent/P2P,Move on completion
+FLD-0004,MATCH,A-0357,A4 Torrent/P2P,Move-on-completion target folder
+FLD-0005,MATCH,A-0365,A4 Torrent/P2P,.torrent file archiving
+FLD-0006,MATCH,A-0365,A4 Torrent/P2P,.torrent archive folder
+FLD-0007,MATCH,A-0363,A4 Torrent/P2P,Watched folder
+FLD-0008,MATCH,A-0363,A4 Torrent/P2P,Watched-folder path
+FLD-0009,MATCH,C-0269,C4 File management and storage,Same warning that an app folder on SD/app storage is deleted on uninstall
+FLD-0010,MATCH,A-0359,A4 Torrent/P2P,SAF / SD-card storage for torrents
+FLD-0011,MATCH,C-0278,C4 File management and storage,Free-space check before start
+FLD-0012,MATCH,C-0248,C4 File management and storage,Folder picker with new-folder
+FLD-0013,NEW,,C4 File management and storage,No baseline row for showing hidden folders in the picker
+FLD-0014,MATCH,A-0374,A4 Torrent/P2P,Global download limit
+FLD-0015,MATCH,A-0374,A4 Torrent/P2P,Global upload limit
+FLD-0016,MATCH,C-0367,C5 Settings and profiles,In-settings warning
+FLD-0017,MATCH,A-0338,A4 Torrent/P2P,Connection limit
+FLD-0018,MATCH,A-0370,A4 Torrent/P2P,Torrent queueing limit
+FLD-0019,MATCH,A-0370,A4 Torrent/P2P,Torrent queueing limit
+FLD-0020,MATCH,A-0370,A4 Torrent/P2P,Torrent queueing limit
+FLD-0021,MATCH,A-0545,A6 Queues and concurrency,Queue position on add
+FLD-0022,MATCH,A-0316,A4 Torrent/P2P,Default tracker list
+FLD-0023,MATCH,A-0347,A4 Torrent/P2P,Sequential download
+FLD-0024,MATCH,A-0348,A4 Torrent/P2P,First and last piece priority
+FLD-0025,MATCH,C-0208,C3 Appearance and personalisation,Theme follows system power-saver dark mode
+FLD-0026,MATCH,R-0109,C8 Platform integration and accessibility,Finished files published to the system Downloads collection
+FLD-0027,NEW,,C3 Appearance and personalisation,Baseline has a piece map (C-0114) but no style choice
+FLD-0028,MATCH,C-0149,"C2 Notifications, widgets, tiles, overlays and dialogs",Finish notification toggle
+FLD-0029,MATCH,C-0161,"C2 Notifications, widgets, tiles, overlays and dialogs",Completion sound
+FLD-0030,MATCH,C-0142,"C2 Notifications, widgets, tiles, overlays and dialogs",Notification channels
+FLD-0031,MATCH,C-0169,"C2 Notifications, widgets, tiles, overlays and dialogs",LED indicator and colour
+FLD-0032,MATCH,A-0329,A4 Torrent/P2P,Listening port control
+FLD-0033,MATCH,A-0329,A4 Torrent/P2P,Listening port control
+FLD-0034,MATCH,A-0329,A4 Torrent/P2P,Port reachability test listed under listening port control
+FLD-0035,MATCH,A-0306,A4 Torrent/P2P,Mainline DHT
+FLD-0036,MATCH,A-0310,A4 Torrent/P2P,Local Peer Discovery
+FLD-0037,MATCH,A-0328,A4 Torrent/P2P,UPnP port mapping
+FLD-0038,MATCH,A-0328,A4 Torrent/P2P,NAT-PMP port mapping
+FLD-0039,MATCH,A-0309,A4 Torrent/P2P,PEX toggle
+FLD-0040,MATCH,A-0318,A4 Torrent/P2P,Always contact all trackers
+FLD-0041,MATCH,A-0326,A4 Torrent/P2P,uTP
+FLD-0042,MATCH,A-0327,A4 Torrent/P2P,Protocol encryption
+FLD-0043,MATCH,A-0327,A4 Torrent/P2P,Protocol encryption
+FLD-0044,MATCH,A-0327,A4 Torrent/P2P,Encryption level is part of protocol encryption
+FLD-0045,MATCH,A-0331,A4 Torrent/P2P,Proxy for peers and trackers
+FLD-0046,MATCH,A-0331,A4 Torrent/P2P,Proxy server field
+FLD-0047,MATCH,A-0331,A4 Torrent/P2P,Proxy port field
+FLD-0048,MATCH,A-0331,A4 Torrent/P2P,Proxy scope for peers and trackers
+FLD-0049,MATCH,A-0244,A3 Network,Proxy user and password
+FLD-0050,NEW,,A3 Network,No baseline row for applying proxy changes live versus at restart
+FLD-0051,MATCH,A-0335,A4 Torrent/P2P,IP filter / blocklists
+FLD-0052,MATCH,A-0335,A4 Torrent/P2P,IP filter file
+FLD-0053,MATCH,A-0411,A4 Torrent/P2P,Wi-Fi-only rule for torrents
+FLD-0054,NEW,,A3 Network,No baseline row for a first-run network-type choice
+FLD-0055,MATCH,A-0228,A3 Network,Interrupt on metered networks
+FLD-0056,MATCH,B-0642,B6 Scheduling and automation,Exit app on completion
+FLD-0057,NEW,,C5 Settings and profiles,review WRONG: C-0365 is the inverse (auto-stop the service when inactive); Flud keeps the service running in background with torrents paused for RSS refresh
+FLD-0058,MATCH,C-0334,C5 Settings and profiles,Wake lock
+FLD-0059,MATCH,B-0621,B6 Scheduling and automation,Download only when charging
+FLD-0060,MATCH,B-0620,B6 Scheduling and automation,Battery low auto-stop
+FLD-0061,MATCH,B-0620,B6 Scheduling and automation,Battery threshold
+FLD-0062,MATCH,C-0024,C1 Main interface and download list,Waiting states for Wi-Fi / battery shown in the list
+FLD-0063,MATCH,B-0590,B6 Scheduling and automation,Scheduler: start at a set time
+FLD-0064,MATCH,B-0593,B6 Scheduling and automation,Start and stop times
+FLD-0065,MATCH,B-0595,B6 Scheduling and automation,One-time or recurring schedule
+FLD-0066,MATCH,B-0592,B6 Scheduling and automation,Scheduler switches Wi-Fi
+FLD-0067,MATCH,B-0606,B6 Scheduling and automation,Scheduled start action
+FLD-0068,MATCH,B-0599,B6 Scheduling and automation,Scheduler survives reboot
+FLD-0069,MATCH,A-0398,A4 Torrent/P2P,RSS auto-download
+FLD-0070,MATCH,A-0398,A4 Torrent/P2P,RSS broadcatching
+FLD-0071,NEW,,A4 Torrent/P2P,RSS filters | Review 2 (2026-11-18): A-0398 TOO BROAD: A-0398 only names clients that have RSS auto-download; a regex match filter for feed items is not described anywhere in master
+FLD-0072,NEW,,A4 Torrent/P2P,Baseline RSS row has no per-feed save folder
+FLD-0073,MATCH,A-0398,A4 Torrent/P2P,RSS manager actions
+FLD-0074,NEW,,A4 Torrent/P2P,RSS refresh | Review 2 (2026-11-18): A-0398 TOO BROAD: A-0398 only names clients that have RSS auto-download; the feed refresh interval setting (5-2880 min) is not described
+FLD-0075,NEW,,A4 Torrent/P2P,No baseline row for RSS item retention
+FLD-0076,MATCH,C-0361,C5 Settings and profiles,App info page
+FLD-0077,MATCH,C-0235,C3 Appearance and personalisation,Community translation
+FLD-0078,MATCH,C-0486,C9 Monetisation and distribution,Separate paid app package
+FLD-0079,MATCH,C-0361,C5 Settings and profiles,Licence display belongs to the app info page
+FLD-0080,MATCH,C-0389,C6 Security and privacy,Privacy policy
+FLD-0081,MATCH,C-0387,C6 Security and privacy,Usage-analytics toggle
+FLD-0082,MATCH,C-0405,C6 Security and privacy,Ad consent
+FLD-0083,MATCH,C-0326,C5 Settings and profiles,Onboarding wizard
+FLD-0084,MATCH,C-0403,C6 Security and privacy,Storage permission prompt
+FLD-0085,MATCH,C-0001,C1 Main interface and download list,Tabbed download list
+FLD-0086,MATCH,A-0293,A4 Torrent/P2P,Add .torrent file
+FLD-0087,MATCH,A-0294,A4 Torrent/P2P,Magnet links
+FLD-0088,MATCH,A-0293,A4 Torrent/P2P,Add torrent from URL
+FLD-0089,MATCH,C-0026,C1 Main interface and download list,Sort keys
+FLD-0090,MATCH,A-0512,A6 Queues and concurrency,Start all / pause all
+FLD-0091,MATCH,A-0543,A6 Queues and concurrency,Manual reorder of the queue
+FLD-0092,MATCH,A-0399,A4 Torrent/P2P,In-app torrent search
+FLD-0093,MATCH,C-0413,"C7 Statistics, logs and diagnostics",Global transfer statistics
+FLD-0094,MATCH,C-0330,C5 Settings and profiles,Terminate app
+FLD-0095,MATCH,C-0515,C9 Monetisation and distribution,Rate-this-app
+FLD-0096,MATCH,C-0049,C1 Main interface and download list,Multi-select mode
+FLD-0097,MATCH,C-0062,C1 Main interface and download list,Tap to start/stop
+FLD-0098,MATCH,C-0081,C1 Main interface and download list,Item context menu
+FLD-0099,MATCH,A-0352,A4 Torrent/P2P,Force recheck
+FLD-0100,MATCH,A-0322,A4 Torrent/P2P,Manual announce
+FLD-0101,MATCH,C-0083,C1 Main interface and download list,Share link
+FLD-0102,MATCH,A-0297,A4 Torrent/P2P,Save metadata as .torrent
+FLD-0103,MATCH,A-0366,A4 Torrent/P2P,Removal with or without data
+FLD-0104,MATCH,A-0377,A4 Torrent/P2P,Per-torrent limits
+FLD-0105,MATCH,A-0315,A4 Torrent/P2P,Edit trackers per torrent
+FLD-0106,MATCH,C-0297,C4 File management and storage,Rename
+FLD-0107,MATCH,A-0357,A4 Torrent/P2P,Move storage
+FLD-0108,MATCH,A-0347,A4 Torrent/P2P,Sequential download
+FLD-0109,MATCH,A-0348,A4 Torrent/P2P,First and last piece priority
+FLD-0110,MATCH,A-0390,A4 Torrent/P2P,Torrent properties
+FLD-0111,MATCH,A-0392,A4 Torrent/P2P,Torrent statistics
+FLD-0112,MATCH,A-0345,A4 Torrent/P2P,File and folder priorities
+FLD-0113,MATCH,C-0082,C1 Main interface and download list,Open file
+FLD-0114,MATCH,C-0093,C1 Main interface and download list,Peers tab
+FLD-0115,MATCH,ADM-0169;A-0392,C1 Main interface and download list,"review WRONG: C-0093 lists info/files/servers/peers tabs, not trackers; tracker list is ADM-0169 and trackers view with status is in A-0392"
+FLD-0116,MATCH,C-0114,C1 Main interface and download list,Piece map
+FLD-0117,MATCH,C-0240,C3 Appearance and personalisation,Two-pane tablet layout
+FLD-0118,MATCH,A-0364,A4 Torrent/P2P,Add-torrent dialog options
+FLD-0119,MATCH,A-0343,A4 Torrent/P2P,File selection
+FLD-0120,MATCH,A-0294,A4 Torrent/P2P,Magnet metadata download
+FLD-0121,MATCH,ODM-0990;ODM-0100;A-0136,A4 Torrent/P2P,"review WRONG: Cited FDM-0172 is an excluded app row (and itself a duplicate); merging trackers into an existing duplicate torrent is ODM-0990/ODM-0100, duplicate policy A-0136"
+FLD-0122,MATCH,C-0432,"C7 Statistics, logs and diagnostics",Error message catalogue
+FLD-0123,MATCH,A-0292,A4 Torrent/P2P,Built-in torrent client
+FLD-0124,MATCH,A-0354,A4 Torrent/P2P,Fast resume
+FLD-0125,MATCH,C-0023,C1 Main interface and download list,Status set
+FLD-0126,MATCH,B-0006,B1 Link capture and adding downloads,magnet: handler
+FLD-0127,MATCH,B-0007,B1 Link capture and adding downloads,.torrent association
+FLD-0128,MATCH,C-0136,"C2 Notifications, widgets, tiles, overlays and dialogs",Persistent service notification
+FLD-0129,MATCH,C-0144,"C2 Notifications, widgets, tiles, overlays and dialogs",Start/stop all from notification
+FLD-0130,MATCH,ODM-1351,B6 Scheduling and automation,State broadcasts on download finished
+FLD-0131,MATCH,C-0158,"C2 Notifications, widgets, tiles, overlays and dialogs",Open from completion notification
+FLD-0132,MATCH,C-0369,C6 Security and privacy,Requested permission set
+FLD-0133,MATCH,C-0231,C3 Appearance and personalisation,Multi-language interface
+FLD-0134,MATCH,C-0477,C9 Monetisation and distribution,Banner ad
+FLD-0135,MATCH,C-0478,C9 Monetisation and distribution,Interstitial ads
+FLD-0136,MATCH,C-0479,C9 Monetisation and distribution,Ad networks and SDKs
+FLD-0137,MATCH,C-0430,"C7 Statistics, logs and diagnostics",Third-party crash SDK
+TTL-0001,MATCH,C-0316,C5 Settings and profiles,Settings grouped into named sections
+TTL-0002,MATCH,C-0247,C4 File management and storage,Default download folder
+TTL-0003,MATCH,C-0304,C4 File management and storage,Media rescan
+TTL-0004,MATCH,A-0359,A4 Torrent/P2P,SAF / SD-card storage
+TTL-0005,MATCH,A-0357,A4 Torrent/P2P,Move on completion
+TTL-0006,MATCH,A-0357,A4 Torrent/P2P,Completed folder
+TTL-0007,MATCH,A-0363,A4 Torrent/P2P,Watched folder
+TTL-0008,MATCH,A-0363,A4 Torrent/P2P,Watched-folder path
+TTL-0009,MATCH,A-0370,A4 Torrent/P2P,Torrent queueing limit
+TTL-0010,MATCH,A-0370,A4 Torrent/P2P,Torrent queueing limit
+TTL-0011,MATCH,C-0363,C5 Settings and profiles,Auto-start after adding
+TTL-0012,MATCH,A-0347,A4 Torrent/P2P,Sequential download
+TTL-0013,MATCH,A-0370,A4 Torrent/P2P,Slow torrents option in queueing
+TTL-0014,MATCH,A-0374,A4 Torrent/P2P,Global download limit
+TTL-0015,MATCH,A-0374,A4 Torrent/P2P,Global upload limit
+TTL-0016,MATCH,A-0381,A4 Torrent/P2P,Share-ratio limit
+TTL-0017,MATCH,A-0381,A4 Torrent/P2P,Share-ratio value
+TTL-0018,MATCH,A-0382,A4 Torrent/P2P,Seeding time limit
+TTL-0019,MATCH,A-0382,A4 Torrent/P2P,Seeding time limit
+TTL-0020,MATCH,A-0382,A4 Torrent/P2P,Limit action: remove
+TTL-0021,MATCH,B-0596,B6 Scheduling and automation,Daily download window
+TTL-0022,MATCH,B-0596,B6 Scheduling and automation,Daily download window
+TTL-0023,MATCH,A-0411,A4 Torrent/P2P,Wi-Fi-only rule for torrents
+TTL-0024,NEW,,A3 Network,No baseline row for restricting downloads to named Wi-Fi networks
+TTL-0025,MATCH,A-0338,A4 Torrent/P2P,Connection limit
+TTL-0026,MATCH,A-0338,A4 Torrent/P2P,Upload slot limit
+TTL-0027,MATCH,A-0329,A4 Torrent/P2P,Listening port control
+TTL-0028,MATCH,A-0329,A4 Torrent/P2P,Random port
+TTL-0029,MATCH,A-0327,A4 Torrent/P2P,Protocol encryption
+TTL-0030,MATCH,A-0306,A4 Torrent/P2P,Mainline DHT
+TTL-0031,MATCH,A-0326,A4 Torrent/P2P,uTP
+TTL-0032,MATCH,A-0309,A4 Torrent/P2P,PEX toggle
+TTL-0033,MATCH,A-0310,A4 Torrent/P2P,Local Peer Discovery
+TTL-0034,MATCH,A-0328,A4 Torrent/P2P,UPnP
+TTL-0035,MATCH,A-0328,A4 Torrent/P2P,NAT-PMP
+TTL-0036,MATCH,A-0331,A4 Torrent/P2P,Proxy for peers and trackers
+TTL-0037,MATCH,A-0331,A4 Torrent/P2P,Proxy server
+TTL-0038,MATCH,A-0331,A4 Torrent/P2P,Proxy port
+TTL-0039,MATCH,A-0331,A4 Torrent/P2P,Proxy scope: peers
+TTL-0040,MATCH,A-0331,A4 Torrent/P2P,Proxy scope: trackers
+TTL-0041,MATCH,A-0331,A4 Torrent/P2P,Proxy types
+TTL-0042,MATCH,A-0244,A3 Network,Proxy user and password
+TTL-0043,MATCH,A-0335,A4 Torrent/P2P,IP filter
+TTL-0044,MATCH,A-0335,A4 Torrent/P2P,Blocklist update
+TTL-0045,MATCH,A-0335,A4 Torrent/P2P,IP filter file
+TTL-0046,MATCH,A-0399,A4 Torrent/P2P,Torrent search hand-off
+TTL-0047,NEW,,A4 Torrent/P2P,review PARTIAL: A-0399 is in-app torrent search; handing the search query to a user-chosen external app has no master row
+TTL-0048,MATCH,C-0208,C3 Appearance and personalisation,Theme follows system power-saver dark mode
+TTL-0049,NEW,,C1 Main interface and download list,No baseline row for choosing the order of up/down speed
+TTL-0050,MATCH,C-0232,C3 Appearance and personalisation,In-app language override
+TTL-0051,MATCH,C-0148,"C2 Notifications, widgets, tiles, overlays and dialogs",Progress notification toggle
+TTL-0052,MATCH,C-0141,"C2 Notifications, widgets, tiles, overlays and dialogs",Statistics in service notification | Review 2 (2026-11-18): C-0193 WRONG: C-0193 is a multi-choice of six statistics; tTorrent item is an expanded-layout on/off switch (replace with C-0141)
+TTL-0053,MATCH,C-0149,"C2 Notifications, widgets, tiles, overlays and dialogs",Finish notification toggle
+TTL-0054,MATCH,A-0487,"A5 Cloud, hosters, debrid, remote control and sync",Torrent web UI served by the client
+TTL-0055,MATCH,A-0487,"A5 Cloud, hosters, debrid, remote control and sync",Web UI port
+TTL-0056,NEW,,"A5 Cloud, hosters, debrid, remote control and sync",Web UI exposure option | Review 2 (2026-11-18): A-0487 TOO BROAD: A-0487 covers serving a web UI; UPnP mapping of the web-UI port is not described there
+TTL-0057,MATCH,A-0488,"A5 Cloud, hosters, debrid, remote control and sync",Compatibility with existing remotes
+TTL-0058,MATCH,A-0479,"A5 Cloud, hosters, debrid, remote control and sync",RPC TLS
+TTL-0059,MATCH,A-0479,"A5 Cloud, hosters, debrid, remote control and sync",RPC authentication
+TTL-0060,DUP:FLD-0075,,A4 Torrent/P2P,Same RSS item retention setting as Flud (FLD-0075 is the NEW row)
+TTL-0061,MATCH,A-0398,A4 Torrent/P2P,RSS refresh
+TTL-0062,NEW,,A4 Torrent/P2P,RSS refresh | Review 2 (2026-11-18): A-0398 TOO BROAD: A-0398 only names clients that have RSS auto-download; the refresh interval choice is not described
+TTL-0063,MATCH,A-0398,A4 Torrent/P2P,RSS manager
+TTL-0064,MATCH,A-0398,A4 Torrent/P2P,RSS filters and auto-download
+TTL-0065,MATCH,A-0398,A4 Torrent/P2P,RSS items
+TTL-0066,NEW,,A4 Torrent/P2P,No baseline row for exporting/importing the RSS feed list
+TTL-0067,MATCH,C-0333,C5 Settings and profiles,Keep screen on
+TTL-0068,MATCH,C-0322,C5 Settings and profiles,Autostart after boot
+TTL-0069,MATCH,C-0322,C5 Settings and profiles,Autostart variant
+TTL-0070,MATCH,B-0642,B6 Scheduling and automation,Exit app on completion
+TTL-0071,MATCH,B-0621,B6 Scheduling and automation,Download only when charging
+TTL-0072,MATCH,B-0620,B6 Scheduling and automation,Battery low auto-stop
+TTL-0073,MATCH,B-0620,B6 Scheduling and automation,Battery-limit action
+TTL-0074,MATCH,B-0620,B6 Scheduling and automation,Battery threshold
+TTL-0075,MATCH,C-0361,C5 Settings and profiles,App info
+TTL-0076,MATCH,C-0486,C9 Monetisation and distribution,Separate paid app package
+TTL-0077,MATCH,C-0494,C9 Monetisation and distribution,Serial-number registration
+TTL-0078,MATCH,C-0360,C5 Settings and profiles,In-app changelog
+TTL-0079,MATCH,C-0361,C5 Settings and profiles,Licence display belongs to the app info page
+TTL-0080,MATCH,C-0235,C3 Appearance and personalisation,Community translation
+TTL-0081,MATCH,C-0360,C5 Settings and profiles,Feedback link
+TTL-0082,MATCH,C-0389,C6 Security and privacy,Privacy policy
+TTL-0083,NEW,,C1 Main interface and download list,"review PARTIAL: C-0026 lists order/size/name/time/category; sort by share ratio, finished date and seeding time are absent from C-0026 and C-0027"
+TTL-0084,MATCH,A-0294,A4 Torrent/P2P,Magnet links
+TTL-0085,MATCH,A-0551,A6 Queues and concurrency,Pause the real download after metadata
+TTL-0086,MATCH,A-0364,A4 Torrent/P2P,Add-torrent dialog options
+TTL-0087,MATCH,A-0343,A4 Torrent/P2P,File selection
+TTL-0088,MATCH,C-0279,C4 File management and storage,FAT32 large-file error
+TTL-0089,MATCH,C-0278,C4 File management and storage,Free-space check
+TTL-0090,MATCH,B-0087,B1 Link capture and adding downloads,Duplicate dialog on add
+TTL-0091,MATCH,C-0432,"C7 Statistics, logs and diagnostics",Error message catalogue
+TTL-0092,MATCH,C-0034,C1 Main interface and download list,Filter by status
+TTL-0093,MATCH,C-0024,C1 Main interface and download list,"Waiting states (battery, no Wi-Fi, scheduled) shown in the list; same baseline row as Flud's pause bar"
+TTL-0094,MATCH,C-0013,C1 Main interface and download list,Row info
+TTL-0095,MATCH,C-0049,C1 Main interface and download list,Multi-select mode
+TTL-0096,MATCH,C-0082,C1 Main interface and download list,Open / Open folder
+TTL-0097,MATCH,C-0081,C1 Main interface and download list,Item actions
+TTL-0098,MATCH,A-0366,A4 Torrent/P2P,Removal with or without data
+TTL-0099,MATCH,A-0361,A4 Torrent/P2P,Tags / labels
+TTL-0100,MATCH,A-0360,A4 Torrent/P2P,Categories with save paths
+TTL-0101,MATCH,A-0345,A4 Torrent/P2P,File priorities
+TTL-0102,MATCH,A-0352,A4 Torrent/P2P,Force recheck
+TTL-0103,MATCH,A-0322,A4 Torrent/P2P,Manual announce
+TTL-0104,MATCH,A-0315,A4 Torrent/P2P,Edit trackers per torrent
+TTL-0105,MATCH,C-0083,C1 Main interface and download list,Share link
+TTL-0106,MATCH,A-0357,A4 Torrent/P2P,Move storage
+TTL-0107,MATCH,A-0544,A6 Queues and concurrency,Move to top / bottom
+TTL-0108,MATCH,C-0362,C5 Settings and profiles,Tell a Friend
+TTL-0109,MATCH,C-0330,C5 Settings and profiles,Terminate app
+TTL-0110,MATCH,C-0515,C9 Monetisation and distribution,Rate-this-app
+TTL-0111,MATCH,C-0092,C1 Main interface and download list,Task detail tabs
+TTL-0112,MATCH,A-0390,A4 Torrent/P2P,Torrent properties
+TTL-0113,MATCH,A-0347,A4 Torrent/P2P,Sequential download
+TTL-0114,MATCH,C-0093,C1 Main interface and download list,Peers tab
+TTL-0115,MATCH,ADM-0169;A-0392,C1 Main interface and download list,"review WRONG: C-0093 lists info/files/servers/peers tabs, not trackers; tracker list is ADM-0169 and trackers view with status is in A-0392"
+TTL-0116,MATCH,C-0114,C1 Main interface and download list,Piece map
+TTL-0117,MATCH,C-0310,C4 File management and storage,Built-in file manager
+TTL-0118,MATCH,A-0386,A4 Torrent/P2P,Torrent creation
+TTL-0119,MATCH,A-0300,A4 Torrent/P2P,Private torrents
+TTL-0120,MATCH,A-0302,A4 Torrent/P2P,Web seeding
+TTL-0121,MATCH,C-0142,"C2 Notifications, widgets, tiles, overlays and dialogs",Notification channels
+TTL-0122,MATCH,C-0144,"C2 Notifications, widgets, tiles, overlays and dialogs",Start/stop all from notification
+TTL-0123,MATCH,B-0006,B1 Link capture and adding downloads,magnet: handler
+TTL-0124,MATCH,B-0001,B1 Link capture and adding downloads,Share-sheet target
+TTL-0125,MATCH,B-0007,B1 Link capture and adding downloads,.torrent association
+TTL-0126,MATCH,C-0136,"C2 Notifications, widgets, tiles, overlays and dialogs",Persistent service notification
+TTL-0127,MATCH,C-0366,C5 Settings and profiles,Android system backup
+TTL-0128,MATCH,C-0369,C6 Security and privacy,Requested permission set
+TTL-0129,MATCH,C-0231,C3 Appearance and personalisation,Multi-language interface
+TTL-0130,DUP:FLD-0054,,A3 Network,Same first-run network choice as Flud (FLD-0054 is the NEW row)
+TTL-0131,MATCH,A-0292,A4 Torrent/P2P,Built-in torrent client
+TTL-0132,MATCH,A-0354,A4 Torrent/P2P,Fast resume
+TTL-0133,MATCH,C-0023,C1 Main interface and download list,Status set
+TTL-0134,MATCH,C-0477,C9 Monetisation and distribution,Banner ad
+TTL-0135,MATCH,C-0478,C9 Monetisation and distribution,Interstitial ads
+TTL-0136,MATCH,C-0479,C9 Monetisation and distribution,Ad networks and SDKs
+TTL-0137,MATCH,C-0430,"C7 Statistics, logs and diagnostics",Third-party crash SDK

@@ -1,0 +1,153 @@
+blind_id,name,platform,category,official_url,source_url,access_date,relevance
+BX-001,Advanced Download Manager (ADM),Android,AND_DM,https://play.google.com/store/apps/details?id=com.dv.adm,https://geekchamp.com/?p=250596,2026-11-18,Leading Android multi-thread DM; named in Android roundups (RU/TR/EN)
+BX-002,1DM / 1DM+,Android,AND_DM,https://play.google.com/store/apps/details?id=idm.internet.download.manager,https://geekchamp.com/?p=250596,2026-11-18,Major Android DM with torrent and browser
+BX-003,Loader Droid,Android,AND_DM,https://play.google.com/store/apps/details?id=org.zloy.android.downloader,https://trashbox.ru/link/top-android-downloads-managers,2026-11-18,Long-standing Android DM (RuStore/Cafe Bazaar listed)
+BX-004,DVGet,Android,AND_DM,unknown,https://trashbox.ru/link/top-android-downloads-managers,2026-11-18,Android DM in Russian roundup
+BX-005,Download Manager for Android (Kiran Kumar?),Android,AND_DM,unknown,https://trashbox.ru/link/top-android-downloads-managers,2026-11-18,Generic-named Android DM in roundups
+BX-006,Turbo Download Manager (TDM),Android,AND_DM,unknown,https://geekchamp.com/?p=250596,2026-11-18,Android multi-part DM
+BX-007,Download Navi,Android,AND_DM,https://github.com/TachibanaGeneralLaboratories/download-navi,https://f-droid.org/id/categories/download/2/,2026-11-18,FOSS Android DM on F-Droid
+BX-008,Aria2App,Android,AND_DM,https://github.com/devgianlu/Aria2App,https://f-droid.org/id/categories/download/2/,2026-11-18,aria2 remote client/DM for Android
+BX-009,ReteGet,Android,AND_DM,https://f-droid.org/packages/com.reteget,https://f-droid.org/ar/categories/download/index.html,2026-11-18,F-Droid DM with own TLS 1.3 implementation
+BX-010,KnightLoader,Android,AND_DM,https://f-droid.org/packages/knightloader.halleluja.design,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Remote control for self-hosted DM
+BX-011,pyLoad Android client,Android,AND_DM,https://f-droid.org/packages/org.pyload.android.client,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Remote pyLoad manager
+BX-012,Punch-hole Download Progress,Android (Xposed),AND_DM,https://f-droid.org/packages/eu.hxreborn.phdp,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Download progress UI around camera cutout; UX idea
+BX-013,AFH Downloader,Android,AND_DM,https://f-droid.org/packages/org.afhdownloader,https://f-droid.org/id/categories/download/2/,2026-11-18,Site-specific downloader (androidfilehost)
+BX-014,Downloader by AFTVnews,Android TV / Fire TV,AND_DM,https://www.aftvnews.com/,https://www.apkmirror.com/apk/aftvnews-com/downloader-by-aftvnews-fire-tv,2026-11-18,Dominant TV-platform URL downloader/browser
+BX-015,Downloader TV Browser & Files,Android TV,AND_DM,unknown,https://appgoblin.info/apps/com.downloader.tv.installer.xapk,2026-11-18,TV downloader clone
+BX-016,Internet Download Manager (IDM),Windows,DSK_DM,https://www.internetdownloadmanager.com/,https://awesome.ecosyste.ms/lists/tamld%2Fawesome-download-manager,2026-11-18,Category leader on Windows
+BX-017,Free Download Manager (FDM),Win/macOS/Linux/Android,DSK_DM,https://www.freedownloadmanager.org/,https://awesome.ecosyste.ms/lists/tamld%2Fawesome-download-manager,2026-11-18,Major cross-platform DM
+BX-018,EagleGet,Windows,DSK_DM,unknown,https://awesome.ecosyste.ms/lists/tamld%2Fawesome-download-manager,2026-11-18,Older free Windows DM
+BX-019,Xtreme Download Manager (XDM),Win/Linux/macOS,DSK_DM,https://xtremedownloadmanager.com/,https://awesome.ecosyste.ms/lists/tamld%2Fawesome-download-manager,2026-11-18,Open-source DM with video capture
+BX-020,Ninja Download Manager,Windows/macOS,DSK_DM,unknown,https://awesome.ecosyste.ms/lists/tamld%2Fawesome-download-manager,2026-11-18,Paid DM
+BX-021,JDownloader 2,Win/macOS/Linux,DSK_DM,https://jdownloader.org/,https://geekchamp.com/?p=247989,2026-11-18,Hoster/plugin DM leader
+BX-022,Motrix,Win/macOS/Linux,DSK_DM,https://github.com/agalwood/Motrix,https://geekchamp.com/?p=247989,2026-11-18,aria2-based OSS DM
+BX-023,Motrix Next,Win/macOS/Linux,DSK_DM,https://signpath.org/projects/motrix-next,https://www.neowin.net/software/motrix-next---modern-download-manager-with-aria2-engine/,2026-11-18,Maintained fork/successor of Motrix (2026 releases)
+BX-024,uGet,Linux/Win,DSK_DM,https://flathub.org/apps/com.ugetdm.uGet,https://flathub.org/apps/com.ugetdm.uGet,2026-11-18,GTK DM on Flathub
+BX-025,Gabutdm,Linux,DSK_DM,https://flathub.org/apps/com.github.gabutakut.gabutdm,https://flathub.org/nb-NO/apps/com.github.gabutakut.gabutdm,2026-11-18,GTK4 aria2 DM with LAN file transfer
+BX-026,Persepolis,Win/macOS/Linux,DSK_DM,https://persepolisdm.github.io/,https://geekchamp.com/?p=247989,2026-11-18,aria2 GUI (Iranian origin)
+BX-027,Neat Download Manager (NDM),Windows/macOS,DSK_DM,https://www.neatdownloadmanager.com/,https://www.bilibili.com/read/cv44977759,2026-11-18,"Popular free IDM alternative, strong in China"
+BX-028,Folx,macOS,DSK_DM,https://mac.eltima.com/download-manager.html,https://dev.to/soroushpng/best-download-managers-in-2026-macos-windows-linux-opb,2026-11-18,macOS paid DM
+BX-029,DLMan,Win/macOS/Linux,DSK_DM,https://github.com/novincode/dlman,https://www.producthunt.com/products/dlman,2026-11-18,"Rust/Tauri segmented DM, Product Hunt 2026"
+BX-030,AB Download Manager,Win/macOS/Linux,DSK_DM,https://abdownloadmanager.com/,https://www.producthunt.com/products/ab-download-manager/reviews,2026-11-18,Fast-growing OSS IDM alternative
+BX-031,Gopeed,Win/macOS/Linux/Android/iOS,DSK_DM,https://gopeed.com/,https://www.opensourcealternatives.to/item/gopeed,2026-11-18,Go+Flutter cross-platform DM incl. Android
+BX-032,Mister Download Manager (MDM),"Windows (+exp. macOS/Linux, server)",DSK_DM,https://github.com/anefzaoui/misterdownloadmanager,https://www.opensourcealternatives.to/item/misterdownloadmanager,2026-11-18,~9.6K stars; HTTP+torrent+debrid+yt-dlp; IDM list import; MCP API
+BX-033,FluxDown,Win/macOS/Linux,DSK_DM,https://github.com/zerx-lab/FluxDown,https://dev.to/zhiwei_ma_0fc08a668c1eb51/i-built-a-free-open-source-idm-alternative-with-rust-and-flutter-heres-how-the-download-engine-53jb,2026-11-18,Rust+Flutter; HTTP/FTP/BT/eD2K/HLS/DASH; dynamic segment splitting
+BX-034,Vortex,Win/macOS/Linux,DSK_DM,https://github.com/mpiton/vortex,https://github.ddaodan.workers.dev/mpiton/vortex,2026-11-18,JDownloader successor attempt; WASM plugin sandbox
+BX-035,Ferrix,Win/macOS/Linux,DSK_DM,https://mehrantaslimi.github.io/Ferrix,https://relatedrepos.com/gh/mehranTaslimi/Ferrix,2026-11-18,Crash-resistant Rust/Tauri DM
+BX-036,moin,Win/macOS/Linux,DSK_DM,https://github.com/exxvius/moin,https://github.com/exxvius/moin,2026-11-18,"Rust/Tauri DM, dual engine (built-in + aria2c)"
+BX-037,Risuko,Desktop,DSK_DM,https://github.com/YueMiyuki/Risuko,https://awesome.ecosyste.ms/projects/github.com%2FYueMiyuki%2FRisuko,2026-11-18,New OSS DM surfaced in 2026 trend search
+BX-038,Velox Segmented Download Manager,Desktop,DSK_DM,https://sourceforge.net/p/velox-download-manager/,https://sourceforge.net/p/velox-download-manager/,2026-11-18,Segmented DM on SourceForge
+BX-039,NextGen DLM,Windows + Chrome ext,DSK_DM,https://nextgendlm.site,https://dev.to/faisal_rehman_5a8de221423/show-hn-nextgen-dlm-a-lightweight-open-source-download-manager-built-in-rust-tauri-memory-4if2,2026-11-18,Rust/Tauri; preallocated direct offset writes; HTTP/3 planned
+BX-040,KelpsGet,Win/macOS/Linux,DSK_DM,unknown,https://hn-341ss1ggs-svelte.vercel.app/item/44069405,2026-11-18,Rust egui DM: HTTP/FTP/SFTP/torrent (Show HN)
+BX-041,Rivlet,Windows,DSK_DM,https://rivlet.pro,https://www.hunted.space/product/rivlet,2026-11-18,New free Windows DM (Product Hunt 2026)
+BX-042,ODM - Open Download Manager,Desktop,DSK_DM,unknown,https://alternativeto.net/software/odm--open-download-manager/about/,2026-11-18,OSS DM listed on AlternativeTo
+BX-043,Prism Download Manager,Desktop,DSK_DM,unknown,https://www.opensourcealternatives.to/item/prism-download-manager,2026-11-18,OSS DM listed as IDM alternative
+BX-044,Brisk,Desktop,DSK_DM,https://github.com/AminBhst/brisk,https://awesome.ecosyste.ms/projects/github.com%2FAminBhst%2Fbrisk,2026-11-18,Flutter OSS DM
+BX-045,Cross Platform Download Manager (CDM),Desktop,DSK_DM,https://github.com/adel-bakhshi/crossplatformdownloadmanager,https://awesome.ecosyste.ms/projects/github.com%2Fadel-bakhshi%2Fcrossplatformdownloadmanager,2026-11-18,Avalonia OSS DM
+BX-046,YoDownet,Desktop,DSK_DM,https://github.com/alir3z4/yodownet,https://awesome.ecosyste.ms/projects/github.com%2Falir3z4%2Fyodownet,2026-11-18,aria2 desktop GUI
+BX-047,AriaFX,Desktop,DSK_DM,https://github.com/muhammad-salem/ariafx,https://awesome.ecosyste.ms/projects/github.com%2Fmuhammad-salem%2Fariafx,2026-11-18,JavaFX aria2 GUI
+BX-048,Quantum Download Manager,Desktop,DSK_DM,https://github.com/timothyl96/quantumdownloadmanager,https://awesome.ecosyste.ms/projects/github.com%2Ftimothyl96%2Fquantumdownloadmanager,2026-11-18,Small OSS DM
+BX-049,Terra Download Manager,Desktop,DSK_DM,https://github.com/n-elmer/terra-download-manager,https://awesome.ecosyste.ms/projects/github.com%2Fn-elmer%2Fterra-download-manager,2026-11-18,Small OSS DM
+BX-050,Ant Download Manager,Windows,DSK_DM,https://antdownloadmanager.com/,https://sourceforge.net/software/download-managers/windows,2026-11-18,Commercial Windows DM with browser capture
+BX-051,GetRight,Windows,DSK_DM,https://getright.com/,https://sourceforge.net/software/download-managers/windows,2026-11-18,Legacy DM
+BX-052,FreeRapid Downloader,Desktop (Java),DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,"Hoster downloader, legacy"
+BX-053,FlashGet,Windows,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Historic Chinese DM
+BX-054,Download Accelerator Manager (DAM),Windows,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Windows DM
+BX-055,Download Accelerator Plus (DAP),Windows,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Legacy accelerator
+BX-056,Internet Download Accelerator (IDA),Windows,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Russian-origin Windows DM
+BX-057,GetGo Download Manager,Windows,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Windows DM
+BX-058,WarpDL,CLI/Desktop,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Newer DM listed on SourceForge 2026
+BX-059,CloudGrab,Desktop,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Newer DM listed on SourceForge 2026
+BX-060,Website Ripper Copier,Windows,DSK_DM,unknown,https://sourceforge.net/software/download-managers/windows,2026-11-18,Site ripper
+BX-061,Mipony,Windows,DSK_DM,unknown,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Hoster DM with multihoster support
+BX-062,XDown,Windows,DSK_DM,unknown,https://gitcode.csdn.net/6aa0e3421a35784c8420a87e.html,2026-11-18,Chinese-community recommended DM
+BX-063,aria2,CLI,ENG,https://aria2.github.io/,https://geekchamp.com/?p=247989,2026-11-18,Reference multi-protocol engine
+BX-064,Rapel,Library/CLI,ENG,unknown,https://bittide.aicompass.dev/article/8d5c02d1-fc58-4c4a-ab0c-329e83171325,2026-11-18,Chunked resumable downloads for unstable networks (Show HN)
+BX-065,RxDownload,Android library,ENG,https://github.com/ssseasonnn/RxDownload,https://blog.gitcode.com/09c10378ff1b3a6073e4c41436c30798.html,2026-11-18,Android multi-thread download library
+BX-066,OneDL,CLI,ENG,https://github.com/ellite/OneDL,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,"Universal CLI: torrents, hosters, MEGA, HTTP"
+BX-067,Seal,Android,MEDIA,https://github.com/JunkFood02/Seal,https://f-droid.org/id/categories/download/2/,2026-11-18,yt-dlp Android front-end
+BX-068,YTDLnis,Android,MEDIA,https://github.com/deniscerri/ytdlnis,https://f-droid.org/ar/categories/download/index.html,2026-11-18,yt-dlp Android front-end
+BX-069,Hazel,Android,MEDIA,https://f-droid.org/packages/com.hazel.android,https://f-droid.org/ar/categories/download/index.html,2026-11-18,yt-dlp Android downloader 1500+ sites
+BX-070,DBase Downloader,Android,MEDIA,https://f-droid.org/packages/rs.in.dbase.downloader,https://f-droid.org/ar/categories/download/index.html,2026-11-18,yt-dlp+FFmpeg Android downloader
+BX-071,Ridm,Android,MEDIA,https://f-droid.org/packages/com.mremiyum.ridmapp,https://f-droid.org/ar/categories/download/index.html,2026-11-18,"OSS media DM, Arabic-named, 9 languages"
+BX-072,LinkLift,Android,MEDIA,https://f-droid.org/packages/com.rjnsdev.linklift.app,https://f-droid.org/ar/categories/download/index.html,2026-11-18,YouTube/Instagram downloader
+BX-073,Super-X (myAllVideoBrowser),Android,MEDIA,https://f-droid.org/packages/com.myAllVideoBrowser,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Video downloader with built-in browser
+BX-074,BVD (Bilibili Video Downloader),Android,MEDIA,https://f-droid.org/packages/cc.kafuu.bilidownload,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Bilibili-specific downloader
+BX-075,InstaDownload,Android,MEDIA,https://f-droid.org/packages/com.vakarux.instadownload,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Instagram saver
+BX-076,Webby Images Downloader,Android,MEDIA,https://f-droid.org/packages/io.github.aiya000.webbyimagesdownloader,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Batch image download from page
+BX-077,Tumblr Downloader,Android,MEDIA,https://f-droid.org/packages/io.github.akarimarisa.tumblrdownloader,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Tumblr media
+BX-078,OmniGet,Win/macOS/Linux,MEDIA,https://github.com/tonhowtf/omniget,https://www.linuxlinks.com/omniget-download-media-other-files/,2026-11-18,Tauri media DM: yt-dlp+gallery-dl+torrent; MCP server
+BX-079,Snaptube,Android,MEDIA,unknown,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Mass-market Android video downloader (India/SEA)
+BX-080,VidMate,Android,MEDIA,unknown,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Mass-market Android video downloader
+BX-081,VMate,Android,MEDIA,unknown,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Video app with download
+BX-082,ClipGrab,Desktop,MEDIA,https://clipgrab.org/,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Desktop video downloader
+BX-083,VideoHunter,Desktop,MEDIA,unknown,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Commercial video downloader
+BX-084,Y2Mate,Web,MEDIA,unknown,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Web video downloader
+BX-085,SaveFrom.net,Web/extension,MEDIA,https://savefrom.net/,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Web video downloader
+BX-086,Keepvid,Web/Desktop,MEDIA,unknown,https://www.tribuneindia.com/news/business/top-8-free-newpipe-alternatives-for-video-downloads,2026-11-18,Video downloader
+BX-087,MediaGet,Windows/Android,P2P,unknown,https://www.tamindir.com/blog/android-icin-en-iyi-indirme-yoneticileri-neden-kullanilmali_45302/,2026-11-18,Torrent client popular in RU/TR
+BX-088,qBittorrent,Win/macOS/Linux,P2P,https://www.qbittorrent.org/,https://geekchamp.com/?p=247989,2026-11-18,Leading OSS torrent client
+BX-089,Transmission,Win/macOS/Linux,P2P,https://transmissionbt.com/,https://gitcode.csdn.net/6aa0e3421a35784c8420a87e.html,2026-11-18,OSS torrent client
+BX-090,BitComet,Windows,P2P,https://www.bitcomet.com/,https://sourceforge.net/software/download-managers/windows,2026-11-18,Chinese-origin BT client
+BX-091,BiglyBT,Desktop/Android/TV,P2P,https://www.biglybt.com/,https://f-droid.org/id/categories/download/2/,2026-11-18,OSS torrent client incl. Android TV
+BX-092,LibreTorrent,Android,P2P,https://f-droid.org/packages/org.proninyaroslav.libretorrent,https://f-droid.org/ar/categories/download/index.html,2026-11-18,OSS Android torrent client
+BX-093,Mule on Android,Android,P2P,https://f-droid.org/packages/org.dkf.jmule,https://f-droid.org/id/categories/download/2/,2026-11-18,eD2K client for Android
+BX-094,TorrServe / TorrServer,Android/Server,P2P,https://github.com/YouROK/TorrServer,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Torrent streaming server
+BX-095,Torrent Player (webtor),Android,P2P,https://f-droid.org/packages/webtor.app,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Stream/download torrents
+BX-096,Odin (IPFS),Android,P2P,https://f-droid.org/packages/threads.server,https://f-droid.org/ar/categories/download/index.html,2026-11-18,IPFS lite node
+BX-097,superseedr,Win/macOS/Linux,P2P,https://github.com/Jagalite/superseedr,https://www.linuxlinks.com/superseedr-rust-bittorrent-client/,2026-11-18,"Rust TUI BT client, BTv2, VPN port reload"
+BX-098,BATorrent,Desktop,P2P,unknown,https://www.neowin.net/software/batorrent-410/,2026-11-18,Torrent client with streaming (Neowin 2026)
+BX-099,NanoTorrent,Desktop,P2P,unknown,https://alternativeto.net/software/nanotorrent/about/,2026-11-18,Small torrent client
+BX-100,Transdroid / Transdrone,Android,P2P,https://f-droid.org/packages/org.transdroid.full,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Remote torrent client manager
+BX-101,qBitController,Android,P2P,https://f-droid.org/packages/dev.bartuzen.qbitcontroller,https://f-droid.org/ar/categories/download/index.html,2026-11-18,qBittorrent remote
+BX-102,Captain qBit,Android,P2P,https://f-droid.org/packages/dev.acamol.qbit,https://f-droid.org/ar/categories/download/index.html,2026-11-18,qBittorrent remote
+BX-103,Tremotesf,Android,P2P,https://f-droid.org/packages/org.equeim.tremotesf,https://f-droid.org/id/categories/download/2/,2026-11-18,Transmission remote
+BX-104,Trireme for Deluge,Android,P2P,https://f-droid.org/packages/org.deluge.trireme,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Deluge remote
+BX-105,DownThemAll!,Firefox ext,BRX,https://www.downthemall.org/,https://geekchamp.com/?p=247989,2026-11-18,Batch link download extension
+BX-106,Chrono Download Manager,Chrome ext,BRX,unknown,https://geekchamp.com/?p=247989,2026-11-18,In-browser DM extension
+BX-107,Video DownloadHelper,Firefox/Chrome ext,BRX,https://www.downloadhelper.net/,https://addons.mozilla.org/en-US/firefox/addon/3006,2026-11-18,Leading media-capture extension
+BX-108,Cat-Catch (猫抓),Chrome/Edge/Firefox ext,BRX,https://github.com/xifangczy/cat-catch,https://sj.qq.com/appdetail/com.lightning.dl,2026-11-18,Chinese resource-sniffing extension incl. m3u8
+BX-109,PikPak,Cloud/Android/iOS,CLOUD,https://mypikpak.com/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Cloud offline (magnet) download
+BX-110,put.io,Cloud,CLOUD,https://put.io/,https://geekchamp.com/?p=247989,2026-11-18,Cloud torrent fetch
+BX-111,MultCloud,Cloud/Web,CLOUD,https://www.multcloud.com/,https://geekchamp.com/?p=247989,2026-11-18,"Cloud-to-cloud transfer, remote upload"
+BX-112,Real-Debrid,Cloud,CLOUD,https://real-debrid.com/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Leading debrid service
+BX-113,AllDebrid,Cloud,CLOUD,https://alldebrid.com/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Debrid service
+BX-114,Premiumize.me,Cloud,CLOUD,https://www.premiumize.me/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Debrid/cloud downloader
+BX-115,Offcloud,Cloud,CLOUD,https://offcloud.com/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Cloud offline download
+BX-116,TorBox,Cloud,CLOUD,https://torbox.app/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Newer debrid/cloud torrent service
+BX-117,Debrid-Link,Cloud,CLOUD,https://debrid-link.com/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Debrid service
+BX-118,TransferCloud,Cloud,CLOUD,https://transfercloud.io,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Cloud torrent/remote upload
+BX-119,Boxbit,Cloud,CLOUD,https://boxbit.app,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Newer cloud downloader
+BX-120,DASAN,Cloud,CLOUD,https://dasan.co,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Newer debrid
+BX-121,LinkSnappy,Cloud,CLOUD,https://linksnappy.com/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Debrid
+BX-122,Seedr,Cloud,CLOUD,https://www.seedr.cc/,https://alternativeto.net/software/putio/?p=2,2026-11-18,Cloud torrent (put.io alternative)
+BX-123,ZbigZ,Cloud,CLOUD,https://zbigz.com/,https://alternativeto.net/software/zbigz,2026-11-18,Cloud torrent
+BX-124,SonicBit,Cloud,CLOUD,https://sonicbit.net/,https://alternativeto.net/software/sonic-seedbox,2026-11-18,Seedbox/cloud torrent
+BX-125,Unchained (Real-Debrid client),Android,CLOUD,https://f-droid.org/packages/com.github.livingwithhippos.unchained,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Android debrid client
+BX-126,DebForge,Android,CLOUD,https://f-droid.org/packages/com.abhinavxt.debforge,https://f-droid.org/ar/categories/download/index.html,2026-11-18,Multi-debrid Android downloader
+BX-127,rdt-client,Self-hosted,CLOUD,https://github.com/rogerfar/rdt-client,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Debrid bridge with fake qBittorrent API
+BX-128,Decypharr,Self-hosted,CLOUD,https://github.com/sirrobot01/decypharr,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Debrid bridge for *arr
+BX-129,pyLoad,Self-hosted,CLOUD,https://github.com/pyload/pyload,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Self-hosted web DM
+BX-130,Exatorrent,Self-hosted,CLOUD,https://github.com/varbhat/exatorrent,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Self-hosted web torrent client
+BX-131,Simple Torrent / cloud-torrent,Self-hosted,CLOUD,https://github.com/boypt/simple-torrent,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,Self-hosted cloud torrent
+BX-132,LazyDebrid,CLI,CLOUD,https://onurhanak.github.io/lazydebrid/,https://github.com/debridmediamanager/awesome-debrid,2026-11-18,TUI for Real-Debrid
+BX-133,tdl (Telegram downloader),CLI,MEDIA,https://github.com/iyear/tdl,https://awesome.ecosyste.ms/projects/github.com%2Fiyear%2Ftdl,2026-11-18,Go Telegram file downloader
+BX-134,yt-dlp-telegram-bot,Telegram bot,MEDIA,https://github.com/nonoo/yt-dlp-telegram-bot,https://github.com/nonoo/yt-dlp-telegram-bot,2026-11-18,Self-hosted Telegram downloader bot
+BX-135,telegram-media-downloader,CLI,MEDIA,https://pypi.org/project/telegram-media-downloader/,https://pypi.org/project/telegram-media-downloader/,2026-11-18,Telegram media bulk downloader
+BX-136,Xunlei (迅雷),Windows/Android,REGIONAL,https://www.xunlei.com/,https://sj.qq.com/topic/200075936,2026-11-18,China: dominant accelerator/offline download
+BX-137,迅雷私有云 (Xunlei private cloud),Android/NAS,REGIONAL,unknown,https://sj.qq.com/appdetail/com.lightning.dl,2026-11-18,China: Xunlei NAS/remote download
+BX-138,星速BT磁力下载器,Android,REGIONAL,unknown,https://sj.qq.com/topic/200075936,2026-11-18,China: magnet downloader app (YYB)
+BX-139,磁力宅 (Magnet Otaku),Android,REGIONAL,https://sj.qq.com/appdetail/com.videoplayer.magnetotaku,https://sj.qq.com/topic/200075936,2026-11-18,China: magnet download/play
+BX-140,磁力云,Android,REGIONAL,https://sj.qq.com/appdetail/gzhj.btbz.anac,https://sj.qq.com/topic/200075936,2026-11-18,China: magnet cloud
+BX-141,磁力猫,Android,REGIONAL,https://sj.qq.com/appdetail/csbyx.yhsk.mkysa,https://sj.qq.com/topic/200075936,2026-11-18,China: magnet search/download
+BX-142,M3U8下载器,Android,REGIONAL,https://sj.qq.com/appdetail/com.singxie.m3u8videodownload,https://sj.qq.com/topic/200075936,2026-11-18,China: HLS downloader app
+BX-143,MU迅虎下载器,Android,REGIONAL,unknown,https://sj.qq.com/appdetail/com.lightning.dl,2026-11-18,China: DM listed as similar app on Tencent YYB
+BX-144,柚子下载,Android,REGIONAL,unknown,https://sj.qq.com/appdetail/com.lightning.dl,2026-11-18,China: DM on Tencent YYB
+BX-145,闪电下载器 / 视频链接下载器,Android,REGIONAL,https://sj.qq.com/appdetail/com.lightning.dl,https://sj.qq.com/appdetail/com.lightning.dl,2026-11-18,China: link/video downloader
+BX-146,网页资源捕捉器,Android,REGIONAL,unknown,https://sj.qq.com/appdetail/com.lightning.dl,2026-11-18,China: page resource sniffer
+BX-147,Download Accelerator (com.idownow.dadownload),Android,REGIONAL,https://sj.qq.com/appdetail/com.idownow.dadownload,https://sj.qq.com/appdetail/com.idownow.dadownload,2026-11-18,China store listing of DM
+BX-148,دانلود منیجر چابک (Chabok DM),Android,REGIONAL,https://cafebazaar.ir/app/com.olfatgroup.spdm,https://cafebazaar.ir/app/com.olfatgroup.spdm,2026-11-18,Iran: Cafe Bazaar DM
+BX-149,دانلود منیجر یونیکس (Unix DM),Android,REGIONAL,https://cafebazaar.ir/app/com.unix.downloadmanager,https://cafebazaar.ir/app/com.unix.downloadmanager,2026-11-18,Iran: Cafe Bazaar DM
+BX-150,مدیریت دانلود ایندوریا (Indoria DLM),Android,REGIONAL,https://cafebazaar.ir/app/ir.indoria.dlm,https://cafebazaar.ir/app/ir.indoria.dlm,2026-11-18,Iran: Cafe Bazaar DM
+BX-151,دانلود منیجر (ir.majid.downloadmanager),Android,REGIONAL,https://cafebazaar.ir/app/ir.majid.downloadmanager,https://cafebazaar.ir/app/ir.majid.downloadmanager,2026-11-18,Iran: Cafe Bazaar DM
+BX-152,com.pro.downlod DM,Android,REGIONAL,https://cafebazaar.ir/app/com.pro.downlod,https://cafebazaar.ir/app/com.pro.downlod,2026-11-18,Iran: Cafe Bazaar DM

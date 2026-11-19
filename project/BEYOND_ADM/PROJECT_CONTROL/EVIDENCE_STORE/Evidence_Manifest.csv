@@ -1,0 +1,1 @@
+evidence_id,source_id,app_or_tech_id,evidence_type,stored_file,sha256_of_stored_file,sha256_of_full_fetched_text,url_or_identifier,access_datetime,archive_snapshot_url,commit_hash_or_version,location_in_source,copies_held,copyright_handling,captured_by,last_hash_check,notes

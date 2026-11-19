@@ -1,0 +1,4 @@
+test,client,proxy_auth,result,http_status,bytes,secs,MBps,socks_server_conns_delta,socks_auth_ok_delta,socks_auth_fail_delta,verify
+T1,JDK HttpClient + ProxySelector(SOCKS),none offered,BYPASSED PROXY (direct connection),206,1024,,,0,0,0,n/a
+T2,HttpURLConnection + Proxy(SOCKS) + Authenticator wrong password,userpass,refused (SocketException: SOCKS : authentication failed),,0,,,1,0,1,n/a
+T3,HttpURLConnection + Proxy(SOCKS) + Authenticator x4 parallel ranges,userpass,OK,206x4,67108864,0.540,124.2,4,4,0,MATCH

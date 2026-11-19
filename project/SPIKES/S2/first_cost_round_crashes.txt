@@ -1,0 +1,19 @@
+# Measured on server workspace (Linux VM), not an Android phone. First checkpoint-cost round, downloader before the defect-1 fix.
+# rc=1 rows crashed with java.nio.channels.ClosedChannelException at FileChannelImpl.force <- Seg.checkpoint <- Seg.runWorkers (stack trace reproduced separately 2 of 4 runs).
+scenario,rep,args,size,secs,wall,MBps,max_tcp_conns,segs,splits,verify,rc
+ckpt_0,1,mode=dynamic conns=4 ckptMs=0,1073741824,3.789,4.427,283.38,4,10,9,MATCH,0
+ckpt_2000,1,mode=dynamic conns=4 ckptMs=2000,0,nan,3.645,,4,,0,MISMATCH,1
+ckpt_500,1,mode=dynamic conns=4 ckptMs=500,1073741824,3.157,3.759,340.11,4,9,8,MATCH,0
+ckpt_100,1,mode=dynamic conns=4 ckptMs=100,1073741824,3.233,3.822,332.12,4,10,9,MATCH,0
+ckpt_nf2000,1,mode=dynamic conns=4 ckptMs=2000 bug=no-force,1073741824,3.665,4.221,292.97,4,7,6,MATCH,0
+ckpt_0,1,mode=dynamic conns=4 ckptMs=0,1073741824,3.745,4.362,286.71,4,7,6,MATCH,0
+ckpt_2000,1,mode=dynamic conns=4 ckptMs=2000,0,nan,3.796,,4,,0,MISMATCH,1
+ckpt_500,1,mode=dynamic conns=4 ckptMs=500,1073741824,3.033,3.645,354.02,4,11,10,MATCH,0
+ckpt_100,1,mode=dynamic conns=4 ckptMs=100,1073741824,3.046,3.622,352.51,4,8,7,MATCH,0
+ckpt_nf2000,1,mode=dynamic conns=4 ckptMs=2000 bug=no-force,1073741824,2.919,3.438,367.85,4,11,10,MATCH,0
+ckpt_0,1,mode=dynamic conns=4 ckptMs=0,1073741824,3.589,4.227,299.18,4,9,8,MATCH,0
+ckpt_2000,1,mode=dynamic conns=4 ckptMs=2000,1073741824,3.448,4.080,311.41,4,7,6,MATCH,0
+ckpt_500,1,mode=dynamic conns=4 ckptMs=500,0,nan,3.606,,4,,0,MISMATCH,1
+ckpt_100,1,mode=dynamic conns=4 ckptMs=100,0,nan,3.205,,4,,0,MISMATCH,1
+ckpt_nf2000,1,mode=dynamic conns=4 ckptMs=2000 bug=no-force,1073741824,4.073,4.644,263.62,4,9,8,MATCH,0
+# Direct reproduction (4 runs, ckptMs=500): 2 of 4 printed the ClosedChannelException stack trace.

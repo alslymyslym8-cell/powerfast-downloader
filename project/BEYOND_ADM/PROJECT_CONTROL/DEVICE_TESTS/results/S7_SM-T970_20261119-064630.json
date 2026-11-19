@@ -1,0 +1,1857 @@
+{
+  "spike": "S7",
+  "writtenAt": "2026-11-19T06:46:30.599+0300",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "samsung",
+    "skin": "One UI",
+    "brand": "samsung",
+    "model": "SM-T970",
+    "device": "gts7xlwifi",
+    "sdkInt": 33,
+    "release": "13",
+    "securityPatch": "2024-08-01",
+    "buildDisplay": "TP1A.220624.014.T970XXS7DXH1",
+    "fingerprint": "samsung\/gts7xlwifixx\/gts7xlwifi:13\/TP1A.220624.014\/T970XXS7DXH1:user\/release-keys",
+    "supportedAbis": "arm64-v8a,armeabi-v7a,armeabi",
+    "elapsedSinceBootMs": 91790204
+  },
+  "summary": {
+    "fgsStarts": "1",
+    "timeoutsSeen": "0",
+    "crashesOrAnrsInExitInfo": "0",
+    "fgsStartFailures": "0",
+    "heartbeatsInDoze": "0",
+    "heartbeatsInDozeWithBytes": "0",
+    "q1_networkUpUnderFgsInDoze": "no Doze observed yet",
+    "q2_window": "Derive from the start\/onTimeout timestamps in rows: if the limit counts total FGS time over a rolling 24 h it is sliding; if it resets at fixed times it is fixed.",
+    "verdictSoFar": "0\/20 timeouts, 0 crash\/ANR",
+    "criterion": "No crash at timeout in 20 attempts; documented answers to both questions: does the network stay up under FGS in Doze, and is the 6-hour window sliding or fixed?"
+  },
+  "rows": [
+    {
+      "time": "2026-11-19T06:31:03.732+0300",
+      "elapsedMs": "90863337",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T06:31:03.748+0300",
+      "elapsedMs": "90863353",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T06:31:04.765+0300",
+      "elapsedMs": "90864370",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:07.622+0300",
+      "elapsedMs": "90867226",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:10.517+0300",
+      "elapsedMs": "90870122",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:13.232+0300",
+      "elapsedMs": "90872836",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:15.952+0300",
+      "elapsedMs": "90875556",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:18.679+0300",
+      "elapsedMs": "90878284",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:21.437+0300",
+      "elapsedMs": "90881042",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:24.172+0300",
+      "elapsedMs": "90883777",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:26.949+0300",
+      "elapsedMs": "90886554",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:29.692+0300",
+      "elapsedMs": "90889296",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:32.472+0300",
+      "elapsedMs": "90892077",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:35.213+0300",
+      "elapsedMs": "90894817",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:37.920+0300",
+      "elapsedMs": "90897524",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:40.763+0300",
+      "elapsedMs": "90900368",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:43.700+0300",
+      "elapsedMs": "90903306",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:46.665+0300",
+      "elapsedMs": "90906270",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:49.629+0300",
+      "elapsedMs": "90909235",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:52.391+0300",
+      "elapsedMs": "90911996",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:55.218+0300",
+      "elapsedMs": "90914824",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:31:58.015+0300",
+      "elapsedMs": "90917619",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:00.780+0300",
+      "elapsedMs": "90920384",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:03.499+0300",
+      "elapsedMs": "90923103",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:03.792+0300",
+      "elapsedMs": "90923397",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T06:32:06.384+0300",
+      "elapsedMs": "90925989",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:09.112+0300",
+      "elapsedMs": "90928716",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:11.850+0300",
+      "elapsedMs": "90931454",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:14.607+0300",
+      "elapsedMs": "90934212",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:17.333+0300",
+      "elapsedMs": "90936938",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:20.084+0300",
+      "elapsedMs": "90939689",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:22.801+0300",
+      "elapsedMs": "90942406",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:25.507+0300",
+      "elapsedMs": "90945112",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:28.230+0300",
+      "elapsedMs": "90947835",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:30.953+0300",
+      "elapsedMs": "90950557",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:33.686+0300",
+      "elapsedMs": "90953290",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:36.415+0300",
+      "elapsedMs": "90956019",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:39.128+0300",
+      "elapsedMs": "90958733",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:41.890+0300",
+      "elapsedMs": "90961494",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:44.678+0300",
+      "elapsedMs": "90964283",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:47.402+0300",
+      "elapsedMs": "90967006",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:50.128+0300",
+      "elapsedMs": "90969733",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:52.866+0300",
+      "elapsedMs": "90972470",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:55.604+0300",
+      "elapsedMs": "90975208",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:32:58.325+0300",
+      "elapsedMs": "90977929",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:01.095+0300",
+      "elapsedMs": "90980699",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:03.794+0300",
+      "elapsedMs": "90983399",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T06:33:03.811+0300",
+      "elapsedMs": "90983415",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:06.671+0300",
+      "elapsedMs": "90986276",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:09.391+0300",
+      "elapsedMs": "90988995",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:12.114+0300",
+      "elapsedMs": "90991718",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:14.924+0300",
+      "elapsedMs": "90994529",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:17.644+0300",
+      "elapsedMs": "90997249",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:20.360+0300",
+      "elapsedMs": "90999964",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:23.078+0300",
+      "elapsedMs": "91002682",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:25.791+0300",
+      "elapsedMs": "91005396",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:28.684+0300",
+      "elapsedMs": "91008289",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:31.431+0300",
+      "elapsedMs": "91011035",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:34.313+0300",
+      "elapsedMs": "91013917",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:37.153+0300",
+      "elapsedMs": "91016757",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:39.868+0300",
+      "elapsedMs": "91019472",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:42.564+0300",
+      "elapsedMs": "91022168",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:45.298+0300",
+      "elapsedMs": "91024902",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:48.148+0300",
+      "elapsedMs": "91027753",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:50.880+0300",
+      "elapsedMs": "91030484",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:53.613+0300",
+      "elapsedMs": "91033217",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:56.380+0300",
+      "elapsedMs": "91035985",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:33:59.268+0300",
+      "elapsedMs": "91038873",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:01.986+0300",
+      "elapsedMs": "91041590",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:03.796+0300",
+      "elapsedMs": "91043400",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=3"
+    },
+    {
+      "time": "2026-11-19T06:34:04.814+0300",
+      "elapsedMs": "91044418",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:07.683+0300",
+      "elapsedMs": "91047287",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:10.393+0300",
+      "elapsedMs": "91049998",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:13.119+0300",
+      "elapsedMs": "91052723",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:15.822+0300",
+      "elapsedMs": "91055427",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:18.562+0300",
+      "elapsedMs": "91058166",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:21.292+0300",
+      "elapsedMs": "91060896",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:24.025+0300",
+      "elapsedMs": "91063630",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:26.847+0300",
+      "elapsedMs": "91066451",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:29.584+0300",
+      "elapsedMs": "91069189",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:32.345+0300",
+      "elapsedMs": "91071950",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:35.042+0300",
+      "elapsedMs": "91074647",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:37.762+0300",
+      "elapsedMs": "91077366",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:40.503+0300",
+      "elapsedMs": "91080107",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:43.222+0300",
+      "elapsedMs": "91082827",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:45.939+0300",
+      "elapsedMs": "91085544",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:48.760+0300",
+      "elapsedMs": "91088364",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:51.576+0300",
+      "elapsedMs": "91091180",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:54.288+0300",
+      "elapsedMs": "91093892",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:57.014+0300",
+      "elapsedMs": "91096618",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:34:59.723+0300",
+      "elapsedMs": "91099327",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:02.553+0300",
+      "elapsedMs": "91102157",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:03.797+0300",
+      "elapsedMs": "91103402",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=4"
+    },
+    {
+      "time": "2026-11-19T06:35:05.301+0300",
+      "elapsedMs": "91104905",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:08.169+0300",
+      "elapsedMs": "91107773",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:10.883+0300",
+      "elapsedMs": "91110487",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:13.602+0300",
+      "elapsedMs": "91113206",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:16.292+0300",
+      "elapsedMs": "91115897",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:19.024+0300",
+      "elapsedMs": "91118628",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:21.738+0300",
+      "elapsedMs": "91121343",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:24.472+0300",
+      "elapsedMs": "91124077",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:27.211+0300",
+      "elapsedMs": "91126816",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:29.927+0300",
+      "elapsedMs": "91129531",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:32.673+0300",
+      "elapsedMs": "91132277",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:35.384+0300",
+      "elapsedMs": "91134989",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:38.084+0300",
+      "elapsedMs": "91137688",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:40.951+0300",
+      "elapsedMs": "91140556",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:43.648+0300",
+      "elapsedMs": "91143252",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:46.394+0300",
+      "elapsedMs": "91145998",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:49.102+0300",
+      "elapsedMs": "91148706",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:51.834+0300",
+      "elapsedMs": "91151438",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:54.546+0300",
+      "elapsedMs": "91154151",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:35:57.274+0300",
+      "elapsedMs": "91156878",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:00.099+0300",
+      "elapsedMs": "91159704",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:02.844+0300",
+      "elapsedMs": "91162449",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:03.799+0300",
+      "elapsedMs": "91163404",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=5"
+    },
+    {
+      "time": "2026-11-19T06:36:05.543+0300",
+      "elapsedMs": "91165147",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:08.415+0300",
+      "elapsedMs": "91168019",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:11.180+0300",
+      "elapsedMs": "91170784",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:13.906+0300",
+      "elapsedMs": "91173510",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:16.614+0300",
+      "elapsedMs": "91176218",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:19.346+0300",
+      "elapsedMs": "91178950",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:22.086+0300",
+      "elapsedMs": "91181691",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:24.897+0300",
+      "elapsedMs": "91184501",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:27.616+0300",
+      "elapsedMs": "91187220",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:30.319+0300",
+      "elapsedMs": "91189924",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:33.067+0300",
+      "elapsedMs": "91192672",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:35.794+0300",
+      "elapsedMs": "91195399",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:38.524+0300",
+      "elapsedMs": "91198128",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:41.283+0300",
+      "elapsedMs": "91200888",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:44.017+0300",
+      "elapsedMs": "91203622",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:46.726+0300",
+      "elapsedMs": "91206330",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:49.443+0300",
+      "elapsedMs": "91209048",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:52.139+0300",
+      "elapsedMs": "91211743",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:54.867+0300",
+      "elapsedMs": "91214472",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:36:57.597+0300",
+      "elapsedMs": "91217201",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:00.317+0300",
+      "elapsedMs": "91219921",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:03.035+0300",
+      "elapsedMs": "91222639",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:03.802+0300",
+      "elapsedMs": "91223406",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=6"
+    },
+    {
+      "time": "2026-11-19T06:37:05.729+0300",
+      "elapsedMs": "91225333",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:08.599+0300",
+      "elapsedMs": "91228203",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:11.328+0300",
+      "elapsedMs": "91230932",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:14.053+0300",
+      "elapsedMs": "91233657",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:16.768+0300",
+      "elapsedMs": "91236373",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:19.472+0300",
+      "elapsedMs": "91239076",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:36.492+0300",
+      "elapsedMs": "91256096",
+      "event": "transfer error: failed to connect to fsn1-speed.hetzner.com\/78.46.170.2 (port 443) from \/100.120.131.11 (port 55734) after 15000ms; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:37:53.504+0300",
+      "elapsedMs": "91273109",
+      "event": "transfer error: failed to connect to fsn1-speed.hetzner.com\/78.46.170.2 (port 443) from \/100.120.131.11 (port 55752) after 15000ms; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:03.805+0300",
+      "elapsedMs": "91283409",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=7"
+    },
+    {
+      "time": "2026-11-19T06:38:10.515+0300",
+      "elapsedMs": "91290120",
+      "event": "transfer error: failed to connect to fsn1-speed.hetzner.com\/78.46.170.2 (port 443) from \/100.120.131.11 (port 55770) after 15000ms; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:13.446+0300",
+      "elapsedMs": "91293051",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:16.177+0300",
+      "elapsedMs": "91295782",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:18.880+0300",
+      "elapsedMs": "91298484",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:21.605+0300",
+      "elapsedMs": "91301210",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:24.336+0300",
+      "elapsedMs": "91303941",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:27.076+0300",
+      "elapsedMs": "91306681",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:29.808+0300",
+      "elapsedMs": "91309413",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:32.523+0300",
+      "elapsedMs": "91312128",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:35.240+0300",
+      "elapsedMs": "91314845",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:37.956+0300",
+      "elapsedMs": "91317561",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:40.669+0300",
+      "elapsedMs": "91320273",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:43.379+0300",
+      "elapsedMs": "91322983",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:46.095+0300",
+      "elapsedMs": "91325699",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:48.960+0300",
+      "elapsedMs": "91328565",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:51.789+0300",
+      "elapsedMs": "91331393",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:54.596+0300",
+      "elapsedMs": "91334201",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:38:57.503+0300",
+      "elapsedMs": "91337108",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:00.375+0300",
+      "elapsedMs": "91339979",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:03.182+0300",
+      "elapsedMs": "91342787",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:03.807+0300",
+      "elapsedMs": "91343412",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=8"
+    },
+    {
+      "time": "2026-11-19T06:39:06.039+0300",
+      "elapsedMs": "91345643",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:08.824+0300",
+      "elapsedMs": "91348428",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:12.197+0300",
+      "elapsedMs": "91351801",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:15.842+0300",
+      "elapsedMs": "91355446",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:18.613+0300",
+      "elapsedMs": "91358218",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:21.311+0300",
+      "elapsedMs": "91360916",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:24.020+0300",
+      "elapsedMs": "91363625",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:26.975+0300",
+      "elapsedMs": "91366579",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:29.680+0300",
+      "elapsedMs": "91369284",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:32.427+0300",
+      "elapsedMs": "91372031",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:35.170+0300",
+      "elapsedMs": "91374775",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:37.971+0300",
+      "elapsedMs": "91377576",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:40.775+0300",
+      "elapsedMs": "91380379",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:43.508+0300",
+      "elapsedMs": "91383112",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:46.207+0300",
+      "elapsedMs": "91385811",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:48.921+0300",
+      "elapsedMs": "91388526",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:51.641+0300",
+      "elapsedMs": "91391246",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:54.348+0300",
+      "elapsedMs": "91393952",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:57.136+0300",
+      "elapsedMs": "91396741",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:39:59.901+0300",
+      "elapsedMs": "91399505",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:02.598+0300",
+      "elapsedMs": "91402202",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:03.809+0300",
+      "elapsedMs": "91403413",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=9"
+    },
+    {
+      "time": "2026-11-19T06:40:05.298+0300",
+      "elapsedMs": "91404902",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:08.022+0300",
+      "elapsedMs": "91407626",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:10.715+0300",
+      "elapsedMs": "91410319",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:13.496+0300",
+      "elapsedMs": "91413100",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:16.404+0300",
+      "elapsedMs": "91416009",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:19.158+0300",
+      "elapsedMs": "91418762",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:21.881+0300",
+      "elapsedMs": "91421486",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:24.600+0300",
+      "elapsedMs": "91424205",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:27.309+0300",
+      "elapsedMs": "91426913",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:30.031+0300",
+      "elapsedMs": "91429635",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:32.752+0300",
+      "elapsedMs": "91432357",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:35.463+0300",
+      "elapsedMs": "91435068",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:38.187+0300",
+      "elapsedMs": "91437791",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:40.901+0300",
+      "elapsedMs": "91440506",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:43.638+0300",
+      "elapsedMs": "91443242",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:46.359+0300",
+      "elapsedMs": "91445964",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:49.081+0300",
+      "elapsedMs": "91448685",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:51.809+0300",
+      "elapsedMs": "91451413",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:54.546+0300",
+      "elapsedMs": "91454150",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:40:57.288+0300",
+      "elapsedMs": "91456893",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:00.034+0300",
+      "elapsedMs": "91459639",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:02.749+0300",
+      "elapsedMs": "91462353",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:03.811+0300",
+      "elapsedMs": "91463416",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=10"
+    },
+    {
+      "time": "2026-11-19T06:41:05.463+0300",
+      "elapsedMs": "91465067",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:08.179+0300",
+      "elapsedMs": "91467784",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:10.904+0300",
+      "elapsedMs": "91470509",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:13.679+0300",
+      "elapsedMs": "91473284",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:16.605+0300",
+      "elapsedMs": "91476209",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:19.411+0300",
+      "elapsedMs": "91479016",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:22.156+0300",
+      "elapsedMs": "91481761",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:24.876+0300",
+      "elapsedMs": "91484481",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:27.600+0300",
+      "elapsedMs": "91487204",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:30.391+0300",
+      "elapsedMs": "91489996",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:33.114+0300",
+      "elapsedMs": "91492719",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:35.835+0300",
+      "elapsedMs": "91495440",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:38.571+0300",
+      "elapsedMs": "91498176",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:41.301+0300",
+      "elapsedMs": "91500905",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:44.095+0300",
+      "elapsedMs": "91503700",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:46.807+0300",
+      "elapsedMs": "91506411",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:49.566+0300",
+      "elapsedMs": "91509171",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:52.403+0300",
+      "elapsedMs": "91512008",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:55.123+0300",
+      "elapsedMs": "91514728",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:41:57.846+0300",
+      "elapsedMs": "91517451",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:00.688+0300",
+      "elapsedMs": "91520292",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:03.438+0300",
+      "elapsedMs": "91523042",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:03.813+0300",
+      "elapsedMs": "91523417",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=11"
+    },
+    {
+      "time": "2026-11-19T06:42:06.157+0300",
+      "elapsedMs": "91525761",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:08.879+0300",
+      "elapsedMs": "91528484",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:11.600+0300",
+      "elapsedMs": "91531205",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:14.306+0300",
+      "elapsedMs": "91533910",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:17.199+0300",
+      "elapsedMs": "91536803",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:19.950+0300",
+      "elapsedMs": "91539555",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:22.705+0300",
+      "elapsedMs": "91542310",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:25.658+0300",
+      "elapsedMs": "91545263",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:28.553+0300",
+      "elapsedMs": "91548157",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:31.410+0300",
+      "elapsedMs": "91551015",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:34.157+0300",
+      "elapsedMs": "91553762",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:36.893+0300",
+      "elapsedMs": "91556498",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:39.636+0300",
+      "elapsedMs": "91559241",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:42.376+0300",
+      "elapsedMs": "91561981",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:45.096+0300",
+      "elapsedMs": "91564701",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:47.858+0300",
+      "elapsedMs": "91567463",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:50.570+0300",
+      "elapsedMs": "91570175",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:53.302+0300",
+      "elapsedMs": "91572907",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:56.037+0300",
+      "elapsedMs": "91575642",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:42:58.769+0300",
+      "elapsedMs": "91578374",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:01.484+0300",
+      "elapsedMs": "91581089",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:03.816+0300",
+      "elapsedMs": "91583421",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=12"
+    },
+    {
+      "time": "2026-11-19T06:43:04.216+0300",
+      "elapsedMs": "91583821",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:06.986+0300",
+      "elapsedMs": "91586591",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:09.911+0300",
+      "elapsedMs": "91589516",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:12.719+0300",
+      "elapsedMs": "91592324",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:15.464+0300",
+      "elapsedMs": "91595069",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:18.358+0300",
+      "elapsedMs": "91597963",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:21.088+0300",
+      "elapsedMs": "91600693",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:23.819+0300",
+      "elapsedMs": "91603424",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:26.528+0300",
+      "elapsedMs": "91606133",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:29.265+0300",
+      "elapsedMs": "91608870",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:32.010+0300",
+      "elapsedMs": "91611616",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:34.787+0300",
+      "elapsedMs": "91614391",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:37.523+0300",
+      "elapsedMs": "91617127",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:40.253+0300",
+      "elapsedMs": "91619857",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:42.956+0300",
+      "elapsedMs": "91622561",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:45.725+0300",
+      "elapsedMs": "91625330",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:48.459+0300",
+      "elapsedMs": "91628064",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:51.188+0300",
+      "elapsedMs": "91630793",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:53.914+0300",
+      "elapsedMs": "91633520",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:56.634+0300",
+      "elapsedMs": "91636239",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:43:59.376+0300",
+      "elapsedMs": "91638981",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:02.108+0300",
+      "elapsedMs": "91641713",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:03.820+0300",
+      "elapsedMs": "91643424",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=13"
+    },
+    {
+      "time": "2026-11-19T06:44:04.839+0300",
+      "elapsedMs": "91644444",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:07.620+0300",
+      "elapsedMs": "91647225",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:10.386+0300",
+      "elapsedMs": "91649992",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:13.114+0300",
+      "elapsedMs": "91652719",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:15.861+0300",
+      "elapsedMs": "91655466",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:18.770+0300",
+      "elapsedMs": "91658375",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:21.509+0300",
+      "elapsedMs": "91661114",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:24.276+0300",
+      "elapsedMs": "91663881",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:27.048+0300",
+      "elapsedMs": "91666654",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:29.864+0300",
+      "elapsedMs": "91669469",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:32.614+0300",
+      "elapsedMs": "91672219",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:35.370+0300",
+      "elapsedMs": "91674975",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:38.081+0300",
+      "elapsedMs": "91677685",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:40.946+0300",
+      "elapsedMs": "91680551",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:43.687+0300",
+      "elapsedMs": "91683292",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:46.414+0300",
+      "elapsedMs": "91686019",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:49.149+0300",
+      "elapsedMs": "91688754",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:51.892+0300",
+      "elapsedMs": "91691497",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:54.592+0300",
+      "elapsedMs": "91694197",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:44:57.286+0300",
+      "elapsedMs": "91696891",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:00.006+0300",
+      "elapsedMs": "91699610",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:02.714+0300",
+      "elapsedMs": "91702318",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:03.822+0300",
+      "elapsedMs": "91703426",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=14"
+    },
+    {
+      "time": "2026-11-19T06:45:05.432+0300",
+      "elapsedMs": "91705037",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:08.159+0300",
+      "elapsedMs": "91707764",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:15.106+0300",
+      "elapsedMs": "91714711",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:17.821+0300",
+      "elapsedMs": "91717426",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:20.789+0300",
+      "elapsedMs": "91720394",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:23.539+0300",
+      "elapsedMs": "91723144",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:26.320+0300",
+      "elapsedMs": "91725925",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:29.054+0300",
+      "elapsedMs": "91728659",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:31.776+0300",
+      "elapsedMs": "91731382",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:34.491+0300",
+      "elapsedMs": "91734096",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:37.234+0300",
+      "elapsedMs": "91736839",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:39.971+0300",
+      "elapsedMs": "91739576",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:42.756+0300",
+      "elapsedMs": "91742361",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:45.522+0300",
+      "elapsedMs": "91745127",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:48.252+0300",
+      "elapsedMs": "91747857",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:50.963+0300",
+      "elapsedMs": "91750568",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:53.695+0300",
+      "elapsedMs": "91753300",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:56.410+0300",
+      "elapsedMs": "91756015",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:45:59.146+0300",
+      "elapsedMs": "91758752",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:01.938+0300",
+      "elapsedMs": "91761543",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:03.825+0300",
+      "elapsedMs": "91763430",
+      "event": "heartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=15"
+    },
+    {
+      "time": "2026-11-19T06:46:04.695+0300",
+      "elapsedMs": "91764300",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:07.426+0300",
+      "elapsedMs": "91767031",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:10.153+0300",
+      "elapsedMs": "91769758",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:12.881+0300",
+      "elapsedMs": "91772486",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:15.609+0300",
+      "elapsedMs": "91775213",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:18.323+0300",
+      "elapsedMs": "91777928",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:21.210+0300",
+      "elapsedMs": "91780814",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:23.984+0300",
+      "elapsedMs": "91783588",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "time": "2026-11-19T06:46:26.724+0300",
+      "elapsedMs": "91786329",
+      "event": "transfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s"
+    },
+    {
+      "timestamp": "1795059697531",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059689404",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059676635",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059663063",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059647579",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059642244",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059639057",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059637846",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059635145",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059632813",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059629916",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059628131",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059624696",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059620916",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059617161",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795059614590",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    }
+  ],
+  "eventLogs": {
+    "s7": "2026-11-19T06:31:03.732+0300\t90863337\tstart requested from UI\n2026-11-19T06:31:03.748+0300\t90863353\tstartForeground ok\n2026-11-19T06:31:04.765+0300\t90864370\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:07.622+0300\t90867226\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:10.517+0300\t90870122\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:13.232+0300\t90872836\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:15.952+0300\t90875556\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:18.679+0300\t90878284\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:21.437+0300\t90881042\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:24.172+0300\t90883777\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:26.949+0300\t90886554\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:29.692+0300\t90889296\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:32.472+0300\t90892077\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:35.213+0300\t90894817\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:37.920+0300\t90897524\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:40.763+0300\t90900368\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:43.700+0300\t90903306\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:46.665+0300\t90906270\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:49.629+0300\t90909235\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:52.391+0300\t90911996\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:55.218+0300\t90914824\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:31:58.015+0300\t90917619\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:00.780+0300\t90920384\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:03.499+0300\t90923103\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:03.792+0300\t90923397\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=1\n2026-11-19T06:32:06.384+0300\t90925989\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:09.112+0300\t90928716\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:11.850+0300\t90931454\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:14.607+0300\t90934212\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:17.333+0300\t90936938\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:20.084+0300\t90939689\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:22.801+0300\t90942406\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:25.507+0300\t90945112\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:28.230+0300\t90947835\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:30.953+0300\t90950557\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:33.686+0300\t90953290\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:36.415+0300\t90956019\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:39.128+0300\t90958733\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:41.890+0300\t90961494\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:44.678+0300\t90964283\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:47.402+0300\t90967006\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:50.128+0300\t90969733\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:52.866+0300\t90972470\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:55.604+0300\t90975208\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:32:58.325+0300\t90977929\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:01.095+0300\t90980699\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:03.794+0300\t90983399\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=2\n2026-11-19T06:33:03.811+0300\t90983415\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:06.671+0300\t90986276\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:09.391+0300\t90988995\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:12.114+0300\t90991718\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:14.924+0300\t90994529\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:17.644+0300\t90997249\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:20.360+0300\t90999964\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:23.078+0300\t91002682\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:25.791+0300\t91005396\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:28.684+0300\t91008289\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:31.431+0300\t91011035\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:34.313+0300\t91013917\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:37.153+0300\t91016757\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:39.868+0300\t91019472\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:42.564+0300\t91022168\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:45.298+0300\t91024902\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:48.148+0300\t91027753\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:50.880+0300\t91030484\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:53.613+0300\t91033217\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:56.380+0300\t91035985\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:33:59.268+0300\t91038873\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:01.986+0300\t91041590\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:03.796+0300\t91043400\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=3\n2026-11-19T06:34:04.814+0300\t91044418\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:07.683+0300\t91047287\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:10.393+0300\t91049998\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:13.119+0300\t91052723\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:15.822+0300\t91055427\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:18.562+0300\t91058166\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:21.292+0300\t91060896\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:24.025+0300\t91063630\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:26.847+0300\t91066451\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:29.584+0300\t91069189\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:32.345+0300\t91071950\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:35.042+0300\t91074647\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:37.762+0300\t91077366\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:40.503+0300\t91080107\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:43.222+0300\t91082827\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:45.939+0300\t91085544\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:48.760+0300\t91088364\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:51.576+0300\t91091180\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:54.288+0300\t91093892\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:57.014+0300\t91096618\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:34:59.723+0300\t91099327\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:02.553+0300\t91102157\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:03.797+0300\t91103402\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=4\n2026-11-19T06:35:05.301+0300\t91104905\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:08.169+0300\t91107773\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:10.883+0300\t91110487\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:13.602+0300\t91113206\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:16.292+0300\t91115897\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:19.024+0300\t91118628\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:21.738+0300\t91121343\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:24.472+0300\t91124077\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:27.211+0300\t91126816\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:29.927+0300\t91129531\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:32.673+0300\t91132277\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:35.384+0300\t91134989\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:38.084+0300\t91137688\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:40.951+0300\t91140556\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:43.648+0300\t91143252\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:46.394+0300\t91145998\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:49.102+0300\t91148706\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:51.834+0300\t91151438\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:54.546+0300\t91154151\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:35:57.274+0300\t91156878\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:00.099+0300\t91159704\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:02.844+0300\t91162449\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:03.799+0300\t91163404\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=5\n2026-11-19T06:36:05.543+0300\t91165147\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:08.415+0300\t91168019\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:11.180+0300\t91170784\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:13.906+0300\t91173510\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:16.614+0300\t91176218\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:19.346+0300\t91178950\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:22.086+0300\t91181691\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:24.897+0300\t91184501\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:27.616+0300\t91187220\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:30.319+0300\t91189924\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:33.067+0300\t91192672\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:35.794+0300\t91195399\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:38.524+0300\t91198128\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:41.283+0300\t91200888\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:44.017+0300\t91203622\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:46.726+0300\t91206330\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:49.443+0300\t91209048\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:52.139+0300\t91211743\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:54.867+0300\t91214472\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:36:57.597+0300\t91217201\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:00.317+0300\t91219921\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:03.035+0300\t91222639\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:03.802+0300\t91223406\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=6\n2026-11-19T06:37:05.729+0300\t91225333\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:08.599+0300\t91228203\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:11.328+0300\t91230932\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:14.053+0300\t91233657\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:16.768+0300\t91236373\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:19.472+0300\t91239076\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:37:36.492+0300\t91256096\ttransfer error: failed to connect to fsn1-speed.hetzner.com\/78.46.170.2 (port 443) from \/100.120.131.11 (port 55734) after 15000ms; retry in 2 s\n2026-11-19T06:37:53.504+0300\t91273109\ttransfer error: failed to connect to fsn1-speed.hetzner.com\/78.46.170.2 (port 443) from \/100.120.131.11 (port 55752) after 15000ms; retry in 2 s\n2026-11-19T06:38:03.805+0300\t91283409\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=7\n2026-11-19T06:38:10.515+0300\t91290120\ttransfer error: failed to connect to fsn1-speed.hetzner.com\/78.46.170.2 (port 443) from \/100.120.131.11 (port 55770) after 15000ms; retry in 2 s\n2026-11-19T06:38:13.446+0300\t91293051\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:16.177+0300\t91295782\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:18.880+0300\t91298484\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:21.605+0300\t91301210\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:24.336+0300\t91303941\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:27.076+0300\t91306681\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:29.808+0300\t91309413\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:32.523+0300\t91312128\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:35.240+0300\t91314845\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:37.956+0300\t91317561\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:40.669+0300\t91320273\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:43.379+0300\t91322983\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:46.095+0300\t91325699\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:48.960+0300\t91328565\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:51.789+0300\t91331393\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:54.596+0300\t91334201\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:38:57.503+0300\t91337108\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:00.375+0300\t91339979\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:03.182+0300\t91342787\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:03.807+0300\t91343412\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=8\n2026-11-19T06:39:06.039+0300\t91345643\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:08.824+0300\t91348428\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:12.197+0300\t91351801\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:15.842+0300\t91355446\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:18.613+0300\t91358218\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:21.311+0300\t91360916\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:24.020+0300\t91363625\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:26.975+0300\t91366579\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:29.680+0300\t91369284\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:32.427+0300\t91372031\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:35.170+0300\t91374775\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:37.971+0300\t91377576\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:40.775+0300\t91380379\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:43.508+0300\t91383112\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:46.207+0300\t91385811\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:48.921+0300\t91388526\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:51.641+0300\t91391246\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:54.348+0300\t91393952\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:57.136+0300\t91396741\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:39:59.901+0300\t91399505\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:02.598+0300\t91402202\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:03.809+0300\t91403413\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=9\n2026-11-19T06:40:05.298+0300\t91404902\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:08.022+0300\t91407626\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:10.715+0300\t91410319\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:13.496+0300\t91413100\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:16.404+0300\t91416009\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:19.158+0300\t91418762\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:21.881+0300\t91421486\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:24.600+0300\t91424205\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:27.309+0300\t91426913\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:30.031+0300\t91429635\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:32.752+0300\t91432357\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:35.463+0300\t91435068\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:38.187+0300\t91437791\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:40.901+0300\t91440506\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:43.638+0300\t91443242\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:46.359+0300\t91445964\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:49.081+0300\t91448685\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:51.809+0300\t91451413\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:54.546+0300\t91454150\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:40:57.288+0300\t91456893\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:00.034+0300\t91459639\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:02.749+0300\t91462353\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:03.811+0300\t91463416\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=10\n2026-11-19T06:41:05.463+0300\t91465067\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:08.179+0300\t91467784\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:10.904+0300\t91470509\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:13.679+0300\t91473284\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:16.605+0300\t91476209\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:19.411+0300\t91479016\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:22.156+0300\t91481761\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:24.876+0300\t91484481\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:27.600+0300\t91487204\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:30.391+0300\t91489996\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:33.114+0300\t91492719\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:35.835+0300\t91495440\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:38.571+0300\t91498176\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:41.301+0300\t91500905\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:44.095+0300\t91503700\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:46.807+0300\t91506411\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:49.566+0300\t91509171\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:52.403+0300\t91512008\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:55.123+0300\t91514728\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:41:57.846+0300\t91517451\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:00.688+0300\t91520292\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:03.438+0300\t91523042\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:03.813+0300\t91523417\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=11\n2026-11-19T06:42:06.157+0300\t91525761\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:08.879+0300\t91528484\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:11.600+0300\t91531205\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:14.306+0300\t91533910\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:17.199+0300\t91536803\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:19.950+0300\t91539555\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:22.705+0300\t91542310\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:25.658+0300\t91545263\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:28.553+0300\t91548157\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:31.410+0300\t91551015\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:34.157+0300\t91553762\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:36.893+0300\t91556498\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:39.636+0300\t91559241\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:42.376+0300\t91561981\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:45.096+0300\t91564701\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:47.858+0300\t91567463\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:50.570+0300\t91570175\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:53.302+0300\t91572907\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:56.037+0300\t91575642\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:42:58.769+0300\t91578374\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:01.484+0300\t91581089\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:03.816+0300\t91583421\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=12\n2026-11-19T06:43:04.216+0300\t91583821\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:06.986+0300\t91586591\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:09.911+0300\t91589516\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:12.719+0300\t91592324\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:15.464+0300\t91595069\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:18.358+0300\t91597963\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:21.088+0300\t91600693\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:23.819+0300\t91603424\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:26.528+0300\t91606133\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:29.265+0300\t91608870\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:32.010+0300\t91611616\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:34.787+0300\t91614391\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:37.523+0300\t91617127\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:40.253+0300\t91619857\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:42.956+0300\t91622561\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:45.725+0300\t91625330\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:48.459+0300\t91628064\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:51.188+0300\t91630793\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:53.914+0300\t91633520\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:56.634+0300\t91636239\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:43:59.376+0300\t91638981\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:02.108+0300\t91641713\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:03.820+0300\t91643424\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=13\n2026-11-19T06:44:04.839+0300\t91644444\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:07.620+0300\t91647225\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:10.386+0300\t91649992\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:13.114+0300\t91652719\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:15.861+0300\t91655466\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:18.770+0300\t91658375\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:21.509+0300\t91661114\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:24.276+0300\t91663881\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:27.048+0300\t91666654\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:29.864+0300\t91669469\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:32.614+0300\t91672219\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:35.370+0300\t91674975\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:38.081+0300\t91677685\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:40.946+0300\t91680551\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:43.687+0300\t91683292\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:46.414+0300\t91686019\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:49.149+0300\t91688754\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:51.892+0300\t91691497\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:54.592+0300\t91694197\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:44:57.286+0300\t91696891\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:00.006+0300\t91699610\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:02.714+0300\t91702318\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:03.822+0300\t91703426\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=14\n2026-11-19T06:45:05.432+0300\t91705037\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:08.159+0300\t91707764\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:15.106+0300\t91714711\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:17.821+0300\t91717426\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:20.789+0300\t91720394\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:23.539+0300\t91723144\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:26.320+0300\t91725925\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:29.054+0300\t91728659\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:31.776+0300\t91731382\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:34.491+0300\t91734096\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:37.234+0300\t91736839\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:39.971+0300\t91739576\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:42.756+0300\t91742361\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:45.522+0300\t91745127\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:48.252+0300\t91747857\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:50.963+0300\t91750568\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:53.695+0300\t91753300\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:56.410+0300\t91756015\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:45:59.146+0300\t91758752\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:01.938+0300\t91761543\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:03.825+0300\t91763430\theartbeat bytesLastMin=0 idle=false interactive=true network=true runMin=15\n2026-11-19T06:46:04.695+0300\t91764300\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:07.426+0300\t91767031\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:10.153+0300\t91769758\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:12.881+0300\t91772486\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:15.609+0300\t91775213\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:18.323+0300\t91777928\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:21.210+0300\t91780814\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:23.984+0300\t91783588\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:26.724+0300\t91786329\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n2026-11-19T06:46:29.430+0300\t91789034\ttransfer error: unexpected end of stream on https:\/\/fsn1-speed.hetzner.com\/...; retry in 2 s\n",
+    "boot": "",
+    "app": "2026-11-19T06:26:18.966+0300\t90578571\tprocess start (main)\n2026-11-19T06:26:19.013+0300\t90578618\tUI opened\n"
+  }
+}

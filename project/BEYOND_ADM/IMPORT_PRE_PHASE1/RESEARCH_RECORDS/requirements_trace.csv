@@ -1,0 +1,530 @@
+req_id,section,requirement,coverage,covering_ids,what_is_missing
+REQ-1.1,1. CORE VISION,"I want to build the most comprehensive, powerful, intelligent, and extensible Android download manager possible.",COVERED,plan 1.1,
+REQ-1.2,1. CORE VISION,The objective is not to create another conventional download manager with a limited set of familiar features.,COVERED,plan 1.1; plan 5.7,
+REQ-1.3,1. CORE VISION,"I want a universal downloading and digital resource acquisition platform capable of discovering, detecting, acquiring, downloading, transferring, organizing, monitoring, verifying, and managing the widest technically and legally feasible range of digital resources from the internet and supported network sources.",PARTIAL,plan 1.1; plan 5.6,"Plan vision speaks of files, streams and torrents in one queue; it does not name discovery, transfer (cloud-to-cloud, upload) or verification-by-content as product pillars. | Added: R-0057; R-0083; R-0067 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-1.4,1. CORE VISION,"The platform must combine the best capabilities of existing download managers, browser download engines, media acquisition tools, torrent clients, cloud transfer tools, file transfer clients, and other relevant technologies.",COVERED,plan 1.1; plan 5.3; plan 5.4; plan 5.5; plan 5.6,
+REQ-1.5,1. CORE VISION,Ordinary smartphone users,COVERED,plan 1.2; N-086,
+REQ-1.6,1. CORE VISION,Students and researchers,PARTIAL,N-048; N-049; N-120,"No student/researcher segment in plan 1.2; research sources (arXiv, Zenodo, OAI-PMH, DOI) absent. | Added: R-0065; R-0066; R-0067; R-0069 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-1.7,1. CORE VISION,Developers and IT professionals,PARTIAL,A-0484; A-0506; A-0213; A-0216,Not a named segment in plan 1.2; wget/curl-class controls and software-repository APIs were not catalogued. | Added: R-0023; R-0074; R-0075 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-1.8,1. CORE VISION,Content creators,GAP,,"No creator segment or creator workflow (upload of results, large media round-trips) in plan 1.2 or the feature files. | Added: R-0061; R-0063 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-1.9,1. CORE VISION,Professionals handling large files,PARTIAL,A-0039; N-057; N-004,No segment in plan 1.2; enterprise/high-speed transfer and resumable upload not researched. | Added: R-0063; R-0119; R-0122 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-1.10,1. CORE VISION,Advanced technical users,COVERED,plan 1.2,
+REQ-1.11,1. CORE VISION,Users who rely entirely on Android devices without owning a computer,PARTIAL,plan 1.2; plan 1.3,"Implicit in the plan (phone-only user) but not stated as a segment; desktop-class use of the phone (DeX, external monitor, keyboard and mouse) not covered. | Added: R-0111; R-0113; R-0115; R-0116 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-1.12,1. CORE VISION,The interface must be simple for beginners while providing advanced controls for professionals.,COVERED,N-086; C-0079,
+REQ-2.1,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Investigate every technically relevant method of discovering downloadable resources.,COVERED,B-0001; B-0029; B-0131; B-0197; plan 3.10,
+REQ-2.2,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Direct download URLs,COVERED,A-0149; B-0001; B-0003,
+REQ-2.3,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Indirect download URLs,COVERED,A-0131; B-0022; B-0710,
+REQ-2.4,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Redirect chains,PARTIAL,A-0134; A-0135; N-036,"Redirects are followed and N-036 shows the chain, but no redirect limit, per-hop record or cross-host credential policy. | Added: R-0016; R-0015 | After additions: COVERED"
+REQ-2.5,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Dynamic URLs,COVERED,A-0142; A-0145; B-0194,
+REQ-2.6,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Temporary URLs,COVERED,N-001; N-002; A-0135; A-0145,
+REQ-2.7,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Signed URLs,PARTIAL,N-001; A-0209; A-0211,"Presigned URLs are named for S3 only; no recognition of S3/GCS/Azure signature parameters, their expiry rules or the signed-header caveat. | Added: R-0053; R-0054; R-0055; R-0056 | After additions: COVERED"
+REQ-2.8,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Expiring links,COVERED,N-001; N-002; A-0145; B-0194,
+REQ-2.9,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,JavaScript-generated links,COVERED,B-0197; B-0384; ADM-0384; B-0204,
+REQ-2.10,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,HTML-based resource discovery,COVERED,B-0131; B-0132; B-0133,
+REQ-2.11,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Embedded download links,COVERED,B-0131; B-0136; B-0197,
+REQ-2.12,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Download buttons,PARTIAL,B-0193; B-0286,Rows cover the app's own floating button and social-media buttons; detection of the page's own download buttons is not described. | Added: R-0103 | After additions: PARTIAL (unverified rows only)
+REQ-2.13,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Form-based downloads,GAP,,No row covers downloads that need a POST form submission or a custom method/body. | Added: R-0013 | After additions: COVERED
+REQ-2.14,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Authenticated resources,COVERED,A-0275; A-0280; A-0284; A-0290; A-0168,
+REQ-2.15,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Session-dependent resources,COVERED,A-0275; B-0056; B-0238,
+REQ-2.16,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Cookie-dependent resources,COVERED,A-0275; A-0276; A-0277; A-0278; A-0279,
+REQ-2.17,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,API-generated download links,PARTIAL,A-0431; A-0412; A-0215,"Provider-specific rows exist (debrid unlock, Drive, OCI registry) but no general API-call-returns-link mechanism and no GitHub/Zenodo/PyPI/Internet Archive API rows. | Added: R-0036; R-0074; R-0075; R-0076 | After additions: COVERED"
+REQ-2.18,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,CDN resources,PARTIAL,A-0063; A-0102; A-0104,CDN URL caching and mirrors exist; no Alt-Svc handling or edge/node selection (host pinning). | Added: R-0027; R-0032 | After additions: COVERED
+REQ-2.19,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Cloud-hosted files,COVERED,A-0412; A-0415; A-0416; A-0417; A-0418,
+REQ-2.20,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Public repositories,COVERED,A-0213; A-0216; N-047; N-051; B-0493,
+REQ-2.21,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Shared files,COVERED,A-0414; A-0416; A-0417; C-0083,
+REQ-2.22,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Batch URL lists,COVERED,B-0010; B-0110; B-0114; B-0115; B-0124,
+REQ-2.23,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Clipboard links,COVERED,B-0029; B-0030; B-0031; B-0032,
+REQ-2.24,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Browser-generated requests,COVERED,B-0197; B-0021; B-0055; B-0056; B-0040,
+REQ-2.25,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Download links shared from other applications,COVERED,B-0001; B-0002; B-0012,
+REQ-2.26,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,"Investigate intelligent resource detection, automatic link extraction, content recognition, and download-source identification.",PARTIAL,B-0131; B-0197; N-036; N-046,Link extraction and sniffing are covered; content recognition by file signature and source identification by signed-URL/API pattern are not. | Added: R-0086; R-0082; R-0053 | After additions: COVERED
+REQ-2.27,2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY,Discover additional methods beyond this list.,PARTIAL,N-046; N-002,"Innovations add some methods; no systematic search beyond the list (identifiers such as DOI, OAI-PMH harvesting, OPDS catalogues, API recipes). | Added: R-0069; R-0067; R-0078; R-0036 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-3.1,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,File hosting websites,COVERED,A-0440; A-0442; A-0443; B-0689,
+REQ-3.2,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Cloud storage platforms,COVERED,A-0412; A-0415; A-0416; A-0417; A-0418,
+REQ-3.3,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Educational platforms,PARTIAL,N-049; N-120,Only offline knowledge packs; no acquisition from learning platforms. | Added: R-0079 | After additions: PARTIAL (unverified rows only)
+REQ-3.4,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Research repositories,PARTIAL,N-048; N-046,"Only DOI-based open-access fetch as an innovation; arXiv, Zenodo, OAI-PMH and DOI content negotiation not researched. | Added: R-0065; R-0066; R-0067; R-0068; R-0069 | After additions: COVERED"
+REQ-3.5,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Public archives,GAP,,No row on Internet Archive or similar archives (one passing mention in A-0401). | Added: R-0076; R-0077 | After additions: COVERED
+REQ-3.6,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Software repositories,PARTIAL,A-0216; A-0213; N-051,Registries named without API detail; GitHub Releases API absent. | Added: R-0074; R-0075 | After additions: COVERED
+REQ-3.7,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Documentation websites,COVERED,B-0431; B-0432; N-054; B-0478,
+REQ-3.8,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Image platforms,COVERED,B-0482; B-0483; B-0152,
+REQ-3.9,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Video platforms,COVERED,B-0277; B-0273; B-0297; B-0315,
+REQ-3.10,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Audio platforms,COVERED,B-0273; B-0307; B-0333,
+REQ-3.11,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Podcast platforms,COVERED,A-0217; B-0492,
+REQ-3.12,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Public datasets,PARTIAL,N-047; A-0111,Repository mode is an innovation without API facts; Hugging Face Hub mechanics and Kaggle API absent. | Added: R-0071; R-0072; R-0073 | After additions: COVERED
+REQ-3.13,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Digital libraries,PARTIAL,N-050; B-0490,E-book catalogue browser proposed without protocol detail (OPDS relations) and no Internet Archive. | Added: R-0078; R-0076 | After additions: COVERED
+REQ-3.14,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Public document repositories,PARTIAL,A-0413,Only Google Workspace export; open-data portals and institutional repositories absent. | Added: R-0067; R-0080 | After additions: COVERED
+REQ-3.15,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Open-source repositories,COVERED,A-0213; A-0214; B-0493; A-0111,
+REQ-3.16,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Social media platforms,COVERED,B-0286; B-0287; B-0288,
+REQ-3.17,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Forums and community platforms,PARTIAL,A-0421; A-0403,Telegram files and chat channels only; forum threads and attachments not covered. | Added: R-0081 | After additions: PARTIAL (unverified rows only)
+REQ-3.18,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Websites offering downloadable resources,COVERED,B-0131; B-0431; B-0197,
+REQ-3.19,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Other relevant internet services,PARTIAL,A-0218; A-0215; A-0217,"Email attachments, OCI registries and RSS exist; research/open-data/archive services were missing. | Added: R-0065; R-0076; R-0071 | After additions: COVERED"
+REQ-3.20,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,"Investigate platform-specific acquisition methods, official APIs, authentication requirements, browser integration, and supported download mechanisms.",PARTIAL,A-0412; A-0415; A-0423; B-0273,"Done for clouds, hosters and media sites; official APIs of research, dataset, archive and software platforms not investigated. | Added: R-0065; R-0066; R-0071; R-0074; R-0076 | After additions: COVERED"
+REQ-3.21,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,Do not assume that every website supports direct downloading.,COVERED,A-0131; B-0022; A-0133,
+REQ-3.22,3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION,"Respect copyright, DRM, authorization, service terms, and legal restrictions. Do not circumvent access controls.",COVERED,plan 1.4; plan 8.1; plan 8.2; B-0425,
+REQ-4.1,4. PROTOCOLS & TRANSFER TECHNOLOGIES,HTTP,COVERED,A-0149; A-0150,
+REQ-4.2,4. PROTOCOLS & TRANSFER TECHNOLOGIES,HTTPS,COVERED,A-0149; A-0261,
+REQ-4.3,4. PROTOCOLS & TRANSFER TECHNOLOGIES,HTTP/1.1,COVERED,A-0150; A-0151,
+REQ-4.4,4. PROTOCOLS & TRANSFER TECHNOLOGIES,HTTP/2,COVERED,A-0152,
+REQ-4.5,4. PROTOCOLS & TRANSFER TECHNOLOGIES,HTTP/3,COVERED,A-0153; plan 3.9,
+REQ-4.6,4. PROTOCOLS & TRANSFER TECHNOLOGIES,QUIC,COVERED,A-0153; plan 3.9,
+REQ-4.7,4. PROTOCOLS & TRANSFER TECHNOLOGIES,FTP,COVERED,A-0159; A-0160; A-0161; A-0165,
+REQ-4.8,4. PROTOCOLS & TRANSFER TECHNOLOGIES,FTPS,COVERED,A-0164,
+REQ-4.9,4. PROTOCOLS & TRANSFER TECHNOLOGIES,SFTP,COVERED,A-0166; A-0168,
+REQ-4.10,4. PROTOCOLS & TRANSFER TECHNOLOGIES,SCP,COVERED,A-0169,
+REQ-4.11,4. PROTOCOLS & TRANSFER TECHNOLOGIES,WebDAV,COVERED,A-0170,
+REQ-4.12,4. PROTOCOLS & TRANSFER TECHNOLOGIES,SMB,COVERED,A-0171,
+REQ-4.13,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Other relevant transfer protocols,COVERED,A-0172; A-0173; A-0178; A-0198,
+REQ-4.14,4. PROTOCOLS & TRANSFER TECHNOLOGIES,BitTorrent,COVERED,A-0292; A-0293; A-0299,
+REQ-4.15,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Magnet links,COVERED,A-0294; B-0006,
+REQ-4.16,4. PROTOCOLS & TRANSFER TECHNOLOGIES,DHT,COVERED,A-0306; A-0307,
+REQ-4.17,4. PROTOCOLS & TRANSFER TECHNOLOGIES,PEX,COVERED,A-0309,
+REQ-4.18,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Trackers,COVERED,A-0314; A-0315; A-0316,
+REQ-4.19,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Private torrents where authorized,COVERED,A-0300,
+REQ-4.20,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Other relevant P2P technologies,COVERED,A-0185; A-0186; A-0190; A-0198; A-0304,
+REQ-4.21,4. PROTOCOLS & TRANSFER TECHNOLOGIES,HLS,COVERED,B-0356; A-0156,
+REQ-4.22,4. PROTOCOLS & TRANSFER TECHNOLOGIES,M3U8,COVERED,B-0356; A-0156; A-0158,
+REQ-4.23,4. PROTOCOLS & TRANSFER TECHNOLOGIES,MPEG-DASH,COVERED,B-0361; A-0157; B-0362,
+REQ-4.24,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Segmented media delivery,COVERED,B-0377; B-0378; B-0379,
+REQ-4.25,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Adaptive bitrate streams,COVERED,B-0314; B-0301; B-0298,
+REQ-4.26,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Other relevant streaming delivery mechanisms,COVERED,A-0177; B-0363; B-0387; A-0175; A-0176,
+REQ-4.27,4. PROTOCOLS & TRANSFER TECHNOLOGIES,CDN delivery,PARTIAL,A-0063; A-0102,As REQ-2 CDN resources: no Alt-Svc or edge selection. | Added: R-0027; R-0032 | After additions: COVERED
+REQ-4.28,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Object storage,COVERED,A-0209; A-0210; A-0211,
+REQ-4.29,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Cloud transfer APIs,COVERED,A-0212; A-0412; A-0415; A-0416,
+REQ-4.30,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Remote file access,COVERED,A-0165; B-0468; N-055; B-0581,
+REQ-4.31,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Network file transfer,COVERED,A-0502; A-0503; A-0504; A-0219,
+REQ-4.32,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Resumable upload/download mechanisms,PARTIAL,A-0032; A-0046; A-0505,"Resumable download is covered; resumable upload protocols (tus, S3 multipart, Google resumable sessions) absent. | Added: R-0061; R-0062; R-0063; R-0064 | After additions: COVERED"
+REQ-4.33,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Other relevant emerging protocols,PARTIAL,A-0153; A-0198; A-0199; A-0200,HTTP/3 and IPFS covered; chunk-deduplicated transfer (Xet) and the long-tail protocol set of libcurl not listed. | Added: R-0072; R-0021 | After additions: COVERED
+REQ-4.34,4. PROTOCOLS & TRANSFER TECHNOLOGIES,Evaluate actual Android feasibility and licensing for each technology.,COVERED,plan 4; plan 8.3; android_feasibility column in all baseline rows,
+REQ-5.1,5. ADVANCED DOWNLOAD ENGINE,Research and implement the most capable download engine technically feasible.,COVERED,plan 3.5; plan 3.9; A-0001,
+REQ-5.2,5. ADVANCED DOWNLOAD ENGINE,Multi-connection downloads,COVERED,A-0001; A-0025,
+REQ-5.3,5. ADVANCED DOWNLOAD ENGINE,Parallel connections,COVERED,A-0002; A-0003,
+REQ-5.4,5. ADVANCED DOWNLOAD ENGINE,Segmented downloading,COVERED,A-0001; A-0006; A-0009,
+REQ-5.5,5. ADVANCED DOWNLOAD ENGINE,Dynamic segmentation,COVERED,A-0004; A-0023,
+REQ-5.6,5. ADVANCED DOWNLOAD ENGINE,Intelligent segment allocation,COVERED,A-0009; A-0022; A-0021,
+REQ-5.7,5. ADVANCED DOWNLOAD ENGINE,Connection optimization,COVERED,A-0005; A-0150; A-0024,
+REQ-5.8,5. ADVANCED DOWNLOAD ENGINE,Download acceleration,COVERED,A-0017; A-0020; A-0001,
+REQ-5.9,5. ADVANCED DOWNLOAD ENGINE,Automatic retries,COVERED,A-0064; A-0065; A-0066,
+REQ-5.10,5. ADVANCED DOWNLOAD ENGINE,Exponential backoff,PARTIAL,A-0074; B-0382; A-0068,"Configurable sleep functions (yt-dlp) and a 503 retry wait exist; no stated algorithm: doubling with cap, jitter, Retry-After, total retry time. | Added: R-0023; R-0041; R-0039; R-0009 | After additions: COVERED"
+REQ-5.11,5. ADVANCED DOWNLOAD ENGINE,Resume interrupted downloads,COVERED,A-0046; A-0047; A-0032,
+REQ-5.12,5. ADVANCED DOWNLOAD ENGINE,Recovery after application termination,COVERED,A-0048; plan 3.6,
+REQ-5.13,5. ADVANCED DOWNLOAD ENGINE,Recovery after device restart,COVERED,A-0060; B-0599,
+REQ-5.14,5. ADVANCED DOWNLOAD ENGINE,Recovery after network disconnection,COVERED,A-0047; plan 3.7,
+REQ-5.15,5. ADVANCED DOWNLOAD ENGINE,Recovery after server interruption,COVERED,A-0068; A-0047; A-0064,
+REQ-5.16,5. ADVANCED DOWNLOAD ENGINE,Range request support,COVERED,A-0031; A-0032,
+REQ-5.17,5. ADVANCED DOWNLOAD ENGINE,Server capability detection,COVERED,A-0021; A-0032; A-0035,
+REQ-5.18,5. ADVANCED DOWNLOAD ENGINE,Bandwidth management,COVERED,A-0112; A-0114; A-0121,
+REQ-5.19,5. ADVANCED DOWNLOAD ENGINE,Connection limits,COVERED,A-0025; A-0026; A-0030,
+REQ-5.20,5. ADVANCED DOWNLOAD ENGINE,Download prioritization,COVERED,A-0547; A-0544,
+REQ-5.21,5. ADVANCED DOWNLOAD ENGINE,Adaptive concurrency,PARTIAL,A-0517; A-0021; A-0023,aria2 tunes concurrency from bandwidth only; no controller reacting to throttling signals (429/503/stalls). | Added: R-0042; R-0026 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-5.22,5. ADVANCED DOWNLOAD ENGINE,Network-aware downloading,COVERED,A-0226; A-0227; A-0228; A-0225,
+REQ-5.23,5. ADVANCED DOWNLOAD ENGINE,Download integrity verification,COVERED,A-0094; A-0095; A-0096; A-0098,
+REQ-5.24,5. ADVANCED DOWNLOAD ENGINE,Automatic error recovery,COVERED,N-004; A-0047; A-0024,
+REQ-5.25,5. ADVANCED DOWNLOAD ENGINE,Large-file handling,COVERED,A-0039; A-0091,
+REQ-5.26,5. ADVANCED DOWNLOAD ENGINE,Efficient memory utilization,COVERED,A-0080; N-093; plan 7.3,
+REQ-5.27,5. ADVANCED DOWNLOAD ENGINE,Storage-aware downloading,COVERED,A-0088; A-0085; A-0092,
+REQ-5.28,5. ADVANCED DOWNLOAD ENGINE,"Investigate the limits imposed by servers, protocols, Android, and network conditions.",PARTIAL,plan 3.7; plan 3.9; plan 6,"Android and protocol limits are in the plan; server-side limits (signed-URL expiry, API rate limits, redirect and retry conventions) were not collected. | Added: R-0053; R-0066; R-0065; R-0023; R-0104 | After additions: COVERED"
+REQ-6.1,6. AUTHENTICATION & SESSION MANAGEMENT,HTTP authentication,COVERED,A-0285; A-0290,
+REQ-6.2,6. AUTHENTICATION & SESSION MANAGEMENT,Basic authentication,COVERED,A-0285; A-0286,
+REQ-6.3,6. AUTHENTICATION & SESSION MANAGEMENT,Digest authentication,COVERED,A-0285,
+REQ-6.4,6. AUTHENTICATION & SESSION MANAGEMENT,Bearer tokens,PARTIAL,A-0272; A-0215,Possible only as a hand-typed custom header or inside the OCI registry flow; no first-class bearer token per host/task. | Added: R-0029 | After additions: COVERED
+REQ-6.5,6. AUTHENTICATION & SESSION MANAGEMENT,OAuth 2.0,COVERED,A-0423; B-0399; A-0432,
+REQ-6.6,6. AUTHENTICATION & SESSION MANAGEMENT,API keys,PARTIAL,A-0484; A-0423,API keys appear only for the app's own remote API; no per-source key/token store for download sources. | Added: R-0051 | After additions: COVERED
+REQ-6.7,6. AUTHENTICATION & SESSION MANAGEMENT,Cookies,COVERED,A-0275; A-0277; A-0279,
+REQ-6.8,6. AUTHENTICATION & SESSION MANAGEMENT,Browser sessions,COVERED,A-0275; A-0278; B-0056,
+REQ-6.9,6. AUTHENTICATION & SESSION MANAGEMENT,Session tokens,COVERED,A-0275; B-0279; B-0435,
+REQ-6.10,6. AUTHENTICATION & SESSION MANAGEMENT,Temporary access credentials,PARTIAL,N-001; B-0279,Link expiry is tracked; the tie between a signed link and short-lived signing credentials is not. | Added: R-0052 | After additions: COVERED
+REQ-6.11,6. AUTHENTICATION & SESSION MANAGEMENT,Signed URLs,PARTIAL,N-001; A-0209,As REQ-2 Signed URLs. | Added: R-0053; R-0055; R-0056 | After additions: COVERED
+REQ-6.12,6. AUTHENTICATION & SESSION MANAGEMENT,Custom request headers,COVERED,A-0272; C-0105,
+REQ-6.13,6. AUTHENTICATION & SESSION MANAGEMENT,Referer requirements,COVERED,A-0273; B-0079,
+REQ-6.14,6. AUTHENTICATION & SESSION MANAGEMENT,User-Agent configuration,COVERED,A-0268; A-0269; A-0270; A-0271,
+REQ-6.15,6. AUTHENTICATION & SESSION MANAGEMENT,Authenticated cloud downloads,COVERED,A-0412; A-0415; A-0416; A-0418,
+REQ-6.16,6. AUTHENTICATION & SESSION MANAGEMENT,Credential management,COVERED,A-0282; A-0283; A-0284; A-0289,
+REQ-6.17,6. AUTHENTICATION & SESSION MANAGEMENT,Session expiration detection,COVERED,A-0290; N-002,
+REQ-6.18,6. AUTHENTICATION & SESSION MANAGEMENT,Authentication renewal through authorized flows,COVERED,A-0423; A-0278; N-002,
+REQ-6.19,6. AUTHENTICATION & SESSION MANAGEMENT,Never expose or unnecessarily store sensitive credentials.,COVERED,plan 7.5; C-0376; A-0289,
+REQ-7.1,7. UNIVERSAL MEDIA DOWNLOADING,Research media acquisition from legally accessible sources.,COVERED,plan 8.1; plan 3.10; B-0273,
+REQ-7.2,7. UNIVERSAL MEDIA DOWNLOADING,Video downloading,COVERED,B-0277; B-0297; B-0273,
+REQ-7.3,7. UNIVERSAL MEDIA DOWNLOADING,Audio downloading,COVERED,B-0307; B-0306,
+REQ-7.4,7. UNIVERSAL MEDIA DOWNLOADING,Images,COVERED,B-0152; B-0191; B-0482,
+REQ-7.5,7. UNIVERSAL MEDIA DOWNLOADING,Playlists,COVERED,B-0315; B-0316,
+REQ-7.6,7. UNIVERSAL MEDIA DOWNLOADING,Podcasts,COVERED,A-0217; B-0492,
+REQ-7.7,7. UNIVERSAL MEDIA DOWNLOADING,Subtitles,COVERED,B-0349; B-0350; B-0351; B-0353,
+REQ-7.8,7. UNIVERSAL MEDIA DOWNLOADING,Live and on-demand streams where authorized,COVERED,B-0389; B-0390; B-0391,
+REQ-7.9,7. UNIVERSAL MEDIA DOWNLOADING,Multiple available resolutions,COVERED,B-0300; B-0301; B-0200,
+REQ-7.10,7. UNIVERSAL MEDIA DOWNLOADING,Multiple available formats,COVERED,B-0297; B-0298,
+REQ-7.11,7. UNIVERSAL MEDIA DOWNLOADING,Audio-only extraction where permitted,COVERED,B-0306; B-0307,
+REQ-7.12,7. UNIVERSAL MEDIA DOWNLOADING,Metadata extraction,COVERED,B-0405; B-0333,
+REQ-7.13,7. UNIVERSAL MEDIA DOWNLOADING,Thumbnail acquisition,COVERED,B-0403; B-0404,
+REQ-7.14,7. UNIVERSAL MEDIA DOWNLOADING,Batch media acquisition,COVERED,B-0319; B-0315,
+REQ-7.15,7. UNIVERSAL MEDIA DOWNLOADING,Playlist detection,COVERED,B-0315; B-0124,
+REQ-7.16,7. UNIVERSAL MEDIA DOWNLOADING,Stream identification,COVERED,B-0197; B-0198; B-0204,
+REQ-7.17,7. UNIVERSAL MEDIA DOWNLOADING,Media format identification,COVERED,B-0297; B-0300,
+REQ-7.18,7. UNIVERSAL MEDIA DOWNLOADING,Quality selection,COVERED,B-0301; B-0298; B-0300,
+REQ-7.19,7. UNIVERSAL MEDIA DOWNLOADING,Adaptive streaming support,COVERED,B-0356; B-0361; B-0362,
+REQ-7.20,7. UNIVERSAL MEDIA DOWNLOADING,"Investigate HLS, DASH, M3U8, MP4, WebM, audio codecs, subtitle formats, and other relevant technologies.",COVERED,B-0356; B-0361; B-0353; B-0300; B-0369,
+REQ-7.21,7. UNIVERSAL MEDIA DOWNLOADING,Respect DRM and access restrictions.,COVERED,B-0425; plan 1.4; plan 8.2,
+REQ-8.1,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Investigate building an advanced browser-download integration system.,COVERED,plan 3.10; plan 2.4,
+REQ-8.2,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Built-in browser,COVERED,B-0170; B-0008; B-0022; plan 2.4,
+REQ-8.3,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,External browser integration,COVERED,B-0021; B-0039; B-0053; B-0238,
+REQ-8.4,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Download interception,COVERED,B-0021; B-0040; B-0055,
+REQ-8.5,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Automatic download detection,COVERED,B-0026; B-0040; B-0197,
+REQ-8.6,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Link interception,COVERED,B-0003; B-0021,
+REQ-8.7,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Download confirmation,COVERED,B-0107; C-0187; B-0219,
+REQ-8.8,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Context menus,COVERED,B-0046; C-0081; B-0192,
+REQ-8.9,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Long-press download actions,COVERED,B-0191; B-0192; C-0063,
+REQ-8.10,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Share-to-download,COVERED,B-0001; B-0002; B-0012,
+REQ-8.11,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Clipboard monitoring,COVERED,B-0029; B-0031; B-0035,
+REQ-8.12,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Download button detection,PARTIAL,B-0193; B-0286,As REQ-2 Download buttons. | Added: R-0103 | After additions: PARTIAL (unverified rows only)
+REQ-8.13,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,File-type recognition,COVERED,B-0026; B-0551; ADM-0551,
+REQ-8.14,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Multiple browser integration,COVERED,B-0021; B-0046; B-0053; ADM-0530,
+REQ-8.15,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Browser session integration,COVERED,B-0056; A-0275; B-0238,
+REQ-8.16,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Custom download rules,COVERED,A-0027; B-0553; B-0141,
+REQ-8.17,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Automatic categorization,COVERED,B-0553; A-0360; B-0551,
+REQ-8.18,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Duplicate detection,COVERED,A-0136; B-0087; B-0557,
+REQ-8.19,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,Intelligent download routing,COVERED,N-066; B-0548; A-0526,
+REQ-8.20,8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION,"Explore Android Intents, Share Sheets, browser extensions, WebView, browser APIs, and other integration mechanisms.",COVERED,A-0506; B-0001; B-0053; A-0280; plan 3.10,
+REQ-9.1,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Create a comprehensive download task management system.,COVERED,plan 3.5; A-0522,
+REQ-9.2,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Multiple download queues,COVERED,A-0522; A-0523,
+REQ-9.3,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Queue prioritization,COVERED,A-0547; A-0544; A-0543,
+REQ-9.4,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Pause and resume,COVERED,A-0046,
+REQ-9.5,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Start and stop,COVERED,A-0512; C-0053,
+REQ-9.6,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Batch downloading,COVERED,B-0110; B-0010; B-0115,
+REQ-9.7,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Scheduled downloading,COVERED,B-0595; A-0534; B-0612,
+REQ-9.8,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Recurring download tasks,COVERED,A-0525; B-0595; A-0398; B-0602,
+REQ-9.9,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Automatic queue execution,COVERED,A-0538; A-0059,
+REQ-9.10,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Download dependencies,GAP,,"No row lets one task wait for another task's success; hits are unrelated (wait-for-Wi-Fi, limits). | Added: R-0044; R-0045 | After additions: COVERED"
+REQ-9.11,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Sequential downloading,COVERED,A-0519; A-0347,
+REQ-9.12,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Parallel downloading,COVERED,ADM-0060; A-0515,
+REQ-9.13,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Task grouping,COVERED,A-0531,
+REQ-9.14,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Category-based queues,COVERED,A-0526,
+REQ-9.15,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Per-task settings,COVERED,C-0090; A-0003; A-0114; A-0270,
+REQ-9.16,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Retry failed downloads,COVERED,A-0073; C-0059; B-0639,
+REQ-9.17,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Automatic cleanup,COVERED,B-0644; C-0308,
+REQ-9.18,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Task history,COVERED,C-0408; C-0411; C-0040,
+REQ-9.19,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Download statistics,COVERED,C-0407; C-0412; C-0413,
+REQ-9.20,9. DOWNLOAD QUEUE & TASK MANAGEMENT,Queue import and export,COVERED,B-0120; C-0355; C-0356; B-0123,
+REQ-10.1,10. SMART DOWNLOAD MANAGEMENT,Investigate intelligent automation features.,COVERED,B-0634; B-0640; plan 3.11,
+REQ-10.2,10. SMART DOWNLOAD MANAGEMENT,Automatic file categorization,COVERED,B-0553; B-0551; C-0258,
+REQ-10.3,10. SMART DOWNLOAD MANAGEMENT,Automatic file renaming,COVERED,B-0096; B-0542; B-0546,
+REQ-10.4,10. SMART DOWNLOAD MANAGEMENT,Filename templates,COVERED,C-0284; B-0546,
+REQ-10.5,10. SMART DOWNLOAD MANAGEMENT,Duplicate detection,COVERED,A-0136; N-024; B-0556,
+REQ-10.6,10. SMART DOWNLOAD MANAGEMENT,Automatic extension recognition,PARTIAL,ADM-0551; N-062,A fixed content-type-to-extension map (ADM) and a spoof guard; no rule that corrects or adds the extension from the detected type. | Added: R-0018; R-0083 | After additions: COVERED
+REQ-10.7,10. SMART DOWNLOAD MANAGEMENT,MIME-type identification,PARTIAL,ADM-0551; B-0026,MIME is taken from the server and a static table; no sniffing when the type is missing or generic. | Added: R-0086; R-0083 | After additions: COVERED
+REQ-10.8,10. SMART DOWNLOAD MANAGEMENT,File signature identification,PARTIAL,N-036; N-062,"Two innovations state ""true type from the first bytes"" without method, tables or formats. | Added: R-0082; R-0086; R-0088; R-0089; R-0090 | After additions: COVERED"
+REQ-10.9,10. SMART DOWNLOAD MANAGEMENT,Automatic destination selection,COVERED,C-0254; C-0258; B-0548,
+REQ-10.10,10. SMART DOWNLOAD MANAGEMENT,Rules based on URL,COVERED,B-0553; C-0261,
+REQ-10.11,10. SMART DOWNLOAD MANAGEMENT,Rules based on file type,COVERED,B-0553; C-0260,
+REQ-10.12,10. SMART DOWNLOAD MANAGEMENT,Rules based on website,COVERED,A-0027; A-0282; C-0261,
+REQ-10.13,10. SMART DOWNLOAD MANAGEMENT,Rules based on file size,COVERED,A-0223; ADM-0280; B-0133,
+REQ-10.14,10. SMART DOWNLOAD MANAGEMENT,Rules based on download source,COVERED,B-0553; N-066; B-0634,
+REQ-10.15,10. SMART DOWNLOAD MANAGEMENT,Automatic archive extraction,COVERED,B-0508; B-0086; A-0196,
+REQ-10.16,10. SMART DOWNLOAD MANAGEMENT,Automatic checksum verification,COVERED,A-0096; A-0093; A-0098,
+REQ-10.17,10. SMART DOWNLOAD MANAGEMENT,Automatic post-download actions,COVERED,B-0640; B-0555; A-0410,
+REQ-10.18,10. SMART DOWNLOAD MANAGEMENT,Download notifications,COVERED,C-0136; C-0139; C-0140; C-0151,
+REQ-10.19,10. SMART DOWNLOAD MANAGEMENT,Automatic retry policies,COVERED,A-0065; A-0066; A-0074; A-0071,
+REQ-10.20,10. SMART DOWNLOAD MANAGEMENT,Allow users to create customizable rules and workflows.,COVERED,B-0634; B-0141; A-0027; plan 3.11; N-108,
+REQ-11.1,11. FILE FORMAT & CONTENT DETECTION,Investigate comprehensive file identification.,PARTIAL,N-036; N-062; ADM-0551,"No research on identification methods (libmagic, Tika, MIME sniffing) in any file. | Added: R-0082; R-0083; R-0084; R-0086 | After additions: COVERED"
+REQ-11.2,11. FILE FORMAT & CONTENT DETECTION,File extensions,COVERED,ADM-0551; C-0260; B-0026,
+REQ-11.3,11. FILE FORMAT & CONTENT DETECTION,MIME types,COVERED,ADM-0551; B-0026,
+REQ-11.4,11. FILE FORMAT & CONTENT DETECTION,Magic bytes,PARTIAL,N-036; N-062,Named as an idea only; no engine or tables. | Added: R-0082; R-0086 | After additions: COVERED
+REQ-11.5,11. FILE FORMAT & CONTENT DETECTION,File signatures,PARTIAL,N-036; N-062,As Magic bytes. | Added: R-0088; R-0089; R-0090; R-0091; R-0092 | After additions: COVERED
+REQ-11.6,11. FILE FORMAT & CONTENT DETECTION,HTTP response headers,COVERED,A-0138; A-0032; A-0035,
+REQ-11.7,11. FILE FORMAT & CONTENT DETECTION,Content-Disposition,COVERED,A-0138; B-0543; C-0283,
+REQ-11.8,11. FILE FORMAT & CONTENT DETECTION,Actual file structure,PARTIAL,A-0101; N-036,Generic corruption guard only; no structural validation or container inspection. | Added: R-0084; R-0101 | After additions: COVERED
+REQ-11.9,11. FILE FORMAT & CONTENT DETECTION,Metadata,PARTIAL,B-0405; N-036,Metadata is embedded into media; it is not read to identify files. | Added: R-0102 | After additions: PARTIAL (unverified rows only)
+REQ-11.10,11. FILE FORMAT & CONTENT DETECTION,Archive structure,COVERED,B-0108; B-0109; N-025,
+REQ-11.11,11. FILE FORMAT & CONTENT DETECTION,Media container information,PARTIAL,B-0297; B-0300; B-0530,"Format listing comes from extractors; no container sniffing of an arbitrary file (ftyp, EBML). | Added: R-0090 | After additions: COVERED"
+REQ-11.12,11. FILE FORMAT & CONTENT DETECTION,Documents,PARTIAL,ADM-0295; ADM-0551; B-0580,Category by extension only. | Added: R-0097; R-0086 | After additions: COVERED
+REQ-11.13,11. FILE FORMAT & CONTENT DETECTION,PDFs,PARTIAL,ADM-0551; B-0478,Extension/MIME only. | Added: R-0086; R-0087 | After additions: COVERED
+REQ-11.14,11. FILE FORMAT & CONTENT DETECTION,Office files,PARTIAL,ADM-0551,"Extension/MIME only; containers (OOXML, ODF, OLE2) not inspected. | Added: R-0084; R-0097 | After additions: COVERED"
+REQ-11.15,11. FILE FORMAT & CONTENT DETECTION,Images,PARTIAL,ADM-0295; ADM-0551; B-0152,Extension/MIME only. | Added: R-0090 | After additions: COVERED
+REQ-11.16,11. FILE FORMAT & CONTENT DETECTION,Audio,PARTIAL,ADM-0295; ADM-0551; B-0307,Extension/MIME only. | Added: R-0090 | After additions: COVERED
+REQ-11.17,11. FILE FORMAT & CONTENT DETECTION,Video,PARTIAL,ADM-0295; ADM-0551; B-0297,Extension/MIME only for plain files. | Added: R-0090 | After additions: COVERED
+REQ-11.18,11. FILE FORMAT & CONTENT DETECTION,Archives,PARTIAL,ADM-0295; B-0108; B-0511,Extension only for type; contents preview exists. | Added: R-0089 | After additions: COVERED
+REQ-11.19,11. FILE FORMAT & CONTENT DETECTION,Executables,PARTIAL,B-0588; C-0401; N-067,APK family by extension and warnings; no signature detection. | Added: R-0098 | After additions: COVERED
+REQ-11.20,11. FILE FORMAT & CONTENT DETECTION,Source code,PARTIAL,A-0213; B-0493,Repositories can be fetched; no identification of source/text files. | Added: R-0099 | After additions: COVERED
+REQ-11.21,11. FILE FORMAT & CONTENT DETECTION,Databases,GAP,,No row identifies database files. | Added: R-0095 | After additions: COVERED
+REQ-11.22,11. FILE FORMAT & CONTENT DETECTION,E-books,PARTIAL,B-0490; N-050; ADM-0551,E-book building and catalogues; epub by extension only. | Added: R-0096 | After additions: COVERED
+REQ-11.23,11. FILE FORMAT & CONTENT DETECTION,Subtitles,PARTIAL,B-0349; B-0353,Subtitle capture/conversion exist; no detection of a subtitle file by content. | Added: R-0099 | After additions: COVERED
+REQ-11.24,11. FILE FORMAT & CONTENT DETECTION,Fonts,GAP,,No row on font files. | Added: R-0088 | After additions: COVERED
+REQ-11.25,11. FILE FORMAT & CONTENT DETECTION,3D files,GAP,,No row on 3D formats. | Added: R-0094 | After additions: COVERED
+REQ-11.26,11. FILE FORMAT & CONTENT DETECTION,Scientific datasets,PARTIAL,N-047,"Dataset repository mode only; no format detection (HDF5, NetCDF, Parquet). | Added: R-0091; R-0092; R-0093 | After additions: COVERED"
+REQ-11.27,11. FILE FORMAT & CONTENT DETECTION,Compressed files,PARTIAL,B-0508; B-0511; ADM-0551,Extraction exists; type by extension. | Added: R-0089 | After additions: COVERED
+REQ-11.28,11. FILE FORMAT & CONTENT DETECTION,Specialized technical formats,PARTIAL,N-057; B-0588,Firmware/disk-image passport and APK types only. | Added: R-0100; R-0085 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-11.29,11. FILE FORMAT & CONTENT DETECTION,The platform should not depend exclusively on file extensions.,PARTIAL,N-036; N-062,"Stated as an innovation, not as an engine rule or a plan requirement. | Added: R-0083; R-0086; R-0082 | After additions: COVERED"
+REQ-12.1,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Google Drive,COVERED,A-0412; A-0413; A-0414,
+REQ-12.2,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Dropbox,COVERED,A-0416,
+REQ-12.3,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,OneDrive,COVERED,A-0415,
+REQ-12.4,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Other cloud providers,COVERED,A-0417; A-0418; A-0212,
+REQ-12.5,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,WebDAV servers,COVERED,A-0170,
+REQ-12.6,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,FTP servers,COVERED,A-0159; A-0165; B-0468,
+REQ-12.7,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,SFTP servers,COVERED,A-0166; A-0168,
+REQ-12.8,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,SMB shares,COVERED,A-0171,
+REQ-12.9,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Remote storage,COVERED,A-0212; N-055,
+REQ-12.10,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,NAS devices,COVERED,A-0469; A-0476; A-0466,
+REQ-12.11,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Cloud-to-device transfers,COVERED,A-0412; A-0415; A-0416; A-0466,
+REQ-12.12,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Cloud-to-cloud transfers where supported,PARTIAL,A-0424; A-0212; N-071,"Vendor cloud ""offline download"" and rclone as a backend are named; server-side copy and relay transfer between two clouds are not described. | Added: R-0058; R-0059; R-0038 | After additions: COVERED"
+REQ-12.13,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Remote download management,COVERED,A-0461; A-0476; A-0467; A-0469,
+REQ-12.14,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Download synchronization,COVERED,A-0524; A-0173; B-0602,
+REQ-12.15,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Background transfer monitoring,COVERED,A-0465; A-0461; A-0481,
+REQ-12.16,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Remote task management,COVERED,A-0486; A-0467; A-0468; A-0472,
+REQ-12.17,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Cloud authentication,COVERED,A-0423; A-0432,
+REQ-12.18,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,Provider-specific API integration,COVERED,A-0412; A-0413; A-0415; A-0416; A-0418,
+REQ-12.19,12. CLOUD & REMOTE DOWNLOAD MANAGEMENT,"Distinguish between direct downloading, remote transfer, synchronization, and server-side transfer.",GAP,,No file defines these four modes or labels tasks with them; plan has no mention of server-side transfer. | Added: R-0057; R-0058; R-0060 | After additions: COVERED
+REQ-13.1,13. TORRENT & P2P MANAGEMENT,Investigate a comprehensive torrent engine.,COVERED,A-0292; plan 4,
+REQ-13.2,13. TORRENT & P2P MANAGEMENT,Magnet links,COVERED,A-0294; A-0297,
+REQ-13.3,13. TORRENT & P2P MANAGEMENT,Torrent files,COVERED,A-0293; B-0007,
+REQ-13.4,13. TORRENT & P2P MANAGEMENT,DHT,COVERED,A-0306; A-0307,
+REQ-13.5,13. TORRENT & P2P MANAGEMENT,PEX,COVERED,A-0309,
+REQ-13.6,13. TORRENT & P2P MANAGEMENT,Trackers,COVERED,A-0314; A-0315; A-0316; A-0317,
+REQ-13.7,13. TORRENT & P2P MANAGEMENT,Peer discovery,COVERED,A-0310; A-0306; A-0309,
+REQ-13.8,13. TORRENT & P2P MANAGEMENT,Selective file downloading,COVERED,A-0343; A-0346,
+REQ-13.9,13. TORRENT & P2P MANAGEMENT,Sequential downloading,COVERED,A-0347; A-0348,
+REQ-13.10,13. TORRENT & P2P MANAGEMENT,Download prioritization,COVERED,A-0345; A-0346; A-0348,
+REQ-13.11,13. TORRENT & P2P MANAGEMENT,Bandwidth controls,COVERED,A-0374; A-0375; A-0376,
+REQ-13.12,13. TORRENT & P2P MANAGEMENT,Seeding management,COVERED,A-0372; A-0375; A-0385,
+REQ-13.13,13. TORRENT & P2P MANAGEMENT,Pause and resume,COVERED,A-0046; A-0371,
+REQ-13.14,13. TORRENT & P2P MANAGEMENT,Torrent queue management,COVERED,A-0370; A-0371; A-0372,
+REQ-13.15,13. TORRENT & P2P MANAGEMENT,Integrity verification,COVERED,A-0352; ADM-0039,
+REQ-13.16,13. TORRENT & P2P MANAGEMENT,Connection management,COVERED,A-0338; A-0385,
+REQ-13.17,13. TORRENT & P2P MANAGEMENT,Private tracker compatibility where authorized,COVERED,A-0300,
+REQ-13.18,13. TORRENT & P2P MANAGEMENT,Storage management,COVERED,A-0355; A-0359; A-0358,
+REQ-13.19,13. TORRENT & P2P MANAGEMENT,"Evaluate Android restrictions, network requirements, and implementation licensing.",COVERED,plan 2.1; plan 3.12; plan 4; A-0411,
+REQ-14.1,14. ADVANCED DOWNLOAD CONTROLS,Global speed limits,COVERED,A-0112,
+REQ-14.2,14. ADVANCED DOWNLOAD CONTROLS,Per-download speed limits,COVERED,A-0114,
+REQ-14.3,14. ADVANCED DOWNLOAD CONTROLS,Maximum connections,COVERED,A-0025; A-0002,
+REQ-14.4,14. ADVANCED DOWNLOAD CONTROLS,Maximum simultaneous downloads,COVERED,ADM-0060; A-0515,
+REQ-14.5,14. ADVANCED DOWNLOAD CONTROLS,Download scheduling,COVERED,B-0595; A-0534,
+REQ-14.6,14. ADVANCED DOWNLOAD CONTROLS,Network-specific rules,COVERED,B-0628; C-0340; A-0225,
+REQ-14.7,14. ADVANCED DOWNLOAD CONTROLS,Wi-Fi-only downloading,COVERED,B-0617; A-0226,
+REQ-14.8,14. ADVANCED DOWNLOAD CONTROLS,Mobile-data restrictions,COVERED,A-0226; A-0227; A-0228,
+REQ-14.9,14. ADVANCED DOWNLOAD CONTROLS,Roaming restrictions,COVERED,A-0230; B-0622,
+REQ-14.10,14. ADVANCED DOWNLOAD CONTROLS,Battery-aware downloading,COVERED,B-0620; A-0411; N-102,
+REQ-14.11,14. ADVANCED DOWNLOAD CONTROLS,Charging-aware downloading,COVERED,B-0621; N-104,
+REQ-14.12,14. ADVANCED DOWNLOAD CONTROLS,Storage-aware downloading,COVERED,A-0088; A-0092,
+REQ-14.13,14. ADVANCED DOWNLOAD CONTROLS,Proxy configuration,COVERED,A-0237; A-0238; A-0241,
+REQ-14.14,14. ADVANCED DOWNLOAD CONTROLS,Custom DNS where supported,COVERED,A-0255; A-0256; A-0257,
+REQ-14.15,14. ADVANCED DOWNLOAD CONTROLS,Custom HTTP headers,COVERED,A-0272,
+REQ-14.16,14. ADVANCED DOWNLOAD CONTROLS,User-Agent configuration,COVERED,A-0268; A-0270; A-0271,
+REQ-14.17,14. ADVANCED DOWNLOAD CONTROLS,Connection timeout,COVERED,A-0076,
+REQ-14.18,14. ADVANCED DOWNLOAD CONTROLS,Read timeout,COVERED,A-0077,
+REQ-14.19,14. ADVANCED DOWNLOAD CONTROLS,Retry limits,COVERED,A-0065; A-0066,
+REQ-14.20,14. ADVANCED DOWNLOAD CONTROLS,Custom destination folders,COVERED,B-0069; B-0070; C-0271,
+REQ-14.21,14. ADVANCED DOWNLOAD CONTROLS,Download naming patterns,COVERED,B-0546; C-0284,
+REQ-14.22,14. ADVANCED DOWNLOAD CONTROLS,Queue-specific settings,COVERED,A-0533; A-0534; B-0612,
+REQ-15.1,15. DOWNLOAD SECURITY & VERIFICATION,SHA-256,COVERED,A-0094; B-0498; A-0095,
+REQ-15.2,15. DOWNLOAD SECURITY & VERIFICATION,SHA-512,GAP,,Skipped at client's request (security/verification scope): no row names SHA-512.
+REQ-15.3,15. DOWNLOAD SECURITY & VERIFICATION,MD5 compatibility for legacy verification,COVERED,A-0094; A-0096; B-0496,
+REQ-15.4,15. DOWNLOAD SECURITY & VERIFICATION,CRC checks,COVERED,A-0096; B-0499,
+REQ-15.5,15. DOWNLOAD SECURITY & VERIFICATION,File integrity verification,COVERED,A-0095; A-0096; A-0098,
+REQ-15.6,15. DOWNLOAD SECURITY & VERIFICATION,Digital signature verification,PARTIAL,B-0507; A-0184; A-0216,"Skipped at client's request (security/verification scope): PGP row exists but is marked ""not found in any surveyed manager""; minisign and sigstore absent."
+REQ-15.7,15. DOWNLOAD SECURITY & VERIFICATION,Trusted source verification,PARTIAL,N-061,Skipped at client's request (security/verification scope): provenance record only; no trusted-source policy.
+REQ-15.8,15. DOWNLOAD SECURITY & VERIFICATION,TLS security,COVERED,A-0261; A-0262; plan 3.9,
+REQ-15.9,15. DOWNLOAD SECURITY & VERIFICATION,Certificate validation,COVERED,A-0262; A-0264; plan 3.9,
+REQ-15.10,15. DOWNLOAD SECURITY & VERIFICATION,Suspicious download detection,COVERED,N-062; C-0401; B-0215,
+REQ-15.11,15. DOWNLOAD SECURITY & VERIFICATION,Malware scanning integrations,COVERED,B-0562; B-0564,
+REQ-15.12,15. DOWNLOAD SECURITY & VERIFICATION,File reputation services,COVERED,B-0565; C-0398; C-0397,
+REQ-15.13,15. DOWNLOAD SECURITY & VERIFICATION,Archive safety inspection,PARTIAL,N-080; plan 7.5,Skipped at client's request (security/verification scope): plan 7.5 lists path traversal for archive entries; no row on archive bombs or pre-extraction inspection.
+REQ-15.14,15. DOWNLOAD SECURITY & VERIFICATION,Executable-file warnings,COVERED,C-0401; N-067,
+REQ-15.15,15. DOWNLOAD SECURITY & VERIFICATION,Download source history,COVERED,N-061; C-0408,
+REQ-15.16,15. DOWNLOAD SECURITY & VERIFICATION,Security notifications,PARTIAL,C-0401; C-0470,Skipped at client's request (security/verification scope): warnings exist per case; no security notification channel or policy.
+REQ-15.17,15. DOWNLOAD SECURITY & VERIFICATION,Secure credential storage,COVERED,C-0376; A-0289; C-0377; plan 7.5,
+REQ-15.18,15. DOWNLOAD SECURITY & VERIFICATION,Never disable essential certificate validation or weaken security to make downloads succeed.,PARTIAL,plan 3.9; plan 7.5; A-0263,"Skipped at client's request (security/verification scope): baseline A-0263 lists an ""ignore SSL errors"" option found in competitors; plan 3.9 item 12 limits an ""allow insecure server"" switch - the client rule should be recorded as an explicit parity exception."
+REQ-16.1,16. ANDROID-SPECIFIC OPTIMIZATION,Maximize Android capabilities.,COVERED,plan 3.7; plan 3.8,
+REQ-16.2,16. ANDROID-SPECIFIC OPTIMIZATION,Android foreground services,COVERED,C-0137; A-0040; plan 3.7,
+REQ-16.3,16. ANDROID-SPECIFIC OPTIMIZATION,Background execution,COVERED,plan 3.7; A-0040,
+REQ-16.4,16. ANDROID-SPECIFIC OPTIMIZATION,WorkManager,COVERED,plan 3.7; plan 4,
+REQ-16.5,16. ANDROID-SPECIFIC OPTIMIZATION,DownloadManager API,PARTIAL,A-0042; C-0442; B-0018,"Hand-off and handler registration are listed; what the system service can and cannot do (schemes, constraints, destination limits, no pause/segments) was not documented. | Added: R-0104; R-0105; R-0106; R-0107; R-0109 | After additions: COVERED"
+REQ-16.6,16. ANDROID-SPECIFIC OPTIMIZATION,Storage Access Framework,COVERED,C-0271; B-0070; A-0359; plan 3.8,
+REQ-16.7,16. ANDROID-SPECIFIC OPTIMIZATION,MediaStore,COVERED,C-0276; plan 3.8,
+REQ-16.8,16. ANDROID-SPECIFIC OPTIMIZATION,Scoped storage,COVERED,plan 3.8; plan 2.6,
+REQ-16.9,16. ANDROID-SPECIFIC OPTIMIZATION,Notification management,COVERED,C-0136; C-0139; C-0140,
+REQ-16.10,16. ANDROID-SPECIFIC OPTIMIZATION,Battery optimization,COVERED,C-0470; C-0370; plan 3.7,
+REQ-16.11,16. ANDROID-SPECIFIC OPTIMIZATION,Doze mode,COVERED,plan 3.7; C-0334,
+REQ-16.12,16. ANDROID-SPECIFIC OPTIMIZATION,Network callbacks,COVERED,plan 3.7; A-0333,
+REQ-16.13,16. ANDROID-SPECIFIC OPTIMIZATION,Wi-Fi handling,COVERED,A-0233; C-0334,
+REQ-16.14,16. ANDROID-SPECIFIC OPTIMIZATION,External SD cards,COVERED,C-0269; C-0270; A-0013,
+REQ-16.15,16. ANDROID-SPECIFIC OPTIMIZATION,USB OTG,COVERED,C-0273,
+REQ-16.16,16. ANDROID-SPECIFIC OPTIMIZATION,External storage,COVERED,C-0269; C-0272; plan 3.8,
+REQ-16.17,16. ANDROID-SPECIFIC OPTIMIZATION,Large-file support,COVERED,A-0039; A-0091,
+REQ-16.18,16. ANDROID-SPECIFIC OPTIMIZATION,Process recovery,COVERED,A-0048; plan 3.6,
+REQ-16.19,16. ANDROID-SPECIFIC OPTIMIZATION,Application lifecycle handling,COVERED,A-0048; N-008; plan 3.7,
+REQ-16.20,16. ANDROID-SPECIFIC OPTIMIZATION,Android version compatibility,COVERED,plan 2.6; ADM-0493,
+REQ-16.21,16. ANDROID-SPECIFIC OPTIMIZATION,Manufacturer-specific restrictions,COVERED,plan 3.7; plan 7.2; N-008,
+REQ-16.22,16. ANDROID-SPECIFIC OPTIMIZATION,Samsung devices,COVERED,plan 7.2; plan 3.7,
+REQ-16.23,16. ANDROID-SPECIFIC OPTIMIZATION,Samsung DeX,GAP,,No row or plan item on DeX (one passing mention in team2). | Added: R-0111; R-0112 | After additions: COVERED
+REQ-16.24,16. ANDROID-SPECIFIC OPTIMIZATION,Tablets,COVERED,C-0239; C-0246; B-0181; plan 5.5,
+REQ-16.25,16. ANDROID-SPECIFIC OPTIMIZATION,Foldables,COVERED,C-0243; plan 5.5; plan 7.2,
+REQ-16.26,16. ANDROID-SPECIFIC OPTIMIZATION,External monitors,GAP,,No row or plan item on external/connected displays. | Added: R-0113; R-0114 | After additions: COVERED
+REQ-16.27,16. ANDROID-SPECIFIC OPTIMIZATION,Keyboard and mouse support,PARTIAL,C-0469; B-0036; plan 5.5,"Keyboard shortcuts named in one line; mouse (right-click, hover, wheel), focus navigation and Android drag-and-drop not specified. | Added: R-0115; R-0116; R-0117 | After additions: COVERED"
+REQ-16.28,16. ANDROID-SPECIFIC OPTIMIZATION,Investigate how to make downloads reliable despite Android background restrictions and manufacturer-specific battery management.,COVERED,plan 3.7; plan 6; N-008,
+REQ-17.1,17. DOWNLOAD USER EXPERIENCE,Create an exceptionally intuitive interface.,COVERED,plan 7.4; N-086; C-0079,
+REQ-17.2,17. DOWNLOAD USER EXPERIENCE,Dashboard,COVERED,C-0079; C-0078,
+REQ-17.3,17. DOWNLOAD USER EXPERIENCE,Active downloads,COVERED,C-0001; C-0006; C-0069,
+REQ-17.4,17. DOWNLOAD USER EXPERIENCE,Download history,COVERED,C-0408; C-0040; C-0411,
+REQ-17.5,17. DOWNLOAD USER EXPERIENCE,Failed downloads,COVERED,C-0059; C-0034; A-0073,
+REQ-17.6,17. DOWNLOAD USER EXPERIENCE,Scheduled downloads,COVERED,C-0098; B-0595,
+REQ-17.7,17. DOWNLOAD USER EXPERIENCE,Download queues,COVERED,C-0009; C-0006; A-0522,
+REQ-17.8,17. DOWNLOAD USER EXPERIENCE,Categories,COVERED,C-0008; C-0033; C-0260,
+REQ-17.9,17. DOWNLOAD USER EXPERIENCE,Browser,COVERED,C-0174; B-0170,
+REQ-17.10,17. DOWNLOAD USER EXPERIENCE,URL input,COVERED,C-0107; C-0105; C-0103,
+REQ-17.11,17. DOWNLOAD USER EXPERIENCE,Batch URL import,COVERED,B-0010; B-0124; C-0355,
+REQ-17.12,17. DOWNLOAD USER EXPERIENCE,Clipboard detection,COVERED,B-0031; C-0103,
+REQ-17.13,17. DOWNLOAD USER EXPERIENCE,Notifications,COVERED,C-0136; C-0139; C-0140,
+REQ-17.14,17. DOWNLOAD USER EXPERIENCE,Download details,COVERED,C-0090; C-0091,
+REQ-17.15,17. DOWNLOAD USER EXPERIENCE,Speed indicators,COVERED,C-0013; C-0019; C-0021,
+REQ-17.16,17. DOWNLOAD USER EXPERIENCE,Progress visualization,COVERED,C-0014; C-0112; C-0069,
+REQ-17.17,17. DOWNLOAD USER EXPERIENCE,File previews,COVERED,B-0580; B-0108; A-0010,
+REQ-17.18,17. DOWNLOAD USER EXPERIENCE,Search,COVERED,C-0041; C-0042; C-0043,
+REQ-17.19,17. DOWNLOAD USER EXPERIENCE,Filters,COVERED,C-0032; C-0033; C-0034,
+REQ-17.20,17. DOWNLOAD USER EXPERIENCE,Sorting,COVERED,C-0026; C-0027; C-0029,
+REQ-17.21,17. DOWNLOAD USER EXPERIENCE,Favorites,PARTIAL,C-0250; C-0320,Favourite folders and quick options only; no favourite/pinned downloads or sources. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-17.22,17. DOWNLOAD USER EXPERIENCE,Custom themes,COVERED,C-0207; C-0209; C-0217,
+REQ-17.23,17. DOWNLOAD USER EXPERIENCE,Light and dark modes,COVERED,C-0207; C-0208; C-0210,
+REQ-17.24,17. DOWNLOAD USER EXPERIENCE,Advanced settings,COVERED,N-086; C-0090,
+REQ-17.25,17. DOWNLOAD USER EXPERIENCE,Quick actions,COVERED,C-0077; C-0067; C-0171,
+REQ-17.26,17. DOWNLOAD USER EXPERIENCE,Widgets,COVERED,C-0170; C-0199,
+REQ-17.27,17. DOWNLOAD USER EXPERIENCE,Customizable controls,COVERED,C-0075; C-0017; C-0065; C-0077,
+REQ-17.28,17. DOWNLOAD USER EXPERIENCE,Provide both beginner-friendly and advanced interfaces.,COVERED,N-086,
+REQ-18.1,18. PERFORMANCE & RELIABILITY,High-speed downloading,COVERED,A-0001; A-0017; plan 7.3,
+REQ-18.2,18. PERFORMANCE & RELIABILITY,Large-file reliability,COVERED,A-0039; N-004; plan 7.1,
+REQ-18.3,18. PERFORMANCE & RELIABILITY,Low-memory operation,COVERED,N-093; A-0080; plan 7.3,
+REQ-18.4,18. PERFORMANCE & RELIABILITY,Battery efficiency,COVERED,N-101; N-102; plan 7.3,
+REQ-18.5,18. PERFORMANCE & RELIABILITY,Network efficiency,COVERED,A-0005; A-0150; N-117,
+REQ-18.6,18. PERFORMANCE & RELIABILITY,Storage efficiency,COVERED,A-0087; N-071,
+REQ-18.7,18. PERFORMANCE & RELIABILITY,Database optimization,COVERED,plan 3.6; C-0427; C-0411,
+REQ-18.8,18. PERFORMANCE & RELIABILITY,Download-state persistence,COVERED,plan 3.6; A-0061,
+REQ-18.9,18. PERFORMANCE & RELIABILITY,Crash recovery,COVERED,A-0048; plan 3.6,
+REQ-18.10,18. PERFORMANCE & RELIABILITY,Process recovery,COVERED,A-0048; plan 3.6; plan 3.7,
+REQ-18.11,18. PERFORMANCE & RELIABILITY,Network interruption recovery,COVERED,A-0047; plan 3.7,
+REQ-18.12,18. PERFORMANCE & RELIABILITY,Efficient file writing,COVERED,A-0080; A-0087; A-0082; plan 3.8,
+REQ-18.13,18. PERFORMANCE & RELIABILITY,Concurrent task management,COVERED,A-0515; plan 3.5,
+REQ-18.14,18. PERFORMANCE & RELIABILITY,Resource scheduling,COVERED,N-104; A-0041; plan 3.7,
+REQ-18.15,18. PERFORMANCE & RELIABILITY,Performance monitoring,COVERED,A-0140; C-0413; plan 7.3,
+REQ-18.16,18. PERFORMANCE & RELIABILITY,Test different device classes and network conditions.,COVERED,plan 7.1; plan 7.2,
+REQ-19.1,19. EXTENSIBILITY & INTEGRATION,Design an extensible acquisition architecture.,COVERED,plan 3.12; plan 3.2,
+REQ-19.2,19. EXTENSIBILITY & INTEGRATION,Plugin architecture,COVERED,A-0406; plan 3.12,
+REQ-19.3,19. EXTENSIBILITY & INTEGRATION,Download provider plugins,COVERED,A-0441; B-0689; A-0440,
+REQ-19.4,19. EXTENSIBILITY & INTEGRATION,Website-specific integration modules,COVERED,B-0273; A-0440; A-0441,
+REQ-19.5,19. EXTENSIBILITY & INTEGRATION,Protocol adapters,COVERED,plan 3.2; plan 3.9; B-0164,
+REQ-19.6,19. EXTENSIBILITY & INTEGRATION,Media extractors,COVERED,B-0273; B-0276; plan 3.10,
+REQ-19.7,19. EXTENSIBILITY & INTEGRATION,Browser connectors,COVERED,B-0039; B-0053; A-0276,
+REQ-19.8,19. EXTENSIBILITY & INTEGRATION,Cloud provider connectors,COVERED,A-0212; plan 5.6,
+REQ-19.9,19. EXTENSIBILITY & INTEGRATION,Authentication adapters,PARTIAL,B-0701; A-0440; A-0423,"Account handling lives inside hoster plugins; no separate authentication-adapter interface (OAuth, device grant, bearer, API key) in the plugin model. | Added: R-0048; R-0050; R-0029; R-0051 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-19.10,19. EXTENSIBILITY & INTEGRATION,Custom download handlers,COVERED,A-0043; B-0019; C-0454,
+REQ-19.11,19. EXTENSIBILITY & INTEGRATION,Third-party extensions,COVERED,B-0671; A-0441; plan 3.12,
+REQ-19.12,19. EXTENSIBILITY & INTEGRATION,Public APIs,COVERED,A-0478; A-0484; A-0506; A-0507,
+REQ-19.13,19. EXTENSIBILITY & INTEGRATION,Developer SDK,PARTIAL,A-0484; A-0506,Competitor SDKs are noted (Gopeed JS/Python); no SDK of our own is specified in the plan. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-19.14,19. EXTENSIBILITY & INTEGRATION,Custom rules,COVERED,B-0634; B-0141; A-0027,
+REQ-19.15,19. EXTENSIBILITY & INTEGRATION,Community integrations,COVERED,N-108; B-0671; B-0566,
+REQ-19.16,19. EXTENSIBILITY & INTEGRATION,"The platform must be able to support new websites, protocols, and acquisition technologies without redesigning the entire application.",COVERED,plan 3.12; plan 3.2,
+REQ-20.1,20. COMPETITOR & TECHNOLOGY RESEARCH,Study existing applications and technologies across the download ecosystem.,COVERED,team1_adm_android.md to team8_user_needs.md; baseline_A.csv; baseline_B.csv; baseline_C.csv,
+REQ-20.2,20. COMPETITOR & TECHNOLOGY RESEARCH,Do not limit the investigation to conventional Android download managers.,COVERED,team3_desktop.md; team5_protocols.md; team6_media_capture.md,
+REQ-20.3,20. COMPETITOR & TECHNOLOGY RESEARCH,Internet Download Manager,COVERED,team2_idm_1dm.md; 273 baseline rows cite IDM (e.g. A-0285; A-0524),
+REQ-20.4,20. COMPETITOR & TECHNOLOGY RESEARCH,Free Download Manager,COVERED,team3_desktop.md; 68 baseline rows cite FDM,
+REQ-20.5,20. COMPETITOR & TECHNOLOGY RESEARCH,JDownloader,COVERED,team3_desktop.md; 198 baseline rows (e.g. A-0096; B-0634),
+REQ-20.6,20. COMPETITOR & TECHNOLOGY RESEARCH,Motrix,COVERED,team3_desktop.md; 34 baseline rows,
+REQ-20.7,20. COMPETITOR & TECHNOLOGY RESEARCH,Xtreme Download Manager,COVERED,team3_desktop.md; 60 baseline rows cite XDM,
+REQ-20.8,20. COMPETITOR & TECHNOLOGY RESEARCH,aria2,COVERED,team5_protocols.md; 171 baseline rows (e.g. A-0517; A-0461),
+REQ-20.9,20. COMPETITOR & TECHNOLOGY RESEARCH,yt-dlp,COVERED,team6_media_capture.md; 110 baseline rows (e.g. A-0074; B-0298),
+REQ-20.10,20. COMPETITOR & TECHNOLOGY RESEARCH,wget,PARTIAL,11 baseline rows mention wget (team6_media_capture.md),"Mentioned in passing; its manual was never catalogued (recursion, mirroring, timestamping, retry classes, POST, HSTS, quotas). | Added: R-0001; R-0002; R-0008; R-0009; R-0013; R-0014 | After additions: COVERED"
+REQ-20.11,20. COMPETITOR & TECHNOLOGY RESEARCH,curl,PARTIAL,A-0221; 12 baseline rows mention curl (team5_protocols.md),"Listed as an embeddable engine; its option surface (retry/back-off, parallel, auth schemes, redirects policy, Alt-Svc, resolve) was not catalogued. | Added: R-0023; R-0026; R-0030; R-0021; R-0016; R-0027 | After additions: COVERED"
+REQ-20.12,20. COMPETITOR & TECHNOLOGY RESEARCH,ADM,COVERED,team1_adm_android.md; adm_apk_delta.csv (553 rows),
+REQ-20.13,20. COMPETITOR & TECHNOLOGY RESEARCH,1DM,COVERED,team2_idm_1dm.md; 391 baseline rows,
+REQ-20.14,20. COMPETITOR & TECHNOLOGY RESEARCH,Advanced browser download managers,COVERED,B-0040; B-0039; team4_android.md,
+REQ-20.15,20. COMPETITOR & TECHNOLOGY RESEARCH,Torrent clients,COVERED,A-0292; A-0467; A-0468; team5_protocols.md,
+REQ-20.16,20. COMPETITOR & TECHNOLOGY RESEARCH,Cloud download tools,COVERED,A-0212; A-0431; A-0469; team5_protocols.md,
+REQ-20.17,20. COMPETITOR & TECHNOLOGY RESEARCH,FTP/SFTP clients,PARTIAL,A-0159; A-0165; A-0166; B-0468,"Protocol rows exist, but no dedicated client was studied (FileZilla, WinSCP, Cyberduck, lftp absent from all files). | Added: R-0037; R-0038; R-0040; R-0017 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-20.18,20. COMPETITOR & TECHNOLOGY RESEARCH,Media acquisition tools,COVERED,B-0273; B-0276; team6_media_capture.md,
+REQ-20.19,20. COMPETITOR & TECHNOLOGY RESEARCH,Relevant open-source libraries and engines,COVERED,plan 4; A-0220; A-0221; team7_platform_tech.md,
+REQ-20.20,20. COMPETITOR & TECHNOLOGY RESEARCH,"These are starting examples, not an exclusive list.",COVERED,"baseline found_in lists more than 40 tools (e.g. Gopeed, Persepolis, uGet, YTDLnis, Seal, pyLoad)",
+REQ-20.21,20. COMPETITOR & TECHNOLOGY RESEARCH,Actual features,COVERED,"baseline_A/B/C.csv (1,801 rows); adm_apk_delta.csv",
+REQ-20.22,20. COMPETITOR & TECHNOLOGY RESEARCH,Advanced settings,COVERED,C-0090; adm_apk_delta.csv Settings rows (e.g. ADM-0205; ADM-0269),
+REQ-20.23,20. COMPETITOR & TECHNOLOGY RESEARCH,Download mechanisms,COVERED,A1 rows (A-0001 to A-0148),
+REQ-20.24,20. COMPETITOR & TECHNOLOGY RESEARCH,Supported protocols,COVERED,A2 rows (A-0149 to A-0221),
+REQ-20.25,20. COMPETITOR & TECHNOLOGY RESEARCH,Supported formats,COVERED,B3 rows (B-0297; B-0300; B-0353); B-0588,
+REQ-20.26,20. COMPETITOR & TECHNOLOGY RESEARCH,Browser integration,COVERED,B2 rows; B-0039; B-0053,
+REQ-20.27,20. COMPETITOR & TECHNOLOGY RESEARCH,Authentication,COVERED,A-0272 to A-0290; A-0423,
+REQ-20.28,20. COMPETITOR & TECHNOLOGY RESEARCH,Queue management,COVERED,A6 rows (A-0510 to A-0552),
+REQ-20.29,20. COMPETITOR & TECHNOLOGY RESEARCH,Acceleration,COVERED,A-0001; A-0017; A-0020,
+REQ-20.30,20. COMPETITOR & TECHNOLOGY RESEARCH,Recovery,COVERED,A-0046 to A-0062,
+REQ-20.31,20. COMPETITOR & TECHNOLOGY RESEARCH,Automation,COVERED,B6 rows (B-0591 to B-0647),
+REQ-20.32,20. COMPETITOR & TECHNOLOGY RESEARCH,Limitations,PARTIAL,notes column (sporadic); plan appendix; A-0134,Limitations are recorded for some rows only; there is no limitations field per feature or per tool. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-20.33,20. COMPETITOR & TECHNOLOGY RESEARCH,Architecture where publicly documented,PARTIAL,plan 3; team7_platform_tech.md,Architecture was studied for our own design; per-competitor architecture notes are not kept as records. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-20.34,20. COMPETITOR & TECHNOLOGY RESEARCH,Licensing,COVERED,plan 4; plan 8.3; plan 2.1,
+REQ-20.35,20. COMPETITOR & TECHNOLOGY RESEARCH,Android compatibility,COVERED,android_feasibility column in every baseline row; plan 2.6,
+REQ-20.36,20. COMPETITOR & TECHNOLOGY RESEARCH,Maintenance status,PARTIAL,plan 9.6; plan 4,Update cadence for our dependencies is planned; last-release date / maintenance status per studied tool or library is not recorded. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-20.37,20. COMPETITOR & TECHNOLOGY RESEARCH,"Look beyond marketing descriptions. Investigate documentation, release notes, source code, issue trackers, demonstrations, and actual application interfaces whenever accessible.",PARTIAL,adm_apk_delta.csv (APK reading); team reports,"Done for ADM (APK) and several tools from docs/source; issue trackers and live application tests were not used, and for wget/curl nothing was read until now. | Added: R-0001; R-0023 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-21.1,21. RESEARCH QUALITY,Every factual feature claim must be supported by evidence.,PARTIAL,status column; found_in column; team reports,Evidence sits in team reports; a row cannot be traced to its source without searching the reports. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.2,21. RESEARCH QUALITY,Feature name,COVERED,feature_en column (all rows),
+REQ-21.3,21. RESEARCH QUALITY,Description,COVERED,description_en / description_ar columns (all rows),
+REQ-21.4,21. RESEARCH QUALITY,Source URL,PARTIAL,team1 to team8 reports,"URLs live in the team reports, not in the rows; no row-to-URL link (new R- rows carry the URL in notes). | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-21.5,21. RESEARCH QUALITY,Application or library name,COVERED,found_in column (all rows),
+REQ-21.6,21. RESEARCH QUALITY,Version,PARTIAL,ADM rows (ADM 14.0.38); some description_en texts,"Version is present for ADM rows and occasionally in descriptions; no version column for the 1,801 baseline rows. | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-21.7,21. RESEARCH QUALITY,Platform,PARTIAL,tier column; found_in,Platform must be inferred from the tool name; no platform field. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.8,21. RESEARCH QUALITY,Access date,GAP,,"No access date on any baseline, ADM or innovation row (new R- rows carry 2026-11-18). | After additions: GAP (needs plan/process change or further study)"
+REQ-21.9,21. RESEARCH QUALITY,Evidence type,PARTIAL,"ADM notes (screen ids, manifest, code)",Only ADM rows state the evidence kind; baseline rows do not say documentation / source code / store listing / review. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.10,21. RESEARCH QUALITY,Verification status,COVERED,status column (confirmed / likely / unverified),
+REQ-21.11,21. RESEARCH QUALITY,Confidence,PARTIAL,status column,Status doubles as confidence; no separate confidence value. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.12,21. RESEARCH QUALITY,Limitations,PARTIAL,notes column (sporadic),No dedicated field; filled for a minority of rows. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.13,21. RESEARCH QUALITY,Technical notes,COVERED,notes column; android_feasibility column,
+REQ-21.14,21. RESEARCH QUALITY,Licensing implications,PARTIAL,plan 4; plan 8.3,"Licences are recorded per dependency in the plan, not per feature row. | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-21.15,21. RESEARCH QUALITY,Verified functionality,PARTIAL,status=confirmed,"""confirmed"" means confirmed from a document or APK, not tested by us; the two are not separated. | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-21.16,21. RESEARCH QUALITY,Documented but untested functionality,PARTIAL,status=confirmed / likely,Not a separate class. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.17,21. RESEARCH QUALITY,Theoretical capability,GAP,,No class for theoretical capability (innovations carry a feasibility text only). | After additions: GAP (needs plan/process change or further study)
+REQ-21.18,21. RESEARCH QUALITY,Experimental functionality,GAP,,No class for experimental functionality. | After additions: GAP (needs plan/process change or further study)
+REQ-21.19,21. RESEARCH QUALITY,Unsupported functionality,PARTIAL,android_feasibility=blocked,"Blocked-on-Android is recorded; ""unsupported by the tool"" is not. | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-21.20,21. RESEARCH QUALITY,Unknown functionality,PARTIAL,status=unverified,Unverified exists; unknown is not distinguished from unverified. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-21.21,21. RESEARCH QUALITY,"Never invent benchmarks, screenshots, application tests, compatibility claims, or research findings.",COVERED,plan 1.3 (principle 7); plan 11.2; plan appendix (unverified items),
+REQ-22.1,22. OPEN-ENDED DISCOVERY — MANDATORY,"The feature lists in this document are starting points, not boundaries.",PARTIAL,innovations.csv (120 rows),"Innovations go beyond the lists, but no standing discovery process exists in the plan. | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-22.2,22. OPEN-ENDED DISCOVERY — MANDATORY,"WHAT DOWNLOAD-RELATED CAPABILITIES, TECHNOLOGIES, PROTOCOLS, FORMATS, ACQUISITION METHODS, AND USER NEEDS HAVE WE NOT THOUGHT ABOUT YET?",PARTIAL,innovations.csv; plan 5.7,Asked once (innovation round); not a recurring step. | Added: R-0120; R-0072; R-0061; R-0092 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-22.3,22. OPEN-ENDED DISCOVERY — MANDATORY,Additional download managers,COVERED,"baseline found_in (Persepolis, uGet, DLMan, Surge, AB Download Manager, Gopeed, Folx and others)",
+REQ-22.4,22. OPEN-ENDED DISCOVERY — MANDATORY,Lesser-known acquisition tools,PARTIAL,B-0482 (gallery-dl); streamlink and N_m3u8DL rows,"Some covered; lftp, rclone internals, huggingface_hub, Internet Archive tooling not studied. | Added: R-0037; R-0071; R-0076 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-22.5,22. OPEN-ENDED DISCOVERY — MANDATORY,New protocols,PARTIAL,A-0153; A-0199,HTTP/3 and IPFS only. | Added: R-0061; R-0072; R-0067 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-22.6,22. OPEN-ENDED DISCOVERY — MANDATORY,Unusual transfer mechanisms,PARTIAL,A-0218; A-0421; A-0195,"Email, Telegram, Usenet covered; server-to-server (FXP), chunk-dedup and UDP bulk transfer not. | Added: R-0038; R-0072; R-0123 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-22.7,22. OPEN-ENDED DISCOVERY — MANDATORY,New file formats,GAP,,No research on file formats beyond media containers. | Added: R-0091; R-0092; R-0088; R-0094 | After additions: COVERED
+REQ-22.8,22. OPEN-ENDED DISCOVERY — MANDATORY,Advanced browser interception techniques,COVERED,B-0384; B-0055; B-0197; B-0230,
+REQ-22.9,22. OPEN-ENDED DISCOVERY — MANDATORY,Alternative download engines,COVERED,A-0220; A-0221; A-0043,
+REQ-22.10,22. OPEN-ENDED DISCOVERY — MANDATORY,Undocumented but legally accessible capabilities,COVERED,adm_apk_delta.csv (features read from the APK),
+REQ-22.11,22. OPEN-ENDED DISCOVERY — MANDATORY,Enterprise download technologies,GAP,,"Nothing on BITS, managed-device policies, Aspera/Signiant or UDT in any file. | Added: R-0119; R-0120; R-0121; R-0124; R-0122; R-0123 | After additions: COVERED"
+REQ-22.12,22. OPEN-ENDED DISCOVERY — MANDATORY,Specialized professional workflows,PARTIAL,N-057; N-099,"Firmware passport and reproducible manifest only; research, dataset and creator workflows missing. | Added: R-0071; R-0065; R-0063 | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-22.13,22. OPEN-ENDED DISCOVERY — MANDATORY,Emerging acquisition technologies,PARTIAL,A-0199; B-0386,IPFS verified retrieval and SABR handling; nothing on chunk-dedup stores or API-first sources. | Added: R-0072; R-0036 | After additions: PARTIAL (needs plan/process change or further study)
+REQ-22.14,22. OPEN-ENDED DISCOVERY — MANDATORY,Features available on desktop but missing from Android,COVERED,tier column (T2 rows); plan 5.5,
+REQ-22.15,22. OPEN-ENDED DISCOVERY — MANDATORY,Entire download-related categories that have not yet been investigated,PARTIAL,innovations.csv,"Content detection, research/open-data sources, transfer modes/upload, enterprise transfer were absent as categories. | Added: R-0082; R-0065; R-0057; R-0120 | After additions: COVERED"
+REQ-22.16,22. OPEN-ENDED DISCOVERY — MANDATORY,Create new categories whenever research identifies missing areas.,PARTIAL,innovations.csv angles,Baseline categories were fixed (A1-C9); no rule for adding categories. | Added: R-0082; R-0065; R-0057; R-0120 | After additions: COVERED
+REQ-22.17,22. OPEN-ENDED DISCOVERY — MANDATORY,Do not declare the research complete merely because all listed items have been investigated.,PARTIAL,plan appendix (unverified items),"Plan section 12 defines ""ready to start coding"" without a continuing-discovery track. | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-23.1,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Keep distribution and licensing decisions open while researching.,PARTIAL,plan 2.1; plan 9.2,Plan 2 asks the client to decide licence and channels before architecture freeze and plan 9.2 fixes a channel order; store rules were marked unverified. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-23.2,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Direct APK distribution,COVERED,plan 9.2; plan 9.3; plan 9.4; C-0506,
+REQ-23.3,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Google Play,PARTIAL,plan 2.3; C-0511; C-0493,"Developer verification and store-policy exclusions are noted; the Play policies that bind a downloader (code download, self-update, API terms, all-files access, foreground-service declaration) were not collected. | Added: distribution-specific restrictions table in requirements_report.md | After additions: COVERED"
+REQ-23.4,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",F-Droid,PARTIAL,plan 9.2,Only a self-hosted F-Droid-format repository is planned; the main repository's inclusion policy and anti-features were not analysed. | Added: distribution-specific restrictions table in requirements_report.md | After additions: COVERED
+REQ-23.5,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Alternative Android application stores,PARTIAL,plan 9.2,"Galaxy Store, GetApps and AppGallery are listed with policies marked unverified. | Added: distribution-specific restrictions table in requirements_report.md | After additions: PARTIAL (needs plan/process change or further study)"
+REQ-23.6,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Other distribution methods,COVERED,"plan 9.2 (GitHub Releases, Obtainium); plan 9.4 (mirrors)",
+REQ-23.7,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",License,COVERED,plan 4; plan 8.3,
+REQ-23.8,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Commercial-use permissions,PARTIAL,plan 2.1; plan 4,Covered through licence names; not stated per dependency as an explicit field. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-23.9,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Redistribution conditions,COVERED,plan 8.3; plan 3.12,
+REQ-23.10,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Modification rights,PARTIAL,plan 4; plan 2.1,Implied by licence names; not recorded per dependency. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-23.11,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Attribution requirements,COVERED,plan 8.3,
+REQ-23.12,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Copyleft obligations,COVERED,plan 2.1; plan 3.12; plan 8.3,
+REQ-23.13,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Compatibility,COVERED,plan 2.1; plan 4,
+REQ-23.14,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Maintenance,PARTIAL,plan 9.6,Our update cadence is planned; upstream maintenance status per dependency is not recorded. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-23.15,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Security status,PARTIAL,plan 9.6; plan 7.5,CVE-triggered updates planned; no per-dependency security status record. | After additions: PARTIAL (needs plan/process change or further study)
+REQ-23.16,"23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",Do not prematurely exclude technically valuable capabilities. Document distribution-specific restrictions separately.,PARTIAL,plan 1.4 (exceptions register); C-0511,"Non-goals and a ""store-safe"" build are mentioned, but there was no separate table of restrictions per channel. | Added: distribution-specific restrictions table in requirements_report.md | After additions: COVERED"
+REQ-24.1,24. FINAL OBJECTIVE,Build an Android download manager that goes far beyond ordinary downloading.,COVERED,plan 1.1; plan 5.7,
+REQ-24.2,24. FINAL OBJECTIVE,Universal resource discovery,COVERED,B-0131; B-0197; N-046,
+REQ-24.3,24. FINAL OBJECTIVE,Website acquisition,COVERED,B-0431; B-0273; A-0440,
+REQ-24.4,24. FINAL OBJECTIVE,Direct and indirect downloading,COVERED,A-0149; A-0131; B-0710,
+REQ-24.5,24. FINAL OBJECTIVE,Protocol support,COVERED,A-0149 to A-0221 (A2 rows),
+REQ-24.6,24. FINAL OBJECTIVE,Media acquisition,COVERED,B-0273; B-0356; B-0361,
+REQ-24.7,24. FINAL OBJECTIVE,Browser interception,COVERED,B-0021; B-0040; B-0197,
+REQ-24.8,24. FINAL OBJECTIVE,Cloud transfers,PARTIAL,A-0412; A-0415; A-0212,"Cloud-to-device covered; cloud-to-cloud, server-side and upload were missing. | Added: R-0058; R-0059; R-0061 | After additions: COVERED"
+REQ-24.9,24. FINAL OBJECTIVE,Torrent management,COVERED,A-0292 to A-0411 (A4 rows),
+REQ-24.10,24. FINAL OBJECTIVE,Download acceleration,COVERED,A-0001; A-0017; A-0020,
+REQ-24.11,24. FINAL OBJECTIVE,Advanced queue management,COVERED,A-0522; A-0531; A-0533,
+REQ-24.12,24. FINAL OBJECTIVE,Authentication and session handling,COVERED,A-0275; A-0285; A-0423,
+REQ-24.13,24. FINAL OBJECTIVE,Automatic file detection,PARTIAL,N-036; N-062; ADM-0551,As section 11: no content-based detection research. | Added: R-0082; R-0086; R-0083 | After additions: COVERED
+REQ-24.14,24. FINAL OBJECTIVE,Intelligent download management,COVERED,B-0634; B-0553; N-027,
+REQ-24.15,24. FINAL OBJECTIVE,Recovery and reliability,COVERED,A-0047; A-0048; N-004; plan 3.6,
+REQ-24.16,24. FINAL OBJECTIVE,Security and integrity verification,COVERED,A-0095; A-0096; plan 7.5,
+REQ-24.17,24. FINAL OBJECTIVE,Advanced automation,COVERED,B-0634; B-0640; B-0595,
+REQ-24.18,24. FINAL OBJECTIVE,Extensible integrations,COVERED,plan 3.12; A-0406; A-0484,
+REQ-24.19,24. FINAL OBJECTIVE,The ambition is to create a platform that makes conventional download managers feel limited by comparison.,COVERED,plan 1.1; plan 5.7; innovations.csv,
+REQ-24.20,24. FINAL OBJECTIVE,Do not build only what I have listed. Discover everything valuable in the entire download and digital resource acquisition ecosystem that I have not yet thought to request.,PARTIAL,innovations.csv; plan 5.7,"As section 22: one innovation round, no standing discovery track. | Added: R-0120; R-0072; R-0092 | After additions: PARTIAL (needs plan/process change or further study)"

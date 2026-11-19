@@ -1,0 +1,821 @@
+BEYOND ADM — FINAL STRATEGIC CLARIFICATION & MASTER EXECUTION DIRECTIVE
+
+IMPORTANT: THIS MESSAGE COMPLETES AND EXPANDS ALL PREVIOUS INSTRUCTIONS
+
+Your previous understanding is mostly correct. However, I want to clarify and expand the product vision, its strategic objectives, its audience, and the expected depth of research.
+
+Treat this message, together with all my previous instructions and research requirements, as one unified project mandate.
+
+Do not discard, simplify, or silently exclude any previously requested requirement.
+
+1. THE VISION — MUCH BIGGER THAN A DOWNLOAD MANAGER
+
+I do not want to build another conventional download manager or simply create an improved ADM clone.
+
+I want to research and design a comprehensive, Android-first digital platform that combines the capabilities of multiple categories of applications and desktop software into one integrated ecosystem.
+
+The product should combine, at minimum:
+
+- Advanced Download Manager.
+- Internet Download Manager.
+- Universal Download and Acquisition Engine.
+- Advanced Browser and Web Integration.
+- Universal File Manager.
+- File Processing and Conversion Tools.
+- Document Intelligence Platform.
+- Media Acquisition and Processing.
+- Archive Management.
+- Network and Protocol Tools.
+- Cloud and Remote File Management.
+- Workflow Automation.
+- AI-Powered File Intelligence.
+- Security and File Verification.
+- Advanced Productivity Tools.
+
+These are starting domains, NOT the limits of the product.
+
+The ultimate objective is to create a platform substantially more capable than existing download managers and capable of replacing multiple standalone applications.
+
+ADM and IDM represent minimum competitive benchmarks, not our final ambition.
+
+2. WHO IS THIS PRODUCT FOR?
+
+The product is designed for everyone.
+
+Do not restrict its audience to download manager users, developers, students, or any particular profession.
+
+Our ambition is to make an Android smartphone capable of replacing a traditional computer for the widest technically feasible range of digital activities.
+
+The target audience includes:
+
+- Everyday smartphone users.
+- Students, teachers, academics, and researchers.
+- Developers, programmers, and IT professionals.
+- Engineers, designers, and technical specialists.
+- Business owners, entrepreneurs, and employees.
+- Freelancers and remote workers.
+- Content creators and media professionals.
+- People working with documents, databases, archives, and large files.
+- Advanced users who require professional control over networks, downloads, storage, and automation.
+- People who do not own a computer and want their smartphone to function as their primary digital workstation.
+- People who own computers but prefer completing their daily digital work directly from their phones.
+
+The application must serve beginners and professionals equally well.
+
+Beginners should have a simple, intuitive experience, while advanced users should have access to powerful controls, detailed configurations, professional tools, and advanced workflows.
+
+The computer replacement ambition
+
+Investigate how the application can transform Android into a comprehensive digital workstation.
+
+Study support for:
+
+- Samsung DeX.
+- External monitors.
+- Keyboard and mouse.
+- Multi-window workflows.
+- Large-screen layouts.
+- Tablet interfaces.
+- File system operations.
+- Advanced document processing.
+- Professional file workflows.
+- Local and cloud-based computing.
+- Desktop-class productivity capabilities.
+
+Do not assume every desktop capability can be reproduced on Android. Investigate actual platform capabilities, APIs, operating-system restrictions, external service requirements, and feasible alternatives.
+
+Our objective is to eliminate the need for a computer in as many real-world workflows as technically possible.
+
+3. UNIVERSAL DOWNLOAD AND ACQUISITION ENGINE
+
+This is one of the highest-priority research domains.
+
+I want a genuinely comprehensive engine capable of handling the widest technically feasible range of legally accessible digital resources.
+
+Do not limit research to conventional download links, common file extensions, or applications categorized as download managers.
+
+Establish an independent Universal Acquisition Research Division with specialized teams:
+
+1. Website and Platform Compatibility.
+2. File Formats and File Signatures.
+3. Network Protocols and Transfer Methods.
+4. Authentication, Encryption and Security.
+5. Browser Integration and Content Detection.
+6. Video, Audio and Streaming Acquisition.
+7. Download Acceleration and Segmentation.
+8. Cloud Storage and Remote Acquisition.
+9. Error Recovery and Download Reliability.
+10. Android Compatibility and Background Execution.
+
+A. Website and platform compatibility
+
+Investigate the widest possible range of websites and online services:
+
+- Direct download websites.
+- File hosting platforms.
+- Cloud storage.
+- Educational platforms.
+- Software repositories.
+- Open-source repositories.
+- Research databases.
+- Document libraries.
+- Image and photography platforms.
+- Video and audio platforms.
+- Social media platforms.
+- Digital marketplaces.
+- File-sharing services.
+- Authenticated private websites.
+- Enterprise content management systems.
+- APIs and developer platforms.
+- Temporary download links.
+- CDN-hosted resources.
+
+Investigate how different platforms deliver their resources, discover download links, authenticate users, and manage sessions.
+
+Create a detailed Website and Platform Compatibility Matrix.
+
+B. All file formats and file identification
+
+Investigate as many file formats as possible, including common, uncommon, specialized, scientific, professional, proprietary, and legacy formats.
+
+Include:
+
+- PDF and e-books.
+- Microsoft Office formats.
+- Images and graphics.
+- Audio and video.
+- Archives and compressed files.
+- APK, XAPK, AAB and other application packages.
+- EXE, MSI and other executable formats.
+- Disk images.
+- Source code.
+- Scientific and research formats.
+- Databases.
+- CAD and engineering files.
+- Fonts.
+- 3D models.
+- Backups.
+- Encrypted containers.
+- Unknown and extensionless files.
+
+Investigate MIME types, magic bytes, file signatures, file extension mismatches, Content-Disposition, corrupted files, multipart files, and large files.
+
+Design an intelligent file identification system that determines actual file content rather than trusting filenames.
+
+C. Network protocols and transfer technologies
+
+Research:
+
+- HTTP and HTTPS.
+- HTTP/1.1, HTTP/2 and HTTP/3.
+- FTP and FTPS.
+- SFTP.
+- WebDAV.
+- SMB.
+- BitTorrent and Magnet.
+- HLS.
+- MPEG-DASH.
+- M3U8.
+- RTSP where applicable.
+- WebSocket-based transfers.
+- Cloud storage APIs.
+- Peer-to-peer technologies.
+- CDN delivery.
+- Direct and indirect download mechanisms.
+- Multipart and segmented transfers.
+
+For every protocol, investigate Android compatibility, implementation options, libraries, authentication, resumption, parallel transfers, performance, security, and limitations.
+
+D. Encryption and authentication
+
+Investigate:
+
+- TLS and HTTPS.
+- Certificate validation.
+- Basic and Digest Authentication.
+- Bearer Tokens.
+- OAuth 2.0.
+- API Keys.
+- Cookies and sessions.
+- Signed and expiring URLs.
+- Temporary access tokens.
+- Client certificates.
+- Password-protected archives.
+- Encrypted file containers.
+- Encrypted cloud storage.
+- Secure credential management.
+- Key management.
+
+Distinguish between encrypted connections, authenticated resources, encrypted files, and DRM-protected content.
+
+Support authorized access through legitimate credentials and documented integrations. Do not treat unauthorized access or DRM circumvention as normal functionality.
+
+E. Intelligent content discovery
+
+Investigate automatic detection of downloadable resources within supported websites.
+
+Study:
+
+- Direct and indirect links.
+- Media detection.
+- Downloadable documents.
+- Multiple resources on one page.
+- File metadata.
+- File size detection.
+- Available media quality.
+- Playlists and manifests.
+- Redirects.
+- Expired URLs.
+- Authentication requirements.
+- Browser extensions.
+- Android share intents.
+- Clipboard integration.
+- Supported WebView integration.
+- Documented APIs.
+
+F. Advanced download engine
+
+Investigate:
+
+- Multi-connection downloading.
+- Segmented downloading.
+- Parallel downloads.
+- Dynamic segmentation.
+- Adaptive concurrency.
+- Automatic retry.
+- Resume.
+- Connection pooling.
+- Bandwidth control.
+- Priority queues.
+- Mirror selection.
+- Network switching recovery.
+- Integrity verification.
+- Checksum and hash verification.
+- Large-file handling.
+- Storage optimization.
+
+Do not assume parallel connections always improve performance. Verify server compatibility and measure actual results.
+
+G. Universal media acquisition
+
+Investigate legitimate acquisition and processing of video, audio, playlists, subtitles, multiple tracks, separate streams, and different resolutions.
+
+Include HLS, MPEG-DASH, M3U8, MP4, MKV, WebM, MP3, AAC, FLAC, WAV, and other relevant formats.
+
+Investigate merging, conversion, metadata extraction, and media processing.
+
+Respect DRM, copyright, authentication, and platform restrictions.
+
+H. Reliability and recovery
+
+Investigate interrupted downloads, invalid credentials, expired URLs, rate limits, network changes, storage exhaustion, corrupted segments, incomplete files, and incompatible resume mechanisms.
+
+Design intelligent recovery and error diagnosis.
+
+Mandatory Universal Acquisition Deliverables
+
+- Website Compatibility Matrix.
+- File Format Registry.
+- Protocol and Transfer Matrix.
+- Authentication and Encryption Report.
+- Browser and Content Detection Architecture.
+- Download Engine Specification.
+- Media Acquisition Specification.
+- Reliability and Recovery Specification.
+- Android Feasibility Report.
+- Security and Legal Restrictions Report.
+- Implementation Dependencies.
+- Comprehensive Test Case Inventory.
+
+Every finding must be supported by evidence and traceable to its source.
+
+4. DO NOT LIMIT RESEARCH TO DOWNLOAD MANAGERS
+
+Investigate applications, software, libraries, engines, and technologies from all relevant industries.
+
+Research the best solutions in:
+
+- Download managers.
+- Browser technology.
+- File managers.
+- Archive management.
+- Document processing.
+- Media processing.
+- Network engineering.
+- Cloud computing.
+- Automation.
+- AI and machine learning.
+- Search and indexing.
+- Cybersecurity.
+- Digital asset management.
+- Developer tools.
+- Enterprise content management.
+- Productivity software.
+- Operating systems.
+
+Some of the best capabilities may come from applications that have nothing to do with downloading.
+
+Discover and evaluate them.
+
+5. THE RESEARCH ORGANIZATION AND BOARD OF DIRECTORS
+
+Maintain the multidisciplinary Board of Directors and specialized research teams established in my previous instructions.
+
+The organization must include executive leadership, independent technical reviewers, application audit teams, research divisions, architecture specialists, security specialists, Android engineers, performance specialists, and an independent Red Team.
+
+Every team must have:
+
+- A defined mission.
+- Specialist agent roles.
+- Individual responsibilities.
+- Assigned applications or research domains.
+- Evidence requirements.
+- Deliverables.
+- Review criteria.
+
+Each application must be analyzed individually by its assigned team and presented to the board.
+
+No team can approve its own work.
+
+The board must challenge every important conclusion.
+
+If your environment supports actual parallel subagents, delegate independent research tasks to them.
+
+If it does not, do not pretend that parallel agents exist. Organize the work into clearly separated specialist workstreams and execute them systematically.
+
+6. STRICT RESEARCH DEPTH
+
+Do not perform superficial audits.
+
+For every application, investigate:
+
+- Main interface.
+- Every available settings screen.
+- Submenus.
+- Advanced settings.
+- Context menus.
+- Long-press actions.
+- Download task options.
+- Queues and scheduling.
+- Browser integrations.
+- Protocols.
+- File formats.
+- Notifications.
+- Background execution.
+- Error handling.
+- Recovery.
+- Automation.
+- Customization.
+- Developer integrations.
+- Release history.
+- Lesser-known features.
+
+Do not conclude an application audit after reading its homepage or marketing materials.
+
+Where possible, inspect applications in controlled environments.
+
+Where direct testing is unavailable, use documentation, source code, screenshots, demonstrations, release histories, and credible technical evidence.
+
+Record every uninspected area as NOT INVESTIGATED.
+
+Never assume that an unexamined feature does not exist.
+
+7. EVIDENCE-BASED RESEARCH
+
+Never rely solely on pretrained knowledge or memory.
+
+Every factual feature claim must have:
+
+- Feature ID.
+- Application name.
+- Version.
+- Platform.
+- Feature description.
+- Evidence classification.
+- Source URL.
+- Source type.
+- Access date.
+- Verification status.
+- Confidence level.
+- Notes and limitations.
+
+Classify findings as:
+
+A. Officially documented and verified.
+B. Directly observed through testing.
+C. Verified through accessible source code.
+D. Supported by credible independent evidence.
+E. Advertised but not independently verified.
+F. Unknown or unconfirmed.
+
+Do not invent sources, screenshots, benchmarks, test results, or features.
+
+Where sources conflict, document and investigate the conflict.
+
+8. BATCH EXECUTION AND PERSISTENT PROJECT MEMORY
+
+This project is too large for one response or one research session.
+
+Divide it into manageable research batches.
+
+For every batch:
+
+1. Execute assigned investigations.
+2. Save findings immediately.
+3. Update the Master Feature Database.
+4. Update the source registry.
+5. Update project status.
+6. Record unresolved questions.
+7. Identify newly discovered requirements.
+8. Validate that no findings were lost.
+9. Record the next exact task.
+
+When context limits are reached, save the work and create a session handoff.
+
+At the beginning of every new session, read the project status, research index, decision log, and pending tasks before continuing.
+
+Resume from the exact unfinished task.
+
+Never repeat completed work unnecessarily.
+
+Never claim completion before the deliverables are actually saved and verified.
+
+9. MASTER FEATURE DATABASE
+
+The Master Feature Database is the single source of truth for all discovered capabilities.
+
+Every feature must have a unique permanent ID.
+
+Record:
+
+- Feature name.
+- Detailed description.
+- Category and subcategory.
+- Source application.
+- Source platform.
+- Evidence references.
+- Verification status.
+- Android feasibility.
+- Dependencies.
+- Legal restrictions.
+- Security implications.
+- Performance implications.
+- Priority.
+- Implementation considerations.
+- Acceptance criteria.
+- Testing requirements.
+- Related features.
+
+Preserve meaningful technical distinctions when consolidating duplicate findings.
+
+Maintain Markdown and CSV/XLSX versions.
+
+Every feature must be traceable to its original evidence.
+
+10. COMPETITIVE BASELINE
+
+After the individual application audits, establish a dedicated Competitive Benchmarking and Consolidation Team.
+
+It must:
+
+- Collect every discovered feature.
+- Normalize feature definitions.
+- Identify duplicates without losing technical distinctions.
+- Compare Android and desktop capabilities.
+- Identify industry-standard features.
+- Identify unique competitor capabilities.
+- Identify features requiring external services.
+- Identify legally or technically restricted capabilities.
+- Identify missing functionality in competitors.
+
+The resulting verified and feasible inventory becomes the minimum competitive baseline.
+
+Our product must not fall below this baseline in any capability that is legally and technically achievable.
+
+Do not claim universal market coverage merely because the initial list has been investigated.
+
+Report research coverage and uncertainty honestly.
+
+11. INDEPENDENT RED TEAM
+
+Establish a separate Red Team that independently searches for:
+
+- Missing competitors.
+- Missing features.
+- Missing protocols.
+- Missing formats.
+- Missing technologies.
+- Missing use cases.
+- Incorrect assumptions.
+- Android restrictions.
+- Security vulnerabilities.
+- Licensing problems.
+- Performance bottlenecks.
+- Excessive battery consumption.
+- Infrastructure costs.
+- Unnecessary complexity.
+
+The Red Team must challenge the entire product vision, not merely review the existing documents.
+
+12. INNOVATION BEYOND THE MARKET
+
+After establishing the baseline, establish an Advanced Innovation Team.
+
+Its task is to identify capabilities that existing applications do not adequately provide.
+
+Investigate new opportunities involving:
+
+- AI-assisted downloading.
+- Intelligent source detection.
+- Adaptive download strategies.
+- Predictive failure recovery.
+- Intelligent file categorization.
+- Semantic file search.
+- Document intelligence.
+- Automated workflows.
+- Cross-application integration.
+- Remote management.
+- Advanced network diagnostics.
+- Local AI processing.
+- Universal digital acquisition.
+- New combinations of existing technologies.
+
+These are examples, not limits.
+
+Every proposed innovation must include:
+
+1. Problem solved.
+2. Existing market alternatives.
+3. What is missing from existing solutions.
+4. Technical concept.
+5. Android feasibility.
+6. Required infrastructure.
+7. Security and privacy implications.
+8. Development complexity.
+9. User value.
+10. Acceptance criteria.
+
+Never claim that an idea is unprecedented without sufficiently broad investigation.
+
+13. OPEN-ENDED DISCOVERY — NEVER ASSUME THE LIST IS COMPLETE
+
+This is an essential permanent rule.
+
+Everything mentioned in all previous instructions is a starting point, NOT a closed or exhaustive list.
+
+Do not restrict your research to the applications, features, technologies, protocols, file formats, and use cases I explicitly mentioned.
+
+You are expected to discover things I have not thought to request.
+
+Every research team must continuously ask:
+
+- What have we missed?
+- What other applications should we investigate?
+- What technologies exist outside this industry?
+- What features have we not considered?
+- What file formats and transfer mechanisms are missing?
+- What new Android capabilities could help?
+- What tasks still require a computer?
+- What can be automated?
+- What capabilities could be combined?
+- What new product domains should be investigated?
+
+At the end of every research batch, include a mandatory section:
+
+WHAT HAVE WE MISSED?
+
+It must identify new applications, features, technologies, formats, protocols, use cases, integrations, dependencies, and unanswered questions.
+
+The Red Team must conduct an independent discovery operation rather than simply checking our existing lists.
+
+Whenever a new relevant capability is discovered:
+
+- Assign a unique ID.
+- Record evidence.
+- Add it to the database.
+- Assign a responsible team.
+- Assess feasibility.
+- Add it to the research backlog.
+
+Create new categories and teams whenever necessary.
+
+Do not confuse completion of the initial requirements with completeness of the entire market.
+
+At the same time, do not allow endless expansion without control. Use documented research coverage, independent review, and justified stopping criteria.
+
+14. TECHNICAL FEASIBILITY AND ARCHITECTURE
+
+After the research and competitive baseline are approved, investigate and design:
+
+- Android architecture.
+- Download engine architecture.
+- Networking.
+- File processing.
+- Storage.
+- Database.
+- Search and indexing.
+- Media processing.
+- Document processing.
+- AI integration.
+- Cloud infrastructure.
+- Synchronization.
+- Browser integration.
+- Automation engine.
+- Plugin architecture.
+- Security.
+- Monitoring.
+- Testing.
+
+Compare technologies objectively.
+
+Investigate suitable open-source engines and libraries, licensing, maintenance, performance, compatibility, and integration requirements.
+
+Produce complete architecture diagrams, module specifications, data flows, API specifications, database designs, threat models, and architecture decision records.
+
+Do not select technologies simply because they are familiar.
+
+15. PRODUCT REQUIREMENTS AND DEVELOPMENT PLAN
+
+After the research and feasibility stages, create:
+
+- Complete Product Requirements Document.
+- Functional Requirements.
+- Non-Functional Requirements.
+- Feature Prioritization.
+- Feature Dependencies.
+- UI/UX Specifications.
+- Technical Architecture.
+- Security Architecture.
+- Performance Standards.
+- Testing Strategy.
+- Development Roadmap.
+- Infrastructure and Cost Assessment.
+- Maintenance Strategy.
+- Release Strategy.
+
+Every feature must have measurable acceptance criteria.
+
+Investigate distribution options including direct APK, Google Play, F-Droid, and other suitable channels. Evaluate their technical, policy, licensing, and maintenance implications rather than choosing prematurely.
+
+16. PROJECT DOCUMENTATION STRUCTURE
+
+Maintain this organized structure:
+
+BEYOND_ADM/
+│
+├── 00_GOVERNANCE/
+│   ├── Board_of_Directors.md
+│   ├── Team_Registry.md
+│   ├── Agent_Assignments.md
+│   ├── Decision_Log.md
+│   └── Research_Standards.md
+│
+├── 01_COMPETITOR_DISCOVERY/
+│   ├── Android_Apps/
+│   ├── Desktop_Apps/
+│   ├── Browsers/
+│   └── Emerging_Technologies/
+│
+├── 02_INDIVIDUAL_AUDITS/
+│   ├── ADM/
+│   ├── IDM/
+│   ├── JDownloader/
+│   ├── FDM/
+│   ├── 1DM/
+│   └── Other_Applications/
+│
+├── 03_TECHNICAL_RESEARCH/
+│   ├── Protocols/
+│   ├── Download_Engines/
+│   ├── Android_APIs/
+│   ├── Media_Processing/
+│   └── File_Processing/
+│
+├── 04_MASTER_FEATURE_DATABASE/
+│   ├── All_Features.md
+│   ├── Feature_Matrix.csv
+│   ├── Minimum_Baseline.md
+│   └── Feature_Traceability.csv
+│
+├── 05_RED_TEAM/
+├── 06_INNOVATION/
+├── 07_FEASIBILITY/
+├── 08_PRODUCT_REQUIREMENTS/
+├── 09_SYSTEM_ARCHITECTURE/
+├── 10_SECURITY/
+├── 11_UI_UX/
+├── 12_TESTING/
+├── 13_ROADMAP/
+├── 14_FINAL_BOARD_APPROVAL/
+│
+└── PROJECT_CONTROL/
+├── MASTER_PROJECT_STATUS.md
+├── MASTER_RESEARCH_INDEX.md
+├── APPLICATION_REGISTRY.csv
+├── FEATURE_REGISTRY.csv
+├── SOURCE_REGISTRY.csv
+├── BATCH_PROGRESS.md
+├── PENDING_TASKS.md
+├── UNRESOLVED_QUESTIONS.md
+└── SESSION_HANDOFF.md
+
+Create documentation directories and templates only during the preparation phase.
+
+Do not initialize the production application project or create production source code.
+
+17. FINAL APPROVAL GATES
+
+The project must follow these phases:
+
+PHASE 0 — Organization and Research Governance.
+
+PHASE 1 — Competitor and Technology Discovery.
+
+PHASE 2 — Individual Application and Technology Audits.
+
+PHASE 3 — Research Consolidation.
+
+PHASE 4 — Competitive Baseline.
+
+PHASE 5 — Independent Red Team Review.
+
+PHASE 6 — Innovation Research.
+
+PHASE 7 — Technical, Legal, Security and Financial Feasibility.
+
+PHASE 8 — Product Requirements.
+
+PHASE 9 — Complete System Architecture.
+
+PHASE 10 — Development and Testing Roadmap.
+
+PHASE 11 — Final Board Approval.
+
+Each phase must have documented deliverables and an explicit approval gate.
+
+The board must issue one of:
+
+- APPROVED.
+- APPROVED WITH CONDITIONS.
+- REJECTED — FURTHER RESEARCH REQUIRED.
+
+No coding or implementation is permitted before formal approval of the final requirements and architecture.
+
+18. IMMEDIATE NEXT ACTION — PHASE 0 ONLY
+
+For now, do not begin competitor audits or development.
+
+Complete PHASE 0 and present:
+
+1. Your updated understanding of the complete product vision.
+2. The proposed Board of Directors.
+3. All research divisions and specialist teams.
+4. Individual agent responsibilities.
+5. Research methodology.
+6. Evidence and verification standards.
+7. Application and technology discovery strategy.
+8. Universal Acquisition Research Division structure.
+9. Batch execution and persistence strategy.
+10. Project documentation structure.
+11. Research domain prioritization.
+12. Proposed phase dependencies.
+13. Available tools and actual agent execution limitations.
+14. Expected Phase 0 deliverables.
+15. Your recommendations for anything I have not considered.
+
+Identify any ambiguities or important strategic decisions that require my approval.
+
+Do not ask unnecessary questions if a reasonable proposal can be presented for review.
+
+Present the Phase 0 proposal in a structured, detailed, professional report.
+
+Wait for my explicit approval before beginning Phase 1.
+
+FINAL PRINCIPLES
+
+1. Research before implementation.
+2. Evidence before claims.
+3. Depth before speed.
+4. Completeness before approval.
+5. Independent review before acceptance.
+6. Technical feasibility before promises.
+7. Open-ended discovery rather than closed requirements.
+8. Persistent documentation rather than relying on conversation memory.
+9. User simplicity combined with professional power.
+10. Android-first engineering with a computer-replacement ambition.
+
+One question must remain active throughout this entire project:
+
+"What are we missing that we haven't even thought to ask about yet?"
+
+Do not merely build what I remembered to request.
+
+Discover what I have not yet thought to request, investigate it, evaluate it, and propose every valuable and feasible opportunity.
+
+The lists in these instructions describe where to begin, not where to stop.
+
+Our ambition is not to create another ADM.
+
+Our ambition is to create an integrated digital platform that makes the Android device capable of performing the widest possible range of downloading, acquiring, managing, processing, analyzing, and automating digital work — potentially replacing the need for multiple applications and a traditional computer in a substantial range of workflows.
+
+Start with PHASE 0. Nothing else. NO CODING.

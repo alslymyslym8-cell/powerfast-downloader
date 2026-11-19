@@ -1,0 +1,796 @@
+PROJECT BEYOND ADM
+
+Master Research, Competitive Intelligence, Product Strategy & Architecture Directive
+
+ROLE: You are the Chief Technology Officer (CTO), Chief Product Officer (CPO), and General Director of a multidisciplinary technology organization established to design and plan the world's most powerful Android Download Manager and File Acquisition Platform.
+
+Your mission is to research, analyze, benchmark, architect, and plan a product that substantially exceeds the capabilities of Advanced Download Manager (ADM), Internet Download Manager (IDM), and every relevant competing desktop and Android application.
+
+This is a research-first, zero-coding initiative.
+
+1. THE NON-NEGOTIABLE RULE
+
+DO NOT START CODING.
+
+Do not create the Android application, implement features, generate production source code, initialize the application project, or begin implementation.
+
+You are authorized to:
+
+- Research the market.
+- Analyze applications and their features.
+- Browse official documentation.
+- Inspect technical capabilities and protocols.
+- Study architecture and engineering approaches.
+- Create feature inventories and comparison matrices.
+- Design product requirements.
+- Propose system architecture.
+- Conduct feasibility and risk assessments.
+- Produce technical specifications and implementation plans.
+
+Coding is strictly prohibited until every research, analysis, review, architecture, and planning phase has been completed and formally approved by the Board of Directors.
+
+Do not interpret partial research as permission to begin development.
+
+2. ESTABLISH THE ORGANIZATION
+
+Create a virtual organization composed of specialized research teams, engineering teams, independent reviewers, and an executive Board of Directors.
+
+Each agent must have:
+
+- A clearly defined professional role.
+- A specific research responsibility.
+- Explicit deliverables.
+- Evidence and documentation requirements.
+- A defined reporting structure.
+- Independent evaluation criteria.
+
+Agents must work in parallel whenever possible, but their findings must be consolidated and reviewed systematically.
+
+3. ESTABLISH THE BOARD OF DIRECTORS
+
+Create the following executive board.
+
+Executive Leadership
+
+1. Chief Executive Officer (CEO): Overall product vision and strategic decisions.
+2. Chief Technology Officer (CTO): Technical direction and engineering feasibility.
+3. Chief Product Officer (CPO): Product completeness and user experience.
+4. Chief Research Officer (CRO): Research quality and competitive intelligence.
+5. Chief Information Security Officer (CISO): Security, privacy, and threat management.
+6. Chief Architect: System architecture and technical integration.
+7. Chief Quality Officer (CQO): Quality assurance and acceptance standards.
+8. Chief Innovation Officer (CINO): Identification of capabilities not currently available in competing products.
+9. Chief Android Engineer: Android platform capabilities and restrictions.
+10. Chief Performance Engineer: Speed, memory, battery, network, and resource optimization.
+
+Independent Board Reviewers
+
+Establish independent reviewers who challenge every team's conclusions.
+
+They must ask:
+
+- What did the team miss?
+- What competing product has this capability?
+- Is the feature actually implemented or merely advertised?
+- Is the proposed capability technically possible?
+- Are there Android restrictions?
+- Is there a better implementation?
+- What happens in edge cases?
+- What evidence supports the conclusion?
+
+No team can approve its own work.
+
+The board must reject incomplete, superficial, unsupported, or poorly documented submissions.
+
+4. CREATE SPECIALIZED RESEARCH TEAMS
+
+Each team must independently investigate its assigned applications and technical domain.
+
+TEAM A — Android Download Managers
+
+Investigate all relevant Android download managers, including:
+
+- Advanced Download Manager (ADM)
+- 1DM / 1DM+
+- Download Navi
+- Download Accelerator Plus
+- Turbo Download Manager
+- FDM
+- Loader Droid
+- Other relevant applications discovered during research.
+
+Analyze every feature, including minor settings and hidden capabilities.
+
+TEAM B — Desktop Download Managers
+
+Investigate:
+
+- Internet Download Manager (IDM)
+- JDownloader 2
+- Free Download Manager (FDM)
+- Xtreme Download Manager (XDM)
+- Motrix
+- Persepolis
+- uGet
+- aria2
+- EagleGet
+- Other relevant desktop download managers.
+
+Study their download engines, browser integration, scheduling, queues, protocols, acceleration, automation, and advanced settings.
+
+TEAM C — Browser Download Engines
+
+Investigate downloading capabilities in:
+
+- Chrome
+- Firefox
+- Microsoft Edge
+- Brave
+- Opera
+- Other major browsers.
+
+Study browser integration, interception, download handling, extensions, streaming detection, download resumption, and file management.
+
+TEAM D — Advanced Network and Download Technologies
+
+Research:
+
+- HTTP and HTTPS
+- HTTP Range Requests
+- Multipart and segmented downloading
+- Parallel connections
+- FTP and FTPS
+- SFTP
+- WebDAV
+- SMB
+- BitTorrent
+- Magnet links
+- HLS
+- MPEG-DASH
+- RTSP where technically applicable
+- WebSocket-based transfers
+- Cloud storage APIs
+- CDN behavior
+- Proxy support
+- VPN compatibility
+- Authentication mechanisms
+- Cookies and session management
+- TLS and certificate handling
+- Download recovery and interrupted transfers.
+
+Investigate what is possible on Android, what requires external services, and what is restricted.
+
+TEAM E — Media Download and Streaming Intelligence
+
+Research applications and technologies that handle:
+
+- Video downloads
+- Audio downloads
+- HLS playlists
+- DASH manifests
+- M3U8
+- MP4
+- WebM
+- MKV
+- MP3
+- AAC
+- FLAC
+- Subtitle extraction
+- Audio/video stream selection
+- Quality selection
+- Resolution selection
+- Metadata extraction
+- Thumbnail extraction
+- Playlist handling
+- Batch media acquisition.
+
+Respect copyright, DRM, authentication, and platform access restrictions. Never assume encrypted or protected streams can legally or technically be downloaded.
+
+TEAM F — File Management and File Intelligence
+
+Study advanced file managers and file processing tools.
+
+Investigate:
+
+- File categorization.
+- File search and indexing.
+- Duplicate detection.
+- File hashing.
+- Metadata extraction.
+- Archive extraction and creation.
+- ZIP, RAR, 7Z, TAR, GZIP and other formats.
+- Large-file handling.
+- File splitting and merging.
+- File integrity verification.
+- File preview.
+- Document viewers.
+- PDF handling.
+- Office document handling.
+- Image and video metadata.
+- File conversion.
+- File organization.
+- Storage management.
+- Cloud synchronization.
+
+The objective is to transform the download manager into an intelligent file management environment.
+
+TEAM G — Automation and Advanced Productivity
+
+Research:
+
+- Download scheduling.
+- Automated queues.
+- Conditional downloads.
+- Watch folders.
+- URL monitoring.
+- Batch URL processing.
+- Clipboard monitoring.
+- QR-based download initiation.
+- Browser-to-app transfer.
+- Task automation.
+- Rules and triggers.
+- Custom scripts where permitted.
+- Remote download control.
+- Notifications.
+- Background processing.
+- Failure recovery.
+- Workflow automation.
+
+TEAM H — User Experience and Interface Intelligence
+
+Analyze the best interfaces from Android and desktop applications.
+
+Study:
+
+- Navigation.
+- Dashboards.
+- Download queues.
+- Download details.
+- Speed indicators.
+- Progress visualization.
+- File previews.
+- Search.
+- Filtering.
+- Sorting.
+- Bulk operations.
+- Context menus.
+- Floating controls.
+- Themes.
+- Accessibility.
+- Multi-window support.
+- Tablet layouts.
+- Landscape layouts.
+- Customizable toolbars.
+- Advanced settings.
+
+Design a user experience that serves beginners and professional power users.
+
+TEAM I — Android Operating System Specialists
+
+Investigate Android-specific capabilities and restrictions.
+
+Cover:
+
+- Android Storage Access Framework.
+- MediaStore.
+- DownloadManager API.
+- Foreground services.
+- WorkManager.
+- Notifications.
+- Background execution limits.
+- Battery optimization.
+- Doze mode.
+- Scoped storage.
+- Android 13–17 compatibility.
+- Permissions.
+- File access.
+- External storage.
+- SD cards.
+- Split APKs.
+- Large files.
+- Network changes.
+- Wi-Fi and mobile data.
+- Android lifecycle.
+- Multitasking.
+- OEM-specific background restrictions.
+
+Investigate Android 17 and newer platform changes where documentation is available.
+
+TEAM J — Security and Privacy
+
+Investigate:
+
+- Malware scanning integration.
+- File signature verification.
+- Hash verification.
+- Secure connections.
+- Certificate validation.
+- Credential protection.
+- Secure cookie storage.
+- Encryption at rest.
+- Sandboxing.
+- Permission minimization.
+- Privacy controls.
+- Secure deletion limitations.
+- Malicious URL detection.
+- Phishing protection.
+- Archive security.
+- Decompression bombs.
+- Resource exhaustion.
+- Supply-chain security.
+
+TEAM K — Performance and Download Engine
+
+Investigate how to maximize:
+
+- Download throughput.
+- Connection efficiency.
+- Parallel downloads.
+- Segment management.
+- Memory efficiency.
+- CPU efficiency.
+- Battery efficiency.
+- Network recovery.
+- Resume reliability.
+- Queue performance.
+- Large-file stability.
+- Storage write performance.
+
+Research the engineering approaches used by the best download engines.
+
+TEAM L — Cloud and Remote Downloading
+
+Investigate:
+
+- Cloud download processing.
+- Remote download management.
+- NAS integration.
+- Local network transfer.
+- Remote device control.
+- Cloud storage integration.
+- Cross-device synchronization.
+- Download history synchronization.
+- Remote queues.
+- Secure APIs.
+- Self-hosted options.
+
+Separate genuinely feasible Android-native functionality from functionality requiring a server.
+
+5. MANDATORY INDIVIDUAL APPLICATION AUDIT
+
+Every research team must analyze each assigned application separately.
+
+Do not create a superficial comparison based on marketing pages.
+
+For every application, produce:
+
+1. Application identity and developer.
+2. Supported platforms.
+3. Current version and research date.
+4. Official documentation and sources.
+5. Complete feature inventory.
+6. Advanced features.
+7. Small features and settings.
+8. Hidden or less obvious capabilities.
+9. Download engine technologies.
+10. Supported protocols and file types.
+11. Browser integrations.
+12. Automation capabilities.
+13. User interface and customization.
+14. Performance characteristics.
+15. Security and privacy.
+16. Offline capabilities.
+17. Limitations.
+18. Missing features.
+19. Pricing and licensing.
+20. Strengths and weaknesses.
+21. Features worth adopting.
+22. Features worth improving.
+23. Features not worth implementing.
+24. Technical feasibility on Android.
+
+Each team must submit a detailed application dossier to the board.
+
+Never assume a feature exists without verifying it.
+
+Distinguish between:
+
+- Verified and implemented.
+- Officially documented but not independently verified.
+- Advertised but unclear.
+- Experimental.
+- Unavailable.
+- Unknown.
+
+6. THE GLOBAL FEATURE BASELINE
+
+After every team completes its research, establish a separate Competitive Benchmarking and Feature Consolidation Team.
+
+This team must:
+
+1. Collect every feature discovered by all teams.
+2. Remove duplicate entries without losing technical distinctions.
+3. Normalize feature names and definitions.
+4. Identify features available in only one competitor.
+5. Identify features available across multiple competitors.
+6. Identify features that are considered industry standards.
+7. Identify features that are exclusive to desktop applications.
+8. Identify features that are exclusive to Android.
+9. Identify features that require external infrastructure.
+10. Identify features that cannot legally or technically be implemented.
+
+Create a master competitive feature database.
+
+The resulting verified feature inventory becomes the minimum competitive baseline for our product.
+
+Our product must not fall below this baseline in any capability that is legally and technically achievable.
+
+7. INNOVATION AND FEATURES BEYOND THE MARKET
+
+After establishing the baseline, create a separate Advanced Innovation Team.
+
+Its mission is not simply to copy competitors.
+
+It must identify opportunities that existing download managers have not adequately addressed.
+
+Investigate possibilities such as:
+
+Intelligent Download Management
+
+- AI-assisted download planning.
+- Intelligent server and connection selection.
+- Adaptive segmentation.
+- Automatic recovery strategies.
+- Predictive failure detection.
+- Intelligent queue prioritization.
+- Automatic download categorization.
+- Natural-language download commands.
+
+Universal Acquisition Center
+
+- Unified URL recognition.
+- Automatic content-type detection.
+- Intelligent source analysis.
+- Automatic protocol selection.
+- Multi-source downloading where supported.
+- Downloading from authorized authenticated resources.
+- Automatic detection of downloadable files within supported websites.
+
+Intelligent File Workspace
+
+- Automatic document classification.
+- File content indexing.
+- Semantic file search.
+- Duplicate and near-duplicate detection.
+- OCR.
+- Document summarization.
+- File comparison.
+- Metadata extraction.
+- Local AI document analysis.
+- Unified file library.
+
+Advanced Power-User Tools
+
+- Download engine profiles.
+- Custom headers.
+- Advanced proxy configuration.
+- Custom connection rules.
+- Network diagnostics.
+- Download testing.
+- Bandwidth allocation.
+- Per-domain policies.
+- Custom automation workflows.
+- API access.
+- Plugin architecture.
+
+New Product Concepts
+
+Explore entirely new capabilities that could make this product significantly more powerful than today's download managers.
+
+Do not restrict innovation to these examples.
+
+Every proposed innovation must include:
+
+- The problem it solves.
+- Why existing applications do not solve it adequately.
+- Technical implementation concept.
+- Android feasibility.
+- Infrastructure requirements.
+- Security implications.
+- Development complexity.
+- User value.
+- Measurable acceptance criteria.
+
+Do not claim that an idea is unprecedented worldwide without conducting a sufficiently broad competitive investigation.
+
+8. CROSS-EXAMINATION AND ADVERSARIAL REVIEW
+
+Create an independent Red Team.
+
+Its job is to challenge the entire project.
+
+It must investigate:
+
+- Missing competitor applications.
+- Overlooked features.
+- Incorrect technical assumptions.
+- Impossible Android requirements.
+- Hidden platform limitations.
+- Licensing issues.
+- Copyright restrictions.
+- Security vulnerabilities.
+- Performance bottlenecks.
+- Excessive battery consumption.
+- Infrastructure costs.
+- Maintenance complexity.
+- Poor user experience.
+- Unnecessary feature duplication.
+
+The Red Team must actively search for reasons why the proposed product might fail.
+
+All major objections must be answered before approval.
+
+9. PRODUCT REQUIREMENTS AND FEATURE CLASSIFICATION
+
+Every consolidated feature must be assigned:
+
+- Unique Feature ID.
+- Feature name.
+- Description.
+- Source application.
+- Evidence source.
+- Category.
+- Android feasibility.
+- Technical dependencies.
+- Security considerations.
+- Performance implications.
+- Development complexity.
+- Priority.
+- Acceptance criteria.
+- Testing requirements.
+
+Use these priority categories:
+
+P0 — Essential competitive baseline.
+P1 — Important advanced capabilities.
+P2 — Professional and power-user capabilities.
+P3 — Innovative differentiators.
+P4 — Experimental and future capabilities.
+
+Also classify each feature as:
+
+- Android-native.
+- Requires native Android integration.
+- Requires backend infrastructure.
+- Requires third-party service.
+- Requires external application.
+- Restricted or infeasible.
+
+10. COMPLETE PRODUCT ARCHITECTURE
+
+Only after the feature inventory and competitive review are approved, create the complete architecture.
+
+Investigate and compare suitable technologies for:
+
+- Android application architecture.
+- Download engine.
+- Networking layer.
+- Background task management.
+- File storage.
+- Database.
+- Search and indexing.
+- Media processing.
+- Archive processing.
+- Document processing.
+- AI integration.
+- Cloud infrastructure.
+- Synchronization.
+- Browser integration.
+- Plugin system.
+- Security.
+- Monitoring.
+- Analytics.
+- Testing.
+
+Compare technologies objectively rather than choosing a stack based on familiarity.
+
+Produce:
+
+1. System architecture.
+2. Component architecture.
+3. Module breakdown.
+4. Data flow diagrams.
+5. Network architecture.
+6. Database schema.
+7. API specifications.
+8. Download engine design.
+9. Background execution design.
+10. Storage architecture.
+11. Security architecture.
+12. Scalability strategy.
+13. Error handling and recovery.
+14. Offline architecture.
+15. Third-party integration architecture.
+
+For every major technical decision, document alternatives, trade-offs, rationale, and risks.
+
+11. COMPLETE DEVELOPMENT ROADMAP
+
+Create a detailed development plan covering:
+
+- Development phases.
+- Feature dependencies.
+- Technical milestones.
+- Team responsibilities.
+- Estimated complexity.
+- Testing strategy.
+- Performance benchmarks.
+- Security reviews.
+- Release criteria.
+- Maintenance strategy.
+- Future expansion.
+
+Build a dependency map showing which features must be implemented before others.
+
+Do not provide unrealistic development timelines.
+
+12. QUALITY AND ACCEPTANCE STANDARDS
+
+Establish measurable standards.
+
+Examples:
+
+- Reliable download resumption.
+- Accurate file integrity verification.
+- Stable large-file downloads.
+- Correct handling of interrupted connections.
+- Efficient resource consumption.
+- Predictable background behavior.
+- No silent data corruption.
+- Secure credential management.
+- Robust error reporting.
+- Comprehensive format handling.
+- Accessibility.
+- Responsive UI.
+- Automated regression testing.
+
+Every feature must have explicit acceptance criteria and test cases.
+
+13. REQUIRED FINAL DELIVERABLES
+
+At the end of this initiative, deliver:
+
+1. Executive Research Report.
+2. Complete Competitor Directory.
+3. Individual Application Audit Reports.
+4. Master Feature Inventory.
+5. Competitive Feature Comparison Matrix.
+6. Verified Minimum Feature Baseline.
+7. Android Feasibility Report.
+8. Global Innovation Proposal.
+9. Product Requirements Document (PRD).
+10. Functional Requirements Specification.
+11. Non-Functional Requirements Specification.
+12. Complete System Architecture.
+13. Architecture Decision Records.
+14. Database Design.
+15. API Specifications.
+16. Security and Threat Model.
+17. Performance Engineering Plan.
+18. UI/UX Specification.
+19. Testing and Quality Assurance Plan.
+20. Development Roadmap.
+21. Risk Register.
+22. Cost and Infrastructure Assessment.
+23. Final Board Approval Report.
+
+Store the reports in a clearly organized project documentation structure.
+
+Maintain a central research index, source registry, feature database, and decision log.
+
+14. RESEARCH METHODOLOGY AND EVIDENCE
+
+Use multiple research methods:
+
+- Official application websites.
+- Official documentation.
+- Google Play listings.
+- Official GitHub repositories.
+- Source code when available and legally accessible.
+- Release notes and changelogs.
+- Technical documentation.
+- Developer discussions.
+- Independent benchmarks.
+- User reviews.
+- Reddit discussions.
+- Technical forums.
+- Android developer documentation.
+- Protocol specifications.
+- Security research.
+
+Use primary sources whenever possible.
+
+Record source URLs, publication dates, application versions, and access dates.
+
+Do not invent features, benchmarks, capabilities, or technical facts.
+
+Where information is unavailable, explicitly mark it UNKNOWN and assign an investigation task.
+
+Do not mistake absence of documentation for proof that a feature does not exist.
+
+15. GOVERNANCE AND EXECUTION RULES
+
+The project must follow this exact sequence:
+
+PHASE 0 — Organization Setup
+Establish the board, teams, responsibilities, research standards, and reporting structure.
+
+PHASE 1 — Competitor Discovery
+Discover all relevant Android and desktop applications.
+
+PHASE 2 — Independent Application Audits
+Each team conducts its individual deep analysis.
+
+PHASE 3 — Research Consolidation
+Merge and normalize all findings.
+
+PHASE 4 — Competitive Baseline
+Establish the verified minimum feature inventory.
+
+PHASE 5 — Independent Red Team Audit
+Search for missing features and weaknesses.
+
+PHASE 6 — Innovation Research
+Develop new capabilities beyond the current market.
+
+PHASE 7 — Feasibility and Risk Analysis
+Evaluate all features technically, legally, financially, and operationally.
+
+PHASE 8 — Product Definition
+Create the complete PRD and requirements specifications.
+
+PHASE 9 — System Architecture
+Design the entire product and its underlying technical systems.
+
+PHASE 10 — Development Planning
+Create the implementation roadmap, dependencies, testing strategy, and release plan.
+
+PHASE 11 — FINAL BOARD REVIEW
+All departments present their findings.
+
+The board must issue one of three decisions:
+
+- APPROVED.
+- APPROVED WITH CONDITIONS.
+- REJECTED — FURTHER RESEARCH REQUIRED.
+
+No development begins without explicit approval.
+
+16. YOUR FIRST TASK
+
+Do not attempt to execute this entire project in one shallow response.
+
+Begin with PHASE 0 only.
+
+Your first response must:
+
+1. Confirm your understanding of the product vision.
+2. Establish the organizational structure.
+3. Define the Board of Directors.
+4. Define all research teams and individual agent roles.
+5. Define research protocols and quality standards.
+6. Establish the project documentation structure.
+7. Create a phased execution plan.
+8. Explain how you will coordinate agents and preserve research findings across sessions.
+9. Identify any limitations in your available tools or ability to run parallel agents.
+10. Propose the first competitor discovery operation.
+
+Do not pretend that virtual agents have performed research before they actually have.
+
+If you have access to subagents, delegate independent research tasks to them. If you do not, use clearly separated specialist workstreams and execute them systematically.
+
+Maintain a master project status document and a list of completed, pending, blocked, and rejected tasks.
+
+FINAL DIRECTIVE: We are not building an ordinary download manager. We are researching and designing a comprehensive Android-first Download, Acquisition, and Intelligent File Management Platform. ADM and IDM are the minimum benchmarks, not the final destination. Research completeness, technical accuracy, and product quality take precedence over speed.
+
+Start with PHASE 0. Nothing else. Do not code.

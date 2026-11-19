@@ -1,0 +1,29 @@
+fdm_id,old_baseline_ids,new_decision,new_baseline_ids,verdict,reason
+FDM-0022,C-0070;C-0071,MATCH,C-0070,WRONG,C-0071 WRONG: Bottom-nav centre Add button is not a floating action button with an off switch
+FDM-0040,R-0009;A-0070,MATCH,R-0009,WRONG,A-0070 WRONG: A-0070 is per-error-class wait times; FDM item is a per-error-class on/off override of auto-retry (R-0009 covers it)
+FDM-0042,C-0047,MATCH,ODM-0987,WRONG,C-0047 WRONG: Item opens the Files tab of details; C-0047 is folder-tree view of multi-file tasks (replace with ODM-0987)
+FDM-0057,B-0527;B-0366,MATCH,B-0527,WRONG,B-0366 WRONG: B-0366 is HLS TS-to-MP4 remux after stream download; FDM item is a general convert-to-MP4 action (B-0527 covers it)
+FDM-0064,A-0380;A-0373,MATCH,A-0380,WRONG,A-0373 WRONG: A-0373 pauses/resumes the whole session; FDM item starts/stops seeding of finished torrents only
+FDM-0074,C-0093;C-0025,MATCH,C-0093,WRONG,"C-0025 WRONG: C-0025 is per-part connection state (connecting/receiving); FDM tab lists host, port and connection count"
+FDM-0077,C-0047;C-0082,MATCH,C-0082,WRONG,C-0047 WRONG: C-0047 is only the folder-tree view; the item is per-file actions inside the tree (C-0082 covers it)
+FDM-0083,B-0037;B-0031,MATCH,B-0037,WRONG,B-0031 WRONG: B-0031 detects a copied URL when the app returns to foreground; FDM only pre-fills the add page (B-0037)
+FDM-0094,A-0343;A-0364,MATCH,A-0343,WRONG,"A-0364 WRONG: A-0364 is the qBittorrent add dialog options (path, category, start state); file tree selection is A-0343"
+FDM-0096,B-0100;B-0316,MATCH,B-0100,WRONG,B-0316 WRONG: B-0316 is per-entry editing of playlist items; FDM item is a checkbox list of added links (B-0100)
+FDM-0110,B-0088;C-0018,MATCH,C-0018,WRONG,B-0088 WRONG: B-0088 warns in the add dialog; FDM warns at pause time (C-0018 covers the warn-before-stop case)
+FDM-0112,B-0003;B-0026,MATCH,B-0003,WRONG,B-0026 WRONG: B-0026 is a user-editable capture extension list; FDM item is a fixed manifest intent filter by extension (B-0003)
+FDM-0151,B-0527;B-0366,MATCH,B-0527,WRONG,B-0366 WRONG: B-0366 is HLS TS-to-MP4 remux; FDM page is the destination folder of the general MP4 converter (B-0527)
+FDM-0163,A-0329;ADM-0226,MATCH,A-0329,WRONG,ADM-0226 WRONG: ADM-0226 is the accept-incoming-connections switch; FDM item is the choice of system-assigned listening port (A-0329)
+FDM-0166,A-0316;A-0317,MATCH,A-0316,WRONG,A-0317 WRONG: FDM only has an editable predefined list with a help link; it does not fetch tracker lists from a URL
+FDM-0183,C-0367,NEW,,WRONG,C-0367 WRONG: C-0367 is static tip/warning text; FDM item is validation of entered limits with a close-anyway prompt
+FDM-0197,A-0269,NEW,,WRONG,"A-0269 WRONG: A-0269 is a user choice between mobile and desktop UA; FDM has no choice, only a fixed Chrome-Android default UA"
+FDM-0207,A-0242;A-0240,MATCH,A-0242,WRONG,A-0240 WRONG: A-0240 is per-protocol proxy fields and proxy types; FDM-0207 is the system/none/manual mode switch (A-0242; per-protocol fields are FDM-0208)
+FDM-0211,C-0367,NEW,,WRONG,C-0367 WRONG: C-0367 is static tip/warning text; FDM item is live validation of proxy host/port ('Invalid proxy settings')
+FDM-0219,C-0322;B-0599,MATCH,C-0322,WRONG,B-0599 WRONG: B-0599 is the scheduler surviving a reboot; FDM item is launching the app at boot (C-0322)
+FDM-0223,C-0302;B-0561,MATCH,C-0302,WRONG,B-0561 WRONG: B-0561 is a manual history clean-up tool; FDM item is an automatic switch (C-0302)
+FDM-0235,C-0403;C-0369,MATCH,C-0403,TOO BROAD,C-0369 TOO BROAD: C-0369 is the whole permission-set row (matched by FDM-0279); storage permission is C-0403
+FDM-0236,C-0136;C-0193,MATCH,C-0136,WRONG,C-0193 WRONG: C-0193 is a user multi-choice of six notification statistics; FDM shows a fixed '%1 of %2 at %3' text (C-0136)
+FDM-0250,C-0236;C-0235,MATCH,C-0236,WRONG,C-0235 WRONG: No community-translation programme in the FDM evidence; only shipped translation files (C-0236)
+FDM-0266,C-0428;C-0360,MATCH,C-0360,WRONG,C-0428 WRONG: C-0428 is the crash-report dialog (matched by FDM-0269); FDM-0266 is a user-initiated bug report form (C-0360)
+FDM-0275,A-0501;A-0479,MATCH,A-0501,WRONG,A-0479 WRONG: A-0479 is authentication/TLS of a served RPC API (aria2 secret); FDM item is a client relay through a vendor server (A-0501)
+FDM-0276,A-0501,NEW,,TOO BROAD,A-0501 TOO BROAD: A-0501 is only the relay remote-control feature; hiding local-only file actions during a remote session is not described there
+FDM-0277,C-0405;C-0387,MATCH,C-0405,WRONG,C-0387 WRONG: C-0387 is an opt-in/out toggle; the FDM item says no opt-out switch exists (C-0405 covers AD_ID)

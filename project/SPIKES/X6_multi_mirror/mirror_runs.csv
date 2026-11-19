@@ -1,0 +1,10 @@
+scenario,rep,args,size,secs,wall,MBps,max_tcp_conns,segs,splits,verify,rc
+mirror_first,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=first mirrors=http://127.0.0.1:18162/f/m1first/67108864?rate=3000000,http://127.0.0.1:18161/f/m1first/67108864?rate=4000000",67108864,12.877,13.660,5.21,7,10,9,MATCH,0
+mirror_rr,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=rr mirrors=http://127.0.0.1:18162/f/m1rr/67108864?rate=3000000,http://127.0.0.1:18161/f/m1rr/67108864?rate=4000000",67108864,7.409,8.420,9.06,4,10,9,MATCH,0
+mirror_adaptive,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=adaptive mirrors=http://127.0.0.1:18162/f/m1adaptive/67108864?rate=3000000,http://127.0.0.1:18161/f/m1adaptive/67108864?rate=4000000",67108864,6.338,7.192,10.59,2,9,8,MATCH,0
+mirror_first,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=first mirrors=http://127.0.0.1:18162/f/m2first/67108864?rate=3000000,http://127.0.0.1:18161/f/m2first/67108864?rate=4000000",67108864,12.793,13.655,5.25,6,10,9,MATCH,0
+mirror_rr,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=rr mirrors=http://127.0.0.1:18162/f/m2rr/67108864?rate=3000000,http://127.0.0.1:18161/f/m2rr/67108864?rate=4000000",67108864,6.821,7.596,9.84,5,11,10,MATCH,0
+mirror_adaptive,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=adaptive mirrors=http://127.0.0.1:18162/f/m2adaptive/67108864?rate=3000000,http://127.0.0.1:18161/f/m2adaptive/67108864?rate=4000000",67108864,5.942,6.973,11.29,2,11,10,MATCH,0
+mirror_first,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=first mirrors=http://127.0.0.1:18162/f/m3first/67108864?rate=3000000,http://127.0.0.1:18161/f/m3first/67108864?rate=4000000",67108864,12.824,13.755,5.23,6,10,9,MATCH,0
+mirror_rr,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=rr mirrors=http://127.0.0.1:18162/f/m3rr/67108864?rate=3000000,http://127.0.0.1:18161/f/m3rr/67108864?rate=4000000",67108864,6.890,7.801,9.74,5,10,9,MATCH,0
+mirror_adaptive,1,"mode=dynamic conns=6 minSeg=1048576 mirrorPolicy=adaptive mirrors=http://127.0.0.1:18162/f/m3adaptive/67108864?rate=3000000,http://127.0.0.1:18161/f/m3adaptive/67108864?rate=4000000",67108864,6.290,7.079,10.67,3,11,10,MATCH,0

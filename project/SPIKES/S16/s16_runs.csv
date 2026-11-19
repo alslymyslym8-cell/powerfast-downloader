@@ -1,0 +1,58 @@
+scenario,rep,args,size,secs,wall,MBps,max_tcp_conns,segs,splits,verify,rc
+U_single1,1,mode=single conns=1 minSeg=1048576,50331648,25.406,26.093,1.98,1,1,0,MATCH,0
+H_single1,1,mode=single conns=1 minSeg=1048576,50331648,20.937,21.555,2.40,1,1,0,MATCH,0
+U_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,6.503,7.151,7.74,4,4,0,MATCH,0
+H_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,12.636,13.246,3.98,4,4,0,MATCH,0
+U_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,3.413,4.072,14.75,8,8,0,MATCH,0
+H_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,6.206,6.904,8.11,8,8,0,MATCH,0
+U_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,6.595,7.248,7.63,4,4,3,MATCH,0
+H_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,5.795,6.494,8.69,4,5,4,MATCH,0
+U_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,3.597,4.270,13.99,8,8,7,MATCH,0
+H_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,5.287,5.923,9.52,8,10,9,MATCH,0
+H2_single,1,mode=single http=2,33554432,8.738,9.334,3.84,1,1,0,MATCH,0
+H2_fixed4_sharedclient,1,mode=fixed conns=4 http=2,33554432,8.696,9.259,3.86,1,4,0,MATCH,0
+H2_fixed4_perSegClient,1,mode=fixed conns=4 http=2 perSegClient=true,33554432,2.505,3.061,13.39,5,4,0,MATCH,0
+H2_dynamic4_perSegClient,1,mode=dynamic conns=4 http=2 perSegClient=true minSeg=1048576,33554432,2.553,3.107,13.14,5,4,3,MATCH,0
+H1_fixed4_sharedclient,1,mode=fixed conns=4,33554432,2.249,2.912,14.92,4,4,0,MATCH,0
+U_single1,1,mode=single conns=1 minSeg=1048576,50331648,25.389,26.001,1.98,1,1,0,MATCH,0
+H_single1,1,mode=single conns=1 minSeg=1048576,50331648,28.559,29.211,1.76,1,1,0,MATCH,0
+U_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,6.523,7.204,7.72,4,4,0,MATCH,0
+H_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,6.841,7.437,7.36,4,4,0,MATCH,0
+U_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,3.377,4.049,14.90,8,8,0,MATCH,0
+H_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,6.131,6.710,8.21,8,8,0,MATCH,0
+U_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,6.637,7.316,7.58,4,4,3,MATCH,0
+H_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,6.406,7.023,7.86,4,6,5,MATCH,0
+U_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,3.599,4.247,13.98,8,8,7,MATCH,0
+H_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,4.492,5.145,11.20,8,8,7,MATCH,0
+H2_single,1,mode=single http=2,33554432,8.712,9.231,3.85,1,1,0,MATCH,0
+H2_fixed4_sharedclient,1,mode=fixed conns=4 http=2,33554432,8.713,9.275,3.85,1,4,0,MATCH,0
+H2_fixed4_perSegClient,1,mode=fixed conns=4 http=2 perSegClient=true,33554432,2.565,3.155,13.08,5,4,0,MATCH,0
+H2_dynamic4_perSegClient,1,mode=dynamic conns=4 http=2 perSegClient=true minSeg=1048576,33554432,2.504,3.039,13.40,5,4,3,MATCH,0
+H1_fixed4_sharedclient,1,mode=fixed conns=4,33554432,2.193,2.772,15.30,4,4,0,MATCH,0
+U_single1,1,mode=single conns=1 minSeg=1048576,50331648,25.364,25.998,1.98,1,1,0,MATCH,0
+H_single1,1,mode=single conns=1 minSeg=1048576,50331648,47.893,48.488,1.05,1,1,0,MATCH,0
+U_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,6.507,7.126,7.74,4,4,0,MATCH,0
+H_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,6.660,7.265,7.56,4,4,0,MATCH,0
+U_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,3.360,3.994,14.98,8,8,0,MATCH,0
+H_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,6.291,6.893,8.00,8,8,0,MATCH,0
+U_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,6.578,7.174,7.65,4,4,3,MATCH,0
+H_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,6.164,6.807,8.17,4,6,5,MATCH,0
+U_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,3.604,4.305,13.97,8,8,7,MATCH,0
+H_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,5.457,6.125,9.22,8,9,8,MATCH,0
+H2_single,1,mode=single http=2,33554432,8.679,9.204,3.87,1,1,0,MATCH,0
+H2_fixed4_sharedclient,1,mode=fixed conns=4 http=2,33554432,8.717,9.319,3.85,1,4,0,MATCH,0
+H2_fixed4_perSegClient,1,mode=fixed conns=4 http=2 perSegClient=true,33554432,2.580,3.190,13.01,5,4,0,MATCH,0
+H2_dynamic4_perSegClient,1,mode=dynamic conns=4 http=2 perSegClient=true minSeg=1048576,33554432,2.599,3.138,12.91,5,4,3,MATCH,0
+H1_fixed4_sharedclient,1,mode=fixed conns=4,33554432,2.224,2.856,15.09,4,4,0,MATCH,0
+V_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,7.183,7.833,7.01,4,4,0,MATCH,0
+V_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,7.930,8.494,6.35,4,6,5,MATCH,0
+V_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,15.513,16.161,3.24,8,8,0,MATCH,0
+V_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,7.744,8.420,6.50,8,12,11,MATCH,0
+V_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,30.931,31.588,1.63,4,4,0,MATCH,0
+V_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,9.068,9.647,5.55,4,8,7,MATCH,0
+V_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,29.039,29.624,1.73,8,8,0,MATCH,0
+V_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,7.148,7.760,7.04,8,12,11,MATCH,0
+V_fixed4,1,mode=fixed conns=4 minSeg=1048576,50331648,6.836,7.473,7.36,4,4,0,MATCH,0
+V_dynamic4,1,mode=dynamic conns=4 minSeg=1048576,50331648,7.644,8.230,6.58,4,7,6,MATCH,0
+V_fixed8,1,mode=fixed conns=8 minSeg=1048576,50331648,26.440,27.069,1.90,8,8,0,MATCH,0
+V_dynamic8,1,mode=dynamic conns=8 minSeg=1048576,50331648,4.566,5.187,11.02,8,11,10,MATCH,0

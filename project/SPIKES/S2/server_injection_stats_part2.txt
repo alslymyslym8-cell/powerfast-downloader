@@ -1,0 +1,11 @@
+conns=1828 reqs=1918
+ifrange_mismatch_200=8
+inj_416=17
+inj_429=43
+inj_503=39
+inj_badcr=13
+inj_change=5
+inj_drop=121
+inj_ignorerange=10
+inj_stall=5
+inj_wrongcl=16

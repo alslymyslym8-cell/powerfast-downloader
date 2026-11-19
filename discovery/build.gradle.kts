@@ -28,4 +28,10 @@ tasks.test {
     }
     reports.junitXml.required.set(true)
     reports.html.required.set(true)
+    // One summary line in the CI log (Directive §25: report passed and failed counts).
+    afterSuite(KotlinClosure2<TestDescriptor, TestResult, Unit>({ desc, result ->
+        if (desc.parent == null) {
+            println("discovery tests: ${result.testCount} run, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped")
+        }
+    }))
 }

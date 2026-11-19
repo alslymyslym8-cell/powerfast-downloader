@@ -1,0 +1,21 @@
+<resources>
+  <string name="ap_title">ألوان الواجهة وتخطيطها</string>
+  <string name="ap_accent">لون التمييز</string>
+  <string name="ap_toolbar">شريط الأدوات</string>
+  <string name="ap_surface">خلفية الشاشة</string>
+  <string name="ap_preset">لون جاهز %1$d</string>
+  <string name="ap_red">أحمر</string>
+  <string name="ap_green">أخضر</string>
+  <string name="ap_blue">أزرق</string>
+  <string name="ap_opacity">العتامة</string>
+  <string name="ap_value">%1$s · %2$d</string>
+  <string name="ap_contrast">نسبة التباين أقل من 4.5 إلى 1.</string>
+  <string name="ap_icons">تلوين أيقونات القوائم والحوارات</string>
+  <string name="ap_hide_side">إخفاء القائمة الجانبية على الجهاز اللوحي</string>
+  <string name="ap_reset">استخدام لون المظهر الافتراضي</string>
+  <string name="ap_apply">تطبيق اللون</string>
+  <string name="ap_toggle_theme">التبديل بين المظهر الفاتح والداكن</string>
+    <string name="ap_show_browser">إظهار المتصفح في القائمة</string>
+    <string name="ap_show_torrents">إظهار التورنت في القائمة</string>
+    <string name="ap_eastern">استخدام الأرقام العربية الشرقية (٠١٢٣)</string>
+</resources>

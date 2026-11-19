@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
@@ -74,7 +74,7 @@ private fun RowAction.icon(): ImageVector = when (this) {
     RowAction.PAUSE -> Icons.Filled.Pause
     RowAction.RESUME -> Icons.Filled.PlayArrow
     RowAction.RETRY -> Icons.Filled.Refresh
-    RowAction.OPEN -> Icons.Filled.OpenInNew
+    RowAction.OPEN -> Icons.AutoMirrored.Filled.OpenInNew
 }
 
 private fun RowAction.labelRes(): Int = when (this) {

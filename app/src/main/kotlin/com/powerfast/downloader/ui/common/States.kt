@@ -97,7 +97,7 @@ fun NetworkRule.labelRes(): Int = when (this) {
 /** What the error explainer can offer as the next step. */
 enum class ErrorAction { RETRY, OPEN_PAGE, STORAGE_SETTINGS, APP_SETTINGS, REDOWNLOAD, DELETE }
 
-data class FailureInfo(@StringRes val title: Int, @StringRes val body: Int, val actions: List<ErrorAction>)
+data class FailureInfo(@param:StringRes val title: Int, @param:StringRes val body: Int, val actions: List<ErrorAction>)
 
 fun FailureKind?.info(): FailureInfo = when (this) {
     FailureKind.NETWORK -> FailureInfo(R.string.err_network_title, R.string.err_network_body, listOf(ErrorAction.RETRY))

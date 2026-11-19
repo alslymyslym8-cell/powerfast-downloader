@@ -23,7 +23,7 @@ import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.InsertDriveFile
+import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PictureAsPdf
@@ -163,7 +163,7 @@ fun fileTypeIcon(mime: String?, name: String): ImageVector {
         ext in setOf("iso", "img", "dmg") -> Icons.Filled.Album
         ext in setOf("zip", "rar", "7z", "gz", "tar", "xz", "bz2", "tgz") -> Icons.Filled.Archive
         mime?.startsWith("text/") == true || ext in setOf("txt", "csv", "doc", "docx", "odt", "epub") -> Icons.Filled.Description
-        else -> Icons.Filled.InsertDriveFile
+        else -> Icons.AutoMirrored.Filled.InsertDriveFile
     }
 }
 

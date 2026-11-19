@@ -69,8 +69,15 @@ internal class Publisher(private val context: Context) {
      * this app may delete it (else renames); SKIP keeps the existing file and discards the new copy.
      */
     @Synchronized
-    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME): Published {
+    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, destination: String? = null): Published {
         val name = FileNames.sanitize(wantedName)
+        if (destination?.startsWith("content://") == true) {
+            return try {
+                TreePublisher(context.contentResolver).publish(src, Uri.parse(destination), name, mimeFor(name, serverMime), policy)
+            } catch (e: Exception) {
+                throw classify(e)
+            }
+        }
         val existing = findExisting(name)
         val decision = ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)
         when (decision) {
@@ -192,8 +199,11 @@ internal class Publisher(private val context: Context) {
     fun deletePublished(uri: String?, name: String) {
         if (uri == null) return
         try {
-            if (Build.VERSION.SDK_INT >= 29) {
-                context.contentResolver.delete(Uri.parse(uri), null, null)
+            val target = Uri.parse(uri)
+            if (android.provider.DocumentsContract.isDocumentUri(context, target)) {
+                android.provider.DocumentsContract.deleteDocument(context.contentResolver, target)
+            } else if (Build.VERSION.SDK_INT >= 29) {
+                context.contentResolver.delete(target, null, null)
             } else {
                 val f = File(publicDirLegacy(), FileNames.sanitize(name))
                 if (f.canonicalFile.parentFile == publicDirLegacy().canonicalFile) f.delete()

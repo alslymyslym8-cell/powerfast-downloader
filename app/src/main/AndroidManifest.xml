@@ -30,6 +30,7 @@
             <!-- B-0001: links shared from any app (share sheet). -->
             <intent-filter android:label="@string/action_add_download">
                 <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>

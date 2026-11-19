@@ -47,7 +47,7 @@ import com.powerfast.model.HostRule
 import com.powerfast.model.NamedProxy
 import com.powerfast.model.Settings
 
-private enum class MoreDialog { DUPLICATE, FILE_EXISTS, WINDOW, PROXIES, HOST_RULES, LOW_SPACE, WIFI_ABOVE }
+private enum class MoreDialog { DUPLICATE, FILE_EXISTS, WINDOW, PROXIES, HOST_RULES, LOW_SPACE, WIFI_ABOVE, MOBILE_LIMIT, BATTERY }
 
 /**
  * R1a increment 2 settings rows (duplicate / file-exists policy, per-host limits, daily window, exact alarms,
@@ -102,6 +102,15 @@ fun MoreSettingsSection(s: Settings, vm: SettingsViewModel) {
     HorizontalDivider()
 
     SectionTitle(stringResource(R.string.more_group_schedule))
+    SwitchRow(label = stringResource(R.string.only_charging), checked = s.requireCharging) { value ->
+        vm.update { it.copy(requireCharging = value) }
+    }
+    Row2(stringResource(R.string.low_battery), if (s.lowBatteryPercent == 0) stringResource(R.string.more_none) else stringResource(R.string.battery_percent_value, Fmt.num(s.lowBatteryPercent))) {
+        dialog = MoreDialog.BATTERY
+    }
+    Row2(stringResource(R.string.mobile_parallel), s.mobileParallelLimit?.let { Fmt.num(it) } ?: stringResource(R.string.more_none)) {
+        dialog = MoreDialog.MOBILE_LIMIT
+    }
     Row2(stringResource(R.string.more_window), s.dailyWindow ?: stringResource(R.string.more_window_off), stringResource(R.string.more_window_note)) { dialog = MoreDialog.WINDOW }
     SwitchRow(
         label = stringResource(R.string.more_exact),
@@ -140,6 +149,22 @@ fun MoreSettingsSection(s: Settings, vm: SettingsViewModel) {
         MoreDialog.FILE_EXISTS -> ChoiceDialog(
             title = stringResource(R.string.more_file_exists), options = policies, selected = s.fileExistsPolicy,
             onSelect = { p -> vm.update { it.copy(fileExistsPolicy = p) } }, onDismiss = { dialog = null },
+        )
+        MoreDialog.BATTERY -> ChoiceDialog(
+            title = stringResource(R.string.low_battery),
+            options = listOf(0 to stringResource(R.string.more_none)) + listOf(5, 10, 15, 20, 25, 30, 50).map {
+                it to stringResource(R.string.battery_percent_value, Fmt.num(it))
+            },
+            selected = s.lowBatteryPercent,
+            onSelect = { percent -> vm.update { it.copy(lowBatteryPercent = percent) } },
+            onDismiss = { dialog = null },
+        )
+        MoreDialog.MOBILE_LIMIT -> ChoiceDialog(
+            title = stringResource(R.string.mobile_parallel),
+            options = listOf(0 to stringResource(R.string.more_none)) + (1..10).map { it to Fmt.num(it) },
+            selected = s.mobileParallelLimit ?: 0,
+            onSelect = { limit -> vm.update { it.copy(mobileParallelLimit = limit.takeIf { n -> n > 0 }) } },
+            onDismiss = { dialog = null },
         )
         MoreDialog.WIFI_ABOVE -> ChoiceDialog(
             title = stringResource(R.string.more_wifi_above),

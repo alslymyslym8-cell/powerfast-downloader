@@ -19,6 +19,10 @@ internal object Reports {
     fun settingsMap(s: Settings): Map<String, Any?> = linkedMapOf(
         "defaultConnections" to s.defaultConnections,
         "maxParallelDownloads" to s.maxParallelDownloads,
+        "mobileParallelLimit" to s.mobileParallelLimit,
+        "requireCharging" to s.requireCharging,
+        "lowBatteryPercent" to s.lowBatteryPercent,
+        "wifiAboveBytes" to s.wifiAboveBytes,
         "networkRule" to s.networkRule.name,
         "globalSpeedLimitBytesPerSecond" to s.globalSpeedLimitBytesPerSecond,
         "autoRetry" to s.autoRetry,

@@ -1,0 +1,6 @@
+<resources>
+    <string name="only_charging">التنزيل أثناء الشحن فقط</string>
+    <string name="low_battery">إيقاف التنزيل مؤقتًا عند انخفاض البطارية عن</string>
+    <string name="mobile_parallel">الحد الأقصى للتنزيلات المتزامنة عبر بيانات الهاتف</string>
+    <string name="battery_percent_value">%1$s٪</string>
+</resources>

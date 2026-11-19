@@ -64,6 +64,7 @@ internal class DownloadsRuntime(val context: Context) {
     val publisher = Publisher(context)
     val scheduler = Scheduler(this, scope, brain)
     val network = NetworkMonitor(context) { scheduler.kick() }
+    val power = com.powerfast.downloads.engine.PowerMonitor(context) { scheduler.kick() }
     val hosts = HostManager(
         context,
         onAttached = { scheduler.kick(); worksAttached() },
@@ -122,6 +123,7 @@ internal class DownloadsRuntime(val context: Context) {
             recoverAfterProcessStart()
             events.info(null, "START", "sdk=${android.os.Build.VERSION.SDK_INT} tasks=${dao.count()}")
             startSnapshots()
+            power.start()
             network.start()
             scheduler.start()
             scheduler.kick()

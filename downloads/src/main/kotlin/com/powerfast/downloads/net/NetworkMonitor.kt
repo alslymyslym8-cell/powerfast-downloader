@@ -23,7 +23,10 @@ internal class NetworkMonitor(private val context: Context, private val onChange
         val unmetered: Boolean,
         val validated: Boolean = connected,
         val captivePortal: Boolean = false,
+        val cellular: Boolean = false,
     ) {
+        fun parallelLimit(global: Int, mobile: Int?): Int = if (cellular && !wifi && mobile != null) minOf(global, mobile) else global
+
         fun allowsDownload(global: NetworkRule, task: NetworkRule, size: Long?, wifiAboveBytes: Long?): Boolean =
             allows(global) && allows(task) && (wifi || size == null || wifiAboveBytes == null || size <= wifiAboveBytes)
 
@@ -95,7 +98,7 @@ internal class NetworkMonitor(private val context: Context, private val onChange
         val wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
         val validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
         val portal = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)
-        return State(true, wifi, unmetered, validated, portal)
+        return State(true, wifi, unmetered, validated, portal, caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR))
     }
 
     fun satisfies(rule: NetworkRule, s: State = state): Boolean = s.allows(rule)

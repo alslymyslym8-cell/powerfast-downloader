@@ -65,6 +65,8 @@ class AddViewModel : ViewModel() {
     var probe by mutableStateOf<ProbeUi>(ProbeUi.Idle)
         private set
     var networkRule by mutableStateOf(NetworkRule.ANY)
+    var selectedFolder by mutableStateOf<String?>(null)
+    var rememberFolder by mutableStateOf(false)
     var startPaused by mutableStateOf(false)
     var connections by mutableStateOf(8)
     var speedLimitKb by mutableStateOf("")
@@ -107,6 +109,8 @@ class AddViewModel : ViewModel() {
         originalName = ""
         probe = ProbeUi.Idle
         fromShare = shared
+        selectedFolder = null
+        rememberFolder = false
         networkRule = settings.networkRule
         startPaused = false
         connections = settings.defaultConnections
@@ -215,6 +219,7 @@ class AddViewModel : ViewModel() {
         busy = true
         val request = AddRequest(
             url = cleanUrl,
+            destination = selectedFolder,
             fileName = finalName.ifBlank { null },
             headers = headers(),
             connections = connections,
@@ -226,7 +231,14 @@ class AddViewModel : ViewModel() {
         )
         viewModelScope.launch {
             runCatching { api.add(request) }
-                .onSuccess { onAdded(request.fileName ?: cleanUrl) }
+                .onSuccess {
+                    val folder = request.destination
+                    if (rememberFolder && folder != null) {
+                        runCatching { api.updateSettings { it.copy(destinationLabel = folder) } }
+                            .onFailure { e -> onError(e.message ?: e.javaClass.simpleName) }
+                    }
+                    onAdded(request.fileName ?: cleanUrl)
+                }
                 .onFailure { onError(it.message ?: it.javaClass.simpleName) }
             busy = false
         }

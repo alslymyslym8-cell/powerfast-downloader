@@ -1,0 +1,7 @@
+<resources>
+    <string name="folder_grant_failed">Could not keep access to this folder</string>
+    <string name="folder_unfavorite">Remove favorite</string>
+    <string name="folder_favorite">Favorite</string>
+    <string name="folder_browse">Browse folders or SD card</string>
+    <string name="folder_save_default">Save as default folder</string>
+</resources>

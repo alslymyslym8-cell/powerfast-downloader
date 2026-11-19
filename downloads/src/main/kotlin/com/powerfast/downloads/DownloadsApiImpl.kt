@@ -191,7 +191,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                     queuePosition = dao.maxPosition() + 1,
                     displayName = userName ?: FileNames.sanitize(FileNames.fromUrl(url)),
                     nameFromUser = userName != null,
-                    destinationLabel = s.destinationLabel,
+                    destinationLabel = request.destination ?: s.destinationLabel,
                     url = url,
                     headersJson = Mapping.toJson(plain),
                     secretHeaders = secretCipher,

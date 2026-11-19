@@ -95,6 +95,7 @@ internal class TaskRunner(
     private fun run() {
         var t = rt.dao.get(taskId) ?: return
         // Check again on this worker: a network callback may arrive between queue selection and start.
+        rt.publisher.fatSizeError(t.destinationLabel, t.totalBytes)?.let { return fail(FailureKind.STORAGE_DENIED, it) }
         if (parkForNetwork(t, t.totalBytes)) return
         // Proxy manager (A-0246/A-0248), fail closed: an unknown named proxy or a bad spec never goes direct.
         val route = try {
@@ -145,6 +146,7 @@ internal class TaskRunner(
                 else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
             // A successful probe establishes the size before discovery ranges or payload transfer.
+            rt.publisher.fatSizeError(t.destinationLabel, p.totalSize)?.let { return fail(FailureKind.STORAGE_DENIED, it) }
             if (parkForNetwork(t, p.totalSize.takeIf { it > 0 })) return
             // Universal Resource Discovery (D-105, architecture §8): identify the resource and let the engine selection decide.
             val dv = Discovery.run(transport, t.url, p) { c ->
@@ -263,7 +265,7 @@ internal class TaskRunner(
             return transient("partial file missing; starting again", 0, committedBefore, 0)
         }
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy)
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, t.destinationLabel)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)

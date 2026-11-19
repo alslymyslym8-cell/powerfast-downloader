@@ -1,0 +1,4 @@
+<resources>
+    <string name="pf_fat_file_limit">This file exceeds the FAT32 size limit. Choose internal storage or an exFAT volume.</string>
+    <string name="pf_file_too_large">The destination cannot store a file of this size. Choose another folder.</string>
+</resources>

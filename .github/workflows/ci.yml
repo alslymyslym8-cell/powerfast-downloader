@@ -43,6 +43,9 @@ jobs:
       - name: Module-graph check (ADR-001)
         run: ./gradlew checkModuleGraph --stacktrace
 
+      - name: Discovery engine tests (:discovery, D-105)
+        run: ./gradlew :discovery:test --stacktrace
+
       - name: Core tests (incl. OT-1…OT-6) and debug APKs
         run: ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
 
@@ -112,6 +115,8 @@ jobs:
           path: |
             core/build/reports/tests/test/
             core/build/test-results/test/
+            discovery/build/reports/tests/test/
+            discovery/build/test-results/test/
             downloads/build/reports/tests/
           if-no-files-found: warn
 

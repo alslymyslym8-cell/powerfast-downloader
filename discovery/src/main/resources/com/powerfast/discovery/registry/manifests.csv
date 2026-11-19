@@ -1,0 +1,18 @@
+# registry=manifests; version=1; schema=1; updated=2026-11-19; 
+id,format_id,technology,signalling,live_vod_detection,analysis_support,test_evidence,known_limitations
+hls-master,hls,HLS,#EXT-X-STREAM-INF / #EXT-X-MEDIA / #EXT-X-I-FRAME-STREAM-INF,variants counted; live status lives in media playlists,Partially Supported,ManifestInspectionTest,Codec/resolution parsing is R1b (Directive §5.3)
+hls-media,hls,HLS,#EXTINF / #EXT-X-TARGETDURATION / #EXT-X-MEDIA-SEQUENCE,VOD when #EXT-X-ENDLIST or PLAYLIST-TYPE:VOD; EVENT/live otherwise,Partially Supported,ManifestInspectionTest,Segment URL extraction is R1b
+ll-hls,hls,Low-Latency HLS,#EXT-X-PART / #EXT-X-PART-INF / #EXT-X-SERVER-CONTROL,flagged lowLatency,Partially Supported,ManifestInspectionTest,Blocking reload not implemented
+dash-static,dash-mpd,MPEG-DASH,"<MPD type=""static"">",VOD,Partially Supported,ManifestInspectionTest,Representations counted only
+dash-dynamic,dash-mpd,MPEG-DASH,"<MPD type=""dynamic"">",live,Partially Supported,ManifestInspectionTest,availabilityStartTime not interpreted
+ll-dash,dash-mpd,Low-Latency DASH,ServiceDescription/Latency or availabilityTimeOffset,flagged lowLatency,Partially Supported,ManifestInspectionTest,Heuristic
+smooth,smooth-client-manifest,Microsoft Smooth Streaming,<SmoothStreamingMedia IsLive=...>,IsLive attribute,Partially Supported,ManifestInspectionTest,StreamIndex counted only; ProtectionHeader -> PlayReady
+smooth-server,smooth-server-manifest,Microsoft Smooth Streaming (server),<smil> with .ism / ISMC references,n/a,Detection Only,TextSniffTest,Server-side file; clients use the /Manifest URL
+hds,hds-f4m,Adobe HDS,"<manifest xmlns=""http://ns.adobe.com/f4m/1.0""> or 2.0",streamType live/recorded,Partially Supported,ManifestInspectionTest,Bootstrap (abst) not parsed
+m3u-plain,m3u,M3U playlist,"#EXTM3U without HLS tags, or bare URL lines",n/a,Detection Only,TextSniffTest,Entries not extracted
+pls,pls,PLS,[playlist] + FileN=,n/a,Detection Only,TextSniffTest,Entries not extracted
+xspf,xspf,XSPF,"<playlist xmlns=""http://xspf.org/ns/0/"">",n/a,Detection Only,TextSniffTest,Entries not extracted
+asx,asx,ASX/WAX/WVX,<asx version=,n/a,Detection Only,TextSniffTest,Entries not extracted
+smil,smil,SMIL,<smil,n/a,Detection Only,TextSniffTest,Entries not extracted
+ram,ram,RealMedia metafile,rtsp:// or pnm:// lines,n/a,Detection Only,TextSniffTest,Low confidence
+qtl,qtl,QuickTime media link,"<?quicktime type=""application/x-quicktime-media-link""?>",n/a,Detection Only,TextSniffTest,

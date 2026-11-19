@@ -17,4 +17,9 @@ Versions are **to be verified by the first CI run**.
 | Gradle plugins: AGP 8.11.1, Kotlin 2.2.20, Compose compiler 2.2.20, jk1 license report 2.9 | — | build | Apache-2.0 | no |
 | Gradle wrapper | 8.14.3 | build | Apache-2.0 | no |
 
+R1a increment 2 adds test-only dependencies of `:downloads` (never in the APK): Robolectric 4.14.1 (MIT) and
+androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on the JVM.
+
+`:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
+
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).

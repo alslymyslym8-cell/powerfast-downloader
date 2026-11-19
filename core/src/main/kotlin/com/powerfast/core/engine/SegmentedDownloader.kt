@@ -641,6 +641,10 @@ class SegmentedDownloader(
                         if (want <= 0) break
                         val n = body.read(buffer.array(), 0, want)
                         if (n < 0) throw IOException("early end of stream at ${seg.offset} (segment end ${seg.end})")
+                        if (!rangeMode && seg.offset + n == seg.end && r.header("Content-Length") == null && body.read() != -1) {
+                            failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "stream exceeded probed size $totalSize")
+                            return
+                        }
                         (buffer as java.nio.Buffer).position(0).limit(n) // Buffer cast: Android < 31 lacks ByteBuffer covariant overloads
                         try {
                             storage.write(seg.offset, buffer)

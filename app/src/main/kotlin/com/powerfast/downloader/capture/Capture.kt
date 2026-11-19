@@ -3,23 +3,52 @@ package com.powerfast.downloader.capture
 import android.content.Intent
 
 /** A link handed to the app from outside: share sheet, "open with", or the launcher shortcut. */
-data class CaptureRequest(val url: String?, val fromShare: Boolean, val nonce: Long = System.nanoTime())
+data class CaptureRequest(val url: String?, val fromShare: Boolean, val nonce: Long = System.nanoTime(), val sharedLinks: List<String> = emptyList())
 
 object Capture {
     const val ACTION_ADD = "com.powerfast.downloader.action.ADD"
 
     private val urlRegex = Regex("""https?://[^\s<>"'«»]+""", RegexOption.IGNORE_CASE)
 
-    fun firstUrl(text: CharSequence): String? =
-        urlRegex.find(text)?.value?.trimEnd('.', ',', ';', ':', ')', ']', '}', '!', '?', '،')
+    fun urls(text: CharSequence): List<String> = urlRegex.findAll(text).map { match ->
+        var candidate = match.value.trimEnd('.', ',', ';', ':', '!', '?', '،')
+        for ((open, close) in listOf('(' to ')', '[' to ']', '{' to '}')) {
+            val excess = candidate.count { it == close } - candidate.count { it == open }
+            if (excess > 0) candidate = candidate.dropLast(minOf(excess, candidate.takeLastWhile { it == close }.length))
+        }
+        candidate
+    }.toList()
 
-    /** B-0001 (ACTION_SEND text/plain), B-0003 (ACTION_VIEW http/https), B-0166 (shortcut). */
+    fun firstUrl(text: CharSequence): String? = urls(text).firstOrNull()
+
+    /** Read text and web URIs supplied by the sender without opening any content providers. */
+    private fun sharedLinks(intent: Intent): List<String> {
+        val result = linkedSetOf<String>()
+        if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+            intent.getCharSequenceArrayListExtra(Intent.EXTRA_TEXT)?.forEach { result.addAll(urls(it)) }
+            @Suppress("DEPRECATION")
+            intent.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM)?.forEach { result.addAll(urls(it.toString())) }
+        } else {
+            intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.let { result.addAll(urls(it)) }
+        }
+        intent.clipData?.let { clip ->
+            for (i in 0 until clip.itemCount) {
+                val item = clip.getItemAt(i)
+                item.text?.let { result.addAll(urls(it)) }
+                item.uri?.let { result.addAll(urls(it.toString())) }
+            }
+        }
+        if (result.isEmpty()) intent.getStringExtra(Intent.EXTRA_SUBJECT)?.let { result.addAll(urls(it)) }
+        return result.toList()
+    }
+
+    /** Share, multi-share, open-with, launcher shortcut and Quick Settings tile. */
     fun fromIntent(intent: Intent?): CaptureRequest? {
         intent ?: return null
         return when (intent.action) {
-            Intent.ACTION_SEND -> {
-                val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT) ?: intent.getStringExtra(Intent.EXTRA_SUBJECT)
-                CaptureRequest(text?.let { firstUrl(it) }, fromShare = true)
+            Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> {
+                val links = sharedLinks(intent)
+                CaptureRequest(links.firstOrNull(), fromShare = true, sharedLinks = links)
             }
             Intent.ACTION_VIEW -> {
                 val data = intent.dataString

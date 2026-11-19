@@ -32,6 +32,7 @@ import com.powerfast.downloads.db.TaskEntity
 import com.powerfast.downloads.storage.Publisher
 import com.powerfast.model.DownloadState
 import com.powerfast.model.FailureKind
+import com.powerfast.model.NetworkRule
 import com.powerfast.model.Settings
 import com.powerfast.model.WaitReason
 import java.io.File
@@ -93,6 +94,8 @@ internal class TaskRunner(
 
     private fun run() {
         var t = rt.dao.get(taskId) ?: return
+        // Check again on this worker: a network callback may arrive between queue selection and start.
+        if (parkForNetwork(t, t.totalBytes)) return
         // Proxy manager (A-0246/A-0248), fail closed: an unknown named proxy or a bad spec never goes direct.
         val route = try {
             ProxyChooser.route(t.proxyName, settings.proxy, settings.proxies.map { NamedProxy(it.name, it.spec) })
@@ -141,6 +144,8 @@ internal class TaskRunner(
                 p.code == 401 || p.code == 403 || p.code == 410 -> return failOrFailover(FailureKind.LINK_EXPIRED, "HTTP ${p.code}", p.code)
                 else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
+            // A successful probe establishes the size before discovery ranges or payload transfer.
+            if (parkForNetwork(t, p.totalSize.takeIf { it > 0 })) return
             // Universal Resource Discovery (D-105, architecture §8): identify the resource and let the engine selection decide.
             val dv = Discovery.run(transport, t.url, p) { c ->
                 pauseHook = { c.cancel() }
@@ -408,6 +413,15 @@ internal class TaskRunner(
             it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = detail, nextRetryAt = null)
         }
         rt.events.warn(taskId, "LOW_SPACE", detail)
+    }
+
+    private fun parkForNetwork(t: TaskEntity, knownSize: Long?): Boolean {
+        val rules = rt.settingsNow()
+        val network = rt.network.state
+        val taskRule = com.powerfast.downloads.Mapping.enumOr(t.networkPolicy, NetworkRule.ANY)
+        if (network.allowsDownload(rules.networkRule, taskRule, knownSize, rules.wifiAboveBytes)) return false
+        rt.mutateRunning(taskId) { it.copy(state = rt.network.waitState(network).name, totalBytes = knownSize ?: it.totalBytes) }
+        return true
     }
 
     private fun endStopped(temp: File?) {

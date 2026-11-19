@@ -196,10 +196,10 @@ def reg_lookup(sec, text):
         if a in r['name'].lower():
             return r, idc
     return None
-CODE = {'P_DISCOVERY_ENGINE': ':discovery (r1a-discovery 92ad0de, CI green): IdentificationPipelineTest', 'P_RULEPACK_CORE': ':discovery signatures.csv 471 rules, SignatureCoverageTest (synthetic bytes)',
+CODE = {'P_DISCOVERY_ENGINE': ':discovery (r1a-discovery 92ad0de, CI green): IdentificationPipelineTest', 'P_RULEPACK_CORE': ':discovery signatures.csv 470 rules, SignatureCoverageTest (synthetic bytes; 335 rules source-checked against Tika/libmagic, DISCOVERY_SIGNATURE_SOURCING_D105.csv)',
         'P_UNKNOWN_REPORT': ':discovery DiagnosticReportTest', 'P_CONFIDENCE': ':discovery IdentificationPipelineTest (scoring, conflicts)', 'P_CAP_SEPARATION': ':discovery capabilityAssessmentKeepsCapabilitiesSeparate',
         'P_ADAPTER_INTERFACE': ':discovery AdapterRegistryTest', 'P_PROTOCOL_IDENT': ':discovery UrlResolverTest.realTimeAndOtherSchemes', 'P_PIPELINE': ':discovery IdentificationPipelineTest (engine selection)',
-        'P_LOG_REDACTION': ':discovery RedactionTest; r1b-browser BrowserRulesTest.redaction; r1a-engine downloads/DownloadsLogicTest.secretHeadersAreRecognised', 'P_CDN_IDENT': ':discovery UrlResolverTest.cdnRecognition',
+        'P_LOG_REDACTION': ':discovery RedactionTest; r1b-browser CorrelationTest.redaction; r1a-engine downloads/DownloadsLogicTest.secretHeadersAreRecognised', 'P_CDN_IDENT': ':discovery UrlResolverTest.cdnRecognition',
         'P_DRM_7CLASS': ':discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest', 'P_DRM_SYSTEM_IDS': ':discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues',
         'P_ENC_SCHEMES': ':discovery encryption_schemes.csv; ProtectionTest', 'P_MANIFEST_ANALYSIS': 'r1b-streams HlsParserTest / DashParserTest; :discovery ManifestInspectionTest',
         'P_MANIFEST_VALIDATE': 'r1b-streams SelectionAndJournalTest.manifestValidationFindings', 'P_QUALITY_SELECT': 'r1b-streams SelectionAndJournalTest.qualityModes', 'P_OUTPUT_CONTAINER': 'r1b-streams outputContainerFollowsCodecs',

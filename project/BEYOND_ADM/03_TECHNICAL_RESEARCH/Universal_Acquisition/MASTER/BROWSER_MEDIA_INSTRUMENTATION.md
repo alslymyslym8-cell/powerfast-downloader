@@ -51,7 +51,7 @@ Fields shown per media identity: source name, source URL (where permitted), medi
 
 ## 5. Advanced browser network diagnostics (AR-03; proposed S-0164)
 
-A request inspector built on L1/L2 data: request list with timing (Resource Timing entries read by script where available [K]), redirect chain, response metadata the app fetched itself, grouping view of §3, export as a redacted bundle (P_LOG_REDACTION, S-0156). Cookies, Authorization and signed query parameters are masked (`:browser` BrowserRulesTest.redaction).
+A request inspector built on L1/L2 data: request list with timing (Resource Timing entries read by script where available [K]), redirect chain, response metadata the app fetched itself, grouping view of §3, export as a redacted bundle (P_LOG_REDACTION, S-0156). Cookies, Authorization and signed query parameters are masked (`:browser` CorrelationTest.redaction).
 
 ## 6. Cookies and authorization (Directive §6.4 last rule)
 

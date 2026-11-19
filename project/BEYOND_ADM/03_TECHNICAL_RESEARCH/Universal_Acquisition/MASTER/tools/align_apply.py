@@ -137,7 +137,7 @@ def apply(name, rows):
                 n += 1
             if r['protocol_id'] in ('PRT-079', 'PRT-025', 'PRT-026') and EV.green('r1b-torrent'):
                 up(r, 'analysis_support', P_)
-                r['test_evidence'] = (r.get('test_evidence') or '') + ' || ' + te('torrent', 'MagnetLinkTest (v1/v2/hybrid links)' if r['protocol_id'] != 'PRT-025' else '')
+                r['test_evidence'] = (r.get('test_evidence') or '') + ' || ' + te('torrent', 'TorrentLogicTest "parses v2 and hybrid links" (l.53; in main run 44467087826 the same cases run as MagnetLinkTest)' if r['protocol_id'] != 'PRT-025' else '')
                 r['test_status'] = EV.test_status('torrent')
                 if r['overall_status'] in ('Unsupported', 'Detection Only'):
                     r['overall_status'] = 'Analysis Only'

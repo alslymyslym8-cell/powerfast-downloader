@@ -33,6 +33,13 @@ Everything below refers to code that exists in `discovery/`.
 * `family` groups interchangeable readings of the same bytes (e.g. all ISOBMFF brands). Broad
   families (`text`, `xml`, `zip`, `cfb`, `tiff`, `riff`, …, see `Registries.BROAD_FAMILIES`) never make
   two formats compatible — add a family there if its members must still conflict with each other.
+> **Project-record note (D-107 (2), added by the UA research lead after review D105 M-4; not part of the `:discovery` source).**
+> The next rule is overridden by Board ruling D-107 (2): `Fully Supported` needs passing **functional tests on an emulator or a device**;
+> JVM tests in this repository cap a capability at `Partially Supported`. Until the `:discovery` owner updates this guide (and, if wanted,
+> `RegistryConsistencyTest.statusLabelsAreTheDirectiveNames` / the registry loader, so they reject `Fully Supported` without device evidence),
+> the 38 self-reported `Fully Supported` values in `:discovery` are read as `Partially Supported` (see `STATUS_RECONCILIATION_D105.csv`).
+> A signature rule also needs a primary source for its bytes (review H-1; list in `DISCOVERY_SIGNATURE_SOURCING_D105.csv`).
+
 * **No claim without tests** (Directive §1 rule 7, §22): a capability may be `Fully Supported` or
   `Partially Supported` only with passing tests in this repository; otherwise `Detection Only`,
   `Analysis Only` or `Unsupported`. `RegistryConsistencyTest.everyFormatIsHonestAboutSupport` enforces

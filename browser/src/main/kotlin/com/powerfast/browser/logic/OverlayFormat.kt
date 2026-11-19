@@ -34,7 +34,7 @@ object OverlayFormat {
         val active = items.filter { it.state in ACTIVE }
         if (active.isEmpty()) return OverlayContent(false, "", null, emptyList())
         val total = active.mapNotNull { it.totalBytes }.sum()
-        val known = active.all { it.totalBytes != null && it.totalBytes > 0 }
+        val known = active.all { (it.totalBytes ?: 0L) > 0L }
         val done = active.sumOf { it.downloadedBytes }
         val fraction = if (known && total > 0) (done.toDouble() / total).toFloat().coerceIn(0f, 1f) else null
         val speed = active.sumOf { it.bytesPerSecond }

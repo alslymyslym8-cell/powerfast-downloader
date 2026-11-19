@@ -1,0 +1,30 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "api": 35,
+  "avd": "pf35",
+  "startedAt": "2026-11-19T04:57:59Z",
+  "elapsedMin": 0.0,
+  "deviceProps": {},
+  "emulatorCannotAnswer": {
+    "S1": "FUSE/MediaStore/SAF cost on real UFS/eMMC flash and OEM storage stacks; SD/OTG exFAT media",
+    "S2A": "fdatasync latency and checkpoint cost on real UFS/eMMC flash; OEM process killers",
+    "S2B": "real flash power loss: the host keeps qemu's writes in its page cache, so data the guest wrote but did not flush can survive; no torn flash pages, no capacitor/FTL behaviour",
+    "S6": "OEM job throttling (One UI, HyperOS, ColorOS, EMUI); Wi-Fi radio loss on real hardware",
+    "S7": "OEM Doze variants and battery savers; whether the 6-hour window is sliding or fixed needs the real limit",
+    "S8": "OEM background killing and 'swipe = force stop' skins (Xiaomi, Huawei, Samsung); AOSP Recents only",
+    "S9": "OEM fonts and Samsung font replacement; the 30-screen sample set and candidate font are not in R0",
+    "S15": "Play/OEM installer policies, developer-verification advanced flow (none on emulator images)",
+    "S16": "real Wi-Fi/cellular paths and carrier middleboxes (emulator NAT on the CI host)",
+    "S17": "Android 17 memory limiter: no API 37 image in this matrix and no browser/torrent/FFmpeg components in R0",
+    "S19": "real SD/OTG media; exFAT (the emulator SD image is formatted FAT32/vfat)"
+  },
+  "spikes": {
+    "SETUP": {
+      "status": "ERROR",
+      "verdict": "setup failed: [Errno 2] No such file or directory: '/home/runner/.android/avd/pf35.avd/config.ini'",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "",
+      "details": {}
+    }
+  }
+}

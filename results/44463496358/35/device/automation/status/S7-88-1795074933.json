@@ -1,0 +1,9 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "S7-88-1795074933",
+  "state": "DONE",
+  "message": "S7 summarized",
+  "time": "2026-11-19T07:55:33.672+0000",
+  "elapsedRealtimeMs": 2126369,
+  "pid": 1551
+}

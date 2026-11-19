@@ -1,0 +1,4 @@
+evidence_class,t_s,step,totalBytes,jobStarts,jobStops
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",71,running,612592512,1,0
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",282,network off 20 s (svc wifi/data disable),1258291200,2,1
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",442,after reboot,2000000811,3,1

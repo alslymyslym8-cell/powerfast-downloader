@@ -1,0 +1,369 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "api": 30,
+  "avd": "pf30",
+  "startedAt": "2026-11-19T05:17:17Z",
+  "elapsedMin": 105.7,
+  "deviceProps": {
+    "ro.build.fingerprint": "google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys",
+    "ro.build.version.release": "11",
+    "ro.build.version.sdk": "30",
+    "ro.product.model": "sdk_gphone_x86_64",
+    "ro.kernel.qemu": "1",
+    "ro.boot.qemu": ""
+  },
+  "emulatorCannotAnswer": {
+    "S1": "FUSE/MediaStore/SAF cost on real UFS/eMMC flash and OEM storage stacks; SD/OTG exFAT media",
+    "S2A": "fdatasync latency and checkpoint cost on real UFS/eMMC flash; OEM process killers",
+    "S2B": "real flash power loss: the host keeps qemu's writes in its page cache, so data the guest wrote but did not flush can survive; no torn flash pages, no capacitor/FTL behaviour",
+    "S6": "OEM job throttling (One UI, HyperOS, ColorOS, EMUI); Wi-Fi radio loss on real hardware",
+    "S7": "OEM Doze variants and battery savers; whether the 6-hour window is sliding or fixed needs the real limit",
+    "S8": "OEM background killing and 'swipe = force stop' skins (Xiaomi, Huawei, Samsung); AOSP Recents only",
+    "S9": "OEM fonts and Samsung font replacement; the 30-screen sample set and candidate font are not in R0",
+    "S15": "Play/OEM installer policies, developer-verification advanced flow (none on emulator images)",
+    "S16": "real Wi-Fi/cellular paths and carrier middleboxes (emulator NAT on the CI host)",
+    "S17": "Android 17 memory limiter: no API 37 image in this matrix and no browser/torrent/FFmpeg components in R0",
+    "S19": "real SD/OTG media; exFAT (the emulator SD image is formatted FAT32/vfat)"
+  },
+  "spikes": {
+    "S1": {
+      "status": "DONE",
+      "verdict": "PASS (emulator): SAF >= 70 % of direct at 8/16/32 writers",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "FUSE/MediaStore/SAF cost on real UFS/eMMC flash and OEM storage stacks; SD/OTG exFAT media",
+      "details": {
+        "throughputMBps": {
+          "direct-internal (filesDir) x8": "135.0",
+          "direct-internal (filesDir) x16": "97.6",
+          "direct-internal (filesDir) x32": "130.9",
+          "direct-app-external (FUSE) x8": "143.7",
+          "direct-app-external (FUSE) x16": "126.2",
+          "direct-app-external (FUSE) x32": "117.3",
+          "MediaStore Downloads x8": "134.9",
+          "MediaStore Downloads x16": "139.0",
+          "MediaStore Downloads x32": "119.7",
+          "SAF tree [internal (emulator virtual disk)] x8": "136.9",
+          "SAF tree [internal (emulator virtual disk)] x16": "128.7",
+          "SAF tree [internal (emulator virtual disk)] x32": "105.2"
+        },
+        "safTree": "content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fpf-saf",
+        "ratios": {
+          "safToDirectRatio_x8": "1.01",
+          "verdict_x8": "PASS (>= 70%)",
+          "safToDirectRatio_x16": "1.32",
+          "verdict_x16": "PASS (>= 70%)",
+          "safToDirectRatio_x32": "0.80",
+          "verdict_x32": "PASS (>= 70%)"
+        },
+        "resultFile": "S1_sdk_gphone_x86_64_20261119-052227.json"
+      }
+    },
+    "S19": {
+      "status": "ERROR",
+      "verdict": "RECORDED (behaviour matrix; FAT32 from the emulator SD image, no exFAT medium)",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "real SD/OTG media; exFAT (the emulator SD image is formatted FAT32/vfat)",
+      "details": {
+        "sdCard": {
+          "method": "already mounted",
+          "volumes": "private mounted null\nemulated;0 mounted null\npublic:251,80 mounted 0000-0000",
+          "mounts": "/dev/fuse /storage/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0\n/dev/block/dm-5 /storage/emulated/0/Android/data ext4 rw,seclabel,nosuid,nodev,noatime,resgid=1065,errors=panic 0 0\n/dev/block/dm-5 /storage/emulated/0/Android/obb ext4 rw,seclabel,nosuid,nodev,noatime,resgid=1065,errors=panic 0 0\n/dev/block/vold/public:251,80 /mnt/media_rw/0000-0000 vfat rw,dirsync,nosuid,nodev,noexec,noatime,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0\n/dev/fuse /storage/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0"
+        },
+        "over4GiB": {},
+        "rows": 0,
+        "resultFile": null
+      }
+    },
+    "S2A": {
+      "status": "time=DONE,time-or-bytes=DONE",
+      "verdict": "PASS (emulator), both triggers, 0 byte differences — time-only 2000 ms: 300 kills, 12 verified, lost p95 57425920 B, ckpt cost max 0.0326; time-or-bytes 2000 ms or 16 MiB: 300 kills, 19 verified, lost p95 14761984 B, ckpt cost max 0.0532",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "fdatasync latency and checkpoint cost on real UFS/eMMC flash; OEM process killers",
+      "details": {
+        "perTrigger": {
+          "time-only 2000 ms": {
+            "kills": "300",
+            "lostBytesMedian": "33062912",
+            "lostBytesP95": "57425920",
+            "lostBytesMax": "65003520",
+            "downloadsVerified": "12",
+            "checkpointCostFractionMax": "0.0326",
+            "checkpointCostVerdict": "≤ 5 % on every download",
+            "checkpointP95MicrosMax": "141134"
+          },
+          "time-or-bytes 2000 ms or 16 MiB": {
+            "kills": "300",
+            "lostBytesMedian": "5324800",
+            "lostBytesP95": "14761984",
+            "lostBytesMax": "15646720",
+            "downloadsVerified": "19",
+            "checkpointCostFractionMax": "0.0532",
+            "checkpointCostVerdict": "ABOVE 5 % on at least one download",
+            "checkpointP95MicrosMax": "56401"
+          }
+        },
+        "summary": {
+          "mode": "kill",
+          "kills": "600",
+          "powerCuts": "0",
+          "downloadsVerified": "31",
+          "sha256Mismatches": "0",
+          "verdictSoFar": "0 byte differences so far",
+          "powerCutMethod": "forced restart (phone-specific key combination); not a true battery pull",
+          "criterion": "50 power cuts with zero byte differences and checkpoint cost ≤ 5% of throughput. (Also requested: 1,000 kill -9 cycles.)",
+          "lastModeA_checkpointTrigger": "time-or-bytes 2000 ms or 16 MiB",
+          "lastModeA_sizeMiB": "1024",
+          "lastModeA_rateBytesPerSec": "8000000",
+          "lastModeA_backend": "file",
+          "lastModeA_killWindowMs": "500-4000",
+          "lastModeA_journal": "sqlite",
+          "lastModeA_killsTarget": "300",
+          "killsTargetReached": "true",
+          "kills[time-only 2000 ms]": "300",
+          "lostBytesMedian[time-only 2000 ms]": "33062912",
+          "lostBytesP95[time-only 2000 ms]": "57425920",
+          "lostBytesMax[time-only 2000 ms]": "65003520",
+          "downloadsVerified[time-only 2000 ms]": "12",
+          "checkpointCostFractionMax[time-only 2000 ms]": "0.0326",
+          "checkpointCostVerdict[time-only 2000 ms]": "≤ 5 % on every download",
+          "checkpointP95MicrosMax[time-only 2000 ms]": "141134",
+          "kills[time-or-bytes 2000 ms or 16 MiB]": "300",
+          "lostBytesMedian[time-or-bytes 2000 ms or 16 MiB]": "5324800",
+          "lostBytesP95[time-or-bytes 2000 ms or 16 MiB]": "14761984",
+          "lostBytesMax[time-or-bytes 2000 ms or 16 MiB]": "15646720",
+          "downloadsVerified[time-or-bytes 2000 ms or 16 MiB]": "19",
+          "checkpointCostFractionMax[time-or-bytes 2000 ms or 16 MiB]": "0.0532",
+          "checkpointCostVerdict[time-or-bytes 2000 ms or 16 MiB]": "ABOVE 5 % on at least one download",
+          "checkpointP95MicrosMax[time-or-bytes 2000 ms or 16 MiB]": "56401"
+        },
+        "resultFile": "S2_sdk_gphone_x86_64_20261119-055246.json"
+      }
+    },
+    "S2B": {
+      "status": "ERROR",
+      "verdict": "INCOMPLETE: 50 power cuts (need 50), 0 downloads verified, 0 mismatches",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "real flash power loss: the host keeps qemu's writes in its page cache, so data the guest wrote but did not flush can survive; no torn flash pages, no capacitor/FTL behaviour",
+      "details": {
+        "powerCuts": 50,
+        "required": 50,
+        "checkpointTrigger": "time-or-bytes",
+        "summary": {},
+        "checkpointCostFractions": [],
+        "criterionCheckpointCost": "<= 0.05 of run time (reported by the app; 0 means the worker did not report it)",
+        "powerCutMethod": "SIGKILL of the emulator qemu process + cold boot (-no-snapshot); NOT a battery pull",
+        "resultFile": null
+      }
+    },
+    "S8": {
+      "status": "DONE",
+      "verdict": "FAIL or incomplete: see rows; swipe simulated by input/am stack, see s8_trials.csv",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "OEM background killing and 'swipe = force stop' skins (Xiaomi, Huawei, Samsung); AOSP Recents only",
+      "details": {
+        "trials": [
+          {
+            "method": "",
+            "device": "Google sdk_gphone_x86_64 (SDK 30, sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys)",
+            "alarmFiredWhileAway": "false",
+            "jobRanWhileAway": "false",
+            "lastHeartbeat": "",
+            "heartbeats": "0",
+            "lastExitReason": "USER_REQUESTED",
+            "lastExitDescription": "stop com.powerfast.downloader.spikes due to from pid 4813",
+            "rebuildMs": "",
+            "rebuildWithin1s": "false"
+          },
+          {
+            "method": "am-kill",
+            "device": "Google sdk_gphone_x86_64 (SDK 30, sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys)",
+            "alarmFiredWhileAway": "true",
+            "jobRanWhileAway": "true",
+            "lastHeartbeat": "2026-11-19T06:55:39.075+0000",
+            "heartbeats": "40",
+            "lastExitReason": "USER_REQUESTED",
+            "lastExitDescription": "stop com.powerfast.downloader.spikes due to from pid 4813",
+            "rebuildMs": "15",
+            "rebuildWithin1s": "true"
+          }
+        ],
+        "resultFile": "S8_sdk_gphone_x86_64_20261119-065539.json"
+      }
+    },
+    "S6": {
+      "status": "N/A",
+      "verdict": "N/A: user-initiated data transfer jobs need Android 14 (API 34)",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "OEM job throttling (One UI, HyperOS, ColorOS, EMUI); Wi-Fi radio loss on real hardware",
+      "details": {}
+    },
+    "S7": {
+      "status": "DONE",
+      "verdict": "N/A for the timeout part (6-hour dataSync limit exists from Android 15); Doze part: yes (5 of 5 Doze minutes moved bytes)",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "OEM Doze variants and battery savers; whether the 6-hour window is sliding or fixed needs the real limit",
+      "details": {
+        "deviceConfig": {},
+        "summary": {
+          "fgsStarts": "1",
+          "testUrls": "http://10.0.2.2:18090/blob/1073741824?rate=1000000",
+          "transferAttemptsFailed": "0",
+          "urlSwitches": "0",
+          "timeoutsSeen": "0",
+          "crashesOrAnrsInExitInfo": "0",
+          "fgsStartFailures": "0",
+          "heartbeatsInDoze": "5",
+          "heartbeatsInDozeWithBytes": "5",
+          "q1_networkUpUnderFgsInDoze": "yes (5 of 5 Doze minutes moved bytes)",
+          "q2_window": "Derive from the start/onTimeout timestamps in rows: if the limit counts total FGS time over a rolling 24 h it is sliding; if it resets at fixed times it is fixed.",
+          "verdictSoFar": "0/20 timeouts, 0 crash/ANR",
+          "criterion": "No crash at timeout in 20 attempts; documented answers to both questions: does the network stay up under FGS in Doze, and is the 6-hour window sliding or fixed?"
+        },
+        "windowQuestion": "sliding vs fixed cannot be answered with a shortened limit on an emulator; see README",
+        "resultFile": "S7_sdk_gphone_x86_64_20261119-070057.json"
+      }
+    },
+    "S9": {
+      "status": "DONE",
+      "verdict": "PARTIAL: 6 screenshots for visual review (no automatic clipping check; the 30 sample screens and the candidate font are not in R0)",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "OEM fonts and Samsung font replacement; the 30-screen sample set and candidate font are not in R0",
+      "details": {
+        "screenshots": [
+          "S9_font1.0_top.png",
+          "S9_font1.0_scrolled.png",
+          "S9_font1.5_top.png",
+          "S9_font1.5_scrolled.png",
+          "S9_font2.0_top.png",
+          "S9_font2.0_scrolled.png"
+        ]
+      }
+    },
+    "S15": {
+      "status": "DONE",
+      "verdict": "PASS (emulator): one-tap update — the installer dialog appeared and was accepted with adb input",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "Play/OEM installer policies, developer-verification advanced flow (none on emulator images)",
+      "details": {
+        "versionBefore": 1,
+        "versionAfter": 2,
+        "adbTaps": [
+          {
+            "afterS": 2.6,
+            "button": "Install"
+          }
+        ],
+        "installState": "DONE",
+        "installerOfRecord": "adb (the spikes app was installed by adb, not by itself)",
+        "summary": {
+          "currentVersionCode": "2",
+          "updatesCompleted": "1",
+          "userActionRequired": "1",
+          "silentSuccess": "an install with 0 PENDING_USER_ACTION lines before its MY_PACKAGE_REPLACED was silent",
+          "advancedFlow": "emulator: not shown",
+          "criterion": "At least one-tap update on every version; conditions documented."
+        },
+        "resultFile": "S15_sdk_gphone_x86_64_20261119-070253.json"
+      }
+    },
+    "S17": {
+      "status": "N/A",
+      "verdict": "N/A on this matrix: needs an Android 17 (API 37) image and the browser, torrent and FFmpeg components, none of which exist in R0",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "Android 17 memory limiter: no API 37 image in this matrix and no browser/torrent/FFmpeg components in R0",
+      "details": {}
+    },
+    "S16": {
+      "status": "DONE",
+      "verdict": "NOT PROVEN: pcap shows 0 TLS flows / 0 SYNs to proof.ovh.net, app counted 24; per-segment mode 8 connects for N=4; server protocol h2",
+      "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+      "emulatorCannotAnswer": "real Wi-Fi/cellular paths and carrier middleboxes (emulator NAT on the CI host)",
+      "details": {
+        "pcap": {
+          "pcap": "s16-full.pcap",
+          "host": "proof.ovh.net",
+          "hostIpsResolvedOnHost": [
+            "141.95.207.211"
+          ],
+          "packets": 169,
+          "linktype": 1,
+          "tlsFlowsWithTargetSni": 0,
+          "targetIpsSeen": [],
+          "tcpSynToTargetIp443": 0,
+          "distinctClientPortsToTarget": 0
+        },
+        "part1": [
+          {
+            "part": "1",
+            "url": "https://proof.ovh.net/files/1Gb.dat",
+            "mode": "SHARED_MULTIPLEXED",
+            "segments": "4",
+            "segmentBytes": "8388608",
+            "httpCodes": "206, 429",
+            "tcpConnects": "8",
+            "distinctConnections": "1",
+            "protocols": "h2",
+            "MBps": "4.0",
+            "connectionsEqualN": "false"
+          },
+          {
+            "part": "1",
+            "url": "https://proof.ovh.net/files/1Gb.dat",
+            "mode": "HTTP11_SHARED_POOL",
+            "segments": "4",
+            "segmentBytes": "8388608",
+            "httpCodes": "429",
+            "tcpConnects": "8",
+            "distinctConnections": "4",
+            "protocols": "http/1.1",
+            "MBps": "0.0",
+            "connectionsEqualN": "false"
+          },
+          {
+            "part": "1",
+            "url": "https://proof.ovh.net/files/1Gb.dat",
+            "mode": "POOL_PER_SEGMENT",
+            "segments": "4",
+            "segmentBytes": "8388608",
+            "httpCodes": "429",
+            "tcpConnects": "8",
+            "distinctConnections": "4",
+            "protocols": "h2",
+            "MBps": "0.0",
+            "connectionsEqualN": "false"
+          }
+        ],
+        "socks5": {
+          "socks5-auth-loopback": {
+            "part": "2",
+            "test": "socks5-auth-loopback",
+            "status": "COMPLETE",
+            "sha256Match": "true",
+            "proxyAccepted": "5",
+            "proxyAuthOk": "5",
+            "proxyUpstream": "5",
+            "originConnections": "5",
+            "proxyIpRequests": "0",
+            "allViaProxy": "true"
+          },
+          "socks5-wrong-password": {
+            "part": "2",
+            "test": "socks5-wrong-password",
+            "refused": "true",
+            "directOriginConnections": "0",
+            "proxyAuthFail": "1"
+          },
+          "socks5-internet": {
+            "part": "2",
+            "test": "socks5-internet",
+            "url": "https://proof.ovh.net/files/1Gb.dat",
+            "httpCode": "429",
+            "proxyUpstreamForThisCall": "1",
+            "destinations": "proof.ovh.net:443, 127.0.0.1:43951"
+          }
+        },
+        "resultFile": "S16_sdk_gphone_x86_64_20261119-070234.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+--------- beginning of crash
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: FATAL EXCEPTION: Blocking Thread #3
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: Process: com.google.android.gm, PID: 2647
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: android.os.RemoteException: The com.google.android.gms.auth.accounts provider is not available.
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at qwz.k(PG:7)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at aaaa.a(PG:4)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at zxe.g(PG:9)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at zxa.invokeSuspend(PG:4)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at zxa.invoke(PG:2)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at zxc.invokeSuspend(PG:3)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at bbcd.resumeWith(PG:5)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at bbjb.run(PG:8)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at bbjo.k(PG:15)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at bbej.t(PG:10)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at bbej.w(PG:2)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at kle.apply(PG:29)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at aemz.a(PG:17)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at avfd.a(PG:3)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at avep.c(PG:2)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at aver.run(PG:9)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at yqa.run(PG:1)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at wvy.run(PG:9)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	at yqd.run(PG:6)
+11-19 05:17:50.568  2647  3133 E AndroidRuntime: 	Suppressed: bbiz: [bbku{Cancelling}@18c49be, ErrorLogging[avgy@e277a1f[ypr@fea16c[Running, pool size = 11, active threads = 7, queued tasks = 0, completed tasks = 51]]]]

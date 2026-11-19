@@ -1,0 +1,981 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "spike": "S7",
+  "writtenAt": "2026-11-19T07:55:32.454+0000",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "Google",
+    "skin": "Pixel",
+    "brand": "google",
+    "model": "sdk_gphone64_x86_64",
+    "device": "emu64xa",
+    "sdkInt": 35,
+    "release": "15",
+    "securityPatch": "2024-09-05",
+    "buildDisplay": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+    "supportedAbis": "x86_64,arm64-v8a",
+    "elapsedSinceBootMs": 2125149
+  },
+  "summary": {
+    "fgsStarts": "20",
+    "testUrls": "http://10.0.2.2:18090/blob/1073741824?rate=1000000",
+    "transferAttemptsFailed": "0",
+    "urlSwitches": "0",
+    "timeoutsSeen": "40",
+    "crashesOrAnrsInExitInfo": "0",
+    "fgsStartFailures": "0",
+    "heartbeatsInDoze": "39",
+    "heartbeatsInDozeWithBytes": "39",
+    "q1_networkUpUnderFgsInDoze": "yes (39 of 39 Doze minutes moved bytes)",
+    "q2_window": "Derive from the start/onTimeout timestamps in rows: if the limit counts total FGS time over a rolling 24 h it is sliding; if it resets at fixed times it is fixed.",
+    "verdictSoFar": "PASS: 20 timeouts, no crash",
+    "criterion": "No crash at timeout in 20 attempts; documented answers to both questions: does the network stay up under FGS in Doze, and is the 6-hour window sliding or fixed?"
+  },
+  "rows": [
+    {
+      "time": "2026-11-19T07:22:59.581+0000",
+      "elapsedMs": "172277",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:22:59.602+0000",
+      "elapsedMs": "172298",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:23:00.136+0000",
+      "elapsedMs": "172832",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:23:59.623+0000",
+      "elapsedMs": "232319",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:24:30.023+0000",
+      "elapsedMs": "262719",
+      "event": "onTimeout fgsType=1 runMs=90420 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:24:30.034+0000",
+      "elapsedMs": "262729",
+      "event": "stopped after onTimeout in 11 ms"
+    },
+    {
+      "time": "2026-11-19T07:24:30.034+0000",
+      "elapsedMs": "262730",
+      "event": "onDestroy total=90392864"
+    },
+    {
+      "time": "2026-11-19T07:24:37.412+0000",
+      "elapsedMs": "270107",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:24:39.229+0000",
+      "elapsedMs": "271924",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:24:39.918+0000",
+      "elapsedMs": "272613",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:24:59.624+0000",
+      "elapsedMs": "292320",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:25:39.245+0000",
+      "elapsedMs": "331940",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:26:09.315+0000",
+      "elapsedMs": "362011",
+      "event": "onTimeout fgsType=1 runMs=90086 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:26:09.320+0000",
+      "elapsedMs": "362016",
+      "event": "stopped after onTimeout in 6 ms"
+    },
+    {
+      "time": "2026-11-19T07:26:09.321+0000",
+      "elapsedMs": "362016",
+      "event": "onDestroy total=90046464"
+    },
+    {
+      "time": "2026-11-19T07:26:15.916+0000",
+      "elapsedMs": "368612",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:26:15.950+0000",
+      "elapsedMs": "368657",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:26:16.595+0000",
+      "elapsedMs": "369290",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:26:39.247+0000",
+      "elapsedMs": "391942",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:27:15.989+0000",
+      "elapsedMs": "428684",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:27:47.313+0000",
+      "elapsedMs": "460009",
+      "event": "onTimeout fgsType=1 runMs=91352 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:27:47.318+0000",
+      "elapsedMs": "460014",
+      "event": "stopped after onTimeout in 5 ms"
+    },
+    {
+      "time": "2026-11-19T07:27:47.319+0000",
+      "elapsedMs": "460014",
+      "event": "onDestroy total=91291648"
+    },
+    {
+      "time": "2026-11-19T07:27:52.729+0000",
+      "elapsedMs": "465425",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:27:53.868+0000",
+      "elapsedMs": "466563",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:27:54.424+0000",
+      "elapsedMs": "467120",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:28:15.990+0000",
+      "elapsedMs": "488685",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:28:53.885+0000",
+      "elapsedMs": "526581",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:29:23.995+0000",
+      "elapsedMs": "556690",
+      "event": "onTimeout fgsType=1 runMs=90127 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:29:23.999+0000",
+      "elapsedMs": "556694",
+      "event": "stopped after onTimeout in 4 ms"
+    },
+    {
+      "time": "2026-11-19T07:29:23.999+0000",
+      "elapsedMs": "556695",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:29:30.945+0000",
+      "elapsedMs": "563640",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:29:32.225+0000",
+      "elapsedMs": "564920",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:29:32.811+0000",
+      "elapsedMs": "565527",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:29:53.886+0000",
+      "elapsedMs": "586582",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:30:32.246+0000",
+      "elapsedMs": "624941",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:31:02.345+0000",
+      "elapsedMs": "655040",
+      "event": "onTimeout fgsType=1 runMs=90119 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:31:02.378+0000",
+      "elapsedMs": "655074",
+      "event": "stopped after onTimeout in 34 ms"
+    },
+    {
+      "time": "2026-11-19T07:31:02.382+0000",
+      "elapsedMs": "655080",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:31:08.929+0000",
+      "elapsedMs": "661624",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:31:10.039+0000",
+      "elapsedMs": "662734",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:31:10.605+0000",
+      "elapsedMs": "663303",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:31:32.247+0000",
+      "elapsedMs": "684942",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:32:10.044+0000",
+      "elapsedMs": "722740",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:32:40.216+0000",
+      "elapsedMs": "752911",
+      "event": "onTimeout fgsType=1 runMs=90177 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:32:40.218+0000",
+      "elapsedMs": "752913",
+      "event": "stopped after onTimeout in 2 ms"
+    },
+    {
+      "time": "2026-11-19T07:32:40.218+0000",
+      "elapsedMs": "752914",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:32:46.830+0000",
+      "elapsedMs": "759525",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:32:48.482+0000",
+      "elapsedMs": "761177",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:32:49.087+0000",
+      "elapsedMs": "761782",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:33:10.046+0000",
+      "elapsedMs": "782741",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:33:48.508+0000",
+      "elapsedMs": "821203",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:34:18.580+0000",
+      "elapsedMs": "851276",
+      "event": "onTimeout fgsType=1 runMs=90098 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:34:18.583+0000",
+      "elapsedMs": "851280",
+      "event": "stopped after onTimeout in 4 ms"
+    },
+    {
+      "time": "2026-11-19T07:34:18.587+0000",
+      "elapsedMs": "851283",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:34:25.057+0000",
+      "elapsedMs": "857753",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:34:25.111+0000",
+      "elapsedMs": "857806",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:34:25.808+0000",
+      "elapsedMs": "858504",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:34:48.509+0000",
+      "elapsedMs": "881204",
+      "event": "heartbeat bytesLastMin=-41941600 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:35:25.182+0000",
+      "elapsedMs": "917877",
+      "event": "heartbeat bytesLastMin=58740416 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:35:56.689+0000",
+      "elapsedMs": "949384",
+      "event": "onTimeout fgsType=1 runMs=91578 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:35:56.691+0000",
+      "elapsedMs": "949387",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:35:56.692+0000",
+      "elapsedMs": "949387",
+      "event": "onDestroy total=91553792"
+    },
+    {
+      "time": "2026-11-19T07:36:03.093+0000",
+      "elapsedMs": "955789",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:36:04.388+0000",
+      "elapsedMs": "957083",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:36:04.906+0000",
+      "elapsedMs": "957601",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:36:25.183+0000",
+      "elapsedMs": "977878",
+      "event": "heartbeat bytesLastMin=-41963200 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:37:04.400+0000",
+      "elapsedMs": "1017095",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:37:34.458+0000",
+      "elapsedMs": "1047153",
+      "event": "onTimeout fgsType=1 runMs=90070 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:37:34.461+0000",
+      "elapsedMs": "1047156",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:37:34.461+0000",
+      "elapsedMs": "1047157",
+      "event": "onDestroy total=90046464"
+    },
+    {
+      "time": "2026-11-19T07:37:41.417+0000",
+      "elapsedMs": "1054112",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:37:41.443+0000",
+      "elapsedMs": "1054138",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:37:42.021+0000",
+      "elapsedMs": "1054717",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:38:04.404+0000",
+      "elapsedMs": "1077099",
+      "event": "heartbeat bytesLastMin=-41940160 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:38:41.480+0000",
+      "elapsedMs": "1114176",
+      "event": "heartbeat bytesLastMin=58736096 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:39:13.056+0000",
+      "elapsedMs": "1145752",
+      "event": "onTimeout fgsType=1 runMs=91613 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:39:13.059+0000",
+      "elapsedMs": "1145754",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:39:13.060+0000",
+      "elapsedMs": "1145755",
+      "event": "onDestroy total=91553792"
+    },
+    {
+      "time": "2026-11-19T07:39:19.315+0000",
+      "elapsedMs": "1152010",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:39:19.333+0000",
+      "elapsedMs": "1152028",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:39:19.884+0000",
+      "elapsedMs": "1152579",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:39:41.482+0000",
+      "elapsedMs": "1174177",
+      "event": "heartbeat bytesLastMin=-41956000 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:40:19.361+0000",
+      "elapsedMs": "1212056",
+      "event": "heartbeat bytesLastMin=58728896 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:40:51.461+0000",
+      "elapsedMs": "1244156",
+      "event": "onTimeout fgsType=1 runMs=92128 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:40:51.463+0000",
+      "elapsedMs": "1244158",
+      "event": "stopped after onTimeout in 2 ms"
+    },
+    {
+      "time": "2026-11-19T07:40:51.464+0000",
+      "elapsedMs": "1244159",
+      "event": "onDestroy total=92143616"
+    },
+    {
+      "time": "2026-11-19T07:40:57.381+0000",
+      "elapsedMs": "1250076",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:40:57.402+0000",
+      "elapsedMs": "1250097",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:40:57.957+0000",
+      "elapsedMs": "1250653",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:41:19.362+0000",
+      "elapsedMs": "1272057",
+      "event": "heartbeat bytesLastMin=-41951680 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:41:57.409+0000",
+      "elapsedMs": "1310105",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:42:29.054+0000",
+      "elapsedMs": "1341750",
+      "event": "onTimeout fgsType=1 runMs=91652 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:42:29.059+0000",
+      "elapsedMs": "1341754",
+      "event": "stopped after onTimeout in 5 ms"
+    },
+    {
+      "time": "2026-11-19T07:42:29.061+0000",
+      "elapsedMs": "1341756",
+      "event": "onDestroy total=91642368"
+    },
+    {
+      "time": "2026-11-19T07:42:35.171+0000",
+      "elapsedMs": "1347871",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:42:36.183+0000",
+      "elapsedMs": "1348881",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:42:36.758+0000",
+      "elapsedMs": "1349454",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:42:57.413+0000",
+      "elapsedMs": "1370108",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:43:36.227+0000",
+      "elapsedMs": "1408923",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:44:06.346+0000",
+      "elapsedMs": "1439042",
+      "event": "onTimeout fgsType=1 runMs=90160 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:44:06.348+0000",
+      "elapsedMs": "1439044",
+      "event": "stopped after onTimeout in 2 ms"
+    },
+    {
+      "time": "2026-11-19T07:44:06.350+0000",
+      "elapsedMs": "1439046",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:44:12.345+0000",
+      "elapsedMs": "1445040",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:44:12.375+0000",
+      "elapsedMs": "1445070",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:44:12.894+0000",
+      "elapsedMs": "1445590",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:44:36.229+0000",
+      "elapsedMs": "1468924",
+      "event": "heartbeat bytesLastMin=-41934848 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:45:12.383+0000",
+      "elapsedMs": "1505078",
+      "event": "heartbeat bytesLastMin=58736096 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:45:44.282+0000",
+      "elapsedMs": "1536978",
+      "event": "onTimeout fgsType=1 runMs=91907 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:45:44.284+0000",
+      "elapsedMs": "1536979",
+      "event": "stopped after onTimeout in 2 ms"
+    },
+    {
+      "time": "2026-11-19T07:45:44.284+0000",
+      "elapsedMs": "1536979",
+      "event": "onDestroy total=91881472"
+    },
+    {
+      "time": "2026-11-19T07:45:50.013+0000",
+      "elapsedMs": "1542708",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:45:51.523+0000",
+      "elapsedMs": "1544218",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:45:52.061+0000",
+      "elapsedMs": "1544757",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:46:12.384+0000",
+      "elapsedMs": "1565080",
+      "event": "heartbeat bytesLastMin=-41958880 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:46:51.546+0000",
+      "elapsedMs": "1604241",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:47:21.631+0000",
+      "elapsedMs": "1634326",
+      "event": "onTimeout fgsType=1 runMs=90108 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:47:21.634+0000",
+      "elapsedMs": "1634329",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:47:21.634+0000",
+      "elapsedMs": "1634330",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:47:27.848+0000",
+      "elapsedMs": "1640543",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:47:27.906+0000",
+      "elapsedMs": "1640610",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:47:28.517+0000",
+      "elapsedMs": "1641212",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:47:51.547+0000",
+      "elapsedMs": "1664242",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:48:27.997+0000",
+      "elapsedMs": "1700692",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:48:59.091+0000",
+      "elapsedMs": "1731786",
+      "event": "onTimeout fgsType=1 runMs=91175 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:48:59.094+0000",
+      "elapsedMs": "1731789",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:48:59.094+0000",
+      "elapsedMs": "1731789",
+      "event": "onDestroy total=91095040"
+    },
+    {
+      "time": "2026-11-19T07:49:05.101+0000",
+      "elapsedMs": "1737797",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:49:06.668+0000",
+      "elapsedMs": "1739363",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:49:07.192+0000",
+      "elapsedMs": "1739887",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:49:28.000+0000",
+      "elapsedMs": "1760695",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:50:06.673+0000",
+      "elapsedMs": "1799368",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:50:36.863+0000",
+      "elapsedMs": "1829559",
+      "event": "onTimeout fgsType=1 runMs=90195 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:50:36.865+0000",
+      "elapsedMs": "1829561",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:50:36.866+0000",
+      "elapsedMs": "1829561",
+      "event": "onDestroy total=90112000"
+    },
+    {
+      "time": "2026-11-19T07:50:42.817+0000",
+      "elapsedMs": "1835513",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:50:42.830+0000",
+      "elapsedMs": "1835526",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:50:43.389+0000",
+      "elapsedMs": "1836085",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:51:06.674+0000",
+      "elapsedMs": "1859369",
+      "event": "heartbeat bytesLastMin=-41940160 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:51:42.872+0000",
+      "elapsedMs": "1895567",
+      "event": "heartbeat bytesLastMin=58728896 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:52:14.646+0000",
+      "elapsedMs": "1927341",
+      "event": "onTimeout fgsType=1 runMs=91814 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:52:14.652+0000",
+      "elapsedMs": "1927348",
+      "event": "stopped after onTimeout in 7 ms"
+    },
+    {
+      "time": "2026-11-19T07:52:14.653+0000",
+      "elapsedMs": "1927348",
+      "event": "onDestroy total=91815936"
+    },
+    {
+      "time": "2026-11-19T07:52:20.690+0000",
+      "elapsedMs": "1933386",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:52:20.708+0000",
+      "elapsedMs": "1933405",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:52:21.261+0000",
+      "elapsedMs": "1933956",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:52:42.873+0000",
+      "elapsedMs": "1955569",
+      "event": "heartbeat bytesLastMin=-41951680 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:53:20.725+0000",
+      "elapsedMs": "1993421",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:53:52.113+0000",
+      "elapsedMs": "2024809",
+      "event": "onTimeout fgsType=1 runMs=91402 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:53:52.116+0000",
+      "elapsedMs": "2024811",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:53:52.116+0000",
+      "elapsedMs": "2024811",
+      "event": "onDestroy total=91357184"
+    },
+    {
+      "time": "2026-11-19T07:53:57.771+0000",
+      "elapsedMs": "2030466",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:53:57.902+0000",
+      "elapsedMs": "2030604",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T07:53:58.445+0000",
+      "elapsedMs": "2031140",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T07:54:20.726+0000",
+      "elapsedMs": "2053422",
+      "event": "heartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T07:54:57.925+0000",
+      "elapsedMs": "2090621",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T07:55:29.151+0000",
+      "elapsedMs": "2121847",
+      "event": "onTimeout fgsType=1 runMs=91243 sdk=35"
+    },
+    {
+      "time": "2026-11-19T07:55:29.155+0000",
+      "elapsedMs": "2121851",
+      "event": "stopped after onTimeout in 3 ms"
+    },
+    {
+      "time": "2026-11-19T07:55:29.156+0000",
+      "elapsedMs": "2121851",
+      "event": "onDestroy total=91226112"
+    },
+    {
+      "timestamp": "1795067287597",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067285077",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067282043",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067278904",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067276284",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067272463",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067269406",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067267620",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067266131",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067265024",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067262868",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067260204",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067249148",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067245199",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067242927",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067241775",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": "",
+      "event": "exit-info"
+    }
+  ],
+  "eventLogs": {
+    "s7": "2026-11-19T07:22:59.581+0000\t172277\tstart requested from UI\n2026-11-19T07:22:59.602+0000\t172298\tstartForeground ok\n2026-11-19T07:23:00.136+0000\t172832\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:23:59.623+0000\t232319\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:24:30.023+0000\t262719\tonTimeout fgsType=1 runMs=90420 sdk=35\n2026-11-19T07:24:30.034+0000\t262729\tstopped after onTimeout in 11 ms\n2026-11-19T07:24:30.034+0000\t262730\tonDestroy total=90392864\n2026-11-19T07:24:37.412+0000\t270107\tstart requested from UI\n2026-11-19T07:24:39.229+0000\t271924\tstartForeground ok\n2026-11-19T07:24:39.918+0000\t272613\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:24:59.624+0000\t292320\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:25:39.245+0000\t331940\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:26:09.315+0000\t362011\tonTimeout fgsType=1 runMs=90086 sdk=35\n2026-11-19T07:26:09.320+0000\t362016\tstopped after onTimeout in 6 ms\n2026-11-19T07:26:09.321+0000\t362016\tonDestroy total=90046464\n2026-11-19T07:26:15.916+0000\t368612\tstart requested from UI\n2026-11-19T07:26:15.950+0000\t368657\tstartForeground ok\n2026-11-19T07:26:16.595+0000\t369290\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:26:39.247+0000\t391942\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:27:15.989+0000\t428684\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:27:47.313+0000\t460009\tonTimeout fgsType=1 runMs=91352 sdk=35\n2026-11-19T07:27:47.318+0000\t460014\tstopped after onTimeout in 5 ms\n2026-11-19T07:27:47.319+0000\t460014\tonDestroy total=91291648\n2026-11-19T07:27:52.729+0000\t465425\tstart requested from UI\n2026-11-19T07:27:53.868+0000\t466563\tstartForeground ok\n2026-11-19T07:27:54.424+0000\t467120\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:28:15.990+0000\t488685\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:28:53.885+0000\t526581\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:29:23.995+0000\t556690\tonTimeout fgsType=1 runMs=90127 sdk=35\n2026-11-19T07:29:23.999+0000\t556694\tstopped after onTimeout in 4 ms\n2026-11-19T07:29:23.999+0000\t556695\tonDestroy total=90112000\n2026-11-19T07:29:30.945+0000\t563640\tstart requested from UI\n2026-11-19T07:29:32.225+0000\t564920\tstartForeground ok\n2026-11-19T07:29:32.811+0000\t565527\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:29:53.886+0000\t586582\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:30:32.246+0000\t624941\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:31:02.345+0000\t655040\tonTimeout fgsType=1 runMs=90119 sdk=35\n2026-11-19T07:31:02.378+0000\t655074\tstopped after onTimeout in 34 ms\n2026-11-19T07:31:02.382+0000\t655080\tonDestroy total=90112000\n2026-11-19T07:31:08.929+0000\t661624\tstart requested from UI\n2026-11-19T07:31:10.039+0000\t662734\tstartForeground ok\n2026-11-19T07:31:10.605+0000\t663303\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:31:32.247+0000\t684942\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:32:10.044+0000\t722740\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:32:40.216+0000\t752911\tonTimeout fgsType=1 runMs=90177 sdk=35\n2026-11-19T07:32:40.218+0000\t752913\tstopped after onTimeout in 2 ms\n2026-11-19T07:32:40.218+0000\t752914\tonDestroy total=90112000\n2026-11-19T07:32:46.830+0000\t759525\tstart requested from UI\n2026-11-19T07:32:48.482+0000\t761177\tstartForeground ok\n2026-11-19T07:32:49.087+0000\t761782\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:33:10.046+0000\t782741\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:33:48.508+0000\t821203\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:34:18.580+0000\t851276\tonTimeout fgsType=1 runMs=90098 sdk=35\n2026-11-19T07:34:18.583+0000\t851280\tstopped after onTimeout in 4 ms\n2026-11-19T07:34:18.587+0000\t851283\tonDestroy total=90112000\n2026-11-19T07:34:25.057+0000\t857753\tstart requested from UI\n2026-11-19T07:34:25.111+0000\t857806\tstartForeground ok\n2026-11-19T07:34:25.808+0000\t858504\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:34:48.509+0000\t881204\theartbeat bytesLastMin=-41941600 idle=true interactive=false network=true runMin=2\n2026-11-19T07:35:25.182+0000\t917877\theartbeat bytesLastMin=58740416 idle=true interactive=false network=true runMin=1\n2026-11-19T07:35:56.689+0000\t949384\tonTimeout fgsType=1 runMs=91578 sdk=35\n2026-11-19T07:35:56.691+0000\t949387\tstopped after onTimeout in 3 ms\n2026-11-19T07:35:56.692+0000\t949387\tonDestroy total=91553792\n2026-11-19T07:36:03.093+0000\t955789\tstart requested from UI\n2026-11-19T07:36:04.388+0000\t957083\tstartForeground ok\n2026-11-19T07:36:04.906+0000\t957601\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:36:25.183+0000\t977878\theartbeat bytesLastMin=-41963200 idle=true interactive=false network=true runMin=2\n2026-11-19T07:37:04.400+0000\t1017095\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:37:34.458+0000\t1047153\tonTimeout fgsType=1 runMs=90070 sdk=35\n2026-11-19T07:37:34.461+0000\t1047156\tstopped after onTimeout in 3 ms\n2026-11-19T07:37:34.461+0000\t1047157\tonDestroy total=90046464\n2026-11-19T07:37:41.417+0000\t1054112\tstart requested from UI\n2026-11-19T07:37:41.443+0000\t1054138\tstartForeground ok\n2026-11-19T07:37:42.021+0000\t1054717\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:38:04.404+0000\t1077099\theartbeat bytesLastMin=-41940160 idle=true interactive=false network=true runMin=2\n2026-11-19T07:38:41.480+0000\t1114176\theartbeat bytesLastMin=58736096 idle=true interactive=false network=true runMin=1\n2026-11-19T07:39:13.056+0000\t1145752\tonTimeout fgsType=1 runMs=91613 sdk=35\n2026-11-19T07:39:13.059+0000\t1145754\tstopped after onTimeout in 3 ms\n2026-11-19T07:39:13.060+0000\t1145755\tonDestroy total=91553792\n2026-11-19T07:39:19.315+0000\t1152010\tstart requested from UI\n2026-11-19T07:39:19.333+0000\t1152028\tstartForeground ok\n2026-11-19T07:39:19.884+0000\t1152579\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:39:41.482+0000\t1174177\theartbeat bytesLastMin=-41956000 idle=true interactive=false network=true runMin=2\n2026-11-19T07:40:19.361+0000\t1212056\theartbeat bytesLastMin=58728896 idle=true interactive=false network=true runMin=1\n2026-11-19T07:40:51.461+0000\t1244156\tonTimeout fgsType=1 runMs=92128 sdk=35\n2026-11-19T07:40:51.463+0000\t1244158\tstopped after onTimeout in 2 ms\n2026-11-19T07:40:51.464+0000\t1244159\tonDestroy total=92143616\n2026-11-19T07:40:57.381+0000\t1250076\tstart requested from UI\n2026-11-19T07:40:57.402+0000\t1250097\tstartForeground ok\n2026-11-19T07:40:57.957+0000\t1250653\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:41:19.362+0000\t1272057\theartbeat bytesLastMin=-41951680 idle=true interactive=false network=true runMin=2\n2026-11-19T07:41:57.409+0000\t1310105\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:42:29.054+0000\t1341750\tonTimeout fgsType=1 runMs=91652 sdk=35\n2026-11-19T07:42:29.059+0000\t1341754\tstopped after onTimeout in 5 ms\n2026-11-19T07:42:29.061+0000\t1341756\tonDestroy total=91642368\n2026-11-19T07:42:35.171+0000\t1347871\tstart requested from UI\n2026-11-19T07:42:36.183+0000\t1348881\tstartForeground ok\n2026-11-19T07:42:36.758+0000\t1349454\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:42:57.413+0000\t1370108\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:43:36.227+0000\t1408923\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:44:06.346+0000\t1439042\tonTimeout fgsType=1 runMs=90160 sdk=35\n2026-11-19T07:44:06.348+0000\t1439044\tstopped after onTimeout in 2 ms\n2026-11-19T07:44:06.350+0000\t1439046\tonDestroy total=90112000\n2026-11-19T07:44:12.345+0000\t1445040\tstart requested from UI\n2026-11-19T07:44:12.375+0000\t1445070\tstartForeground ok\n2026-11-19T07:44:12.894+0000\t1445590\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:44:36.229+0000\t1468924\theartbeat bytesLastMin=-41934848 idle=true interactive=false network=true runMin=2\n2026-11-19T07:45:12.383+0000\t1505078\theartbeat bytesLastMin=58736096 idle=true interactive=false network=true runMin=1\n2026-11-19T07:45:44.282+0000\t1536978\tonTimeout fgsType=1 runMs=91907 sdk=35\n2026-11-19T07:45:44.284+0000\t1536979\tstopped after onTimeout in 2 ms\n2026-11-19T07:45:44.284+0000\t1536979\tonDestroy total=91881472\n2026-11-19T07:45:50.013+0000\t1542708\tstart requested from UI\n2026-11-19T07:45:51.523+0000\t1544218\tstartForeground ok\n2026-11-19T07:45:52.061+0000\t1544757\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:46:12.384+0000\t1565080\theartbeat bytesLastMin=-41958880 idle=true interactive=false network=true runMin=2\n2026-11-19T07:46:51.546+0000\t1604241\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:47:21.631+0000\t1634326\tonTimeout fgsType=1 runMs=90108 sdk=35\n2026-11-19T07:47:21.634+0000\t1634329\tstopped after onTimeout in 3 ms\n2026-11-19T07:47:21.634+0000\t1634330\tonDestroy total=90112000\n2026-11-19T07:47:27.848+0000\t1640543\tstart requested from UI\n2026-11-19T07:47:27.906+0000\t1640610\tstartForeground ok\n2026-11-19T07:47:28.517+0000\t1641212\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:47:51.547+0000\t1664242\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:48:27.997+0000\t1700692\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:48:59.091+0000\t1731786\tonTimeout fgsType=1 runMs=91175 sdk=35\n2026-11-19T07:48:59.094+0000\t1731789\tstopped after onTimeout in 3 ms\n2026-11-19T07:48:59.094+0000\t1731789\tonDestroy total=91095040\n2026-11-19T07:49:05.101+0000\t1737797\tstart requested from UI\n2026-11-19T07:49:06.668+0000\t1739363\tstartForeground ok\n2026-11-19T07:49:07.192+0000\t1739887\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:49:28.000+0000\t1760695\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:50:06.673+0000\t1799368\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:50:36.863+0000\t1829559\tonTimeout fgsType=1 runMs=90195 sdk=35\n2026-11-19T07:50:36.865+0000\t1829561\tstopped after onTimeout in 3 ms\n2026-11-19T07:50:36.866+0000\t1829561\tonDestroy total=90112000\n2026-11-19T07:50:42.817+0000\t1835513\tstart requested from UI\n2026-11-19T07:50:42.830+0000\t1835526\tstartForeground ok\n2026-11-19T07:50:43.389+0000\t1836085\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:51:06.674+0000\t1859369\theartbeat bytesLastMin=-41940160 idle=true interactive=false network=true runMin=2\n2026-11-19T07:51:42.872+0000\t1895567\theartbeat bytesLastMin=58728896 idle=true interactive=false network=true runMin=1\n2026-11-19T07:52:14.646+0000\t1927341\tonTimeout fgsType=1 runMs=91814 sdk=35\n2026-11-19T07:52:14.652+0000\t1927348\tstopped after onTimeout in 7 ms\n2026-11-19T07:52:14.653+0000\t1927348\tonDestroy total=91815936\n2026-11-19T07:52:20.690+0000\t1933386\tstart requested from UI\n2026-11-19T07:52:20.708+0000\t1933405\tstartForeground ok\n2026-11-19T07:52:21.261+0000\t1933956\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:52:42.873+0000\t1955569\theartbeat bytesLastMin=-41951680 idle=true interactive=false network=true runMin=2\n2026-11-19T07:53:20.725+0000\t1993421\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:53:52.113+0000\t2024809\tonTimeout fgsType=1 runMs=91402 sdk=35\n2026-11-19T07:53:52.116+0000\t2024811\tstopped after onTimeout in 3 ms\n2026-11-19T07:53:52.116+0000\t2024811\tonDestroy total=91357184\n2026-11-19T07:53:57.771+0000\t2030466\tstart requested from UI\n2026-11-19T07:53:57.902+0000\t2030604\tstartForeground ok\n2026-11-19T07:53:58.445+0000\t2031140\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T07:54:20.726+0000\t2053422\theartbeat bytesLastMin=-41943040 idle=true interactive=false network=true runMin=2\n2026-11-19T07:54:57.925+0000\t2090621\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T07:55:29.151+0000\t2121847\tonTimeout fgsType=1 runMs=91243 sdk=35\n2026-11-19T07:55:29.155+0000\t2121851\tstopped after onTimeout in 3 ms\n2026-11-19T07:55:29.156+0000\t2121851\tonDestroy total=91226112\n",
+    "boot": "2026-11-19T05:18:45.226+0000\t84979\tBOOT_COMPLETED received\n2026-11-19T05:18:52.415+0000\t92167\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T05:59:43.557+0000\t55247\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:08:44.844+0000\t51542\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:11:32.496+0000\t52179\tBOOT_COMPLETED received\n2026-11-19T06:13:05.774+0000\t53518\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:18:18.229+0000\t49942\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:21:19.148+0000\t52842\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:25:29.462+0000\t58137\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:28:05.978+0000\t53693\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:31:10.270+0000\t52974\tBOOT_COMPLETED received\n2026-11-19T06:32:42.331+0000\t53013\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:37:00.510+0000\t52206\tBOOT_COMPLETED received\n2026-11-19T06:38:30.780+0000\t54453\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:42:39.283+0000\t55954\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:49:58.367+0000\t53048\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:53:57.585+0000\t54272\tBOOT_COMPLETED received\n2026-11-19T06:55:35.296+0000\t52007\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T07:04:54.344+0000\t53084\tBOOT_COMPLETED received\n2026-11-19T07:11:46.259+0000\t464999\tBOOT_COMPLETED received\n2026-11-19T07:21:02.080+0000\t54776\tBOOT_COMPLETED received\n",
+    "app": "2026-11-19T05:18:45.001+0000\t84753\tprocess start (main)\n2026-11-19T05:18:45.470+0000\t85223\tUI opened (automation)\n2026-11-19T05:58:14.563+0000\t53263\tprocess start (main)\n2026-11-19T05:58:15.514+0000\t54200\tUI opened (automation)\n2026-11-19T05:59:41.278+0000\t53019\tprocess start (main)\n2026-11-19T05:59:41.861+0000\t53551\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:08:43.573+0000\t50273\tprocess start (main)\n2026-11-19T06:08:44.535+0000\t51233\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:11:32.226+0000\t51910\tprocess start (main)\n2026-11-19T06:11:33.116+0000\t52800\tUI opened (automation)\n2026-11-19T06:13:02.069+0000\t49794\tprocess start (main)\n2026-11-19T06:13:02.431+0000\t50173\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:18:18.185+0000\t49883\tprocess start (main)\n2026-11-19T06:18:18.412+0000\t50105\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:21:18.457+0000\t52143\tprocess start (main)\n2026-11-19T06:21:18.874+0000\t52559\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:25:26.708+0000\t55443\tprocess start (main)\n2026-11-19T06:25:27.363+0000\t56039\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:28:04.514+0000\t52234\tprocess start (main)\n2026-11-19T06:28:05.464+0000\t53183\tUI opened (automation)\n2026-11-19T06:29:35.945+0000\t49639\tprocess start (main)\n2026-11-19T06:29:36.114+0000\t49797\tUI opened (automation)\n2026-11-19T06:31:08.076+0000\t50757\tprocess start (main)\n2026-11-19T06:31:09.582+0000\t52263\tUI opened (automation)\n2026-11-19T06:32:40.434+0000\t51126\tprocess start (main)\n2026-11-19T06:32:41.581+0000\t52261\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:36:59.350+0000\t51054\tprocess start (main)\n2026-11-19T06:36:59.751+0000\t51449\tUI opened (automation)\n2026-11-19T06:38:26.735+0000\t50396\tprocess start (main)\n2026-11-19T06:38:26.939+0000\t50603\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:42:35.247+0000\t51929\tprocess start (main)\n2026-11-19T06:42:36.576+0000\t53244\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:49:54.933+0000\t49617\tprocess start (main)\n2026-11-19T06:49:55.316+0000\t50002\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:53:53.585+0000\t50275\tprocess start (main)\n2026-11-19T06:53:54.290+0000\t50976\tUI opened (automation)\n2026-11-19T06:55:34.381+0000\t51049\tprocess start (main)\n2026-11-19T06:55:34.944+0000\t51615\tUI opened (automation)\n2026-11-19T06:57:04.536+0000\t50222\tprocess start (main)\n2026-11-19T06:57:04.950+0000\t50666\tUI opened (automation)\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T07:04:50.388+0000\t49126\tprocess start (main)\n2026-11-19T07:04:50.698+0000\t49436\tUI opened (automation)\n2026-11-19T07:08:24.488+0000\t263229\tprocess start (main)\n2026-11-19T07:08:24.582+0000\t263320\tUI opened (automation)\n2026-11-19T07:11:46.242+0000\t464985\tprocess start (main)\n2026-11-19T07:11:46.359+0000\t465096\tUI opened (automation)\n2026-11-19T07:20:48.649+0000\t41367\tprocess start (main)\n2026-11-19T07:22:49.107+0000\t161803\tUI opened (automation)\n2026-11-19T07:24:37.400+0000\t270095\tUI opened (automation)\n2026-11-19T07:26:15.904+0000\t368603\tUI opened (automation)\n2026-11-19T07:27:52.702+0000\t465398\tUI opened (automation)\n2026-11-19T07:29:30.930+0000\t563625\tUI opened (automation)\n2026-11-19T07:31:08.919+0000\t661615\tUI opened (automation)\n2026-11-19T07:32:46.827+0000\t759522\tUI opened (automation)\n2026-11-19T07:34:25.055+0000\t857750\tUI opened (automation)\n2026-11-19T07:36:03.081+0000\t955777\tUI opened (automation)\n2026-11-19T07:37:41.409+0000\t1054104\tUI opened (automation)\n2026-11-19T07:39:19.310+0000\t1152005\tUI opened (automation)\n2026-11-19T07:40:57.377+0000\t1250073\tUI opened (automation)\n2026-11-19T07:42:35.115+0000\t1347810\tUI opened (automation)\n2026-11-19T07:44:12.337+0000\t1445033\tUI opened (automation)\n2026-11-19T07:45:50.007+0000\t1542703\tUI opened (automation)\n2026-11-19T07:47:27.840+0000\t1640536\tUI opened (automation)\n2026-11-19T07:49:05.087+0000\t1737783\tUI opened (automation)\n2026-11-19T07:50:42.804+0000\t1835499\tUI opened (automation)\n2026-11-19T07:52:20.688+0000\t1933383\tUI opened (automation)\n2026-11-19T07:53:57.753+0000\t2030449\tUI opened (automation)\n2026-11-19T07:55:32.374+0000\t2125070\tUI opened (automation)\n"
+  }
+}

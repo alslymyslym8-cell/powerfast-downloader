@@ -1,0 +1,9 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "S1-3-1795065536",
+  "state": "DONE",
+  "message": "S1 done with SAF tree content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fpf-saf",
+  "time": "2026-11-19T05:22:28.163+0000",
+  "elapsedRealtimeMs": 301817,
+  "pid": 3074
+}

@@ -1,0 +1,311 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+2026-11-19T05:18:54.687+0000	88341	SAF tree granted: content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fpf-saf
+2026-11-19T05:18:56.059+0000	89712	run S1-3-1795065536 start {medium=internal (emulator virtual disk), run=S1-3-1795065536, saf=true, spike=S1, sizeMiB=2048}
+2026-11-19T05:19:12.318+0000	106016	[S1] direct-internal (filesDir) x8: 135.0 MB/s (incl. sync)
+2026-11-19T05:19:34.447+0000	128189	[S1] direct-internal (filesDir) x16: 97.6 MB/s (incl. sync)
+2026-11-19T05:19:51.564+0000	145284	[S1] direct-internal (filesDir) x32: 130.9 MB/s (incl. sync)
+2026-11-19T05:20:06.754+0000	160411	[S1] direct-app-external (FUSE) x8: 143.7 MB/s (incl. sync)
+2026-11-19T05:20:23.790+0000	177444	[S1] direct-app-external (FUSE) x16: 126.2 MB/s (incl. sync)
+2026-11-19T05:20:42.403+0000	196057	[S1] direct-app-external (FUSE) x32: 117.3 MB/s (incl. sync)
+2026-11-19T05:20:58.935+0000	212589	[S1] MediaStore Downloads x8: 134.9 MB/s (incl. sync)
+2026-11-19T05:21:15.463+0000	229117	[S1] MediaStore Downloads x16: 139.0 MB/s (incl. sync)
+2026-11-19T05:21:33.507+0000	247161	[S1] MediaStore Downloads x32: 119.7 MB/s (incl. sync)
+2026-11-19T05:21:49.537+0000	263191	[S1] SAF tree [internal (emulator virtual disk)] x8: 136.9 MB/s (incl. sync)
+2026-11-19T05:22:07.069+0000	280723	[S1] SAF tree [internal (emulator virtual disk)] x16: 128.7 MB/s (incl. sync)
+2026-11-19T05:22:27.612+0000	301266	[S1] SAF tree [internal (emulator virtual disk)] x32: 105.2 MB/s (incl. sync)
+2026-11-19T05:22:28.116+0000	301770	[S1] Saved S1_sdk_gphone_x86_64_20261119-052227.json, S1_sdk_gphone_x86_64_20261119-052227.csv
+2026-11-19T05:22:28.166+0000	301821	run S1-3-1795065536 DONE: S1 done with SAF tree content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fpf-saf
+2026-11-19T05:22:34.115+0000	307769	run S19-4-1795065754 start {big=true, run=S19-4-1795065754, spike=S19, allocMiB=1024}
+2026-11-19T05:22:34.627+0000	308281	[S19] volume: {description=Internal shared storage, primary=true, removable=false, emulated=true, state=mounted, uuid=null, mountLines=}
+2026-11-19T05:22:34.649+0000	308303	[S19] volume: {description=SDCARD, primary=false, removable=true, emulated=false, state=mounted, uuid=0000-0000, mountLines=/dev/fuse /mnt/installer/0/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0 | /dev/fuse /mnt/androidwritable/0/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0 | /dev/block/vold/public:251,80 /mnt/media_rw/0000-0000 vfat rw,dirsync,nosuid,nodev,noexec,noatime,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0 | /dev/fuse /mnt/user/0/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0 | /dev/block/vold/public:251,80 /mnt/pass_through/0/0000-0000 vfat rw,dirsync,nosuid,nodev,noexec,noatime,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0 | /dev/fuse /storage/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0}
+2026-11-19T05:22:35.670+0000	309324	[S19] internal filesDir · getAllocatableBytes: 11661750272 (0 ms)
+2026-11-19T05:22:35.675+0000	309330	[S19] internal filesDir · allocateBytes(1024 MiB): ok (3 ms)
+2026-11-19T05:22:35.679+0000	309333	[S19] internal filesDir · posix_fallocate(1024 MiB): ok (1 ms)
+2026-11-19T05:22:35.683+0000	309337	[S19] internal filesDir · sparse setLength(1024 MiB): ok (0 ms)
+2026-11-19T05:22:35.684+0000	309341	[S19] internal filesDir · positional write at 1024 MiB then 0: ok (9 ms)
+2026-11-19T05:22:35.692+0000	309346	[S19] internal filesDir · >4 GiB write: ok (file > 4 GiB allowed) (0 ms)
+2026-11-19T05:22:35.693+0000	309347	[S19] primary external (app dir) · getAllocatableBytes: 11663245312 (0 ms)
+2026-11-19T05:22:35.700+0000	309354	[S19] primary external (app dir) · allocateBytes(1024 MiB): ERROR IOException: stat failed: ENOENT (No such file or directory) (0 ms)
+2026-11-19T05:22:35.701+0000	309359	[S19] primary external (app dir) · posix_fallocate(1024 MiB): ok (2 ms)
+2026-11-19T05:22:35.710+0000	309364	[S19] primary external (app dir) · sparse setLength(1024 MiB): ok (0 ms)
+2026-11-19T05:22:35.711+0000	309365	[S19] primary external (app dir) · positional write at 1024 MiB then 0: ok (5 ms)
+2026-11-19T05:22:35.713+0000	309366	[S19] primary external (app dir) · >4 GiB write: ok (file > 4 GiB allowed) (0 ms)
+2026-11-19T05:22:36.214+0000	309868	[S19] secondary volume 1 (app dir) · getAllocatableBytes: no uuid (0 ms)
+2026-11-19T05:22:36.216+0000	309871	[S19] secondary volume 1 (app dir) · allocateBytes(1024 MiB): ERROR FileNotFoundException: Failed to find a storage device for /storage/0000-0000/Android/data/com.powerfast.downloader.spikes/files/s19.bin (18 ms)
+2026-11-19T05:22:36.223+0000	309877	[S19] secondary volume 1 (app dir) · posix_fallocate(1024 MiB): ERROR ErrnoException: posix_fallocate failed: ENOTSUP (Operation not supported on transport endpoint) (1 ms)
+2026-11-19T05:22:45.262+0000	318916	[S19] secondary volume 1 (app dir) · sparse setLength(1024 MiB): ok (8973 ms)
+2026-11-19T05:22:56.977+0000	330631	[S19] secondary volume 1 (app dir) · positional write at 1024 MiB then 0: ok (11333 ms)
+2026-11-19T05:22:57.263+0000	330917	run S19-4-1795065754 ERROR java.io.IOException: close failed: EIO (I/O error)
+	at libcore.io.IoBridge.closeAndSignalBlockedThreads(IoBridge.java:254)
+	at java.io.RandomAccessFile.close(RandomAccessFile.java:708)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:46)
+	at com.powerfast.downloader.spikes.s19.S19.run(S19.kt:107)
+	at com.powerfast.downloader.spikes.automation.Automation.dispatch(Automation.kt:161)
+	at com.powerfast.downloader.spikes.automation.Automation.start$lambda$0(Automation.kt:130)
+	at com.powerfast.downloader.spikes.automation.Automation.$r8$lambda$5-F8GsbuWwPsL5GTWNoEf2AfAT0(Unknown Source:0)
+	at com.powerfast.downloader.spikes.automation.Automation$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.lang.Thread.run(Thread.java:923)
+Caused by: android.system.ErrnoException: close failed: EIO (I/O error)
+	at libcore.io.Linux.close(Native Method)
+	at libcore.io.ForwardingOs.close(ForwardingOs.java:88)
+	at libcore.io.BlockGuardOs.close(BlockGuardOs.java:110)
+	at libcore.io.ForwardingOs.close(ForwardingOs.java:88)
+	at libcore.io.IoBridge.closeAndSignalBlockedThreads(IoBridge.java:252)
+	... 8 more
+
+2026-11-19T05:22:57.482+0000	331136	[S19] secondary volume 1 (app dir) · >4 GiB write: ok (file > 4 GiB allowed) (0 ms)
+2026-11-19T05:22:57.667+0000	331321	run S19-4-1795065754 ERROR: IOException: close failed: EIO (I/O error)
+2026-11-19T05:22:59.572+0000	333226	run S2-5-1795065779 start {killMaxMs=4000, killMinMs=500, cycles=300, ckptIntervalMs=2000, run=S2-5-1795065779, mode=A, rate=8000000, reset=true, spike=S2, ckptMode=time, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:23:00.087+0000	333741	[S2] Mode A: target 300 kills, kill window 500–4000 ms, time-only 2000 ms, journal sqlite
+2026-11-19T05:23:23.651+0000	357305	[S2] kills: 10 / 300
+2026-11-19T05:23:50.701+0000	384355	[S2] kills: 20 / 300
+2026-11-19T05:24:11.234+0000	404888	[S2] kills: 30 / 300
+2026-11-19T05:24:22.251+0000	415905	[S2] Download d1795065779663: SHA-256 MATCH, interruptions=32, ckpt p95=109994 µs, cost=0.0168
+2026-11-19T05:24:43.785+0000	437439	[S2] kills: 40 / 300
+2026-11-19T05:25:05.336+0000	458990	[S2] kills: 50 / 300
+2026-11-19T05:25:28.882+0000	482536	[S2] kills: 60 / 300
+2026-11-19T05:25:57.938+0000	511592	[S2] Download d1795065862153: SHA-256 MATCH, interruptions=37, ckpt p95=113127 µs, cost=0.0195
+2026-11-19T05:26:01.446+0000	515100	[S2] kills: 70 / 300
+2026-11-19T05:26:21.480+0000	535134	[S2] kills: 80 / 300
+2026-11-19T05:26:45.522+0000	559176	[S2] kills: 90 / 300
+2026-11-19T05:27:13.084+0000	586738	[S2] Download d1795065957692: SHA-256 MATCH, interruptions=29, ckpt p95=118389 µs, cost=0.0234
+2026-11-19T05:27:18.093+0000	591747	[S2] kills: 100 / 300
+2026-11-19T05:27:44.637+0000	618291	[S2] kills: 110 / 300
+2026-11-19T05:28:15.689+0000	649343	[S2] Download d1795066032890: SHA-256 MATCH, interruptions=21, ckpt p95=123162 µs, cost=0.0259
+2026-11-19T05:28:17.195+0000	650849	[S2] kills: 120 / 300
+2026-11-19T05:28:41.736+0000	675390	[S2] kills: 130 / 300
+2026-11-19T05:29:02.771+0000	696425	[S2] kills: 140 / 300
+2026-11-19T05:29:35.328+0000	728982	[S2] Download d1795066095652: SHA-256 MATCH, interruptions=30, ckpt p95=141134 µs, cost=0.0212
+2026-11-19T05:29:37.333+0000	730987	[S2] kills: 150 / 300
+2026-11-19T05:30:06.398+0000	760052	[S2] kills: 160 / 300
+2026-11-19T05:30:32.952+0000	786606	[S2] kills: 170 / 300
+2026-11-19T05:30:52.485+0000	806139	[S2] Download d1795066174988: SHA-256 MATCH, interruptions=25, ckpt p95=124398 µs, cost=0.0218
+2026-11-19T05:31:10.016+0000	823671	[S2] kills: 180 / 300
+2026-11-19T05:31:36.562+0000	850216	[S2] kills: 190 / 300
+2026-11-19T05:31:49.588+0000	863242	[S2] Download d1795066252052: SHA-256 MATCH, interruptions=17, ckpt p95=129231 µs, cost=0.0297
+2026-11-19T05:32:05.614+0000	879268	[S2] kills: 200 / 300
+2026-11-19T05:32:31.661+0000	905315	[S2] kills: 210 / 300
+2026-11-19T05:32:59.704+0000	933358	[S2] kills: 220 / 300
+2026-11-19T05:33:09.226+0000	942880	[S2] Download d1795066309427: SHA-256 MATCH, interruptions=29, ckpt p95=131194 µs, cost=0.0199
+2026-11-19T05:33:35.264+0000	968918	[S2] kills: 230 / 300
+2026-11-19T05:33:56.800+0000	990454	[S2] kills: 240 / 300
+2026-11-19T05:34:25.841+0000	1019495	[S2] Download d1795066388885: SHA-256 MATCH, interruptions=27, ckpt p95=123551 µs, cost=0.0186
+2026-11-19T05:34:30.348+0000	1024002	[S2] kills: 250 / 300
+2026-11-19T05:34:52.379+0000	1046033	[S2] kills: 260 / 300
+2026-11-19T05:35:21.431+0000	1075085	[S2] kills: 270 / 300
+2026-11-19T05:35:36.956+0000	1090610	[S2] Download d1795066465837: SHA-256 MATCH, interruptions=25, ckpt p95=122295 µs, cost=0.0233
+2026-11-19T05:36:01.995+0000	1115649	[S2] kills: 280 / 300
+2026-11-19T05:36:27.538+0000	1141192	[S2] kills: 290 / 300
+2026-11-19T05:36:48.074+0000	1161728	[S2] Download d1795066536647: SHA-256 MATCH, interruptions=22, ckpt p95=104802 µs, cost=0.0221
+2026-11-19T05:37:03.100+0000	1176754	[S2] kills: 300 / 300
+2026-11-19T05:37:03.102+0000	1176756	[S2] Saved S2_sdk_gphone_x86_64_20261119-053703.json, S2_sdk_gphone_x86_64_20261119-053703.csv
+2026-11-19T05:37:37.152+0000	1210806	[S2] Download d1795066607909: SHA-256 MATCH, interruptions=6, ckpt p95=107937 µs, cost=0.0326
+2026-11-19T05:37:37.154+0000	1210808	[S2] Saved S2_sdk_gphone_x86_64_20261119-053736.json, S2_sdk_gphone_x86_64_20261119-053736.csv
+2026-11-19T05:37:37.353+0000	1211007	run S2-5-1795065779 DONE: mode A done; last download: completed and verified
+2026-11-19T05:37:38.207+0000	1211861	run S2-6-1795066658 start {killMaxMs=4000, killMinMs=500, cycles=300, ckptIntervalMs=2000, run=S2-6-1795066658, mode=A, rate=8000000, reset=false, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:37:38.712+0000	1212366	[S2] Mode A: target 300 kills, kill window 500–4000 ms, time-or-bytes 2000 ms or 16 MiB, journal sqlite
+2026-11-19T05:37:59.744+0000	1233398	[S2] kills: 10 / 300
+2026-11-19T05:38:20.778+0000	1254432	[S2] kills: 20 / 300
+2026-11-19T05:38:28.299+0000	1261953	[S2] Download d1795066658217: SHA-256 MATCH, interruptions=20, ckpt p95=50097 µs, cost=0.0465
+2026-11-19T05:38:53.846+0000	1287500	[S2] kills: 30 / 300
+2026-11-19T05:39:18.884+0000	1312538	[S2] Download d1795066707811: SHA-256 MATCH, interruptions=19, ckpt p95=51321 µs, cost=0.0447
+2026-11-19T05:39:21.390+0000	1315044	[S2] kills: 40 / 300
+2026-11-19T05:39:41.921+0000	1335574	[S2] kills: 50 / 300
+2026-11-19T05:40:07.463+0000	1361117	[S2] Download d1795066758598: SHA-256 MATCH, interruptions=18, ckpt p95=52056 µs, cost=0.0478
+2026-11-19T05:40:15.475+0000	1369129	[S2] kills: 60 / 300
+2026-11-19T05:40:41.524+0000	1395178	[S2] kills: 70 / 300
+2026-11-19T05:40:56.546+0000	1410200	[S2] Download d1795066807252: SHA-256 MATCH, interruptions=16, ckpt p95=49078 µs, cost=0.0482
+2026-11-19T05:41:13.078+0000	1426732	[S2] kills: 80 / 300
+2026-11-19T05:41:43.135+0000	1456789	[S2] Download d1795066856166: SHA-256 MATCH, interruptions=15, ckpt p95=56401 µs, cost=0.0476
+2026-11-19T05:41:48.652+0000	1462306	[S2] kills: 90 / 300
+2026-11-19T05:42:08.186+0000	1481840	[S2] kills: 100 / 300
+2026-11-19T05:42:30.225+0000	1503879	[S2] Download d1795066903061: SHA-256 MATCH, interruptions=16, ckpt p95=48577 µs, cost=0.0465
+2026-11-19T05:42:43.256+0000	1516909	[S2] kills: 110 / 300
+2026-11-19T05:43:08.798+0000	1542452	[S2] kills: 120 / 300
+2026-11-19T05:43:19.316+0000	1552970	[S2] Download d1795066950214: SHA-256 MATCH, interruptions=17, ckpt p95=46209 µs, cost=0.0455
+2026-11-19T05:43:43.357+0000	1577011	[S2] kills: 130 / 300
+2026-11-19T05:44:06.894+0000	1600548	[S2] Download d1795066998905: SHA-256 MATCH, interruptions=15, ckpt p95=39936 µs, cost=0.0444
+2026-11-19T05:44:17.411+0000	1611065	[S2] kills: 140 / 300
+2026-11-19T05:44:41.951+0000	1635604	[S2] kills: 150 / 300
+2026-11-19T05:44:53.471+0000	1647124	[S2] Download d1795067046451: SHA-256 MATCH, interruptions=15, ckpt p95=48499 µs, cost=0.0488
+2026-11-19T05:45:14.514+0000	1668168	[S2] kills: 160 / 300
+2026-11-19T05:45:42.063+0000	1695717	[S2] Download d1795067093211: SHA-256 MATCH, interruptions=17, ckpt p95=46270 µs, cost=0.0447
+2026-11-19T05:45:46.574+0000	1700228	[S2] kills: 170 / 300
+2026-11-19T05:46:16.116+0000	1729770	[S2] kills: 180 / 300
+2026-11-19T05:46:30.638+0000	1744292	[S2] Download d1795067141870: SHA-256 MATCH, interruptions=15, ckpt p95=48430 µs, cost=0.0435
+2026-11-19T05:46:48.665+0000	1762319	[S2] kills: 190 / 300
+2026-11-19T05:47:16.709+0000	1790362	[S2] Download d1795067190335: SHA-256 MATCH, interruptions=16, ckpt p95=43568 µs, cost=0.0441
+2026-11-19T05:47:19.213+0000	1792867	[S2] kills: 200 / 300
+2026-11-19T05:47:42.751+0000	1816405	[S2] kills: 210 / 300
+2026-11-19T05:48:04.786+0000	1838440	[S2] Download d1795067236591: SHA-256 MATCH, interruptions=16, ckpt p95=47841 µs, cost=0.0462
+2026-11-19T05:48:20.313+0000	1853967	[S2] kills: 220 / 300
+2026-11-19T05:48:44.354+0000	1878007	[S2] kills: 230 / 300
+2026-11-19T05:48:53.869+0000	1887523	[S2] Download d1795067284462: SHA-256 MATCH, interruptions=16, ckpt p95=50910 µs, cost=0.0483
+2026-11-19T05:49:12.901+0000	1906556	[S2] kills: 240 / 300
+2026-11-19T05:49:42.447+0000	1936100	[S2] Download d1795067333546: SHA-256 MATCH, interruptions=17, ckpt p95=47353 µs, cost=0.0455
+2026-11-19T05:49:49.460+0000	1943114	[S2] kills: 250 / 300
+2026-11-19T05:50:11.998+0000	1965652	[S2] kills: 260 / 300
+2026-11-19T05:50:32.031+0000	1985685	[S2] Download d1795067381975: SHA-256 MATCH, interruptions=17, ckpt p95=45085 µs, cost=0.0478
+2026-11-19T05:50:46.053+0000	1999707	[S2] kills: 270 / 300
+2026-11-19T05:51:17.610+0000	2031264	[S2] Download d1795067431873: SHA-256 MATCH, interruptions=13, ckpt p95=46650 µs, cost=0.0471
+2026-11-19T05:51:20.619+0000	2034273	[S2] kills: 280 / 300
+2026-11-19T05:51:42.652+0000	2056306	[S2] kills: 290 / 300
+2026-11-19T05:52:05.192+0000	2078846	[S2] Download d1795067477511: SHA-256 MATCH, interruptions=18, ckpt p95=49993 µs, cost=0.0506
+2026-11-19T05:52:13.212+0000	2086866	[S2] kills: 300 / 300
+2026-11-19T05:52:13.214+0000	2086868	[S2] Saved S2_sdk_gphone_x86_64_20261119-055212.json, S2_sdk_gphone_x86_64_20261119-055212.csv
+2026-11-19T05:52:46.754+0000	2120408	[S2] Download d1795067524825: SHA-256 MATCH, interruptions=4, ckpt p95=47316 µs, cost=0.0532
+2026-11-19T05:52:46.757+0000	2120411	[S2] Saved S2_sdk_gphone_x86_64_20261119-055246.json, S2_sdk_gphone_x86_64_20261119-055246.csv
+2026-11-19T05:52:46.796+0000	2120450	run S2-6-1795066658 DONE: mode A done; last download: completed and verified
+2026-11-19T05:52:49.112+0000	2122766	run S2-7-1795067569 start {action=start, ckptIntervalMs=2000, run=S2-7-1795067569, mode=B, rate=2000000, reset=true, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:52:49.619+0000	2123272	[S2] power-cut download d1795067569118 started
+2026-11-19T05:53:57.197+0000	41766	run S2-8-1795067634 start {action=auto, ckptIntervalMs=2000, run=S2-8-1795067634, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:53:59.035+0000	43605	[S2] Resumed after cut #1: boot→resume 42543 ms, committed 175980544
+2026-11-19T05:55:10.416+0000	36947	run S2-9-1795067709 start {action=auto, ckptIntervalMs=2000, run=S2-9-1795067709, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:55:13.268+0000	39799	[S2] Resumed after cut #2: boot→resume 39458 ms, committed 429703168
+2026-11-19T05:56:03.946+0000	35468	run S2-10-1795067762 start {action=auto, ckptIntervalMs=2000, run=S2-10-1795067762, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:56:05.810+0000	37331	[S2] Resumed after cut #3: boot→resume 36599 ms, committed 525221888
+2026-11-19T05:56:49.280+0000	34817	run S2-11-1795067807 start {action=auto, ckptIntervalMs=2000, run=S2-11-1795067807, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:56:51.461+0000	36998	[S2] Resumed after cut #4: boot→resume 36555 ms, committed 571342848
+2026-11-19T05:57:46.899+0000	35440	run S2-12-1795067865 start {action=auto, ckptIntervalMs=2000, run=S2-12-1795067865, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:57:49.836+0000	38377	[S2] Resumed after cut #5: boot→resume 37657 ms, committed 696680448
+2026-11-19T05:59:00.819+0000	35377	run S2-13-1795067940 start {action=auto, ckptIntervalMs=2000, run=S2-13-1795067940, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T05:59:03.202+0000	37760	[S2] Resumed after cut #6: boot→resume 36482 ms, committed 965787648
+                                                                                                                                                                                                                         2026-11-19T06:00:13.118+0000	37670	run S2-14-1795068011 start {action=auto, ckptIntervalMs=2000, run=S2-14-1795068011, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:00:14.966+0000	39520	[S2] no pending power-cut download; started d1795068013183
+2026-11-19T06:01:29.148+0000	34666	run S2-15-1795068087 start {action=auto, ckptIntervalMs=2000, run=S2-15-1795068087, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:01:31.664+0000	37187	[S2] Resumed after cut #1: boot→resume 35851 ms, committed 287391744
+2026-11-19T06:02:34.468+0000	34990	run S2-16-1795068153 start {action=auto, ckptIntervalMs=2000, run=S2-16-1795068153, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:02:37.033+0000	37554	[S2] Resumed after cut #2: boot→resume 36210 ms, committed 494256128
+2026-11-19T06:03:23.647+0000	37160	run S2-17-1795068200 start {action=auto, ckptIntervalMs=2000, run=S2-17-1795068200, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:03:25.270+0000	38783	[S2] Resumed after cut #3: boot→resume 38167 ms, committed 554549248
+2026-11-19T06:04:22.006+0000	35512	run S2-18-1795068260 start {action=auto, ckptIntervalMs=2000, run=S2-18-1795068260, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:04:25.031+0000	38539	[S2] Resumed after cut #4: boot→resume 37652 ms, committed 697663488
+2026-11-19T06:05:26.587+0000	35089	run S2-19-1795068324 start {action=auto, ckptIntervalMs=2000, run=S2-19-1795068324, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:05:28.755+0000	37257	[S2] Resumed after cut #5: boot→resume 36557 ms, committed 888553472
+2026-11-19T06:06:18.085+0000	34603	run S2-20-1795068376 start {action=auto, ckptIntervalMs=2000, run=S2-20-1795068376, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:06:20.449+0000	36968	[S2] Resumed after cut #6: boot→resume 35831 ms, committed 982745088
+2026-11-19T06:06:45.120+0000	61639	[S2] Download d1795068013183: SHA-256 MATCH, interruptions=6, ckpt p95=129844 µs, cost=0.0263
+2026-11-19T06:06:45.123+0000	61641	[S2] next power-cut download d1795068404728 started
+2026-11-19T06:07:31.542+0000	36069	run S2-21-1795068449 start {action=auto, ckptIntervalMs=2000, run=S2-21-1795068449, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:07:33.862+0000	38388	[S2] Resumed after cut #1: boot→resume 37330 ms, committed 63930368
+2026-11-19T06:08:37.829+0000	35333	run S2-22-1795068516 start {action=auto, ckptIntervalMs=2000, run=S2-22-1795068516, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:08:40.507+0000	38012	[S2] Resumed after cut #2: boot→resume 37127 ms, committed 270008320
+2026-11-19T06:09:51.395+0000	34919	run S2-23-1795068590 start {action=auto, ckptIntervalMs=2000, run=S2-23-1795068590, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:09:53.727+0000	37257	[S2] Resumed after cut #3: boot→resume 36409 ms, committed 538951680
+2026-11-19T06:10:47.937+0000	35430	run S2-24-1795068647 start {action=auto, ckptIntervalMs=2000, run=S2-24-1795068647, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:10:50.217+0000	37709	[S2] Resumed after cut #4: boot→resume 36210 ms, committed 665468928
+2026-11-19T06:11:54.014+0000	35521	run S2-25-1795068712 start {action=auto, ckptIntervalMs=2000, run=S2-25-1795068712, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:11:57.183+0000	38691	[S2] Resumed after cut #5: boot→resume 37522 ms, committed 871661568
+2026-11-19T06:12:53.640+0000	34142	run S2-26-1795068772 start {action=auto, ckptIntervalMs=2000, run=S2-26-1795068772, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:12:55.861+0000	36366	[S2] Resumed after cut #6: boot→resume 35661 ms, committed 1029259264
+2026-11-19T06:13:17.083+0000	57584	[S2] Download d1795068404728: SHA-256 MATCH, interruptions=6, ckpt p95=114114 µs, cost=0.0208
+2026-11-19T06:13:17.085+0000	57587	[S2] next power-cut download d1795068796927 started
+2026-11-19T06:14:04.773+0000	34303	run S2-27-1795068843 start {action=auto, ckptIntervalMs=2000, run=S2-27-1795068843, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:14:07.187+0000	36716	[S2] Resumed after cut #1: boot→resume 35850 ms, committed 79872000
+2026-11-19T06:15:20.374+0000	34873	run S2-28-1795068918 start {action=auto, ckptIntervalMs=2000, run=S2-28-1795068918, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:15:22.799+0000	37298	[S2] Resumed after cut #2: boot→resume 36641 ms, committed 366772224
+2026-11-19T06:16:38.623+0000	36145	run S2-29-1795068997 start {action=auto, ckptIntervalMs=2000, run=S2-29-1795068997, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:16:41.159+0000	38683	[S2] Resumed after cut #3: boot→resume 37675 ms, committed 668581888
+2026-11-19T06:17:43.761+0000	33271	run S2-30-1795069062 start {action=auto, ckptIntervalMs=2000, run=S2-30-1795069062, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:17:46.693+0000	36233	[S2] Resumed after cut #4: boot→resume 35106 ms, committed 875364352
+2026-11-19T06:18:53.097+0000	34602	run S2-31-1795069132 start {action=auto, ckptIntervalMs=2000, run=S2-31-1795069132, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:18:55.271+0000	36776	[S2] Resumed after cut #5: boot→resume 36586 ms, committed 1073741824
+                                                                                                                                                                                                                         2026-11-19T06:19:56.358+0000	34883	run S2-32-1795069195 start {action=auto, ckptIntervalMs=2000, run=S2-32-1795069195, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:19:58.894+0000	37419	[S2] no pending power-cut download; started d1795069196388
+2026-11-19T06:21:09.235+0000	34746	run S2-33-1795069267 start {action=auto, ckptIntervalMs=2000, run=S2-33-1795069267, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:21:11.350+0000	36860	[S2] Resumed after cut #1: boot→resume 35986 ms, committed 270729216
+2026-11-19T06:22:17.689+0000	34192	run S2-34-1795069336 start {action=auto, ckptIntervalMs=2000, run=S2-34-1795069336, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:22:19.736+0000	36236	[S2] Resumed after cut #2: boot→resume 34983 ms, committed 508264448
+2026-11-19T06:23:01.085+0000	35607	run S2-35-1795069379 start {action=auto, ckptIntervalMs=2000, run=S2-35-1795069379, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:23:03.192+0000	37716	[S2] Resumed after cut #3: boot→resume 36993 ms, committed 538017792
+2026-11-19T06:24:14.663+0000	34177	run S2-36-1795069453 start {action=auto, ckptIntervalMs=2000, run=S2-36-1795069453, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:24:17.565+0000	37080	[S2] Resumed after cut #4: boot→resume 36231 ms, committed 806633472
+2026-11-19T06:25:07.470+0000	34994	run S2-37-1795069506 start {action=auto, ckptIntervalMs=2000, run=S2-37-1795069506, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:25:09.601+0000	37146	[S2] Resumed after cut #5: boot→resume 35823 ms, committed 901529600
+2026-11-19T06:26:00.757+0000	35337	run S2-38-1795069559 start {action=auto, ckptIntervalMs=2000, run=S2-38-1795069559, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:26:03.235+0000	37813	[S2] Resumed after cut #6: boot→resume 36672 ms, committed 1012400128
+2026-11-19T06:26:24.000+0000	58578	[S2] Download d1795069196388: SHA-256 MATCH, interruptions=6, ckpt p95=133301 µs, cost=0.0215
+2026-11-19T06:26:24.507+0000	59085	[S2] next power-cut download d1795069583969 started
+2026-11-19T06:27:17.725+0000	35217	run S2-39-1795069636 start {action=auto, ckptIntervalMs=2000, run=S2-39-1795069636, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:27:20.279+0000	37774	[S2] Resumed after cut #1: boot→resume 36664 ms, committed 111935488
+2026-11-19T06:28:12.670+0000	35183	run S2-40-1795069690 start {action=auto, ckptIntervalMs=2000, run=S2-40-1795069690, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:28:15.974+0000	38487	[S2] Resumed after cut #2: boot→resume 37275 ms, committed 222347264
+2026-11-19T06:29:08.756+0000	35255	run S2-41-1795069747 start {action=auto, ckptIntervalMs=2000, run=S2-41-1795069747, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:29:10.413+0000	36916	[S2] Resumed after cut #3: boot→resume 36129 ms, committed 349044736
+2026-11-19T06:30:24.018+0000	37513	run S2-42-1795069822 start {action=auto, ckptIntervalMs=2000, run=S2-42-1795069822, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:30:25.711+0000	39206	[S2] Resumed after cut #4: boot→resume 38603 ms, committed 619069440
+2026-11-19T06:31:36.019+0000	35555	run S2-43-1795069894 start {action=auto, ckptIntervalMs=2000, run=S2-43-1795069894, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:31:37.952+0000	37493	[S2] Resumed after cut #5: boot→resume 36777 ms, committed 872972288
+2026-11-19T06:32:21.306+0000	34842	run S2-44-1795069940 start {action=auto, ckptIntervalMs=2000, run=S2-44-1795069940, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:32:23.365+0000	36900	[S2] Resumed after cut #6: boot→resume 36300 ms, committed 919568384
+2026-11-19T06:33:08.078+0000	35599	run S2-45-1795069985 start {action=auto, ckptIntervalMs=2000, run=S2-45-1795069985, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:33:10.450+0000	37968	[S2] Resumed after cut #7: boot→resume 37062 ms, committed 966213632
+2026-11-19T06:33:33.718+0000	61236	[S2] Download d1795069583969: SHA-256 MATCH, interruptions=7, ckpt p95=153646 µs, cost=0.0243
+2026-11-19T06:33:33.720+0000	61238	[S2] next power-cut download d1795070013471 started
+2026-11-19T06:34:20.885+0000	34393	run S2-46-1795070059 start {action=auto, ckptIntervalMs=2000, run=S2-46-1795070059, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:34:23.481+0000	36985	[S2] Resumed after cut #1: boot→resume 36565 ms, committed 80003072
+2026-11-19T06:35:14.200+0000	35696	run S2-47-1795070111 start {action=auto, ckptIntervalMs=2000, run=S2-47-1795070111, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:35:16.393+0000	37889	[S2] Resumed after cut #2: boot→resume 36577 ms, committed 173424640
+2026-11-19T06:36:28.405+0000	36939	run S2-48-1795070186 start {action=auto, ckptIntervalMs=2000, run=S2-48-1795070186, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:36:31.075+0000	39608	[S2] Resumed after cut #3: boot→resume 37973 ms, committed 444121088
+2026-11-19T06:37:18.594+0000	35146	run S2-49-1795070237 start {action=auto, ckptIntervalMs=2000, run=S2-49-1795070237, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:37:21.465+0000	38017	[S2] Resumed after cut #4: boot→resume 36752 ms, committed 522600448
+2026-11-19T06:38:16.808+0000	34369	run S2-50-1795070295 start {action=auto, ckptIntervalMs=2000, run=S2-50-1795070295, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:38:18.530+0000	36094	[S2] Resumed after cut #5: boot→resume 35795 ms, committed 664551424
+2026-11-19T06:39:14.203+0000	34805	run S2-51-1795070352 start {action=auto, ckptIntervalMs=2000, run=S2-51-1795070352, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:39:16.491+0000	37094	[S2] Resumed after cut #6: boot→resume 36324 ms, committed 806797312
+2026-11-19T06:40:27.136+0000	33708	run S2-52-1795070425 start {action=auto, ckptIntervalMs=2000, run=S2-52-1795070425, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:40:29.570+0000	36141	[S2] Resumed after cut #7: boot→resume 35316 ms, committed 1073741824
+                                                                                                                                                                                                                         2026-11-19T06:41:29.992+0000	35610	run S2-53-1795070488 start {action=auto, ckptIntervalMs=2000, run=S2-53-1795070488, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:41:32.035+0000	37657	[S2] no pending power-cut download; started d1795070490157
+2026-11-19T06:42:23.730+0000	34248	run S2-54-1795070542 start {action=auto, ckptIntervalMs=2000, run=S2-54-1795070542, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:42:26.302+0000	36821	[S2] Resumed after cut #1: boot→resume 35847 ms, committed 111099904
+2026-11-19T06:43:42.011+0000	34614	run S2-55-1795070620 start {action=auto, ckptIntervalMs=2000, run=S2-55-1795070620, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:43:44.455+0000	37058	[S2] Resumed after cut #2: boot→resume 36631 ms, committed 429064192
+2026-11-19T06:44:28.155+0000	35680	run S2-56-1795070666 start {action=auto, ckptIntervalMs=2000, run=S2-56-1795070666, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:44:31.225+0000	38750	[S2] Resumed after cut #3: boot→resume 37374 ms, committed 457326592
+2026-11-19T06:45:29.939+0000	34498	run S2-57-1795070728 start {action=auto, ckptIntervalMs=2000, run=S2-57-1795070728, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+2026-11-19T06:45:32.621+0000	37179	[S2] Resumed after cut #4: boot→resume 36224 ms, committed 632389632
+2026-11-19T06:45:32.920+0000	37479	run S2-58-1795070732 refused: busy with S2/S2-57-1795070728
+2026-11-19T06:45:38.874+0000	43431	run S8-59-1795070739 refused: busy with S2/S2-57-1795070728
+2026-11-19T06:46:35.802+0000	100360	[S2] Download d1795070490157: SHA-256 MATCH, interruptions=4, ckpt p95=134545 µs, cost=0.0271
+2026-11-19T06:46:36.344+0000	100902	[S2] next power-cut download d1795070795772 started
+2026-11-19T06:48:56.473+0000	241031	[S2] Download d1795070795772: SHA-256 MATCH, interruptions=0, ckpt p95=25162 µs, cost=0.0081
+2026-11-19T06:48:56.475+0000	241032	[S2] next power-cut download d1795070936306 started
+2026-11-19T06:49:02.972+0000	247529	run S8-60-1795070943 refused: busy with S2/S2-57-1795070728
+2026-11-19T06:49:06.626+0000	251184	run S8-61-1795070947 refused: busy with S2/S2-57-1795070728
+2026-11-19T06:52:20.701+0000	445258	run S8-62-1795071140 start {action=record, run=S8-62-1795071140, spike=S8}
+2026-11-19T06:52:21.188+0000	445750	[S8] Trial recorded: {method=, device=Google sdk_gphone_x86_64 (SDK 30, sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys), alarmFiredWhileAway=false, jobRanWhileAway=false, lastHeartbeat=null, heartbeats=0, lastExitReason=USER_REQUESTED, lastExitDescription=stop com.powerfast.downloader.spikes due to from pid 4813, rebuildMs=null, rebuildWithin1s=false}
+2026-11-19T06:52:21.250+0000	445809	run S8-62-1795071140 DONE: S8 trial recorded
+2026-11-19T06:52:24.013+0000	448571	run S8-63-1795071144 start {action=arm, method=am-kill, run=S8-63-1795071144, spike=S8}
+2026-11-19T06:52:24.438+0000	448995	run S8-63-1795071144 DONE: armed am-kill
+2026-11-19T06:55:39.768+0000	644325	run S8-64-1795071340 start {action=record, run=S8-64-1795071340, spike=S8}
+2026-11-19T06:55:40.321+0000	644879	[S8] Trial recorded: {method=am-kill, device=Google sdk_gphone_x86_64 (SDK 30, sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys), alarmFiredWhileAway=true, jobRanWhileAway=true, lastHeartbeat=2026-11-19T06:55:39.075+0000, heartbeats=40, lastExitReason=USER_REQUESTED, lastExitDescription=stop com.powerfast.downloader.spikes due to from pid 4813, rebuildMs=15, rebuildWithin1s=true}
+2026-11-19T06:55:40.327+0000	644885	run S8-64-1795071340 DONE: S8 trial recorded
+2026-11-19T06:55:44.922+0000	649480	run S7-65-1795071345 start {action=start, finish=true, clearLogs=s7, run=S7-65-1795071345, url=http://10.0.2.2:18090/blob/1073741824?rate=1000000, spike=S7}
+2026-11-19T06:55:45.333+0000	649891	run S7-65-1795071345 DONE: FGS start requested
+2026-11-19T07:00:54.802+0000	959359	run S7-66-1795071655 start {action=stop, run=S7-66-1795071655, spike=S7}
+2026-11-19T07:00:55.317+0000	959875	run S7-66-1795071655 DONE: FGS stop requested
+2026-11-19T07:00:57.307+0000	961865	run S7-67-1795071657 start {action=summarize, run=S7-67-1795071657, spike=S7}
+2026-11-19T07:00:57.745+0000	962302	[S7] Saved S7_sdk_gphone_x86_64_20261119-070057.json, S7_sdk_gphone_x86_64_20261119-070057.csv
+2026-11-19T07:00:57.752+0000	962309	run S7-67-1795071657 DONE: S7 summarized
+2026-11-19T07:02:16.249+0000	38830	run S16-68-1795071735 start {segMiB=8, n=4, run=S16-68-1795071735, urls=https://fsn1-speed.hetzner.com/1GB.bin,https://proof.ovh.net/files/1Gb.dat,https://speed.cloudflare.com/__down?bytes=1073741824, spike=S16}
+2026-11-19T07:02:18.915+0000	41493	[S16] url#1 fsn1-speed.hetzner.com attempt 1: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+2026-11-19T07:02:20.952+0000	43530	[S16] url#1 fsn1-speed.hetzner.com attempt 2: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+2026-11-19T07:02:24.962+0000	47540	[S16] url#1 fsn1-speed.hetzner.com attempt 3: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+2026-11-19T07:02:24.968+0000	47545	[S16] url#1 failed 3 times; trying the next
+2026-11-19T07:02:25.976+0000	48556	[S16] url#2 proof.ovh.net attempt 1: protocol=http/1.1 code=206 Server=nginx Content-Length=1
+2026-11-19T07:02:32.012+0000	54589	[S16] SHARED_MULTIPLEXED: 8 TCP connects for 4 segments, h2, 4.0 MB/s
+2026-11-19T07:02:32.516+0000	55094	[S16] HTTP11_SHARED_POOL: 8 TCP connects for 4 segments, http/1.1, 0.0 MB/s
+2026-11-19T07:02:33.019+0000	55596	[S16] POOL_PER_SEGMENT: 8 TCP connects for 4 segments, h2, 0.0 MB/s
+2026-11-19T07:02:33.521+0000	56099	[S16] SOCKS5 loopback: {part=2, test=socks5-auth-loopback, status=COMPLETE, sha256Match=true, proxyAccepted=5, proxyAuthOk=5, proxyUpstream=5, originConnections=5, proxyIpRequests=0, allViaProxy=true}
+2026-11-19T07:02:33.524+0000	56102	[S16] Wrong password refused=true, direct connections=0
+2026-11-19T07:02:34.468+0000	57046	[S16] Internet URL via in-app SOCKS5: HTTP 429
+2026-11-19T07:02:34.470+0000	57048	[S16] Saved S16_sdk_gphone_x86_64_20261119-070234.json, S16_sdk_gphone_x86_64_20261119-070234.csv
+2026-11-19T07:02:34.477+0000	57055	run S16-68-1795071735 DONE: S16 done
+2026-11-19T07:02:40.055+0000	62632	run S15-69-1795071760 start {action=install, apk=s15/update.apk, run=S15-69-1795071760, flow=emulator: not shown, spike=S15}
+2026-11-19T07:02:40.692+0000	63270	[S15] Committed; watch for the system prompt (one tap) or a silent update.
+2026-11-19T07:02:40.765+0000	63358	run S15-69-1795071760 DONE: committed 10280678 bytes
+2026-11-19T07:02:53.667+0000	76245	run S15-70-1795071774 start {action=summarize, run=S15-70-1795071774, spike=S15}
+2026-11-19T07:02:54.258+0000	76836	[S15] Saved S15_sdk_gphone_x86_64_20261119-070253.json, S15_sdk_gphone_x86_64_20261119-070253.csv
+2026-11-19T07:02:54.323+0000	76901	run S15-70-1795071774 DONE: S15 summarized, versionCode=2

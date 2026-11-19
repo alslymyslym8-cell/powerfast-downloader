@@ -1,0 +1,12 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+2026-11-19T07:13:29.196+0000	684944	schedule UIDT job persisted=true target=2000000000 -> SUCCESS
+2026-11-19T07:13:29.201+0000	684949	onStartJob network=101 interactive=true idle=false
+2026-11-19T07:13:29.741+0000	685490	attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0
+2026-11-19T07:15:28.817+0000	804565	onStopJob reason=7 (CONSTRAINT_CONNECTIVITY) total=654563151
+2026-11-19T07:16:52.577+0000	888325	onStartJob network=102 interactive=false idle=true
+2026-11-19T07:16:52.605+0000	888354	attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=206 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=417982673 from=655759151
+2026-11-19T07:17:44.851+0000	940599	attempt 2 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0
+2026-11-19T07:19:01.498+0000	47885	onStartJob network=101 interactive=true idle=false
+2026-11-19T07:19:03.302+0000	49694	attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=206 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=880803840 from=192937984
+2026-11-19T07:21:32.137+0000	198525	TARGET REACHED total=2000004416 interactive=false
+2026-11-19T07:21:58.757+0000	225147	job cancelled by automation

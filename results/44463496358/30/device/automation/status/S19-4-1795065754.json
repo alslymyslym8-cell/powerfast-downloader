@@ -1,0 +1,9 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "S19-4-1795065754",
+  "state": "ERROR",
+  "message": "IOException: close failed: EIO (I/O error)",
+  "time": "2026-11-19T05:22:57.666+0000",
+  "elapsedRealtimeMs": 331320,
+  "pid": 3074
+}

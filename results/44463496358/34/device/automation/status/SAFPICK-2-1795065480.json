@@ -1,0 +1,9 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "SAFPICK-2-1795065480",
+  "state": "ERROR",
+  "message": "picker returned resultCode=0 without a folder",
+  "time": "2026-11-19T05:19:32.877+0000",
+  "elapsedRealtimeMs": 194945,
+  "pid": 3492
+}

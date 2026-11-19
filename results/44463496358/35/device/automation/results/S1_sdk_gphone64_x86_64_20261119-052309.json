@@ -1,0 +1,111 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "spike": "S1",
+  "writtenAt": "2026-11-19T05:23:09.953+0000",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "Google",
+    "skin": "Pixel",
+    "brand": "google",
+    "model": "sdk_gphone64_x86_64",
+    "device": "emu64xa",
+    "sdkInt": 35,
+    "release": "15",
+    "securityPatch": "2024-09-05",
+    "buildDisplay": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+    "supportedAbis": "x86_64,arm64-v8a",
+    "elapsedSinceBootMs": 349705
+  },
+  "summary": {
+    "sizeMiB": "2048",
+    "medium": "internal (emulator virtual disk)",
+    "chunkBytes": "65536",
+    "saf": "SAF: not chosen",
+    "note": "The criterion compares the same medium: use the run whose SAF folder is on internal storage for the verdict; SD/OTG runs are recorded for the behaviour matrix."
+  },
+  "rows": [
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "16.567",
+      "MBps": "129.6"
+    },
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "23.264",
+      "MBps": "92.3"
+    },
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "19.981",
+      "MBps": "107.5"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "18.965",
+      "MBps": "113.2"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "19.258",
+      "MBps": "111.5"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "15.645",
+      "MBps": "137.3"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "14.029",
+      "MBps": "153.1"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "19.110",
+      "MBps": "112.4"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "14.443",
+      "MBps": "148.7"
+    }
+  ],
+  "eventLogs": {}
+}

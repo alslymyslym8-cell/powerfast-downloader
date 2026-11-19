@@ -1,0 +1,2 @@
+evidence_class,cycle,timeoutLimitPresent,onTimeoutAfterS,heartbeats,onTimeoutTotal
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",1,False,,5,0

@@ -1,0 +1,4 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+2026-11-19T07:29:31.465+0000	90669	session 276337347 created; installed versionCode=1; canRequestPackageInstalls=true; advancedFlow=emulator: not shown
+2026-11-19T07:29:31.578+0000	90783	session 276337347 committed
+2026-11-19T07:29:31.613+0000	90817	status PENDING_USER_ACTION message=null

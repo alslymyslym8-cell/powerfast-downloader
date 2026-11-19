@@ -1,0 +1,236 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "spike": "S7",
+  "writtenAt": "2026-11-19T07:00:57.315+0000",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "Google",
+    "skin": "Pixel",
+    "brand": "google",
+    "model": "sdk_gphone_x86_64",
+    "device": "generic_x86_64_arm64",
+    "sdkInt": 30,
+    "release": "11",
+    "securityPatch": "2021-08-05",
+    "buildDisplay": "sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys",
+    "fingerprint": "google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys",
+    "supportedAbis": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+    "elapsedSinceBootMs": 961873
+  },
+  "summary": {
+    "fgsStarts": "1",
+    "testUrls": "http://10.0.2.2:18090/blob/1073741824?rate=1000000",
+    "transferAttemptsFailed": "0",
+    "urlSwitches": "0",
+    "timeoutsSeen": "0",
+    "crashesOrAnrsInExitInfo": "0",
+    "fgsStartFailures": "0",
+    "heartbeatsInDoze": "5",
+    "heartbeatsInDozeWithBytes": "5",
+    "q1_networkUpUnderFgsInDoze": "yes (5 of 5 Doze minutes moved bytes)",
+    "q2_window": "Derive from the start/onTimeout timestamps in rows: if the limit counts total FGS time over a rolling 24 h it is sliding; if it resets at fixed times it is fixed.",
+    "verdictSoFar": "0/20 timeouts, 0 crash/ANR",
+    "criterion": "No crash at timeout in 20 attempts; documented answers to both questions: does the network stay up under FGS in Doze, and is the 6-hour window sliding or fixed?"
+  },
+  "rows": [
+    {
+      "time": "2026-11-19T06:55:44.927+0000",
+      "elapsedMs": "649484",
+      "event": "start requested from UI"
+    },
+    {
+      "time": "2026-11-19T06:55:44.945+0000",
+      "elapsedMs": "649503",
+      "event": "startForeground ok"
+    },
+    {
+      "time": "2026-11-19T06:55:45.496+0000",
+      "elapsedMs": "650053",
+      "event": "attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0"
+    },
+    {
+      "time": "2026-11-19T06:56:44.973+0000",
+      "elapsedMs": "709531",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1"
+    },
+    {
+      "time": "2026-11-19T06:57:44.975+0000",
+      "elapsedMs": "769532",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=2"
+    },
+    {
+      "time": "2026-11-19T06:58:44.976+0000",
+      "elapsedMs": "829534",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=3"
+    },
+    {
+      "time": "2026-11-19T06:59:44.978+0000",
+      "elapsedMs": "889535",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=4"
+    },
+    {
+      "time": "2026-11-19T07:00:44.980+0000",
+      "elapsedMs": "949537",
+      "event": "heartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=5"
+    },
+    {
+      "time": "2026-11-19T07:00:54.868+0000",
+      "elapsedMs": "959426",
+      "event": "stop requested from UI"
+    },
+    {
+      "time": "2026-11-19T07:00:54.900+0000",
+      "elapsedMs": "959458",
+      "event": "onDestroy total=301989888"
+    },
+    {
+      "timestamp": "1795070957370",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "USER_REQUESTED",
+      "status": "0",
+      "importance": "125",
+      "description": "stop com.powerfast.downloader.spikes due to from pid 4813",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795070957368",
+      "process": "com.powerfast.downloader.spikes",
+      "reason": "USER_REQUESTED",
+      "status": "0",
+      "importance": "400",
+      "description": "stop com.powerfast.downloader.spikes due to from pid 4813",
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067274368",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067271568",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067268934",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067267590",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067264694",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067262412",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067260251",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067258301",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067257172",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067254126",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067251288",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067247821",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067245279",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    },
+    {
+      "timestamp": "1795067244604",
+      "process": "com.powerfast.downloader.spikes:s2worker",
+      "reason": "SIGNALED",
+      "status": "9",
+      "importance": "125",
+      "description": null,
+      "event": "exit-info"
+    }
+  ],
+  "eventLogs": {
+    "s7": "2026-11-19T06:55:44.927+0000\t649484\tstart requested from UI\n2026-11-19T06:55:44.945+0000\t649503\tstartForeground ok\n2026-11-19T06:55:45.496+0000\t650053\tattempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0\n2026-11-19T06:56:44.973+0000\t709531\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=1\n2026-11-19T06:57:44.975+0000\t769532\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=2\n2026-11-19T06:58:44.976+0000\t829534\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=3\n2026-11-19T06:59:44.978+0000\t889535\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=4\n2026-11-19T07:00:44.980+0000\t949537\theartbeat bytesLastMin=58720256 idle=true interactive=false network=true runMin=5\n2026-11-19T07:00:54.868+0000\t959426\tstop requested from UI\n2026-11-19T07:00:54.900+0000\t959458\tonDestroy total=301989888\n",
+    "boot": "2026-11-19T05:20:42.659+0000\t196313\tBOOT_COMPLETED received\n2026-11-19T05:54:10.414+0000\t54983\tBOOT_COMPLETED received\n2026-11-19T05:55:23.566+0000\t50098\tBOOT_COMPLETED received\n2026-11-19T05:57:01.954+0000\t47491\tBOOT_COMPLETED received\n2026-11-19T05:58:01.331+0000\t49872\tBOOT_COMPLETED received\n2026-11-19T05:59:15.621+0000\t50178\tBOOT_COMPLETED received\n2026-11-19T06:00:25.774+0000\t50326\tBOOT_COMPLETED received\n2026-11-19T06:01:41.893+0000\t47412\tBOOT_COMPLETED received\n2026-11-19T06:03:36.329+0000\t49841\tBOOT_COMPLETED received\n2026-11-19T06:04:34.996+0000\t48503\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:06:31.564+0000\t48083\tBOOT_COMPLETED received\n2026-11-19T06:07:45.177+0000\t49712\tBOOT_COMPLETED received\n2026-11-19T06:08:52.195+0000\t49699\tBOOT_COMPLETED received\n2026-11-19T06:10:05.859+0000\t49383\tBOOT_COMPLETED received\n2026-11-19T06:11:01.549+0000\t49041\tBOOT_COMPLETED received\n2026-11-19T06:12:07.996+0000\t49506\tBOOT_COMPLETED received\n2026-11-19T06:13:05.267+0000\t45770\tBOOT_COMPLETED received\n2026-11-19T06:14:18.492+0000\t48021\tBOOT_COMPLETED received\n2026-11-19T06:15:34.640+0000\t49139\tBOOT_COMPLETED received\n2026-11-19T06:16:50.559+0000\t48081\tBOOT_COMPLETED received\n2026-11-19T06:17:58.535+0000\t48045\tBOOT_COMPLETED received\n2026-11-19T06:19:05.836+0000\t47341\tBOOT_COMPLETED received\n2026-11-19T06:20:09.249+0000\t47774\tBOOT_COMPLETED received\n2026-11-19T06:21:22.776+0000\t48286\tBOOT_COMPLETED received\n2026-11-19T06:23:14.643+0000\t49165\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:26:14.386+0000\t48966\tBOOT_COMPLETED received\n2026-11-19T06:27:30.665+0000\t48157\tBOOT_COMPLETED received\n2026-11-19T06:28:26.179+0000\t48693\tBOOT_COMPLETED received\n2026-11-19T06:29:21.389+0000\t47889\tBOOT_COMPLETED received\n2026-11-19T06:30:36.434+0000\t49934\tBOOT_COMPLETED received\n2026-11-19T06:33:21.364+0000\t48883\tBOOT_COMPLETED received\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00002026-11-19T06:35:27.515+0000\t49013\tBOOT_COMPLETED received\n2026-11-19T06:37:32.377+0000\t48929\tBOOT_COMPLETED received\n2026-11-19T06:38:30.591+0000\t48148\tBOOT_COMPLETED received\n2026-11-19T06:39:26.765+0000\t47368\tBOOT_COMPLETED received\n2026-11-19T06:40:41.077+0000\t47649\tBOOT_COMPLETED received\n2026-11-19T06:41:43.144+0000\t48759\tBOOT_COMPLETED received\n2026-11-19T06:42:37.003+0000\t47521\tBOOT_COMPLETED received\n2026-11-19T06:44:41.633+0000\t49157\tBOOT_COMPLETED received\n2026-11-19T06:45:44.058+0000\t48621\tBOOT_COMPLETED received\n",
+    "app": "2026-11-19T05:18:30.097+0000\t63751\tprocess start (main)\n2026-11-19T05:18:30.159+0000\t63815\tUI opened (automation)\n2026-11-19T05:53:56.954+0000\t41524\tprocess start (main)\n2026-11-19T05:53:57.130+0000\t41702\tUI opened (automation)\n2026-11-19T05:55:10.132+0000\t36663\tprocess start (main)\n2026-11-19T05:55:10.347+0000\t36882\tUI opened (automation)\n2026-11-19T05:56:03.815+0000\t35336\tprocess start (main)\n2026-11-19T05:56:03.926+0000\t35450\tUI opened (automation)\n2026-11-19T05:56:49.089+0000\t34626\tprocess start (main)\n2026-11-19T05:56:49.220+0000\t34768\tUI opened (automation)\n2026-11-19T05:57:46.788+0000\t35329\tprocess start (main)\n2026-11-19T05:57:46.859+0000\t35401\tUI opened (automation)\n2026-11-19T05:59:00.667+0000\t35229\tprocess start (main)\n2026-11-19T05:59:00.785+0000\t35347\tUI opened (automation)\n2026-11-19T06:00:12.994+0000\t37548\tprocess start (main)\n2026-11-19T06:00:13.093+0000\t37645\tUI opened (automation)\n2026-11-19T06:01:28.762+0000\t34281\tprocess start (main)\n2026-11-19T06:01:29.082+0000\t34600\tUI opened (automation)\n2026-11-19T06:02:34.192+0000\t34714\tprocess start (main)\n2026-11-19T06:02:34.346+0000\t34867\tUI opened (automation)\n2026-11-19T06:03:23.520+0000\t37033\tprocess start (main)\n2026-11-19T06:03:23.609+0000\t37127\tUI opened (automation)\n2026-11-19T06:04:21.928+0000\t35435\tprocess start (main)\n2026-11-19T06:04:21.979+0000\t35485\tUI opened (automation)\n2026-11-19T06:05:26.384+0000\t34889\tprocess start (main)\n2026-11-19T06:05:26.494+0000\t35000\tUI opened (automation)\n2026-11-19T06:06:17.887+0000\t34411\tprocess start (main)\n2026-11-19T06:06:18.045+0000\t34564\tUI opened (automation)\n2026-11-19T06:07:31.166+0000\t35695\tprocess start (main)\n2026-11-19T06:07:31.355+0000\t35882\tUI opened (automation)\n2026-11-19T06:08:37.777+0000\t35281\tprocess start (main)\n2026-11-19T06:08:37.811+0000\t35315\tUI opened (automation)\n2026-11-19T06:09:51.236+0000\t34760\tprocess start (main)\n2026-11-19T06:09:51.360+0000\t34888\tUI opened (automation)\n2026-11-19T06:10:47.698+0000\t35194\tprocess start (main)\n2026-11-19T06:10:47.780+0000\t35272\tUI opened (automation)\n2026-11-19T06:11:53.735+0000\t35243\tprocess start (main)\n2026-11-19T06:11:53.980+0000\t35491\tUI opened (automation)\n2026-11-19T06:12:53.099+0000\t33601\tprocess start (main)\n2026-11-19T06:12:53.527+0000\t34029\tUI opened (automation)\n2026-11-19T06:14:04.488+0000\t34018\tprocess start (main)\n2026-11-19T06:14:04.608+0000\t34144\tUI opened (automation)\n2026-11-19T06:15:20.170+0000\t34669\tprocess start (main)\n2026-11-19T06:15:20.329+0000\t34828\tUI opened (automation)\n2026-11-19T06:16:38.393+0000\t35915\tprocess start (main)\n2026-11-19T06:16:38.599+0000\t36121\tUI opened (automation)\n2026-11-19T06:17:43.504+0000\t33014\tprocess start (main)\n2026-11-19T06:17:43.709+0000\t33220\tUI opened (automation)\n2026-11-19T06:18:52.899+0000\t34404\tprocess start (main)\n2026-11-19T06:18:53.043+0000\t34547\tUI opened (automation)\n2026-11-19T06:19:56.207+0000\t34731\tprocess start (main)\n2026-11-19T06:19:56.306+0000\t34830\tUI opened (automation)\n2026-11-19T06:21:09.107+0000\t34617\tprocess start (main)\n2026-11-19T06:21:09.199+0000\t34710\tUI opened (automation)\n2026-11-19T06:22:17.526+0000\t34026\tprocess start (main)\n2026-11-19T06:22:17.670+0000\t34170\tUI opened (automation)\n2026-11-19T06:23:00.885+0000\t35407\tprocess start (main)\n2026-11-19T06:23:01.060+0000\t35583\tUI opened (automation)\n2026-11-19T06:24:14.554+0000\t34068\tprocess start (main)\n2026-11-19T06:24:14.629+0000\t34145\tUI opened (automation)\n2026-11-19T06:25:07.295+0000\t34819\tprocess start (main)\n2026-11-19T06:25:07.351+0000\t34875\tUI opened (automation)\n2026-11-19T06:26:00.640+0000\t35217\tprocess start (main)\n2026-11-19T06:26:00.727+0000\t35307\tUI opened (automation)\n2026-11-19T06:27:17.570+0000\t35063\tprocess start (main)\n2026-11-19T06:27:17.695+0000\t35187\tUI opened (automation)\n2026-11-19T06:28:12.455+0000\t34968\tprocess start (main)\n2026-11-19T06:28:12.581+0000\t35094\tUI opened (automation)\n2026-11-19T06:29:08.652+0000\t35152\tprocess start (main)\n2026-11-19T06:29:08.741+0000\t35241\tUI opened (automation)\n2026-11-19T06:30:23.712+0000\t37209\tprocess start (main)\n2026-11-19T06:30:23.980+0000\t37483\tUI opened (automation)\n2026-11-19T06:31:35.822+0000\t35358\tprocess start (main)\n2026-11-19T06:31:35.996+0000\t35536\tUI opened (automation)\n2026-11-19T06:32:21.167+0000\t34703\tprocess start (main)\n2026-11-19T06:32:21.238+0000\t34774\tUI opened (automation)\n2026-11-19T06:33:07.669+0000\t35192\tprocess start (main)\n2026-11-19T06:33:08.037+0000\t35555\tUI opened (automation)\n2026-11-19T06:34:20.745+0000\t34249\tprocess start (main)\n2026-11-19T06:34:20.821+0000\t34333\tUI opened (automation)\n2026-11-19T06:35:13.965+0000\t35463\tprocess start (main)\n2026-11-19T06:35:14.161+0000\t35660\tUI opened (automation)\n2026-11-19T06:36:28.230+0000\t36764\tprocess start (main)\n2026-11-19T06:36:28.372+0000\t36906\tUI opened (automation)\n2026-11-19T06:37:18.443+0000\t34996\tprocess start (main)\n2026-11-19T06:37:18.566+0000\t35118\tUI opened (automation)\n2026-11-19T06:38:16.585+0000\t34143\tprocess start (main)\n2026-11-19T06:38:16.736+0000\t34296\tUI opened (automation)\n2026-11-19T06:39:14.088+0000\t34690\tprocess start (main)\n2026-11-19T06:39:14.139+0000\t34742\tUI opened (automation)\n2026-11-19T06:40:26.809+0000\t33381\tprocess start (main)\n2026-11-19T06:40:27.102+0000\t33677\tUI opened (automation)\n2026-11-19T06:41:29.688+0000\t35306\tprocess start (main)\n2026-11-19T06:41:29.928+0000\t35550\tUI opened (automation)\n2026-11-19T06:42:23.424+0000\t33944\tprocess start (main)\n2026-11-19T06:42:23.636+0000\t34159\tUI opened (automation)\n2026-11-19T06:43:41.779+0000\t34384\tprocess start (main)\n2026-11-19T06:43:41.933+0000\t34538\tUI opened (automation)\n2026-11-19T06:44:28.062+0000\t35590\tprocess start (main)\n2026-11-19T06:44:28.115+0000\t35641\tUI opened (automation)\n2026-11-19T06:45:29.822+0000\t34381\tprocess start (main)\n2026-11-19T06:45:29.907+0000\t34465\tUI opened (automation)\n2026-11-19T06:49:02.943+0000\t247500\tUI opened (automation)\n2026-11-19T06:52:20.620+0000\t445178\tprocess start (main)\n2026-11-19T06:52:20.697+0000\t445255\tUI opened (automation)\n2026-11-19T07:00:54.801+0000\t959358\tUI opened (automation)\n"
+  }
+}

@@ -1,0 +1,4 @@
+evidence_class,time,elapsedMs,event
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",2026-11-19T07:57:28.107+0000,74847,session 112178645 created; installed versionCode=1; canRequestPackageInstalls=true; advancedFlow=emulator: not shown
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",2026-11-19T07:57:28.230+0000,74971,session 112178645 committed
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",2026-11-19T07:57:28.261+0000,75001,status PENDING_USER_ACTION message=null

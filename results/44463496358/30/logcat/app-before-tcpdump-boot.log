@@ -1,0 +1,124 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+11-19 06:45:14.104   507   556 I SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 06:45:14.104   507   556 D SystemServerInitThreadPool: Started executing Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 06:45:14.104   507   556 D SystemServerInitThreadPool: Finished executing Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 06:45:14.104   507   556 D SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.powerfast.downloader.spikes changed took to complete: 0ms
+11-19 06:45:14.620   507   507 V StorageManagerService: Package com.powerfast.downloader.spikes does not have legacy storage
+11-19 06:45:28.330   507  1516 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:45:28.441   507   534 I ActivityManager: Start proc 2327:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 06:45:29.938  2327  2327 I PFAuto  : run S2-57-1795070728 start {action=auto, ckptIntervalMs=2000, run=S2-57-1795070728, mode=B, rate=2000000, spike=S2, ckptMode=time-or-bytes, ckptEveryMiB=16, sizeMiB=1024}
+11-19 06:45:31.235   507   534 I ActivityManager: Start proc 2479:com.powerfast.downloader.spikes:s2worker/u0a167 for service {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.s2.S2WorkerService}
+11-19 06:45:31.752   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|2|null|10167: granting content://settings/system/notification_sound
+11-19 06:45:31.752   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|2|null|10167: granting content://settings/system/notification_sound
+11-19 06:45:31.774   660   660 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.powerfast.downloader.spikes|2|null|10167
+11-19 06:45:31.774   660   660 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.powerfast.downloader.spikes|2|null|10167
+11-19 06:45:32.299   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 06:45:32.356   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +3s593ms
+11-19 06:45:32.621  2327  2327 I PFAuto  : [S2] Resumed after cut #4: boot→resume 36224 ms, committed 632389632
+11-19 06:45:32.805   507   944 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:45:32.920  2327  2327 I PFAuto  : run S2-58-1795070732 refused: busy with S2/S2-57-1795070728
+11-19 06:45:35.525  2327  2939 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 06:45:38.866   507   694 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:45:38.874  2327  2327 I PFAuto  : run S8-59-1795070739 refused: busy with S2/S2-57-1795070728
+11-19 06:46:32.477  2479  2496 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.powerfast.downloader.spikes/databases/s2_journal.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+11-19 06:46:32.477  2479  2496 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.powerfast.downloader.spikes/databases/s2_journal.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+11-19 06:46:35.802  2327  2327 I PFAuto  : [S2] Download d1795070490157: SHA-256 MATCH, interruptions=4, ckpt p95=134545 µs, cost=0.0271
+11-19 06:46:35.843   507  2194 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.powerfast.downloader.spikes/.s2.S2WorkerService
+11-19 06:46:36.046   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|2|null|10167: granting content://settings/system/notification_sound
+11-19 06:46:36.047   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|2|null|10167: granting content://settings/system/notification_sound
+11-19 06:46:36.053   660   660 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.powerfast.downloader.spikes|2|null|10167
+11-19 06:46:36.053   660   660 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.powerfast.downloader.spikes|2|null|10167
+11-19 06:46:36.344  2327  2327 I PFAuto  : [S2] next power-cut download d1795070795772 started
+11-19 06:48:55.189  2479  2496 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.powerfast.downloader.spikes/databases/s2_journal.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+11-19 06:48:55.189  2479  2496 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.powerfast.downloader.spikes/databases/s2_journal.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+11-19 06:48:56.406   507   934 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.powerfast.downloader.spikes/.s2.S2WorkerService
+11-19 06:48:56.473  2327  2327 I PFAuto  : [S2] Download d1795070795772: SHA-256 MATCH, interruptions=0, ckpt p95=25162 µs, cost=0.0081
+11-19 06:48:56.475  2327  2327 I PFAuto  : [S2] next power-cut download d1795070936306 started
+11-19 06:48:56.608   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|2|null|10167: granting content://settings/system/notification_sound
+11-19 06:48:56.608   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|2|null|10167: granting content://settings/system/notification_sound
+11-19 06:48:56.613   660   660 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.powerfast.downloader.spikes|2|null|10167
+11-19 06:48:56.613   660   660 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.powerfast.downloader.spikes|2|null|10167
+11-19 06:49:02.915   507   934 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:49:02.959  2327  2327 I PFAuto  : run S8-60-1795070943 refused: busy with S2/S2-57-1795070728
+11-19 06:49:03.717   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 06:49:03.749   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +764ms
+11-19 06:49:06.623   507   934 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:49:06.626  2327  2327 I PFAuto  : run S8-61-1795070947 refused: busy with S2/S2-57-1795070728
+11-19 06:49:17.368   507  1516 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=0: from pid 4813
+11-19 06:49:17.368   507  1516 I ActivityManager: Killing 2327:com.powerfast.downloader.spikes/u0a167 (adj 700): stop com.powerfast.downloader.spikes due to from pid 4813
+11-19 06:49:17.369   507  1516 W ActivityTaskManager: Force removing ActivityRecord{cd8cd67 u0 com.powerfast.downloader.spikes/.automation.AutomationActivity t108 f}}: app died, no saved state
+11-19 06:49:17.370   507  1516 I ActivityManager: Killing 2479:com.powerfast.downloader.spikes:s2worker/u0a167 (adj 200): stop com.powerfast.downloader.spikes due to from pid 4813
+11-19 06:52:20.436   507  4430 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:52:20.529   507   534 I ActivityManager: Start proc 4895:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 06:52:20.700  4895  4895 I PFAuto  : run S8-62-1795071140 start {action=record, run=S8-62-1795071140, spike=S8}
+11-19 06:52:21.172   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 06:52:21.180   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +732ms
+11-19 06:52:21.188  4895  4895 I PFAuto  : [S8] Trial recorded: {method=, device=Google sdk_gphone_x86_64 (SDK 30, sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys), alarmFiredWhileAway=false, jobRanWhileAway=false, lastHeartbeat=null, heartbeats=0, lastExitReason=USER_REQUESTED, lastExitDescription=stop com.powerfast.downloader.spikes due to from pid 4813, rebuildMs=null, rebuildWithin1s=false}
+11-19 06:52:21.247  4895  4895 I PFAuto  : run S8-62-1795071140 DONE: S8 trial recorded
+11-19 06:52:24.009   507  2195 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:52:24.013  4895  4895 I PFAuto  : run S8-63-1795071144 start {action=arm, method=am-kill, run=S8-63-1795071144, spike=S8}
+11-19 06:52:24.235   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|8|null|10167: granting content://settings/system/notification_sound
+11-19 06:52:24.235   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|8|null|10167: granting content://settings/system/notification_sound
+11-19 06:52:24.242   660   660 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.powerfast.downloader.spikes|8|null|10167
+11-19 06:52:24.242   660   660 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.powerfast.downloader.spikes|8|null|10167
+11-19 06:52:24.438  4895  4895 I PFAuto  : run S8-63-1795071144 DONE: armed am-kill
+11-19 06:52:26.026  4895  4997 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 06:55:39.760   507   632 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:55:39.767  4895  4895 I PFAuto  : run S8-64-1795071340 start {action=record, run=S8-64-1795071340, spike=S8}
+11-19 06:55:39.875   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 06:55:40.320  4895  4895 I PFAuto  : [S8] Trial recorded: {method=am-kill, device=Google sdk_gphone_x86_64 (SDK 30, sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys), alarmFiredWhileAway=true, jobRanWhileAway=true, lastHeartbeat=2026-11-19T06:55:39.075+0000, heartbeats=40, lastExitReason=USER_REQUESTED, lastExitDescription=stop com.powerfast.downloader.spikes due to from pid 4813, rebuildMs=15, rebuildWithin1s=true}
+11-19 06:55:40.327  4895  4895 I PFAuto  : run S8-64-1795071340 DONE: S8 trial recorded
+11-19 06:55:44.920   507  2195 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 06:55:44.922  4895  4895 I PFAuto  : run S7-65-1795071345 start {action=start, finish=true, clearLogs=s7, run=S7-65-1795071345, url=http://10.0.2.2:18090/blob/1073741824?rate=1000000, spike=S7}
+11-19 06:55:44.971  4895  5135 I TetheringManager: registerTetheringEventCallback:com.powerfast.downloader.spikes
+11-19 06:55:45.148   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|7|null|10167: granting content://settings/system/notification_sound
+11-19 06:55:45.148   507   507 D NotificationService: 0|com.powerfast.downloader.spikes|7|null|10167: granting content://settings/system/notification_sound
+11-19 06:55:45.154   660   660 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.powerfast.downloader.spikes|7|null|10167
+11-19 06:55:45.154   660   660 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.powerfast.downloader.spikes|7|null|10167
+11-19 06:55:45.333  4895  4895 I PFAuto  : run S7-65-1795071345 DONE: FGS start requested
+11-19 06:55:45.872  4895  4895 E WindowManager: android.view.WindowLeaked: Activity com.powerfast.downloader.spikes.automation.AutomationActivity has leaked window DecorView@6832fa6[AutomationActivity] that was originally added here
+11-19 07:00:54.768   507  4430 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 07:00:54.801  4895  4895 I PFAuto  : run S7-66-1795071655 start {action=stop, run=S7-66-1795071655, spike=S7}
+11-19 07:00:55.164   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:00:55.164   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +391ms
+11-19 07:00:55.317  4895  4895 I PFAuto  : run S7-66-1795071655 DONE: FGS stop requested
+11-19 07:00:57.305   507  4083 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 07:00:57.307  4895  4895 I PFAuto  : run S7-67-1795071657 start {action=summarize, run=S7-67-1795071657, spike=S7}
+11-19 07:00:57.744  4895  4895 I PFAuto  : [S7] Saved S7_sdk_gphone_x86_64_20261119-070057.json, S7_sdk_gphone_x86_64_20261119-070057.csv
+11-19 07:00:57.752  4895  4895 I PFAuto  : run S7-67-1795071657 DONE: S7 summarized
+11-19 07:01:02.127   507  4430 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=0: from pid 5466
+11-19 07:01:02.127   507  4430 I ActivityManager: Killing 4895:com.powerfast.downloader.spikes/u0a167 (adj 0): stop com.powerfast.downloader.spikes due to from pid 5466
+11-19 07:01:02.127   507  4430 W ActivityTaskManager: Force removing ActivityRecord{7e0470c u0 com.powerfast.downloader.spikes/.automation.AutomationActivity t110 f}}: app died, no saved state
+11-19 07:01:02.213   507  1515 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.MainActivity} from uid 2000
+11-19 07:01:02.267   507   534 I ActivityManager: Start proc 5481:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}
+11-19 07:01:03.417   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:01:03.422   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.MainActivity: +1s203ms
+11-19 07:01:08.129  5481  5535 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 07:01:11.181   507   527 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4eded84 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x5fa58bd
+11-19 07:01:11.185   507  1515 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4eded84 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x5fa58bd
+11-19 07:01:11.186   507  2195 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4eded84 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x5fa58bd
+11-19 07:01:11.187   507  2195 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{4eded84 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x5fa58bd
+11-19 07:01:11.207   507  2194 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=0: from pid 5552
+11-19 07:01:11.208   507  2194 I ActivityManager: Killing 5481:com.powerfast.downloader.spikes/u0a167 (adj 0): stop com.powerfast.downloader.spikes due to from pid 5552
+11-19 07:01:11.208   507  2194 W ActivityTaskManager: Force removing ActivityRecord{18dcf56 u0 com.powerfast.downloader.spikes/.MainActivity t111 f}}: app died, no saved state
+11-19 07:01:11.461   507  2195 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.MainActivity} from uid 2000
+11-19 07:01:11.535   507   534 I ActivityManager: Start proc 5573:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}
+11-19 07:01:14.733   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:01:14.735   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.MainActivity: +3s266ms
+11-19 07:01:16.520   433  5569 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.MainActivity/raw_traces/1795071676519623281.perfetto_trace.pb
+11-19 07:01:17.072  5573  5641 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 07:01:22.327   507  2195 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=0: from pid 5679
+11-19 07:01:22.362   507   527 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2f5ac32 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x9d6976b
+11-19 07:01:22.364   507  2195 I ActivityManager: Killing 5573:com.powerfast.downloader.spikes/u0a167 (adj 0): stop com.powerfast.downloader.spikes due to from pid 5679
+11-19 07:01:22.364   507  2195 W ActivityTaskManager: Force removing ActivityRecord{5aadaf8 u0 com.powerfast.downloader.spikes/.MainActivity t112 f}}: app died, no saved state
+11-19 07:01:22.504   507  2195 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.MainActivity} from uid 2000
+11-19 07:01:22.616   507   534 I ActivityManager: Start proc 5698:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}
+11-19 07:01:24.998   507   532 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:01:24.998   507   532 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.MainActivity: +2s493ms
+11-19 07:01:25.044   507   528 I WindowManager: Screen frozen for +2s786ms due to Window{9b3a801 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}
+11-19 07:01:28.112  5698  5729 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 07:01:32.621   507  4083 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=0: from pid 5765
+11-19 07:01:32.644   507   527 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{9b3a801 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x8b2614e
+11-19 07:01:32.644   507  1518 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{9b3a801 u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity}, surfaceController Surface(name=com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.MainActivity)/@0x8b2614e
+11-19 07:01:32.647   507  4083 I ActivityManager: Killing 5698:com.powerfast.downloader.spikes/u0a167 (adj 0): stop com.powerfast.downloader.spikes due to from pid 5765
+11-19 07:01:32.647   507  4083 W ActivityTaskManager: Force removing ActivityRecord{ba603e6 u0 com.powerfast.downloader.spikes/.MainActivity t113 f}}: app died, no saved state

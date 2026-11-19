@@ -1,0 +1,53 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "spike": "S15",
+  "writtenAt": "2026-11-19T07:02:53.747+0000",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "Google",
+    "skin": "Pixel",
+    "brand": "google",
+    "model": "sdk_gphone_x86_64",
+    "device": "generic_x86_64_arm64",
+    "sdkInt": 30,
+    "release": "11",
+    "securityPatch": "2021-08-05",
+    "buildDisplay": "sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys",
+    "fingerprint": "google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys",
+    "supportedAbis": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+    "elapsedSinceBootMs": 76325
+  },
+  "summary": {
+    "currentVersionCode": "2",
+    "updatesCompleted": "1",
+    "userActionRequired": "1",
+    "silentSuccess": "an install with 0 PENDING_USER_ACTION lines before its MY_PACKAGE_REPLACED was silent",
+    "advancedFlow": "emulator: not shown",
+    "criterion": "At least one-tap update on every version; conditions documented."
+  },
+  "rows": [
+    {
+      "time": "2026-11-19T07:02:40.081+0000",
+      "elapsedMs": "62660",
+      "event": "session 1363462872 created; installed versionCode=1; canRequestPackageInstalls=true; advancedFlow=emulator: not shown"
+    },
+    {
+      "time": "2026-11-19T07:02:40.264+0000",
+      "elapsedMs": "62845",
+      "event": "session 1363462872 committed"
+    },
+    {
+      "time": "2026-11-19T07:02:40.584+0000",
+      "elapsedMs": "63166",
+      "event": "status PENDING_USER_ACTION message=null"
+    },
+    {
+      "time": "2026-11-19T07:02:47.205+0000",
+      "elapsedMs": "69783",
+      "event": "MY_PACKAGE_REPLACED now versionCode=2"
+    }
+  ],
+  "eventLogs": {
+    "s15": "2026-11-19T07:02:40.081+0000\t62660\tsession 1363462872 created; installed versionCode=1; canRequestPackageInstalls=true; advancedFlow=emulator: not shown\n2026-11-19T07:02:40.264+0000\t62845\tsession 1363462872 committed\n2026-11-19T07:02:40.584+0000\t63166\tstatus PENDING_USER_ACTION message=null\n2026-11-19T07:02:47.205+0000\t69783\tMY_PACKAGE_REPLACED now versionCode=2\n"
+  }
+}

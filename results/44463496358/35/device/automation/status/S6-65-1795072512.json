@@ -1,0 +1,9 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "S6-65-1795072512",
+  "state": "DONE",
+  "message": "schedule UIDT job persisted=true target=2000000000 -> SUCCESS",
+  "time": "2026-11-19T07:15:11.622+0000",
+  "elapsedRealtimeMs": 670358,
+  "pid": 3686
+}

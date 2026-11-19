@@ -1,0 +1,4 @@
+evidence_class,method,how,armState,pidBefore,pidAfterAction,pidAfterWait,waitS,recordState
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",swipe,am stack remove 107 (gesture did not remove the task),ERROR,2327,2327,2327,180,ERROR
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",force-stop,am force-stop,ERROR,2327,,,180,DONE
+"emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",am-kill,am kill (kills only if the process is in the background and killable),DONE,4895,4895,4895,180,DONE

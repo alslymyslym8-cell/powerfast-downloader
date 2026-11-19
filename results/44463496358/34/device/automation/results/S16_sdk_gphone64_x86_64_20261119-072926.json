@@ -1,0 +1,97 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "spike": "S16",
+  "writtenAt": "2026-11-19T07:29:26.370+0000",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "Google",
+    "skin": "Pixel",
+    "brand": "google",
+    "model": "sdk_gphone64_x86_64",
+    "device": "emu64xa",
+    "sdkInt": 34,
+    "release": "14",
+    "securityPatch": "2023-09-05",
+    "buildDisplay": "sdk_gphone64_x86_64-userdebug 14 UE1A.230829.050 12077443 dev-keys",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+    "supportedAbis": "x86_64,arm64-v8a",
+    "elapsedSinceBootMs": 85579
+  },
+  "summary": {
+    "criterion": "N real TCP connections proven by packet capture toward an HTTP/2 server.",
+    "note": "Connection counts are client side (OkHttp EventListener). Attach the PCAPdroid capture as the packet-level proof.",
+    "protocolOfTestUrl": "h2",
+    "h2Expected": "h2",
+    "testUrls": "https://fsn1-speed.hetzner.com/1GB.bin | https://proof.ovh.net/files/1Gb.dat | https://speed.cloudflare.com/__down?bytes=1073741824",
+    "testUrlUsed": "https://proof.ovh.net/files/1Gb.dat"
+  },
+  "rows": [
+    {
+      "part": "1",
+      "url": "https://proof.ovh.net/files/1Gb.dat",
+      "mode": "SHARED_MULTIPLEXED",
+      "segments": "4",
+      "segmentBytes": "8388608",
+      "httpCodes": "206, 429",
+      "tcpConnects": "8",
+      "distinctConnections": "1",
+      "protocols": "h2",
+      "MBps": "2.8",
+      "connectionsEqualN": "false"
+    },
+    {
+      "part": "1",
+      "url": "https://proof.ovh.net/files/1Gb.dat",
+      "mode": "HTTP11_SHARED_POOL",
+      "segments": "4",
+      "segmentBytes": "8388608",
+      "httpCodes": "429",
+      "tcpConnects": "8",
+      "distinctConnections": "4",
+      "protocols": "http/1.1",
+      "MBps": "0.0",
+      "connectionsEqualN": "false"
+    },
+    {
+      "part": "1",
+      "url": "https://proof.ovh.net/files/1Gb.dat",
+      "mode": "POOL_PER_SEGMENT",
+      "segments": "4",
+      "segmentBytes": "8388608",
+      "httpCodes": "206, 429",
+      "tcpConnects": "8",
+      "distinctConnections": "4",
+      "protocols": "h2",
+      "MBps": "2.8",
+      "connectionsEqualN": "false"
+    },
+    {
+      "part": "2",
+      "test": "socks5-auth-loopback",
+      "status": "COMPLETE",
+      "sha256Match": "true",
+      "proxyAccepted": "5",
+      "proxyAuthOk": "5",
+      "proxyUpstream": "5",
+      "originConnections": "5",
+      "proxyIpRequests": "0",
+      "allViaProxy": "true"
+    },
+    {
+      "part": "2",
+      "test": "socks5-wrong-password",
+      "refused": "true",
+      "directOriginConnections": "0",
+      "proxyAuthFail": "1"
+    },
+    {
+      "part": "2",
+      "test": "socks5-internet",
+      "url": "https://proof.ovh.net/files/1Gb.dat",
+      "httpCode": "429",
+      "proxyUpstreamForThisCall": "1",
+      "destinations": "proof.ovh.net:443, 127.0.0.1:37647"
+    }
+  ],
+  "eventLogs": {}
+}

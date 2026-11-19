@@ -1,0 +1,9 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "S7-75-1795073665",
+  "state": "DONE",
+  "message": "FGS start requested",
+  "time": "2026-11-19T07:34:26.607+0000",
+  "elapsedRealtimeMs": 859302,
+  "pid": 1551
+}

@@ -1,0 +1,11 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+2026-11-19T07:22:03.355+0000	229744	start requested from UI
+2026-11-19T07:22:03.371+0000	229758	startForeground ok
+2026-11-19T07:22:03.900+0000	230292	attempt 1 url#1 10.0.2.2: protocol=http/1.1 code=200 Server=BaseHTTP/0.6 Python/3.14.4 Content-Length=1073741824 from=0
+2026-11-19T07:23:03.383+0000	289770	heartbeat bytesLastMin=58741856 idle=true interactive=false network=true runMin=1
+2026-11-19T07:24:03.385+0000	349772	heartbeat bytesLastMin=58737536 idle=true interactive=false network=true runMin=2
+2026-11-19T07:25:03.388+0000	409775	heartbeat bytesLastMin=58733216 idle=true interactive=false network=true runMin=3
+2026-11-19T07:26:03.393+0000	469780	heartbeat bytesLastMin=58733216 idle=true interactive=false network=true runMin=4
+2026-11-19T07:27:03.396+0000	529783	heartbeat bytesLastMin=58720992 idle=true interactive=false network=true runMin=5
+2026-11-19T07:27:15.356+0000	541749	stop requested from UI
+2026-11-19T07:27:15.606+0000	542065	onDestroy total=310447616

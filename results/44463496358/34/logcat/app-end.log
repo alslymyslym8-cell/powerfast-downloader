@@ -1,0 +1,223 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+11-19 07:28:22.347   561   561 V UserSystemPackageInstaller: Checking that all system packages are whitelisted.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: checkWhitelistedSystemPackages(mode=d) has 60 warnings:
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.amethyst is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon.pebble is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.sand is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon.vessel is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.cinnamon is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.settings is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.systemui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon.taperedrect is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.documentsui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.quicksearchbox is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.messaging is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.android is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.internal.systemui.onehanded.gestural is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.systemui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.themepicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.tangerine is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.aquamarine is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.black is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.green is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.ocean is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.space is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.contacts is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.launcher is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.settings is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.settings is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.calendar is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.themepicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.launcher is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.settings is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.systemui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.settings is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.systemui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon.teardrop is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.themepicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.dialer is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.gallery3d is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.systemui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.android is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.android is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.systemui is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.inputmethod.latin is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.android is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.launcher is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.launcher is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon.squircle is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.android is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.palette is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.launcher is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.carbon is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.launcher is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.themepicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.themepicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.orchid is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.deskclock is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.color.purple is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.themepicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.wallpaperpicker is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon.roundedrect is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.settings is allowlisted but not present.
+11-19 07:28:22.348   561   561 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.android is allowlisted but not present.
+11-19 07:28:23.476   561   561 D SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:23.476   561   561 V SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:25.195   561   561 D SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:25.195   561   561 V SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:25.251   561   561 D SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:25.251   561   561 V SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:25.519   561   561 D SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:25.519   561   561 V SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:25.756   561   632 D SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 07:28:25.756   561   632 D SystemServerInitThreadPool: Started executing Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 07:28:25.756   561   632 D SystemServerInitThreadPool: Finished executing Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 07:28:25.756   561   632 V SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.powerfast.downloader.spikes changed took to complete: 0ms
+11-19 07:28:25.865   561   561 D SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:25.865   561   561 V SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:26.418   561   561 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:26.418   561   561 V SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:26.693   561   561 D SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:26.693   561   561 V SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:27.023   561   561 V StorageManagerService: Package com.powerfast.downloader.spikes does not have legacy storage
+11-19 07:28:36.043   561   586 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:36.043   561   586 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:36.547   561   595 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:36.547   561   595 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:37.165   561   595 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:37.165   561   595 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:43.103   561  2424 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle
+11-19 07:28:43.103   561  2424 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+11-19 07:28:50.353   561  2385 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-19 07:28:50.405   779   822 V WindowManagerShell: Transition requested: android.os.BinderProxy@b9627d6 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=117 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity } baseActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} topActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} origActivity=null realActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} numActivities=1 lastActiveTime=49555 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4965a57} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{9d52944 com.powerfast.downloader.spikes.automation.AutomationActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-19 07:28:51.052   779   853 D nativeloader: Configuring clns-7 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/lib/x86_64:/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+11-19 07:28:51.072   561   596 I ActivityManager: Start proc 2823:com.powerfast.downloader.spikes/u0a192 for next-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 07:28:51.264   561   580 D CoreBackPreview: Window{a61d0f0 u0 Splash Screen com.powerfast.downloader.spikes}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8cd218f, mPriority=0, mIsAnimationCallback=false}
+11-19 07:28:51.938  2823  2823 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:28:51.938  2823  2823 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:28:52.516   561   583 V WindowManager: Sent Transition #5 createdAt=11-19 07:28:50.277 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=117 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity } baseActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} topActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} origActivity=null realActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} numActivities=1 lastActiveTime=49555 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{aaf9982 Task{aad86e8 #117 type=standard A=10192:com.powerfast.downloader.spikes.automation}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a162893 com.powerfast.downloader.spikes.automation.AutomationActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-19 07:28:52.516   561   583 V WindowManager:     info={id=5 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{aaf9982 Task{aad86e8 #117 type=standard A=10192:com.powerfast.downloader.spikes.automation}}} m=OPEN f=NONE leash=Surface(name=Task=117)/@0xa3b6264 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{7e40d0 Task{2af9f6a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x381705e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+11-19 07:28:53.327  2823  2823 D nativeloader: Configuring clns-6 for other apk /data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/lib/x86_64:/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.powerfast.downloader.spikes
+11-19 07:28:53.407  2823  2823 V GraphicsEnvironment: ANGLE GameManagerService for com.powerfast.downloader.spikes: false
+11-19 07:28:53.407  2823  2823 V GraphicsEnvironment: com.powerfast.downloader.spikes is not listed in per-application setting
+11-19 07:28:54.057  2823  2823 I PFAuto  : run S16-71-1795073330 start {segMiB=8, n=4, run=S16-71-1795073330, urls=https://fsn1-speed.hetzner.com/1GB.bin,https://proof.ovh.net/files/1Gb.dat,https://speed.cloudflare.com/__down?bytes=1073741824, spike=S16}
+11-19 07:28:54.229   561  2335 D CoreBackPreview: Window{662574d u0 com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9d316f, mPriority=0, mIsAnimationCallback=false}
+11-19 07:28:55.796   561   583 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:28:55.797   561   583 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity for user 0: +5s551ms
+11-19 07:28:55.906   561  1642 I ImeTracker: com.powerfast.downloader.spikes:6f4ea72e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-19 07:28:55.906   561  1642 I ImeTracker: com.powerfast.downloader.spikes:6f4ea72e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-19 07:28:55.906   561  2385 W InputManager-JNI: Input channel object 'a61d0f0 Splash Screen com.powerfast.downloader.spikes (client)' was disposed without first being removed with the input manager!
+11-19 07:28:55.912   561  2335 D CoreBackPreview: Window{a61d0f0 u0 Splash Screen com.powerfast.downloader.spikes EXITING}: Setting back callback null
+11-19 07:28:56.036  1354  1354 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.powerfast.downloader.spikes fieldId=0 fieldName=null extras=null}, false)
+11-19 07:28:59.991  2823  3241 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 07:29:01.073  1448  2598 I AiAiCaptions: Would enable com.google.android.apps.miphone.aiai.captions.CaptionsForegroundService but already enabled
+11-19 07:29:01.740  2823  2823 I PFAuto  : [S16] url#1 fsn1-speed.hetzner.com attempt 1: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+11-19 07:29:05.314  2823  2823 I PFAuto  : [S16] url#1 fsn1-speed.hetzner.com attempt 2: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+11-19 07:29:07.487  3681  3681 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/GooglePackageInstaller/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.packageinstaller:/system/priv-app/GooglePackageInstaller:/system/lib64:/system_ext/lib64
+11-19 07:29:07.795   561   618 I AppsFilter: interaction: PackageSetting{80a42be com.powerfast.downloader.spikes/10192} -> PackageSetting{9a87f1f com.google.android.apps.docs/10155} BLOCKED
+11-19 07:29:07.795   561   618 I AppsFilter: interaction: PackageSetting{80a42be com.powerfast.downloader.spikes/10192} -> PackageSetting{473c26c com.google.android.apps.photos/10145} BLOCKED
+11-19 07:29:10.357  2823  2823 I PFAuto  : [S16] url#1 fsn1-speed.hetzner.com attempt 3: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+11-19 07:29:10.387  2823  2823 I PFAuto  : [S16] url#1 failed 3 times; trying the next
+11-19 07:29:11.420  2823  2823 I PFAuto  : [S16] url#2 proof.ovh.net attempt 1: protocol=http/1.1 code=206 Server=nginx Content-Length=1
+11-19 07:29:19.018   561   618 I AppsFilter: interaction: PackageSetting{80a42be com.powerfast.downloader.spikes/10192} -> PackageSetting{c183cc1 com.google.android.apps.docs/10155} BLOCKED
+11-19 07:29:20.496  2823  2823 I PFAuto  : [S16] SHARED_MULTIPLEXED: 8 TCP connects for 4 segments, h2, 2.8 MB/s
+11-19 07:29:21.503  2823  2823 I PFAuto  : [S16] HTTP11_SHARED_POOL: 8 TCP connects for 4 segments, http/1.1, 0.0 MB/s
+11-19 07:29:24.522  2823  2823 I PFAuto  : [S16] POOL_PER_SEGMENT: 8 TCP connects for 4 segments, h2, 2.8 MB/s
+11-19 07:29:25.540  2823  2823 I PFAuto  : [S16] SOCKS5 loopback: {part=2, test=socks5-auth-loopback, status=COMPLETE, sha256Match=true, proxyAccepted=5, proxyAuthOk=5, proxyUpstream=5, originConnections=5, proxyIpRequests=0, allViaProxy=true}
+11-19 07:29:25.548  2823  2823 I PFAuto  : [S16] Wrong password refused=true, direct connections=0
+11-19 07:29:26.553  2823  2823 I PFAuto  : [S16] Internet URL via in-app SOCKS5: HTTP 429
+11-19 07:29:26.560  2823  2823 I PFAuto  : [S16] Saved S16_sdk_gphone64_x86_64_20261119-072926.json, S16_sdk_gphone64_x86_64_20261119-072926.csv
+11-19 07:29:26.839  2823  2823 I PFAuto  : run S16-71-1795073330 DONE: S16 done
+11-19 07:29:31.153  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:31.153  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:31.449  2823  2823 I PFAuto  : run S15-72-1795073371 start {action=install, apk=s15/update.apk, run=S15-72-1795073371, flow=emulator: not shown, spike=S15}
+11-19 07:29:31.450   779   822 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 07:29:31.451   561  2384 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+11-19 07:29:31.611   561   626 W BroadcastLoopers: Found previously unknown looper Thread[PackageInstaller,5,main]
+11-19 07:29:31.695   561  1657 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_INSTALL flg=0x2000001 pkg=com.google.android.packageinstaller cmp=com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (has extras)} with LAUNCH_MULTIPLE from uid 10096 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+11-19 07:29:31.794   561  2384 D CoreBackPreview: Window{b903ffc u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@10a750b, mPriority=0, mIsAnimationCallback=false}
+11-19 07:29:31.960  2823  2823 I PFAuto  : [S15] Committed; watch for the system prompt (one tap) or a silent update.
+11-19 07:29:32.006  2823  2823 I PFAuto  : run S15-72-1795073371 DONE: committed 10280678 bytes
+11-19 07:29:32.813  3681  4631 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[PackageInstallerActivity]#0) as ready
+11-19 07:29:32.813  3681  4631 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[PackageInstallerActivity]#1) as ready
+11-19 07:29:32.836   561   583 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity for user 0: +1s200ms
+11-19 07:29:33.716  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:33.716  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:39.205  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:39.205  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:44.281  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:44.281  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:49.352  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:49.352  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:54.442  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:54.442  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:59.540  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:29:59.540  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:04.656  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:04.656  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:09.729  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:09.729  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:14.835  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:14.835  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:19.906  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:19.906  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:24.982  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:24.982  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:30.070  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:30.070  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:35.200  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:35.200  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:40.301  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:40.301  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:45.401  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:45.401  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:50.503  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:50.503  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:55.622  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:30:55.622  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:00.696  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:00.696  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:05.824  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:05.824  4598  4599 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:10.978  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:10.978  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:16.098  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:16.098  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:21.186  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:21.186  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:26.274  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:26.274  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:31.423  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:31.423  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:36.538  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:36.538  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:41.620  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:41.621  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:46.695  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:46.696  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:51.780  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:51.780  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:56.877  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:31:56.877  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:01.962  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:01.962  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:07.074  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:07.074  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:12.207  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:12.207  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:17.371  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:17.371  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:22.459  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:22.459  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:27.545  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:27.545  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:32.629  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:32.629  5167  5167 W ziparchive: Unable to open '/data/app/~~AMGcGf-Kfa7iAp4Lt37NQg==/com.powerfast.downloader.spikes-VtLcdQ3F1kNJbNdFfVw2Tw==/base.dm': No such file or directory
+11-19 07:32:42.726   561   580 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+11-19 07:32:42.726  2823  2823 I PFAuto  : run S15-73-1795073562 start {action=summarize, run=S15-73-1795073562, spike=S15}
+11-19 07:32:42.727   779   822 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 07:32:42.732   779   822 V WindowManagerShell: Transition requested: android.os.BinderProxy@d1a4393 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=117 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity } baseActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} topActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} origActivity=null realActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} numActivities=1 lastActiveTime=90825 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b77bfd0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{94e3bc9 com.powerfast.downloader.spikes.automation.AutomationActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-19 07:32:42.793   561   583 V WindowManager: Sent Transition #8 createdAt=11-19 07:32:42.723 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=117 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity } baseActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} topActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} origActivity=null realActivity=ComponentInfo{com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity} numActivities=1 lastActiveTime=90825 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{aaf9982 Task{aad86e8 #117 type=standard A=10192:com.powerfast.downloader.spikes.automation}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a162893 com.powerfast.downloader.spikes.automation.AutomationActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-19 07:32:42.793   561   583 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{aaf9982 Task{aad86e8 #117 type=standard A=10192:com.powerfast.downloader.spikes.automation}}} m=CHANGE f=MOVE_TO_TOP leash=Surface(name=Task=117)/@0xa3b6264 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6956e7 Task{4a575a0 #118 type=standard A=10096:com.google.android.packageinstaller}}} m=TO_BACK f=TRANSLUCENT leash=Surface(name=Task=118)/@0x29f5fe8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+11-19 07:32:43.186  2823  2823 I PFAuto  : [S15] Saved S15_sdk_gphone64_x86_64_20261119-073242.json, S15_sdk_gphone64_x86_64_20261119-073242.csv
+11-19 07:32:43.229  2823  2823 I PFAuto  : run S15-73-1795073562 DONE: S15 summarized, versionCode=1

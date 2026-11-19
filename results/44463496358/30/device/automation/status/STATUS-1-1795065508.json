@@ -1,0 +1,21 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "STATUS-1-1795065508",
+  "state": "DONE",
+  "message": "busy=none",
+  "time": "2026-11-19T05:18:30.196+0000",
+  "elapsedRealtimeMs": 63850,
+  "pid": 3074,
+  "manufacturer": "Google",
+  "skin": "Pixel",
+  "brand": "google",
+  "model": "sdk_gphone_x86_64",
+  "device": "generic_x86_64_arm64",
+  "sdkInt": "30",
+  "release": "11",
+  "securityPatch": "2021-08-05",
+  "buildDisplay": "sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys",
+  "fingerprint": "google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys",
+  "supportedAbis": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+  "elapsedSinceBootMs": "63849"
+}

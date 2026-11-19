@@ -1,0 +1,17 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "run": "S2-7-1795067711",
+  "state": "RUNNING",
+  "message": "supervising",
+  "time": "2026-11-19T05:55:34.949+0000",
+  "elapsedRealtimeMs": 2357013,
+  "pid": 3492,
+  "supervising": "true",
+  "task": "d1795067710931",
+  "size": "1073741824",
+  "interruptions": "0",
+  "workerStatus": "RUNNING",
+  "committed": "175882240",
+  "runStartElapsed": "2333146",
+  "verifiedThisBoot": "0"
+}

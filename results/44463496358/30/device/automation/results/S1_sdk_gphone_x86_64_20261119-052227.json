@@ -1,0 +1,144 @@
+{
+  "evidence": "emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush",
+  "spike": "S1",
+  "writtenAt": "2026-11-19T05:22:27.715+0000",
+  "app": "com.powerfast.downloader.spikes",
+  "device": {
+    "manufacturer": "Google",
+    "skin": "Pixel",
+    "brand": "google",
+    "model": "sdk_gphone_x86_64",
+    "device": "generic_x86_64_arm64",
+    "sdkInt": 30,
+    "release": "11",
+    "securityPatch": "2021-08-05",
+    "buildDisplay": "sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys",
+    "fingerprint": "google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys",
+    "supportedAbis": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+    "elapsedSinceBootMs": 301369
+  },
+  "summary": {
+    "sizeMiB": "2048",
+    "medium": "internal (emulator virtual disk)",
+    "chunkBytes": "65536",
+    "saf": "SAF: chosen (content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fpf-saf)",
+    "safToDirectRatio_x8": "1.01",
+    "verdict_x8": "PASS (>= 70%)",
+    "safToDirectRatio_x16": "1.32",
+    "verdict_x16": "PASS (>= 70%)",
+    "safToDirectRatio_x32": "0.80",
+    "verdict_x32": "PASS (>= 70%)",
+    "note": "The criterion compares the same medium: use the run whose SAF folder is on internal storage for the verdict; SD/OTG runs are recorded for the behaviour matrix."
+  },
+  "rows": [
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "15.907",
+      "MBps": "135.0"
+    },
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "22.001",
+      "MBps": "97.6"
+    },
+    {
+      "backend": "direct-internal (filesDir)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "16.410",
+      "MBps": "130.9"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "14.944",
+      "MBps": "143.7"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "17.021",
+      "MBps": "126.2"
+    },
+    {
+      "backend": "direct-app-external (FUSE)",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "18.303",
+      "MBps": "117.3"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "15.915",
+      "MBps": "134.9"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "15.449",
+      "MBps": "139.0"
+    },
+    {
+      "backend": "MediaStore Downloads",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "17.941",
+      "MBps": "119.7"
+    },
+    {
+      "backend": "SAF tree [internal (emulator virtual disk)]",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "8",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "15.692",
+      "MBps": "136.9"
+    },
+    {
+      "backend": "SAF tree [internal (emulator virtual disk)]",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "16",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "16.682",
+      "MBps": "128.7"
+    },
+    {
+      "backend": "SAF tree [internal (emulator virtual disk)]",
+      "medium": "internal (emulator virtual disk)",
+      "writers": "32",
+      "sizeBytes": "2147483648",
+      "positionalWriteWorks": "yes",
+      "seconds": "20.422",
+      "MBps": "105.2"
+    }
+  ],
+  "eventLogs": {}
+}

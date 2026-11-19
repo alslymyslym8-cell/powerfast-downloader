@@ -1,0 +1,1154 @@
+2026-11-19T05:17:13Z evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+2026-11-19T05:17:13Z AVD config: {'hw.ramSize': '4096', 'disk.dataPartition.size': '12G', 'hw.cpu.ncore': '4', 'hw.lcd.width': '1080', 'hw.lcd.height': '2400', 'hw.lcd.density': '420', 'hw.keyboard': 'yes', 'hw.gpu.enabled': 'yes', 'hw.gpu.mode': 'swiftshader_indirect', 'hw.sdCard': 'yes', 'fastboot.forceColdBoot': 'yes'}
+2026-11-19T05:17:13Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T05:18:34Z EVENT boot {"n": 1, "seconds": 65.2, "attempt": 1, "extra": ""}
+2026-11-19T05:18:34Z EVENT device {"ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys", "ro.build.version.release": "15", "ro.build.version.sdk": "35", "ro.product.model": "sdk_gphone64_x86_64", "ro.kernel.qemu": "1", "ro.boot.qemu": "1"}
+2026-11-19T05:18:41Z EVENT install {"apk": "powerfast-spikes-debug.apk", "rc": 0, "out": "Performing Streamed Install\nSuccess"}
+2026-11-19T05:18:41Z $ device_config set_sync_disabled_for_tests persistent -> rc=0  
+2026-11-19T05:18:41Z EVENT app-start {"spike": "STATUS", "run": "STATUS-1-1795065521", "extras": {}}
+2026-11-19T05:18:48Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike STATUS --es run STATUS-1-1795065521 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5870
+WaitTime: 5934
+Complete 
+2026-11-19T05:18:48Z EVENT app-end {"spike": "STATUS", "run": "STATUS-1-1795065521", "state": "DONE", "message": "busy=none", "seconds": 0.5}
+2026-11-19T05:18:48Z EVENT app-alive {"status": {"run": "STATUS-1-1795065521", "state": "DONE", "message": "busy=none", "time": "2026-11-19T05:18:45.498+0000", "elapsedRealtimeMs": 85250, "pid": 2943, "manufacturer": "Google", "skin": "Pixel", "brand": "google", "model": "sdk_gphone64_x86_64", "device": "emu64xa", "sdkInt": "35", "release": "15", "securityPatch": "2024-09-05", "buildDisplay": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys", "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys", "supportedAbis": "x86_64,arm64-v8a", "elapsedSinceBootMs": "85249"}}
+2026-11-19T05:18:48Z host test server on 127.0.0.1:18090 (guest: http://10.0.2.2:18090/blob/1073741824)
+2026-11-19T05:18:48Z EVENT spike-start {"spike": "S1", "remainingMin": 256.4}
+2026-11-19T05:18:52Z $ mkdir -p /sdcard/Documents/pf-saf -> rc=0  
+2026-11-19T05:18:52Z EVENT app-start {"spike": "SAFPICK", "run": "SAFPICK-2-1795065532", "extras": {"initialUri": "content://com.android.externalstorage.documents/document/primary%3ADocuments%2Fpf-saf"}}
+2026-11-19T05:18:52Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike SAFPICK --es run SAFPICK-2-1795065532 --es initialUri content://com.android.externalstorage.documents/document/primary%3ADocuments%2Fpf-saf -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 7
+Complete 
+2026-11-19T05:20:26Z EVENT saf-pick {"state": "TIMEOUT", "taps": []}
+2026-11-19T05:20:26Z EVENT app-start {"spike": "S1", "run": "S1-3-1795065626", "extras": {"sizeMiB": "2048", "saf": "False", "medium": "internal (emulator virtual disk)"}}
+2026-11-19T05:20:26Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S1 --es run S1-3-1795065626 --es sizeMiB 2048 --es saf false --es medium 'internal (emulator virtual disk)' -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 8
+Complete 
+2026-11-19T05:23:13Z EVENT app-end {"spike": "S1", "run": "S1-3-1795065626", "state": "DONE", "message": "S1 done; SAF skipped (no granted folder)", "seconds": 166.7}
+2026-11-19T05:23:13Z pulled 8 file(s) to results/35/device
+2026-11-19T05:23:13Z EVENT verdict {"spike": "S1", "status": "DONE", "verdict": "NOT EVALUABLE: SAF folder could not be granted through the picker with adb input (needs a person)"}
+2026-11-19T05:23:13Z pulled 8 file(s) to results/35/device
+2026-11-19T05:23:13Z EVENT spike-start {"spike": "S19", "remainingMin": 252.0}
+2026-11-19T05:23:13Z $ sm list-volumes all -> rc=0 private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000 
+2026-11-19T05:23:13Z $ grep -E ' /storage/| /mnt/media_rw/' /proc/mounts -> rc=0 /dev/fuse /storage/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+/dev/block/vold/public:253,80 /mnt/media_rw/0000-0000 vfat rw,dirsync,nosuid,nodev,noexec,noatime,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,tz=UTC,errors=remount-ro 0 0
+/dev/fuse /storage/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0 
+2026-11-19T05:23:13Z EVENT sd-card {"method": "already mounted", "volumes": "private mounted null\nemulated;0 mounted null\npublic:253,80 mounted 0000-0000", "mounts": "/dev/fuse /storage/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0\n/dev/block/vold/public:253,80 /mnt/media_rw/0000-0000 vfat rw,dirsync,nosuid,nodev,noexec,noatime,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,tz=UTC,errors=remount-ro 0 0\n/dev/fuse /storage/0000-0000 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0"}
+2026-11-19T05:23:13Z EVENT app-start {"spike": "S19", "run": "S19-4-1795065793", "extras": {"allocMiB": "1024", "big": "True"}}
+2026-11-19T05:23:13Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S19 --es run S19-4-1795065793 --es allocMiB 1024 --es big true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 4
+Complete 
+2026-11-19T05:23:38Z EVENT app-end {"spike": "S19", "run": "S19-4-1795065793", "state": "ERROR", "message": "IOException: close failed: EIO (I/O error)", "seconds": 24.4}
+2026-11-19T05:23:38Z pulled 9 file(s) to results/35/device
+2026-11-19T05:23:38Z EVENT verdict {"spike": "S19", "status": "ERROR", "verdict": "RECORDED (behaviour matrix; FAT32 from the emulator SD image, no exFAT medium)"}
+2026-11-19T05:23:38Z pulled 9 file(s) to results/35/device
+2026-11-19T05:23:38Z EVENT spike-start {"spike": "S2A", "remainingMin": 251.6}
+2026-11-19T05:23:38Z EVENT app-start {"spike": "S2", "run": "S2-5-1795065818", "extras": {"mode": "A", "cycles": "300", "sizeMiB": "1024", "rate": "8000000", "ckptMode": "time", "ckptIntervalMs": "2000", "ckptEveryMiB": "16", "killMinMs": "500", "killMaxMs": "4000", "reset": "True"}}
+2026-11-19T05:23:38Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-5-1795065818 --es mode A --es cycles 300 --es sizeMiB 1024 --es rate 8000000 --es ckptMode time --es ckptIntervalMs 2000 --es ckptEveryMiB 16 --es killMinMs 500 --es killMaxMs 4000 --es reset true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 3
+Complete 
+2026-11-19T05:39:57Z EVENT app-end {"spike": "S2", "run": "S2-5-1795065818", "state": "DONE", "message": "mode A done; last download: completed and verified", "seconds": 978.9}
+2026-11-19T05:39:57Z pulled 17 file(s) to results/35/device
+2026-11-19T05:39:57Z EVENT app-start {"spike": "S2", "run": "S2-6-1795066797", "extras": {"mode": "A", "cycles": "300", "sizeMiB": "1024", "rate": "8000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16", "killMinMs": "500", "killMaxMs": "4000", "reset": "False"}}
+2026-11-19T05:39:57Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-6-1795066797 --es mode A --es cycles 300 --es sizeMiB 1024 --es rate 8000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 --es killMinMs 500 --es killMaxMs 4000 --es reset false -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 5
+Complete 
+2026-11-19T05:57:00Z EVENT app-end {"spike": "S2", "run": "S2-6-1795066797", "state": "DONE", "message": "mode A done; last download: completed and verified", "seconds": 1023.3}
+2026-11-19T05:57:00Z pulled 22 file(s) to results/35/device
+2026-11-19T05:57:00Z EVENT verdict {"spike": "S2A", "status": "time=DONE,time-or-bytes=DONE", "verdict": "PASS (emulator), both triggers, 0 byte differences — time-only 2000 ms: 300 kills, 11 verified, lost p95 55558144 B, ckpt cost max 0.0493; time-or-bytes 2000 ms or 16 MiB: 300 kills, 18 verified, lost p95 14155776 B, ckpt cost max 0.0729"}
+2026-11-19T05:57:00Z pulled 22 file(s) to results/35/device
+2026-11-19T05:57:00Z EVENT spike-start {"spike": "S2B", "remainingMin": 218.2}
+2026-11-19T05:57:01Z EVENT app-start {"spike": "S2", "run": "S2-7-1795067821", "extras": {"mode": "B", "action": "start", "sizeMiB": "1024", "rate": "2000000", "reset": "True", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T05:57:01Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-7-1795067821 --es mode B --es action start --es sizeMiB 1024 --es rate 2000000 --es reset true --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 6
+Complete 
+2026-11-19T05:57:03Z EVENT app-end {"spike": "S2", "run": "S2-7-1795067821", "state": "RUNNING", "message": "supervising", "seconds": 2.1}
+2026-11-19T05:57:19Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [2944], "otherPids": [], "at": 1795067839.667735}
+2026-11-19T05:57:19Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T05:58:11Z EVENT boot {"n": 2, "seconds": 37.4, "attempt": 1, "extra": ""}
+2026-11-19T05:58:11Z EVENT app-start {"spike": "S2", "run": "S2-8-1795067891", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T05:58:17Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-8-1795067891 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5592
+WaitTime: 5733
+Complete 
+2026-11-19T05:58:24Z EVENT app-end {"spike": "S2", "run": "S2-8-1795067891", "state": "RUNNING", "message": "supervising", "seconds": 6.5}
+2026-11-19T05:58:47Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [5146], "otherPids": [], "at": 1795067927.1338723}
+2026-11-19T05:58:47Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T05:59:36Z EVENT boot {"n": 3, "seconds": 37.2, "attempt": 1, "extra": ""}
+2026-11-19T05:59:36Z EVENT app-start {"spike": "S2", "run": "S2-9-1795067976", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T05:59:44Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-9-1795067976 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6751
+WaitTime: 7143
+Complete 
+2026-11-19T05:59:48Z EVENT app-end {"spike": "S2", "run": "S2-9-1795067976", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:00:21Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [5451], "otherPids": [], "at": 1795068021.3060896}
+2026-11-19T06:00:21Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:01:11Z EVENT boot {"n": 4, "seconds": 37.4, "attempt": 1, "extra": ""}
+2026-11-19T06:01:11Z EVENT app-start {"spike": "S2", "run": "S2-10-1795068071", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:01:16Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-10-1795068071 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4873
+WaitTime: 4877
+Complete 
+2026-11-19T06:01:23Z EVENT app-end {"spike": "S2", "run": "S2-10-1795068071", "state": "RUNNING", "message": "supervising", "seconds": 6.6}
+2026-11-19T06:01:35Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [5777], "otherPids": [], "at": 1795068095.3946595}
+2026-11-19T06:01:35Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:02:25Z EVENT boot {"n": 5, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:02:25Z EVENT app-start {"spike": "S2", "run": "S2-11-1795068145", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:02:32Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-11-1795068145 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6547
+WaitTime: 6671
+Complete 
+2026-11-19T06:02:36Z EVENT app-end {"spike": "S2", "run": "S2-11-1795068145", "state": "RUNNING", "message": "supervising", "seconds": 4.6}
+2026-11-19T06:02:43Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [6053], "otherPids": [], "at": 1795068163.6562395}
+2026-11-19T06:02:43Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:03:33Z EVENT boot {"n": 6, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:03:33Z EVENT app-start {"spike": "S2", "run": "S2-12-1795068213", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:03:38Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-12-1795068213 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4913
+WaitTime: 5050
+Complete 
+2026-11-19T06:03:43Z EVENT app-end {"spike": "S2", "run": "S2-12-1795068213", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:03:57Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [6321], "otherPids": [], "at": 1795068237.4996336}
+2026-11-19T06:03:57Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:04:47Z EVENT boot {"n": 7, "seconds": 37.9, "attempt": 1, "extra": ""}
+2026-11-19T06:04:47Z EVENT app-start {"spike": "S2", "run": "S2-13-1795068287", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:04:52Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-13-1795068287 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4337
+WaitTime: 4345
+Complete 
+2026-11-19T06:04:56Z EVENT app-end {"spike": "S2", "run": "S2-13-1795068287", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:05:03Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [6602], "otherPids": [], "at": 1795068302.90442}
+2026-11-19T06:05:03Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:05:52Z EVENT boot {"n": 8, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:05:52Z EVENT app-start {"spike": "S2", "run": "S2-14-1795068352", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:05:59Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-14-1795068352 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5852
+WaitTime: 6006
+Complete 
+2026-11-19T06:06:03Z EVENT app-end {"spike": "S2", "run": "S2-14-1795068352", "state": "RUNNING", "message": "supervising", "seconds": 4.6}
+2026-11-19T06:06:26Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [6841], "otherPids": [], "at": 1795068386.1879551}
+2026-11-19T06:06:26Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:07:15Z EVENT boot {"n": 9, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:07:15Z EVENT app-start {"spike": "S2", "run": "S2-15-1795068435", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:07:22Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-15-1795068435 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6366
+WaitTime: 6373
+Complete 
+2026-11-19T06:07:26Z EVENT app-end {"spike": "S2", "run": "S2-15-1795068435", "state": "RUNNING", "message": "supervising", "seconds": 4.4}
+2026-11-19T06:07:51Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [7087], "otherPids": [], "at": 1795068471.6901278}
+2026-11-19T06:07:51Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:08:41Z EVENT boot {"n": 10, "seconds": 37.5, "attempt": 1, "extra": ""}
+2026-11-19T06:08:41Z EVENT app-start {"spike": "S2", "run": "S2-16-1795068521", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:08:46Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-16-1795068521 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4099
+WaitTime: 4138
+Complete 
+2026-11-19T06:08:52Z EVENT app-end {"spike": "S2", "run": "S2-16-1795068521", "state": "RUNNING", "message": "supervising", "seconds": 6.5}
+2026-11-19T06:09:22Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [7343], "otherPids": [], "at": 1795068562.8342218}
+2026-11-19T06:09:22Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:10:14Z EVENT boot {"n": 11, "seconds": 37.4, "attempt": 1, "extra": ""}
+2026-11-19T06:10:14Z EVENT app-start {"spike": "S2", "run": "S2-17-1795068614", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:10:20Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-17-1795068614 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5120
+WaitTime: 5121
+Complete 
+2026-11-19T06:10:24Z EVENT app-end {"spike": "S2", "run": "S2-17-1795068614", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:10:38Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [7697], "otherPids": [], "at": 1795068638.6497989}
+2026-11-19T06:10:38Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:11:28Z EVENT boot {"n": 12, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:11:28Z EVENT app-start {"spike": "S2", "run": "S2-18-1795068688", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:11:36Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-18-1795068688 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7787
+WaitTime: 7795
+Complete 
+2026-11-19T06:11:39Z EVENT app-end {"spike": "S2", "run": "S2-18-1795068688", "state": "RUNNING", "message": "supervising", "seconds": 2.8}
+2026-11-19T06:12:11Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [7932], "otherPids": [], "at": 1795068731.5775616}
+2026-11-19T06:12:11Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:13:00Z EVENT boot {"n": 13, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:13:00Z EVENT app-start {"spike": "S2", "run": "S2-19-1795068780", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:13:05Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-19-1795068780 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4400
+WaitTime: 4466
+Complete 
+2026-11-19T06:13:11Z EVENT app-end {"spike": "S2", "run": "S2-19-1795068780", "state": "RUNNING", "message": "supervising", "seconds": 6.4}
+2026-11-19T06:13:47Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [8195], "otherPids": [], "at": 1795068827.59835}
+2026-11-19T06:13:47Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:14:37Z EVENT boot {"n": 14, "seconds": 37.4, "attempt": 1, "extra": ""}
+2026-11-19T06:14:37Z EVENT app-start {"spike": "S2", "run": "S2-20-1795068877", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:14:43Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-20-1795068877 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5333
+WaitTime: 5395
+Complete 
+2026-11-19T06:14:47Z EVENT app-end {"spike": "S2", "run": "S2-20-1795068877", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:15:03Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [8472], "otherPids": [], "at": 1795068902.9940567}
+2026-11-19T06:15:03Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:15:50Z EVENT boot {"n": 15, "seconds": 36.5, "attempt": 1, "extra": ""}
+2026-11-19T06:15:50Z EVENT app-start {"spike": "S2", "run": "S2-21-1795068950", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:15:55Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-21-1795068950 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4489
+WaitTime: 4561
+Complete 
+2026-11-19T06:15:59Z EVENT app-end {"spike": "S2", "run": "S2-21-1795068950", "state": "RUNNING", "message": "supervising", "seconds": 4.4}
+2026-11-19T06:16:05Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [8712], "otherPids": [], "at": 1795068965.2022803}
+2026-11-19T06:16:05Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:16:54Z EVENT boot {"n": 16, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:16:54Z EVENT app-start {"spike": "S2", "run": "S2-22-1795069014", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:17:00Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-22-1795069014 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5803
+WaitTime: 5807
+Complete 
+2026-11-19T06:17:05Z EVENT app-end {"spike": "S2", "run": "S2-22-1795069014", "state": "RUNNING", "message": "supervising", "seconds": 4.6}
+2026-11-19T06:17:27Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [8931], "otherPids": [], "at": 1795069047.1063087}
+2026-11-19T06:17:27Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:18:15Z EVENT boot {"n": 17, "seconds": 36.5, "attempt": 1, "extra": ""}
+2026-11-19T06:18:15Z EVENT app-start {"spike": "S2", "run": "S2-23-1795069095", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:18:20Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-23-1795069095 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5462
+WaitTime: 5556
+Complete 
+2026-11-19T06:18:25Z EVENT app-end {"spike": "S2", "run": "S2-23-1795069095", "state": "RUNNING", "message": "supervising", "seconds": 4.9}
+2026-11-19T06:19:02Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [9178], "otherPids": [], "at": 1795069142.1396117}
+2026-11-19T06:19:02Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:19:53Z EVENT boot {"n": 18, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T06:19:53Z EVENT app-start {"spike": "S2", "run": "S2-24-1795069193", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:20:00Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-24-1795069193 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7303
+WaitTime: 7322
+Complete 
+2026-11-19T06:20:05Z EVENT app-end {"spike": "S2", "run": "S2-24-1795069193", "state": "RUNNING", "message": "supervising", "seconds": 4.7}
+2026-11-19T06:20:25Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [9454], "otherPids": [], "at": 1795069225.3716793}
+2026-11-19T06:20:25Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:21:15Z EVENT boot {"n": 19, "seconds": 37.5, "attempt": 1, "extra": ""}
+2026-11-19T06:21:15Z EVENT app-start {"spike": "S2", "run": "S2-25-1795069275", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:21:21Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-25-1795069275 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5894
+WaitTime: 5981
+Complete 
+2026-11-19T06:21:26Z EVENT app-end {"spike": "S2", "run": "S2-25-1795069275", "state": "RUNNING", "message": "supervising", "seconds": 4.9}
+2026-11-19T06:22:03Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [9724], "otherPids": [], "at": 1795069322.9458144}
+2026-11-19T06:22:03Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:22:54Z EVENT boot {"n": 20, "seconds": 37.2, "attempt": 1, "extra": ""}
+2026-11-19T06:22:54Z EVENT app-start {"spike": "S2", "run": "S2-26-1795069374", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:23:01Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-26-1795069374 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7506
+WaitTime: 7555
+Complete 
+2026-11-19T06:23:08Z EVENT app-end {"spike": "S2", "run": "S2-26-1795069374", "state": "RUNNING", "message": "supervising", "seconds": 6.8}
+2026-11-19T06:23:21Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [10001], "otherPids": [], "at": 1795069400.998551}
+2026-11-19T06:23:21Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:24:09Z EVENT boot {"n": 21, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:24:09Z EVENT app-start {"spike": "S2", "run": "S2-27-1795069449", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:24:15Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-27-1795069449 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5394
+WaitTime: 5644
+Complete 
+2026-11-19T06:24:19Z EVENT app-end {"spike": "S2", "run": "S2-27-1795069449", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:24:30Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [10240], "otherPids": [], "at": 1795069470.5466254}
+2026-11-19T06:24:30Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:25:20Z EVENT boot {"n": 22, "seconds": 37.5, "attempt": 1, "extra": ""}
+2026-11-19T06:25:20Z EVENT app-start {"spike": "S2", "run": "S2-28-1795069520", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:25:30Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-28-1795069520 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 9406
+WaitTime: 9448
+Complete 
+2026-11-19T06:25:32Z EVENT app-end {"spike": "S2", "run": "S2-28-1795069520", "state": "RUNNING", "message": "supervising", "seconds": 2.2}
+2026-11-19T06:26:02Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [10464], "otherPids": [], "at": 1795069562.3361716}
+2026-11-19T06:26:02Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:26:51Z EVENT boot {"n": 23, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:26:51Z EVENT app-start {"spike": "S2", "run": "S2-29-1795069611", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:27:00Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-29-1795069611 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 8367
+WaitTime: 8382
+Complete 
+2026-11-19T06:27:02Z EVENT app-end {"spike": "S2", "run": "S2-29-1795069611", "state": "RUNNING", "message": "supervising", "seconds": 2.7}
+2026-11-19T06:27:11Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [10755], "otherPids": [], "at": 1795069631.1447525}
+2026-11-19T06:27:11Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:28:01Z EVENT boot {"n": 24, "seconds": 37.2, "attempt": 1, "extra": ""}
+2026-11-19T06:28:01Z EVENT app-start {"spike": "S2", "run": "S2-30-1795069681", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:28:09Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-30-1795069681 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6993
+WaitTime: 7207
+Complete 
+2026-11-19T06:28:13Z EVENT app-end {"spike": "S2", "run": "S2-30-1795069681", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:28:45Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [10973], "otherPids": [], "at": 1795069725.3950791}
+2026-11-19T06:28:45Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:29:34Z EVENT boot {"n": 25, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:29:34Z EVENT app-start {"spike": "S2", "run": "S2-31-1795069774", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:29:38Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-31-1795069774 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 3341
+WaitTime: 3477
+Complete 
+2026-11-19T06:29:43Z EVENT app-end {"spike": "S2", "run": "S2-31-1795069774", "state": "RUNNING", "message": "supervising", "seconds": 4.9}
+2026-11-19T06:30:15Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [11238], "otherPids": [], "at": 1795069815.6208725}
+2026-11-19T06:30:15Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:31:04Z EVENT boot {"n": 26, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T06:31:04Z EVENT app-start {"spike": "S2", "run": "S2-32-1795069864", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:31:12Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-32-1795069864 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 8086
+WaitTime: 8088
+Complete 
+2026-11-19T06:31:19Z EVENT app-end {"spike": "S2", "run": "S2-32-1795069864", "state": "RUNNING", "message": "supervising", "seconds": 6.5}
+2026-11-19T06:31:48Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [11502], "otherPids": [], "at": 1795069908.1561334}
+2026-11-19T06:31:48Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:32:37Z EVENT boot {"n": 27, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:32:37Z EVENT app-start {"spike": "S2", "run": "S2-33-1795069957", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:32:44Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-33-1795069957 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6355
+WaitTime: 6408
+Complete 
+2026-11-19T06:32:48Z EVENT app-end {"spike": "S2", "run": "S2-33-1795069957", "state": "RUNNING", "message": "supervising", "seconds": 4.4}
+2026-11-19T06:33:28Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [11775], "otherPids": [], "at": 1795070008.3775945}
+2026-11-19T06:33:28Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:34:17Z EVENT boot {"n": 28, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:34:17Z EVENT app-start {"spike": "S2", "run": "S2-34-1795070057", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:34:23Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-34-1795070057 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5773
+WaitTime: 5882
+Complete 
+2026-11-19T06:34:28Z EVENT app-end {"spike": "S2", "run": "S2-34-1795070057", "state": "RUNNING", "message": "supervising", "seconds": 4.6}
+2026-11-19T06:34:43Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [12049], "otherPids": [], "at": 1795070083.3544855}
+2026-11-19T06:34:43Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:35:32Z EVENT boot {"n": 29, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:35:32Z EVENT app-start {"spike": "S2", "run": "S2-35-1795070132", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:35:41Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-35-1795070132 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 8018
+WaitTime: 8159
+Complete 
+2026-11-19T06:35:45Z EVENT app-end {"spike": "S2", "run": "S2-35-1795070132", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:36:06Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [12277], "otherPids": [], "at": 1795070166.6547568}
+2026-11-19T06:36:06Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:36:56Z EVENT boot {"n": 30, "seconds": 36.8, "attempt": 1, "extra": ""}
+2026-11-19T06:36:56Z EVENT app-start {"spike": "S2", "run": "S2-36-1795070216", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:37:02Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-36-1795070216 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5674
+WaitTime: 5694
+Complete 
+2026-11-19T06:37:06Z EVENT app-end {"spike": "S2", "run": "S2-36-1795070216", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:37:35Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [12528], "otherPids": [], "at": 1795070255.443379}
+2026-11-19T06:37:35Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:38:24Z EVENT boot {"n": 31, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T06:38:24Z EVENT app-start {"spike": "S2", "run": "S2-37-1795070304", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:38:29Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-37-1795070304 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4819
+WaitTime: 4857
+Complete 
+2026-11-19T06:38:34Z EVENT app-end {"spike": "S2", "run": "S2-37-1795070304", "state": "RUNNING", "message": "supervising", "seconds": 4.4}
+2026-11-19T06:39:09Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [12781], "otherPids": [], "at": 1795070349.4821143}
+2026-11-19T06:39:09Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:39:59Z EVENT boot {"n": 32, "seconds": 36.5, "attempt": 1, "extra": ""}
+2026-11-19T06:39:59Z EVENT app-start {"spike": "S2", "run": "S2-38-1795070399", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:40:07Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-38-1795070399 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7295
+WaitTime: 7321
+Complete 
+2026-11-19T06:40:13Z EVENT app-end {"spike": "S2", "run": "S2-38-1795070399", "state": "RUNNING", "message": "supervising", "seconds": 6.4}
+2026-11-19T06:40:35Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [13114], "otherPids": [], "at": 1795070435.390465}
+2026-11-19T06:40:35Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:41:24Z EVENT boot {"n": 33, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T06:41:24Z EVENT app-start {"spike": "S2", "run": "S2-39-1795070484", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:41:32Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-39-1795070484 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7226
+WaitTime: 7242
+Complete 
+2026-11-19T06:41:36Z EVENT app-end {"spike": "S2", "run": "S2-39-1795070484", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:41:41Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [13374], "otherPids": [], "at": 1795070501.7753313}
+2026-11-19T06:41:41Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:42:30Z EVENT boot {"n": 34, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:42:30Z EVENT app-start {"spike": "S2", "run": "S2-40-1795070550", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:42:39Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-40-1795070550 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7865
+WaitTime: 7975
+Complete 
+2026-11-19T06:42:43Z EVENT app-end {"spike": "S2", "run": "S2-40-1795070550", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:43:17Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [13581], "otherPids": [], "at": 1795070596.884606}
+2026-11-19T06:43:17Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:44:06Z EVENT boot {"n": 35, "seconds": 37.1, "attempt": 1, "extra": ""}
+2026-11-19T06:44:06Z EVENT app-start {"spike": "S2", "run": "S2-41-1795070646", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:44:10Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-41-1795070646 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4149
+WaitTime: 4160
+Complete 
+2026-11-19T06:44:15Z EVENT app-end {"spike": "S2", "run": "S2-41-1795070646", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:44:21Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [13852], "otherPids": [], "at": 1795070661.3696072}
+2026-11-19T06:44:21Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:45:11Z EVENT boot {"n": 36, "seconds": 37.3, "attempt": 1, "extra": ""}
+2026-11-19T06:45:11Z EVENT app-start {"spike": "S2", "run": "S2-42-1795070711", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:45:17Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-42-1795070711 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6107
+WaitTime: 6180
+Complete 
+2026-11-19T06:45:24Z EVENT app-end {"spike": "S2", "run": "S2-42-1795070711", "state": "RUNNING", "message": "supervising", "seconds": 6.4}
+2026-11-19T06:45:32Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [14059], "otherPids": [], "at": 1795070731.912791}
+2026-11-19T06:45:32Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:46:21Z EVENT boot {"n": 37, "seconds": 37.4, "attempt": 1, "extra": ""}
+2026-11-19T06:46:21Z EVENT app-start {"spike": "S2", "run": "S2-43-1795070781", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:46:28Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-43-1795070781 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 6144
+WaitTime: 6253
+Complete 
+2026-11-19T06:46:32Z EVENT app-end {"spike": "S2", "run": "S2-43-1795070781", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:46:42Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [14286], "otherPids": [], "at": 1795070802.2408195}
+2026-11-19T06:46:42Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:47:31Z EVENT boot {"n": 38, "seconds": 37.4, "attempt": 1, "extra": ""}
+2026-11-19T06:47:31Z EVENT app-start {"spike": "S2", "run": "S2-44-1795070851", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:47:38Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-44-1795070851 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5931
+WaitTime: 5944
+Complete 
+2026-11-19T06:47:42Z EVENT app-end {"spike": "S2", "run": "S2-44-1795070851", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:48:00Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [14493], "otherPids": [], "at": 1795070880.5008087}
+2026-11-19T06:48:00Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:48:49Z EVENT boot {"n": 39, "seconds": 36.8, "attempt": 1, "extra": ""}
+2026-11-19T06:48:49Z EVENT app-start {"spike": "S2", "run": "S2-45-1795070929", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:48:55Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-45-1795070929 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5236
+WaitTime: 5243
+Complete 
+2026-11-19T06:48:59Z EVENT app-end {"spike": "S2", "run": "S2-45-1795070929", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:49:03Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [14737], "otherPids": [], "at": 1795070943.7481403}
+2026-11-19T06:49:03Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:49:53Z EVENT boot {"n": 40, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T06:49:53Z EVENT app-start {"spike": "S2", "run": "S2-46-1795070993", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:49:57Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-46-1795070993 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4016
+WaitTime: 4278
+Complete 
+2026-11-19T06:50:03Z EVENT app-end {"spike": "S2", "run": "S2-46-1795070993", "state": "RUNNING", "message": "supervising", "seconds": 6.5}
+2026-11-19T06:50:40Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [14939], "otherPids": [], "at": 1795071040.5419586}
+2026-11-19T06:50:40Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:51:29Z EVENT boot {"n": 41, "seconds": 36.8, "attempt": 1, "extra": ""}
+2026-11-19T06:51:29Z EVENT app-start {"spike": "S2", "run": "S2-47-1795071089", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:51:34Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-47-1795071089 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4392
+WaitTime: 4569
+Complete 
+2026-11-19T06:51:39Z EVENT app-end {"spike": "S2", "run": "S2-47-1795071089", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:51:47Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [15230], "otherPids": [], "at": 1795071107.4088786}
+2026-11-19T06:51:47Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:52:36Z EVENT boot {"n": 42, "seconds": 37.5, "attempt": 1, "extra": ""}
+2026-11-19T06:52:36Z EVENT app-start {"spike": "S2", "run": "S2-48-1795071156", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:52:43Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-48-1795071156 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7109
+WaitTime: 7118
+Complete 
+2026-11-19T06:52:48Z EVENT app-end {"spike": "S2", "run": "S2-48-1795071156", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T06:53:02Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [15435], "otherPids": [], "at": 1795071182.0836256}
+2026-11-19T06:53:02Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:53:52Z EVENT boot {"n": 43, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T06:53:52Z EVENT app-start {"spike": "S2", "run": "S2-49-1795071232", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:53:58Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-49-1795071232 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5588
+WaitTime: 5592
+Complete 
+2026-11-19T06:54:02Z EVENT app-end {"spike": "S2", "run": "S2-49-1795071232", "state": "RUNNING", "message": "supervising", "seconds": 4.4}
+2026-11-19T06:54:42Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [15650], "otherPids": [], "at": 1795071282.0910783}
+2026-11-19T06:54:42Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:55:31Z EVENT boot {"n": 44, "seconds": 36.6, "attempt": 1, "extra": ""}
+2026-11-19T06:55:31Z EVENT app-start {"spike": "S2", "run": "S2-50-1795071331", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:55:37Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-50-1795071331 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 5820
+WaitTime: 5824
+Complete 
+2026-11-19T06:55:43Z EVENT app-end {"spike": "S2", "run": "S2-50-1795071331", "state": "RUNNING", "message": "supervising", "seconds": 6.6}
+2026-11-19T06:56:12Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [15932], "otherPids": [], "at": 1795071372.6599755}
+2026-11-19T06:56:12Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:57:02Z EVENT boot {"n": 45, "seconds": 36.8, "attempt": 1, "extra": ""}
+2026-11-19T06:57:02Z EVENT app-start {"spike": "S2", "run": "S2-51-1795071422", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:57:07Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-51-1795071422 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4503
+WaitTime: 4504
+Complete 
+2026-11-19T06:57:11Z EVENT app-end {"spike": "S2", "run": "S2-51-1795071422", "state": "RUNNING", "message": "supervising", "seconds": 4.8}
+2026-11-19T06:57:41Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [16199], "otherPids": [], "at": 1795071461.781982}
+2026-11-19T06:57:41Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:58:30Z EVENT boot {"n": 46, "seconds": 36.5, "attempt": 1, "extra": ""}
+2026-11-19T06:58:30Z EVENT app-start {"spike": "S2", "run": "S2-52-1795071510", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:58:38Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-52-1795071510 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7800
+WaitTime: 7832
+Complete 
+2026-11-19T06:58:42Z EVENT app-end {"spike": "S2", "run": "S2-52-1795071510", "state": "RUNNING", "message": "supervising", "seconds": 4.5}
+2026-11-19T06:59:03Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [16445], "otherPids": [], "at": 1795071543.2852266}
+2026-11-19T06:59:03Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T06:59:53Z EVENT boot {"n": 47, "seconds": 36.9, "attempt": 1, "extra": ""}
+2026-11-19T06:59:53Z EVENT app-start {"spike": "S2", "run": "S2-53-1795071593", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T06:59:58Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-53-1795071593 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4798
+WaitTime: 4803
+Complete 
+2026-11-19T07:00:05Z EVENT app-end {"spike": "S2", "run": "S2-53-1795071593", "state": "RUNNING", "message": "supervising", "seconds": 6.9}
+2026-11-19T07:00:09Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [16684], "otherPids": [], "at": 1795071608.9801981}
+2026-11-19T07:00:09Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T07:00:56Z EVENT boot {"n": 48, "seconds": 37.2, "attempt": 1, "extra": ""}
+2026-11-19T07:00:56Z EVENT app-start {"spike": "S2", "run": "S2-54-1795071656", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T07:01:05Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-54-1795071656 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 8957
+WaitTime: 9001
+Complete 
+2026-11-19T07:01:10Z EVENT app-end {"spike": "S2", "run": "S2-54-1795071656", "state": "RUNNING", "message": "supervising", "seconds": 4.3}
+2026-11-19T07:01:26Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [16900], "otherPids": [], "at": 1795071686.235467}
+2026-11-19T07:01:26Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T07:02:15Z EVENT boot {"n": 49, "seconds": 36.7, "attempt": 1, "extra": ""}
+2026-11-19T07:02:15Z EVENT app-start {"spike": "S2", "run": "S2-55-1795071735", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T07:02:24Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-55-1795071735 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 8683
+WaitTime: 8750
+Complete 
+2026-11-19T07:02:27Z EVENT app-end {"spike": "S2", "run": "S2-55-1795071735", "state": "RUNNING", "message": "supervising", "seconds": 2.2}
+2026-11-19T07:02:34Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [17133], "otherPids": [], "at": 1795071754.836971}
+2026-11-19T07:02:34Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T07:03:24Z EVENT boot {"n": 50, "seconds": 37.2, "attempt": 1, "extra": ""}
+2026-11-19T07:03:24Z EVENT app-start {"spike": "S2", "run": "S2-56-1795071804", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T07:03:32Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-56-1795071804 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 7876
+WaitTime: 7884
+Complete 
+2026-11-19T07:03:37Z EVENT app-end {"spike": "S2", "run": "S2-56-1795071804", "state": "RUNNING", "message": "supervising", "seconds": 4.8}
+2026-11-19T07:04:00Z EVENT power-cut {"method": "SIGKILL qemu", "qemuPids": [17351], "otherPids": [], "at": 1795071840.4125497}
+2026-11-19T07:04:00Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img
+2026-11-19T07:04:49Z EVENT boot {"n": 51, "seconds": 37.0, "attempt": 1, "extra": ""}
+2026-11-19T07:04:49Z EVENT app-start {"spike": "S2", "run": "S2-57-1795071889", "extras": {"mode": "B", "action": "auto", "sizeMiB": "1024", "rate": "2000000", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T07:04:53Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-57-1795071889 --es mode B --es action auto --es sizeMiB 1024 --es rate 2000000 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 3228
+WaitTime: 3231
+Complete 
+2026-11-19T07:04:57Z EVENT app-end {"spike": "S2", "run": "S2-57-1795071889", "state": "RUNNING", "message": "supervising", "seconds": 4.7}
+2026-11-19T07:04:57Z EVENT app-start {"spike": "S2", "run": "S2-58-1795071897", "extras": {"mode": "B", "action": "final", "sizeMiB": "1024", "rate": "2000000", "finishTimeoutS": "1200", "ckptMode": "time-or-bytes", "ckptIntervalMs": "2000", "ckptEveryMiB": "16"}}
+2026-11-19T07:04:57Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S2 --es run S2-58-1795071897 --es mode B --es action final --es sizeMiB 1024 --es rate 2000000 --es finishTimeoutS 1200 --es ckptMode time-or-bytes --es ckptIntervalMs 2000 --es ckptEveryMiB 16 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 13
+Complete 
+2026-11-19T07:04:58Z EVENT app-end {"spike": "S2", "run": "S2-58-1795071897", "state": "ERROR", "message": "busy: S2/S2-57-1795071889 is still running", "seconds": 0.2}
+2026-11-19T07:04:58Z pulled 74 file(s) to results/35/device
+2026-11-19T07:04:58Z EVENT verdict {"spike": "S2B", "status": "ERROR", "verdict": "INCOMPLETE: 50 power cuts (need 50), 0 downloads verified, 0 mismatches"}
+2026-11-19T07:04:58Z pulled 74 file(s) to results/35/device
+2026-11-19T07:04:58Z EVENT spike-start {"spike": "S8", "remainingMin": 150.2}
+2026-11-19T07:05:01Z EVENT app-start {"spike": "S8", "run": "S8-59-1795071901", "extras": {"action": "arm", "method": "swipe"}}
+2026-11-19T07:05:01Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S8 --es run S8-59-1795071901 --es action arm --es method swipe -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 6
+Complete 
+2026-11-19T07:05:01Z EVENT app-end {"spike": "S8", "run": "S8-59-1795071901", "state": "ERROR", "message": "busy: S2/S2-57-1795071889 is still running", "seconds": 0.1}
+2026-11-19T07:05:18Z $ am stack list -> rc=0 RootTask id=1 bounds=[0,0][1080,2400] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  taskId=106: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity bounds=[0,0][1080,2400] userId=0 visible=true topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+
+RootTask id=107 bounds=[0,0][1080,2400] displayId=0 userId=0
+ configuration={1.0  
+2026-11-19T07:05:19Z $ am stack remove 107 -> rc=0  
+2026-11-19T07:08:24Z EVENT app-start {"spike": "S8", "run": "S8-60-1795072104", "extras": {"action": "record"}}
+2026-11-19T07:08:26Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S8 --es run S8-60-1795072104 --es action record -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 2329
+WaitTime: 2359
+Complete 
+2026-11-19T07:08:28Z EVENT app-end {"spike": "S8", "run": "S8-60-1795072104", "state": "DONE", "message": "S8 trial recorded", "seconds": 2.2}
+2026-11-19T07:08:30Z EVENT app-start {"spike": "S8", "run": "S8-61-1795072110", "extras": {"action": "arm", "method": "force-stop"}}
+2026-11-19T07:08:30Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S8 --es run S8-61-1795072110 --es action arm --es method force-stop -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 4
+Complete 
+2026-11-19T07:08:32Z EVENT app-end {"spike": "S8", "run": "S8-61-1795072110", "state": "DONE", "message": "armed force-stop", "seconds": 2.1}
+2026-11-19T07:08:42Z $ am force-stop com.powerfast.downloader.spikes -> rc=0  
+2026-11-19T07:11:45Z EVENT app-start {"spike": "S8", "run": "S8-62-1795072305", "extras": {"action": "record"}}
+2026-11-19T07:11:48Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S8 --es run S8-62-1795072305 --es action record -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 2199
+WaitTime: 2213
+Complete 
+2026-11-19T07:11:50Z EVENT app-end {"spike": "S8", "run": "S8-62-1795072305", "state": "DONE", "message": "S8 trial recorded", "seconds": 2.2}
+2026-11-19T07:11:52Z EVENT app-start {"spike": "S8", "run": "S8-63-1795072312", "extras": {"action": "arm", "method": "am-kill"}}
+2026-11-19T07:11:52Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S8 --es run S8-63-1795072312 --es action arm --es method am-kill -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 4
+Complete 
+2026-11-19T07:11:54Z EVENT app-end {"spike": "S8", "run": "S8-63-1795072312", "state": "DONE", "message": "armed am-kill", "seconds": 2.1}
+2026-11-19T07:12:04Z $ am kill com.powerfast.downloader.spikes -> rc=0  
+2026-11-19T07:15:07Z EVENT app-start {"spike": "S8", "run": "S8-64-1795072507", "extras": {"action": "record"}}
+2026-11-19T07:15:07Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S8 --es run S8-64-1795072507 --es action record -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 130
+WaitTime: 139
+Complete 
+2026-11-19T07:15:10Z EVENT app-end {"spike": "S8", "run": "S8-64-1795072507", "state": "DONE", "message": "S8 trial recorded", "seconds": 2.3}
+2026-11-19T07:15:10Z pulled 87 file(s) to results/35/device
+2026-11-19T07:15:10Z EVENT verdict {"spike": "S8", "status": "DONE", "verdict": "FAIL or incomplete: see rows; swipe simulated by input/am stack, see s8_trials.csv"}
+2026-11-19T07:15:10Z pulled 87 file(s) to results/35/device
+2026-11-19T07:15:10Z EVENT spike-start {"spike": "S6", "remainingMin": 140.1}
+2026-11-19T07:15:12Z EVENT app-start {"spike": "S6", "run": "S6-65-1795072512", "extras": {"action": "schedule", "targetBytes": "2000000000", "url": "http://10.0.2.2:18090/blob/1073741824?rate=8000000", "clearLogs": "s6"}}
+2026-11-19T07:15:12Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S6 --es run S6-65-1795072512 --es action schedule --es targetBytes 2000000000 --es url 'http://10.0.2.2:18090/blob/1073741824?rate=8000000' --es clearLogs s6 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 5
+Complete 
+2026-11-19T07:15:14Z EVENT app-end {"spike": "S6", "run": "S6-65-1795072512", "state": "DONE", "message": "schedule UIDT job persisted=true target=2000000000 -> SUCCESS", "seconds": 2.1}
+2026-11-19T07:15:14Z EVENT s6-scheduled {"message": "schedule UIDT job persisted=true target=2000000000 -> SUCCESS"}
+2026-11-19T07:15:18Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:15:19Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:15:19Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:15:19Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:16:30Z $ svc wifi disable -> rc=0  
+2026-11-19T07:16:30Z $ svc data disable -> rc=0  
+2026-11-19T07:16:50Z $ svc wifi enable -> rc=0  
+2026-11-19T07:16:50Z $ svc data enable -> rc=0  
+2026-11-19T07:20:59Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:20:59Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:21:00Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:21:00Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:21:00Z EVENT s6-restore {"restoredWithoutOpeningAppAfterS": 0.2}
+2026-11-19T07:22:49Z EVENT app-start {"spike": "S6", "run": "S6-66-1795072969", "extras": {"action": "summarize"}}
+2026-11-19T07:22:51Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S6 --es run S6-66-1795072969 --es action summarize -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 2538
+WaitTime: 2545
+Complete 
+2026-11-19T07:22:55Z EVENT app-end {"spike": "S6", "run": "S6-66-1795072969", "state": "DONE", "message": "S6 summarized", "seconds": 4.2}
+2026-11-19T07:22:55Z EVENT app-start {"spike": "S6", "run": "S6-67-1795072975", "extras": {"action": "cancel"}}
+2026-11-19T07:22:55Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S6 --es run S6-67-1795072975 --es action cancel -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 4
+Complete 
+2026-11-19T07:22:57Z EVENT app-end {"spike": "S6", "run": "S6-67-1795072975", "state": "DONE", "message": "cancelled", "seconds": 2.0}
+2026-11-19T07:22:58Z pulled 93 file(s) to results/35/device
+2026-11-19T07:22:58Z EVENT verdict {"spike": "S6", "status": "DONE", "verdict": "target reached screen-off in Doze; job restored after reboot without opening the app: yes (0.2s)"}
+2026-11-19T07:22:58Z pulled 93 file(s) to results/35/device
+2026-11-19T07:22:58Z EVENT spike-start {"spike": "S7", "remainingMin": 132.3}
+2026-11-19T07:22:58Z $ device_config put activity_manager data_sync_fgs_timeout_duration 90000 -> rc=0  
+2026-11-19T07:23:00Z EVENT app-start {"spike": "S7", "run": "S7-68-1795072980", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "s7"}}
+2026-11-19T07:23:00Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-68-1795072980 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true --es clearLogs s7 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 3
+Complete 
+2026-11-19T07:23:02Z EVENT app-end {"spike": "S7", "run": "S7-68-1795072980", "state": "DONE", "message": "FGS start requested", "seconds": 2.1}
+2026-11-19T07:23:06Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:23:06Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:23:06Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:23:06Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:24:38Z EVENT app-start {"spike": "S7", "run": "S7-69-1795073078", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:24:39Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-69-1795073078 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1122
+WaitTime: 1156
+Complete 
+2026-11-19T07:24:41Z EVENT app-end {"spike": "S7", "run": "S7-69-1795073078", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:24:45Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:24:45Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:24:45Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:24:45Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:26:16Z EVENT app-start {"spike": "S7", "run": "S7-70-1795073176", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:26:18Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-70-1795073176 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1343
+WaitTime: 1347
+Complete 
+2026-11-19T07:26:18Z EVENT app-end {"spike": "S7", "run": "S7-70-1795073176", "state": "DONE", "message": "FGS start requested", "seconds": 0.2}
+2026-11-19T07:26:22Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:26:22Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:26:22Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:26:22Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:27:53Z EVENT app-start {"spike": "S7", "run": "S7-71-1795073273", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:27:54Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-71-1795073273 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1144
+WaitTime: 1155
+Complete 
+2026-11-19T07:27:56Z EVENT app-end {"spike": "S7", "run": "S7-71-1795073273", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:28:00Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:28:00Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:28:00Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:28:00Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:29:31Z EVENT app-start {"spike": "S7", "run": "S7-72-1795073371", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:29:32Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-72-1795073371 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1161
+WaitTime: 1165
+Complete 
+2026-11-19T07:29:35Z EVENT app-end {"spike": "S7", "run": "S7-72-1795073371", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:29:38Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:29:38Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:29:38Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:29:38Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:31:09Z EVENT app-start {"spike": "S7", "run": "S7-73-1795073469", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:31:10Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-73-1795073469 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1081
+WaitTime: 1092
+Complete 
+2026-11-19T07:31:12Z EVENT app-end {"spike": "S7", "run": "S7-73-1795073469", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:31:16Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:31:16Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:31:16Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:31:16Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:32:47Z EVENT app-start {"spike": "S7", "run": "S7-74-1795073567", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:32:48Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-74-1795073567 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1145
+WaitTime: 1151
+Complete 
+2026-11-19T07:32:51Z EVENT app-end {"spike": "S7", "run": "S7-74-1795073567", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:32:54Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:32:54Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:32:54Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:32:54Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:34:25Z EVENT app-start {"spike": "S7", "run": "S7-75-1795073665", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:34:27Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-75-1795073665 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1343
+WaitTime: 1346
+Complete 
+2026-11-19T07:34:29Z EVENT app-end {"spike": "S7", "run": "S7-75-1795073665", "state": "DONE", "message": "FGS start requested", "seconds": 2.1}
+2026-11-19T07:34:33Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:34:33Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:34:33Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:34:33Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:36:03Z EVENT app-start {"spike": "S7", "run": "S7-76-1795073763", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:36:05Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-76-1795073763 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1180
+WaitTime: 1189
+Complete 
+2026-11-19T07:36:07Z EVENT app-end {"spike": "S7", "run": "S7-76-1795073763", "state": "DONE", "message": "FGS start requested", "seconds": 2.1}
+2026-11-19T07:36:10Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:36:10Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:36:10Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:36:10Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:37:42Z EVENT app-start {"spike": "S7", "run": "S7-77-1795073862", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:37:43Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-77-1795073862 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1179
+WaitTime: 1184
+Complete 
+2026-11-19T07:37:45Z EVENT app-end {"spike": "S7", "run": "S7-77-1795073862", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:37:49Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:37:49Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:37:49Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:37:49Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:39:20Z EVENT app-start {"spike": "S7", "run": "S7-78-1795073960", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:39:21Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-78-1795073960 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1287
+WaitTime: 1289
+Complete 
+2026-11-19T07:39:23Z EVENT app-end {"spike": "S7", "run": "S7-78-1795073960", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:39:27Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:39:27Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:39:27Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:39:27Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:40:58Z EVENT app-start {"spike": "S7", "run": "S7-79-1795074058", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:40:59Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-79-1795074058 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1495
+WaitTime: 1511
+Complete 
+2026-11-19T07:40:59Z EVENT app-end {"spike": "S7", "run": "S7-79-1795074058", "state": "DONE", "message": "FGS start requested", "seconds": 0.1}
+2026-11-19T07:41:04Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:41:04Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:41:04Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:41:04Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:42:35Z EVENT app-start {"spike": "S7", "run": "S7-80-1795074155", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:42:37Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-80-1795074155 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1112
+WaitTime: 1113
+Complete 
+2026-11-19T07:42:37Z EVENT app-end {"spike": "S7", "run": "S7-80-1795074155", "state": "DONE", "message": "FGS start requested", "seconds": 0.1}
+2026-11-19T07:42:42Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:42:42Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:42:42Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:42:42Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:44:13Z EVENT app-start {"spike": "S7", "run": "S7-81-1795074253", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:44:14Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-81-1795074253 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1195
+WaitTime: 1198
+Complete 
+2026-11-19T07:44:16Z EVENT app-end {"spike": "S7", "run": "S7-81-1795074253", "state": "DONE", "message": "FGS start requested", "seconds": 2.1}
+2026-11-19T07:44:19Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:44:19Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:44:19Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:44:19Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:45:50Z EVENT app-start {"spike": "S7", "run": "S7-82-1795074350", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:45:51Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-82-1795074350 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1135
+WaitTime: 1138
+Complete 
+2026-11-19T07:45:54Z EVENT app-end {"spike": "S7", "run": "S7-82-1795074350", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:45:57Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:45:57Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:45:57Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:45:57Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:47:28Z EVENT app-start {"spike": "S7", "run": "S7-83-1795074448", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:47:29Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-83-1795074448 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1141
+WaitTime: 1146
+Complete 
+2026-11-19T07:47:29Z EVENT app-end {"spike": "S7", "run": "S7-83-1795074448", "state": "DONE", "message": "FGS start requested", "seconds": 0.2}
+2026-11-19T07:47:34Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:47:34Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:47:34Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:47:34Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:49:05Z EVENT app-start {"spike": "S7", "run": "S7-84-1795074545", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:49:07Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-84-1795074545 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1148
+WaitTime: 1154
+Complete 
+2026-11-19T07:49:09Z EVENT app-end {"spike": "S7", "run": "S7-84-1795074545", "state": "DONE", "message": "FGS start requested", "seconds": 2.1}
+2026-11-19T07:49:12Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:49:12Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:49:12Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:49:12Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:50:43Z EVENT app-start {"spike": "S7", "run": "S7-85-1795074643", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:50:44Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-85-1795074643 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1107
+WaitTime: 1114
+Complete 
+2026-11-19T07:50:46Z EVENT app-end {"spike": "S7", "run": "S7-85-1795074643", "state": "DONE", "message": "FGS start requested", "seconds": 2.2}
+2026-11-19T07:50:50Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:50:50Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:50:50Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:50:50Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:52:21Z EVENT app-start {"spike": "S7", "run": "S7-86-1795074741", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:52:22Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-86-1795074741 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1219
+WaitTime: 1227
+Complete 
+2026-11-19T07:52:23Z EVENT app-end {"spike": "S7", "run": "S7-86-1795074741", "state": "DONE", "message": "FGS start requested", "seconds": 0.3}
+2026-11-19T07:52:27Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:52:27Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:52:27Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:52:27Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:53:58Z EVENT app-start {"spike": "S7", "run": "S7-87-1795074838", "extras": {"action": "start", "url": "http://10.0.2.2:18090/blob/1073741824?rate=1000000", "finish": "True", "clearLogs": "None"}}
+2026-11-19T07:53:59Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-87-1795074838 --es action start --es url 'http://10.0.2.2:18090/blob/1073741824?rate=1000000' --es finish true -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1379
+WaitTime: 1386
+Complete 
+2026-11-19T07:54:00Z EVENT app-end {"spike": "S7", "run": "S7-87-1795074838", "state": "DONE", "message": "FGS start requested", "seconds": 0.2}
+2026-11-19T07:54:04Z EVENT screen-off {"wakefulness": "Asleep"}
+2026-11-19T07:54:04Z $ dumpsys deviceidle enable -> rc=0  
+2026-11-19T07:54:04Z $ dumpsys deviceidle force-idle -> rc=0 Now forced in to deep idle mode 
+2026-11-19T07:54:04Z EVENT doze-on {"forceIdle": "Now forced in to deep idle mode", "deep": "IDLE"}
+2026-11-19T07:55:33Z EVENT app-start {"spike": "S7", "run": "S7-88-1795074933", "extras": {"action": "summarize"}}
+2026-11-19T07:55:34Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S7 --es run S7-88-1795074933 --es action summarize -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 1254
+WaitTime: 1263
+Complete 
+2026-11-19T07:55:34Z EVENT app-end {"spike": "S7", "run": "S7-88-1795074933", "state": "DONE", "message": "S7 summarized", "seconds": 0.1}
+2026-11-19T07:55:34Z pulled 117 file(s) to results/35/device
+2026-11-19T07:55:34Z EVENT verdict {"spike": "S7", "status": "DONE", "verdict": "PASS: 20 timeouts, no crash"}
+2026-11-19T07:55:35Z pulled 117 file(s) to results/35/device
+2026-11-19T07:55:35Z EVENT spike-start {"spike": "S9", "remainingMin": 99.6}
+2026-11-19T07:56:09Z EVENT verdict {"spike": "S9", "status": "DONE", "verdict": "PARTIAL: 6 screenshots for visual review (no automatic clipping check; the 30 sample screens and the candidate font are not in R0)"}
+2026-11-19T07:56:09Z pulled 117 file(s) to results/35/device
+2026-11-19T07:56:09Z EVENT spike-start {"spike": "S16", "remainingMin": 99.1}
+2026-11-19T07:56:12Z start emulator: /usr/local/lib/android/sdk/emulator/emulator -avd pf35 -port 5554 -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -camera-back none -camera-front none -netdelay none -netspeed full -sdcard /home/runner/work/_temp/sdcard-35.img -tcpdump /home/runner/work/powerfast-downloader/powerfast-downloader/results/35/s16-full.pcap
+2026-11-19T07:57:02Z EVENT boot {"n": 52, "seconds": 36.7, "attempt": 1, "extra": "-tcpdump /home/runner/work/powerfast-downloader/powerfast-downloader/results/35/s16-full.pcap"}
+2026-11-19T07:57:02Z EVENT app-start {"spike": "S16", "run": "S16-89-1795075022", "extras": {"urls": "https://fsn1-speed.hetzner.com/1GB.bin,https://proof.ovh.net/files/1Gb.dat,https://speed.cloudflare.com/__down?bytes=1073741824", "n": "4", "segMiB": "8"}}
+2026-11-19T07:57:07Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S16 --es run S16-89-1795075022 --es urls 'https://fsn1-speed.hetzner.com/1GB.bin,https://proof.ovh.net/files/1Gb.dat,https://speed.cloudflare.com/__down?bytes=1073741824' --es n 4 --es segMiB 8 -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 4714
+WaitTime: 4715
+Complete 
+2026-11-19T07:57:26Z EVENT app-end {"spike": "S16", "run": "S16-89-1795075022", "state": "DONE", "message": "S16 done", "seconds": 19.3}
+2026-11-19T07:57:26Z pulled 120 file(s) to results/35/device
+2026-11-19T07:57:26Z pulled 120 file(s) to results/35/device
+2026-11-19T07:57:26Z EVENT spike-start {"spike": "S15", "remainingMin": 97.8}
+2026-11-19T07:57:28Z $ cat /data/local/tmp/pf-update.apk | run-as com.powerfast.downloader.spikes sh -c 'mkdir -p files/s15 && cat > files/s15/update.apk' -> rc=0  
+2026-11-19T07:57:28Z $ run-as com.powerfast.downloader.spikes ls -l files/s15/update.apk -> rc=0 -rw-rw-rw- 1 u0_a209 u0_a209 10280678 2026-11-19 07:57 files/s15/update.apk 
+2026-11-19T07:57:28Z $ appops set com.powerfast.downloader.spikes REQUEST_INSTALL_PACKAGES allow -> rc=0  
+2026-11-19T07:57:28Z EVENT app-start {"spike": "S15", "run": "S15-90-1795075048", "extras": {"action": "install", "apk": "s15/update.apk", "flow": "emulator: not shown"}}
+2026-11-19T07:57:28Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S15 --es run S15-90-1795075048 --es action install --es apk s15/update.apk --es flow 'emulator: not shown' -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+TotalTime: 0
+WaitTime: 5
+Complete 
+2026-11-19T07:57:30Z EVENT app-end {"spike": "S15", "run": "S15-90-1795075048", "state": "DONE", "message": "committed 10280678 bytes", "seconds": 2.1}
+2026-11-19T08:00:37Z EVENT app-start {"spike": "S15", "run": "S15-91-1795075237", "extras": {"action": "summarize"}}
+2026-11-19T08:00:37Z $ am start -W -n com.powerfast.downloader.spikes/.automation.AutomationActivity --es spike S15 --es run S15-91-1795075237 --es action summarize -> rc=0 Starting: Intent { cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.powerfast.downloader.spikes/.automation.AutomationActivity
+WaitTime: 55
+Complete 
+2026-11-19T08:00:39Z EVENT app-end {"spike": "S15", "run": "S15-91-1795075237", "state": "DONE", "message": "S15 summarized, versionCode=1", "seconds": 2.3}
+2026-11-19T08:00:39Z pulled 125 file(s) to results/35/device
+2026-11-19T08:00:39Z EVENT verdict {"spike": "S15", "status": "DONE", "verdict": "FAIL: versionCode still 1 after 180 s"}
+2026-11-19T08:00:39Z pulled 125 file(s) to results/35/device
+2026-11-19T08:00:39Z EVENT spike-start {"spike": "S17", "remainingMin": 94.6}
+2026-11-19T08:00:39Z EVENT verdict {"spike": "S17", "status": "N/A", "verdict": "N/A on this matrix: needs an Android 17 (API 37) image and the browser, torrent and FFmpeg components, none of which exist in R0"}
+2026-11-19T08:00:39Z pulled 125 file(s) to results/35/device
+2026-11-19T08:00:39Z pulled 125 file(s) to results/35/device
+2026-11-19T08:00:41Z EVENT verdict {"spike": "S16", "status": "DONE", "verdict": "NOT PROVEN: pcap shows 0 TLS flows / 0 SYNs to proof.ovh.net, app counted 24; per-segment mode 8 connects for N=4; server protocol h2"}

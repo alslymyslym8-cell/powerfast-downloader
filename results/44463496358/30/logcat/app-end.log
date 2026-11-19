@@ -1,0 +1,77 @@
+# evidence: emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush
+11-19 07:01:56.058   509   558 I SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 07:01:56.058   509   558 D SystemServerInitThreadPool: Started executing Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 07:01:56.059   509   558 D SystemServerInitThreadPool: Finished executing Update app-ops uidState in case package com.powerfast.downloader.spikes changed
+11-19 07:01:56.059   509   558 D SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.powerfast.downloader.spikes changed took to complete: 0ms
+11-19 07:01:56.526   509   509 V StorageManagerService: Package com.powerfast.downloader.spikes does not have legacy storage
+11-19 07:02:14.424   509  1007 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 07:02:14.647   509   536 I ActivityManager: Start proc 2674:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 07:02:16.248  2674  2674 I PFAuto  : run S16-68-1795071735 start {segMiB=8, n=4, run=S16-68-1795071735, urls=https://fsn1-speed.hetzner.com/1GB.bin,https://proof.ovh.net/files/1Gb.dat,https://speed.cloudflare.com/__down?bytes=1073741824, spike=S16}
+11-19 07:02:17.682   509   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:02:17.683   509   534 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +3s86ms
+11-19 07:02:18.914  2674  2674 I PFAuto  : [S16] url#1 fsn1-speed.hetzner.com attempt 1: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+11-19 07:02:20.951  2674  2674 I PFAuto  : [S16] url#1 fsn1-speed.hetzner.com attempt 2: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+11-19 07:02:22.233  2674  3443 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 07:02:24.961  2674  2674 I PFAuto  : [S16] url#1 fsn1-speed.hetzner.com attempt 3: java.io.IOException: unexpected end of stream on https://fsn1-speed.hetzner.com/...
+11-19 07:02:24.967  2674  2674 I PFAuto  : [S16] url#1 failed 3 times; trying the next
+11-19 07:02:25.975  2674  2674 I PFAuto  : [S16] url#2 proof.ovh.net attempt 1: protocol=http/1.1 code=206 Server=nginx Content-Length=1
+11-19 07:02:32.011  2674  2674 I PFAuto  : [S16] SHARED_MULTIPLEXED: 8 TCP connects for 4 segments, h2, 4.0 MB/s
+11-19 07:02:32.515  2674  2674 I PFAuto  : [S16] HTTP11_SHARED_POOL: 8 TCP connects for 4 segments, http/1.1, 0.0 MB/s
+11-19 07:02:33.018  2674  2674 I PFAuto  : [S16] POOL_PER_SEGMENT: 8 TCP connects for 4 segments, h2, 0.0 MB/s
+11-19 07:02:33.521  2674  2674 I PFAuto  : [S16] SOCKS5 loopback: {part=2, test=socks5-auth-loopback, status=COMPLETE, sha256Match=true, proxyAccepted=5, proxyAuthOk=5, proxyUpstream=5, originConnections=5, proxyIpRequests=0, allViaProxy=true}
+11-19 07:02:33.524  2674  2674 I PFAuto  : [S16] Wrong password refused=true, direct connections=0
+11-19 07:02:34.468  2674  2674 I PFAuto  : [S16] Internet URL via in-app SOCKS5: HTTP 429
+11-19 07:02:34.470  2674  2674 I PFAuto  : [S16] Saved S16_sdk_gphone_x86_64_20261119-070234.json, S16_sdk_gphone_x86_64_20261119-070234.csv
+11-19 07:02:34.477  2674  2674 I PFAuto  : run S16-68-1795071735 DONE: S16 done
+11-19 07:02:39.528   509  1169 I ActivityManager: Killing 2674:com.powerfast.downloader.spikes/u0a167 (adj 0): REQUEST_INSTALL_PACKAGES changed.
+11-19 07:02:39.529   509  1169 W ActivityTaskManager: Force removing ActivityRecord{492e834 u0 com.powerfast.downloader.spikes/.automation.AutomationActivity t114}: app died, no saved state
+11-19 07:02:39.594   509  1169 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 07:02:39.681   509   536 I ActivityManager: Start proc 4407:com.powerfast.downloader.spikes/u0a167 for pre-top-activity {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.automation.AutomationActivity}
+11-19 07:02:40.054  4407  4407 I PFAuto  : run S15-69-1795071760 start {action=install, apk=s15/update.apk, run=S15-69-1795071760, flow=emulator: not shown, spike=S15}
+11-19 07:02:40.561   509   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:02:40.562   509   534 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +957ms
+11-19 07:02:40.692  4407  4407 I PFAuto  : [S15] Committed; watch for the system prompt (one tap) or a silent update.
+11-19 07:02:40.718   509  2200 I ActivityTaskManager: START u0 {act=android.content.pm.action.CONFIRM_INSTALL flg=0x2000000 pkg=com.google.android.packageinstaller cmp=com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (has extras)} from uid 10089
+11-19 07:02:40.764  4407  4407 I PFAuto  : run S15-69-1795071760 DONE: committed 10280678 bytes
+11-19 07:02:41.817   509   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.google.android.packageinstaller/30/com.android.packageinstaller.PackageInstallerActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:02:41.833   509   534 I ActivityTaskManager: Displayed com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity: +1s183ms
+11-19 07:02:44.650   438  4401 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.powerfast.downloader.spikes/1/com.powerfast.downloader.spikes.automation.AutomationActivity/raw_traces/1795071764647469208.perfetto_trace.pb
+11-19 07:02:45.368   509   535 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=-1: installPackageLI
+11-19 07:02:45.368   509   535 I ActivityManager: Killing 4407:com.powerfast.downloader.spikes/u0a167 (adj 0): stop com.powerfast.downloader.spikes due to installPackageLI
+11-19 07:02:45.369   509   535 W ActivityTaskManager: Force removing ActivityRecord{1ddc7a6 u0 com.powerfast.downloader.spikes/.automation.AutomationActivity t115 f}}: app died, no saved state
+11-19 07:02:45.413   509   553 I PackageManager: Update package com.powerfast.downloader.spikes code path from /data/app/~~BZ0no1C9P9eHIrglVjlSuQ==/com.powerfast.downloader.spikes-6o-JayNodptWTqSsP-i6lg== to /data/app/~~-FVgq_FbCZHiKitZ5Dd43g==/com.powerfast.downloader.spikes--0VlPKlGgxFBmMkCAhOmxQ==; Retain data and using new
+11-19 07:02:45.413   509   553 I PackageManager: Update package com.powerfast.downloader.spikes resource path from /data/app/~~BZ0no1C9P9eHIrglVjlSuQ==/com.powerfast.downloader.spikes-6o-JayNodptWTqSsP-i6lg== to /data/app/~~-FVgq_FbCZHiKitZ5Dd43g==/com.powerfast.downloader.spikes--0VlPKlGgxFBmMkCAhOmxQ==; Retain data and using new
+11-19 07:02:45.635   509   553 I ActivityManager: Force stopping com.powerfast.downloader.spikes appid=10167 user=0: pkg removed
+11-19 07:02:45.635   509   553 I ActivityManager: Killing 0:com.powerfast.downloader.spikes/u0a167 (adj -10000): stop com.powerfast.downloader.spikes due to pkg removed
+11-19 07:02:45.649  1490  1490 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) }
+11-19 07:02:45.649  1479  1479 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.powerfast.downloader.spikes. Reason: package android.intent.action.PACKAGE_REMOVED
+11-19 07:02:45.659   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+11-19 07:02:45.720   509   536 W ActivityManager: ProcessRecord{1299531 0:com.powerfast.downloader.spikes/u0a167} start not valid, killing pid=4498, killedByAm=true;No entry in mProcessNames;pendingStart=false;
+11-19 07:02:45.728   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+11-19 07:02:45.728   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+11-19 07:02:45.838   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+11-19 07:02:45.838   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+11-19 07:02:45.838   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+11-19 07:02:45.838   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+11-19 07:02:45.839   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+11-19 07:02:45.839   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+11-19 07:02:45.840  1490  1490 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) }
+11-19 07:02:45.842  1479  1479 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.powerfast.downloader.spikes. Reason: package android.intent.action.PACKAGE_ADDED
+11-19 07:02:45.844   656   656 D AvrcpMediaPlayerList: Name of package changed: com.powerfast.downloader.spikes
+11-19 07:02:46.013   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+11-19 07:02:46.013   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+11-19 07:02:46.013   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+11-19 07:02:46.013   509   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+11-19 07:02:46.031  1490  1490 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.powerfast.downloader.spikes flg=0x4000010 (has extras) }
+11-19 07:02:46.083   509   536 I ActivityManager: Start proc 4545:com.powerfast.downloader.spikes/u0a167 for broadcast {com.powerfast.downloader.spikes/com.powerfast.downloader.spikes.s15.S15UpdatedReceiver}
+11-19 07:02:46.494  1618  4566 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.powerfast.downloader.spikes flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+11-19 07:02:46.524  1618  4567 I FontsPackageChangeOp: Package com.powerfast.downloader.spikes has no metadata
+11-19 07:02:46.640  1618  4566 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://6Rzjo9dEX9XV3eBKcZAoDXSFzKKnv-tvIcKfrjlIysNA3GxZYorgj1ZfUPC4xQTnE4nVIUwNxrwWpE_916gezg==@com.powerfast.downloader.spikes/ was not found. Marking affiliation data as stale...
+11-19 07:02:46.728  1618  4570 W SQLiteLog: (28) double-quoted string literal: "com.powerfast.downloader.spikes"
+11-19 07:02:52.385  4545  4663 D ProfileInstaller: Installing profile for com.powerfast.downloader.spikes
+11-19 07:02:53.457   509  1169 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.powerfast.downloader.spikes/.automation.AutomationActivity (has extras)} from uid 2000
+11-19 07:02:53.664  4545  4545 I PFAuto  : run S15-70-1795071774 start {action=summarize, run=S15-70-1795071774, spike=S15}
+11-19 07:02:54.223   509   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.powerfast.downloader.spikes/2/com.powerfast.downloader.spikes.automation.AutomationActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-19 07:02:54.255   509   534 I ActivityTaskManager: Displayed com.powerfast.downloader.spikes/.automation.AutomationActivity: +763ms
+11-19 07:02:54.258  4545  4545 I PFAuto  : [S15] Saved S15_sdk_gphone_x86_64_20261119-070253.json, S15_sdk_gphone_x86_64_20261119-070253.csv
+11-19 07:02:54.323  4545  4545 I PFAuto  : run S15-70-1795071774 DONE: S15 summarized, versionCode=2

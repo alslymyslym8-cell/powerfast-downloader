@@ -14,6 +14,7 @@ import com.powerfast.model.NetworkRule
 import com.powerfast.model.ProbeResult
 import com.powerfast.model.Settings
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -119,8 +120,11 @@ class AddViewModel : ViewModel() {
     val canSubmit: Boolean get() = urlValid && checksumValid && !busy && probe !is ProbeUi.Loading
 
     fun onUrlChange(value: String) {
+        val oldName = (probe as? ProbeUi.Done)?.result?.fileName
+        if (name == oldName) name = ""
         url = value
         probeJob?.cancel()
+        probe = ProbeUi.Idle
         if (com.powerfast.downloader.ui.torrent.isMagnet(value)) {
             route = AddRoute.Magnet(value.trim())
             return
@@ -148,7 +152,10 @@ class AddViewModel : ViewModel() {
 
     private suspend fun runProbe() {
         probe = ProbeUi.Loading
-        val result = runCatching { api.probe(url.trim(), headers()) }
+        val target = url.trim()
+        val result = runCatching { api.probe(target, headers()) }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (url.trim() != target) return
         probe = result.fold(
             onSuccess = { r -> r.error?.let { ProbeUi.Failed(it) } ?: ProbeUi.Done(r) },
             onFailure = { e -> ProbeUi.Failed(e.message ?: e.javaClass.simpleName) },

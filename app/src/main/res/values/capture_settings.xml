@@ -7,4 +7,5 @@
     <string name="batch_range">النطاق للنجمة، مثل 001-120 أو a-f</string>
     <string name="batch_invalid">أدخل رابطًا صالحًا ونطاقًا تصاعديًا حتى 10000 عنصر</string>
     <string name="batch_count">%1$d رابطًا</string>
+    <string name="capture_open_page">فتح الصفحة في المتصفح المدمج</string>
 </resources>

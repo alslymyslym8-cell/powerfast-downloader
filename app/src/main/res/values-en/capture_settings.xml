@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capture_links_setting">Show PowerFast in Open with for download links</string>
+    <string name="capture_clipboard_offer">A download link is on the clipboard</string>
+</resources>

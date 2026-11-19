@@ -94,12 +94,10 @@ private fun SpikeList(onOpen: (Spike) -> Unit) {
     Text("PowerFast device spikes · core ${PowerFastCore.VERSION}", style = MaterialTheme.typography.bodySmall)
     val d = DeviceInfo.map()
     Text("${d["manufacturer"]} ${d["model"]} · Android ${d["release"]} (SDK ${d["sdkInt"]})", style = MaterialTheme.typography.bodyMedium)
-    if (!DeviceInfo.isSamsung) {
-        Text(
-            "This device is not a Samsung device. Results from it are outside the agreed device set (D-096/D-097) and are recorded as such.",
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
+    Text(
+        "يعمل على أي هاتف أندرويد 8 فأحدث، من أي شركة. يُسجَّل نوع الجهاز وإصدار أندرويد مع كل نتيجة. / Works on any Android 8+ phone from any manufacturer; the device and Android version are recorded with every result (D-099).",
+        style = MaterialTheme.typography.bodySmall,
+    )
     Field("رابط الاختبار (https) / Test URL for S6, S7, S16", url) {
         url = it
         SpikeSettings.setTestUrl(context, it)

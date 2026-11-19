@@ -61,7 +61,7 @@ R0 is the foundations release that precedes any user-facing feature (Development
 | `:app` | PowerFast Downloader shell only: Compose, Arabic-first resources (`values/` = Arabic, `values-en/` = English), RTL, per-app language config, minSdk 26, targetSdk 36. |
 | `:spikes` | Separate measurement app `com.powerfast.downloader.spikes` with one screen per R0 device spike (S1, S2 device part, S6, S7, S8, S15, S16 device part, S19). Each screen shows its pass criterion from `SPIKES/DEVICE_SPIKE_REQUESTS.md` and writes JSON + CSV results that can be shared. Measurement only; nothing circumvention-related. |
 
-Device set: Galaxy Tab S7+, Galaxy S23 Ultra, Galaxy S24 Ultra (D-096). Non-Samsung brands are out of scope (D-097) and recorded as NOT INVESTIGATED.
+Device set: the spikes app runs on any Android 8+ phone from any manufacturer (D-099). The sponsor's own devices are Galaxy Tab S7+, Galaxy S23 Ultra and Galaxy S24 Ultra (D-096); results from any other phone are welcome and are recorded per model and Android/skin version.
 
 ### How CI builds
 Nothing can be built in the authoring workspace (Maven Central, Google Maven and the Gradle distribution server are blocked there). Builds run in GitHub Actions on the sponsor's private repository:
@@ -80,7 +80,7 @@ Local build (on a machine with internet and the Android SDK): `./gradlew :core:t
 
 Library versions in `gradle/libs.versions.toml` are the newest the engineer knew and are **to be verified by the first CI run**.
 
-### Installing the spikes APK on the Samsung devices and returning results
+### Installing the spikes APK on any Android phone and returning results
 1. Download the `debug-apks` artifact of the latest green run (repository → Actions → run → Artifacts), unzip, copy `powerfast-spikes-debug.apk` to the device.
 2. One UI 6+: if **Auto Blocker** blocks the install, turn it off temporarily (Settings → Security and privacy → Auto Blocker) and back on afterwards.
 3. Open the APK from *My Files*, allow *My Files* to install unknown apps; if Play Protect warns, choose *More details → Install anyway* (the build came from your own repository's CI).

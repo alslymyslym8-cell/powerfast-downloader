@@ -20,6 +20,7 @@ import java.util.TimeZone
 object DeviceInfo {
     fun map(): Map<String, Any?> = linkedMapOf(
         "manufacturer" to Build.MANUFACTURER,
+        "skin" to skin,
         "brand" to Build.BRAND,
         "model" to Build.MODEL,
         "device" to Build.DEVICE,
@@ -33,6 +34,16 @@ object DeviceInfo {
     )
 
     val isSamsung: Boolean get() = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+    /** Android skin, recorded with results so any phone can be compared (D-099). */
+    val skin: String get() = when (Build.MANUFACTURER.lowercase(Locale.ROOT)) {
+        "samsung" -> "One UI"
+        "xiaomi", "redmi", "poco" -> "HyperOS/MIUI"
+        "oppo", "realme", "oneplus" -> "ColorOS/OxygenOS"
+        "vivo", "iqoo" -> "Funtouch/OriginOS"
+        "huawei", "honor" -> "EMUI/HarmonyOS/MagicOS"
+        "google" -> "Pixel"
+        else -> Build.MANUFACTURER
+    }
 }
 
 fun isoNow(): String = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ", Locale.ROOT).format(Date())

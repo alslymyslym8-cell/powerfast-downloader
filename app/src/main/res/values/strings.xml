@@ -5,7 +5,7 @@
     <string name="app_name">PowerFast Downloader</string>
     <string name="shell_title">PowerFast Downloader</string>
     <string name="shell_subtitle">نسخة الأساس R0 — لا توجد ميزات بعد</string>
-    <string name="shell_body">هذا هيكل التطبيق فقط. مرحلة R0 تبني الأساس الهندسي: محرك التنزيل المقسّم، وسجل التقدّم، والاختبارات، وتطبيق القياسات (spikes) لأجهزة سامسونج.</string>
+    <string name="shell_body">هذا هيكل التطبيق فقط. مرحلة R0 تبني الأساس الهندسي: محرك التنزيل المقسّم، وسجل التقدّم، والاختبارات، وتطبيق القياسات (spikes) لأي هاتف أندرويد.</string>
     <string name="shell_core_version">إصدار النواة: %1$s</string>
     <string name="shell_app_version">إصدار التطبيق: %1$s</string>
     <string name="shell_direction_check">اتجاه الواجهة: من اليمين إلى اليسار عند اختيار العربية</string>

@@ -277,7 +277,7 @@ object S2 {
             "downloadsVerified" to completes.size,
             "sha256Mismatches" to mismatches,
             "verdictSoFar" to if (completes.isEmpty()) "no finished download yet" else if (mismatches == 0) "0 byte differences so far" else "BYTE DIFFERENCES FOUND",
-            "powerCutMethod" to "forced restart (Side + Volume Down); not a true battery pull",
+            "powerCutMethod" to "forced restart (phone-specific key combination); not a true battery pull",
             "criterion" to SpikeCatalog.S2.passCriterion,
         )
         val files = ResultWriter.write(c, "S2", summary, rows, listOf("s2", "boot"))

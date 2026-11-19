@@ -1,0 +1,25 @@
+name: Device verdict auditor tests
+
+on:
+  push:
+    branches: [audit/device-verdict-gate]
+    paths:
+      - 'tools/device-tests/audit_verdicts.py'
+      - 'tools/device-tests/test_audit_verdicts.py'
+      - '.github/workflows/device-verdict-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditor-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run auditor unit tests
+        run: python3 -m unittest discover -s tools/device-tests -p 'test_audit_verdicts.py' -v

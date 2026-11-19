@@ -6,13 +6,13 @@ Test_Case_Inventory has been run, and the code is not integrated into a released
 Update this file and re-run build_master.py to refresh every status."""
 
 CI = {
-    # branch: (run id, commit, finished (UTC), conclusion, test tasks)
-    'r1a-engine': ('44459021218', '2b68f40', '2026-11-19T04:32Z', 'success', ':core:test, :downloads:testDebugUnitTest'),
-    'main': ('44459593243', '6656e9d', '2026-11-19T04:37Z', 'success', ':core:test'),
-    'r1b-browser': ('44459689704', '83a21de', 'in progress at generation', 'pending', ':browser tests'),
-    'r1b-streams': ('44460106150', 'bdee7dd', 'in progress at generation', 'pending', ':streams-core'),
-    'r1b-torrent': ('44459503535', 'aa3d39d', 'in progress at generation', 'pending', ':torrent (skeleton)'),
-    'r1a-discovery': (None, 'e453b38', 'no discovery commit yet', 'none', ':discovery not yet in repository'),
+    # branch: (run id, commit, finished (UTC), conclusion, test tasks) — latest completed CI run per branch, read 2026-11-19 ~05:30Z
+    'r1a-engine': ('44461519636', '5d321ad', '2026-11-19T04:54Z', 'success', ':core:test, :downloads:testDebugUnitTest'),
+    'main': ('44462646973', '559d8d7', '2026-11-19T05:04Z', 'success', ':core:test'),
+    'r1b-browser': ('44462917778', '131d009', '2026-11-19T05:07Z', 'success', ':browser tests'),
+    'r1b-streams': ('44461465980', 'a92a856', '2026-11-19T04:54Z', 'success', ':streams-core:test'),
+    'r1b-torrent': ('44460843661', 'a1aa6aa', '2026-11-19T04:48Z', 'success', ':torrent tests (logic)'),
+    'r1a-discovery': ('44464971173', '92ad0de', '2026-11-19T05:24Z', 'success', ':discovery tests'),
 }
 
 def ci_ref(branch):
@@ -47,24 +47,25 @@ CAP = {
     'captive_portal': ('r1a-engine', 'r1a/LogicTest.captivePortalExpectation; ReviewFixesTest', 'HTML-instead-of-file / captive-portal guard', 'only HTML-200 portal style (X5 limits)'),
     'header_injection': ('r1a-engine', 'r1a/LogicTest (secretHeadersAreRecognised, headerInjectionIsRejected)', 'secret headers recognised for redaction; CR/LF injection rejected', 'JVM'),
     'queue': ('r1a-engine', 'r1a/LogicTest.queueSelectionIsFifoByPositionAndRespectsLimit; downloads/DownloadsLogicTest', 'FIFO queue with concurrency limit', 'JVM'),
-    'browser_classifier': ('r1b-browser', 'MediaClassifierTest (7); DrmClassificationTest (11); BrowserRulesTest; HostsMatcherTest; AddressInputTest', 'MIME-then-extension media classification; 7-class protection classification', 'CI result pending at generation time'),
-    'streams_parsers': ('r1b-streams', 'streams-core (HLS/DASH parsers, ProtectionClassifier, SegmentJournal) — no test file found in the branch checkout read on 2026-11-19', 'none yet', 'work in progress'),
-    'torrent': ('r1b-torrent', 'TorrentApi contract only; PackagingProbe (androidTest)', 'none yet', 'skeleton'),
-    'discovery': ('r1a-discovery', ':discovery module not yet committed', 'none yet', 'other agent building it'),
+    'browser_classifier': ('r1b-browser', 'MediaClassifierTest; DrmClassificationTest; CorrelationTest; BrowserRulesTest; HostsMatcherTest; AddressInputTest', 'MIME-then-extension classification, grouping under the master manifest, byte-range collapse, 7-class protection, cookie hand-off only with consent', 'JVM only; WebView capture rate not measured (spike S5)'),
+    'streams_parsers': ('r1b-streams', 'HlsParserTest; DashParserTest; ProtectionTest; SelectionAndJournalTest', 'HLS/DASH parsing (variants, renditions, keys, LL tags, templates, timelines, sidx), quality modes, output container by codecs, manifest validation, segment journal', 'JVM; local test HTTP server; Media3 remux path not covered by these tests'),
+    'streams_download': ('r1b-streams', 'StreamDownloaderTest (hlsTsSegmentsJoinedInOrder…, transientErrorsRetriedAndMissingPartFailsNotSkipped, pauseThenResumeFetchesOnlyMissingParts, resumeAfterCrashWithTornJournal…, clearKeyAes128DecryptsWithKeyFromPlaylistKeyUri, dashSeparateVideoAudioAndSegmentBaseSidx, drmInInitSegmentStopsTheJob, hlsSubtitleSideFileJoined)', 'segment download, retry, resume, TS join, AES-128 clear-key decryption, DRM stop', 'JVM; no device run; AES-128 path still referred to counsel (FR-149, B-0357)'),
+    'torrent': ('r1b-torrent', 'TorrentLogicTest', 'magnet parsing (v1/v2/hybrid), priorities, seeding rules, path containment, proxy fail-closed rules, resume record', 'logic only — no libtorrent transfer has run in a test'),
+    'discovery': ('r1a-discovery', 'SignatureCoverageTest; TextSniffTest; StructuralDetectionTest; ManifestInspectionTest; ProtectionTest; ContentDispositionTest; UrlResolverTest; RedactionTest; DiagnosticReportTest; AdapterRegistryTest; IdentificationPipelineTest; RegistryConsistencyTest', 'signature rules match synthesised bytes and refuse truncated input; text/ZIP/OPC/ODF structure; manifest first look; 7 protection classes; URL classes; redaction; unknown-resource report; adapter registry; capability separation', 'synthetic fixtures, not a real-file corpus (TC-01152…); not yet integrated in the R1a probe'),
 }
 
 def status(cap):
     """§22 status for a capability backed by CAP[cap]."""
     branch = CAP[cap][0]
-    if green(branch) and cap not in ('streams_parsers', 'torrent', 'discovery'):
+    if green(branch):
         return 'Partially Supported'
     return 'Unsupported'
 
 def test_status(cap):
     branch = CAP[cap][0]
-    if green(branch) and cap not in ('streams_parsers', 'torrent', 'discovery'):
+    if green(branch):
         return 'JVM tests passed in CI; functional/device tests not run'
-    return 'Not run (code %s)' % ('in development' if cap != 'discovery' else 'not yet committed')
+    return 'Not run (code in development)'
 
 def test_evidence(cap):
     branch, tests, proven, limit = CAP[cap]

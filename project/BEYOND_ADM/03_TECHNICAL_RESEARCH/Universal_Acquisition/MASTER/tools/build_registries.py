@@ -4,7 +4,7 @@ Run: python3 -I build_registries.py   (reads project files and tools/src_snapsho
 import json, re, sys, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-import data_formats, data_media, data_net, data_adapters, evidence as EV
+import data_formats, data_media, data_net, data_adapters, evidence as EV, align_apply
 
 S = M + 'tools/src_snapshots/'
 TIKA = json.load(open(S + 'tika.json'))
@@ -123,7 +123,9 @@ STATUS_COLS = ['detection_support', 'analysis_support', 'download_support', 'res
 NA = 'N/A'
 UNS = 'Unsupported'
 written = {}
+ALIGNED = {}
 def out(name, rows, cols):
+    ALIGNED[name] = align_apply.apply(name, rows)
     n = wcsv(M + name, rows, cols)
     written[name] = n
     return n
@@ -711,6 +713,8 @@ src_rows = [
  ('SRC-01010', 'gh run list (repository alslymyslym8-cell/powerfast-downloader), read 2026-11-19 ~04:45Z', 'GitHub Actions CI run results of the product branches', 'Own CI results', 'Project', TODAY, 'test evidence (JVM)'),
  ('SRC-01011', '/home/claude/pf-r1a-engine core/src/test and core/src/main (read 2026-11-19)', 'R1a engine test sources (test names and scope)', 'Own source code', 'Project', TODAY, 'C (own code)'),
  ('SRC-01012', '/home/claude/pf-r1b-browser browser/src (MediaClassifier.kt, tests) read 2026-11-19', 'R1b browser logic sources', 'Own source code', 'Project', TODAY, 'C (own code)'),
+ ('SRC-01013', 'branch r1a-discovery @92ad0de discovery/src/main/resources/com/powerfast/discovery/registry/*.csv and src/test (read-only snapshot in MASTER/tools/src_snapshots/discovery_92ad0de)', ':discovery module registries and tests (other agent)', 'Own source code', 'Project', TODAY, 'C (own code)'),
+ ('SRC-01014', 'branches r1b-streams @a92a856, r1b-torrent @a1aa6aa, r1b-browser @131d009 test sources (read 2026-11-19)', 'R1b module test sources', 'Own source code', 'Project', TODAY, 'C (own code)'),
 ]
 for l in LIBS:
     src_rows.append((l['src'], 'https://raw.githubusercontent.com/%s/%s/%s' % (l['repo'], l['commit'], l['licence_file']) if l['licence_file'] else 'https://github.com/%s (licence file not found on GitHub raw)' % l['repo'],
@@ -718,6 +722,21 @@ for l in LIBS:
 SRC_COLS = ['source_id', 'url_or_path', 'title', 'source_type', 'publisher', 'publication_date', 'access_date', 'app_ids', 'app_version_covered', 'reliability_tier', 'accessed_by', 'notes']
 out('SOURCE_REGISTRY_staging_D105.csv', [dict(zip(SRC_COLS, [s[0], s[1], s[2], s[3], s[4], s[5], TODAY, '', '', s[6], 'UA research lead (D-105)', 'D-105 staging; block SRC-01001…SRC-01999 reserved for D-105 to avoid collisions with concurrent intake'])) for s in src_rows], SRC_COLS)
 
-json.dump({'libs': LIBS, 'written': written}, open(M + 'tools/_build_state.json', 'w'), indent=1)
+import align as AL
+rec = []
+for pid, did in AL.PRT_MAP.items():
+    d = AL.DPRO.get(did)
+    mine = next((r for r in prot_rows if r['protocol_id'] == pid), None)
+    if d and mine:
+        for col_d, col_m in (('detection_support', 'detection_support'), ('download_support', 'download_support'), ('resume_support', 'resume_support')):
+            if d[col_d] == 'Fully Supported':
+                rec.append({'registry': 'protocols', 'item': '%s / :discovery %s' % (pid, did), 'capability': col_m, 'discovery_self_reported': d[col_d], 'd105_registry': mine.get(col_m, ''),
+                            'reason': 'D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 "required functional tests")'})
+for r in AL.DENC.values():
+    if r['detection_support'] == 'Fully Supported':
+        rec.append({'registry': 'encryption', 'item': ':discovery ' + r['id'], 'capability': 'detection_support', 'discovery_self_reported': 'Fully Supported', 'd105_registry': 'Partially Supported', 'reason': 'as above'})
+wcsv(M + 'STATUS_RECONCILIATION_D105.csv', rec, ['registry', 'item', 'capability', 'discovery_self_reported', 'd105_registry', 'reason'])
+written['STATUS_RECONCILIATION_D105.csv'] = len(rec)
+json.dump({'libs': LIBS, 'written': written, 'aligned': ALIGNED}, open(M + 'tools/_build_state.json', 'w'), indent=1)
 for k, v in written.items():
     print('%-45s %6d' % (k, v))

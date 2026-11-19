@@ -1,0 +1,39 @@
+registry,item,capability,discovery_self_reported,d105_registry,reason
+protocols,PRT-001 / :discovery https,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-001 / :discovery https,download_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-001 / :discovery https,resume_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-003 / :discovery http,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-003 / :discovery http,download_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-003 / :discovery http,resume_support,Fully Supported,Unsupported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-018 / :discovery webdav,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-094 / :discovery webdav,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-013 / :discovery ftp,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-014 / :discovery ftps,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-016 / :discovery sftp,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-017 / :discovery scp,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-019 / :discovery smb,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-020 / :discovery nfs,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-092 / :discovery tftp,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-021 / :discovery rsync,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-093 / :discovery afp,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-044 / :discovery content,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-079 / :discovery magnet,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-029 / :discovery ed2k,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-035 / :discovery ipfs,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-088 / :discovery ipns,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-042 / :discovery data,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-043 / :discovery blob,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-034 / :discovery nntp,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-041 / :discovery gopher,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-045 / :discovery s3,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+protocols,PRT-047 / :discovery gs,detection_support,Fully Supported,Partially Supported,"D-105 caps JVM/CI evidence at Partially Supported until the functional cases of Test_Case_Inventory run (Directive §22 ""required functional tests"")"
+encryption,:discovery aes-128-hls,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery sample-aes-hls,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery sample-aes-ctr-hls,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery cenc,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery cens,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery cbc1,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery cbcs,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery zip-traditional,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery zip-aes,detection_support,Fully Supported,Partially Supported,as above
+encryption,:discovery luks,detection_support,Fully Supported,Partially Supported,as above

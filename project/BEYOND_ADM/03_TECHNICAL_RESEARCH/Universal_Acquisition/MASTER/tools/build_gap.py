@@ -162,6 +162,16 @@ def reg_lookup(sec, text):
         if a in r['name'].lower():
             return r, idc
     return None
+CODE = {'P_DISCOVERY_ENGINE': ':discovery (r1a-discovery 92ad0de, CI green): IdentificationPipelineTest', 'P_RULEPACK_CORE': ':discovery signatures.csv 471 rules, SignatureCoverageTest (synthetic bytes)',
+        'P_UNKNOWN_REPORT': ':discovery DiagnosticReportTest', 'P_CONFIDENCE': ':discovery IdentificationPipelineTest (scoring, conflicts)', 'P_CAP_SEPARATION': ':discovery capabilityAssessmentKeepsCapabilitiesSeparate',
+        'P_ADAPTER_INTERFACE': ':discovery AdapterRegistryTest', 'P_PROTOCOL_IDENT': ':discovery UrlResolverTest.realTimeAndOtherSchemes', 'P_PIPELINE': ':discovery IdentificationPipelineTest (engine selection)',
+        'P_LOG_REDACTION': ':discovery RedactionTest; r1b-browser BrowserRulesTest.redaction; r1a-engine secretHeadersAreRecognised', 'P_CDN_IDENT': ':discovery UrlResolverTest.cdnRecognition',
+        'P_DRM_7CLASS': ':discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest', 'P_DRM_SYSTEM_IDS': ':discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues',
+        'P_ENC_SCHEMES': ':discovery encryption_schemes.csv; ProtectionTest', 'P_MANIFEST_ANALYSIS': 'r1b-streams HlsParserTest / DashParserTest; :discovery ManifestInspectionTest',
+        'P_MANIFEST_VALIDATE': 'r1b-streams SelectionAndJournalTest.manifestValidationFindings', 'P_QUALITY_SELECT': 'r1b-streams SelectionAndJournalTest.qualityModes', 'P_OUTPUT_CONTAINER': 'r1b-streams outputContainerFollowsCodecs',
+        'P_SUBTITLE_TRACKS': 'r1b-streams audioAndSubtitleSelection; hlsSubtitleSideFileJoined', 'P_SEGMENT_VALIDATE': 'r1b-streams transientErrorsRetriedAndMissingPartFailsNotSkipped (partial)',
+        'P_CORRELATION': 'r1b-browser CorrelationTest', 'P_SEED_DEFAULTS': 'r1b-torrent TorrentLogicTest (metered network stops seeding by default)', 'P_DNS_LEAK': 'r1a-engine OT3ProxyBypassTest (0 local DNS); r1b-torrent proxy rules (partial)',
+        'P_DISCOVERY_PANEL': 'r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read', 'P_JS_HOOKS': 'r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only)'}
 rows = []
 CNT = collections.Counter()
 for it in ITEMS:
@@ -296,10 +306,10 @@ for it in ITEMS:
                  'verdict': v, 'feature_db_ids': '; '.join(exp[0]), 'fully_covering_rows': '; '.join(full), 'partial_rows': '; '.join(part), 'fr_ids': '; '.join(exp[1]),
                  'test_case_ids_existing': '; '.join(exp[2][:12]) + (' …' if len(exp[2]) > 12 else ''), 'test_case_ids_proposed': '; '.join(tcs),
                  'rules_or_deliverables': refs if typ in ('RULE', 'RES', 'PROC', 'CTX') or rules else '; '.join(rules), 'registry_ids': reg_ref,
-                 'proposal_id': SID.get(prop, ''), 'proposal_key': prop, 'release_existing': '; '.join(exp[3]), 'release_d105': rel or '',
+                 'proposal_id': SID.get(prop, ''), 'proposal_key': prop, 'code_state_on_branches': CODE.get(prop, ''), 'release_existing': '; '.join(exp[3]), 'release_d105': rel or '',
                  'gap_note': note})
 GCOLS = ['req_id', 'section', 'section_title', 'group', 'requirement_text', 'requirement_type', 'verdict', 'feature_db_ids', 'fully_covering_rows', 'partial_rows', 'fr_ids',
-         'test_case_ids_existing', 'test_case_ids_proposed', 'rules_or_deliverables', 'registry_ids', 'proposal_id', 'proposal_key', 'release_existing', 'release_d105', 'gap_note']
+         'test_case_ids_existing', 'test_case_ids_proposed', 'rules_or_deliverables', 'registry_ids', 'proposal_id', 'proposal_key', 'code_state_on_branches', 'release_existing', 'release_d105', 'gap_note']
 wcsv(M + 'Directive_Gap_Analysis.csv', rows, GCOLS)
 
 # proposed release changes (existing rows whose release conflicts with D-105 placement)

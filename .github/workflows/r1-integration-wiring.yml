@@ -1,0 +1,17 @@
+name: R1a R1b integration wiring checks
+on:
+  push:
+    branches: [test/r1a-r1b-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wiring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m unittest discover -s tools -p 'test_r1_integration_wiring.py' -v

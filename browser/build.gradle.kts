@@ -54,6 +54,8 @@ room {
 
 dependencies {
     api(project(":model"))
+    // D-106: one shared clear-key AES-128 policy flag (StreamPolicy.CLEAR_KEY_AES128); pure JVM.
+    implementation(project(":streams-core"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.webkit)

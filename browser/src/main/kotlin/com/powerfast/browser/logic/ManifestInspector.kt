@@ -1,29 +1,33 @@
 package com.powerfast.browser.logic
 
+import com.powerfast.streams.model.StreamPolicy
+
 /**
  * Protection status of a captured item.
  * DRM: EME/Widevine/PlayReady/FairPlay (SAMPLE-AES*, a key format other than identity, skd:// keys, DASH
- * ContentProtection). ENCRYPTED: HLS AES-128 with an identity key; not offered in R1b either (ODM-0974 key
- * handling waits for legal review). Neither is ever offered for download; no circumvention of any kind.
+ * ContentProtection) — never offered; no circumvention of any kind. ENCRYPTED: plain HLS AES-128 with an
+ * identity key served by the playlist's own key URI — offered only while the shared D-106 policy flag
+ * [StreamPolicy.CLEAR_KEY_AES128] is on (the same flag :streams uses), so browser and streams agree.
  */
 enum class Protection { NONE, DRM, ENCRYPTED, UNKNOWN;
-    val downloadable: Boolean get() = this == NONE
+    val downloadable: Boolean get() = this == NONE || (this == ENCRYPTED && StreamPolicy.CLEAR_KEY_AES128)
 }
 
 /**
  * The seven classes of D-105 §7.5. Ordinary encryption, access authentication and commercial DRM are kept apart.
- * Only UNENCRYPTED and AUTH_REQUIRED (with the user's cookie consent) are ever offered for download.
+ * Offered: UNENCRYPTED, AUTH_REQUIRED (with the user's cookie consent) and, under D-106, ENCRYPTED_AUTHORIZED_KEY.
  */
 enum class DrmClass {
     UNENCRYPTED,
-    ENCRYPTED_AUTHORIZED_KEY,   // e.g. HLS AES-128 with a key served to the session; not offered in R1b (legal review, ODM-0974)
+    ENCRYPTED_AUTHORIZED_KEY,   // plain HLS AES-128, key served to the session; offered only under D-106 (StreamPolicy.CLEAR_KEY_AES128)
     DRM_PROTECTED,              // CENC / SAMPLE-AES / ContentProtection in the manifest
     REQUIRES_LICENSE,           // the page asked for an EME key system (licence exchange)
     AUTH_REQUIRED,              // the server wants a signed-in session (401/403 on inspection)
     UNSUPPORTED_ENCRYPTION,     // an encryption method we do not know
     UNKNOWN;                    // not inspected yet or inspection failed for another reason
 
-    val offerable: Boolean get() = this == UNENCRYPTED || this == AUTH_REQUIRED
+    val offerable: Boolean get() = this == UNENCRYPTED || this == AUTH_REQUIRED ||
+        (this == ENCRYPTED_AUTHORIZED_KEY && StreamPolicy.CLEAR_KEY_AES128)
 }
 
 data class Track(val type: String, val language: String?, val name: String?, val uri: String?)

@@ -59,11 +59,12 @@ class DrmClassificationTest {
     }
 
     @Test
-    fun aes128IdentityIsEncryptedAndNotOffered() {
+    fun aes128IdentityIsEncryptedAndFollowsTheSharedPolicy() {
         val media = "#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"https://k.example/key.bin\",IV=0x1234\n#EXTINF:4,\ns.ts\n#EXT-X-ENDLIST\n"
         val info = ManifestInspector.inspectHls(media)!!
         assertEquals(Protection.ENCRYPTED, info.protection)
-        assertFalse(info.protection.downloadable)
+        // D-106: same answer as :streams (StreamPolicy.CLEAR_KEY_AES128).
+        assertEquals(com.powerfast.streams.model.StreamPolicy.CLEAR_KEY_AES128, info.protection.downloadable)
         assertEquals(4.0, info.durationSeconds!!, 0.001)
     }
 

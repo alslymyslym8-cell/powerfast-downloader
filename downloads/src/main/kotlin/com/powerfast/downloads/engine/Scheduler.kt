@@ -97,7 +97,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
 
         val stillRunning = synchronized(runners) { runners.size }
         val soon = nextWake != null && nextWake - now <= KEEP_HOST_FOR_WAKE_MS
-        val wantHost = stillRunning > 0 || candidates.isNotEmpty() || soon
+        val wantHost = stillRunning > 0 || candidates.isNotEmpty() || soon || rt.worksNeedHost()
 
         if (wantHost && !rt.hosts.ready) {
             rt.hosts.request(fromBoot)

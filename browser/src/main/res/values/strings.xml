@@ -117,7 +117,7 @@
     <string name="download_scheme_unsupported">blob: and data: downloads are not supported yet; start the download from a normal link.</string>
     <string name="downloads_not_connected">The download service is not connected to the browser.</string>
     <string name="drm_auth_required">Authentication required</string>
-    <string name="drm_encrypted_key">Encrypted (site key) — not supported</string>
+    <string name="drm_encrypted_key">Encrypted (key from the site, AES-128)</string>
     <string name="drm_protected">Protected (DRM) — can\'t be downloaded</string>
     <string name="drm_requires_license">Protected (DRM, needs a licence) — can\'t be downloaded</string>
     <string name="drm_unencrypted">Not encrypted</string>

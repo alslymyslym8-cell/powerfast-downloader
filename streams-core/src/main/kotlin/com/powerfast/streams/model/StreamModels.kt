@@ -206,10 +206,20 @@ class StreamRefusedException(
 /** Policy switches; defaults follow FR-384 and Circumvention_Exclusions.md as of 2026-11-19. */
 data class StreamPolicy(
     /** B-0357 class (b): clear-key AES-128 HLS with the key from the playlist's own key URI and no DRM signal. */
-    val allowClearKeyAes128: Boolean = true,
+    val allowClearKeyAes128: Boolean = CLEAR_KEY_AES128,
     /** Live recording is B-0389 (R2): R1b refuses live playlists and dynamic MPDs. */
     val allowLive: Boolean = false,
-)
+) {
+    companion object {
+        /**
+         * D-106: the ONE switch for plain AES-128 HLS (METHOD=AES-128, KEYFORMAT absent or "identity", http(s) key
+         * URI from the playlist, no DRM signal). Read by :streams and by the :browser classifier, so both treat
+         * the same stream the same way. Circumvention_Exclusions class (b); counsel referral of FR-149 pending.
+         * Every DRM, licence, SAMPLE-AES or unknown-protection class stays refused regardless of this flag.
+         */
+        const val CLEAR_KEY_AES128: Boolean = true
+    }
+}
 
 /** User-facing refusal text (MediaChoice artboard; System_Architecture §8.4 "protected content cannot be downloaded"). */
 object RefusalMessages {

@@ -12,6 +12,12 @@ object Downloads {
 
     fun api(context: Context): DownloadsApi = runtime(context).api
 
+    /** Journal tick for hosted work (ADR-004: checkpoint every 2 s). */
+    const val CHECKPOINT_MS = 2_000L
+
+    /** Registers another engine (torrent) to live under the downloads host (R1b, D-104). Call once per process. */
+    fun register(context: Context, work: HostedWork) = runtime(context).registerWork(work)
+
     internal fun runtime(context: Context): DownloadsRuntime =
         runtime ?: synchronized(this) {
             runtime ?: DownloadsRuntime(context.applicationContext).also {

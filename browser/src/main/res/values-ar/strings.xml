@@ -117,7 +117,7 @@
     <string name="download_scheme_unsupported">تنزيلات blob: و data: غير مدعومة بعد؛ ابدأ التنزيل من رابط عادي.</string>
     <string name="downloads_not_connected">خدمة التنزيل غير متصلة بالمتصفح.</string>
     <string name="drm_auth_required">يتطلب المصادقة</string>
-    <string name="drm_encrypted_key">مشفّر (مفتاح من الموقع) — غير مدعوم</string>
+    <string name="drm_encrypted_key">مشفّر (مفتاح من الموقع، AES-128)</string>
     <string name="drm_protected">محمي بنظام DRM — لا يمكن تنزيله</string>
     <string name="drm_requires_license">محمي بنظام DRM (يتطلب ترخيصاً) — لا يمكن تنزيله</string>
     <string name="drm_unencrypted">غير مشفّر</string>

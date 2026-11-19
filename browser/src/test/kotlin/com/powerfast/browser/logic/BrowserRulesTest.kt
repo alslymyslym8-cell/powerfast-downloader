@@ -50,7 +50,7 @@ class BrowserRulesTest {
     fun protectedItemsAreNeverHandedOver() = runBlocking {
         val api = FakeApi()
         val h = DownloadHandOff(api)
-        for (p in listOf(Protection.DRM, Protection.ENCRYPTED)) {
+        for (p in listOf(Protection.DRM, Protection.UNKNOWN)) {
             try {
                 h.add(DownloadCandidate("https://cdn.example/a.mpd", "a.mpd", null, null, null, null, p), null, false)
                 fail("protected item was accepted")

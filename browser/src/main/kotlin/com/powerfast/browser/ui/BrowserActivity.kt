@@ -55,7 +55,10 @@ class BrowserActivity : ComponentActivity() {
     }
 
     private fun urlFrom(intent: Intent?): String? {
-        val data = intent?.data?.toString() ?: intent?.getStringExtra(Intent.EXTRA_TEXT)?.trim()
+        val shared = intent?.getCharSequenceExtra(Intent.EXTRA_TEXT)
+        val data = intent?.dataString ?: shared?.let { android.util.Patterns.WEB_URL.matcher(it) }?.let { match ->
+            generateSequence { if (match.find()) match.group() else null }.firstOrNull { Urls.isHttp(it) }
+        }
         return data?.takeIf { Urls.isHttp(it) && it.length < 8192 }
     }
 

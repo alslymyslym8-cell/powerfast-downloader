@@ -21,6 +21,8 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
@@ -108,6 +110,7 @@ fun DownloadsScreen(
     val items = itemsOrNull ?: emptyList()
     val query by vm.query.collectAsStateWithLifecycle()
     val selection by vm.selection.collectAsStateWithLifecycle()
+    var batchOpen by rememberSaveable { mutableStateOf(false) }
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(StatusFilter.ALL) }
     var deleteIds by remember { mutableStateOf<List<Long>?>(null) }
@@ -116,8 +119,17 @@ fun DownloadsScreen(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
+    val drawer = androidx.compose.material3.rememberDrawerState(androidx.compose.material3.DrawerValue.Closed)
+    var sort by rememberSaveable { mutableStateOf(SortKey.ORDER) }
+    var descending by rememberSaveable { mutableStateOf(false) }
+    var group by rememberSaveable { mutableStateOf<String?>(null) }
+    var state by rememberSaveable { mutableStateOf<DownloadState?>(null) }
+    var startDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    var endDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    val ordered = remember(items, sort, descending) { sortItems(items, sort, descending) }
+    val filtered = remember(ordered, group, state, startDay, endDay) { filterItems(ordered, group, state, startDay, endDay) }
     val key = Fmt.searchKey(query.trim())
-    val searched = if (key.isBlank()) items else items.filter { Fmt.searchKey(it.fileName).contains(key) || it.url.lowercase().contains(key) }
+    val searched = if (key.isBlank()) filtered else filtered.filter { Fmt.searchKey(it.fileName).contains(key) || it.url.lowercase().contains(key) }
     fun visibleFor(tab: ListTab): List<DownloadItem> {
         val inTab = searched.filter { DownloadsViewModel.inTab(it, tab) }
         return if (tab == ListTab.FINISHED) inTab else inTab.filter { matches(it, filter) }
@@ -128,108 +140,129 @@ fun DownloadsScreen(
     BackHandler(enabled = selectionMode) { vm.clearSelection() }
     BackHandler(enabled = searchOpen && !selectionMode) { searchOpen = false; vm.setQuery("") }
 
-    Scaffold(
-        topBar = {
-            when {
-                selectionMode -> SelectionBar(
-                    count = selection.size,
-                    onExit = vm::clearSelection,
-                    onSelectAll = { vm.selectAll(currentVisible.map { it.id }) },
-                    onInvert = { vm.invertSelection(currentVisible.map { it.id }) },
-                    onPause = vm::pauseSelected,
-                    onResume = vm::resumeSelected,
-                    onDelete = { deleteIds = selection.toList() },
-                )
-                searchOpen -> SearchBar(query = query, onQuery = vm::setQuery, onClose = { searchOpen = false; vm.setQuery("") })
-                else -> TopAppBar(
-                    title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
-                    actions = {
-                        IconButton(onClick = { searchOpen = true }) {
-                            Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.action_search))
-                        }
-                    },
-                )
-            }
+    FilterDrawer(drawer, sort, descending, group, state, startDay, endDay,
+        onSort = { sort = it }, onReverse = { descending = it },
+        onCategory = { group = it }, onState = { state = it; filter = StatusFilter.ALL },
+        onDays = { start, end -> startDay = start; endDay = end },
+        onApplyOrder = {
+            vm.applyOrder(ordered.map { it.id })
+            scope.launch { drawer.close() }
+        }, onPurge = { kind ->
+            val ids = purgeIds(items, kind)
+            scope.launch { drawer.close(); if (ids.isNotEmpty()) deleteIds = ids }
         },
-        floatingActionButton = {
-            if (!selectionMode) {
-                FloatingActionButton(onClick = onAdd) {
-                    Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.action_add_download))
-                }
-            }
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-    ) { padding ->
-        Column(
-            Modifier
-                .padding(padding)
-                .fillMaxSize(),
-        ) {
-            if (AppGraph.isDemo) DemoBanner()
-            SummaryHeader(items, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll)
-            header()
-            PrimaryTabRow(selectedTabIndex = pager.currentPage) {
-                tabs.forEachIndexed { index, tab ->
-                    val count = searched.count { DownloadsViewModel.inTab(it, tab) }
-                    val label = stringResource(
-                        when (tab) {
-                            ListTab.QUEUE -> R.string.tab_queue
-                            ListTab.FINISHED -> R.string.tab_finished
-                            ListTab.ALL -> R.string.tab_all
+    ) {
+        Scaffold(
+            topBar = {
+                when {
+                    selectionMode -> SelectionBar(
+                        count = selection.size,
+                        onExit = vm::clearSelection,
+                        onSelectAll = { vm.selectAll(currentVisible.map { it.id }) },
+                        onInvert = { vm.invertSelection(currentVisible.map { it.id }) },
+                        onPause = vm::pauseSelected,
+                        onResume = vm::resumeSelected,
+                        onDelete = { deleteIds = selection.toList() },
+                    )
+                    searchOpen -> SearchBar(query = query, onQuery = vm::setQuery, onClose = { searchOpen = false; vm.setQuery("") })
+                    else -> TopAppBar(
+                        title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
+                        actions = {
+                            IconButton(onClick = { scope.launch { drawer.open() } }) {
+                                Icon(Icons.Filled.Tune, contentDescription = stringResource(R.string.filters_title))
+                            }
+                            IconButton(onClick = { batchOpen = true }) {
+                                Icon(Icons.Filled.PlaylistAdd, contentDescription = stringResource(R.string.batch_title))
+                            }
+                            IconButton(onClick = { searchOpen = true }) {
+                                Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.action_search))
+                            }
                         },
                     )
-                    Tab(
-                        selected = pager.currentPage == index,
-                        onClick = { scope.launch { pager.animateScrollToPage(index) } },
-                        text = { Text(stringResource(R.string.tab_with_count, label, Fmt.num(count)), maxLines = 2, textAlign = TextAlign.Center) },
-                    )
                 }
-            }
-            HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
-                val tab = tabs[page]
-                val tabItems = searched.filter { DownloadsViewModel.inTab(it, tab) }
-                val visible = visibleFor(tab)
-                Column(Modifier.fillMaxSize()) {
-                    if (tab != ListTab.FINISHED && tabItems.isNotEmpty()) {
-                        FilterChips(filter, tabItems) { filter = it }
+            },
+            floatingActionButton = {
+                if (!selectionMode) {
+                    FloatingActionButton(onClick = onAdd) {
+                        Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.action_add_download))
                     }
-                    when {
-                        itemsOrNull == null -> Spacer(Modifier.weight(1f))
-                        items.isEmpty() -> EmptyState(stringResource(R.string.empty_title), stringResource(R.string.empty_body), onAdd)
-                        visible.isEmpty() && query.isNotBlank() -> EmptyState(stringResource(R.string.empty_search, Fmt.isolate(query.trim())), null, null)
-                        visible.isEmpty() -> EmptyState(stringResource(R.string.empty_filtered), null, null)
-                        else -> LazyColumn(
-                            contentPadding = PaddingValues(top = 4.dp, bottom = 96.dp),
-                            modifier = Modifier.fillMaxSize(),
-                        ) {
-                            items(visible, key = { it.id }) { item ->
-                                DownloadRow(
-                                    item = item,
-                                    selected = item.id in selection,
-                                    selectionMode = selectionMode,
-                                    onClick = { if (selectionMode) vm.toggleSelection(item.id) else onDetails(item.id) },
-                                    onLongClick = { vm.toggleSelection(item.id) },
-                                    onAction = { action ->
-                                        when (action) {
-                                            RowAction.PAUSE -> { vm.pause(item.id); Platform.toast(context, context.getString(R.string.announce_paused)) }
-                                            RowAction.RESUME -> vm.resume(item.id)
-                                            RowAction.RETRY -> vm.retry(item.id)
-                                            RowAction.OPEN -> onOpen(item)
-                                        }
-                                    },
-                                    onWhy = { onDetails(item.id) },
-                                    onDelete = { deleteIds = listOf(item.id) },
-                                    modifier = Modifier.animateItem(),
-                                )
+                }
+            },
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        ) { padding ->
+            Column(
+                Modifier
+                    .padding(padding)
+                    .fillMaxSize(),
+            ) {
+                if (AppGraph.isDemo) DemoBanner()
+                SummaryHeader(items, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll)
+                header()
+                PrimaryTabRow(selectedTabIndex = pager.currentPage) {
+                    tabs.forEachIndexed { index, tab ->
+                        val count = searched.count { DownloadsViewModel.inTab(it, tab) }
+                        val label = stringResource(
+                            when (tab) {
+                                ListTab.QUEUE -> R.string.tab_queue
+                                ListTab.FINISHED -> R.string.tab_finished
+                                ListTab.ALL -> R.string.tab_all
+                            },
+                        )
+                        Tab(
+                            selected = pager.currentPage == index,
+                            onClick = { scope.launch { pager.animateScrollToPage(index) } },
+                            text = { Text(stringResource(R.string.tab_with_count, label, Fmt.num(count)), maxLines = 2, textAlign = TextAlign.Center) },
+                        )
+                    }
+                }
+                HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
+                    val tab = tabs[page]
+                    val tabItems = searched.filter { DownloadsViewModel.inTab(it, tab) }
+                    val visible = visibleFor(tab)
+                    Column(Modifier.fillMaxSize()) {
+                        if (tab != ListTab.FINISHED && tabItems.isNotEmpty()) {
+                            FilterChips(filter, tabItems) { filter = it }
+                        }
+                        when {
+                            itemsOrNull == null -> Spacer(Modifier.weight(1f))
+                            items.isEmpty() -> EmptyState(stringResource(R.string.empty_title), stringResource(R.string.empty_body), onAdd)
+                            visible.isEmpty() && query.isNotBlank() -> EmptyState(stringResource(R.string.empty_search, Fmt.isolate(query.trim())), null, null)
+                            visible.isEmpty() -> EmptyState(stringResource(R.string.empty_filtered), null, null)
+                            else -> LazyColumn(
+                                contentPadding = PaddingValues(top = 4.dp, bottom = 96.dp),
+                                modifier = Modifier.fillMaxSize(),
+                            ) {
+                                items(visible, key = { it.id }) { item ->
+                                    DownloadRow(
+                                        item = item,
+                                        selected = item.id in selection,
+                                        selectionMode = selectionMode,
+                                        onClick = { if (selectionMode) vm.toggleSelection(item.id) else onDetails(item.id) },
+                                        onLongClick = { vm.toggleSelection(item.id) },
+                                        onAction = { action ->
+                                            when (action) {
+                                                RowAction.PAUSE -> { vm.pause(item.id); Platform.toast(context, context.getString(R.string.announce_paused)) }
+                                                RowAction.RESUME -> vm.resume(item.id)
+                                                RowAction.RETRY -> vm.retry(item.id)
+                                                RowAction.OPEN -> onOpen(item)
+                                            }
+                                        },
+                                        onWhy = { onDetails(item.id) },
+                                        onDelete = { deleteIds = listOf(item.id) },
+                                        modifier = Modifier.animateItem(),
+                                    )
+                                }
                             }
                         }
                     }
                 }
+                StorageFooter(items.size)
             }
-            StorageFooter(items.size)
         }
     }
+
+    if (batchOpen) com.powerfast.downloader.ui.add.BatchAddDialog(onDismiss = { batchOpen = false })
 
     deleteIds?.let { ids ->
         DeleteConfirmDialog(

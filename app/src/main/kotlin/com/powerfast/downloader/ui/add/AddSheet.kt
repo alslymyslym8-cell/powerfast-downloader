@@ -174,12 +174,26 @@ fun AddSheet(
                 AdvancedOptions(vm, onPickTime = { showTimePicker = true })
             }
 
+            // B-0098: the referrer is the source page, when provided.
+            fun browse(link: String) {
+                context.startActivity(com.powerfast.browser.BrowserDeps.openIntent(context, link))
+                onDismiss()
+            }
+            val webPage = probed?.let { result ->
+                result.mimeType.equals("text/html", true) || result.mimeType.equals("application/xhtml+xml", true) ||
+                    result.conflicts.any { it.startsWith("HTML_INSTEAD_OF_FILE") }
+            } == true
+            if (vm.urlValid && !webPage) {
+                TextButton(onClick = { browse(vm.referer.trim().takeIf { AddViewModel.isHttpUrl(it) } ?: vm.url.trim()) }) {
+                    Text(stringResource(R.string.capture_open_page))
+                }
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)) {
                 OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 Button(
-                    onClick = { vm.submit(existing, onAdded = added, onError = onError) },
+                    onClick = { if (webPage) browse(probed?.finalUrl ?: vm.url.trim()) else vm.submit(existing, onAdded = added, onError = onError) },
                     enabled = vm.canSubmit,
-                ) { Text(stringResource(if (vm.startPaused) R.string.add_confirm_paused else R.string.add_confirm)) }
+                ) { Text(stringResource(if (webPage) R.string.capture_open_page else if (vm.startPaused) R.string.add_confirm_paused else R.string.add_confirm)) }
             }
         }
     }

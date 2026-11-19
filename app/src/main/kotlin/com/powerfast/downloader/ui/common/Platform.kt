@@ -79,14 +79,21 @@ object Platform {
         }
     }
 
-    /** First http(s) link on the clipboard, or null. Only called while the app is in front. */
+    /** Capture text and web URIs without loading a clipboard provider or opening attachments. */
     fun clipboardUrl(context: Context): String? {
         val cm = context.getSystemService(ClipboardManager::class.java) ?: return null
         val clip = runCatching { cm.primaryClip }.getOrNull() ?: return null
-        if (clip.itemCount == 0) return null
-        val text = clip.getItemAt(0).coerceToText(context) ?: return null
-        return Capture.firstUrl(text)
+        for (i in 0 until clip.itemCount) {
+            val item = clip.getItemAt(i)
+            item.text?.let { Capture.firstUrl(it) }?.let { return it }
+            item.uri?.toString()?.let { Capture.firstUrl(it) }?.let { return it }
+        }
+        return null
     }
+
+    fun clipboardTimestamp(context: Context): Long? = runCatching {
+        context.getSystemService(ClipboardManager::class.java)?.primaryClipDescription?.timestamp
+    }.getOrNull()
 
     fun freeBytes(context: Context): Long? = runCatching {
         val dir = context.getExternalFilesDir(null) ?: context.filesDir

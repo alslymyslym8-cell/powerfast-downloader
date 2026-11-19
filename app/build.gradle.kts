@@ -83,6 +83,7 @@ dependencies {
     implementation(project(":torrent"))
     implementation(project(":streams"))
     implementation(project(":browser"))
+    testImplementation(libs.junit4)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

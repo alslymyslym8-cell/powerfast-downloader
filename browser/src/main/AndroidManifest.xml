@@ -37,6 +37,23 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- The app launcher and share sheet have a separate browser destination. -->
+        <activity-alias
+            android:name="com.powerfast.browser.ui.BrowserShortcut"
+            android:targetActivity="com.powerfast.browser.ui.BrowserActivity"
+            android:exported="true"
+            android:label="@string/browser_label">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- FR-221 overlay: main process (it reads the download list), not ":browser". -->
         <service
             android:name="com.powerfast.browser.overlay.OverlayService"

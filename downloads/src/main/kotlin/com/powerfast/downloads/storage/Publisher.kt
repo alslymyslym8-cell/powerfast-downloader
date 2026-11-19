@@ -95,6 +95,18 @@ internal class Publisher(private val context: Context) {
         }
     }
 
+    /** Only a positively identified filesystem imposes this limit; opaque/cloud trees stay eligible. */
+    fun fatSizeError(destination: String, size: Long?): String? {
+        if (size == null || size <= FileSizeLimit.FAT_MAX_BYTES || !destination.startsWith("content://")) return null
+        val tree = Uri.parse(destination)
+        if (tree.authority != "com.android.externalstorage.documents") return null
+        val volume = runCatching { android.provider.DocumentsContract.getTreeDocumentId(tree).substringBefore(':') }.getOrNull() ?: return null
+        val fat = runCatching {
+            File("/proc/self/mounts").useLines { lines -> FileSizeLimit.knownFatVolume(lines, volume) }
+        }.getOrDefault(false)
+        return if (fat) context.getString(com.powerfast.downloads.R.string.pf_fat_file_limit) else null
+    }
+
     /** URI of a file named [name] in Download/PowerFast that this app can see, or null. */
     fun findExisting(name: String): String? = try {
         if (Build.VERSION.SDK_INT >= 29) {
@@ -216,6 +228,9 @@ internal class Publisher(private val context: Context) {
     private fun classify(e: Exception): PublishException {
         if (e is PublishException) return e
         val msg = e.message ?: e.javaClass.simpleName
+        if (msg.contains("EFBIG", ignoreCase = true) || msg.contains("File too large", ignoreCase = true)) {
+            return PublishException(FailureKind.STORAGE_DENIED, context.getString(com.powerfast.downloads.R.string.pf_file_too_large))
+        }
         val kind = if (isNoSpace(msg)) FailureKind.NO_SPACE else FailureKind.STORAGE_DENIED
         return PublishException(kind, "publish failed: $msg")
     }

@@ -1,0 +1,4 @@
+<resources>
+    <string name="pf_fat_file_limit">يتجاوز الملف حدّ حجم الملفات في FAT32. اختر التخزين الداخلي أو وحدة تخزين بنظام exFAT.</string>
+    <string name="pf_file_too_large">لا تدعم وجهة الحفظ ملفات بهذا الحجم. اختر مجلدًا آخر.</string>
+</resources>

@@ -120,6 +120,15 @@ for r in rows:
         for k in ('why_cannot_be_implemented', 'what_prevents_it', 'detection_still_possible', 'alternative_library', 'alternative_workflow', 'future_feasible'):
             r[k] = ''
         r['implementable'] = 'Yes (authorized lab only, R4; product build classifies only)'
+vrows = {r['video_codec_id']: r for r in R('MASTER_VIDEO_CODEC_REGISTRY.csv')}
+arows = {r['audio_codec_id']: r for r in R('MASTER_AUDIO_CODEC_REGISTRY.csv')}
+for r in rows:
+    src = vrows.get(r['source_id']) or arows.get(r['source_id'])
+    if src and ('Not listed' in src.get('android_decoder_encoder', '') or not src.get('android_decoder_encoder')) and r['implementable'].startswith('Yes'):
+        six = SIX['nodecoder']
+        for k, v in zip(('why_cannot_be_implemented', 'what_prevents_it', 'detection_still_possible', 'alternative_library', 'alternative_workflow', 'future_feasible'), six):
+            r[k] = v
+        r['implementable'] = 'Partly (download/remux yes; conversion needs a decoder)'
 BCOLS = ['backlog_id', 'capability', 'source_id', 'capability_type', 'current_status_s22', 'release', 'priority', 'priority_basis_s23', 'dependencies', 'blockers', 'implementable',
          'why_cannot_be_implemented', 'what_prevents_it', 'detection_still_possible', 'alternative_library', 'alternative_workflow', 'future_feasible',
          'feature_db_ids', 'fr_ids', 'test_case_ids', 'directive_ref', 'never_delete']

@@ -1,0 +1,51 @@
+{
+ "MASTER_COMPATIBILITY_MATRIX.xlsx": [
+  "Legend",
+  "Summary",
+  "All capabilities",
+  "By release"
+ ],
+ "MASTER_FORMAT_SUPPORT_MATRIX.xlsx": [
+  "Legend",
+  "Formats",
+  "By category",
+  "Extension collisions",
+  "Archives",
+  "Containers",
+  "Codecs"
+ ],
+ "MASTER_PROTOCOL_SUPPORT_MATRIX.xlsx": [
+  "Legend",
+  "Protocols \u00a74.5",
+  "Status",
+  "Counts"
+ ],
+ "MASTER_STREAMING_SUPPORT_MATRIX.xlsx": [
+  "Legend",
+  "Technologies",
+  "Manifests \u00a75.3",
+  "Segments \u00a75.5",
+  "Quality selection \u00a75.4"
+ ],
+ "MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx": [
+  "Legend",
+  "Libraries",
+  "By licence",
+  "Governance (AR-06)"
+ ],
+ "MASTER_ANDROID_COMPATIBILITY.xlsx": [
+  "Legend",
+  "Platform constraints",
+  "\u00a715 checklist",
+  "Libraries on Android",
+  "Platform codecs"
+ ],
+ "MASTER_UNKNOWN_FORMATS_REPORT.xlsx": [
+  "Legend",
+  "Procedure",
+  "Report fields",
+  "Not yet reliable - class F",
+  "Not identifiable by signature",
+  "Ambiguous extensions"
+ ]
+}

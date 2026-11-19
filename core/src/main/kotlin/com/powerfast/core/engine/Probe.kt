@@ -16,6 +16,10 @@ data class ProbeResult(
     val protocol: String,
     /** Retry-After of a 429/503 answer in milliseconds, or 0 if absent. */
     val retryAfterMs: Long = 0,
+    /** Raw Content-Disposition header (R1a: file name, FR-035). */
+    val contentDisposition: String? = null,
+    /** URL after redirects, if the transport reports it. */
+    val finalUrl: String? = null,
 )
 
 /**
@@ -42,7 +46,11 @@ class Probe(private val transport: Transport) {
             }
             val retryAfter = if (r.code == 429 || r.code == 503) retryAfterMs(r.header("Retry-After")) else 0L
             call.cancel() // close after headers; never drain or buffer the body
-            return ProbeResult(r.code, total, ranged, validator, r.header("Content-Type"), r.protocol, retryAfter)
+            return ProbeResult(
+                r.code, total, ranged, validator, r.header("Content-Type"), r.protocol, retryAfter,
+                contentDisposition = r.header("Content-Disposition"),
+                finalUrl = r.finalUrl,
+            )
         }
     }
 

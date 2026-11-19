@@ -13,6 +13,9 @@ coreKtx = "1.16.0"
 activityCompose = "1.10.1"
 composeBom = "2025.05.00"
 licenseReport = "2.9"          # com.github.jk1.dependency-license-report (NFR-COMP-08)
+room = "2.8.3"                 # R1a :downloads persistence (Apache-2.0); TO VERIFY IN CI
+ksp = "2.2.20-2.0.4"           # must match kotlin = 2.2.20
+junit4 = "4.13.2"              # :downloads JVM unit tests only (test classpath)
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -29,9 +32,16 @@ compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeB
 compose-ui = { module = "androidx.compose.ui:ui" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room = { id = "androidx.room", version.ref = "room" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pf_channel_downloads">Downloads</string>
+    <string name="pf_channel_downloads_desc">Progress of running downloads</string>
+    <string name="pf_channel_finished">Completed and failed</string>
+    <string name="pf_channel_finished_desc">A download finished or failed</string>
+    <string name="pf_service_title">PowerFast is downloading</string>
+    <string name="pf_service_text">%1$d active · %2$s</string>
+    <string name="pf_service_idle">Preparing downloads…</string>
+    <string name="pf_action_pause">Pause</string>
+    <string name="pf_action_resume">Resume</string>
+    <string name="pf_action_cancel">Cancel</string>
+    <string name="pf_action_retry">Retry</string>
+    <string name="pf_action_open">Open</string>
+    <string name="pf_state_waiting">Waiting for network</string>
+    <string name="pf_state_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="pf_state_retrying">Retrying soon</string>
+    <string name="pf_state_verifying">Verifying checksum…</string>
+    <string name="pf_done_title">Download complete</string>
+    <string name="pf_failed_title">Download failed</string>
+    <string name="pf_continue_title">Downloads paused by Android</string>
+    <string name="pf_continue_text">Tap to continue your downloads</string>
+</resources>

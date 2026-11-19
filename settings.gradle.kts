@@ -18,5 +18,6 @@ rootProject.name = "PowerFastDownloader"
 
 include(":core")
 include(":model")
+include(":downloads")
 include(":app")
 include(":spikes")

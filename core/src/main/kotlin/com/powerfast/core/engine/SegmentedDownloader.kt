@@ -26,6 +26,8 @@ data class DownloadConfig(
     val bufferSize: Int = 64 * 1024,
     /** ADR-004 decision 3: about every 2 s. */
     val checkpointIntervalMs: Long = 2_000,
+    /** S2 device result: also checkpoint after this many bytes received, whichever comes first (16 MiB). */
+    val checkpointBytes: Long = 16L shl 20,
     val speedFloorBytesPerSec: Long = 1_024,
     val speedFloorWindowMs: Long = 10_000,
     /** Failed attempts in a row without real progress, per segment (and for the probe) before the task fails. */
@@ -199,9 +201,14 @@ class SegmentedDownloader(
         val stopCheckpoints = CountDownLatch(1)
         val checkpointer = Thread({
             try {
-                while (!stopCheckpoints.await(config.checkpointIntervalMs, TimeUnit.MILLISECONDS)) {
+                val trigger = CheckpointTrigger(config.checkpointIntervalMs, config.checkpointBytes)
+                trigger.reset(nowMs(), bytesReceived.get())
+                val poll = config.checkpointIntervalMs.coerceIn(1, CHECKPOINT_POLL_MS)
+                while (!stopCheckpoints.await(poll, TimeUnit.MILLISECONDS)) {
+                    if (!trigger.due(nowMs(), bytesReceived.get())) continue
                     runCatching { checkpoint(complete = false) }
                         .onFailure { failure.compareAndSet(null, FailReason.STORAGE_ERROR to "checkpoint: ${it.message}"); pause() }
+                    trigger.reset(nowMs(), bytesReceived.get())
                 }
             } catch (_: InterruptedException) {
                 // nobody interrupts this thread; end quietly if something does
@@ -514,6 +521,9 @@ class SegmentedDownloader(
 
     private companion object {
         val RETRYABLE_CODES = setOf(408, 429, 500, 502, 503, 504)
+        const val CHECKPOINT_POLL_MS = 100L
+
+        fun nowMs(): Long = System.nanoTime() / 1_000_000
     }
 
     private fun sleepQuietly(ms: Long) {

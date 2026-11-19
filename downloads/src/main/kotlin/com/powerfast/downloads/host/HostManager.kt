@@ -1,0 +1,136 @@
+package com.powerfast.downloads.host
+
+import android.app.ActivityManager
+import android.app.job.JobInfo
+import android.app.job.JobScheduler
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.SystemClock
+import androidx.core.content.ContextCompat
+
+/**
+ * Execution hosts (ADR-005). The engine runs only while a host keeps the process alive:
+ *  - the dataSync foreground service ([DownloadsService]) — the normal host;
+ *  - a JobScheduler job ([DownloadsJobService]) — fallback when a foreground start is not allowed
+ *    (background start on Android 12+, after BOOT_COMPLETED on Android 15+, after the Android 15
+ *    dataSync time limit) and the wake-up path when tasks wait for a network or a time.
+ * A job never runs alongside the service for the same work: a job that starts while the service is
+ * attached ends at once.
+ */
+internal class HostManager(private val context: Context, private val onAttached: () -> Unit, private val onAllDetached: () -> Unit) {
+    interface Host {
+        val isForegroundService: Boolean
+
+        /** Called when there is no more work: the host ends itself. */
+        fun release()
+    }
+
+    private val hosts = LinkedHashSet<Host>()
+
+    /** Set by the Android 15 dataSync timeout; cleared when the app is in the foreground again. */
+    @Volatile private var fgsBlocked = false
+    @Volatile private var fgsRequestedAt = 0L
+
+    val ready: Boolean get() = synchronized(hosts) { hosts.isNotEmpty() }
+    val hasForegroundService: Boolean get() = synchronized(hosts) { hosts.any { it.isForegroundService } }
+
+    fun attach(h: Host) {
+        synchronized(hosts) { hosts += h }
+        if (h.isForegroundService) fgsRequestedAt = 0
+        onAttached()
+    }
+
+    fun detach(h: Host) {
+        val empty = synchronized(hosts) {
+            hosts -= h
+            hosts.isEmpty()
+        }
+        if (empty) onAllDetached()
+    }
+
+    fun releaseAll() {
+        val all = synchronized(hosts) { hosts.toList() }
+        all.forEach { runCatching { it.release() } }
+    }
+
+    /** Asks for a host. [fromBoot]: a BOOT_COMPLETED start, which may not start a dataSync service on Android 15+. */
+    fun request(fromBoot: Boolean) {
+        if (hasForegroundService) return
+        val now = SystemClock.elapsedRealtime()
+        if (fgsRequestedAt != 0L && now - fgsRequestedAt < 10_000) return // a start is already on its way
+        if (fgsBlocked && appInForeground()) fgsBlocked = false
+        val fgsPossible = !fgsBlocked && !(fromBoot && Build.VERSION.SDK_INT >= 35)
+        if (fgsPossible) {
+            try {
+                ContextCompat.startForegroundService(context, Intent(context, DownloadsService::class.java))
+                fgsRequestedAt = now
+                return
+            } catch (e: Exception) {
+                // ForegroundServiceStartNotAllowedException (Android 12+, app in background) or IllegalStateException.
+            }
+        }
+        if (!ready) scheduleJob(JOB_RUN, unmeteredOnly = false, delayMs = null)
+    }
+
+    /** The service could not enter the foreground (e.g. a restricted start): fall back to a job. */
+    fun onForegroundStartFailed() {
+        fgsRequestedAt = 0
+        fgsBlocked = true
+        scheduleJob(JOB_RUN, unmeteredOnly = false, delayMs = null)
+    }
+
+    /** Android 15 dataSync limit reached: no new service until the app is in the foreground again. */
+    fun onForegroundTimeout(h: Host) {
+        fgsBlocked = true
+        fgsRequestedAt = 0
+        detach(h)
+        scheduleJob(JOB_RUN, unmeteredOnly = false, delayMs = null)
+    }
+
+    /** A persisted wake-up for tasks that wait for a network or a start time (survives reboot). */
+    fun scheduleWake(unmeteredOnly: Boolean, delayMs: Long?) = scheduleJob(JOB_WAKE, unmeteredOnly, delayMs)
+
+    fun cancelWake() {
+        runCatching { context.getSystemService(JobScheduler::class.java).cancel(JOB_WAKE) }
+    }
+
+    private var lastWake: Pair<Boolean, Long?>? = null
+
+    private fun scheduleJob(jobId: Int, unmeteredOnly: Boolean, delayMs: Long?) {
+        try {
+            val js = context.getSystemService(JobScheduler::class.java)
+            val pending = js.getPendingJob(jobId)
+            if (jobId == JOB_RUN && (pending != null || ready)) return // one run job at a time; rescheduling would stop it
+            if (jobId == JOB_WAKE) {
+                // Avoid excessive scheduling: same constraint and about the same time as the pending wake → keep it.
+                val at = delayMs?.let { (System.currentTimeMillis() + it) / 30_000 }
+                val key = unmeteredOnly to at
+                if (pending != null && key == lastWake) return
+                lastWake = key
+            }
+            val b = JobInfo.Builder(jobId, ComponentName(context, DownloadsJobService::class.java))
+                .setRequiredNetworkType(if (unmeteredOnly) JobInfo.NETWORK_TYPE_UNMETERED else JobInfo.NETWORK_TYPE_ANY)
+                .setPersisted(true)
+            if (delayMs != null && delayMs > 0) b.setMinimumLatency(delayMs)
+            js.schedule(b.build())
+        } catch (e: Exception) {
+            // JobScheduler refused (quota or a misconfigured manifest): the next app start recovers the queue.
+        }
+    }
+
+    private fun appInForeground(): Boolean = try {
+        val info = ActivityManager.RunningAppProcessInfo()
+        ActivityManager.getMyMemoryState(info)
+        info.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND ||
+            info.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE
+    } catch (e: Exception) {
+        false
+    }
+
+    companion object {
+        const val JOB_RUN = 0x5046_0001
+        const val JOB_WAKE = 0x5046_0002
+    }
+}

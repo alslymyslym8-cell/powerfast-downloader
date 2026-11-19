@@ -91,6 +91,7 @@ jobs:
             core/build/reports/tests/test/
             core/build/test-results/test/
             browser/build/reports/tests/
+            browser/schemas/
           if-no-files-found: warn
 
       - name: 16 KB page alignment check (zipalign -P 16)

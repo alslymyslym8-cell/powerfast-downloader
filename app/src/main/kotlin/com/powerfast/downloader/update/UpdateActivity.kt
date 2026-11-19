@@ -24,6 +24,7 @@ class UpdateActivity : ComponentActivity() {
     private lateinit var feedback: TextView
     private lateinit var changeList: TextView
     private lateinit var installButton: Button
+    private lateinit var downloadButton: Button
     private lateinit var checkButton: Button
     private var busy = false
     private var raw: String? = null
@@ -31,21 +32,21 @@ class UpdateActivity : ComponentActivity() {
 
     private val picker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         val selected = release
-        if (uri != null && selected != null) work {
-            val apk = try { stageApk(this, uri, selected) }
-            catch (_: IllegalArgumentException) {
-                feedback.setText(R.string.pf_wrong_apk)
-                return@work
-            }
-            val content = FileProvider.getUriForFile(this, "$packageName.updates", apk)
-            val request = Intent(Intent.ACTION_INSTALL_PACKAGE)
-                .setDataAndType(content, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                .putExtra(Intent.EXTRA_RETURN_RESULT, true)
-            updatePrefs.edit().putBoolean("awaitingInstaller", true).apply()
-            try { installer.launch(request) }
-            catch (_: RuntimeException) { showRefusal() }
+        if (uri != null && selected != null) install { readApk(this, uri, selected) }
+    }
+    private fun install(load: suspend () -> java.io.File) = work {
+        val apk = try { load() } catch (_: IllegalArgumentException) {
+            feedback.setText(R.string.pf_wrong_apk)
+            return@work
         }
+        val content = FileProvider.getUriForFile(this, "$packageName.updates", apk)
+        val request = Intent(Intent.ACTION_INSTALL_PACKAGE)
+            .setDataAndType(content, "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            .putExtra(Intent.EXTRA_RETURN_RESULT, true)
+        updatePrefs.edit().putBoolean("awaitingInstaller", true).apply()
+        try { installer.launch(request) }
+        catch (_: RuntimeException) { showRefusal() }
     }
     private val manifestPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) work {
@@ -98,12 +99,12 @@ class UpdateActivity : ComponentActivity() {
             catch (_: RuntimeException) { feedback.text = RELEASES }
         }
         button(R.string.pf_pick_manifest) { if (!busy) manifestPicker.launch(arrayOf("*/*")) }
+        downloadButton = button(R.string.pf_download_apk) {
+            val selected = release
+            if (selected != null && installerAllowed()) install { downloadApk(this, selected) }
+        }
         installButton = button(R.string.pf_pick_apk) {
-            if (!packageManager.canRequestPackageInstalls()) {
-                feedback.setText(R.string.pf_install_help)
-                try { startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))) }
-                catch (_: RuntimeException) { feedback.setText(R.string.pf_install_help) }
-            } else picker.launch(arrayOf("*/*"))
+            if (installerAllowed()) picker.launch(arrayOf("*/*"))
         }
         feedback = TextView(this).apply {
             accessibilityLiveRegion = android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE
@@ -112,6 +113,14 @@ class UpdateActivity : ComponentActivity() {
         }
         column.addView(feedback)
         refresh()
+    }
+
+    private fun installerAllowed(): Boolean {
+        if (packageManager.canRequestPackageInstalls()) return true
+        feedback.setText(R.string.pf_install_help)
+        try { startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))) }
+        catch (_: RuntimeException) { feedback.setText(R.string.pf_install_help) }
+        return false
     }
 
     private fun showRefusal() {
@@ -145,6 +154,7 @@ class UpdateActivity : ComponentActivity() {
         checkButton.isEnabled = !busy && updatePrefs.getBoolean("enabled", false)
         val installed = packageManager.getPackageInfo(packageName, 0).version()
         installButton.isEnabled = !busy && info != null && info.version > installed
+        downloadButton.isEnabled = installButton.isEnabled && updatePrefs.getBoolean("enabled", false)
         changeList.text = when {
             info == null -> getString(R.string.pf_no_manifest)
             info.version <= installed -> getString(R.string.pf_current)

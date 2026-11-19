@@ -9,6 +9,9 @@ on:
         description: 'versionCode for this build (integer, must increase)'
         required: true
         default: '1'
+      updateBaseUrl:
+        description: 'Optional official HTTPS directory that will host the manifest and APK'
+        required: false
       changes:
         description: 'Changes in this release for the in-app update screen'
         required: true
@@ -22,6 +25,7 @@ jobs:
     timeout-minutes: 45
     # Secrets go only to the steps that need them, never to third-party actions (IR-10 #19).
     env:
+      PF_UPDATE_BASE_URL: ${{ inputs.updateBaseUrl }}
       PF_VERSION_CODE: ${{ github.event.inputs.versionCode }}
     steps:
       - uses: actions/checkout@v4

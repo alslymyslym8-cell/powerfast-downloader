@@ -76,3 +76,11 @@ No password, signing key, keystore or access token has been created or stored an
 - GitHub (private) alslymyslym8-cell/powerfast-downloader branches: main (R0 + S2/S7 fixes, CI green 73a3bad), project-docs (all records; sync with /home/claude/pkgtools/sync_docs.sh), signing-key (never merge), powercut-emulator (emulator device-tests workflow; runs on push; results to branch device-results), r1a (contract :model), r1a-engine (:downloads service, in progress), r1a-ui (screens, green; swap FakeDownloadsApi → Downloads.api in PowerFastApp.onCreate), r1b (base), r1b-torrent, r1b-browser, r1b-streams (in progress).
 - Next: when r1a-engine is green, merge r1a-engine + r1a-ui into r1a, swap the API, add :downloads dependency, CI, merge to main, send APK. Analyse device-results, close R0. Then integrate R1b modules. Then R1a increments 2–3.
 - Device results so far: PROJECT_CONTROL/DEVICE_TESTS/results (S1, S2 Mode A, S7 analyses).
+
+## Update 2026-11-19 08:20 (Aden)
+- main = R1a increment 1 (engine + UI, real API), CI green 44462646973, APK published (release r0-test-latest) and sent to sponsor (0.1.0-r1a.1).
+- Done, green, not yet merged: r1b-torrent (44460843661), r1b-streams (44461465980), r1b-browser (44462917778).
+- In progress: branch `integrate` (merging torrent+streams+browser into the app → 0.2.0-r1b.1), branch `r1a-inc2` (UIDT, exact alarms, captive portal wait, mirrors, link refresh, low-space pause, proxy manager, import/export, diagnostics, DB recovery), `r1a-discovery` (:discovery engine, D-105), registries/gap analysis in project-docs 03_TECHNICAL_RESEARCH/Universal_Acquisition/MASTER/.
+- Emulator tests (branch powercut-emulator): run 1 failed libpulse0 (fixed), run 2 failed AVD path (fixed, rerunning). Results → branch device-results.
+- Next: merge integrate → main, send APK; merge r1a-inc2; merge discovery and wire probe; analyse device results, close R0; R1a increment 3; R1a exit review.
+- Open counsel point: plain AES-128 HLS (streams allows by policy flag, browser refuses) — align once counsel answers; default to refusing in the browser and allowing in streams is inconsistent → lead to decide (recommend: refuse both until counsel, D-106 pending).

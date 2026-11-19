@@ -40,6 +40,15 @@ object FileNames {
         return truncateUtf8(name, MAX_BYTES)
     }
 
+    /** Optional display-name cleanup, applied before enqueue so the user sees the saved name. */
+    fun cleaned(raw: String): String {
+        val withoutQuery = raw.substringBefore('?')
+        val decoded = percentDecode(withoutQuery, StandardCharsets.UTF_8)
+        val name = sanitize(decoded)
+        val (base, extension) = split(name)
+        return if (extension.isNotEmpty() && base.endsWith(".$extension", ignoreCase = true)) base else name
+    }
+
     /** Shortens [name] to at most [maxBytes] UTF-8 bytes, keeping the extension and whole code points. */
     fun truncateUtf8(name: String, maxBytes: Int): String {
         if (name.toByteArray(StandardCharsets.UTF_8).size <= maxBytes) return name

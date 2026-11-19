@@ -48,6 +48,20 @@ class AddViewModel : ViewModel() {
         private set
     var name by mutableStateOf("")
         private set
+    var cleanNames by mutableStateOf(false)
+        private set
+    private var originalName = ""
+
+    fun toggleCleanName(enabled: Boolean) {
+        if (enabled) {
+            originalName = name
+            if (name.isNotBlank()) name = com.powerfast.core.util.FileNames.cleaned(name)
+        } else {
+            name = originalName
+        }
+        cleanNames = enabled
+    }
+
     var probe by mutableStateOf<ProbeUi>(ProbeUi.Idle)
         private set
     var networkRule by mutableStateOf(NetworkRule.ANY)
@@ -78,6 +92,8 @@ class AddViewModel : ViewModel() {
         probeJob?.cancel()
         url = ""
         name = ""
+        cleanNames = false
+        originalName = ""
         probe = ProbeUi.Idle
         fromShare = shared
         networkRule = settings.networkRule
@@ -148,13 +164,16 @@ class AddViewModel : ViewModel() {
             route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
             return
         }
-        if (done != null && name.isBlank()) name = done.result.fileName
+        if (done != null && name.isBlank()) {
+            originalName = done.result.fileName
+            name = if (cleanNames) com.powerfast.core.util.FileNames.cleaned(originalName) else originalName
+        }
     }
 
-    fun onNameChange(value: String) { name = value }
+    fun onNameChange(value: String) { cleanNames = false; name = value }
 
     fun keepOriginalName() {
-        (probe as? ProbeUi.Done)?.let { name = it.result.fileName }
+        (probe as? ProbeUi.Done)?.let { onNameChange(it.result.fileName) }
     }
 
     fun headers(): Map<String, String> = buildMap {

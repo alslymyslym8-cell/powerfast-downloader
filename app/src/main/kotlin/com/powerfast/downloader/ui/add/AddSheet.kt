@@ -137,6 +137,7 @@ fun AddSheet(
                 textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
                 modifier = Modifier.fillMaxWidth(),
             )
+            SwitchRow(stringResource(R.string.clean_file_name), vm.cleanNames, onChange = vm::toggleCleanName)
             val probed = (vm.probe as? ProbeUi.Done)?.result
             if (probed != null && vm.name.trim() != probed.fileName) {
                 TextButton(onClick = vm::keepOriginalName) { Text(stringResource(R.string.add_keep_original)) }

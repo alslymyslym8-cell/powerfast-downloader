@@ -20,4 +20,6 @@
     <string name="pf_failed_title">Download failed</string>
     <string name="pf_continue_title">Downloads paused by Android</string>
     <string name="pf_continue_text">Tap to continue your downloads</string>
+    <string name="pf_alarm_inexact_title">Scheduled starts may be late</string>
+    <string name="pf_alarm_inexact_text">Android does not allow exact alarms for PowerFast, so a scheduled download can start a few minutes late. Tap to allow "Alarms &amp; reminders".</string>
 </resources>

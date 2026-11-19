@@ -13,7 +13,21 @@ import com.powerfast.model.NetworkRule
  * the scheduler about every change, so waiting tasks resume by themselves when the network returns.
  */
 internal class NetworkMonitor(private val context: Context, private val onChange: () -> Unit) {
-    data class State(val connected: Boolean, val wifi: Boolean, val unmetered: Boolean)
+    /**
+     * [validated]: NET_CAPABILITY_VALIDATED (Android checked the network reaches the internet);
+     * [captivePortal]: NET_CAPABILITY_CAPTIVE_PORTAL (a sign-in page is in the way).
+     */
+    data class State(
+        val connected: Boolean,
+        val wifi: Boolean,
+        val unmetered: Boolean,
+        val validated: Boolean = connected,
+        val captivePortal: Boolean = false,
+    )
+
+    /** Increases each time the default network becomes validated (a new network or a portal sign-in done). */
+    @Volatile var validationEpoch: Long = 1
+        private set
 
     private val cm = context.getSystemService(ConnectivityManager::class.java)
 
@@ -28,6 +42,7 @@ internal class NetworkMonitor(private val context: Context, private val onChange
         try {
             cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) {
+                    validationEpoch++ // another network: a portal seen on the old one says nothing about it
                     update(cm.getNetworkCapabilities(network))
                 }
 
@@ -51,6 +66,7 @@ internal class NetworkMonitor(private val context: Context, private val onChange
     private fun update(caps: NetworkCapabilities?) {
         val next = from(caps)
         if (next != state) {
+            if (next.validated && !state.validated) validationEpoch++
             state = next
             onChange()
         }
@@ -69,7 +85,9 @@ internal class NetworkMonitor(private val context: Context, private val onChange
         val wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
             caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ||
             (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && unmetered)
-        return State(true, wifi, unmetered)
+        val validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        val portal = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)
+        return State(true, wifi, unmetered, validated, portal)
     }
 
     fun satisfies(rule: NetworkRule, s: State = state): Boolean = when (rule) {

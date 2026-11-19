@@ -10,7 +10,12 @@ import com.powerfast.core.engine.RateLimiter
 import com.powerfast.core.engine.RetryPolicy
 import com.powerfast.core.engine.SegmentedDownloader
 import com.powerfast.core.engine.SingleStreamDownloader
-import com.powerfast.core.net.ProxySpec
+import com.powerfast.core.engine.HostLimits
+import com.powerfast.core.engine.LengthChangeRule
+import com.powerfast.core.engine.PortalWait
+import com.powerfast.core.engine.SpaceRule
+import com.powerfast.core.net.NamedProxy
+import com.powerfast.core.net.ProxyChooser
 import com.powerfast.core.storage.FileChannelStorage
 import com.powerfast.core.transport.DecoratingTransport
 import com.powerfast.core.transport.OkHttpTransport
@@ -28,6 +33,7 @@ import com.powerfast.downloads.storage.Publisher
 import com.powerfast.model.DownloadState
 import com.powerfast.model.FailureKind
 import com.powerfast.model.Settings
+import com.powerfast.model.WaitReason
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicReference
@@ -47,7 +53,7 @@ internal class TaskRunner(
     taskSpeedLimit: Long?,
     private val onDone: (TaskRunner) -> Unit,
 ) {
-    enum class Stop(val rank: Int) { HOST_LOST(1), YIELD(1), SETTINGS(1), NETWORK(2), USER_PAUSE(3), CANCEL(4), DELETE(5) }
+    enum class Stop(val rank: Int) { HOST_LOST(1), YIELD(1), SETTINGS(1), NETWORK(2), LOW_SPACE(2), WINDOW(2), USER_PAUSE(3), CANCEL(4), DELETE(5) }
 
     private val stop = AtomicReference<Stop?>(null)
     @Volatile private var pauseHook: (() -> Unit)? = null
@@ -87,11 +93,13 @@ internal class TaskRunner(
 
     private fun run() {
         var t = rt.dao.get(taskId) ?: return
+        // Proxy manager (A-0246/A-0248), fail closed: an unknown named proxy or a bad spec never goes direct.
         val route = try {
-            ProxySpec.parse(settings.proxy)
-        } catch (e: ProxySpec.InvalidProxyException) {
+            ProxyChooser.route(t.proxyName, settings.proxy, settings.proxies.map { NamedProxy(it.name, it.spec) })
+        } catch (e: IllegalArgumentException) {
             return fail(FailureKind.PROXY_FAILED_CLOSED, e.message)
         }
+        rt.events.info(taskId, "RUN", "url=${t.url} proxy=${t.proxyName ?: if (settings.proxy != null) "default" else "none"}")
         val base = try {
             OkHttpTransport(rt.http, route)
         } catch (e: ProxyUnsupportedException) {
@@ -99,7 +107,7 @@ internal class TaskRunner(
         }
         val live = rt.live.begin(taskId, t.doneBytes, t.totalBytes)
         val taskLimiter = RateLimiter(t.speedLimit ?: 0)
-        val transport: Transport = DecoratingTransport(base, rt.headersFor(t), listOf(taskLimiter, rt.globalLimiter)) {
+        val transport: Transport = DecoratingTransport(base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter)) {
             live.session.addAndGet(it.toLong())
         }
         val committedBefore = t.doneBytes
@@ -121,13 +129,17 @@ internal class TaskRunner(
             }
             if (stopped) return endStopped(null)
             if (p.code in 200..299 && isHtml(p.contentType) && expectsBinary(t.displayName, null)) {
+                // API §2.1a: with a network portal signal (or no validated network) this is a captive portal → wait;
+                // otherwise the link itself is a web page (row 2a, LOOKS_LIKE_WEB_PAGE) → the user must act.
+                val net = rt.network.state
+                if (net.captivePortal || !net.validated) return portalWait("probe: ${p.contentType}")
                 return fail(FailureKind.CAPTIVE_PORTAL, "a web page (${p.contentType}) came back instead of the file; sign in to the network or open the link in a browser")
             }
             when {
                 p.code in 200..299 -> Unit
                 p.code in RETRYABLE -> return transient("HTTP ${p.code}", p.retryAfterMs, committedBefore, 0)
-                p.code == 401 || p.code == 403 || p.code == 410 -> return fail(FailureKind.LINK_EXPIRED, "HTTP ${p.code}")
-                else -> return fail(FailureKind.HTTP, "HTTP ${p.code}")
+                p.code == 401 || p.code == 403 || p.code == 410 -> return failOrFailover(FailureKind.LINK_EXPIRED, "HTTP ${p.code}", p.code)
+                else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
             val name = if (t.nameFromUser) t.displayName else rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
             val size = p.totalSize.takeIf { it > 0 }
@@ -148,14 +160,18 @@ internal class TaskRunner(
         if (!t.dataComplete) {
             val total = t.totalBytes
             val dir = temp.parentFile ?: rt.publisher.tempDir()
-            if (total != null && total > 0) {
-                val need = total - t.doneBytes + SPACE_MARGIN
-                if (dir.usableSpace in 1 until need) return fail(FailureKind.NO_SPACE, "needs ${need shr 20} MiB, ${dir.usableSpace shr 20} MiB free")
+            // Free-space check before start (C-0278) → PAUSED with LOW_SPACE, resumed when space returns (API §2.2).
+            val freeNow = rt.freeSpace()
+            val remainingNow = if (total != null && total > 0) total - t.doneBytes else null
+            if (SpaceRule.shouldPause(freeNow, settings.lowSpaceThresholdBytes, remainingNow)) {
+                return lowSpace("needs ${(remainingNow ?: 0) shr 20} MiB, ${freeNow shr 20} MiB free")
             }
             t = rt.mutateRunning(taskId) { it.copy(state = DownloadState.RUNNING.name, startedAt = it.startedAt ?: System.currentTimeMillis()) }
                 ?: return endStopped(null)
+            val connections = HostLimits.connectionsFor(t.url, t.maxConnections, settings.hostRules.map { HostLimits.HostRule(it.pattern, it.maxConnections) })
             val config = DownloadConfig(
-                connections = t.maxConnections.coerceIn(1, 16),
+                blockSize = t.blockSize,
+                connections = connections.coerceIn(1, 16),
                 checkpointIntervalMs = 2_000,
                 checkpointEveryBytes = 16L shl 20,
                 speedFloorBytesPerSec = floorBytesPerSec,
@@ -188,12 +204,12 @@ internal class TaskRunner(
             pauseHook = null
             if (result.status != DownloadStatus.COMPLETE && stopped) return endStopped(temp)
             if (result.status != DownloadStatus.COMPLETE && portal.tripped) {
-                return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file; sign in to the network, then retry")
+                return portalWait("transfer: HTML instead of the file")
             }
             when (result.status) {
                 DownloadStatus.COMPLETE -> {
                     t = rt.mutateRunning(taskId) {
-                        it.copy(dataComplete = true, totalBytes = result.totalSize, doneBytes = result.totalSize)
+                        it.copy(dataComplete = true, totalBytes = result.totalSize, doneBytes = result.totalSize, sizeRechecks = 0, portalAttempts = 0)
                     } ?: return endStopped(temp)
                 }
                 DownloadStatus.PAUSED -> return transient(result.message ?: "transfer stopped", 0, committedBefore, live.session.get())
@@ -225,11 +241,14 @@ internal class TaskRunner(
             return transient("partial file missing; starting again", 0, committedBefore, 0)
         }
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType)
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy)
         } catch (e: Publisher.PublishException) {
+            if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)
         }
+        rt.events.info(taskId, "COMPLETED", "${published.name} ${if (published.keptExisting) "(existing file kept)" else ""}")
         rt.dao.deleteSegments(taskId)
+        rt.dao.deleteBlocks(taskId)
         val done = rt.mutate(taskId, { it.state != DownloadState.CANCELLED.name }) {
             it.copy(
                 state = DownloadState.COMPLETED.name,
@@ -249,8 +268,8 @@ internal class TaskRunner(
     private fun classify(r: DownloadResult, committedBefore: Long, sessionBytes: Long) {
         val msg = r.message ?: r.reason.name
         when (r.reason) {
-            FailReason.RESOURCE_CHANGED, FailReason.RANGE_NOT_SATISFIABLE -> fail(FailureKind.SIZE_CHANGED, msg)
-            FailReason.STORAGE_ERROR -> fail(if (Publisher.isNoSpace(msg)) FailureKind.NO_SPACE else FailureKind.UNKNOWN, msg)
+            FailReason.RESOURCE_CHANGED, FailReason.RANGE_NOT_SATISFIABLE -> lengthRecheck(msg, committedBefore, sessionBytes)
+            FailReason.STORAGE_ERROR -> if (Publisher.isNoSpace(msg)) lowSpace(msg) else fail(FailureKind.UNKNOWN, msg)
             FailReason.SIZE_UNKNOWN -> {
                 rt.mutateRunning(taskId) { it.copy(totalBytes = null, probed = true) }
                 transient(msg, 0, committedBefore, sessionBytes)
@@ -259,8 +278,8 @@ internal class TaskRunner(
                 val code = HTTP_CODE.find(msg)?.groupValues?.get(1)?.toIntOrNull()
                 when {
                     msg.startsWith("probe failed:") -> fail(FailureKind.PROXY_FAILED_CLOSED, msg)
-                    code == 401 || code == 403 || code == 410 -> fail(FailureKind.LINK_EXPIRED, msg)
-                    code != null && code !in RETRYABLE -> fail(FailureKind.HTTP, msg)
+                    code == 401 || code == 403 || code == 410 -> failOrFailover(FailureKind.LINK_EXPIRED, msg, code)
+                    code != null && code !in RETRYABLE -> failOrFailover(FailureKind.HTTP, msg, code)
                     else -> transient(msg, 0, committedBefore, sessionBytes)
                 }
             }
@@ -282,7 +301,12 @@ internal class TaskRunner(
         val attempts = (if (progressed) 0 else latest.retryCount) + 1
         val episode = (if (progressed) null else latest.retryEpisodeStartedAt) ?: now
         if (!settings.autoRetry || policy.exhausted(attempts, episode, now)) {
-            return fail(FailureKind.NETWORK, "$detail (gave up after $attempts attempts)")
+            return failOrFailover(FailureKind.NETWORK, "$detail (gave up after $attempts attempts)", null)
+        }
+        // A source that keeps failing hands over to a verified mirror (Directive §9.2) instead of waiting out the budget.
+        if (attempts >= FAILOVER_AFTER_ATTEMPTS && rt.sources.failover(latest, detail, null) != null) {
+            rt.mutateRunning(taskId) { it.copy(state = DownloadState.QUEUED.name, errorDetail = "switched to a mirror after: $detail", retryCount = 0, retryEpisodeStartedAt = null) }
+            return
         }
         val delay = policy.delayMs(attempts, retryAfterMs)
         rt.mutateRunning(taskId) {
@@ -299,9 +323,74 @@ internal class TaskRunner(
     private fun fail(kind: FailureKind, detail: String?) {
         if (stopped) return endStopped(null)
         val t = rt.mutateRunning(taskId) {
-            it.copy(state = DownloadState.FAILED.name, stateReason = kind.name, errorDetail = detail, nextRetryAt = null)
+            it.copy(state = DownloadState.FAILED.name, stateReason = kind.name, errorDetail = detail, nextRetryAt = null, waitReason = null)
         }
+        rt.events.error(taskId, "FAILED", "${kind.name}: $detail")
         if (t != null) rt.notifier.failed(t, detail)
+    }
+
+    /** Before failing for a source problem, a verified mirror may take over (Directive §9.2, §4.2 `source`). */
+    private fun failOrFailover(kind: FailureKind, detail: String, status: Int?) {
+        if (stopped) return endStopped(null)
+        val t = rt.dao.get(taskId) ?: return
+        if (rt.sources.failover(t, detail, status) != null) {
+            rt.mutateRunning(taskId) { it.copy(state = DownloadState.QUEUED.name, errorDetail = "switched to a mirror after: $detail", retryCount = 0, retryEpisodeStartedAt = null) }
+            return
+        }
+        fail(kind, detail)
+    }
+
+    /**
+     * X-6 / S2 defect 2: a length or total mismatch (or a 200 to If-Range) re-probes ONCE; same length and
+     * validator → resume (a server inconsistency); anything else, or a second mismatch → SIZE_CHANGED.
+     */
+    private fun lengthRecheck(msg: String, committedBefore: Long, sessionBytes: Long) {
+        if (stopped) return endStopped(null)
+        val t = rt.dao.get(taskId) ?: return
+        val p = try {
+            Probe(rt.transportFor(t)).probe(t.url)
+        } catch (e: Exception) {
+            null
+        }
+        val d = LengthChangeRule.decide(t.totalBytes, t.validator, p?.code, p?.totalSize?.takeIf { it > 0 }, p?.validator, t.sizeRechecks >= 1)
+        rt.events.warn(taskId, "SIZE_RECHECK", "$msg → ${d.name} (probe ${p?.code} size ${p?.totalSize})")
+        when (d) {
+            LengthChangeRule.Decision.RESUME -> {
+                rt.mutateRunning(taskId) {
+                    it.copy(state = DownloadState.RETRYING.name, sizeRechecks = it.sizeRechecks + 1, errorDetail = msg, nextRetryAt = System.currentTimeMillis() + 2_000)
+                }
+            }
+            LengthChangeRule.Decision.FAIL_SIZE_CHANGED -> fail(FailureKind.SIZE_CHANGED, msg)
+            LengthChangeRule.Decision.RETRY_PROBE_LATER -> transient(msg, 0, committedBefore, sessionBytes)
+        }
+    }
+
+    /** Captive portal (API §2.1a row 2, X5): WAITING_NETWORK with reason CAPTIVE_PORTAL; no retry budget used. */
+    private fun portalWait(detail: String) {
+        if (stopped) return endStopped(null)
+        val now = System.currentTimeMillis()
+        val t = rt.mutateRunning(taskId) {
+            val n = it.portalAttempts + 1
+            it.copy(
+                state = DownloadState.WAITING_NETWORK.name,
+                waitReason = WaitReason.CAPTIVE_PORTAL.name,
+                errorDetail = "sign-in page instead of the file ($detail); waiting for the network to be validated",
+                portalEpoch = rt.network.validationEpoch,
+                portalAttempts = n,
+                portalRecheckAt = now + PortalWait.recheckDelayMs(n),
+                nextRetryAt = null,
+            )
+        }
+        rt.events.warn(taskId, "CAPTIVE_PORTAL", "$detail; attempts=${t?.portalAttempts}")
+    }
+
+    /** Low space (API §2.2): PAUSED with reason LOW_SPACE (not FAILED); the scheduler resumes it when space returns. */
+    private fun lowSpace(detail: String) {
+        if (stopped && stop.get() != Stop.LOW_SPACE) return endStopped(null)
+        rt.mutate(taskId, { it.state in Scheduler.RUNNING_STATES }) {
+            it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = detail, nextRetryAt = null)
+        }
+        rt.events.warn(taskId, "LOW_SPACE", detail)
     }
 
     private fun endStopped(temp: File?) {
@@ -313,6 +402,10 @@ internal class TaskRunner(
             }
             Stop.USER_PAUSE -> rt.notifier.cancelProgress(taskId)
             Stop.NETWORK -> rt.mutateRunning(taskId) { it.copy(state = waitState.name) }
+            Stop.LOW_SPACE -> rt.mutateRunning(taskId) {
+                it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = "free space below the threshold")
+            }.also { rt.events.warn(taskId, "LOW_SPACE", "paused while running") }
+            Stop.WINDOW -> rt.mutateRunning(taskId) { it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name) }
             Stop.HOST_LOST, Stop.YIELD, Stop.SETTINGS, null -> rt.mutateRunning(taskId) { it.copy(state = DownloadState.QUEUED.name) }
         }
     }
@@ -376,6 +469,7 @@ internal class TaskRunner(
             if ((globalLimit ?: 0) > 0 || (taskLimit ?: 0) > 0) 0 else SPEED_FLOOR
 
         val RETRYABLE = setOf(408, 425, 429, 500, 502, 503, 504)
+        const val FAILOVER_AFTER_ATTEMPTS = 3
         private val HTTP_CODE = Regex("HTTP (\\d{3})")
     }
 }

@@ -182,6 +182,26 @@ internal class Notifier(private val context: Context) {
         post(TAG_FGS, CONTINUE_ID, b.build())
     }
 
+    /** Exact alarms are not allowed (Android 12+ grant missing): scheduled starts may be late; one tap opens the grant screen. */
+    fun inexactAlarmNotice() {
+        ensureChannels()
+        val intent = if (Build.VERSION.SDK_INT >= 31) {
+            Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        } else {
+            null
+        }
+        val pi = intent?.let { PendingIntent.getActivity(context, ALARM_ID, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
+        val b = NotificationCompat.Builder(context, CH_FINISHED)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setContentTitle(context.getString(R.string.pf_alarm_inexact_title))
+            .setContentText(context.getString(R.string.pf_alarm_inexact_text))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(R.string.pf_alarm_inexact_text)))
+            .setAutoCancel(true)
+            .setContentIntent(pi ?: launchIntent())
+        post(TAG_FGS, ALARM_ID, b.build())
+    }
+
     fun clearContinueNotice() {
         nm.cancel(TAG_FGS, CONTINUE_ID)
     }
@@ -198,6 +218,7 @@ internal class Notifier(private val context: Context) {
         const val CH_FINISHED = "pf_finished"
         const val GROUP = "pf_downloads_group"
         const val FOREGROUND_ID = 0x5046
+        const val ALARM_ID = 0x5048
         const val CONTINUE_ID = 0x5047
         private const val TAG_FGS = "pf_service"
         private const val TAG_TASK = "pf_task"

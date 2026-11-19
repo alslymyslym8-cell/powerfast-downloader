@@ -13,7 +13,10 @@ import android.webkit.MimeTypeMap
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.powerfast.core.util.Conflict
+import com.powerfast.core.util.ConflictRules
 import com.powerfast.core.util.FileNames
+import com.powerfast.model.ConflictPolicy
 import com.powerfast.model.FailureKind
 import java.io.File
 import java.io.FileInputStream
@@ -29,7 +32,7 @@ import java.io.IOException
 internal class Publisher(private val context: Context) {
     class PublishException(val kind: FailureKind, message: String) : IOException(message)
 
-    data class Published(val uri: String, val name: String)
+    data class Published(val uri: String, val name: String, val keptExisting: Boolean = false)
 
     val authority: String get() = "${context.packageName}.powerfast.downloads"
 
@@ -60,9 +63,42 @@ internal class Publisher(private val context: Context) {
         return MimeTypeMap.getSingleton().getExtensionFromMimeType(m)
     }
 
-    fun publish(src: File, wantedName: String, serverMime: String?): Published {
+    /**
+     * [policy] (A-0148) decides what happens when Download/PowerFast already holds [wantedName]: RENAME (and ASK,
+     * since nobody can be asked in the background) writes "name (1).ext"; OVERWRITE replaces the old file when
+     * this app may delete it (else renames); SKIP keeps the existing file and discards the new copy.
+     */
+    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME): Published {
         val name = FileNames.sanitize(wantedName)
+        val existing = findExisting(name)
+        when (ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)) {
+            ConflictRules.FileDecision.KEEP_EXISTING -> {
+                src.delete()
+                return Published(existing!!, name, keptExisting = true)
+            }
+            ConflictRules.FileDecision.OVERWRITE -> deletePublished(existing, name)
+            ConflictRules.FileDecision.WRITE_NEW_NAME -> Unit
+        }
         return if (Build.VERSION.SDK_INT >= 29) publishMediaStore(src, name, mimeFor(name, serverMime)) else publishLegacy(src, name)
+    }
+
+    /** URI of a file named [name] in Download/PowerFast that this app can see, or null. */
+    fun findExisting(name: String): String? = try {
+        if (Build.VERSION.SDK_INT >= 29) {
+            val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            context.contentResolver.query(
+                collection,
+                arrayOf(MediaStore.MediaColumns._ID),
+                "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} = ?",
+                arrayOf(name, "${Environment.DIRECTORY_DOWNLOADS}/$SUBDIR/"),
+                null,
+            )?.use { c -> if (c.moveToFirst()) android.content.ContentUris.withAppendedId(collection, c.getLong(0)).toString() else null }
+        } else {
+            val f = File(publicDirLegacy(), name)
+            if (f.isFile) FileProvider.getUriForFile(context, authority, f).toString() else null
+        }
+    } catch (e: Exception) {
+        null
     }
 
     @RequiresApi(29)

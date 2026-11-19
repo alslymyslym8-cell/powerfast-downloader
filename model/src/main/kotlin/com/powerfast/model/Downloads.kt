@@ -12,6 +12,36 @@ enum class FailureKind { NETWORK, HTTP, LINK_EXPIRED, NO_SPACE, STORAGE_DENIED, 
 
 enum class NetworkRule { ANY, WIFI_ONLY, UNMETERED_ONLY }
 
+/** Why a task waits or was paused by the engine (added in R1a increment 2; shown by the "Why?" card). */
+enum class WaitReason {
+    /** WAITING_NETWORK: a sign-in page answered instead of the file; resumes when the network validates. */
+    CAPTIVE_PORTAL,
+    /** PAUSED by the engine: free space under the threshold; resumes when space returns. */
+    LOW_SPACE,
+    /** SCHEDULED: outside the daily download window. */
+    OUTSIDE_WINDOW,
+    /** QUEUED: the per-host limit of simultaneous downloads is reached. */
+    HOST_LIMIT,
+}
+
+/** Duplicate-link and file-exists policy (A-0136, A-0148). */
+enum class ConflictPolicy { ASK, RENAME, OVERWRITE, SKIP }
+
+/** A proxy-manager entry (A-0248). [spec] may hold credentials; it is stored encrypted and never exported. */
+data class NamedProxy(val name: String, val spec: String)
+
+/** Per-server connection exception (A-0026, C-0338): at most [maxConnections] per download from hosts matching [pattern]. */
+data class HostRule(val pattern: String, val maxConnections: Int)
+
+/** Result of [DownloadsApi.importLinks]. */
+data class ImportResult(val added: Int, val duplicatesSkipped: Int, val rejectedLines: Int, val errors: List<String> = emptyList())
+
+/** A link refresh or mirror was refused because it does not serve the same file (never resumed blindly). */
+class LinkMismatchException(message: String) : IllegalStateException(message)
+
+/** [DownloadsApi.add] with policy SKIP found the link already in the list. */
+class DuplicateLinkException(val existingId: Long) : IllegalStateException("link already in the list")
+
 data class SegmentView(val index: Int, val start: Long, val end: Long, val committed: Long)
 
 data class DownloadItem(
@@ -38,6 +68,12 @@ data class DownloadItem(
     val checksumVerified: Boolean?,
     /** Planned start for SCHEDULED tasks (added in R1a increment 1; defaulted, keep new fields last). */
     val scheduledAtMillis: Long? = null,
+    /** Added in R1a increment 2 (defaulted, keep new fields last). */
+    val waitReason: WaitReason? = null,
+    /** Mirror URLs besides [url] (rank order). */
+    val mirrors: List<String> = emptyList(),
+    /** Proxy-manager entry chosen for this task; null = default proxy setting, "direct" = no proxy. */
+    val proxyName: String? = null,
 )
 
 data class ProbeResult(
@@ -59,6 +95,11 @@ data class AddRequest(
     val scheduledAtMillis: Long? = null,
     val checksum: String? = null,
     val speedLimitBytesPerSecond: Long? = null,
+    /** Added in R1a increment 2. */
+    val mirrors: List<String> = emptyList(),
+    val proxyName: String? = null,
+    /** Duplicate-link policy for this add; null = the setting (an interactive ASK has already asked). */
+    val onDuplicate: ConflictPolicy? = null,
 )
 
 data class Settings(
@@ -74,6 +115,20 @@ data class Settings(
     val dynamicColor: Boolean = true,
     val proxy: String? = null,                // "socks5://host:port" or "http://host:port"; fail-closed (ADR-019)
     val destinationLabel: String = "Download/PowerFast",
+    // Added in R1a increment 2 (defaulted).
+    val duplicatePolicy: ConflictPolicy = ConflictPolicy.ASK,
+    val fileExistsPolicy: ConflictPolicy = ConflictPolicy.RENAME,
+    /** A-0513: at most this many downloads at once from one host; 0 = no limit. */
+    val maxDownloadsPerHost: Int = 0,
+    val hostRules: List<HostRule> = emptyList(),
+    /** Proxy manager (A-0248); [proxy] stays the default route. */
+    val proxies: List<NamedProxy> = emptyList(),
+    /** Pause downloads when free space falls under this (API §2.2 LOW_SPACE). */
+    val lowSpaceThresholdBytes: Long = 200L shl 20,
+    /** Use exact system alarms for scheduled starts when Android allows (B-0591). */
+    val exactAlarms: Boolean = true,
+    /** Daily download window "HH:MM-HH:MM" (B-0596); null = always. */
+    val dailyWindow: String? = null,
 )
 
 /** Everything the UI may ask of the download service. Implemented in :downloads. */
@@ -93,4 +148,30 @@ interface DownloadsApi {
     suspend fun updateSettings(transform: (Settings) -> Settings)
     /** Content URI or file path the UI can open with ACTION_VIEW; null until completed. */
     suspend fun openTarget(id: Long): String?
+
+    // ---- R1a increment 2 (default implementations keep older fakes compiling) ----
+
+    /** Link refresh (A-0142/A-0143): replaces an expired link only if it serves the same file (same length and validator, or verified bytes). */
+    suspend fun refreshLink(id: Long, newUrl: String, headers: Map<String, String> = emptyMap()): Unit =
+        throw UnsupportedOperationException("refreshLink")
+
+    /** Adds a user mirror for failover (Directive §9.2). */
+    suspend fun addMirror(id: Long, url: String): Unit = throw UnsupportedOperationException("addMirror")
+
+    suspend fun removeMirror(id: Long, url: String): Unit = throw UnsupportedOperationException("removeMirror")
+
+    /** Imports a text / CSV list of links or a PowerFast JSON export (AR-08, B-0117). Duplicates follow the policy (ASK = skip). */
+    suspend fun importLinks(text: String): ImportResult = throw UnsupportedOperationException("importLinks")
+
+    /** Raw bytes variant: UTF-8 with windows-1251 fallback (ADM-0552). */
+    suspend fun importLinks(bytes: ByteArray): ImportResult = throw UnsupportedOperationException("importLinks")
+
+    /** Queue + settings as JSON (AR-08). Secrets are never included (no password-encrypted export yet, CR-1). */
+    suspend fun exportJson(): String = throw UnsupportedOperationException("exportJson")
+
+    /** Plain list of links, one per line (B-0120). */
+    suspend fun exportLinks(): String = throw UnsupportedOperationException("exportLinks")
+
+    /** Diagnostic report (AR-09): recent redacted events + device info, JSON, no secrets. */
+    suspend fun diagnosticReport(): String = throw UnsupportedOperationException("diagnosticReport")
 }

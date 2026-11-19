@@ -33,6 +33,12 @@ internal class HostManager(private val context: Context, private val onAttached:
     @Volatile private var fgsBlocked = false
     @Volatile private var fgsRequestedAt = 0L
 
+    /** Remaining bytes of the queue, for the user-initiated job's estimate (set by the runtime). */
+    @Volatile var estimateBytes: () -> Long = { 0L }
+
+    /** False after the system refused a user-initiated job (e.g. the app was not visible); FGS is used then. */
+    @Volatile private var uidtRefused = false
+
     val ready: Boolean get() = synchronized(hosts) { hosts.isNotEmpty() }
     val hasForegroundService: Boolean get() = synchronized(hosts) { hosts.any { it.isForegroundService } }
 
@@ -60,7 +66,17 @@ internal class HostManager(private val context: Context, private val onAttached:
         if (hasForegroundService) return
         val now = SystemClock.elapsedRealtime()
         if (fgsRequestedAt != 0L && now - fgsRequestedAt < 10_000) return // a start is already on its way
-        if (fgsBlocked && appInForeground()) fgsBlocked = false
+        val visible = appInForeground()
+        if (fgsBlocked && visible) fgsBlocked = false
+        // Android 14+: a user-initiated data transfer job is the preferred long-running host (ADR-005); it may only
+        // be scheduled while the app is visible. Otherwise (or if refused) the dataSync service path below is used.
+        if (Build.VERSION.SDK_INT >= 34 && !fromBoot && visible && !uidtRefused) {
+            if (scheduleUserInitiated()) {
+                fgsRequestedAt = now
+                return
+            }
+        }
+        if (visible) uidtRefused = false
         val fgsPossible = !fgsBlocked && !(fromBoot && Build.VERSION.SDK_INT >= 35)
         if (fgsPossible) {
             try {
@@ -72,6 +88,26 @@ internal class HostManager(private val context: Context, private val onAttached:
             }
         }
         if (!ready) scheduleJob(JOB_RUN, unmeteredOnly = false, delayMs = null)
+    }
+
+    private fun scheduleUserInitiated(): Boolean {
+        if (Build.VERSION.SDK_INT < 34) return false
+        return try {
+            val js = context.getSystemService(JobScheduler::class.java)
+            if (js.getPendingJob(JOB_UIDT) != null) return true
+            val info = JobInfo.Builder(JOB_UIDT, ComponentName(context, UserInitiatedJobService::class.java))
+                .setUserInitiated(true)
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setEstimatedNetworkBytes(estimateBytes().coerceAtLeast(0), 0)
+                .build()
+            val ok = js.schedule(info) == JobScheduler.RESULT_SUCCESS
+            if (!ok) uidtRefused = true
+            ok
+        } catch (e: Exception) {
+            // Not visible, permission missing or quota: fall back to the dataSync service.
+            uidtRefused = true
+            false
+        }
     }
 
     /** The service could not enter the foreground (e.g. a restricted start): fall back to a job. */
@@ -132,5 +168,6 @@ internal class HostManager(private val context: Context, private val onAttached:
     companion object {
         const val JOB_RUN = 0x5046_0001
         const val JOB_WAKE = 0x5046_0002
+        const val JOB_UIDT = 0x5046_0003
     }
 }

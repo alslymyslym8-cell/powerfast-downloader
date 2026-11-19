@@ -1,6 +1,8 @@
 package com.powerfast.downloads.db
 
+import com.powerfast.core.journal.BlockHash
 import com.powerfast.core.journal.Journal
+import com.powerfast.core.journal.BlockHash
 import com.powerfast.core.journal.JournalState
 import com.powerfast.core.journal.SegmentRecord
 
@@ -40,5 +42,26 @@ class RoomJournal(private val dao: TaskDao, private val taskId: Long, private va
 
     override fun clear() {
         synchronized(lock) { dao.clearJournal(taskId) }
+    }
+
+    // Block ledger (N-004): same transaction as the segment rows.
+    override val supportsBlocks: Boolean get() = true
+
+    override fun commit(state: JournalState, newBlocks: List<BlockHash>) {
+        val now = System.currentTimeMillis()
+        val rows = state.segments.mapIndexed { i, r ->
+            SegmentEntity(taskId = taskId, idx = i, startOffset = r.start, endOffset = r.end, committedOffset = r.committed, tailCrc = r.tailCrc, updatedAt = now)
+        }
+        val blocks = newBlocks.map { BlockHashEntity(taskId, it.index, it.crc, now, it.seq) }
+        synchronized(lock) {
+            if (dao.get(taskId) == null) return
+            dao.commitJournalWithBlocks(taskId, state.totalSize, state.validator, state.seq, state.complete, state.committedBytes, rows, blocks)
+        }
+    }
+
+    override fun loadBlocks(): List<BlockHash> = dao.blocks(taskId).map { BlockHash(it.blockIndex, it.checksum, it.seq) }
+
+    override fun clearBlocks() {
+        synchronized(lock) { dao.deleteBlocks(taskId) }
     }
 }

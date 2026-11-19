@@ -33,6 +33,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // Robolectric (Room DAO / migration / recovery tests on the JVM; R1a increment 2).
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -57,6 +59,8 @@ dependencies {
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }
 
 licenseReport {

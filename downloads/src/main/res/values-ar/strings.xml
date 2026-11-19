@@ -20,4 +20,6 @@
     <string name="pf_failed_title">فشل التنزيل</string>
     <string name="pf_continue_title">أوقف Android التنزيلات مؤقتاً</string>
     <string name="pf_continue_text">اضغط لمتابعة التنزيلات</string>
+    <string name="pf_alarm_inexact_title">قد تتأخر التنزيلات المجدولة</string>
+    <string name="pf_alarm_inexact_text">لا يسمح أندرويد لـ PowerFast بالمنبّهات الدقيقة، لذا قد يبدأ التنزيل المجدول متأخراً بضع دقائق. اضغط للسماح بـ «المنبّهات والتذكيرات».</string>
 </resources>

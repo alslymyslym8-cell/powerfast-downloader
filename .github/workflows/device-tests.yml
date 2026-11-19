@@ -22,9 +22,9 @@ on:
         type: string
         default: '300'
       spikes:
-        description: 'Spikes to run, in this order: S1,S19,S2A,S2B,S8,S6,S7,S16,S15'
+        description: 'Spikes to run, in this order: S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17'
         type: string
-        default: 'S1,S19,S2A,S2B,S8,S6,S7,S16,S15'
+        default: 'S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17'
 
 permissions:
   contents: read
@@ -143,8 +143,8 @@ jobs:
           name: device-test-apks
           path: apks
 
-      - name: Run the spikes (driver budget 250 min)
-        timeout-minutes: 275
+      - name: Run the spikes (driver budget 258 min)
+        timeout-minutes: 280
         env:
           CYCLES: ${{ inputs.cycles }}
           KILLS: ${{ inputs.kills }}
@@ -155,7 +155,7 @@ jobs:
             --apk apks/powerfast-spikes-debug.apk --update-apk apks/powerfast-spikes-update-debug.apk \
             --sdcard "$RUNNER_TEMP/sdcard-${API}.img" \
             --out "results/$API" --cycles "$CYCLES" --kills "$KILLS" --spikes "$SPIKES" \
-            --budget-min 250
+            --budget-min 258
 
       - name: Upload results (incl. header-only S16 pcap)
         if: always()

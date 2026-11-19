@@ -14,7 +14,7 @@ import sys
 
 EVIDENCE = ("emulator, class D — not a real device; power cut = host kill of the emulator process, "
             "host page cache may retain writes the guest did not flush")
-TEXT = (".json", ".jsonl", ".csv", ".log", ".txt", ".md", ".properties")
+TEXT = (".json", ".jsonl", ".csv", ".log", ".txt", ".md", ".properties", ".png")  # png: S9 screenshots
 
 
 def main():

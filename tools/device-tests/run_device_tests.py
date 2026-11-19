@@ -40,9 +40,25 @@ EVIDENCE = ("emulator, class D — not a real device; power cut = host kill of t
             "host page cache may retain writes the guest did not flush")
 HETZNER = "https://fsn1-speed.hetzner.com/1GB.bin"
 HOST_PORT = 18090
-ALL_SPIKES = ["S1", "S19", "S2A", "S2B", "S8", "S6", "S7", "S16", "S15"]
+ALL_SPIKES = ["S1", "S19", "S2A", "S2B", "S8", "S6", "S7", "S9", "S16", "S15", "S17"]
+CKPT_TIME, CKPT_TOB = "time", "time-or-bytes"
+# Questions an emulator cannot answer, recorded with every run (D-103: these results are the R0 device evidence).
+EMULATOR_LIMITS = {
+    "S1": "FUSE/MediaStore/SAF cost on real UFS/eMMC flash and OEM storage stacks; SD/OTG exFAT media",
+    "S2A": "fdatasync latency and checkpoint cost on real UFS/eMMC flash; OEM process killers",
+    "S2B": "real flash power loss: the host keeps qemu's writes in its page cache, so data the guest wrote but did not "
+           "flush can survive; no torn flash pages, no capacitor/FTL behaviour",
+    "S6": "OEM job throttling (One UI, HyperOS, ColorOS, EMUI); Wi-Fi radio loss on real hardware",
+    "S7": "OEM Doze variants and battery savers; whether the 6-hour window is sliding or fixed needs the real limit",
+    "S8": "OEM background killing and 'swipe = force stop' skins (Xiaomi, Huawei, Samsung); AOSP Recents only",
+    "S9": "OEM fonts and Samsung font replacement; the 30-screen sample set and candidate font are not in R0",
+    "S15": "Play/OEM installer policies, developer-verification advanced flow (none on emulator images)",
+    "S16": "real Wi-Fi/cellular paths and carrier middleboxes (emulator NAT on the CI host)",
+    "S17": "Android 17 memory limiter: no API 37 image in this matrix and no browser/torrent/FFmpeg components in R0",
+    "S19": "real SD/OTG media; exFAT (the emulator SD image is formatted FAT32/vfat)",
+}
 # Rough minutes per spike, used to skip spikes that no longer fit the job's time budget.
-ESTIMATE_MIN = {"S1": 15, "S19": 5, "S8": 13, "S6": 16, "S16": 9, "S15": 5}
+ESTIMATE_MIN = {"S1": 20, "S19": 5, "S8": 13, "S6": 16, "S9": 4, "S16": 9, "S15": 5, "S17": 0}
 
 
 def utc():
@@ -594,7 +610,9 @@ class Runner:
         return self.a.budget_min - (time.time() - self.t0) / 60
 
     def verdict(self, spike, status, verdict, **details):
-        v = {"status": status, "verdict": verdict, "evidence": EVIDENCE, "details": details}
+        v = {"status": status, "verdict": verdict, "evidence": EVIDENCE,
+             "emulatorCannotAnswer": EMULATOR_LIMITS.get(spike, ""),
+             "details": details}
         self.verdicts[spike] = v
         self.out.event("verdict", spike=spike, status=status, verdict=verdict)
         self.write_verdicts()
@@ -602,7 +620,7 @@ class Runner:
     def write_verdicts(self):
         doc = {"evidence": EVIDENCE, "api": self.a.api, "avd": self.a.avd, "startedAt": self.started,
                "elapsedMin": round((time.time() - self.t0) / 60, 1), "deviceProps": getattr(self, "props", {}),
-               "spikes": self.verdicts}
+               "emulatorCannotAnswer": EMULATOR_LIMITS, "spikes": self.verdicts}
         with open(os.path.join(self.a.out, "verdicts.json"), "w", encoding="utf-8") as f:
             json.dump(doc, f, indent=2, ensure_ascii=False)
 
@@ -680,14 +698,72 @@ class Runner:
         self.out.event("sd-card", **self.sd)
 
     # S1 ---------------------------------------------------------------
+    def tap_text(self, labels, pkg_hint=None):
+        """Taps the first clickable-looking node whose text (case-insensitive) is in labels. Returns the label."""
+        d = self.d
+        d.sh("uiautomator dump /sdcard/pf-ui.xml", timeout=40)
+        rc, xml, _ = d.adb("exec-out", "cat", "/sdcard/pf-ui.xml", timeout=20)
+        if rc != 0 or "<hierarchy" not in xml or (pkg_hint and pkg_hint not in xml):
+            return None
+        try:
+            root = ET.fromstring(xml[xml.index("<hierarchy"):])
+        except (ET.ParseError, ValueError):
+            return None
+        want = [l.lower() for l in labels]
+        for n in root.iter("node"):
+            text = (n.get("text") or n.get("content-desc") or "").strip()
+            if text.lower() in want and n.get("enabled") != "false":
+                m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+                if m:
+                    x1, y1, x2, y2 = map(int, m.groups())
+                    d.sh("input tap %d %d" % ((x1 + x2) // 2, (y1 + y2) // 2), log=True)
+                    return text
+        return None
+
+    def grant_saf_tree(self):
+        """Opens the system folder picker on /sdcard/Documents/pf-saf and accepts it with adb input."""
+        d = self.d
+        d.screen_on()
+        d.sh("mkdir -p /sdcard/Documents/pf-saf", log=True)
+        init = "content://com.android.externalstorage.documents/document/primary%3ADocuments%2Fpf-saf"
+        st = d.app("SAFPICK", wait=False, initialUri=init)
+        run, taps, t0 = st["run"], [], time.time()
+        while time.time() - t0 < 90:
+            s2 = d.status(run)
+            if s2 and s2.get("state") in ("DONE", "ERROR"):
+                self.out.event("saf-pick", state=s2.get("state"), tree=s2.get("tree"), taps=taps)
+                return s2.get("tree") if s2.get("state") == "DONE" else None
+            lab = self.tap_text(["use this folder", "select", "allow", "استخدام هذا المجلد", "سماح", "السماح"],
+                                pkg_hint="documentsui")
+            if lab:
+                taps.append(lab)
+            time.sleep(2)
+        self.out.event("saf-pick", state="TIMEOUT", taps=taps)
+        d.sh("input keyevent 4")
+        return None
+
     def s1(self):
-        st = self.d.app("S1", timeout=45 * 60, sizeMiB=self.a.s1_mib)
+        tree = None
+        try:
+            tree = self.grant_saf_tree()
+        except Exception as e:
+            self.out.log("SAF picker automation failed: %r" % e)
+        st = self.d.app("S1", timeout=60 * 60, sizeMiB=self.a.s1_mib, saf=bool(tree),
+                        medium="internal (emulator virtual disk)")
         self.pull()
         j = self.latest("S1")
         rows = (j or {}).get("rows", [])
         table = {"%s x%s" % (r.get("backend"), r.get("writers")): r.get("MBps") or r.get("error") for r in rows}
-        self.verdict("S1", st.get("state"), "NOT EVALUABLE: SAF skipped (needs a person to pick a folder); "
-                     "criterion compares SAF with direct", throughputMBps=table, saf="skipped: needs a person to pick a folder",
+        ratios = {k: v for k, v in (j or {}).get("summary", {}).items() if k.startswith(("safToDirectRatio", "verdict_x"))}
+        if not tree:
+            v = "NOT EVALUABLE: SAF folder could not be granted through the picker with adb input (needs a person)"
+        elif ratios:
+            fails = [k for k, x in ratios.items() if k.startswith("verdict") and str(x).startswith("FAIL")]
+            v = ("FAIL (emulator): SAF < 70 %% of direct at %s" % ", ".join(fails)) if fails else \
+                "PASS (emulator): SAF >= 70 % of direct at 8/16/32 writers"
+        else:
+            v = "NOT EVALUABLE: SAF rows missing (see result rows)"
+        self.verdict("S1", st.get("state"), v, throughputMBps=table, safTree=tree, ratios=ratios,
                      resultFile=(j or {}).get("_file"))
 
     # S19 --------------------------------------------------------------
@@ -703,19 +779,42 @@ class Runner:
 
     # S2 Mode A --------------------------------------------------------
     def s2a(self):
+        """Mode A twice: checkpoint trigger time-only (2 s), then time-or-bytes (2 s or 16 MiB); one result file."""
         kills = self.a.kills
-        st = self.d.app("S2", timeout=kills * 25 + 2400, mode="A", cycles=kills, sizeMiB=self.a.s2_mib, rate=8_000_000)
-        self.pull()
+        states = {}
+        for i, mode in enumerate((CKPT_TIME, CKPT_TOB)):
+            if i and self.remaining_min() < kills * 0.08 + 8 + self.a.cycles * 2.4 + 12:
+                self.out.event("s2a-trigger-skipped", trigger=mode, reason="time budget")
+                break
+            st = self.d.app("S2", timeout=kills * 25 + 2400, mode="A", cycles=kills, sizeMiB=self.a.s2_mib, rate=8_000_000,
+                            ckptMode=mode, ckptIntervalMs=2000, ckptEveryMiB=16, killMinMs=500, killMaxMs=4000,
+                            reset=(i == 0))
+            states[mode] = st.get("state")
+            self.pull()
         j = self.latest("S2", lambda x: x.get("summary", {}).get("mode") == "kill")
         s = (j or {}).get("summary", {})
-        done, mism, ver = int(s.get("kills", 0) or 0), int(s.get("sha256Mismatches", 0) or 0), int(s.get("downloadsVerified", 0) or 0)
+        mism = int(s.get("sha256Mismatches", 0) or 0)
+        per = {}
+        for k, val in s.items():
+            m = re.match(r"^(kills|downloadsVerified|lostBytesMedian|lostBytesP95|lostBytesMax|checkpointCostFractionMax|"
+                         r"checkpointCostVerdict|checkpointP95MicrosMax)\[(.+)\]$", k)
+            if m:
+                per.setdefault(m.group(2), {})[m.group(1)] = val
+        parts = []
+        ok = mism == 0 and len(per) >= 1
+        for trig, d in per.items():
+            k_, v_ = int(d.get("kills", 0) or 0), int(d.get("downloadsVerified", 0) or 0)
+            ok = ok and k_ >= max(300, kills) and v_ > 0
+            parts.append("%s: %d kills, %d verified, lost p95 %s B, ckpt cost max %s" % (
+                trig, k_, v_, d.get("lostBytesP95"), d.get("checkpointCostFractionMax")))
         if mism > 0:
             v = "FAIL: %d SHA-256 mismatch(es)" % mism
-        elif done >= max(300, kills) and ver > 0:
-            v = "PASS (emulator): %d kills, %d downloads verified, 0 byte differences" % (done, ver)
+        elif ok and len(per) >= 2:
+            v = "PASS (emulator), both triggers, 0 byte differences — " + "; ".join(parts)
         else:
-            v = "INCOMPLETE: %d kills (need %d), %d downloads verified" % (done, max(300, kills), ver)
-        self.verdict("S2A", st.get("state"), v, summary=s, resultFile=(j or {}).get("_file"))
+            v = "INCOMPLETE — " + ("; ".join(parts) or "no kill rows")
+        self.verdict("S2A", ",".join("%s=%s" % kv for kv in states.items()), v, perTrigger=per, summary=s,
+                     resultFile=(j or {}).get("_file"))
 
     # S2 Mode B --------------------------------------------------------
     def s2b(self):
@@ -727,7 +826,7 @@ class Runner:
             return st.get("supervising") == "true" and st.get("workerStatus") in ("RUNNING", "COMPLETE")
 
         first = d.app("S2", timeout=180, until=supervising, mode="B", action="start", sizeMiB=a.s2_mib,
-                      rate=a.s2b_rate, reset=True)
+                      rate=a.s2b_rate, reset=True, ckptMode=a.s2b_ckpt, ckptIntervalMs=2000, ckptEveryMiB=16)
         if first.get("state") not in ("RUNNING",):
             self.out.log("S2B start status: %s" % first)
         done = 0
@@ -749,7 +848,8 @@ class Runner:
                 self.verdict("S2B", "ERROR", "FAIL: emulator did not boot after power cut %d (%s)" % (cycle, e))
                 return
             t_launch = time.time()
-            st = d.app("S2", timeout=240, until=supervising, mode="B", action="auto", sizeMiB=a.s2_mib, rate=a.s2b_rate)
+            st = d.app("S2", timeout=240, until=supervising, mode="B", action="auto", sizeMiB=a.s2_mib, rate=a.s2b_rate,
+                       ckptMode=a.s2b_ckpt, ckptIntervalMs=2000, ckptEveryMiB=16)
             done = cycle
             self.out.table("s2b_cycles.csv", {
                 "cycle": cycle, "cutAtUtc": datetime.fromtimestamp(t_cut, timezone.utc).strftime("%H:%M:%S"),
@@ -763,7 +863,8 @@ class Runner:
             if st.get("state") == "ERROR":
                 self.out.log("S2B cycle %d app error: %s" % (cycle, st.get("message")))
         # Final boot: let the pending download finish uncut, verify it, save the S2 result.
-        st = d.app("S2", timeout=1500, mode="B", action="final", sizeMiB=a.s2_mib, rate=a.s2b_rate, finishTimeoutS=1200)
+        st = d.app("S2", timeout=1500, mode="B", action="final", sizeMiB=a.s2_mib, rate=a.s2b_rate, finishTimeoutS=1200,
+                   ckptMode=a.s2b_ckpt, ckptIntervalMs=2000, ckptEveryMiB=16)
         self.pull()
         j = self.latest("S2", lambda x: x.get("summary", {}).get("mode") == "powercut")
         s = (j or {}).get("summary", {})
@@ -778,7 +879,7 @@ class Runner:
             v = "PASS (emulator): %d power cuts, %d downloads verified, 0 byte differences" % (done, ver)
         else:
             v = "INCOMPLETE: %d power cuts (need %d), %d downloads verified, %d mismatches" % (done, req, ver, mism)
-        self.verdict("S2B", st.get("state"), v, powerCuts=done, required=req, summary=s,
+        self.verdict("S2B", st.get("state"), v, powerCuts=done, required=req, checkpointTrigger=a.s2b_ckpt, summary=s,
                      checkpointCostFractions=costs, criterionCheckpointCost="<= 0.05 of run time (reported by the app; "
                      "0 means the worker did not report it)", powerCutMethod="SIGKILL of the emulator qemu process + cold boot "
                      "(-no-snapshot); NOT a battery pull", resultFile=(j or {}).get("_file"))
@@ -976,10 +1077,43 @@ class Runner:
                      deviceConfig=cfg, summary=s, windowQuestion="sliding vs fixed cannot be answered with a shortened "
                      "limit on an emulator; see README", resultFile=(j or {}).get("_file"))
 
+    # S9 / S17 ---------------------------------------------------------
+    def s9(self):
+        """Arabic text: screenshots of the spikes app's Arabic-first list screen at font scale 1.0, 1.5 and 2.0."""
+        d = self.d
+        d.screen_on()
+        shots = []
+        sd = os.path.join(self.a.out, "s9")
+        os.makedirs(sd, exist_ok=True)
+        for scale in ("1.0", "1.5", "2.0"):
+            d.sh("settings put system font_scale %s" % scale)
+            d.sh("am force-stop %s" % PKG)
+            d.sh("am start -W -n %s/.MainActivity" % PKG, timeout=60)
+            time.sleep(4)
+            for part in ("top", "scrolled"):
+                if part == "scrolled":
+                    w, h = d.screen_size()
+                    d.sh("input swipe %d %d %d %d 400" % (w // 2, int(h * 0.75), w // 2, int(h * 0.25)))
+                    time.sleep(2)
+                rc, png, _ = d.adb("exec-out", "screencap", "-p", timeout=60, binary=True)
+                if rc == 0 and png[:4] == b"\x89PNG":
+                    name = "S9_font%s_%s.png" % (scale, part)
+                    open(os.path.join(sd, name), "wb").write(png)
+                    shots.append(name)
+        d.sh("settings put system font_scale 1.0")
+        d.sh("am force-stop %s" % PKG)
+        self.verdict("S9", "DONE", "PARTIAL: %d screenshots for visual review (no automatic clipping check; the 30 "
+                     "sample screens and the candidate font are not in R0)" % len(shots), screenshots=shots)
+
+    def s17(self):
+        self.verdict("S17", "N/A", "N/A on this matrix: needs an Android 17 (API 37) image and the browser, torrent and "
+                     "FFmpeg components, none of which exist in R0")
+
     # S16 + S15 (own boot with -tcpdump) -------------------------------
     def s16(self):
         d = self.d
-        st = d.app("S16", timeout=25 * 60, url=HETZNER, n=4, segMiB=8)
+        st = d.app("S16", timeout=25 * 60, urls=",".join([HETZNER, "https://proof.ovh.net/files/1Gb.dat",
+                                                           "https://speed.cloudflare.com/__down?bytes=1073741824"]), n=4, segMiB=8)
         self.pull()
         j = self.latest("S16")
         rows = (j or {}).get("rows", [])
@@ -989,7 +1123,8 @@ class Runner:
 
     def s16_verdict(self, pcap):
         rows = getattr(self, "s16_rows", [])
-        cap = analyze_pcap(pcap, urlparse(HETZNER).hostname, headers_out=os.path.join(self.a.out, "s16-headers.pcap"))
+        used = next((r.get("url") for r in rows if r.get("url")), HETZNER)
+        cap = analyze_pcap(pcap, urlparse(used).hostname, headers_out=os.path.join(self.a.out, "s16-headers.pcap"))
         try:
             os.unlink(pcap)  # full capture is large; the header-only copy stays in the artifact
         except OSError:
@@ -1001,7 +1136,9 @@ class Runner:
         shared = next((r for r in part1 if r.get("mode") == "SHARED_MULTIPLEXED"), {})
         h2 = "h2" in (shared.get("protocols") or "")
         socks = {r.get("test"): r for r in rows if str(r.get("part")) == "2"}
-        ok = per_seg.get("connectionsEqualN") == "true" and cap.get("tlsFlowsWithTargetSni") == app_connects and app_connects > 0
+        # The app also opens 1-byte probe connections (URL pick) to the same host, so the pcap may hold a few more.
+        flows = cap.get("tlsFlowsWithTargetSni") or 0
+        ok = per_seg.get("connectionsEqualN") == "true" and app_connects > 0 and app_connects <= flows <= app_connects + 4
         v = ("PASS (emulator): " if ok and h2 else "NOT PROVEN: ") + \
             "pcap shows %s TLS flows / %s SYNs to %s, app counted %d; per-segment mode %s connects for N=%s; server protocol %s" % (
                 cap.get("tlsFlowsWithTargetSni"), cap.get("tcpSynToTargetIp443"), cap.get("host"), app_connects,
@@ -1085,7 +1222,7 @@ class Runner:
             self.finish()
             return 1
         cycles_est = self.a.cycles * 2.4 + 12
-        est = dict(ESTIMATE_MIN, S2A=self.a.kills * 0.08 + 8, S2B=cycles_est,
+        est = dict(ESTIMATE_MIN, S2A=self.a.kills * 0.08 + 8, S2B=cycles_est,  # S2A: first trigger; the second checks again
                    S7=(self.a.s7_timeouts * (self.a.s7_timeout_ms / 60000 + 1.0) + 3) if self.a.api >= 35 else self.a.s7_doze_min + 4)
         tcpdump_booted = False
         for spike in [s for s in ALL_SPIKES if s in wanted]:
@@ -1193,6 +1330,7 @@ def main():
     p.add_argument("--s1-mib", type=int, default=2048)
     p.add_argument("--s2-mib", type=int, default=1024)
     p.add_argument("--s2b-rate", type=int, default=2_000_000, help="loopback server bytes/s per connection in Mode B")
+    p.add_argument("--s2b-ckpt", default=CKPT_TOB, choices=[CKPT_TIME, CKPT_TOB], help="checkpoint trigger for Mode B")
     p.add_argument("--cut-min-s", type=float, default=3)
     p.add_argument("--cut-max-s", type=float, default=40)
     p.add_argument("--s6-gb", type=float, default=2)

@@ -118,7 +118,14 @@ internal object Automation {
             var state = "DONE"
             var msg = ""
             try {
-                a.str("url").takeIf { it.isNotEmpty() }?.let { SpikeSettings.setTestUrl(c, it) }
+                // url=<one URL> replaces the test-URL slots (no internet fallback); urls=a,b,c sets all three.
+                a.str("url").takeIf { it.isNotEmpty() }?.let { u ->
+                    SpikeSettings.setTestUrlSlot(c, 0, u)
+                    for (i in 1 until SpikeSettings.TEST_URL_SLOTS) SpikeSettings.setTestUrlSlot(c, i, "")
+                }
+                a.str("urls").takeIf { it.isNotEmpty() }?.split(',')?.forEachIndexed { i, u ->
+                    if (i < SpikeSettings.TEST_URL_SLOTS) SpikeSettings.setTestUrlSlot(c, i, u.trim())
+                }
                 a.str("clearLogs").split(',').map { it.trim() }.filter { it.isNotEmpty() }.forEach { EventLog(c, it).clear() }
                 msg = dispatch(c, spike, a, console, run)
             } catch (t: Throwable) {
@@ -145,9 +152,10 @@ internal object Automation {
         val action = a.str("action", "run")
         return when (spike) {
             "S1" -> {
-                // SAF needs a person to pick a folder (ACTION_OPEN_DOCUMENT_TREE): tree = null skips it.
-                S1.run(c, a.long("sizeMiB", 2048), a.str("medium", "internal (emulator virtual disk)"), null, a.bool("mediastore", true), console)
-                "S1 done; SAF skipped: needs a person to pick a folder"
+                // saf=true uses the tree granted earlier through the SAFPICK run (system picker driven by adb input).
+                val tree = if (a.bool("saf", false)) SpikeSettings.get(c, "s1Tree").takeIf { it.isNotEmpty() }?.let(Uri::parse) else null
+                S1.run(c, a.long("sizeMiB", 2048), a.str("medium", "internal (emulator virtual disk)"), tree, a.bool("mediastore", true), console)
+                if (tree != null) "S1 done with SAF tree $tree" else "S1 done; SAF skipped (no granted folder)"
             }
             "S19" -> {
                 S19.run(c, a.long("allocMiB", 1024), a.bool("big", true), console)

@@ -99,3 +99,31 @@ The repository contains no key and creates none. Keys are generated **once** by 
 6. No developer registration and no registration attempt (D-077).
 
 See `docs/R0_PLAN.md` for the mapping of every R0 exit condition to files, workflows and spikes.
+
+---
+
+## Device tests on emulators (emulator evidence, class D) / اختبارات الأجهزة على المحاكيات
+
+**ملخص عربي:** بقرار D-103 لن يجري الراعي اختبارات على أجهزته؛ تُشغَّل اختبارات الأجهزة آلياً على محاكيات Android في GitHub Actions. كل نتيجة موسومة: «emulator, class D — ليست جهازاً حقيقياً؛ انقطاع الطاقة = قتل عملية المحاكي على الخادم، وقد تحتفظ ذاكرة الخادم المؤقتة بكتابات لم يثبّتها النظام الضيف». تُحفظ النتائج في الفرع `device-results` تحت `results/<run-id>/<api>/`.
+
+> **Every result is labelled:** `emulator, class D — not a real device; power cut = host kill of the emulator process, host page cache may retain writes the guest did not flush`.
+
+**Start:** Actions → *Device tests (emulator)* → *Run workflow*, or
+`gh workflow run device-tests.yml --ref powercut-emulator -f api_levels=30,34,35 -f cycles=50 -f kills=300 -f spikes=S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17`.
+**Read the results:** `git fetch origin device-results && git checkout origin/device-results -- results/<run-id>` (each run has `RUN.md`; each API level has `SUMMARY.md`, `verdicts.json`, per-cycle CSVs, `driver.log`, `events.jsonl` and the app's own JSON/CSV under `device/automation/results/`).
+
+**How it works.** `device-tests.yml` (manual) builds the spikes debug APK and the S15 update APK once, then runs one job per API level in parallel on `ubuntu-latest` with KVM (udev rule), a `google_apis` x86_64 system image from `sdkmanager`, and a cold-booted headless emulator (`-no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect`, 12 GB data partition, 5 GB SD image from `mksdcard`). `tools/device-tests/run_device_tests.py` drives the debug-only `AutomationActivity` (`spikes/src/debug/`, never in release builds) with `adb shell am start … --es spike S2 --es mode B …`; the app writes a status file and its results under `files/automation/`, which the driver reads with `run-as`. A final job commits the small text files (and S9 screenshots) to `device-results` with `GITHUB_TOKEN`. The driver keeps each job under 5 h (budget 258 min; later spikes are skipped and recorded as such if time runs out).
+
+| Spike | Automated as | Cannot be answered on an emulator |
+|---|---|---|
+| S1 | direct, FUSE, MediaStore, 2 GiB × 8/16/32 writers; SAF folder granted through the system picker driven by `adb input` (if that fails: "needs a person") | real UFS/eMMC and OEM storage stacks; SD/OTG exFAT |
+| S19 | emulator SD image made a public volume (`sm partition … public`), allocate/fallocate/sparse/far write/> 4 GiB | real SD/OTG media; exFAT |
+| S2 A | ≥ 300 SIGKILLs of `:s2worker` **per checkpoint trigger** (time-only 2 s, and 2 s-or-16 MiB), SHA-256 of every file | flash fsync latency on real devices |
+| S2 B | ≥ 50 cycles: start → random wait 3–40 s → `kill -9` of the emulator's qemu process → cold boot → relaunch → auto-resume; final uncut completion; SHA-256 | **real power loss**: the host page cache keeps qemu's writes, so data the guest never flushed may survive; no torn flash pages/FTL effects |
+| S6 | UIDT job (API 34+) to a throttled host server via `10.0.2.2`, screen off (`input keyevent 26`), `dumpsys deviceidle force-idle`, network off/on, reboot without opening the app | OEM job throttling |
+| S7 | dataSync FGS in forced Doze; API 35: limit shortened with `device_config put activity_manager data_sync_fgs_timeout_duration`, 20 timeouts | OEM Doze/battery savers; sliding vs fixed 6 h window |
+| S8 | swipe from Recents (`input` gesture, fallback `am stack remove`), `am force-stop`, `am kill`; rebuild time on reopen | OEM "swipe = force stop" behaviour (AOSP Recents only) |
+| S9 | screenshots of the Arabic list screen at font scale 1.0/1.5/2.0 for visual review | OEM fonts; the 30-screen sample set and candidate font are not in R0 |
+| S15 | update APK pushed into the app, PackageInstaller session; installer dialog accepted with `adb input` if it appears (recorded) | Play/OEM installer policy, developer-verification flow |
+| S16 | Part 1 against `fsn1-speed.hetzner.com/1GB.bin` (fallbacks OVH, Cloudflare) with the emulator's `-tcpdump`; TLS flows counted from the capture (SNI); Part 2 in-app SOCKS5 | real Wi-Fi/cellular paths |
+| S17 | not run (N/A): needs an API 37 image and browser/torrent/FFmpeg, absent in R0 | — |

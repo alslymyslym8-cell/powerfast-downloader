@@ -94,8 +94,8 @@ interface EngineTabListener {
     fun onTitle(title: String) {}
     /** Any thread. Return true to answer the request with an empty response (ad blocking only). */
     fun shouldBlockRequest(url: Uri, isMainFrame: Boolean): Boolean = false
-    /** Any thread. Observation only; the request continues unchanged. */
-    fun onRequestObserved(url: String, isMainFrame: Boolean, accept: String?) {}
+    /** Any thread. Observation only (sniffer and diagnostics); the request continues unchanged unless [blocked]. */
+    fun onRequestObserved(url: String, isMainFrame: Boolean, method: String?, headers: Map<String, String>?, blocked: Boolean) {}
     /** Any thread. A message from the injected sniffer script. */
     fun onScriptMessage(json: String, isMainFrame: Boolean) {}
     fun onDownloadRequested(info: DownloadInfo) {}

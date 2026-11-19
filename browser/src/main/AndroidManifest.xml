@@ -1,4 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- :browser (R1b, ADR-008). Merged into the app manifest. Everything runs in process ":browser" so a WebView
+     crash or memory kill never stops the download service in the main process (System_Architecture §6). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application>
+        <activity
+            android:name="com.powerfast.browser.ui.BrowserActivity"
+            android:process=":browser"
+            android:exported="false"
+            android:label="@string/browser_label"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.powerfast.downloader.browser"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- B-0269 "Disable browser from system": the app's browser appears in the system browser choice through
+             this alias; Settings > Browser disables or enables the component. Only http/https VIEW intents. -->
+        <activity-alias
+            android:name="com.powerfast.browser.ui.SystemBrowserEntry"
+            android:targetActivity="com.powerfast.browser.ui.BrowserActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:label="@string/browser_label">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity-alias>
+    </application>
 </manifest>

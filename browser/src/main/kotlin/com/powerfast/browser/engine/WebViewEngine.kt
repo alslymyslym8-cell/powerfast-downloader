@@ -292,8 +292,9 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 if (failClosed) return emptyResponse()
                 val url = request.url
-                if (listener.shouldBlockRequest(url, request.isForMainFrame)) return emptyResponse()
-                listener.onRequestObserved(url.toString(), request.isForMainFrame, request.requestHeaders?.get("Accept"))
+                val blocked = listener.shouldBlockRequest(url, request.isForMainFrame)
+                listener.onRequestObserved(url.toString(), request.isForMainFrame, request.method, request.requestHeaders, blocked)
+                if (blocked) return emptyResponse()
                 return null // never change or block the page beyond the ad-block decision
             }
 

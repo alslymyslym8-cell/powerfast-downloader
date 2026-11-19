@@ -98,7 +98,7 @@ abstract class TabDao {
 @Dao
 interface HistoryDao {
     @Query("SELECT * FROM history ORDER BY visitedAtMillis DESC LIMIT :limit")
-    fun recent(limit: Int = 2000): Flow<List<HistoryEntity>>
+    fun recent(limit: Int): Flow<List<HistoryEntity>>
 
     @Query("SELECT * FROM history WHERE url LIKE '%' || :q || '%' OR title LIKE '%' || :q || '%' ORDER BY visitedAtMillis DESC LIMIT 8")
     suspend fun search(q: String): List<HistoryEntity>

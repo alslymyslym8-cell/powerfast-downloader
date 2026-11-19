@@ -8,7 +8,7 @@ m /home/claude/design/project $D/design/artboards
 m /home/claude/r1a $D/r1a
 cp /home/claude/HANDOFF_FOR_NEXT_MODEL.md $D/
 for x in out pkgtools merge_tools merge_tools2 research revscripts; do m /home/claude/$x $D/workspace/$x; done
-find /home/claude/work -maxdepth 1 -type f -exec cp -a {} $D/workspace/work/ ;
+find /home/claude/work -maxdepth 1 -type f -exec cp -a {} $D/workspace/work/ \;
 cd $D && git add -A && git commit -qm "Sync project records $(date -u +%FT%TZ)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

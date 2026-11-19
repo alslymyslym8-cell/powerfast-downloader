@@ -64,6 +64,14 @@ dependencies {
     testImplementation(libs.androidx.test.core)
 }
 
+// Print every unit test result (Robolectric DAO/migration/recovery tests included) in the CI log.
+tasks.withType<Test>().configureEach {
+    testLogging {
+        events("passed", "failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}
+
 licenseReport {
     configurations = arrayOf("releaseRuntimeClasspath")
     filters = arrayOf(LicenseBundleNormalizer())

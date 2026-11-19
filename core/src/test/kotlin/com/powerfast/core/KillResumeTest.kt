@@ -39,9 +39,16 @@ class KillResumeTest {
             val jdir = File(dir, "journal")
             val rnd = Random(7)
             val progress = ArrayList<Long>()
-            repeat(8) {
-                val p = ProcessBuilder(java, "-cp", cp, "com.powerfast.core.KillChild", url, out.absolutePath, jdir.absolutePath)
-                    .redirectErrorStream(true).redirectOutput(File(dir, "child.log")).start()
+            val ready = File(dir, "child.ready")
+            repeat(8) { i ->
+                ready.delete()
+                val p = ProcessBuilder(java, "-cp", cp, "com.powerfast.core.KillChild", url, out.absolutePath, jdir.absolutePath, ready.absolutePath)
+                    .redirectErrorStream(true).redirectOutput(File(dir, "child$i.log")).start()
+                // Kill time counts from the child's first journal commit (its transfer start), not from JVM start-up:
+                // on a loaded CI runner start-up alone can exceed the whole kill window.
+                val until = System.nanoTime() + 60_000_000_000L
+                while (!ready.exists() && p.isAlive && System.nanoTime() < until) Thread.sleep(20)
+                assertTrue(ready.exists(), "child $i reached its first journal commit: " + File(dir, "child$i.log").readText())
                 Thread.sleep(700L + rnd.nextInt(900))
                 p.destroyForcibly()
                 p.waitFor()

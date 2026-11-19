@@ -154,3 +154,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 07:53 r1a = engine+ui merged, real API, CI green 44460415671. Merging main into r1a via r1a-engine (option B). Emulator run 1 failed: libpulse0 missing on runner → fixed, rerun 44461366426. Sponsor asleep: continue autonomously, send APK when ready.
 - 07:54 R1b torrent green on r1b-torrent (run 44460843661): libtorrent4j 2.1.0-38 MIT, 16KB pass arm64/x86_64; 34/44 rows done, 3 partial, 1 not yet, 6 unstated. Wiring list in agent report; S3 doc docs/S3_Torrent_Wrapper.md.
 - 08:12 main = R1a inc1 (CI 44462646973 green, published); APK sent to sponsor. Streams green (44461465980). Emulator fix 2 (AVD path) pushed. Worktrees integrate + r1a-inc2.
+- 08:14 R1b browser green (44462917778): 54 rows mostly done; D-105 browser parts folded. Integration agent told to merge browser too.

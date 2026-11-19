@@ -15,15 +15,22 @@ BAD_WORDS = ("FAIL", "ERROR", "INCOMPLETE", "NOT PROVEN", "NOT EVALUABLE", "SKIP
 def audit(path):
     data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     spikes = data.get("spikes", {})
+    if not isinstance(spikes, dict):
+        raise ValueError("spikes must be an object")
     findings = []
     for name in REQUIRED_R0:
         if name not in spikes:
             findings.append((name, "MISSING", "No verdict recorded"))
     for name, item in sorted(spikes.items()):
+        if not isinstance(item, dict):
+            findings.append((name, "INVALID", "Spike verdict must be an object"))
+            continue
         status = str(item.get("status", ""))
         verdict = str(item.get("verdict", ""))
         upper = (status + " " + verdict).upper()
-        if any(word in upper for word in BAD_WORDS):
+        if "N/A" in upper and not any(word in upper for word in BAD_WORDS):
+            findings.append((name, "NOT_APPLICABLE", verdict))
+        elif any(word in upper for word in BAD_WORDS):
             findings.append((name, "REVIEW", verdict))
         elif status.upper() in ("N/A", "N\u002fA"):
             findings.append((name, "NOT_APPLICABLE", verdict))

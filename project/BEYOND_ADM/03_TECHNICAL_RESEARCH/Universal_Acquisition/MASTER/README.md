@@ -14,9 +14,9 @@
 أنشأنا في هذا المجلد كل ما يطلبه البند (ج) من القرار D-105: السجلات الرئيسية السبعة عشر بصيغة CSV، وتحليل الفجوات، وسجل الأعمال المتراكمة، وحالات اختبار مقترحة، وصفوفاً مقترحة لقاعدة الميزات، وسبعة تقارير Excel، وعشر وثائق معمارية وتقارير حالة. **كل حالة دعم مبنية على دليل:** لا توجد أي قدرة «مدعومة بالكامل» لأن أي اختبار وظيفي على جهاز أو مختبر لم يُشغَّل بعد؛ ما اجتاز اختبارات JVM في GitHub Actions على فروع المشروع (محرك HTTP، وحدة الاكتشاف، محلّلات HLS/DASH، منطق المتصفح والتورنت) سُجّل «مدعوماً جزئياً» أو «اكتشاف فقط/تحليل فقط».
 
 - السجلات: 435 صيغة (320 منها مذكورة في التوجيه و115 إضافة)، 1958 امتداداً، 3327 نوع MIME، 1757 توقيعاً، 30 حاوية، 71 ترميز فيديو و56 ترميز صوت، 100 بروتوكولاً، 38 تقنية بث، 28 ملف بث، 38 تمثيلاً للمقاطع، 31 نوع مورد في المتصفح، 25 مخطط تشفير، 33 نظام DRM، 38 صيغة أرشيف، 23 فئة متخصصة، 50 محوّلاً ومحركاً.
-- تحليل الفجوات: 1343 متطلباً مرقّماً — مغطّى 535، جزئي 634، جديد 174.
+- تحليل الفجوات: 1343 متطلباً مرقّماً — مغطّى 538، جزئي 631، جديد 174.
 - صفوف مقترحة: 64 (S-0108…S-0171)؛ حالات اختبار مقترحة: 82 (TC-01152…TC-01233)؛ تغييرات إصدار مقترحة: 16.
-- سجل الأعمال: 1060 قدرة (قابلة للتنفيذ 905، جزئياً 95، غير قابلة 58 مع الإجابات الست لـ §23، غير منطبق 2).
+- سجل الأعمال: 1061 قدرة (قابلة للتنفيذ 899، جزئياً 95، غير قابلة 64 مع الإجابات الست لـ §23، غير منطبق 2).
 - لم تُنتَج ثلاثة تقارير لأنها تحتاج نتائج اختبارات غير موجودة: اختبارات الاكتشاف في المتصفح، تقرير مختبر DRM، تقرير الانحدار.
 
 ## Summary (English)
@@ -48,9 +48,9 @@ Everything §20 asks for that can hold real, validated content today is here. **
 | `proposed_staging_rows_D105.csv` | 64 |
 | `proposed_test_cases_D105.csv` | 82 |
 | `proposed_release_changes_D105.csv` | 16 |
-| `Implementation_Backlog_D105.csv` | 1060 |
-| `STATUS_RECONCILIATION_D105.csv` | 38 |
-| `SOURCE_REGISTRY_staging_D105.csv` | 70 |
+| `Implementation_Backlog_D105.csv` | 1061 |
+| `STATUS_RECONCILIATION_D105.csv` | 141 |
+| `SOURCE_REGISTRY_staging_D105.csv` | 72 |
 | `MASTER_ANDROID_COMPATIBILITY.xlsx` | sheets: Legend, Platform constraints, §15 checklist, Libraries on Android, Platform codecs |
 | `MASTER_COMPATIBILITY_MATRIX.xlsx` | sheets: Legend, Summary, All capabilities, By release |
 | `MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx` | sheets: Legend, Libraries, By licence, Governance (AR-06) |
@@ -63,18 +63,21 @@ Everything §20 asks for that can hold real, validated content today is here. **
 | `DOWNLOAD_ENGINE_ARCHITECTURE.md` | document |
 | `DRM_RESEARCH_ARCHITECTURE.md` | document |
 | `Directive_Gap_Analysis.md` | document |
+| `FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md` | document |
 | `IMPLEMENTATION_STATUS_REPORT.md` | document |
 | `SECURITY_AND_PRIVACY_DESIGN.md` | document |
 | `STREAMING_ENGINE_ARCHITECTURE.md` | document |
 | `TORRENT_ENGINE_ARCHITECTURE.md` | document |
+| `UNIVERSAL_ACQUISITION_ARCHITECTURE.md` | document |
 | `UNIVERSAL_MEDIA_DISCOVERY_ARCHITECTURE.md` | document |
+| `UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md` | document |
 | `UNSUPPORTED_CAPABILITIES_REPORT.md` | document |
 
 ### Gap analysis totals
 
 | COVERED | PARTIAL | NEW | Total |
 |---|---|---|---|
-| 535 | 634 | 174 | 1343 |
+| 538 | 631 | 174 | 1343 |
 
 ### Not produced, and why (Directive §20 "no empty placeholders")
 

@@ -11,7 +11,7 @@ libtorrent4j|Java/JNI wrapper of libtorrent|MIT|attribution|Yes|Android natives 
 ffmpeg|Remux/demux/decode for containers Media3 lacks|LGPL-2.1-or-later (GPL parts optional)|LGPL: dynamic linking, publish source + configure line; never --enable-gpl / --enable-nonfree|Yes, LGPL build only (ADR-011)|native, own build (NDK r28+)|Yes|large per ABI [K]|Proposed optional module (R2a)|Media3 only (reduced coverage)
 commons-net|FTP/FTPS, NNTP primitives|Apache-2.0|attribution + NOTICE|Yes|pure Java|No|small [K]|Proposed (R2a)|own FTP client
 sshj|SFTP/SCP|Apache-2.0|attribution + NOTICE|Yes|pure Java (needs BouncyCastle [K])|No|medium [K]|Proposed (R2a, ≥ 0.38.0 Terrapin fix per STG)|JSch forks [K]
-smbj|SMB2/3|Apache-2.0 (LICENSE_HEADER; no LICENSE file at repo root)|attribution|Yes (confirm POM licence, Implementation_Dependencies L-7)|pure Java|No|small [K]|Open (R3)|jcifs-ng (LGPL)
+smbj|SMB2/3|Apache-2.0 (LICENSE_HEADER read; no LICENSE file at repo root; POM licence not checked)|attribution|Yes (confirm POM licence, Implementation_Dependencies L-7)|pure Java|No|small [K]|Open (R3)|jcifs-ng (LGPL)
 jcifs-ng|SMB alternative|LGPL-2.1|LGPL obligations (replaceable library)|Conditional (dynamic linking / replaceability on Android is a counsel question)|pure Java|No|small [K]|Alternative only|smbj
 sardine-android|WebDAV client|Apache-2.0|attribution|Yes|Android (OkHttp-based)|No|small|Candidate (R3) — last commit 2024-02-14: maintenance risk|own PROPFIND client on OkHttp
 adblock-rust|Filter-list ad blocking (R2)|MPL-2.0|file-level copyleft: publish modified files|Yes (ADR-018)|native via own JNI wrapper|Yes|medium [K]|Proposed (R2)|own hosts matcher (R1)
@@ -34,7 +34,7 @@ jsoup|HTML parsing (page scans, JSON-LD/OpenGraph)|MIT|attribution|Yes|pure Java
 yt-dlp|Site extraction in the separate Extractor Pack|Unlicense (public domain dedication)|none (binaries GPLv3+ per BC C11)|Separate pack only (ADR-009)|via Chaquopy (Python)|via Python runtime|large (pack)|Proposed (R4; counsel S12)|—
 streamlink|Research reference for stream plugins|BSD-2-Clause|attribution|Reference only (Python)|not on Android|n/a|n/a|Reference (Directive §17)|—
 aria2|Research reference (multi-source/Metalink)|GPL-2.0-or-later (+ OpenSSL exception file)|strong copyleft|No (closed core, DR7)|native|Yes|n/a|Reference only|own engine
-bento4|Research reference (MP4/DASH tools)|GPL-2.0 or commercial licence (Documents/LICENSE.txt read)|strong copyleft unless commercial licence|No (closed core) unless licensed|native|Yes|n/a|Reference only|Shaka Packager (BSD-3) for test content
+bento4|Research reference (MP4/DASH tools)|GPL-2.0 or non-GPL commercial licence from Axiomatic Systems (Documents/LICENSE.txt read at re-check; full text stored)|strong copyleft unless commercial licence|No (closed core) unless licensed|native|Yes|n/a|Reference only|Shaka Packager (BSD-3) for test content
 gpac|Research reference (MP4Box)|LGPL-2.1|LGPL obligations|Conditional|native|Yes|large|Reference only|Media3 + FFmpeg
 mkvtoolnix|Research reference (Matroska)|GPL-2.0 [K] (repository moved off GitHub; licence not read)|strong copyleft [K]|No|desktop|Yes|n/a|Reference only|Media3 Matroska extractor; FFmpeg
 mediainfolib|Media inspection reference / candidate|BSD-2-Clause|attribution|Yes|native (Android build exists [K])|Yes|medium [K]|Candidate for inspection (R2a, S11 comparison)|MediaExtractor + Media3
@@ -47,7 +47,7 @@ libsrt|SRT protocol|MPL-2.0|file-level copyleft|Yes (MPL)|native|Yes|small [K]|C
 librist|RIST protocol|BSD-2-Clause [K] (hosted on code.videolan.org; licence not read)|attribution [K]|Probably yes [K]|native|Yes|small [K]|Candidate (R4) — licence to be read|FFmpeg librist binding
 mp4parser|MP4 box parsing (Java)|Apache-2.0|attribution|Yes|pure Java|No|small|Candidate for MP4 inspection — last commit 2022-04-26: maintenance risk|Media3 container parsing
 jvm-libp2p|IPFS/libp2p (native node research)|MIT or Apache-2.0 (dual; LICENSE-MIT and LICENSE-APACHE present)|attribution|Yes|JVM (Android feasibility NOT INVESTIGATED)|No|large [K]|Research (R4+; STG PRT-037 native node restricted)|HTTP gateways + CAR verification
-dcm4che|DICOM toolkit|MPL-1.1 (LICENSE.txt text read; project states MPL/GPL/LGPL tri-licence [K])|file-level copyleft (MPL-1.1)|Yes under MPL-1.1 (confirm)|pure Java (large)|No|large [K]|Candidate (R3) — header peek can be own code instead|own DICM header reader
+dcm4che|DICOM toolkit|MPL-1.1 (LICENSE.txt read: MPL-1.1 text with an unfilled 'Alternatively…' template; the MPL/GPL/LGPL tri-licence is [K], not in the file)|file-level copyleft (MPL-1.1)|Yes under MPL-1.1 (confirm)|pure Java (large)|No|large [K]|Candidate (R3) — header peek can be own code instead|own DICM header reader
 commons-imaging|Image metadata/format reading|Apache-2.0|attribution|Yes|pure Java (uses java.awt in places [K])|No|medium|Candidate (R3)|metadata-extractor
 pdfbox|PDF structure validation|Apache-2.0|attribution|Yes|Android port exists (PdfBox-Android) [K]|No|large|Candidate (R3) for PDF trailer/structure check only|own %PDF/xref check
 quickjs-ng|JS engine for T2 plug-ins (sandbox)|MIT|attribution|Yes|native|Yes|small|Proposed (ADR-012, R4)|—

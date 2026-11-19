@@ -37,6 +37,20 @@ for i, line in enumerate(open(S + 'repos.txt')):
     LIBS.append({'key': n, 'repo': r, 'src': 'SRC-%05d' % (1020 + i), 'commit': (meta.get(n) or ['', ''])[1],
                  'last_commit': (meta.get(n) + ['', '', ''])[2] if meta.get(n) else '', 'licence_file': (lic.get(n) or ['', '', '', ''])[3],
                  'licence_head': (lic.get(n) or ['', '', '', '', ''])[4] if len(lic.get(n) or []) > 4 else ''})
+# review D105 M-3: full licence texts re-read and kept in src_snapshots/licences/ with SHA-256 (SHA256SUMS)
+_SUMS = {}
+for _l in open(S + 'licences/SHA256SUMS'):
+    _h, _f = _l.split(None, 1); _SUMS[_f.strip()] = _h
+LIC_FIX = {'bento4': 'Documents/LICENSE.txt', 'smbj': 'LICENSE_HEADER'}   # files found at re-read after the repo-root LICENSE returned 404
+for l in LIBS:
+    if not l['licence_file'] and l['key'] in LIC_FIX and (l['key'] + '.txt') in _SUMS:
+        l['licence_file'] = LIC_FIX[l['key']]
+    extra = [f for f in _SUMS if f.startswith(l['key'] + '_')]
+    if (l['key'] + '.txt') in _SUMS and l['licence_file']:
+        l['local_copy'] = '; '.join(['MASTER/tools/src_snapshots/licences/%s.txt' % l['key']] + ['MASTER/tools/src_snapshots/licences/' + f for f in extra])
+        l['licence_sha256'] = '; '.join([_SUMS[l['key'] + '.txt']] + [_SUMS[f] for f in extra])
+    else:
+        l['local_copy'] = 'none (not read)'; l['licence_sha256'] = ''
 LIBSRC = {l['key']: l['src'] for l in LIBS}
 LIB_PAT = [('okhttp', r'OkHttp'), ('media3', r'Media3'), ('libtorrent', r'libtorrent\b(?!4j)'), ('jlibtorrent', r'jlibtorrent'),
            ('libtorrent4j', r'libtorrent4j'), ('ffmpeg', r'FFmpeg'), ('commons-net', r'Commons Net'), ('sshj', r'sshj'),
@@ -126,6 +140,18 @@ written = {}
 ALIGNED = {}
 def out(name, rows, cols):
     ALIGNED[name] = align_apply.apply(name, rows)
+    cols = list(cols)
+    if 'overall_status' in cols:   # review D105 M-1: every registry carries test_status + test_evidence next to its status
+        i = cols.index('overall_status') + 1
+        for c in ('test_status', 'test_evidence'):
+            if c not in cols:
+                cols.insert(i, c)
+            i = cols.index(c) + 1
+    for r in rows:
+        r.setdefault('test_status', 'Not run'); r.setdefault('test_evidence', 'none')
+        if not r['test_evidence']:
+            r['test_evidence'] = 'none'
+    align_apply.post(name, rows)
     n = wcsv(M + name, rows, cols)
     written[name] = n
     return n
@@ -310,11 +336,12 @@ out('MASTER_EXTENSION_REGISTRY.csv', ext_rows, EXT_COLS)
 all_m = set(MDB) | set(TIKA) | set(TIKA_ALIAS) | M3X_MIME | set(MIME_MAP)
 GENERIC = {'application/octet-stream', 'binary/octet-stream', 'application/binary', 'application/force-download', 'application/unknown', 'text/plain', 'application/x-download'}
 mime_rows = []
+MDB_LC = {k.lower(): v for k, v in MDB.items()}   # review D105 L-3: MIME types compare case-insensitively
 for i, m in enumerate(sorted(all_m), 1):
-    reg = MDB.get(m, {}).get('source', '')
-    regtxt = {'iana': 'IANA-registered (per mime-db)', 'apache': 'Apache httpd mime.types (not IANA)', 'nginx': 'nginx mime.types (not IANA)'}.get(reg, 'not in mime-db')
+    reg = MDB_LC.get(m.lower(), {}).get('source', '')
+    regtxt = {'iana': 'IANA-registered (per mime-db)', 'apache': 'Apache httpd mime.types (not IANA)', 'nginx': 'nginx mime.types (not IANA)'}.get(reg, 'in mime-db (no source field; not IANA per mime-db)' if m.lower() in MDB_LC else 'not in mime-db')
     srcs = []
-    if m in MDB: srcs.append(SRC['mdb'])
+    if m.lower() in MDB_LC: srcs.append(SRC['mdb'])
     if m in TIKA or m in TIKA_ALIAS: srcs.append(SRC['tika'])
     if m in M3X_MIME: srcs.append(SRC['m3x'])
     exts = sorted(set(MDB.get(m, {}).get('extensions', [])) | {g[2:] for g in TIKA.get(m, {}).get('globs', []) if g.startswith('*.')})
@@ -346,10 +373,10 @@ for t, v in sorted(TIKA.items()):
     for mg in v['magic']:
         for r in mg['rules']:
             n += 1
-            sig_rows.append({'signature_id': 'SIG-%05d' % n, 'mime_type': t, 'format_ids': '; '.join(sorted(set(fmt_by_tika.get(t, [])))), 'rule_type': r['type'], 'offset': r['offset'],
+            sig_rows.append({'signature_id': 'SIG-%05d' % n, 'mime_type': t, 'format_ids': '; '.join(sorted(set(fmt_by_tika.get(t, [])))), 'rule_type': r['type'] or 'string (Tika default when type is omitted)', 'offset': r['offset'],
                              'value': r['value'], 'mask': r.get('mask') or '', 'nested_and_rules': ' | '.join(fmt_rule(x) for x in r.get('and', [])),
                              'priority': mg['priority'], 'max_read_bytes_needed': '', 'description': v.get('comment', ''),
-                             'detection_support': UNS, 'overall_status': UNS, 'test_status': 'Not run (discovery module not yet committed)',
+                             'detection_support': UNS, 'overall_status': UNS, 'test_status': 'Not applicable: this Tika rule is not shipped (the product ships the :discovery rules, SIG-01288 onward); reference data only',
                              'release': 'R1a', 'implementation_priority': 'P0' if t in fmt_by_tika else 'P2', 'evidence_class': 'C (Tika rule read verbatim)', 'source_ids': SRC['tika'],
                              'licence_of_candidate_library': 'Apache Tika tika-mimetypes.xml, Apache-2.0 (reuse with NOTICE)', 'last_verification_date': TODAY,
                              'directive_ref': '§2.1 magic bytes / binary signature identification', 'notes': '', 'feature_db_ids': 'R-0082; R-0083; R-0086', 'fr_ids': 'FR-305; FR-306'})
@@ -361,8 +388,30 @@ for fid, k, prio, txt, cls, src in SIG_ROWS:
                          'test_status': 'Not run', 'release': 'R2a', 'implementation_priority': 'P2', 'evidence_class': 'F [K] — must be verified against a primary specification before it is shipped (no fabricated identification, §2.2)',
                          'source_ids': 'none (model knowledge)', 'licence_of_candidate_library': 'n/a', 'last_verification_date': TODAY, 'directive_ref': '§2.1', 'notes': 'fallback for a format without a Tika magic rule',
                          'feature_db_ids': 'R-0082; R-0100', 'fr_ids': 'FR-306'})
+def parse_curated(txt):
+    """review D105 L-4: machine-readable form of a curated fallback text; returns (rule_type, offset, value) or None"""
+    alts = []
+    for a in txt.replace('[K]', '').split(' / '):
+        a = re.sub(r'\(.*?\)', '', a).strip()
+        m = re.fullmatch(r'((?:[0-9A-F]{2} )*[0-9A-F]{2})(?: [A-Za-z]+)?(?: at (\d+))?', a)
+        if m:
+            alts.append((m.group(2) or '0', m.group(1).replace(' ', ''))); continue
+        m = re.fullmatch(r'([\x21-\x7e]{3,12}) at (\d+)', a)
+        if m:
+            alts.append((m.group(2), m.group(1).encode().hex().upper())); continue
+        return None
+    return ('curated hex (OFFSET:HEX, | = any)', ';'.join(o for o, _ in alts), ' | '.join('%s:%s' % (o, h) for o, h in alts)) if alts else None
 for r in sig_rows:
-    off = (r['offset'] or '').split(':')[-1]
+    if r['rule_type'] == 'curated':
+        pc = parse_curated(r['value'])
+        r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'original text: ' + r['value']
+        if pc:
+            r['rule_type'], r['offset'], r['value'] = pc
+            r['notes'] += ' (offset 0 assumed where the text names none)' if ' at ' not in r['notes'] else ''
+        else:
+            r['rule_type'] = 'curated free text (not machine-readable; offset not stated)'
+for r in sig_rows:
+    off = (r['offset'] or '').split(':')[-1].split(';')[-1]
     try:
         r['max_read_bytes_needed'] = str(int(off) + 64) if off else ''
     except ValueError:
@@ -544,7 +593,7 @@ for fr in fmt_rows:
         k += 1
         seg_rows.append({'segment_id': 'SEG-%03d' % k, 'name': fr['name'], 'kind': 'segment file format', 'format_id': fr['format_id'], 'extensions': fr['extensions'], 'identification': fr['file_signatures'][:160],
                          'used_in': 'HLS / DASH / CMAF / raw', 'handling_rule': 'order, validate, retry per segment (MAS §3 SG-1…SG-9)', 'detection_support': fr['detection_support'], 'analysis_support': UNS,
-                         'download_support': UNS, 'resume_support': UNS, 'processing_support': UNS, 'validation_support': UNS, 'overall_status': fr['overall_status'], 'test_status': fr['test_status'],
+                         'download_support': UNS, 'resume_support': UNS, 'processing_support': UNS, 'validation_support': UNS, 'overall_status': 'Detection Only' if fr['detection_support'] == 'Partially Supported' else fr['overall_status'], 'test_status': fr['test_status'], 'test_evidence': fr['test_evidence'],
                          'release': 'R1b', 'implementation_priority': 'P0', 'android_notes': '', 'licence_of_candidate_library': 'Media3 Apache-2.0 / own code', 'evidence_class': fr['evidence_class'],
                          'source_ids': fr['source_ids'], 'last_verification_date': TODAY, 'directive_ref': fr['directive_ref'], 'notes': fr['notes'][:200],
                          'feature_db_ids': fr['feature_db_ids'], 'fr_ids': fr['fr_ids'], 'test_case_ids': fr['test_case_ids'], 'feature_db_releases': fr['feature_db_releases']})
@@ -628,9 +677,14 @@ for i, d in enumerate(data_net.table(data_net.DRM, 8), 1):
            'release': rel.split(' ')[0], 'release_detail': rel, 'implementation_priority': 'P0' if rel.startswith('R1b') else 'P2', 'android_notes': andr, 'licence_of_candidate_library': 'none (detection is own code; no CDM integration)',
            'evidence_class': ev, 'source_ids': '; '.join(s) or 'none (model knowledge)', 'last_verification_date': TODAY,
            'directive_ref': '§7.1' if name.startswith(DRM_DIR) else 'Addition (§17, DASH-IF list / ebook and audiobook DRM)', 'notes': 'No key extraction, no licence-server spoofing, no circumvention (Circumvention_Exclusions §3 B-0428, B-0429; D-105 (d))'}
+    row['metadata_signals'] = ('§7.3 Initialization Data: pssh box (init segment / MPD cenc:pssh) and EME initData type — detected and recorded as present, never used; '
+                               '§7.3 License Server Configuration: licence URL attributes of the MPD ContentProtection element (e.g. dashif:laurl) or HLS EXT-X-KEY / EXT-X-SESSION-KEY URI — recorded as present (host only), never contacted; '
+                               '§7.3 License Request Metadata / License Response Metadata: visible only as WebView requests to the licence URL (browser classifier observes request present, method, MIME); '
+                               'bodies are not stored, replayed or forged (Circumvention_Exclusions §3; D-082 (2)); '
+                               '§7.3 Key System / KID / PSSH / encryption scheme: system ID column of this row, default_KID and scheme in MASTER_ENCRYPTION_REGISTRY') + (' [K]' if 'F [K]' in ev else '')
     row.update(fdb_cols(['B-0425', 'B-0427', 'B-0426'])); drm_rows.append(row)
 DRM_COLS = ['drm_id', 'name', 'system_id_uuid', 'eme_key_system', 'source_detail', 'android_availability', 'authorized_lab_treatment', 'product_treatment', 'classification_7_class', 'detection_support', 'analysis_support',
-            'download_support', 'overall_status', 'test_status', 'test_evidence', 'release_detail'] + COMMON_TAIL
+            'download_support', 'overall_status', 'test_status', 'test_evidence', 'metadata_signals', 'release_detail'] + COMMON_TAIL
 out('MASTER_DRM_REGISTRY.csv', drm_rows, DRM_COLS)
 
 # =====================================================================
@@ -710,15 +764,17 @@ src_rows = [
  ('SRC-01007', 'https://developer.android.com/media/platform/supported-formats', 'Android supported media formats', 'Platform documentation (summarising WebFetch)', 'Google', '', 'D Low (D-090)'),
  ('SRC-01008', 'https://developer.android.com/media/media3/exoplayer/supported-formats', 'Media3 ExoPlayer supported formats', 'Library documentation (summarising WebFetch)', 'Google', '', 'D Low (D-090)'),
  ('SRC-01009', 'https://github.com/Dash-Industry-Forum/Dash-Industry-Forum.github.io @da6967a6fa6596c229844462e61767645a5bff8c content/identifiers/content_protection.md', 'DASH-IF site source (page shell; table CSV not in repository)', 'Source (verbatim)', 'DASH-IF', '2026-10-06', 'C (shell only)'),
- ('SRC-01010', 'gh run list (repository alslymyslym8-cell/powerfast-downloader), read 2026-11-19 ~04:45Z', 'GitHub Actions CI run results of the product branches', 'Own CI results', 'Project', TODAY, 'test evidence (JVM)'),
+ ('SRC-01010', 'gh run list (repository alslymyslym8-cell/powerfast-downloader), read 2026-11-19 ~05:30Z (after run 44464971173 completed)', 'GitHub Actions CI run results of the product branches', 'Own CI results', 'Project', TODAY, 'test evidence (JVM)'),
  ('SRC-01011', '/home/claude/pf-r1a-engine core/src/test and core/src/main (read 2026-11-19)', 'R1a engine test sources (test names and scope)', 'Own source code', 'Project', TODAY, 'C (own code)'),
  ('SRC-01012', '/home/claude/pf-r1b-browser browser/src (MediaClassifier.kt, tests) read 2026-11-19', 'R1b browser logic sources', 'Own source code', 'Project', TODAY, 'C (own code)'),
  ('SRC-01013', 'branch r1a-discovery @92ad0de discovery/src/main/resources/com/powerfast/discovery/registry/*.csv and src/test (read-only snapshot in MASTER/tools/src_snapshots/discovery_92ad0de)', ':discovery module registries and tests (other agent)', 'Own source code', 'Project', TODAY, 'C (own code)'),
+ ('SRC-01076', 'https://github.com/file/file @bbffb78dc8d764a707aa20f5c7a3b74c40c2b27c magic/Magdir/* (shallow clone, read verbatim 2026-11-19)', 'libmagic magic rule data (file/file)', 'Data files (verbatim)', 'file/file project', '', 'C; per-rule check in DISCOVERY_SIGNATURE_SOURCING_D105.csv'),
+ ('SRC-01077', 'GitHub Actions run 44467087826, branch main, commit 7151a198a072508ee9f1864c4448799e19b2a82d, 2026-11-19T05:43Z, success; job log via gh api actions/jobs/135367377034/logs (SHA-256 in tools/src_snapshots/ci_44467087826/job_log.sha256)', 'Integrated main CI after the R1b merge (0.2.0-r1b.1)', 'Own CI results', 'Project', TODAY, 'test evidence (JVM); per-test lines in tools/src_snapshots/ci_44467087826/test_lines.txt'),
  ('SRC-01014', 'branches r1b-streams @a92a856, r1b-torrent @a1aa6aa, r1b-browser @131d009 test sources (read 2026-11-19)', 'R1b module test sources', 'Own source code', 'Project', TODAY, 'C (own code)'),
 ]
 for l in LIBS:
     src_rows.append((l['src'], 'https://raw.githubusercontent.com/%s/%s/%s' % (l['repo'], l['commit'], l['licence_file']) if l['licence_file'] else 'https://github.com/%s (licence file not found on GitHub raw)' % l['repo'],
-                     'LICENSE of %s (%s)' % (l['key'], l['repo']), 'Licence file (verbatim raw read)' if l['licence_file'] else 'not read', l['repo'].split('/')[0], (l['last_commit'] or '')[:10], 'C' if l['licence_file'] else 'F'))
+                     'LICENSE of %s (%s)' % (l['key'], l['repo']), 'Licence file (verbatim raw read; full text at %s, SHA-256 %s)' % (l['local_copy'], l['licence_sha256'][:16] + '…') if l['licence_file'] else 'not read', l['repo'].split('/')[0], (l['last_commit'] or '')[:10], 'C' if l['licence_file'] else 'F'))
 SRC_COLS = ['source_id', 'url_or_path', 'title', 'source_type', 'publisher', 'publication_date', 'access_date', 'app_ids', 'app_version_covered', 'reliability_tier', 'accessed_by', 'notes']
 out('SOURCE_REGISTRY_staging_D105.csv', [dict(zip(SRC_COLS, [s[0], s[1], s[2], s[3], s[4], s[5], TODAY, '', '', s[6], 'UA research lead (D-105)', 'D-105 staging; block SRC-01001…SRC-01999 reserved for D-105 to avoid collisions with concurrent intake'])) for s in src_rows], SRC_COLS)
 
@@ -735,8 +791,18 @@ for pid, did in AL.PRT_MAP.items():
 for r in AL.DENC.values():
     if r['detection_support'] == 'Fully Supported':
         rec.append({'registry': 'encryption', 'item': ':discovery ' + r['id'], 'capability': 'detection_support', 'discovery_self_reported': 'Fully Supported', 'd105_registry': 'Partially Supported', 'reason': 'as above'})
+for reg, iid, nm, was, now, why in align_apply.H2_DOWN:
+    rec.append({'registry': reg, 'item': '%s %s' % (iid, nm), 'capability': 'overall_status', 'discovery_self_reported': was, 'd105_registry': now, 'reason': 'self-report not evidenced (review D105 H-2): ' + why})
+for reg, iid, nm, was, now, why in align_apply.H1_DOWN:
+    if reg in ('MASTER_FORMAT_REGISTRY', 'MASTER_DRM_REGISTRY'):
+        rec.append({'registry': reg, 'item': '%s %s' % (iid, nm), 'capability': 'overall_status', 'discovery_self_reported': 'Detection Only (detection Partially Supported)', 'd105_registry': now,
+                    'reason': ('review D105 H-1: ' if reg == 'MASTER_FORMAT_REGISTRY' else 'review D105 ') + why})
+_nx = sum(1 for x in align_apply.H1_DOWN if x[0] == 'MASTER_EXTENSION_REGISTRY')
+if _nx:
+    rec.append({'registry': 'MASTER_EXTENSION_REGISTRY', 'item': '%d extensions (see rows with evidence_class F)' % _nx, 'capability': 'detection_support', 'discovery_self_reported': 'Partially Supported (via :discovery extensions.csv)', 'd105_registry': 'Unsupported',
+                'reason': 'review D105 H-1: extension in neither Tika nor mime-db, or its format rests only on unsourced signature rules'})
 wcsv(M + 'STATUS_RECONCILIATION_D105.csv', rec, ['registry', 'item', 'capability', 'discovery_self_reported', 'd105_registry', 'reason'])
 written['STATUS_RECONCILIATION_D105.csv'] = len(rec)
-json.dump({'libs': LIBS, 'written': written, 'aligned': ALIGNED}, open(M + 'tools/_build_state.json', 'w'), indent=1)
+json.dump({'libs': LIBS, 'written': written, 'aligned': ALIGNED, 'uncited': align_apply.UNCITED, 'h1': align_apply.H1_DOWN, 'h2': align_apply.H2_DOWN}, open(M + 'tools/_build_state.json', 'w'), indent=1)
 for k, v in written.items():
     print('%-45s %6d' % (k, v))

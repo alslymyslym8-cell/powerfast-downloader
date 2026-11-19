@@ -54,7 +54,7 @@ SEG_TESTED = {'Initialization segment (ftyp+moov)': 'StreamDownloaderTest.drmInI
 BROWSER_TESTED = {'Dynamic manifest loading': 'CorrelationTest.variantsSegmentsAndRenditionsGroupUnderTheMaster; DrmClassificationTest.clearHlsMasterListsVariants',
                   'Byte-range media requests': 'CorrelationTest.byteRangeRequestsCollapseIntoOneFile',
                   'Unrelated page resources (scripts, styles, beacons, ads)': 'CorrelationTest.binaryRequestsThatAreNotMediaAreIgnored; MediaClassifierTest',
-                  'Encrypted Media Extensions (EME)': 'DrmClassificationTest.sevenClasses; encryptedChildMakesMasterProtected',
+                  'Encrypted Media Extensions (EME)': 'CorrelationTest.sevenClasses; DrmClassificationTest.encryptedChildMakesMasterProtected',
                   'Media Source Buffers (SourceBuffer appends)': 'CorrelationTest.sourceBufferCodecsAndFilters',
                   'Cookie- and session-dependent media': 'BrowserRulesTest.handOffSendsRefererUaAndCookiesOnlyWithConsent; protectedItemsAreNeverHandedOver',
                   'Separate video and audio requests': 'CorrelationTest.variantsSegmentsAndRenditionsGroupUnderTheMaster',

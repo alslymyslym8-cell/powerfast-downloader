@@ -167,13 +167,14 @@ for p in data_libs.table():
         months = (2026 - y) * 12 + (11 - mo)
         age = 'active (< 6 months)' if months < 6 else ('slow (6–24 months)' if months <= 24 else 'inactive (> 24 months)')
     L.append({'library': key, 'repository': m.get('repo', ''), 'role': role, 'licence': spdx, 'licence_file_read': m.get('licence_file', '') or 'not found on GitHub raw',
-              'licence_evidence': ('C (verbatim LICENSE read, %s)' % m.get('src', '')) if m.get('licence_file') else 'F [K] (not read)', 'copyleft_obligations': obl, 'closed_core_compatible': closed,
+              'licence_evidence': ('C (verbatim LICENSE read, %s)' % m.get('src', '')) if m.get('licence_file') else 'F [K] (not read)',
+              'licence_local_copy': m.get('local_copy', ''), 'licence_sha256': m.get('licence_sha256', ''), 'copyleft_obligations': obl, 'closed_core_compatible': closed,
               'android_support': andr, 'native_code_16KB_duty': native, 'size': size, 'last_commit': last, 'maintenance': age, 'commit_read': (m.get('commit') or '')[:12],
               'security_advisories': 'NOT INVESTIGATED (dedicated security research DEFERRED, Research_Standards §25; AR-06 asks to watch published advisories)', 'decision_state': dec, 'replacement_strategy': repl, 'source_id': m.get('src', '')})
 wb = Workbook()
 legend(wb, 'MASTER DEPENDENCY AND LICENSE REPORT', 'Candidate libraries with licence, obligations, Android support, maintenance and replacement strategy (Directive §17, §20.2 item 26; AR-06 dependency governance).',
        'LICENSE files fetched verbatim from raw.githubusercontent.com at the commit listed (SRC-01020…SRC-01075); last commit from blobless git clones on 2026-11-19; roles from Implementation_Dependencies.md and ADRs',
-       'Sizes not measured (no build of third-party code); security advisories not investigated (§25 DEFERRED); licence readings are not legal advice; MKVToolNix and librist are not hosted on GitHub and were not read')
+       'Sizes not measured (no build of third-party code); security advisories not investigated (§25 DEFERRED); licence readings are not legal advice; MKVToolNix and librist are not hosted on GitHub and were not read (codeberg / code.videolan.org unreachable from this environment); full licence texts kept in MASTER/tools/src_snapshots/licences with SHA256SUMS (review D105 M-3)')
 sheet(wb, 'Libraries', list(L[0].keys()), L, {'role': 45, 'licence': 40, 'copyleft_obligations': 40, 'android_support': 40, 'decision_state': 35, 'replacement_strategy': 35, 'security_advisories': 40})
 sheet(wb, 'By licence', ['value', 'rows'], counts(L, 'licence'))
 gov = [{'step': 'Pin', 'rule': 'Every dependency pinned to an exact version in Gradle version catalogs; no dynamic versions', 'evidence today': 'CI publishes dependency lists (ci.yml: dependencies-core.txt etc.)'},

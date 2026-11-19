@@ -129,6 +129,36 @@ for r in rows:
         for k, v in zip(('why_cannot_be_implemented', 'what_prevents_it', 'detection_still_possible', 'alternative_library', 'alternative_workflow', 'future_feasible'), six):
             r[k] = v
         r['implementable'] = 'Partly (download/remux yes; conversion needs a decoder)'
+# ---- review D105 H-3: class (a) circumvention IDs never sit in a planned row (D-082 (2); Circumvention_Exclusions.md l.51-54, l.81-90)
+EXCL_A = ['A-0428', 'A-0431', 'A-0439', 'B-0709']
+LEGAL_C = ['A-0429', 'A-0430', 'A-0432', 'A-0433', 'A-0434', 'A-0435', 'A-0436', 'A-0437', 'A-0438', 'B-0710']
+NOT_SCHED_LEGAL = 'Not scheduled — legal review required before scheduling'
+for r in list(rows):
+    ids = [x for x in r['feature_db_ids'].split('; ') if x]
+    a = [x for x in ids if x in EXCL_A]
+    if not a:
+        continue
+    rest = [x for x in ids if x not in EXCL_A]
+    ex = dict(r)
+    ex.update({'backlog_id': 'BL-%05d' % (len(rows) + 1), 'capability': r['capability'] + ' — class (a) parts (%s): EXCLUDED, never product functionality' % ', '.join(a),
+               'current_status_s22': 'Unsupported', 'release': 'Not scheduled', 'priority': 'EXCLUDED (access-control circumvention)', 'implementable': 'No (see §23 answers)',
+               'why_cannot_be_implemented': 'Unlocking hoster links through a debrid service, or decrypting link containers through a provider, defeats the hoster\'s access control (class (a))',
+               'what_prevents_it': 'Circumvention_Exclusions.md §3 (l.51-54); D-082 (2): class (a) can never be product functionality',
+               'detection_still_possible': 'Yes — classify and refuse (the link is identified as a hoster/debrid link and the refusal is explained)',
+               'alternative_library': 'None', 'alternative_workflow': 'Download from the hoster with the user\'s own account through the normal HTTP engine, within the hoster\'s terms',
+               'future_feasible': 'No', 'feature_db_ids': '; '.join(a), 'fr_ids': r['fr_ids'], 'blockers': 'excluded by Board ruling', 'dependencies': 'none',
+               'directive_ref': r['directive_ref'] + ' (split by review D105 H-3 from %s)' % r['backlog_id']})
+    rows.append(ex)
+    r['feature_db_ids'] = '; '.join(rest)
+    r['capability'] = r['capability'] + ' — remaining parts (%s)' % ', '.join(rest) + ('; class (a) parts moved to %s' % ex['backlog_id'])
+    if rest and all(x in LEGAL_C for x in rest):
+        r['priority'] = NOT_SCHED_LEGAL; r['release'] = NOT_SCHED_LEGAL
+        r['implementable'] = 'Not scheduled (class (c): legal review required before scheduling, D-082 (2) / D-091)'
+        r['blockers'] = 'counsel review of each debrid service\'s terms and of the hoster-side effect; Board scheduling decision'
+# image sequences (review D105 M-7, §11.1-05)
+_img = next((x for x in rows if x['capability'].endswith('Image sequence (numbered frames)')), None)
+if _img:
+    _img['directive_ref'] = (_img['directive_ref'] + '; ' if _img['directive_ref'] else '') + '§11.1-05 Image sequences'
 BCOLS = ['backlog_id', 'capability', 'source_id', 'capability_type', 'current_status_s22', 'release', 'priority', 'priority_basis_s23', 'dependencies', 'blockers', 'implementable',
          'why_cannot_be_implemented', 'what_prevents_it', 'detection_still_possible', 'alternative_library', 'alternative_workflow', 'future_feasible',
          'feature_db_ids', 'fr_ids', 'test_case_ids', 'directive_ref', 'never_delete']

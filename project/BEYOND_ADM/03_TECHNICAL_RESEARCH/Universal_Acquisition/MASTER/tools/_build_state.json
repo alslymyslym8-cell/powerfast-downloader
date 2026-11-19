@@ -7,7 +7,9 @@
    "commit": "080d51b4def074c863afa672a56950d965887c92",
    "last_commit": "2026-11-18T20:10:25-05:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/okhttp.txt",
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   },
   {
    "key": "media3",
@@ -16,7 +18,9 @@
    "commit": "8c6678b657ede1e7883fc164ef73ed483c7796c3",
    "last_commit": "2026-09-08T09:23:28+00:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/media3.txt",
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   },
   {
    "key": "libtorrent",
@@ -25,7 +29,9 @@
    "commit": "a53f32a8e65d74f1f9730e32dbed7a68c9573dc9",
    "last_commit": "2026-11-16T12:13:38+01:00",
    "licence_file": "LICENSE",
-   "licence_head": "Copyright (c) 2003-2020, Arvid Norberg All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provi"
+   "licence_head": "Copyright (c) 2003-2020, Arvid Norberg All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provi",
+   "local_copy": "MASTER/tools/src_snapshots/licences/libtorrent.txt",
+   "licence_sha256": "77d319baf9b855d3f41e7a8a05ce90d407be1396b16a362bea2351bff7e3ce46"
   },
   {
    "key": "jlibtorrent",
@@ -34,7 +40,9 @@
    "commit": "e80d9ba3184afc1beeee6534dc1017eae1f8ca01",
    "last_commit": "2026-11-13T07:23:12-07:00",
    "licence_file": "LICENSE.md",
-   "licence_head": "The MIT License =============== Copyright (C) 2016 FrostWire, LLC. Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
+   "licence_head": "The MIT License =============== Copyright (C) 2016 FrostWire, LLC. Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
+   "local_copy": "MASTER/tools/src_snapshots/licences/jlibtorrent.txt",
+   "licence_sha256": "174d408f18e7c736eb8073a203e06e51080b62ca5915bcad6ec9e938407988f8"
   },
   {
    "key": "libtorrent4j",
@@ -43,7 +51,9 @@
    "commit": "da7d2403f06a0939bc2c51a88e67a6c4a85512ef",
    "last_commit": "2026-02-07T17:35:02-05:00",
    "licence_file": "LICENSE.md",
-   "licence_head": "Copyright (c) 2018-2025 Alden Torres Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"
+   "licence_head": "Copyright (c) 2018-2025 Alden Torres Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation",
+   "local_copy": "MASTER/tools/src_snapshots/licences/libtorrent4j.txt",
+   "licence_sha256": "2e9e1fc1ea3cb3fb2431c5250b653c29e2977545fa7e77ae6f741a0611767f04"
   },
   {
    "key": "ffmpeg",
@@ -52,7 +62,9 @@
    "commit": "4da74f951349f82e77cebc00be64423ccf8f6844",
    "last_commit": "2026-11-19T03:51:55+00:00",
    "licence_file": "LICENSE.md",
-   "licence_head": "# License Most files in FFmpeg are under the GNU Lesser General Public License version 2.1 or later (LGPL v2.1+). Read the file `COPYING.LGPLv2.1` for details."
+   "licence_head": "# License Most files in FFmpeg are under the GNU Lesser General Public License version 2.1 or later (LGPL v2.1+). Read the file `COPYING.LGPLv2.1` for details.",
+   "local_copy": "MASTER/tools/src_snapshots/licences/ffmpeg.txt",
+   "licence_sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
   },
   {
    "key": "commons-net",
@@ -61,7 +73,9 @@
    "commit": "d88a662d05b4b1e6639aad8b0d0ffd7b1bdf1ced",
    "last_commit": "2026-11-17T08:20:39-05:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/commons-net.txt",
+   "licence_sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7"
   },
   {
    "key": "sshj",
@@ -70,7 +84,9 @@
    "commit": "6fad160fe36605a68847ac8a527750c615b4bd04",
    "last_commit": "2026-09-21T15:30:23+02:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/sshj.txt",
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   },
   {
    "key": "smbj",
@@ -78,8 +94,10 @@
    "src": "SRC-01028",
    "commit": "1c5b9345df2898b8d57cf34d50ae599cab07b2b8",
    "last_commit": "2026-10-21T14:25:12+02:00",
-   "licence_file": "",
-   "licence_head": "404: Not Found"
+   "licence_file": "LICENSE_HEADER",
+   "licence_head": "404: Not Found",
+   "local_copy": "MASTER/tools/src_snapshots/licences/smbj.txt",
+   "licence_sha256": "179ea5ae4d9d23b56335341e5a5d6effcfdf0125e9f108a8a21b8cec4ade85fc"
   },
   {
    "key": "jcifs-ng",
@@ -88,7 +106,9 @@
    "commit": "8df7abd7fbba839f7654e028853c5903be5e17d0",
    "last_commit": "2025-11-18T18:32:27+01:00",
    "licence_file": "LICENSE",
-   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin Street, Fifth Floor, Boston, M"
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin Street, Fifth Floor, Boston, M",
+   "local_copy": "MASTER/tools/src_snapshots/licences/jcifs-ng.txt",
+   "licence_sha256": "9b872a8a070b8ad329c4bd380fb1bf0000f564c75023ec8e1e6803f15364b9e9"
   },
   {
    "key": "sardine-android",
@@ -97,7 +117,9 @@
    "commit": "d0af7ae8e7ee0654a763c4c6f638a5e98b1782e9",
    "last_commit": "2024-02-14T18:05:12+01:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/sardine-android.txt",
+   "licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
   {
    "key": "adblock-rust",
@@ -106,7 +128,9 @@
    "commit": "1108c61472dd5a29ae56388ee936048c4fe5a69f",
    "last_commit": "2026-11-17T12:19:46-08:00",
    "licence_file": "LICENSE",
-   "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha"
+   "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha",
+   "local_copy": "MASTER/tools/src_snapshots/licences/adblock-rust.txt",
+   "licence_sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
   },
   {
    "key": "appauth",
@@ -115,7 +139,9 @@
    "commit": "e5f51842fd1d3c7e49d9b6642e346f43f495dac8",
    "last_commit": "2026-03-22T20:54:07+00:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/appauth.txt",
+   "licence_sha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b"
   },
   {
    "key": "zxing",
@@ -124,7 +150,9 @@
    "commit": "16ef4322b619b02d716c4ada40b0fefd719168d9",
    "last_commit": "2026-11-18T20:47:29-06:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/zxing.txt",
+   "licence_sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f"
   },
   {
    "key": "conscrypt",
@@ -133,7 +161,9 @@
    "commit": "055868f6925bd57aede76b102d136ba864e13249",
    "last_commit": "2026-11-09T13:57:46+01:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/conscrypt.txt",
+   "licence_sha256": "eebc1e08d5edeea3b0866243385c0ec20bda335a1e4adaed3874525ede3d6e0c"
   },
   {
    "key": "tus-java-client",
@@ -142,7 +172,9 @@
    "commit": "9bc7241ca3ef1ace9e4892a68e2ca4793d75dfb8",
    "last_commit": "2026-10-11T12:27:10+02:00",
    "licence_file": "LICENSE",
-   "licence_head": "The MIT License (MIT) Copyright (c) 2015 tus - Resumable File Uploads Permission is hereby granted, free of charge, to any person obtaining a copy of this softw"
+   "licence_head": "The MIT License (MIT) Copyright (c) 2015 tus - Resumable File Uploads Permission is hereby granted, free of charge, to any person obtaining a copy of this softw",
+   "local_copy": "MASTER/tools/src_snapshots/licences/tus-java-client.txt",
+   "licence_sha256": "2ec372e137fa65938a6551e9abaa3d3ea21f5ebd398fca00a13354ea881e6539"
   },
   {
    "key": "commons-compress",
@@ -151,7 +183,9 @@
    "commit": "aed5bab1ae4fee9d096108681f7e946f34a2b873",
    "last_commit": "2026-11-17T08:19:40-05:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/commons-compress.txt",
+   "licence_sha256": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1"
   },
   {
    "key": "xz-java",
@@ -160,7 +194,9 @@
    "commit": "f14a603924233993c245efc85ae4aca320bf360e",
    "last_commit": "2026-10-29T20:09:03+02:00",
    "licence_file": "COPYING",
-   "licence_head": "Copyright (C) The XZ for Java authors and contributors Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is h"
+   "licence_head": "Copyright (C) The XZ for Java authors and contributors Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is h",
+   "local_copy": "MASTER/tools/src_snapshots/licences/xz-java.txt",
+   "licence_sha256": "1e77ef26cee5216d6531e49cbf2f6111a0270dc7b322fc65477063c5aff88766"
   },
   {
    "key": "zstd-jni",
@@ -169,7 +205,9 @@
    "commit": "032b96a65bcac481466d9ea04b5580dcac780f53",
    "last_commit": "2026-11-14T02:02:46+00:00",
    "licence_file": "LICENSE",
-   "licence_head": "Copyright (c) 2015-present, Luben Karavelov/ All rights reserved. BSD-2-Clause License https://opensource.org/license/bsd-2-clause Redistribution and use in sou"
+   "licence_head": "Copyright (c) 2015-present, Luben Karavelov/ All rights reserved. BSD-2-Clause License https://opensource.org/license/bsd-2-clause Redistribution and use in sou",
+   "local_copy": "MASTER/tools/src_snapshots/licences/zstd-jni.txt",
+   "licence_sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
   },
   {
    "key": "junrar",
@@ -178,7 +216,9 @@
    "commit": "51ea7dc09262bd56cd191159acddea31bee65c5b",
    "last_commit": "2026-11-03T08:33:13+08:00",
    "licence_file": "LICENSE",
-   "licence_head": " ****** ***** ****** UnRAR - free utility for RAR archives ** ** ** ** ** ** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ****** ******* ****** License for use and dis"
+   "licence_head": " ****** ***** ****** UnRAR - free utility for RAR archives ** ** ** ** ** ** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ****** ******* ****** License for use and dis",
+   "local_copy": "MASTER/tools/src_snapshots/licences/junrar.txt",
+   "licence_sha256": "9d90c3649d4eb064ce2fff366a7421107fbbc3c65d8eede45df5dec95e4e016c"
   },
   {
    "key": "7zipjbinding",
@@ -187,7 +227,9 @@
    "commit": "52b903c41cb73c509f47e69c41bf0c14c294ef58",
    "last_commit": "2026-11-18T16:33:32+01:00",
    "licence_file": "COPYING",
-   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021"
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021",
+   "local_copy": "MASTER/tools/src_snapshots/licences/7zipjbinding.txt; MASTER/tools/src_snapshots/licences/7zipjbinding_License.txt",
+   "licence_sha256": "ea20d713b1fad2f86f1051a90611858f9dc2642f873e18e467578afe943fc05d; dac8389b6bc39339537bc351772106afe7951cb242cdf03e855b67c3a683deb1"
   },
   {
    "key": "libarchive",
@@ -196,7 +238,9 @@
    "commit": "432ab464725aa99c53de7572979bd9bbbf382ed1",
    "last_commit": "2026-11-16T21:15:21-08:00",
    "licence_file": "COPYING",
-   "licence_head": "The libarchive distribution as a whole is Copyright by Tim Kientzle and is subject to the copyright notice reproduced at the bottom of this file. Each individua"
+   "licence_head": "The libarchive distribution as a whole is Copyright by Tim Kientzle and is subject to the copyright notice reproduced at the bottom of this file. Each individua",
+   "local_copy": "MASTER/tools/src_snapshots/licences/libarchive.txt",
+   "licence_sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229"
   },
   {
    "key": "tika",
@@ -205,7 +249,9 @@
    "commit": "6ef8f501b1610fcb36d275332d2337e3113de74d",
    "last_commit": "2026-11-18T11:23:24-05:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/tika.txt",
+   "licence_sha256": "53672d3e4a85de2182e789a8691dca9e77e1aac8df69981796a0ec642be5c150"
   },
   {
    "key": "mime-db",
@@ -214,7 +260,9 @@
    "commit": "ba120a7f71bc8ab7d5299e88c0049063239029a7",
    "last_commit": "2026-06-21T08:08:25+02:00",
    "licence_file": "LICENSE",
-   "licence_head": "(The MIT License) Copyright (c) 2014 Jonathan Ong <me@jongleberry.com> Copyright (c) 2015-2022 Douglas Christopher Wilson <doug@somethingdoug.com> Permission is"
+   "licence_head": "(The MIT License) Copyright (c) 2014 Jonathan Ong <me@jongleberry.com> Copyright (c) 2015-2022 Douglas Christopher Wilson <doug@somethingdoug.com> Permission is",
+   "local_copy": "MASTER/tools/src_snapshots/licences/mime-db.txt",
+   "licence_sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
   },
   {
    "key": "file",
@@ -223,7 +271,9 @@
    "commit": "bbffb78dc8d764a707aa20f5c7a3b74c40c2b27c",
    "last_commit": "2026-11-14T15:33:35+00:00",
    "licence_file": "COPYING",
-   "licence_head": "$File: COPYING,v 1.2 2018/09/09 20:33:28 christos Exp $ Copyright (c) Ian F. Darwin 1986, 1987, 1989, 1990, 1991, 1992, 1994, 1995. Software written by Ian F. D"
+   "licence_head": "$File: COPYING,v 1.2 2018/09/09 20:33:28 christos Exp $ Copyright (c) Ian F. Darwin 1986, 1987, 1989, 1990, 1991, 1992, 1994, 1995. Software written by Ian F. D",
+   "local_copy": "MASTER/tools/src_snapshots/licences/file.txt",
+   "licence_sha256": "0bfa856a9930bddadbef95d1be1cf4e163c0be618e76ea3275caaf255283e274"
   },
   {
    "key": "metadata-extractor",
@@ -232,7 +282,9 @@
    "commit": "4d5cd46935c1987d8b19bfb49f3a24eb1d832e53",
    "last_commit": "2026-11-05T21:03:33+11:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/metadata-extractor.txt",
+   "licence_sha256": "9a6c6767a14b31b20689a7e17328f1ba11c27d59e85256264b185bae44dc2c4a"
   },
   {
    "key": "juniversalchardet",
@@ -241,7 +293,9 @@
    "commit": "806921f650aca7f14a9c48d7ad8d2d55fd8f4d99",
    "last_commit": "2026-10-23T21:38:17+02:00",
    "licence_file": "LICENSE",
-   "licence_head": "SPDX-License-Identifier: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later The library is subject to the Mozilla Public License Version 1.1. Alternatively, the l"
+   "licence_head": "SPDX-License-Identifier: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later The library is subject to the Mozilla Public License Version 1.1. Alternatively, the l",
+   "local_copy": "MASTER/tools/src_snapshots/licences/juniversalchardet.txt",
+   "licence_sha256": "db41acb90df2b33ac288cfceafb36eeb28675b8c87d22e456008fa8727c8ce56"
   },
   {
    "key": "jsoup",
@@ -250,7 +304,9 @@
    "commit": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
    "last_commit": "2026-11-04T17:53:44+11:00",
    "licence_file": "LICENSE",
-   "licence_head": "The MIT License Copyright (c) 2009-2026 Jonathan Hedley <https://jsoup.org/> Permission is hereby granted, free of charge, to any person obtaining a copy of thi"
+   "licence_head": "The MIT License Copyright (c) 2009-2026 Jonathan Hedley <https://jsoup.org/> Permission is hereby granted, free of charge, to any person obtaining a copy of thi",
+   "local_copy": "MASTER/tools/src_snapshots/licences/jsoup.txt",
+   "licence_sha256": "f5d724c5818010c61bff2e177f5b6452434bc054807522bf241940bca8b1d6b1"
   },
   {
    "key": "yt-dlp",
@@ -259,7 +315,9 @@
    "commit": "2d596f4882a2d6e6414836bccd9fd3fb1e1534a2",
    "last_commit": "2026-11-17T16:08:47+00:00",
    "licence_file": "LICENSE",
-   "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software"
+   "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software",
+   "local_copy": "MASTER/tools/src_snapshots/licences/yt-dlp.txt",
+   "licence_sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
   },
   {
    "key": "streamlink",
@@ -268,7 +326,9 @@
    "commit": "34ac0c5ff4f70b0c9b2183e899024bf8e13ec15f",
    "last_commit": "2026-11-18T22:42:24+01:00",
    "licence_file": "LICENSE",
-   "licence_head": "Copyright (c) 2011-2016, Christopher Rosell Copyright (c) 2016-2026, Streamlink Team All rights reserved. Redistribution and use in source and binary forms, wit"
+   "licence_head": "Copyright (c) 2011-2016, Christopher Rosell Copyright (c) 2016-2026, Streamlink Team All rights reserved. Redistribution and use in source and binary forms, wit",
+   "local_copy": "MASTER/tools/src_snapshots/licences/streamlink.txt",
+   "licence_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052"
   },
   {
    "key": "aria2",
@@ -277,7 +337,9 @@
    "commit": "9e7273583f83e881e3ec067b523ba88724088d2f",
    "last_commit": "2026-06-25T23:49:27+09:00",
    "licence_file": "COPYING",
-   "licence_head": " GNU GENERAL PUBLIC LICENSE Version 2, June 1991 Copyright (C) 1989, 1991 Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301"
+   "licence_head": " GNU GENERAL PUBLIC LICENSE Version 2, June 1991 Copyright (C) 1989, 1991 Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301",
+   "local_copy": "MASTER/tools/src_snapshots/licences/aria2.txt; MASTER/tools/src_snapshots/licences/aria2_LICENSE.OpenSSL.txt",
+   "licence_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643; 8bf8790acc763bbae4e03f90fd28ee25acdf6daadd3b2adc90101365a403ed07"
   },
   {
    "key": "bento4",
@@ -285,8 +347,10 @@
    "src": "SRC-01051",
    "commit": "b8c50a078356a1c3444ce0a8744634ed488424a4",
    "last_commit": "2026-06-27T12:29:30+02:00",
-   "licence_file": "",
-   "licence_head": "404: Not Found"
+   "licence_file": "Documents/LICENSE.txt",
+   "licence_head": "404: Not Found",
+   "local_copy": "MASTER/tools/src_snapshots/licences/bento4.txt",
+   "licence_sha256": "7daae92c8628ada28def8d096fe2fde298b72ec3e2d64a3c408afce38edb361b"
   },
   {
    "key": "gpac",
@@ -295,7 +359,9 @@
    "commit": "f1991b1b0437182b66e710a4da22d8f081c76c95",
    "last_commit": "2026-11-18T18:48:39+01:00",
    "licence_file": "COPYING",
-   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021"
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021",
+   "local_copy": "MASTER/tools/src_snapshots/licences/gpac.txt",
+   "licence_sha256": "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779"
   },
   {
    "key": "mkvtoolnix",
@@ -304,7 +370,9 @@
    "commit": "",
    "last_commit": "",
    "licence_file": "",
-   "licence_head": "<a href=\"/mbunkus/mkvtoolnix/COPYING.md\">Temporary Redirect</a>."
+   "licence_head": "<a href=\"/mbunkus/mkvtoolnix/COPYING.md\">Temporary Redirect</a>.",
+   "local_copy": "none (not read)",
+   "licence_sha256": ""
   },
   {
    "key": "mediainfolib",
@@ -313,7 +381,9 @@
    "commit": "9af603f77e74eeb8c1f7fddb1a48627e194d1563",
    "last_commit": "2026-11-18T23:09:16+09:00",
    "licence_file": "LICENSE",
-   "licence_head": "BSD 2-Clause License Copyright (c) 2002-2025, MediaArea.net SARL All rights reserved. Redistribution and use in source and binary forms, with or without modific"
+   "licence_head": "BSD 2-Clause License Copyright (c) 2002-2025, MediaArea.net SARL All rights reserved. Redistribution and use in source and binary forms, with or without modific",
+   "local_copy": "MASTER/tools/src_snapshots/licences/mediainfolib.txt",
+   "licence_sha256": "a8f0db97f62dbcff8e30edd5cac0f48a4b702bfa55f52b71214f9639133358af"
   },
   {
    "key": "gstreamer",
@@ -322,7 +392,9 @@
    "commit": "4ba823bb40cad5bc6516ec4b905a2a04a99e711a",
    "last_commit": "2026-11-19T01:56:40+00:00",
    "licence_file": "LICENSE",
-   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin St, Fifth Floor, Boston, MA 02"
+   "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin St, Fifth Floor, Boston, MA 02",
+   "local_copy": "MASTER/tools/src_snapshots/licences/gstreamer.txt",
+   "licence_sha256": "ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db"
   },
   {
    "key": "curl",
@@ -331,7 +403,9 @@
    "commit": "0a108352bf16e8dbd0e077c46fa3929681335a84",
    "last_commit": "2026-11-18T15:56:59+01:00",
    "licence_file": "COPYING",
-   "licence_head": "COPYRIGHT AND PERMISSION NOTICE Copyright (c) 1996 - 2026, Daniel Stenberg, <daniel@haxx.se>, and many contributors, see the THANKS file. All rights reserved. P"
+   "licence_head": "COPYRIGHT AND PERMISSION NOTICE Copyright (c) 1996 - 2026, Daniel Stenberg, <daniel@haxx.se>, and many contributors, see the THANKS file. All rights reserved. P",
+   "local_copy": "MASTER/tools/src_snapshots/licences/curl.txt",
+   "licence_sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
   },
   {
    "key": "rclone",
@@ -340,7 +414,9 @@
    "commit": "a6779f3d79e0dfb71d08149f0ba35ba5568daab6",
    "last_commit": "2026-11-18T11:28:54+00:00",
    "licence_file": "COPYING",
-   "licence_head": "Copyright (C) 2012 by Nick Craig-Wood http://www.craig-wood.com/nick/ Permission is hereby granted, free of charge, to any person obtaining a copy of this softw"
+   "licence_head": "Copyright (C) 2012 by Nick Craig-Wood http://www.craig-wood.com/nick/ Permission is hereby granted, free of charge, to any person obtaining a copy of this softw",
+   "local_copy": "MASTER/tools/src_snapshots/licences/rclone.txt",
+   "licence_sha256": "8cd2e9e750b90a04b7d82dbbca3930c696ae0309d7c10464f90a44f45754cd04"
   },
   {
    "key": "shaka-player",
@@ -349,7 +425,9 @@
    "commit": "e100dc506413bcbdeeed8dd21ffea4558a478b13",
    "last_commit": "2026-11-18T20:23:35+01:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/shaka-player.txt",
+   "licence_sha256": "20ce2eba547fd0a8c4023511c003eabe510982a335cccd4e270f1f55ffbd2250"
   },
   {
    "key": "shaka-packager",
@@ -358,7 +436,9 @@
    "commit": "323ac9edf1720356e5f5da8bca4f8a9801635fcd",
    "last_commit": "2026-11-04T11:05:16-08:00",
    "licence_file": "LICENSE",
-   "licence_head": "Copyright 2014, Google LLC. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that th"
+   "licence_head": "Copyright 2014, Google LLC. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that th",
+   "local_copy": "MASTER/tools/src_snapshots/licences/shaka-packager.txt",
+   "licence_sha256": "0eea5a66a8505f758fdc8710637c5b4f5f1b18b29d0f248d6e95a3cdfc8fb599"
   },
   {
    "key": "libsrt",
@@ -367,7 +447,9 @@
    "commit": "98ac9998f9ba8db41e7118fa867180c1536d1b74",
    "last_commit": "2026-11-18T11:00:17+01:00",
    "licence_file": "LICENSE",
-   "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha"
+   "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha",
+   "local_copy": "MASTER/tools/src_snapshots/licences/libsrt.txt",
+   "licence_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
   },
   {
    "key": "librist",
@@ -376,7 +458,9 @@
    "commit": "",
    "last_commit": "",
    "licence_file": "",
-   "licence_head": "<a href=\"/rist/librist/COPYING.md\">Temporary Redirect</a>."
+   "licence_head": "<a href=\"/rist/librist/COPYING.md\">Temporary Redirect</a>.",
+   "local_copy": "none (not read)",
+   "licence_sha256": ""
   },
   {
    "key": "mp4parser",
@@ -385,7 +469,9 @@
    "commit": "ff137905f8f7334c3013fa5fa461a438de49c7e1",
    "last_commit": "2022-04-26T13:54:20+02:00",
    "licence_file": "LICENSE",
-   "licence_head": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/mp4parser.txt",
+   "licence_sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
   },
   {
    "key": "jvm-libp2p",
@@ -394,7 +480,9 @@
    "commit": "77570129c4d06689a1dd2b5ff31b6fcb0fb35e54",
    "last_commit": "2026-10-22T01:13:12+00:00",
    "licence_file": "LICENSE-MIT",
-   "licence_head": "The MIT License (MIT) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Sof"
+   "licence_head": "The MIT License (MIT) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Sof",
+   "local_copy": "MASTER/tools/src_snapshots/licences/jvm-libp2p.txt",
+   "licence_sha256": "8f71659370c5268d9a1dc962a46232540e8fca63462586d8efaa95aab492a208"
   },
   {
    "key": "dcm4che",
@@ -403,7 +491,9 @@
    "commit": "03127a1d99f1534fba6d465df4dc235ec0a01bc0",
    "last_commit": "2026-11-18T19:15:06+01:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " MOZILLA PUBLIC LICENSE Version 1.1 --------------- 1. Definitions. 1.0.1. \"Commercial Use\" means distribution or otherwise making the Covered Code available to"
+   "licence_head": " MOZILLA PUBLIC LICENSE Version 1.1 --------------- 1. Definitions. 1.0.1. \"Commercial Use\" means distribution or otherwise making the Covered Code available to",
+   "local_copy": "MASTER/tools/src_snapshots/licences/dcm4che.txt",
+   "licence_sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
   },
   {
    "key": "commons-imaging",
@@ -412,7 +502,9 @@
    "commit": "013d079df6bdb5979b020cb5a80299a99cf7a4a1",
    "last_commit": "2026-11-17T08:20:15-05:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/commons-imaging.txt",
+   "licence_sha256": "574d1adce929c73b9f25a514c14754cf0600db7387bc310186508347f61bf440"
   },
   {
    "key": "pdfbox",
@@ -421,7 +513,9 @@
    "commit": "bd0c9c0a7c905f8618d56cefd2740846c406cc7f",
    "last_commit": "2026-11-18T18:20:37+00:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/pdfbox.txt",
+   "licence_sha256": "1301d8415a4868d82aeeec594849cf7679f1ead4636a9603dc46875f5713157e"
   },
   {
    "key": "quickjs-ng",
@@ -430,7 +524,9 @@
    "commit": "a71d444be5f72cb6b3418aff4f05cffb8af3690f",
    "last_commit": "2026-11-16T09:02:19+01:00",
    "licence_file": "LICENSE",
-   "licence_head": "The MIT License (MIT) Copyright (c) 2017-2026 Fabrice Bellard Copyright (c) 2017-2024 Charlie Gordon Copyright (c) 2023-2026 Ben Noordhuis Copyright (c) 2023-20"
+   "licence_head": "The MIT License (MIT) Copyright (c) 2017-2026 Fabrice Bellard Copyright (c) 2017-2024 Charlie Gordon Copyright (c) 2023-2026 Ben Noordhuis Copyright (c) 2023-20",
+   "local_copy": "MASTER/tools/src_snapshots/licences/quickjs-ng.txt",
+   "licence_sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171"
   },
   {
    "key": "chaquopy",
@@ -439,7 +535,9 @@
    "commit": "502ad46fe81532150b74fb6d299c4d85f5c61b03",
    "last_commit": "2026-11-10T19:21:23+00:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": "Copyright (c) 2017-2025 Chaquo Ltd and contributors Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated"
+   "licence_head": "Copyright (c) 2017-2025 Chaquo Ltd and contributors Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated",
+   "local_copy": "MASTER/tools/src_snapshots/licences/chaquopy.txt",
+   "licence_sha256": "345a9fdfeed355d37b18569ef277ba56eb0ab7c0b17a08a90163ce8d33d2b862"
   },
   {
    "key": "nanohttpd",
@@ -448,7 +546,9 @@
    "commit": "efb2ebf85a2b06f7c508aba9eaad5377e3a01e81",
    "last_commit": "2019-07-03T19:16:33+01:00",
    "licence_file": "LICENSE.md",
-   "licence_head": "Copyright (c) 2012-2013 by Paul S. Hawke, 2001,2005-2013 by Jarno Elonen, 2010 by Konstantinos Togias All rights reserved. Redistribution and use in source and"
+   "licence_head": "Copyright (c) 2012-2013 by Paul S. Hawke, 2001,2005-2013 by Jarno Elonen, 2010 by Konstantinos Togias All rights reserved. Redistribution and use in source and",
+   "local_copy": "MASTER/tools/src_snapshots/licences/nanohttpd.txt",
+   "licence_sha256": "a0ada3797d7ff576a77f892c7cd5e7910e0fffb56efa9cf2a295cbf596706185"
   },
   {
    "key": "mockwebserver",
@@ -457,7 +557,9 @@
    "commit": "080d51b4def074c863afa672a56950d965887c92",
    "last_commit": "2026-11-18T20:10:25-05:00",
    "licence_file": "LICENSE.txt",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/mockwebserver.txt",
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   },
   {
    "key": "jhdf",
@@ -466,7 +568,9 @@
    "commit": "ef65019fc6f6fe14c147394e04e10b614e196267",
    "last_commit": "2026-11-16T21:04:11+00:00",
    "licence_file": "LICENSE",
-   "licence_head": "MIT License Copyright (c) 2018-2023 James Mudd Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated docu"
+   "licence_head": "MIT License Copyright (c) 2018-2023 James Mudd Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated docu",
+   "local_copy": "MASTER/tools/src_snapshots/licences/jhdf.txt",
+   "licence_sha256": "09bfdde35d6819cfbb2437d7128dcd6fcffdbc9947b7d8528b6b677234f88ba5"
   },
   {
    "key": "netcdf-java",
@@ -475,7 +579,9 @@
    "commit": "880a3ced7f0ace05670ca1b6c99f4533b6f04d3e",
    "last_commit": "2026-11-13T08:59:23-07:00",
    "licence_file": "LICENSE",
-   "licence_head": "BSD 3-Clause License Copyright (c) 1998-2025, University Corporation for Atmospheric Research/Unidata All rights reserved. Redistribution and use in source and"
+   "licence_head": "BSD 3-Clause License Copyright (c) 1998-2025, University Corporation for Atmospheric Research/Unidata All rights reserved. Redistribution and use in source and",
+   "local_copy": "MASTER/tools/src_snapshots/licences/netcdf-java.txt",
+   "licence_sha256": "d85f2d15d343b1ced7b65b6b837d2e2dc9671a13588acc76fa5fd6ee527a8163"
   },
   {
    "key": "nom-tam-fits",
@@ -484,7 +590,9 @@
    "commit": "6101b34d52440b8a32bfbb23f97e66cf646371de",
    "last_commit": "2026-11-17T10:30:21+01:00",
    "licence_file": "LICENSE",
-   "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software"
+   "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software",
+   "local_copy": "MASTER/tools/src_snapshots/licences/nom-tam-fits.txt",
+   "licence_sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
   },
   {
    "key": "webrtc-android",
@@ -493,7 +601,9 @@
    "commit": "71c975da4a5261964b605eb86a2df5d4f8551466",
    "last_commit": "2026-11-17T10:47:58+01:00",
    "licence_file": "LICENSE",
-   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\""
+   "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
+   "local_copy": "MASTER/tools/src_snapshots/licences/webrtc-android.txt",
+   "licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
   {
    "key": "icu4j",
@@ -502,7 +612,9 @@
    "commit": "dd2fbe1822d2ed0dafcd2c659c5e923e854c834d",
    "last_commit": "2026-11-18T13:50:15-08:00",
    "licence_file": "LICENSE",
-   "licence_head": "UNICODE LICENSE V3 COPYRIGHT AND PERMISSION NOTICE Copyright \u00a9 1991-2026 Unicode, Inc. NOTICE TO USER: Carefully read the following legal agreement. BY DOWNLOA"
+   "licence_head": "UNICODE LICENSE V3 COPYRIGHT AND PERMISSION NOTICE Copyright \u00a9 1991-2026 Unicode, Inc. NOTICE TO USER: Carefully read the following legal agreement. BY DOWNLOA",
+   "local_copy": "MASTER/tools/src_snapshots/licences/icu4j.txt",
+   "licence_sha256": "e09827667e0bb3c808b2a463548ba814a5e6249b67353234d70c8dfc2bcc417d"
   }
  ],
  "written": {
@@ -523,8 +635,8 @@
   "MASTER_ARCHIVE_REGISTRY.csv": 38,
   "MASTER_SPECIALIZED_FORMAT_REGISTRY.csv": 23,
   "MASTER_ADAPTER_REGISTRY.csv": 50,
-  "SOURCE_REGISTRY_staging_D105.csv": 70,
-  "STATUS_RECONCILIATION_D105.csv": 38
+  "SOURCE_REGISTRY_staging_D105.csv": 72,
+  "STATUS_RECONCILIATION_D105.csv": 141
  },
  "aligned": {
   "MASTER_FORMAT_REGISTRY.csv": 386,
@@ -532,10 +644,10 @@
   "MASTER_MIME_TYPE_REGISTRY.csv": 296,
   "MASTER_FILE_SIGNATURE_REGISTRY.csv": 470,
   "MASTER_MEDIA_CONTAINER_REGISTRY.csv": 0,
-  "MASTER_VIDEO_CODEC_REGISTRY.csv": 9,
-  "MASTER_AUDIO_CODEC_REGISTRY.csv": 16,
-  "MASTER_PROTOCOL_REGISTRY.csv": 27,
-  "MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv": 21,
+  "MASTER_VIDEO_CODEC_REGISTRY.csv": 2,
+  "MASTER_AUDIO_CODEC_REGISTRY.csv": 4,
+  "MASTER_PROTOCOL_REGISTRY.csv": 16,
+  "MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv": 15,
   "MASTER_MANIFEST_REGISTRY.csv": 12,
   "MASTER_MEDIA_SEGMENT_REGISTRY.csv": 11,
   "MASTER_BROWSER_RESOURCE_REGISTRY.csv": 14,
@@ -545,5 +657,909 @@
   "MASTER_SPECIALIZED_FORMAT_REGISTRY.csv": 0,
   "MASTER_ADAPTER_REGISTRY.csv": 12,
   "SOURCE_REGISTRY_staging_D105.csv": 0
- }
+ },
+ "uncited": {
+  "MASTER_FORMAT_REGISTRY.csv": [],
+  "MASTER_EXTENSION_REGISTRY.csv": [],
+  "MASTER_MIME_TYPE_REGISTRY.csv": [],
+  "MASTER_FILE_SIGNATURE_REGISTRY.csv": [],
+  "MASTER_MEDIA_CONTAINER_REGISTRY.csv": [],
+  "MASTER_VIDEO_CODEC_REGISTRY.csv": [],
+  "MASTER_AUDIO_CODEC_REGISTRY.csv": [],
+  "MASTER_PROTOCOL_REGISTRY.csv": [],
+  "MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv": [],
+  "MASTER_MANIFEST_REGISTRY.csv": [],
+  "MASTER_MEDIA_SEGMENT_REGISTRY.csv": [],
+  "MASTER_BROWSER_RESOURCE_REGISTRY.csv": [],
+  "MASTER_ENCRYPTION_REGISTRY.csv": [],
+  "MASTER_DRM_REGISTRY.csv": [],
+  "MASTER_ARCHIVE_REGISTRY.csv": [],
+  "MASTER_SPECIALIZED_FORMAT_REGISTRY.csv": [],
+  "MASTER_ADAPTER_REGISTRY.csv": [],
+  "SOURCE_REGISTRY_staging_D105.csv": []
+ },
+ "h1": [
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0006",
+   "WebM",
+   "Partially Supported",
+   "Unsupported",
+   ":discovery signature rule(s) for webm are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0010",
+   "Advanced Systems Format",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for asf are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0012",
+   "F4V (Flash MP4)",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for f4v are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0022",
+   "General eXchange Format",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for gxf are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0027",
+   "Windows Recorded TV Show",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for wtv are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0028",
+   "DVR-MS (Media Center)",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0030",
+   "Raw YUV video",
+   "Unsupported",
+   "Unsupported",
+   "raw YUV has no header or signature; identification would rest on the extension alone, which no source maps to a single format (review D105 H-1)"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0031",
+   "Y4M (YUV4MPEG2)",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for y4m are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0035",
+   "Smacker video",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for smacker are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0039",
+   "Animated PNG",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for apng are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0044",
+   "Audible AAX (protected audiobook)",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for aax are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0057",
+   "Dolby TrueHD / MLP",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for truehd are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0058",
+   "DTS elementary",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dts are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0059",
+   "DTS-HD elementary",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dtshd are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0061",
+   "Apple Lossless (ALAC in MP4/CAF)",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0065",
+   "Tom's lossless Audio Kompressor",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for tak are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0069",
+   "Standard MIDI file",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for midi are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0071",
+   "Creative Voice",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for voc are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0073",
+   "DSD Stream File",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dsf are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0080",
+   "Shorten",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for shorten are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0081",
+   "OptimFROG",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for optimfrog are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0119",
+   "H.266 Annex B elementary stream",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0160",
+   "Truevision TGA",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for tga are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0168",
+   "PCX",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for pcx are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0174",
+   "Canon CR2",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for cr2 are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0225",
+   "WARC web archive",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for warc are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0235",
+   "Kindle AZW4 (Print Replica)",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0236",
+   "Kindle KFX",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0241",
+   "Sony BBeB LRF",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for lrf are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0248",
+   "ACV comic (Droid Comic Viewer)",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0255",
+   "GZIP",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for gzip are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0256",
+   "TAR+GZIP",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for gzip are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0285",
+   "PAR2 recovery set",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for par2 are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0296",
+   "Apple disk image",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dmg are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0303",
+   "AppImage",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for appimage are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0304",
+   "Flatpak bundle / ref",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0305",
+   "Snap package",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0311",
+   "Dalvik executable",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dex are PARTLY SOURCED/UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0319",
+   "Nero image",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for nrg are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0320",
+   "Alcohol MDF/MDS",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for mdf are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0324",
+   "QEMU copy-on-write v1",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for qcow are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0325",
+   "QEMU copy-on-write v2/3",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for qcow2 are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0326",
+   "VirtualBox disk",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for vdi are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0340",
+   "Industry Foundation Classes",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for ifc are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0342",
+   "AutoCAD DXF",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dxf are PARTLY SOURCED/UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0346",
+   "Polygon File Format",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for ply are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0352",
+   "Maya binary",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for maya-binary are PARTLY SOURCED/UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0366",
+   "Feather / Arrow IPC file",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for feather are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0367",
+   "Arrow IPC stream",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for arrow are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0368",
+   "MATLAB MAT",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for mat-v5 are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0370",
+   "SAS dataset",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for sas7bdat are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0379",
+   "Godot PCK",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for godot-pck are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0383",
+   "Bethesda BA2",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for ba2 are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0385",
+   "Unreal pak (UPAK)",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0386",
+   "EA BIG archive",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for big are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0389",
+   "Unity resource",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0390",
+   "Unity AssetBundle",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for unity-bundle are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0393",
+   "Microsoft Access",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for access are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0396",
+   "Android backup",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for android-backup are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0397",
+   "iTunes/Generic backup archive",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0419",
+   "MBTiles",
+   "Unsupported",
+   "Unsupported",
+   "extension/MIME lookup only and the extension is in neither Tika nor mime-db \u2014 no primary source"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0434",
+   "Cineon",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for cineon are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-00110",
+   ".ass",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-00267",
+   ".cmfa",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-00270",
+   ".cmfv",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-00348",
+   ".dfxp",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-00902",
+   ".m4f",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-01402",
+   ".sbv",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-01523",
+   ".ssa",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_EXTENSION_REGISTRY",
+   "EXT-01775",
+   ".webm",
+   "Partially Supported",
+   "Unsupported",
+   "mapping without primary source"
+  ],
+  [
+   "MASTER_DRM_REGISTRY",
+   "DRM-006",
+   "W3C Common PSSH box (Common Encryption)",
+   "Unsupported",
+   "Detection Only",
+   "L-2: detection evidenced (:discovery ProtectionTest); overall aligned to :discovery Detection Only"
+  ],
+  [
+   "MASTER_DRM_REGISTRY",
+   "DRM-007",
+   "Clear Key (W3C / DASH-IF)",
+   "Unsupported",
+   "Detection Only",
+   "L-2: detection evidenced (:discovery ProtectionTest); overall aligned to :discovery Detection Only"
+  ],
+  [
+   "MASTER_DRM_REGISTRY",
+   "DRM-008",
+   "Clear Key AES-128 (HLS CPIX identifier)",
+   "Unsupported",
+   "Detection Only",
+   "L-2: detection evidenced (:discovery ProtectionTest); overall aligned to :discovery Detection Only"
+  ],
+  [
+   "MASTER_DRM_REGISTRY",
+   "DRM-009",
+   "Clear Key SAMPLE-AES (HLS CPIX identifier)",
+   "Unsupported",
+   "Detection Only",
+   "L-2: detection evidenced (:discovery ProtectionTest); overall aligned to :discovery Detection Only"
+  ]
+ ],
+ "h2": [
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-002",
+   "H.265 / HEVC",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-003",
+   "H.266 / VVC",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-004",
+   "AV1",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-005",
+   "VP8",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-009",
+   "MPEG-4 Part 2 (Visual)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-022",
+   "MV-HEVC (multiview, spatial video)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_VIDEO_CODEC_REGISTRY",
+   "VCD-023",
+   "Dolby Vision (signalling over HEVC/AVC/AV1)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-002",
+   "HE-AAC v1 (AAC+)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-003",
+   "HE-AAC v2",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-004",
+   "xHE-AAC (USAC)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-005",
+   "AAC-ELD",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-006",
+   "MP3 (MPEG-1/2 Layer III)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-007",
+   "MP2 (Layer II)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-010",
+   "FLAC",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-011",
+   "ALAC",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-015",
+   "E-AC-3 (Dolby Digital Plus)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-016",
+   "AC-4",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-018",
+   "DTS (Coherent Acoustics)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_AUDIO_CODEC_REGISTRY",
+   "ACD-019",
+   "DTS-HD (MA / HRA / Express)",
+   "Detection Only (D-105 v1, on SelectionAndJournalTest.outputContainerFollowsCodecs)",
+   "Unsupported",
+   "the test names only avc1, vp9, mp4a.40.2, ac-3, opus, vorbis; mp4a prefix does not distinguish AAC profiles; dtsh/dtsl and lhvC are not in the code prefix lists"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-004",
+   "HTTP/3 over QUIC",
+   ":discovery http3: detection Partially Supported, status Requires External Dependency (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme http3 is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-011",
+   "Metalink v3/v4 files (RFC 5854)",
+   ":discovery metalink: detection Partially Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme metalink is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-017",
+   "SCP",
+   ":discovery scp: detection Fully Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme scp is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-020",
+   "NFS",
+   ":discovery nfs: detection Fully Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme nfs is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-021",
+   "rsync",
+   ":discovery rsync: detection Fully Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme rsync is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-025",
+   "BitTorrent v1 (.torrent, magnet, DHT BEP 5, PEX, LSD, uTP, trackers)",
+   ":discovery bittorrent: detection Partially Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme bittorrent is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-041",
+   "Gopher",
+   ":discovery gopher: detection Fully Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme gopher is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-045",
+   "Amazon S3 and S3-compatible (GET with Range, presigned URLs, SigV4)",
+   ":discovery s3: detection Fully Supported, status Requires Authorized Authentication (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme s3 is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-047",
+   "Google Cloud Storage (signed URLs)",
+   ":discovery gs: detection Fully Supported, status Requires Authorized Authentication (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme gs is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-092",
+   "TFTP",
+   ":discovery tftp: detection Fully Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme tftp is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_PROTOCOL_REGISTRY",
+   "PRT-093",
+   "AFP (Apple Filing Protocol)",
+   ":discovery afp: detection Fully Supported, status Detection Only (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme afp is in :discovery protocols.csv but neither UrlResolverTest nor RegistryConsistencyTest exercises it"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-015",
+   "RTP",
+   ":discovery rtp self-report (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme rtp not exercised by any test"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-021",
+   "Zixi",
+   ":discovery zixi self-report (D-105 previously Detection Only on UrlResolverTest)",
+   "Requires External Dependency",
+   "scheme zixi not exercised by any test"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-022",
+   "Icecast (HTTP audio streaming)",
+   ":discovery icecast self-report (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme icecast not exercised by any test"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-023",
+   "SHOUTcast (v1/v2)",
+   ":discovery icecast self-report (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme icecast not exercised by any test"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-024",
+   "NDI (Network Device Interface)",
+   ":discovery ndi self-report (D-105 previously Detection Only on UrlResolverTest)",
+   "Requires External Dependency",
+   "scheme ndi not exercised by any test"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-029",
+   "WebSocket / fMP4 over WebSocket live",
+   ":discovery ws self-report (D-105 previously Detection Only on UrlResolverTest)",
+   "Unsupported",
+   "scheme ws not exercised by any test"
+  ]
+ ]
 }

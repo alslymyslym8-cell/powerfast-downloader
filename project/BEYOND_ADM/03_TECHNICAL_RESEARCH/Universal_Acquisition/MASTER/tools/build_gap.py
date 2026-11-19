@@ -48,6 +48,18 @@ for k, (cat, sub, fen, far, tier, pri, rel, why) in gap_map.PROPOSALS.items():
                       'notes': 'D-105 (c) gap analysis proposal %s; requirement source read verbatim (00_GOVERNANCE/Directives/); tier T4 = sponsor-requirement gap outside download managers (Feature_Prioritization.md rule 6); no competitor or platform evidence claimed; rationale: %s; addresses gap items listed in Directive_Gap_Analysis.csv (proposal_id %s)' % (k, why, sid),
                       'adm_evidence': '', 'origin': 'D-105 (c) Directive gap analysis proposal (STG-D105-%s)' % k[2:], 'staging_id': 'STG-D105-%s' % k[2:], 'feature_id': '%s-%04d' % (dom, mx[dom]),
                       'evidence_class': 'F', 'priority': pri, 'release': rel, 'scope': 'IN SCOPE', 'impl': IMPL.get(k, 'Android-native'), 'safety': SAFETY.get(k, '')})
+# review D105 L-7: master vocabulary at merge — status as in accepted_staging_rows.csv (confirmed = requirement read verbatim in the sponsor directive);
+# release strings exactly as Feature_Prioritization.csv release_phase values; the R2a/R2b split is kept in notes
+_FP_REL = {'R2a': 'R2 (build plan Phase 2: Android-market parity)', 'R2b': 'R2 (build plan Phase 2: Android-market parity)'}
+_FP_ALL = {r['release_phase'] for r in FP}
+for p in prop_rows:
+    p['notes'] = 'PROPOSED row (D-107 (3): enters the master as PROPOSED after review; Board acceptance pending); ' + p['notes']
+    p['status'] = 'confirmed'
+    code = p['release'][:3]
+    if code in _FP_REL:
+        p['notes'] += '; D-105 release placement %s (Development_Roadmap §3 R2a/R2b split), recorded here because Feature_Prioritization.csv has one R2 phase' % code
+        p['release'] = _FP_REL[code]
+    assert p['release'] in _FP_ALL, p['release']
 PCOLS = ['id', 'category', 'subcategory', 'feature_en', 'description_ar', 'description_en', 'found_in', 'tier', 'android_feasibility', 'status', 'notes', 'adm_evidence', 'origin', 'staging_id', 'feature_id', 'evidence_class', 'priority', 'release', 'scope', 'impl', 'safety']
 wcsv(M + 'proposed_staging_rows_D105.csv', prop_rows, PCOLS)
 
@@ -67,6 +79,26 @@ for i, t in enumerate(data_tests.TC, 1):
                     'origin_source_ids': '00_GOVERNANCE/Directives/Universal_Acquisition_Master_Directive_2026-11-19.txt %s; Decision_Log D-105 (c)' % item_id,
                     'status': 'PLANNED', 'notes': 'PROPOSED by D-105 (c) (UA research lead, %s); not yet merged into Test_Case_Inventory_staging.csv; design only, nothing run.%s' % (TODAY, (' Complements existing cases: ' + ', '.join(over)) if over else '')})
     TC_FOR[item_id].append(tid)
+# review D105 M-6: environment codes exactly as Testing_QA_Plan §7 (E2 CI includes emulators API 26/36; E4 = physical device lab)
+def _env(e):
+    e = e.replace('E4 emulators (packet capture)', 'E4 Device lab (packet capture)')
+    e = e.replace('E4 emulators', 'E2 CI (emulator API 26/36)')
+    e = e.replace('E1 JVM tests', 'E1 Developer JVM').replace('E3 rig lab', 'E3 Rig lab')
+    e = e.replace('E2 CI and E2 CI (emulator API 26/36)', 'E2 CI (incl. emulator API 26/36)').replace('E2 CI (registry lint)', 'E2 CI (registry lint, JVM)')
+    return e
+# review D105 L-8: steps follow the inventory standard (numbered steps, measurement, threshold)
+def _steps(t):
+    st = t['steps'].strip()
+    if len(st) >= 40:
+        return st
+    body = re.sub(r'^\d+\.\s*', '', st)
+    parts = [x.strip().rstrip('.') for x in re.split(r'\s*\d+\.\s*', body) if x.strip()]
+    out = ['Prepare the preconditions (%s)' % t['preconditions'][:160].rstrip('.')] + parts + ['Measure against the expected result (%s)' % t['expected_result'][:200].rstrip('.'),
+                                                                                                'Record pass/fail, build ID, environment and redacted logs in the run sheet']
+    return ' '.join('%d. %s.' % (i, x) for i, x in enumerate(out, 1))
+for t in tc_rows:
+    t['environment_required'] = _env(t['environment_required'])
+    t['steps'] = _steps(t)
 TCOLS = ['test_case_id', 'related_feature_ids', 'domain', 'scenario', 'preconditions', 'steps', 'expected_result', 'failure_mode_covered', 'environment_required', 'priority', 'origin_source_ids', 'status', 'notes']
 wcsv(M + 'proposed_test_cases_D105.csv', tc_rows, TCOLS)
 
@@ -167,8 +199,8 @@ def reg_lookup(sec, text):
 CODE = {'P_DISCOVERY_ENGINE': ':discovery (r1a-discovery 92ad0de, CI green): IdentificationPipelineTest', 'P_RULEPACK_CORE': ':discovery signatures.csv 471 rules, SignatureCoverageTest (synthetic bytes)',
         'P_UNKNOWN_REPORT': ':discovery DiagnosticReportTest', 'P_CONFIDENCE': ':discovery IdentificationPipelineTest (scoring, conflicts)', 'P_CAP_SEPARATION': ':discovery capabilityAssessmentKeepsCapabilitiesSeparate',
         'P_ADAPTER_INTERFACE': ':discovery AdapterRegistryTest', 'P_PROTOCOL_IDENT': ':discovery UrlResolverTest.realTimeAndOtherSchemes', 'P_PIPELINE': ':discovery IdentificationPipelineTest (engine selection)',
-        'P_LOG_REDACTION': ':discovery RedactionTest; r1b-browser BrowserRulesTest.redaction; r1a-engine secretHeadersAreRecognised', 'P_CDN_IDENT': ':discovery UrlResolverTest.cdnRecognition',
-        'P_DRM_7CLASS': ':discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest', 'P_DRM_SYSTEM_IDS': ':discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues',
+        'P_LOG_REDACTION': ':discovery RedactionTest; r1b-browser BrowserRulesTest.redaction; r1a-engine downloads/DownloadsLogicTest.secretHeadersAreRecognised', 'P_CDN_IDENT': ':discovery UrlResolverTest.cdnRecognition',
+        'P_DRM_7CLASS': ':discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest', 'P_DRM_SYSTEM_IDS': ':discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues',
         'P_ENC_SCHEMES': ':discovery encryption_schemes.csv; ProtectionTest', 'P_MANIFEST_ANALYSIS': 'r1b-streams HlsParserTest / DashParserTest; :discovery ManifestInspectionTest',
         'P_MANIFEST_VALIDATE': 'r1b-streams SelectionAndJournalTest.manifestValidationFindings', 'P_QUALITY_SELECT': 'r1b-streams SelectionAndJournalTest.qualityModes', 'P_OUTPUT_CONTAINER': 'r1b-streams outputContainerFollowsCodecs',
         'P_SUBTITLE_TRACKS': 'r1b-streams audioAndSubtitleSelection; hlsSubtitleSideFileJoined', 'P_SEGMENT_VALIDATE': 'r1b-streams transientErrorsRetriedAndMissingPartFailsNotSkipped (partial)',
@@ -312,6 +344,60 @@ for it in ITEMS:
                  'rules_or_deliverables': refs if typ in ('RULE', 'RES', 'PROC', 'CTX') or rules else '; '.join(rules), 'registry_ids': reg_ref,
                  'proposal_id': SID.get(prop, ''), 'proposal_key': prop, 'code_state_on_branches': CODE.get(prop, ''), 'release_existing': '; '.join(exp[3]), 'release_d105': rel or '',
                  'gap_note': note})
+# ---- review D105 M-7: registry_ids for list items whose registry rows exist
+def _norm(x):
+    return re.sub(r'[^a-z0-9 ]', ' ', x.lower().replace('.torrent', 'torrent')).split()
+def _idof(r):
+    return r[next(iter(r))]
+def _find(regs, text, manual=None):
+    t = text.strip().rstrip('.')
+    if manual and t in manual:
+        return manual[t]
+    tw = _norm(t)
+    best = []
+    for reg in regs:
+        for r in REG.get(reg, []):
+            nw = _norm(r['name'])
+            if not nw or not tw:
+                continue
+            if nw[:len(tw)] == tw or tw[:len(nw)] == nw or ' '.join(tw) in ' '.join(nw):
+                best.append(_idof(r))
+        if best:
+            return '; '.join(best[:4])
+    return ''
+M7 = {'6.': (['MASTER_BROWSER_RESOURCE_REGISTRY.csv'], {'HTML5 video elements': 'BRR-001; BRR-003', 'HTML5 audio elements': 'BRR-002; BRR-003', 'Dynamic player configurations': 'BRR-004; BRR-017'}),
+      '3.16': (['MASTER_FORMAT_REGISTRY.csv', 'MASTER_SPECIALIZED_FORMAT_REGISTRY.csv'], {}),
+      '11.': (['MASTER_FORMAT_REGISTRY.csv', 'MASTER_SPECIALIZED_FORMAT_REGISTRY.csv'], {'Image sequences': 'FMT-0432; SPC-021', 'RAW camera files': 'SPC-021', 'Digital image formats': 'SPC-021',
+              'Vector graphics': 'SPC-021', 'Design files': 'SPC-007; SPC-021', 'Scientific arrays and datasets': 'SPC-008'}),
+      '8.': (['MASTER_PROTOCOL_REGISTRY.csv', 'MASTER_MANIFEST_REGISTRY.csv'], {'Hybrid torrents': 'PRT-026', 'Magnet links': 'PRT-079', '.torrent files': 'PRT-025; MAN (BitTorrent metainfo)', 'Multi-file torrents': 'PRT-025'}),
+      '7.3': ([], {}),
+      '5.': (['MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv', 'MASTER_MANIFEST_REGISTRY.csv', 'MASTER_MEDIA_SEGMENT_REGISTRY.csv'], {}),
+      '3.': (['MASTER_FORMAT_REGISTRY.csv', 'MASTER_MEDIA_SEGMENT_REGISTRY.csv', 'MASTER_ARCHIVE_REGISTRY.csv'], {})}
+if 'MASTER_BROWSER_RESOURCE_REGISTRY.csv' not in REG:
+    REG['MASTER_BROWSER_RESOURCE_REGISTRY.csv'] = rcsv(M + 'MASTER_BROWSER_RESOURCE_REGISTRY.csv')
+for _n in ('MASTER_SPECIALIZED_FORMAT_REGISTRY.csv', 'MASTER_MANIFEST_REGISTRY.csv', 'MASTER_MEDIA_SEGMENT_REGISTRY.csv', 'MASTER_ARCHIVE_REGISTRY.csv', 'MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv', 'MASTER_DRM_REGISTRY.csv', 'MASTER_ENCRYPTION_REGISTRY.csv'):
+    REG.setdefault(_n, rcsv(M + _n))
+_MAN_BT = next((r['manifest_id'] for r in REG['MASTER_MANIFEST_REGISTRY.csv'] if r['name'] == 'BitTorrent metainfo'), '')
+M7[('8.')][1]['.torrent files'] = 'PRT-025; ' + _MAN_BT
+_ALL_DRM = 'DRM-001…DRM-%03d (column metadata_signals)' % len(REG['MASTER_DRM_REGISTRY.csv'])
+_ENC_ALL = 'ENC-001…ENC-%03d' % len(REG['MASTER_ENCRYPTION_REGISTRY.csv'])
+M7['7.3'][1].update({'PSSH': _ALL_DRM, 'KID': _ENC_ALL + '; ' + _ALL_DRM, 'ContentProtection': _ALL_DRM + '; MAN (DASH MPD)', 'Initialization Data': _ALL_DRM, 'Encryption Scheme': _ENC_ALL,
+                     'License Server Configuration': _ALL_DRM, 'License Request Metadata': _ALL_DRM, 'License Response Metadata': _ALL_DRM, 'Key Rotation Metadata': _ENC_ALL + '; ' + _ALL_DRM,
+                     'DRM System Identifiers': _ALL_DRM + ' (column system_id_uuid)', 'Encryption Signaling': _ENC_ALL})
+for r in rows:
+    if r['registry_ids'] or r['requirement_type'] not in ('FEAT', 'LIST'):
+        continue
+    key = next((k for k in ('7.3', '3.16', '6.', '8.', '11.', '5.', '3.') if r['section'].startswith(k) or r['section'] == k.rstrip('.')), None)
+    if not key:
+        continue
+    regs, man = M7[key]
+    ids = _find(regs, r['requirement_text'], man)
+    if ids:
+        r['registry_ids'] = ids
+        r['gap_note'] = (r['gap_note'] + ' | ' if r['gap_note'] else '') + 'registry_ids filled by review D105 M-7'
+for r in rows:
+    if r['req_id'] == '§11.1-05' and not r['proposal_id']:
+        r['gap_note'] = (r['gap_note'] + ' | ' if r['gap_note'] else '') + 'backlog: row for the FMT "Image sequence (numbered frames)" in Implementation_Backlog_D105.csv (review D105 M-7)'
 GCOLS = ['req_id', 'section', 'section_title', 'group', 'requirement_text', 'requirement_type', 'verdict', 'feature_db_ids', 'fully_covering_rows', 'partial_rows', 'fr_ids',
          'test_case_ids_existing', 'test_case_ids_proposed', 'rules_or_deliverables', 'registry_ids', 'proposal_id', 'proposal_key', 'code_state_on_branches', 'release_existing', 'release_d105', 'gap_note']
 wcsv(M + 'Directive_Gap_Analysis.csv', rows, GCOLS)

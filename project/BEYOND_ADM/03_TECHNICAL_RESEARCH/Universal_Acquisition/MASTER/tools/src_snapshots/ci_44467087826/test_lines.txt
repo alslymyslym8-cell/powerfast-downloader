@@ -1,0 +1,96 @@
+2026-11-19T05:44:01.1112187Z ##[group]Run ./gradlew checkModuleGraph --stacktrace
+2026-11-19T05:44:39.5197632Z BUILD SUCCESSFUL in 38s
+2026-11-19T05:44:39.8667901Z ##[group]Run ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
+2026-11-19T05:45:17.0211978Z > Task :core:testClasses UP-TO-DATE
+2026-11-19T05:45:17.1159787Z > Task :core:test FROM-CACHE
+2026-11-19T05:49:34.6153832Z BUILD SUCCESSFUL in 4m 54s
+2026-11-19T05:49:34.8523897Z ##[group]Run ./gradlew :model:build :downloads:assembleDebug :downloads:testDebugUnitTest --stacktrace
+2026-11-19T05:49:34.8527351Z [36;1m./gradlew :model:build :downloads:assembleDebug :downloads:testDebugUnitTest --stacktrace[0m
+2026-11-19T05:49:40.8726541Z > Task :model:testClasses UP-TO-DATE
+2026-11-19T05:49:40.8728616Z > Task :model:test NO-SOURCE
+2026-11-19T05:49:47.5879763Z > Task :downloads:testDebugUnitTest
+2026-11-19T05:49:47.7303884Z BUILD SUCCESSFUL in 12s
+2026-11-19T05:49:48.2778062Z ##[group]Run ./gradlew :torrent:testDebugUnitTest :torrent:assembleDebug :torrent:assembleDebugAndroidTest --stacktrace
+2026-11-19T05:49:48.2780514Z [36;1m./gradlew :torrent:testDebugUnitTest :torrent:assembleDebug :torrent:assembleDebugAndroidTest --stacktrace[0m
+2026-11-19T05:49:56.9594490Z > Task :torrent:testDebugUnitTest
+2026-11-19T05:49:56.9595660Z MagnetLinkTest > parses base32 v1 hash() PASSED
+2026-11-19T05:49:56.9596731Z MagnetLinkTest > parses v1 hex magnet with name trackers and web seeds() PASSED
+2026-11-19T05:49:56.9597891Z MagnetLinkTest > rebuilds a filtered link that parses back() PASSED
+2026-11-19T05:49:56.9598943Z MagnetLinkTest > rejects links without a usable hash() PASSED
+2026-11-19T05:49:56.9599906Z MagnetLinkTest > parses v2 and hybrid links() PASSED
+2026-11-19T05:49:56.9601183Z PriorityAndTreeTest > vector fills defaults and ignores bad indices() PASSED
+2026-11-19T05:49:56.9602434Z PriorityAndTreeTest > folder checkbox is tri-state and toggles all children() PASSED
+2026-11-19T05:49:56.9603500Z PriorityAndTreeTest > search and sort on a 10000 file list() PASSED
+2026-11-19T05:49:56.9604542Z PriorityAndTreeTest > priority mapping round trips and covers libtorrent range() PASSED
+2026-11-19T05:49:56.9605617Z ProxyAndSessionTest > direct session follows the switches() PASSED
+2026-11-19T05:49:56.9606766Z ProxyAndSessionTest > tracker rules drop webtorrent always and udp behind a proxy() PASSED
+2026-11-19T05:49:56.9608169Z ProxyAndSessionTest > rate takes the smaller cap and treats null as unlimited() PASSED
+2026-11-19T05:49:56.9609450Z ProxyAndSessionTest > proxy strings map to plans() PASSED
+2026-11-19T05:49:56.9610372Z ProxyAndSessionTest > network rule gate() PASSED
+2026-11-19T05:49:56.9611507Z ProxyAndSessionTest > behind a proxy nothing can leave directly() PASSED
+2026-11-19T05:49:56.9612641Z SeedingRulesTest > ratio uses the larger of downloaded and wanted() PASSED
+2026-11-19T05:49:56.9613641Z SeedingRulesTest > not complete is not seeding() PASSED
+2026-11-19T05:49:56.9614650Z SeedingRulesTest > per torrent scope overrides the global switch() PASSED
+2026-11-19T05:49:56.9615760Z SeedingRulesTest > first limit reached applies the action() PASSED
+2026-11-19T05:49:56.9617036Z SeedingRulesTest > metered network stops by default, not when the user forced seeding() PASSED
+2026-11-19T05:49:56.9618534Z SeedingRulesTest > seeding off stops even with an upload() PASSED
+2026-11-19T05:49:56.9619412Z SeedingRulesTest > no limits keep seeding and negative override means unlimited() PASSED
+2026-11-19T05:49:56.9620077Z StoreAndCodecTest > piece map downsamples() PASSED
+2026-11-19T05:49:56.9620545Z StoreAndCodecTest > settings codec round trips and survives garbage() PASSED
+2026-11-19T05:49:57.0593004Z StoreAndCodecTest > record and resume round trip atomically(File) PASSED
+2026-11-19T05:49:57.0594594Z StoreAndCodecTest > watched folder picks new torrents and deletes only after success() PASSED
+2026-11-19T05:49:57.0595864Z TorrentNamesTest > collisions are renamed case-insensitively() PASSED
+2026-11-19T05:49:57.0596930Z TorrentNamesTest > folder name falls back to id() PASSED
+2026-11-19T05:49:57.0598629Z TorrentNamesTest > long names are cut to 255 UTF-8 bytes keeping the extension() PASSED
+2026-11-19T05:49:57.0599859Z TorrentNamesTest > hostile paths stay inside the save folder(File) PASSED
+2026-11-19T05:50:05.2464796Z BUILD SUCCESSFUL in 16s
+2026-11-19T05:50:05.2903055Z ##[group]Run ./gradlew :streams-core:test :streams:assembleDebug --continue --stacktrace
+2026-11-19T05:50:14.9818072Z > Task :streams-core:testClasses UP-TO-DATE
+2026-11-19T05:50:16.9781361Z > Task :streams-core:test
+2026-11-19T05:50:16.9821699Z DashParserTest > sidxReferences() PASSED
+2026-11-19T05:50:16.9842029Z DashParserTest > templateFormatAndDurations() PASSED
+2026-11-19T05:50:16.9842911Z DashParserTest > templateNumberTimelineTimeAndBaseUrlChain() PASSED
+2026-11-19T05:50:16.9851829Z DashParserTest > doctypeRefused() PASSED
+2026-11-19T05:50:16.9854706Z DashParserTest > segmentListAndSegmentBase() PASSED
+2026-11-19T05:50:16.9857249Z DashParserTest > timelineRepeatUntilPeriodEnd() PASSED
+2026-11-19T05:50:16.9859079Z DashParserTest > multiPeriodDurationsAndDynamic() PASSED
+2026-11-19T05:50:16.9859665Z HlsParserTest > masterVariantsAndRenditions() PASSED
+2026-11-19T05:50:16.9860154Z HlsParserTest > changingMapIsRefusedNotMisjoined() PASSED
+2026-11-19T05:50:16.9860561Z HlsParserTest > attributeListQuotedCommas() PASSED
+2026-11-19T05:50:16.9861420Z HlsParserTest > mediaPlaylistMapRangesDiscontinuityGapEndlist() PASSED
+2026-11-19T05:50:16.9862063Z HlsParserTest > keysAndIv() PASSED
+2026-11-19T05:50:16.9862594Z HlsParserTest > variableSubstitution() PASSED
+2026-11-19T05:50:16.9863213Z HlsParserTest > liveWithoutEndlistAndEventType() PASSED
+2026-11-19T05:50:16.9863777Z HlsParserTest > notAPlaylistAndMalformed() PASSED
+2026-11-19T05:50:16.9864361Z ProtectionTest > initSegmentProtectionBoxes() PASSED
+2026-11-19T05:50:17.1814673Z ProtectionTest > clearKeyPolicySwitch() PASSED
+2026-11-19T05:50:17.1842989Z ProtectionTest > detectorSmoothHdsLowLatency() PASSED
+2026-11-19T05:50:17.1903088Z ProtectionTest > liveRefusedAndExpiredOrAuthDetected() PASSED
+2026-11-19T05:50:17.1921919Z ProtectionTest > hlsSampleAesRefusedWithoutFetchingKey() PASSED
+2026-11-19T05:50:17.1961912Z ProtectionTest > hlsClasses() PASSED
+2026-11-19T05:50:17.1981699Z ProtectionTest > dashClasses() PASSED
+2026-11-19T05:50:17.2022159Z ProtectionTest > smoothStreamingProbeIsDetectionOnly() PASSED
+2026-11-19T05:50:17.2759378Z ProtectionTest > mpdContentProtectionParsedAndProbeRefusesBeforeAnyMedia() PASSED
+2026-11-19T05:50:17.2761310Z SelectionAndJournalTest > fingerprintIgnoresSignedQueryButNotParts() PASSED
+2026-11-19T05:50:17.2762623Z SelectionAndJournalTest > manifestValidationFindings() PASSED
+2026-11-19T05:50:17.2763666Z SelectionAndJournalTest > qualityModes() PASSED
+2026-11-19T05:50:17.2764723Z SelectionAndJournalTest > outputContainerFollowsCodecs() PASSED
+2026-11-19T05:50:17.3768085Z SelectionAndJournalTest > journalRoundTripTornTailAndFingerprintChange() PASSED
+2026-11-19T05:50:17.3798432Z SelectionAndJournalTest > audioAndSubtitleSelection() PASSED
+2026-11-19T05:50:17.4762437Z StreamDownloaderTest > resumeAfterCrashWithTornJournalAndDamagedLoosePart() PASSED
+2026-11-19T05:50:17.6772608Z StreamDownloaderTest > clearKeyAes128DecryptsWithKeyFromPlaylistKeyUri() PASSED
+2026-11-19T05:50:17.7744958Z StreamDownloaderTest > drmInInitSegmentStopsTheJob() PASSED
+2026-11-19T05:50:18.0744741Z StreamDownloaderTest > hlsTsSegmentsJoinedInOrderAndKeptAsTsWithoutAMuxer() PASSED
+2026-11-19T05:50:18.2744908Z StreamDownloaderTest > hlsSubtitleSideFileJoined() PASSED
+2026-11-19T05:50:20.9746152Z StreamDownloaderTest > transientErrorsRetriedAndMissingPartFailsNotSkipped() PASSED
+2026-11-19T05:50:22.1747988Z StreamDownloaderTest > pauseThenResumeFetchesOnlyMissingParts() PASSED
+2026-11-19T05:50:22.3772347Z StreamDownloaderTest > dashSeparateVideoAudioAndSegmentBaseSidx() PASSED
+2026-11-19T05:50:22.4749256Z BUILD SUCCESSFUL in 16s
+2026-11-19T05:50:22.8354688Z ##[group]Run ./gradlew :browser:assembleDebug :browser:testDebugUnitTest --stacktrace
+2026-11-19T05:50:22.8355530Z [36;1m./gradlew :browser:assembleDebug :browser:testDebugUnitTest --stacktrace[0m
+2026-11-19T05:50:39.1842068Z > Task :browser:testDebugUnitTest
+2026-11-19T05:50:39.1961911Z BUILD SUCCESSFUL in 16s
+2026-11-19T05:50:39.6166504Z ##[group]Run ./gradlew :spikes:assembleDebug -PspikesVersionCode=2 --stacktrace
+2026-11-19T05:50:44.5750860Z BUILD SUCCESSFUL in 4s
+2026-11-19T05:50:44.8120565Z ##[group]Run ./gradlew -q :core:dependencies --configuration runtimeClasspath > dist/dependencies-core.txt
+2026-11-19T05:51:30.5508907Z BUILD SUCCESSFUL in 15s

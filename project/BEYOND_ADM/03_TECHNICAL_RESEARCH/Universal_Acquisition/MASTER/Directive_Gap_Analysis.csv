@@ -249,7 +249,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §3.7-15,3.7,Subtitles and Captions,Support,Multiple subtitle tracks.,FEAT,PARTIAL,B-0350,B-0350,,FR-148,TC-00831,,,,S-0135,P_SUBTITLE_TRACKS,r1b-streams audioAndSubtitleSelection; hlsSubtitleSideFileJoined,R4,R2a,MAS P-3 proposes R2 listing
 §3.7-16,3.7,Subtitles and Captions,Support,Language identification.,FEAT,PARTIAL,B-0200; B-0350,B-0350; B-0200,,FR-114; FR-148,TC-00796; TC-00831,,,,S-0135,P_SUBTITLE_TRACKS,r1b-streams audioAndSubtitleSelection; hlsSubtitleSideFileJoined,R2; R4,R2a,
 §3.7-17,3.7,Subtitles and Captions,Support,Forced subtitles.,FEAT,NEW,,,,,,,,,S-0135,P_SUBTITLE_TRACKS,r1b-streams audioAndSubtitleSelection; hlsSubtitleSideFileJoined,,R2a,
-§3.7-18,3.7,Subtitles and Captions,Support,Closed captions.,FEAT,NEW,,,,,,,,,S-0136,P_CEA608,,,R3,
+§3.7-18,3.7,Subtitles and Captions,Support,Closed captions.,FEAT,NEW,,,,,,,,FMT-0132,S-0136,P_CEA608,,,R3,registry_ids filled by review D105 M-7
 §3.7-19,3.7,Subtitles and Captions,Support,Subtitle synchronization.,FEAT,NEW,,,,,,,,,S-0137,P_SUB_SYNC,,,R4,
 §3.7-20,3.7,Subtitles and Captions,Support,Subtitle extraction from supported unprotected media.,FEAT,COVERED,B-0349,B-0349,,FR-148,TC-00831,,,,,,,R4,R4,
 §3.7-21,3.7,Subtitles and Captions,Support,Subtitle conversion where appropriate.,FEAT,COVERED,B-0353,B-0353,,FR-148,TC-00831,,,,,,,R4,R4,
@@ -429,17 +429,17 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §3.15-22,3.15,"3D, CAD, and Design Files",,MAX,LIST,PARTIAL,A-0025; A-0052; A-0069; A-0368; A-0513; B-0328; ODM-1162; R-0083; R-0094,A-0025; A-0052; A-0069; A-0368; A-0513; R-0083,B-0328; ODM-1162; R-0094,FR-008; FR-009; FR-010; FR-057; FR-073; FR-111; FR-305; FR-306; FR-365,TC-00028; TC-00117; TC-00132; TC-00134; TC-00135; TC-00150; TC-00151; TC-00153; TC-00358; TC-00500; TC-00602; TC-00603 …,,,FMT-0350,S-0110,P_RULEPACK_SPEC,,Held; R1a; R2; R3; R4,R3,item named in feature rows
 §3.15-23,3.15,"3D, CAD, and Design Files",,MA,LIST,PARTIAL,R-0083; R-0094,R-0083,R-0094,FR-305; FR-306,TC-00500,,,FMT-0351,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
 §3.15-24,3.15,"3D, CAD, and Design Files",,MB,LIST,PARTIAL,A-0126; R-0083; R-0094,A-0126; R-0083,R-0094,FR-021; FR-305; FR-306,TC-00028; TC-00500; TC-01115,,,FMT-0352,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,item named in feature rows
-§3.16-01,3.16,Scientific and Research Formats,,HDF5,FEAT,PARTIAL,R-0091,,R-0091,FR-306,,,,,,,,R3,R3,
+§3.16-01,3.16,Scientific and Research Formats,,HDF5,FEAT,PARTIAL,R-0091,,R-0091,FR-306,,,,FMT-0354,,,,R3,R3,registry_ids filled by review D105 M-7
 §3.16-02,3.16,Scientific and Research Formats,,H5,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0354,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
-§3.16-03,3.16,Scientific and Research Formats,,NetCDF,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,,,,,R3,R3,
+§3.16-03,3.16,Scientific and Research Formats,,NetCDF,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,FMT-0356,,,,R3,R3,registry_ids filled by review D105 M-7
 §3.16-04,3.16,Scientific and Research Formats,,NC,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0356,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
-§3.16-05,3.16,Scientific and Research Formats,,FITS,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,,,,,R3,R3,
+§3.16-05,3.16,Scientific and Research Formats,,FITS,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,FMT-0357,,,,R3,R3,registry_ids filled by review D105 M-7
 §3.16-06,3.16,Scientific and Research Formats,,FTS,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0357,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
-§3.16-07,3.16,Scientific and Research Formats,,DICOM,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,,S-0140,P_MEDICAL,,R3,R3,
+§3.16-07,3.16,Scientific and Research Formats,,DICOM,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,FMT-0358; FMT-0422,S-0140,P_MEDICAL,,R3,R3,registry_ids filled by review D105 M-7
 §3.16-08,3.16,Scientific and Research Formats,,DCM,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0358,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
-§3.16-09,3.16,Scientific and Research Formats,,NIfTI,FEAT,NEW,,,,,,,,,S-0140,P_MEDICAL,,,R3,
+§3.16-09,3.16,Scientific and Research Formats,,NIfTI,FEAT,NEW,,,,,,,,FMT-0359,S-0140,P_MEDICAL,,,R3,registry_ids filled by review D105 M-7
 §3.16-10,3.16,Scientific and Research Formats,,NII,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0359,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
-§3.16-11,3.16,Scientific and Research Formats,,NRRD,FEAT,NEW,,,,,,,,,S-0140,P_MEDICAL,,,R3,
+§3.16-11,3.16,Scientific and Research Formats,,NRRD,FEAT,NEW,,,,,,,,FMT-0360,S-0140,P_MEDICAL,,,R3,registry_ids filled by review D105 M-7
 §3.16-12,3.16,Scientific and Research Formats,,NPY,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0093; R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0363,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,item named in feature rows
 §3.16-13,3.16,Scientific and Research Formats,,NPZ,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0364,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,generic identification rows only (R-0083 etc.); D-105 registry row is the per-item record
 §3.16-14,3.16,Scientific and Research Formats,,PARQUET,LIST,PARTIAL,R-0083; R-0091; R-0092; R-0093,R-0083,R-0092; R-0091; R-0092; R-0093,FR-305; FR-306,TC-00500,,,FMT-0365,S-0110,P_RULEPACK_SPEC,,R2; R3,R3,item named in feature rows
@@ -470,7 +470,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §3.18-06,3.18,Other Specialized Files,Investigate,Firmware packages.,FEAT,PARTIAL,R-0100,,R-0100,FR-306,,,,,S-0110,P_RULEPACK_SPEC,,R3,R3,
 §3.18-07,3.18,Other Specialized Files,Investigate,e-learning packages.,FEAT,PARTIAL,R-0084,,R-0084,FR-306,,,,,S-0138,P_ELEARNING,,R3,R3,
 §3.18-08,3.18,Other Specialized Files,Investigate,SCORM packages.,FEAT,NEW,,,,,,,,,S-0138,P_ELEARNING,,,R3,
-§3.18-09,3.18,Other Specialized Files,Investigate,IMS Common Cartridge.,FEAT,NEW,,,,,,,,,S-0138,P_ELEARNING,,,R3,
+§3.18-09,3.18,Other Specialized Files,Investigate,IMS Common Cartridge.,FEAT,NEW,,,,,,,,FMT-0408,S-0138,P_ELEARNING,,,R3,registry_ids filled by review D105 M-7
 §3.18-10,3.18,Other Specialized Files,Investigate,Geo-spatial data.,FEAT,PARTIAL,R-0100,,R-0100,FR-306,,,,,S-0139,P_GIS,,R3,R3,
 §3.18-11,3.18,Other Specialized Files,Investigate,GIS formats.,FEAT,PARTIAL,R-0100,,R-0100,FR-306,,,,,S-0139,P_GIS,,R3,R3,
 §3.18-12,3.18,Other Specialized Files,Investigate,CAD interchange formats.,FEAT,PARTIAL,R-0094; R-0100,,R-0094; R-0100,FR-306,,,,,,,,R3,R3,
@@ -480,7 +480,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §4-R1,4,UNIVERSAL FILE TRANSFER PROTOCOL ENGINE,,"Investigate, detect, and implement the following protocols where technically practical.",RES,COVERED,,,,,,,MASTER_PROTOCOL_REGISTRY.csv,,,,,,R2a,
 §4.1-01,4.1,Web Protocols,,HTTP/1.1.,FEAT,COVERED,A-0149; A-0150,A-0149; A-0150,,FR-023; FR-025,TC-00042; TC-00653; TC-00657,,,PRT-001,,,,R1a; R2,,
 §4.1-02,4.1,Web Protocols,,HTTP/2.,FEAT,COVERED,A-0152,A-0152,,FR-029,TC-00050; TC-01067,,,PRT-003,,,,R3,,
-§4.1-03,4.1,Web Protocols,,HTTP/3.,FEAT,COVERED,A-0153,A-0153,,FR-029,TC-00050; TC-01067,,,PRT-004,,,,R3,,registry status Requires External Dependency
+§4.1-03,4.1,Web Protocols,,HTTP/3.,FEAT,COVERED,A-0153,A-0153,,FR-029,TC-00050; TC-01067,,,PRT-004,,,,R3,,
 §4.1-04,4.1,Web Protocols,,HTTPS.,FEAT,COVERED,A-0149; A-0150,A-0149; A-0150,,FR-023; FR-025,TC-00042; TC-00653; TC-00657,,,PRT-001,,,,R1a; R2,,
 §4.1-05,4.1,Web Protocols,,QUIC.,FEAT,COVERED,A-0153,A-0153,,FR-029,TC-00050; TC-01067,,,PRT-095,,,,R3,,
 §4.1-06,4.1,Web Protocols,,WebDAV.,FEAT,COVERED,A-0170,A-0170; A-0170,,FR-029,TC-00050; TC-01067,,,PRT-018,,,,R3,R3,
@@ -559,7 +559,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §5.3-09,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify subtitles.,FEAT,PARTIAL,B-0349,B-0349,,FR-148,TC-00831,,,,S-0124,P_MANIFEST_ANALYSIS,r1b-streams HlsParserTest / DashParserTest; :discovery ManifestInspectionTest,R4,R1b,
 §5.3-10,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify segment URLs.,FEAT,COVERED,A-0156; A-0157,A-0156; A-0157,,FR-384,TC-00042; TC-00654; TC-00655,,,,,,,R1b,R1b,
 §5.3-11,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify initialization segments.,FEAT,PARTIAL,B-0359,,B-0359,FR-158,,,,,S-0124,P_MANIFEST_ANALYSIS,r1b-streams HlsParserTest / DashParserTest; :discovery ManifestInspectionTest,R3,R1b,
-§5.3-12,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify encryption metadata.,FEAT,PARTIAL,B-0357; B-0425,B-0357,B-0425,FR-149; FR-158,TC-00832,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R2; R3,R1b,
+§5.3-12,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify encryption metadata.,FEAT,PARTIAL,B-0357; B-0425,B-0357,B-0425,FR-149; FR-158,TC-00832,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R2; R3,R1b,
 §5.3-13,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify live and VOD status.,FEAT,PARTIAL,B-0389,B-0389,,FR-150,TC-00833,,,,S-0124,P_MANIFEST_ANALYSIS,r1b-streams HlsParserTest / DashParserTest; :discovery ManifestInspectionTest,R2,R1b,
 §5.3-14,5.3,Streaming Manifest Analysis,For every supported manifest type,Identify time-shift and DVR information.,FEAT,COVERED,B-0391; B-0393,B-0391,B-0393,FR-150; FR-158,TC-00833,,,,,,,R2; R3,R3,
 §5.3-15,5.3,Streaming Manifest Analysis,For every supported manifest type,Detect expired or invalid resources.,FEAT,COVERED,A-0135; A-0145,A-0135; A-0145,,FR-018; FR-021,TC-00028; TC-00036; TC-00650; TC-01115,,,,,,,R2; R3,R1b,
@@ -587,26 +587,26 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §5.5-R1,5.5,Segment Management,"Support, where authorized and technically applicable",Never assume that all streams can be merged into MP4. Select a suitable output container based on codec and container compatibility.,RULE,PARTIAL,B-0304; B-0368,B-0304; B-0368,,FR-145; FR-149,TC-00828; TC-00832,,B-0304; B-0368,,S-0127,P_OUTPUT_CONTAINER,r1b-streams outputContainerFollowsCodecs,R2; R4,R1b,D-105 (b): container chosen by codec
 §6-R1,6,UNIVERSAL BROWSER MEDIA DISCOVERY ENGINE,,Build a powerful media discovery system inside the built-in browser.,FEAT,COVERED,B-0197; B-0198,B-0197; B-0198,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,,,,R1b,R1b,
 §6-R2,6,UNIVERSAL BROWSER MEDIA DISCOVERY ENGINE,,The browser must not depend exclusively on visible video links or HTML source inspection.,FEAT,PARTIAL,B-0197; B-0384,B-0197; B-0384,,FR-107; FR-149,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-00832; TC-01084,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b; R2,R1b,
-§6.1-01,6.1,Browser Media Detection,Investigate and detect,HTML5 video elements.,FEAT,COVERED,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,,,,R1b,R1b,
-§6.1-02,6.1,Browser Media Detection,Investigate and detect,HTML5 audio elements.,FEAT,COVERED,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,,,,R1b,R1b,
-§6.1-03,6.1,Browser Media Detection,Investigate and detect,Embedded video players.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0120,P_PLAYER_CONFIG,,R1b,R2b,
-§6.1-04,6.1,Browser Media Detection,Investigate and detect,Nested iframe players.,FEAT,COVERED,TDM-0201,TDM-0201,,FR-099,TC-00175; TC-00758; TC-01125; TC-01127; TC-01128; TC-01129; TC-01131; TC-01132; TC-01134,,,,,,,R2,R1b,TDM-0201 R2 iframe scan
-§6.1-05,6.1,Browser Media Detection,Investigate and detect,Multi-level iframe structures.,FEAT,COVERED,TDM-0201,TDM-0201,,FR-099,TC-00175; TC-00758; TC-01125; TC-01127; TC-01128; TC-01129; TC-01131; TC-01132; TC-01134,,,,,,,R2,R2b,
-§6.1-06,6.1,Browser Media Detection,Investigate and detect,JavaScript-generated media sources.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,
-§6.1-07,6.1,Browser Media Detection,Investigate and detect,Dynamic player configurations.,FEAT,NEW,,,,,,,,,S-0120,P_PLAYER_CONFIG,,,R2b,
-§6.1-08,6.1,Browser Media Detection,Investigate and detect,Blob URLs.,FEAT,COVERED,A-0207; B-0196; B-0384,A-0207; B-0196; B-0384,,FR-113; FR-149; FR-350,TC-00050; TC-00795; TC-00832; TC-01067,,,,,,,R2,R2a,
-§6.1-09,6.1,Browser Media Detection,Investigate and detect,MediaSource Extensions.,FEAT,COVERED,B-0384,B-0384,,FR-149,TC-00832,,,,,,,R2,R2a,
-§6.1-10,6.1,Browser Media Detection,Investigate and detect,Media Source Buffers.,FEAT,PARTIAL,B-0384,B-0384,,FR-149,TC-00832,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R2,R2a,
-§6.1-11,6.1,Browser Media Detection,Investigate and detect,Encrypted Media Extensions.,FEAT,PARTIAL,B-0425; B-0427,B-0427,B-0425,FR-157; FR-158,TC-00260; TC-00840,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R2; R3,R1b,
-§6.1-12,6.1,Browser Media Detection,Investigate and detect,Fetch API media requests.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,
-§6.1-13,6.1,Browser Media Detection,Investigate and detect,XMLHttpRequest media requests.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,
-§6.1-14,6.1,Browser Media Detection,Investigate and detect,Network response metadata.,FEAT,COVERED,B-0197; R-0015,B-0197; R-0015,,FR-020; FR-107,TC-00196; TC-00197; TC-00199; TC-00652; TC-00779; TC-00780; TC-01084; TC-01118; TC-01119; TC-01122,,,,,,,R1b; R2,R1b,
-§6.1-15,6.1,Browser Media Detection,Investigate and detect,Service Worker mediated resources.,FEAT,NEW,,,,,,,,,S-0121,P_SERVICE_WORKER,,,R2b,
-§6.1-16,6.1,Browser Media Detection,Investigate and detect,Lazy-loaded media.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R2b,
-§6.1-17,6.1,Browser Media Detection,Investigate and detect,Dynamic manifest loading.,FEAT,COVERED,A-0156; B-0197,B-0197; A-0156,,FR-107; FR-384,TC-00042; TC-00196; TC-00197; TC-00199; TC-00654; TC-00655; TC-00779; TC-00780; TC-01084,,,,,,,R1b,R1b,
-§6.1-18,6.1,Browser Media Detection,Investigate and detect,Byte-range media requests.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0118,P_CORRELATION,r1b-browser CorrelationTest,R1b,R1b,
-§6.1-19,6.1,Browser Media Detection,Investigate and detect,CDN resources.,FEAT,PARTIAL,A-0063,A-0063,,FR-021,TC-00028; TC-01115,,,,S-0122,P_CDN_IDENT,:discovery UrlResolverTest.cdnRecognition,R3,R2b,
-§6.1-20,6.1,Browser Media Detection,Investigate and detect,Temporary and signed media URLs.,FEAT,COVERED,R-0053; R-0055,R-0053; R-0055,,FR-100,TC-00175,,,,,,,R3,R2a,
+§6.1-01,6.1,Browser Media Detection,Investigate and detect,HTML5 video elements.,FEAT,COVERED,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-001; BRR-003,,,,R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-02,6.1,Browser Media Detection,Investigate and detect,HTML5 audio elements.,FEAT,COVERED,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-002; BRR-003,,,,R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-03,6.1,Browser Media Detection,Investigate and detect,Embedded video players.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-004,S-0120,P_PLAYER_CONFIG,,R1b,R2b,registry_ids filled by review D105 M-7
+§6.1-04,6.1,Browser Media Detection,Investigate and detect,Nested iframe players.,FEAT,COVERED,TDM-0201,TDM-0201,,FR-099,TC-00175; TC-00758; TC-01125; TC-01127; TC-01128; TC-01129; TC-01131; TC-01132; TC-01134,,,BRR-005,,,,R2,R1b,TDM-0201 R2 iframe scan | registry_ids filled by review D105 M-7
+§6.1-05,6.1,Browser Media Detection,Investigate and detect,Multi-level iframe structures.,FEAT,COVERED,TDM-0201,TDM-0201,,FR-099,TC-00175; TC-00758; TC-01125; TC-01127; TC-01128; TC-01129; TC-01131; TC-01132; TC-01134,,,BRR-006,,,,R2,R2b,registry_ids filled by review D105 M-7
+§6.1-06,6.1,Browser Media Detection,Investigate and detect,JavaScript-generated media sources.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-007,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-07,6.1,Browser Media Detection,Investigate and detect,Dynamic player configurations.,FEAT,NEW,,,,,,,,BRR-004; BRR-017,S-0120,P_PLAYER_CONFIG,,,R2b,registry_ids filled by review D105 M-7
+§6.1-08,6.1,Browser Media Detection,Investigate and detect,Blob URLs.,FEAT,COVERED,A-0207; B-0196; B-0384,A-0207; B-0196; B-0384,,FR-113; FR-149; FR-350,TC-00050; TC-00795; TC-00832; TC-01067,,,BRR-008,,,,R2,R2a,registry_ids filled by review D105 M-7
+§6.1-09,6.1,Browser Media Detection,Investigate and detect,MediaSource Extensions.,FEAT,COVERED,B-0384,B-0384,,FR-149,TC-00832,,,BRR-009,,,,R2,R2a,registry_ids filled by review D105 M-7
+§6.1-10,6.1,Browser Media Detection,Investigate and detect,Media Source Buffers.,FEAT,PARTIAL,B-0384,B-0384,,FR-149,TC-00832,,,BRR-010,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R2,R2a,registry_ids filled by review D105 M-7
+§6.1-11,6.1,Browser Media Detection,Investigate and detect,Encrypted Media Extensions.,FEAT,PARTIAL,B-0425; B-0427,B-0427,B-0425,FR-157; FR-158,TC-00260; TC-00840,,,BRR-011,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R2; R3,R1b,registry_ids filled by review D105 M-7
+§6.1-12,6.1,Browser Media Detection,Investigate and detect,Fetch API media requests.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-012,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-13,6.1,Browser Media Detection,Investigate and detect,XMLHttpRequest media requests.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-013,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-14,6.1,Browser Media Detection,Investigate and detect,Network response metadata.,FEAT,COVERED,B-0197; R-0015,B-0197; R-0015,,FR-020; FR-107,TC-00196; TC-00197; TC-00199; TC-00652; TC-00779; TC-00780; TC-01084; TC-01118; TC-01119; TC-01122,,,BRR-014,,,,R1b; R2,R1b,registry_ids filled by review D105 M-7
+§6.1-15,6.1,Browser Media Detection,Investigate and detect,Service Worker mediated resources.,FEAT,NEW,,,,,,,,BRR-015,S-0121,P_SERVICE_WORKER,,,R2b,registry_ids filled by review D105 M-7
+§6.1-16,6.1,Browser Media Detection,Investigate and detect,Lazy-loaded media.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-016,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R2b,registry_ids filled by review D105 M-7
+§6.1-17,6.1,Browser Media Detection,Investigate and detect,Dynamic manifest loading.,FEAT,COVERED,A-0156; B-0197,B-0197; A-0156,,FR-107; FR-384,TC-00042; TC-00196; TC-00197; TC-00199; TC-00654; TC-00655; TC-00779; TC-00780; TC-01084,,,BRR-017,,,,R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-18,6.1,Browser Media Detection,Investigate and detect,Byte-range media requests.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,BRR-018,S-0118,P_CORRELATION,r1b-browser CorrelationTest,R1b,R1b,registry_ids filled by review D105 M-7
+§6.1-19,6.1,Browser Media Detection,Investigate and detect,CDN resources.,FEAT,PARTIAL,A-0063,A-0063,,FR-021,TC-00028; TC-01115,,,BRR-019,S-0122,P_CDN_IDENT,:discovery UrlResolverTest.cdnRecognition,R3,R2b,registry_ids filled by review D105 M-7
+§6.1-20,6.1,Browser Media Detection,Investigate and detect,Temporary and signed media URLs.,FEAT,COVERED,R-0053; R-0055,R-0053; R-0055,,FR-100,TC-00175,,,BRR-020,,,,R3,R2a,registry_ids filled by review D105 M-7
 §6.1-R1,6.1,Browser Media Detection,Investigate and detect,Use supported browser instrumentation and observable resource metadata.,RULE,COVERED,,,,,,,ADR-008; Browser_Content_Detection_Architecture §2,,,,,,R1b,
 §6.1-R2,6.1,Browser Media Detection,Investigate and detect,"Respect origin isolation, browser security restrictions, and website access controls.",RULE,COVERED,,,,,,,ADR-008; BCD §6,,,,,,R1b,
 §6.2-01,6.2,Dynamic Media Discovery,Investigate,Media loaded only after clicking Play.,FEAT,PARTIAL,B-0197,B-0197,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0119,P_JS_HOOKS,r1b-browser CorrelationTest.sourceBufferCodecsAndFilters (logic only),R1b,R1b,
@@ -649,7 +649,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §6.5-04,6.5,Media Discovery Interface,The panel must include,Detection method.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
 §6.5-05,6.5,Media Discovery Interface,The panel must include,Protocol.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
 §6.5-06,6.5,Media Discovery Interface,The panel must include,Container.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
-§6.5-07,6.5,Media Discovery Interface,The panel must include,Codec.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
+§6.5-07,6.5,Media Discovery Interface,The panel must include,Codec.,FEAT,NEW,,,,,,,,BRR-024,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,registry_ids filled by review D105 M-7
 §6.5-08,6.5,Media Discovery Interface,The panel must include,Resolution.,FEAT,PARTIAL,B-0200,B-0200,,FR-114,TC-00796,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",R2,R1b,
 §6.5-09,6.5,Media Discovery Interface,The panel must include,Bitrate.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
 §6.5-10,6.5,Media Discovery Interface,The panel must include,Frame rate.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
@@ -659,7 +659,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §6.5-14,6.5,Media Discovery Interface,The panel must include,Duration where available.,FEAT,PARTIAL,B-0200,B-0200,,FR-114,TC-00796,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",R2,R1b,
 §6.5-15,6.5,Media Discovery Interface,The panel must include,Live/VOD classification.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
 §6.5-16,6.5,Media Discovery Interface,The panel must include,Encryption status.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",R3,R1b,
-§6.5-17,6.5,Media Discovery Interface,The panel must include,DRM status.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R3,R1b,
+§6.5-17,6.5,Media Discovery Interface,The panel must include,DRM status.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R3,R1b,
 §6.5-18,6.5,Media Discovery Interface,The panel must include,Authentication requirements.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
 §6.5-19,6.5,Media Discovery Interface,The panel must include,Download compatibility.,FEAT,NEW,,,,,,,,,S-0113,P_CAP_SEPARATION,:discovery capabilityAssessmentKeepsCapabilitiesSeparate,,R1b,
 §6.5-20,6.5,Media Discovery Interface,The panel must include,Unsupported features.,FEAT,NEW,,,,,,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",,R1b,
@@ -667,7 +667,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §6.5-R3,6.5,Media Discovery Interface,The panel must include,Group related resources together instead of displaying hundreds of unrelated network requests.,FEAT,PARTIAL,B-0198,B-0198,,FR-107,TC-00196; TC-00197; TC-00199; TC-00779; TC-00780; TC-01084,,,,S-0118,P_CORRELATION,r1b-browser CorrelationTest,R1b,R1b,
 §6.5-R4,6.5,Media Discovery Interface,The panel must include,"Provide filters for video, audio, subtitles, images, manifests, and other resources.",FEAT,PARTIAL,B-0200,B-0200,,FR-114,TC-00796,,,,S-0160,P_DISCOVERY_PANEL,"r1b-browser Compose media panel (commit 66ff4f9) — UI, no test read",R2,R1b,
 §7-R1,7,"DRM DETECTION, RESEARCH AND TESTING LABORATORY",,Create a dedicated and isolated DRM Research & Testing Module.,FEAT,NEW,,,,,,,,,S-0133,P_DRM_LAB,,,R4,D-105 (d)
-§7-R2,7,"DRM DETECTION, RESEARCH AND TESTING LABORATORY",,Do not restrict DRM handling to a single generic rejection message.,FEAT,PARTIAL,B-0425; B-0426; B-0427,B-0427,B-0425; B-0426,FR-157; FR-158,TC-00260; TC-00840,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R2; R3,R1b,
+§7-R2,7,"DRM DETECTION, RESEARCH AND TESTING LABORATORY",,Do not restrict DRM handling to a single generic rejection message.,FEAT,PARTIAL,B-0425; B-0426; B-0427,B-0427,B-0425; B-0426,FR-157; FR-158,TC-00260; TC-00840,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R2; R3,R1b,
 §7.1-01,7.1,DRM Systems,Investigate,Google Widevine.,FEAT,PARTIAL,B-0425; B-0426; B-0427,B-0427,B-0425; B-0425; B-0426,FR-157; FR-158,TC-00260; TC-00840,,,DRM-001,S-0130,P_DRM_SYSTEM_IDS,:discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues,R2; R3,R1b,detection only; registry status Protected / Not Downloadable
 §7.1-02,7.1,DRM Systems,Investigate,Microsoft PlayReady.,FEAT,PARTIAL,B-0425; B-0426; B-0427,B-0427,B-0425; B-0425; B-0426,FR-157; FR-158,TC-00260; TC-00840,,,DRM-002,S-0130,P_DRM_SYSTEM_IDS,:discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues,R2; R3,R1b,registry status Protected / Not Downloadable
 §7.1-03,7.1,DRM Systems,Investigate,Apple FairPlay Streaming.,FEAT,PARTIAL,B-0425; B-0426; B-0427,B-0427,B-0425; B-0425; B-0426,FR-157; FR-158,TC-00260; TC-00840,,,DRM-003,S-0130,P_DRM_SYSTEM_IDS,:discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues,R2; R3,R1b,registry status Protected / Not Downloadable
@@ -685,17 +685,17 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §7.2-08,7.2,Encryption Schemes,Investigate,CENS.,FEAT,PARTIAL,B-0425,,B-0425; B-0425,FR-158,,,,ENC-009,S-0131,P_ENC_SCHEMES,:discovery encryption_schemes.csv; ProtectionTest,R3,R1b,
 §7.2-09,7.2,Encryption Schemes,Investigate,CBC1.,FEAT,PARTIAL,B-0425,,B-0425; B-0425,FR-158,,,,ENC-010,S-0131,P_ENC_SCHEMES,:discovery encryption_schemes.csv; ProtectionTest,R3,R1b,
 §7.2-10,7.2,Encryption Schemes,Investigate,CBCS.,FEAT,PARTIAL,B-0425,,B-0425; B-0425,FR-158,,,,ENC-011,S-0131,P_ENC_SCHEMES,:discovery encryption_schemes.csv; ProtectionTest,R3,R1b,
-§7.3-01,7.3,DRM Metadata Analysis,Detect and inspect,PSSH.,FEAT,NEW,,,,,,,,,S-0132,P_DRM_METADATA,,,R3,
-§7.3-02,7.3,DRM Metadata Analysis,Detect and inspect,KID.,FEAT,NEW,,,,,,,,,S-0132,P_DRM_METADATA,,,R3,
-§7.3-03,7.3,DRM Metadata Analysis,Detect and inspect,ContentProtection.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R3,R1b,
-§7.3-04,7.3,DRM Metadata Analysis,Detect and inspect,Initialization Data.,FEAT,NEW,,,,,,,,,S-0132,P_DRM_METADATA,,,R3,
-§7.3-05,7.3,DRM Metadata Analysis,Detect and inspect,Encryption Scheme.,FEAT,NEW,,,,,,,,,S-0131,P_ENC_SCHEMES,:discovery encryption_schemes.csv; ProtectionTest,,R1b,
-§7.3-06,7.3,DRM Metadata Analysis,Detect and inspect,License Server Configuration.,FEAT,NEW,,,,,,,,,S-0132,P_DRM_METADATA,,,R3,record only: never contacted by the downloader
-§7.3-07,7.3,DRM Metadata Analysis,Detect and inspect,License Request Metadata.,FEAT,NEW,,,,,,,,,S-0133,P_DRM_LAB,,,R4,lab only
-§7.3-08,7.3,DRM Metadata Analysis,Detect and inspect,License Response Metadata.,FEAT,NEW,,,,,,,,,S-0133,P_DRM_LAB,,,R4,lab only
-§7.3-09,7.3,DRM Metadata Analysis,Detect and inspect,Key Rotation Metadata.,FEAT,NEW,,,,,,,,,S-0132,P_DRM_METADATA,,,R3,
-§7.3-10,7.3,DRM Metadata Analysis,Detect and inspect,DRM System Identifiers.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0130,P_DRM_SYSTEM_IDS,:discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues,R3,R1b,
-§7.3-11,7.3,DRM Metadata Analysis,Detect and inspect,Encryption Signaling.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R3,R1b,
+§7.3-01,7.3,DRM Metadata Analysis,Detect and inspect,PSSH.,FEAT,NEW,,,,,,,,DRM-001…DRM-033 (column metadata_signals),S-0132,P_DRM_METADATA,,,R3,registry_ids filled by review D105 M-7
+§7.3-02,7.3,DRM Metadata Analysis,Detect and inspect,KID.,FEAT,NEW,,,,,,,,ENC-001…ENC-025; DRM-001…DRM-033 (column metadata_signals),S-0132,P_DRM_METADATA,,,R3,registry_ids filled by review D105 M-7
+§7.3-03,7.3,DRM Metadata Analysis,Detect and inspect,ContentProtection.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,DRM-001…DRM-033 (column metadata_signals); MAN (DASH MPD),S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R3,R1b,registry_ids filled by review D105 M-7
+§7.3-04,7.3,DRM Metadata Analysis,Detect and inspect,Initialization Data.,FEAT,NEW,,,,,,,,DRM-001…DRM-033 (column metadata_signals),S-0132,P_DRM_METADATA,,,R3,registry_ids filled by review D105 M-7
+§7.3-05,7.3,DRM Metadata Analysis,Detect and inspect,Encryption Scheme.,FEAT,NEW,,,,,,,,ENC-001…ENC-025,S-0131,P_ENC_SCHEMES,:discovery encryption_schemes.csv; ProtectionTest,,R1b,registry_ids filled by review D105 M-7
+§7.3-06,7.3,DRM Metadata Analysis,Detect and inspect,License Server Configuration.,FEAT,NEW,,,,,,,,DRM-001…DRM-033 (column metadata_signals),S-0132,P_DRM_METADATA,,,R3,record only: never contacted by the downloader | registry_ids filled by review D105 M-7
+§7.3-07,7.3,DRM Metadata Analysis,Detect and inspect,License Request Metadata.,FEAT,NEW,,,,,,,,DRM-001…DRM-033 (column metadata_signals),S-0133,P_DRM_LAB,,,R4,lab only | registry_ids filled by review D105 M-7
+§7.3-08,7.3,DRM Metadata Analysis,Detect and inspect,License Response Metadata.,FEAT,NEW,,,,,,,,DRM-001…DRM-033 (column metadata_signals),S-0133,P_DRM_LAB,,,R4,lab only | registry_ids filled by review D105 M-7
+§7.3-09,7.3,DRM Metadata Analysis,Detect and inspect,Key Rotation Metadata.,FEAT,NEW,,,,,,,,ENC-001…ENC-025; DRM-001…DRM-033 (column metadata_signals),S-0132,P_DRM_METADATA,,,R3,registry_ids filled by review D105 M-7
+§7.3-10,7.3,DRM Metadata Analysis,Detect and inspect,DRM System Identifiers.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,DRM-001…DRM-033 (column metadata_signals) (column system_id_uuid),S-0130,P_DRM_SYSTEM_IDS,:discovery RegistryConsistencyTest.drmSystemIdsAreTheVerifiedDashIfValues,R3,R1b,registry_ids filled by review D105 M-7
+§7.3-11,7.3,DRM Metadata Analysis,Detect and inspect,Encryption Signaling.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,ENC-001…ENC-025,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R3,R1b,registry_ids filled by review D105 M-7
 §7.3-R1,7.3,DRM Metadata Analysis,Detect and inspect,Do not extract protected content keys or circumvent commercial DRM.,RULE,COVERED,B-0428; B-0429,,B-0428; B-0429,,,,NFR-LEG-01; B-0428 EXCLUDED; B-0429 EXCLUDED,,,,,Not scheduled,R1a,
 §7.4-01,7.4,Authorized DRM Testing Laboratory,Implement,Self-generated encrypted media.,FEAT,NEW,,,,,,,,,S-0133,P_DRM_LAB,,,R4,
 §7.4-02,7.4,Authorized DRM Testing Laboratory,Implement,Clear Key testing.,FEAT,NEW,,,,,,,,,S-0133,P_DRM_LAB,,,R4,
@@ -711,22 +711,22 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §7.4-12,7.4,Authorized DRM Testing Laboratory,Implement,Encryption metadata validation.,FEAT,NEW,,,,,,,,,S-0133,P_DRM_LAB,,,R4,
 §7.4-R1,7.4,Authorized DRM Testing Laboratory,Implement,"Test Widevine, PlayReady, and FairPlay through their legitimate developer and authorized testing environments.",FEAT,NEW,,,,,,,,,S-0134,P_DRM_VENDOR,,,Unscheduled,vendor agreements required
 §7.4-R2,7.4,Authorized DRM Testing Laboratory,Implement,Do not implement unauthorized decryption or circumvention of Netflix or other commercial streaming services.,RULE,COVERED,,,,,,,NFR-LEG-01; NFR-LEG-03; X-8,,,,,,R1a,
-§7.5-R1,7.5,DRM Classification,,Every discovered media source must be classified accurately:,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R3,R1b,D-105 (b)
-§7.5-01,7.5,DRM Classification,,Unencrypted.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,,R1b,
-§7.5-02,7.5,DRM Classification,,Encrypted with authorized key access.,FEAT,PARTIAL,B-0357,B-0357,,FR-149,TC-00832,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R2,R1b,
-§7.5-03,7.5,DRM Classification,,DRM protected.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R3,R1b,
-§7.5-04,7.5,DRM Classification,,Requires license.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,,R1b,
-§7.5-05,7.5,DRM Classification,,Authentication required.,FEAT,PARTIAL,A-0275,A-0275,,FR-034,TC-00062; TC-00063; TC-00064; TC-00666; TC-00667; TC-00668; TC-00669,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R1a,R1b,
-§7.5-06,7.5,DRM Classification,,Unsupported encryption.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,,R1b,
-§7.5-07,7.5,DRM Classification,,Unknown protection mechanism.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,,R1b,
-§7.5-R2,7.5,DRM Classification,,"Do not confuse ordinary encryption, access authentication, and commercial DRM.",RULE,PARTIAL,,,,,,,Research_Standards §8; MAS §8 four categories,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,,R1b,
+§7.5-R1,7.5,DRM Classification,,Every discovered media source must be classified accurately:,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R3,R1b,D-105 (b)
+§7.5-01,7.5,DRM Classification,,Unencrypted.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,,R1b,
+§7.5-02,7.5,DRM Classification,,Encrypted with authorized key access.,FEAT,PARTIAL,B-0357,B-0357,,FR-149,TC-00832,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R2,R1b,
+§7.5-03,7.5,DRM Classification,,DRM protected.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R3,R1b,
+§7.5-04,7.5,DRM Classification,,Requires license.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,,R1b,
+§7.5-05,7.5,DRM Classification,,Authentication required.,FEAT,PARTIAL,A-0275,A-0275,,FR-034,TC-00062; TC-00063; TC-00064; TC-00666; TC-00667; TC-00668; TC-00669,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R1a,R1b,
+§7.5-06,7.5,DRM Classification,,Unsupported encryption.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,,R1b,
+§7.5-07,7.5,DRM Classification,,Unknown protection mechanism.,FEAT,NEW,,,,,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,,R1b,
+§7.5-R2,7.5,DRM Classification,,"Do not confuse ordinary encryption, access authentication, and commercial DRM.",RULE,PARTIAL,,,,,,,Research_Standards §8; MAS §8 four categories,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,,R1b,
 §8-R1,8,TORRENT ENGINE,,Preserve and expand the existing torrent functionality.,RULE,COVERED,,,,,,,D-104 (:torrent module),,,,,,R1b,
 §8.1-01,8.1,Torrent Formats,,BitTorrent v1.,FEAT,COVERED,A-0293; A-0294; A-0306; A-0310; A-0326; A-0395,A-0293; A-0294; A-0293; A-0294; A-0306; A-0310; A-0326; A-0395,,FR-046; FR-047; FR-053; FR-063,TC-00074; TC-00078; TC-00083; TC-00098; TC-00113; TC-00115; TC-00118; TC-00676; TC-00677; TC-00678; TC-00679; TC-00680 …,,,PRT-025,,,,R1b; R3,R1b,
 §8.1-02,8.1,Torrent Formats,,BitTorrent v2.,FEAT,COVERED,A-0299,A-0299; A-0299,,FR-054,TC-00114,,,PRT-026,,,,R2,R2a,
-§8.1-03,8.1,Torrent Formats,,Hybrid torrents.,FEAT,COVERED,A-0299,A-0299,,FR-054,TC-00114,,,,,,,R2,R2a,
-§8.1-04,8.1,Torrent Formats,,Magnet links.,FEAT,COVERED,A-0294; B-0006,A-0294; B-0006,,FR-046; FR-082,TC-00074; TC-00078; TC-00146; TC-00149; TC-00490; TC-00676; TC-00677; TC-00725; TC-00726; TC-00727; TC-00728; TC-00729 …,,,,,,,R1a; R1b,R1b,
-§8.1-05,8.1,Torrent Formats,,.torrent files.,FEAT,COVERED,A-0293; B-0007,A-0293; B-0007,,FR-046; FR-082,TC-00074; TC-00078; TC-00146; TC-00149; TC-00490; TC-00676; TC-00677; TC-00725; TC-00726; TC-00727; TC-00728; TC-00729 …,,,,,,,R1a; R1b,R1b,
-§8.1-06,8.1,Torrent Formats,,Multi-file torrents.,FEAT,COVERED,A-0343,A-0343,,FR-048,TC-00085; TC-00088; TC-00117; TC-00684; TC-00685; TC-00686; TC-00687; TC-00688; TC-01093,,,,,,,R1b,R1b,
+§8.1-03,8.1,Torrent Formats,,Hybrid torrents.,FEAT,COVERED,A-0299,A-0299,,FR-054,TC-00114,,,PRT-026,,,,R2,R2a,registry_ids filled by review D105 M-7
+§8.1-04,8.1,Torrent Formats,,Magnet links.,FEAT,COVERED,A-0294; B-0006,A-0294; B-0006,,FR-046; FR-082,TC-00074; TC-00078; TC-00146; TC-00149; TC-00490; TC-00676; TC-00677; TC-00725; TC-00726; TC-00727; TC-00728; TC-00729 …,,,PRT-079,,,,R1a; R1b,R1b,registry_ids filled by review D105 M-7
+§8.1-05,8.1,Torrent Formats,,.torrent files.,FEAT,COVERED,A-0293; B-0007,A-0293; B-0007,,FR-046; FR-082,TC-00074; TC-00078; TC-00146; TC-00149; TC-00490; TC-00676; TC-00677; TC-00725; TC-00726; TC-00727; TC-00728; TC-00729 …,,,PRT-025; MAN-026,,,,R1a; R1b,R1b,registry_ids filled by review D105 M-7
+§8.1-06,8.1,Torrent Formats,,Multi-file torrents.,FEAT,COVERED,A-0343,A-0343,,FR-048,TC-00085; TC-00088; TC-00117; TC-00684; TC-00685; TC-00686; TC-00687; TC-00688; TC-01093,,,PRT-025,,,,R1b,R1b,registry_ids filled by review D105 M-7
 §8.2-01,8.2,Discovery and Connectivity,,DHT.,FEAT,COVERED,A-0306; A-0307; S-0054,A-0306; A-0306; A-0307; S-0054,,FR-053; FR-062; FR-063,TC-00098; TC-00113; TC-00115; TC-00118; TC-00694; TC-00696; TC-00701; TC-00702; TC-00703; TC-00704; TC-00705; TC-00706 …,,,PRT-080,,,,R1b; R2; R3,R1b,
 §8.2-02,8.2,Discovery and Connectivity,,PEX.,FEAT,COVERED,A-0309,A-0309; A-0309,,FR-062,TC-00694; TC-00710,,,PRT-081,,,,R2,R2a,
 §8.2-03,8.2,Discovery and Connectivity,,Local Peer Discovery.,FEAT,COVERED,A-0310,A-0310; A-0310,,FR-053,TC-00113; TC-00701; TC-00702; TC-00703; TC-00704; TC-00705; TC-00706,,,PRT-082,,,,R1b,R1b,
@@ -830,37 +830,37 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §10-R5,10,MEDIA PROCESSING ENGINE,Capabilities,Avoid transcoding whenever remuxing is sufficient.,RULE,PARTIAL,B-0376; B-0526,B-0526,B-0376,FR-158; FR-169,TC-00851,,B-0376; B-0526,,S-0153,P_NO_TRANSCODE,,R2; R3,R2a,
 §10-R6,10,MEDIA PROCESSING ENGINE,Capabilities,Never imply that unsupported codecs can be converted without an appropriate decoder.,RULE,PARTIAL,,,,,,,codec registry processing_rule,,S-0153,P_NO_TRANSCODE,,,R2a,
 §11-R1,11,ADDITIONAL RESOURCE CATEGORIES,,Investigate and add specialized acquisition adapters where justified.,RES,COVERED,,,,,,,MASTER_SPECIALIZED_FORMAT_REGISTRY.csv,,,,,,R3,
-§11.1-01,11.1,Photography and Graphics,,RAW camera files.,FEAT,PARTIAL,R-0102,,R-0102,FR-306,,,,,S-0110,P_RULEPACK_SPEC,,R3,R3,
-§11.1-02,11.1,Photography and Graphics,,Digital image formats.,FEAT,PARTIAL,R-0090,,R-0090,FR-306,,,,,,,,R3,R1a,
-§11.1-03,11.1,Photography and Graphics,,Vector graphics.,FEAT,NEW,,,,,,,,,S-0110,P_RULEPACK_SPEC,,,R3,
-§11.1-04,11.1,Photography and Graphics,,Design files.,FEAT,NEW,,,,,,,,,S-0110,P_RULEPACK_SPEC,,,R3,
-§11.1-05,11.1,Photography and Graphics,,Image sequences.,FEAT,PARTIAL,B-0482,,B-0482,FR-367,,,,,,,,R4,R4,
-§11.2-01,11.2,Scientific and Medical Data,,DICOM.,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,,S-0140,P_MEDICAL,,R3,R3,
-§11.2-02,11.2,Scientific and Medical Data,,NIfTI.,FEAT,NEW,,,,,,,,,S-0140,P_MEDICAL,,,R3,
-§11.2-03,11.2,Scientific and Medical Data,,NRRD.,FEAT,NEW,,,,,,,,,S-0140,P_MEDICAL,,,R3,
-§11.2-04,11.2,Scientific and Medical Data,,FITS.,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,,,,,R3,R3,
-§11.2-05,11.2,Scientific and Medical Data,,HDF5.,FEAT,PARTIAL,R-0091,,R-0091,FR-306,,,,,,,,R3,R3,
-§11.2-06,11.2,Scientific and Medical Data,,NetCDF.,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,,,,,R3,R3,
-§11.2-07,11.2,Scientific and Medical Data,,Scientific arrays and datasets.,FEAT,PARTIAL,R-0092; R-0093,,R-0093; R-0092,FR-306,,,,,,,,R3,R3,
+§11.1-01,11.1,Photography and Graphics,,RAW camera files.,FEAT,PARTIAL,R-0102,,R-0102,FR-306,,,,SPC-021,S-0110,P_RULEPACK_SPEC,,R3,R3,registry_ids filled by review D105 M-7
+§11.1-02,11.1,Photography and Graphics,,Digital image formats.,FEAT,PARTIAL,R-0090,,R-0090,FR-306,,,,SPC-021,,,,R3,R1a,registry_ids filled by review D105 M-7
+§11.1-03,11.1,Photography and Graphics,,Vector graphics.,FEAT,NEW,,,,,,,,SPC-021,S-0110,P_RULEPACK_SPEC,,,R3,registry_ids filled by review D105 M-7
+§11.1-04,11.1,Photography and Graphics,,Design files.,FEAT,NEW,,,,,,,,SPC-007; SPC-021,S-0110,P_RULEPACK_SPEC,,,R3,registry_ids filled by review D105 M-7
+§11.1-05,11.1,Photography and Graphics,,Image sequences.,FEAT,PARTIAL,B-0482,,B-0482,FR-367,,,,FMT-0432; SPC-021,,,,R4,R4,"registry_ids filled by review D105 M-7 | backlog: row for the FMT ""Image sequence (numbered frames)"" in Implementation_Backlog_D105.csv (review D105 M-7)"
+§11.2-01,11.2,Scientific and Medical Data,,DICOM.,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,FMT-0358; FMT-0422,S-0140,P_MEDICAL,,R3,R3,registry_ids filled by review D105 M-7
+§11.2-02,11.2,Scientific and Medical Data,,NIfTI.,FEAT,NEW,,,,,,,,FMT-0359,S-0140,P_MEDICAL,,,R3,registry_ids filled by review D105 M-7
+§11.2-03,11.2,Scientific and Medical Data,,NRRD.,FEAT,NEW,,,,,,,,FMT-0360,S-0140,P_MEDICAL,,,R3,registry_ids filled by review D105 M-7
+§11.2-04,11.2,Scientific and Medical Data,,FITS.,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,FMT-0357,,,,R3,R3,registry_ids filled by review D105 M-7
+§11.2-05,11.2,Scientific and Medical Data,,HDF5.,FEAT,PARTIAL,R-0091,,R-0091,FR-306,,,,FMT-0354,,,,R3,R3,registry_ids filled by review D105 M-7
+§11.2-06,11.2,Scientific and Medical Data,,NetCDF.,FEAT,PARTIAL,R-0093,,R-0093,FR-306,,,,FMT-0356,,,,R3,R3,registry_ids filled by review D105 M-7
+§11.2-07,11.2,Scientific and Medical Data,,Scientific arrays and datasets.,FEAT,PARTIAL,R-0092; R-0093,,R-0093; R-0092,FR-306,,,,SPC-008,,,,R3,R3,registry_ids filled by review D105 M-7
 §11.3-01,11.3,Game Assets,,Game archives.,FEAT,PARTIAL,R-0100,,R-0100,FR-306,,,,,S-0110,P_RULEPACK_SPEC,,R3,R3,
 §11.3-02,11.3,Game Assets,,Asset bundles.,FEAT,NEW,,,,,,,,,S-0110,P_RULEPACK_SPEC,,,R3,
 §11.3-03,11.3,Game Assets,,Package files.,FEAT,PARTIAL,R-0098,,R-0098,FR-306,,,,,,,,R3,R3,
 §11.3-04,11.3,Game Assets,,Resource containers.,FEAT,NEW,,,,,,,,,S-0110,P_RULEPACK_SPEC,,,R3,
-§11.4-01,11.4,Educational Content,,SCORM.,FEAT,NEW,,,,,,,,,S-0138,P_ELEARNING,,,R3,
-§11.4-02,11.4,Educational Content,,IMS Common Cartridge.,FEAT,NEW,,,,,,,,,S-0138,P_ELEARNING,,,R3,
-§11.4-03,11.4,Educational Content,,EPUB publications.,FEAT,PARTIAL,R-0096,,R-0096,FR-306,,,,,,,,R3,R3,
+§11.4-01,11.4,Educational Content,,SCORM.,FEAT,NEW,,,,,,,,FMT-0407,S-0138,P_ELEARNING,,,R3,registry_ids filled by review D105 M-7
+§11.4-02,11.4,Educational Content,,IMS Common Cartridge.,FEAT,NEW,,,,,,,,FMT-0408,S-0138,P_ELEARNING,,,R3,registry_ids filled by review D105 M-7
+§11.4-03,11.4,Educational Content,,EPUB publications.,FEAT,PARTIAL,R-0096,,R-0096,FR-306,,,,FMT-0231,,,,R3,R3,registry_ids filled by review D105 M-7
 §11.4-04,11.4,Educational Content,,Online course resources.,FEAT,PARTIAL,B-0273,B-0273,,FR-144,TC-00827,,,,S-0142,P_COURSE,,R4,R4,
 §11.4-05,11.4,Educational Content,,Authorized educational media.,FEAT,PARTIAL,B-0273,B-0273,,FR-144,TC-00827,,,,S-0142,P_COURSE,,R4,R4,
 §11.4-06,11.4,Educational Content,,Course attachments.,FEAT,NEW,,,,,,,,,S-0142,P_COURSE,,,R4,
 §11.4-07,11.4,Educational Content,,Captions and transcripts.,FEAT,PARTIAL,B-0350,B-0350,,FR-148,TC-00831,,,,S-0142,P_COURSE,,R4,R4,
-§11.5-01,11.5,Network Storage,,WebDAV.,FEAT,COVERED,A-0170,A-0170,,FR-029,TC-00050; TC-01067,,,,,,,R3,R3,
-§11.5-02,11.5,Network Storage,,SMB.,FEAT,COVERED,A-0171,A-0171,,FR-028,TC-00050; TC-00658,,,,,,,R3,R3,
-§11.5-03,11.5,Network Storage,,SFTP.,FEAT,COVERED,A-0166,A-0166,,FR-028,TC-00050; TC-00658,,,,,,,R3,R2a,
-§11.5-04,11.5,Network Storage,,NFS.,FEAT,PARTIAL,A-0172,,A-0172,FR-030,,,,,,,,Unscheduled,Unscheduled,
+§11.5-01,11.5,Network Storage,,WebDAV.,FEAT,COVERED,A-0170,A-0170,,FR-029,TC-00050; TC-01067,,,SPC-023,,,,R3,R3,registry_ids filled by review D105 M-7
+§11.5-02,11.5,Network Storage,,SMB.,FEAT,COVERED,A-0171,A-0171,,FR-028,TC-00050; TC-00658,,,SPC-023,,,,R3,R3,registry_ids filled by review D105 M-7
+§11.5-03,11.5,Network Storage,,SFTP.,FEAT,COVERED,A-0166,A-0166,,FR-028,TC-00050; TC-00658,,,SPC-023,,,,R3,R2a,registry_ids filled by review D105 M-7
+§11.5-04,11.5,Network Storage,,NFS.,FEAT,PARTIAL,A-0172,,A-0172,FR-030,,,,SPC-023,,,,Unscheduled,Unscheduled,registry_ids filled by review D105 M-7
 §11.5-05,11.5,Network Storage,,Cloud storage adapters where supported.,FEAT,PARTIAL,A-0412; A-0415; A-0416,A-0412; A-0415; A-0416,,FR-066; FR-071,TC-00127; TC-01116; TC-01144,,,,S-0143,P_CLOUD_WEBDAV,,R4,R4,AR-02
 §11.6-01,11.6,Surveillance and Professional Video,,ONVIF discovery.,FEAT,NEW,,,,,,,,,S-0144,P_ONVIF,,,R4,
 §11.6-02,11.6,Surveillance and Professional Video,,RTSP camera feeds.,FEAT,PARTIAL,A-0176; S-0084,S-0084,A-0176,FR-029; FR-030,TC-00050; TC-01067,,,,S-0144,P_ONVIF,,R3; Unscheduled,R4,
-§11.6-03,11.6,Surveillance and Professional Video,,NVR exports.,FEAT,NEW,,,,,,,,,S-0145,P_NVR,,,R3,
+§11.6-03,11.6,Surveillance and Professional Video,,NVR exports.,FEAT,NEW,,,,,,,,SPC-020,S-0145,P_NVR,,,R3,registry_ids filled by review D105 M-7
 §11.6-04,11.6,Surveillance and Professional Video,,DAV recordings.,FEAT,NEW,,,,,,,,,S-0145,P_NVR,,,R3,
 §11.6-05,11.6,Surveillance and Professional Video,,Proprietary camera formats.,FEAT,NEW,,,,,,,,,S-0145,P_NVR,,,R3,
 §11.6-06,11.6,Surveillance and Professional Video,,Professional broadcasting formats.,FEAT,NEW,,,,,,,,,S-0146,P_BROADCAST,,,R3,
@@ -921,7 +921,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §13-04,13,UNIVERSAL DISCOVERY WORKFLOW,,Protocol identification.,FEAT,PARTIAL,C-0440,C-0440,,FR-292,TC-00482; TC-01039; TC-01040; TC-01041,,,,S-0158,P_PIPELINE,:discovery IdentificationPipelineTest (engine selection),R1a,R1a,
 §13-05,13,UNIVERSAL DISCOVERY WORKFLOW,,Metadata extraction.,FEAT,PARTIAL,R-0102,,R-0102,FR-306,,,,,S-0158,P_PIPELINE,:discovery IdentificationPipelineTest (engine selection),R3,R1a,
 §13-06,13,UNIVERSAL DISCOVERY WORKFLOW,,Authentication assessment.,FEAT,NEW,,,,,,,,,S-0158,P_PIPELINE,:discovery IdentificationPipelineTest (engine selection),,R1a,
-§13-07,13,UNIVERSAL DISCOVERY WORKFLOW,,Encryption and DRM assessment.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser DrmClassificationTest.sevenClasses; r1b-streams ProtectionTest,R3,R1b,
+§13-07,13,UNIVERSAL DISCOVERY WORKFLOW,,Encryption and DRM assessment.,FEAT,PARTIAL,B-0425,,B-0425,FR-158,,,,,S-0129,P_DRM_7CLASS,:discovery ProtectionTest (7 classes); r1b-browser CorrelationTest.sevenClasses; DrmClassificationTest; r1b-streams ProtectionTest,R3,R1b,
 §13-08,13,UNIVERSAL DISCOVERY WORKFLOW,,Capability assessment.,FEAT,NEW,,,,,,,,,S-0113,P_CAP_SEPARATION,:discovery capabilityAssessmentKeepsCapabilitiesSeparate,,R1a,
 §13-09,13,UNIVERSAL DISCOVERY WORKFLOW,,Engine selection.,FEAT,PARTIAL,X-0012,,X-0012,FR-349,,,,,S-0158,P_PIPELINE,:discovery IdentificationPipelineTest (engine selection),R4,R1a,
 §13-10,13,UNIVERSAL DISCOVERY WORKFLOW,,User permission verification.,FEAT,PARTIAL,,,,,,,NFR-SAF-04,,,,,,R1a,confirmation sheet
@@ -1011,7 +1011,7 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §16-09,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Malicious file precautions.,FEAT,PARTIAL,B-0562,,B-0562,,,,,,S-0155,P_MALICIOUS_PRECAUTION,,Not scheduled,R2a,scanner rows DEFERRED (§25); precautions only
 §16-10,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Authentication token protection.,FEAT,PARTIAL,,,,,,,NFR-SAF-01,,,,,,R1a,
 §16-11,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Secure cookie storage.,FEAT,PARTIAL,,,,,,,NFR-SAF-01; NFR-PRIV-05,,,,,,R1a,
-§16-12,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Sensitive log redaction.,FEAT,PARTIAL,,,,,,,NFR-PRIV-03,,S-0156,P_LOG_REDACTION,:discovery RedactionTest; r1b-browser BrowserRulesTest.redaction; r1a-engine secretHeadersAreRecognised,,R1a,JVM test secretHeadersAreRecognised
+§16-12,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Sensitive log redaction.,FEAT,PARTIAL,,,,,,,NFR-PRIV-03,,S-0156,P_LOG_REDACTION,:discovery RedactionTest; r1b-browser BrowserRulesTest.redaction; r1a-engine downloads/DownloadsLogicTest.secretHeadersAreRecognised,,R1a,JVM test secretHeadersAreRecognised
 §16-13,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Permission isolation.,FEAT,PARTIAL,,,,,,,NFR-SAF-04,,,,,,R1a,
 §16-14,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Safe temporary file management.,FEAT,COVERED,C-0290; C-0294,C-0290; C-0294,,FR-251,TC-00424,,,,,,,R2,R2a,
 §16-15,16,"SECURITY, PRIVACY AND RELIABILITY",Implement,Checksum validation.,FEAT,COVERED,A-0095,A-0095,,FR-004,TC-00013; TC-00014; TC-00015; TC-00016; TC-00265; TC-00267; TC-00268; TC-00627; TC-00628; TC-00845,,,,,,,R1a,R1a,
@@ -1195,15 +1195,15 @@ req_id,section,section_title,group,requirement_text,requirement_type,verdict,fea
 §20.2-08,20.2,Compatibility and Testing Reports,,MASTER_ANDROID_COMPATIBILITY.xlsx,RES,COVERED,,,,,,,MASTER_ANDROID_COMPATIBILITY.xlsx,,,,,,,
 §20.2-09,20.2,Compatibility and Testing Reports,,MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx,RES,COVERED,,,,,,,MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx,,,,,,,
 §20.2-10,20.2,Compatibility and Testing Reports,,MASTER_REGRESSION_TEST_REPORT.xlsx,RES,NEW,,,,,,,MASTER_REGRESSION_TEST_REPORT.xlsx,,,,,,,
-§20.3-01,20.3,Technical Documentation,,UNIVERSAL_ACQUISITION_ARCHITECTURE.md,RES,PARTIAL,,,,,,,UNIVERSAL_ACQUISITION_ARCHITECTURE.md,,,,,,,"exists in the code repository (branch r1a-discovery, docs/) written by the :discovery agent; not yet copied into the project records"
+§20.3-01,20.3,Technical Documentation,,UNIVERSAL_ACQUISITION_ARCHITECTURE.md,RES,COVERED,,,,,,,UNIVERSAL_ACQUISITION_ARCHITECTURE.md,,,,,,,
 §20.3-02,20.3,Technical Documentation,,UNIVERSAL_MEDIA_DISCOVERY_ARCHITECTURE.md,RES,COVERED,,,,,,,UNIVERSAL_MEDIA_DISCOVERY_ARCHITECTURE.md,,,,,,,
 §20.3-03,20.3,Technical Documentation,,DOWNLOAD_ENGINE_ARCHITECTURE.md,RES,COVERED,,,,,,,DOWNLOAD_ENGINE_ARCHITECTURE.md,,,,,,,
 §20.3-04,20.3,Technical Documentation,,TORRENT_ENGINE_ARCHITECTURE.md,RES,COVERED,,,,,,,TORRENT_ENGINE_ARCHITECTURE.md,,,,,,,
 §20.3-05,20.3,Technical Documentation,,BROWSER_MEDIA_INSTRUMENTATION.md,RES,COVERED,,,,,,,BROWSER_MEDIA_INSTRUMENTATION.md,,,,,,,
 §20.3-06,20.3,Technical Documentation,,STREAMING_ENGINE_ARCHITECTURE.md,RES,COVERED,,,,,,,STREAMING_ENGINE_ARCHITECTURE.md,,,,,,,
 §20.3-07,20.3,Technical Documentation,,DRM_RESEARCH_ARCHITECTURE.md,RES,COVERED,,,,,,,DRM_RESEARCH_ARCHITECTURE.md,,,,,,,
-§20.3-08,20.3,Technical Documentation,,FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md,RES,PARTIAL,,,,,,,FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md,,,,,,,"exists in the code repository (branch r1a-discovery, docs/) written by the :discovery agent; not yet copied into the project records"
-§20.3-09,20.3,Technical Documentation,,UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md,RES,PARTIAL,,,,,,,UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md,,,,,,,"exists in the code repository (branch r1a-discovery, docs/) written by the :discovery agent; not yet copied into the project records"
+§20.3-08,20.3,Technical Documentation,,FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md,RES,COVERED,,,,,,,FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md,,,,,,,
+§20.3-09,20.3,Technical Documentation,,UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md,RES,COVERED,,,,,,,UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md,,,,,,,
 §20.3-10,20.3,Technical Documentation,,SECURITY_AND_PRIVACY_DESIGN.md,RES,COVERED,,,,,,,SECURITY_AND_PRIVACY_DESIGN.md,,,,,,,
 §20.3-11,20.3,Technical Documentation,,ANDROID_COMPATIBILITY_GUIDE.md,RES,COVERED,,,,,,,ANDROID_COMPATIBILITY_GUIDE.md,,,,,,,
 §20.3-12,20.3,Technical Documentation,,IMPLEMENTATION_STATUS_REPORT.md,RES,COVERED,,,,,,,IMPLEMENTATION_STATUS_REPORT.md,,,,,,,

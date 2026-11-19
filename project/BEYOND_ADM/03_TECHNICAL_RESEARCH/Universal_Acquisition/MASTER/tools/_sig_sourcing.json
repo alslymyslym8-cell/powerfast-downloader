@@ -1,0 +1,871 @@
+{
+"stats": {
+"SOURCED": 335,
+"PARTLY SOURCED": 48,
+"UNSOURCED": 87
+},
+"magic_rules": 10384,
+"tika_rules": 1632,
+"fmt": {
+"mp4": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"mpeg-dash-segment": [
+"PARTLY SOURCED",
+"SOURCED",
+"UNSOURCED"
+],
+"smooth-fragment": [
+"SOURCED"
+],
+"m4v": [
+"SOURCED"
+],
+"m4a": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"aax": [
+"PARTLY SOURCED"
+],
+"mov": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"3gp": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"3g2": [
+"SOURCED"
+],
+"f4v": [
+"PARTLY SOURCED"
+],
+"heic": [
+"SOURCED"
+],
+"heif": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"avif": [
+"SOURCED"
+],
+"cr3": [
+"SOURCED"
+],
+"jp2": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"mj2": [
+"SOURCED"
+],
+"webm": [
+"PARTLY SOURCED"
+],
+"mkv": [
+"SOURCED"
+],
+"avi": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"wav": [
+"SOURCED"
+],
+"webp": [
+"SOURCED"
+],
+"rmid": [
+"SOURCED"
+],
+"qcp": [
+"PARTLY SOURCED"
+],
+"cdxa": [
+"SOURCED"
+],
+"cdr": [
+"PARTLY SOURCED"
+],
+"rf64": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"w64": [
+"SOURCED"
+],
+"asf": [
+"UNSOURCED"
+],
+"wtv": [
+"UNSOURCED"
+],
+"flv": [
+"SOURCED"
+],
+"mpeg-ps": [
+"SOURCED"
+],
+"mpeg-video": [
+"SOURCED"
+],
+"mpeg-ts": [
+"SOURCED"
+],
+"m2ts": [
+"SOURCED"
+],
+"mxf": [
+"SOURCED"
+],
+"gxf": [
+"UNSOURCED"
+],
+"dv": [
+"SOURCED"
+],
+"nsv": [
+"SOURCED",
+"UNSOURCED"
+],
+"ivf": [
+"SOURCED"
+],
+"y4m": [
+"UNSOURCED"
+],
+"realmedia": [
+"SOURCED"
+],
+"realaudio": [
+"SOURCED"
+],
+"swf": [
+"SOURCED",
+"UNSOURCED"
+],
+"bink": [
+"SOURCED"
+],
+"smacker": [
+"UNSOURCED"
+],
+"vorbis": [
+"SOURCED"
+],
+"opus": [
+"SOURCED"
+],
+"ogv": [
+"SOURCED"
+],
+"speex": [
+"SOURCED"
+],
+"ogg-flac": [
+"SOURCED"
+],
+"ogg": [
+"SOURCED"
+],
+"mp3": [
+"SOURCED"
+],
+"aac": [
+"SOURCED"
+],
+"flac": [
+"SOURCED"
+],
+"ac3": [
+"SOURCED"
+],
+"eac3": [
+"SOURCED"
+],
+"dts": [
+"UNSOURCED"
+],
+"dtshd": [
+"UNSOURCED"
+],
+"truehd": [
+"UNSOURCED"
+],
+"aiff": [
+"SOURCED"
+],
+"8svx": [
+"SOURCED"
+],
+"ape": [
+"SOURCED"
+],
+"wavpack": [
+"SOURCED"
+],
+"tta": [
+"SOURCED"
+],
+"tak": [
+"UNSOURCED"
+],
+"amr": [
+"SOURCED"
+],
+"amr-wb": [
+"SOURCED"
+],
+"au": [
+"SOURCED"
+],
+"caf": [
+"SOURCED"
+],
+"midi": [
+"UNSOURCED"
+],
+"voc": [
+"UNSOURCED"
+],
+"musepack": [
+"SOURCED"
+],
+"dsf": [
+"UNSOURCED"
+],
+"dff": [
+"SOURCED"
+],
+"shorten": [
+"UNSOURCED"
+],
+"optimfrog": [
+"UNSOURCED"
+],
+"xm": [
+"UNSOURCED"
+],
+"it": [
+"SOURCED"
+],
+"s3m": [
+"SOURCED"
+],
+"mod": [
+"SOURCED"
+],
+"jpeg": [
+"SOURCED",
+"UNSOURCED"
+],
+"apng": [
+"PARTLY SOURCED"
+],
+"png": [
+"SOURCED"
+],
+"gif": [
+"SOURCED"
+],
+"bmp": [
+"SOURCED"
+],
+"tiff": [
+"SOURCED"
+],
+"bigtiff": [
+"SOURCED"
+],
+"ico": [
+"SOURCED"
+],
+"cur": [
+"SOURCED"
+],
+"icns": [
+"SOURCED"
+],
+"psd": [
+"SOURCED"
+],
+"psb": [
+"SOURCED"
+],
+"tga": [
+"UNSOURCED"
+],
+"dds": [
+"SOURCED"
+],
+"exr": [
+"SOURCED"
+],
+"radiance-hdr": [
+"SOURCED",
+"UNSOURCED"
+],
+"j2k": [
+"SOURCED"
+],
+"jxl": [
+"SOURCED"
+],
+"xcf": [
+"SOURCED"
+],
+"qoi": [
+"SOURCED"
+],
+"bpg": [
+"SOURCED"
+],
+"flif": [
+"SOURCED"
+],
+"farbfeld": [
+"SOURCED"
+],
+"wmf": [
+"SOURCED"
+],
+"emf": [
+"PARTLY SOURCED"
+],
+"ktx": [
+"UNSOURCED"
+],
+"ktx2": [
+"UNSOURCED"
+],
+"pvr": [
+"SOURCED"
+],
+"astc": [
+"UNSOURCED"
+],
+"vtf": [
+"SOURCED"
+],
+"dpx": [
+"SOURCED"
+],
+"cineon": [
+"UNSOURCED"
+],
+"pbm": [
+"SOURCED",
+"UNSOURCED"
+],
+"pcx": [
+"UNSOURCED"
+],
+"djvu": [
+"SOURCED"
+],
+"eps": [
+"SOURCED"
+],
+"cr2": [
+"PARTLY SOURCED"
+],
+"crw": [
+"SOURCED"
+],
+"orf": [
+"SOURCED"
+],
+"rw2": [
+"SOURCED"
+],
+"raf": [
+"SOURCED"
+],
+"x3f": [
+"SOURCED"
+],
+"mrw": [
+"SOURCED"
+],
+"pdf": [
+"SOURCED"
+],
+"postscript": [
+"SOURCED"
+],
+"rtf": [
+"SOURCED"
+],
+"cfb": [
+"SOURCED",
+"UNSOURCED"
+],
+"wordperfect": [
+"SOURCED"
+],
+"wri": [
+"SOURCED"
+],
+"chm": [
+"SOURCED"
+],
+"hlp": [
+"SOURCED"
+],
+"warc": [
+"UNSOURCED"
+],
+"plist-binary": [
+"SOURCED"
+],
+"mobi": [
+"SOURCED"
+],
+"palmdoc": [
+"SOURCED"
+],
+"lit": [
+"SOURCED"
+],
+"lrf": [
+"UNSOURCED"
+],
+"zip": [
+"SOURCED"
+],
+"rar": [
+"SOURCED"
+],
+"7z": [
+"SOURCED"
+],
+"gzip": [
+"UNSOURCED"
+],
+"bzip2": [
+"SOURCED"
+],
+"xz": [
+"SOURCED"
+],
+"zstd": [
+"SOURCED"
+],
+"lz4": [
+"SOURCED"
+],
+"lzip": [
+"SOURCED"
+],
+"lzma": [
+"SOURCED"
+],
+"lzop": [
+"SOURCED"
+],
+"compress": [
+"SOURCED"
+],
+"cab": [
+"SOURCED"
+],
+"arj": [
+"SOURCED"
+],
+"ace": [
+"SOURCED"
+],
+"arc": [
+"SOURCED"
+],
+"cpio": [
+"SOURCED",
+"UNSOURCED"
+],
+"deb": [
+"SOURCED"
+],
+"ar": [
+"SOURCED"
+],
+"lzh": [
+"SOURCED"
+],
+"tar": [
+"SOURCED",
+"UNSOURCED"
+],
+"sit": [
+"SOURCED",
+"UNSOURCED"
+],
+"zoo": [
+"SOURCED"
+],
+"wim": [
+"SOURCED"
+],
+"squashfs": [
+"SOURCED"
+],
+"cramfs": [
+"SOURCED"
+],
+"xar": [
+"SOURCED"
+],
+"snappy": [
+"SOURCED"
+],
+"par2": [
+"UNSOURCED"
+],
+"iso9660": [
+"SOURCED"
+],
+"udf": [
+"SOURCED",
+"UNSOURCED"
+],
+"rpm": [
+"SOURCED"
+],
+"dmg": [
+"UNSOURCED"
+],
+"vhd": [
+"SOURCED",
+"UNSOURCED"
+],
+"vhdx": [
+"SOURCED"
+],
+"vmdk": [
+"SOURCED",
+"UNSOURCED"
+],
+"qcow": [
+"UNSOURCED"
+],
+"qcow2": [
+"UNSOURCED"
+],
+"vdi": [
+"UNSOURCED"
+],
+"nrg": [
+"UNSOURCED"
+],
+"mdf": [
+"UNSOURCED"
+],
+"gpt": [
+"UNSOURCED"
+],
+"mbr": [
+"SOURCED"
+],
+"android-sparse": [
+"SOURCED"
+],
+"android-boot": [
+"SOURCED"
+],
+"ext-fs": [
+"SOURCED"
+],
+"ntfs": [
+"UNSOURCED"
+],
+"ubi": [
+"SOURCED"
+],
+"luks": [
+"SOURCED"
+],
+"dex": [
+"PARTLY SOURCED",
+"UNSOURCED"
+],
+"android-binary-xml": [
+"SOURCED"
+],
+"msdos-exe": [
+"SOURCED"
+],
+"elf": [
+"SOURCED"
+],
+"appimage": [
+"PARTLY SOURCED"
+],
+"macho": [
+"SOURCED"
+],
+"java-class": [
+"SOURCED"
+],
+"wasm": [
+"SOURCED"
+],
+"lua-bytecode": [
+"SOURCED"
+],
+"shell-script": [
+"SOURCED"
+],
+"crx": [
+"SOURCED"
+],
+"nsis": [
+"PARTLY SOURCED"
+],
+"fbx": [
+"SOURCED"
+],
+"glb": [
+"SOURCED",
+"UNSOURCED"
+],
+"blend": [
+"SOURCED"
+],
+"step": [
+"SOURCED"
+],
+"ifc": [
+"PARTLY SOURCED"
+],
+"dwg": [
+"SOURCED"
+],
+"dxf": [
+"PARTLY SOURCED",
+"UNSOURCED"
+],
+"usd": [
+"SOURCED"
+],
+"ply": [
+"UNSOURCED"
+],
+"skp": [
+"SOURCED"
+],
+"3ds": [
+"SOURCED"
+],
+"maya-binary": [
+"PARTLY SOURCED",
+"UNSOURCED"
+],
+"maya-ascii": [
+"SOURCED"
+],
+"vrml": [
+"UNSOURCED"
+],
+"hdf5": [
+"SOURCED"
+],
+"mat-v73": [
+"PARTLY SOURCED"
+],
+"mat-v5": [
+"UNSOURCED"
+],
+"hdf4": [
+"SOURCED"
+],
+"netcdf": [
+"SOURCED",
+"UNSOURCED"
+],
+"fits": [
+"SOURCED"
+],
+"dicom": [
+"SOURCED"
+],
+"nifti": [
+"SOURCED"
+],
+"nrrd": [
+"SOURCED"
+],
+"npy": [
+"SOURCED"
+],
+"parquet": [
+"SOURCED",
+"UNSOURCED"
+],
+"feather": [
+"UNSOURCED"
+],
+"arrow": [
+"UNSOURCED"
+],
+"avro": [
+"SOURCED"
+],
+"orc": [
+"SOURCED"
+],
+"spss-sav": [
+"SOURCED"
+],
+"sas7bdat": [
+"UNSOURCED"
+],
+"rdata": [
+"SOURCED"
+],
+"rds": [
+"SOURCED"
+],
+"stata-dta": [
+"SOURCED"
+],
+"grib": [
+"SOURCED"
+],
+"bufr": [
+"SOURCED"
+],
+"git-pack": [
+"SOURCED"
+],
+"quake-pak": [
+"SOURCED"
+],
+"vpk": [
+"SOURCED"
+],
+"wad": [
+"SOURCED",
+"UNSOURCED"
+],
+"bsa": [
+"SOURCED"
+],
+"ba2": [
+"UNSOURCED"
+],
+"uasset": [
+"SOURCED"
+],
+"unity-bundle": [
+"UNSOURCED"
+],
+"godot-pck": [
+"UNSOURCED"
+],
+"big": [
+"UNSOURCED"
+],
+"sqlite": [
+"SOURCED"
+],
+"geopackage": [
+"SOURCED"
+],
+"access": [
+"UNSOURCED"
+],
+"berkeley-db": [
+"SOURCED"
+],
+"dbase": [
+"SOURCED"
+],
+"pcap": [
+"SOURCED",
+"UNSOURCED"
+],
+"pcapng": [
+"PARTLY SOURCED",
+"SOURCED"
+],
+"ttf": [
+"SOURCED"
+],
+"otf": [
+"SOURCED"
+],
+"ttc": [
+"SOURCED"
+],
+"woff": [
+"SOURCED"
+],
+"woff2": [
+"SOURCED"
+],
+"eot": [
+"SOURCED"
+],
+"type1-pfb": [
+"SOURCED"
+],
+"type1-pfa": [
+"SOURCED"
+],
+"bdf": [
+"UNSOURCED"
+],
+"torrent": [
+"SOURCED",
+"UNSOURCED"
+],
+"jks": [
+"SOURCED"
+],
+"pem": [
+"SOURCED"
+],
+"pgp-armored": [
+"SOURCED"
+],
+"windows-lnk": [
+"SOURCED"
+],
+"windows-registry": [
+"SOURCED"
+],
+"evtx": [
+"SOURCED"
+],
+"pst": [
+"SOURCED"
+],
+"android-backup": [
+"UNSOURCED"
+],
+"shapefile": [
+"SOURCED"
+],
+"las": [
+"SOURCED"
+],
+"osm-pbf": [
+"SOURCED"
+],
+"flatgeobuf": [
+"SOURCED"
+],
+"uimage": [
+"SOURCED"
+],
+"dmp": [
+"SOURCED"
+],
+"ebu-stl": [
+"SOURCED"
+]
+}
+}

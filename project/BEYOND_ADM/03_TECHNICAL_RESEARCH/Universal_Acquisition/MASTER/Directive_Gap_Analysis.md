@@ -7,7 +7,7 @@
 | Date | 2026-11-19 |
 | Status | DRAFT — NOT INDEPENDENTLY VERIFIED; mapping by curated patterns, a reviewer should sample-check rows |
 
-**ملخص عربي.** رُقِّم كل متطلب في التوجيه الرئيسي والمتطلبات العشرة الإضافية (1343 بنداً) وقُورن بقاعدة الميزات (2,970 صفاً) والمتطلبات الوظيفية والاختبارات. النتيجة: مغطّى 535، مغطّى جزئياً 634، جديد 174. البنود الجديدة لها 64 صفاً مقترحاً (S-0108…S-0171) و82 حالة اختبار مقترحة (TC-01152…TC-01233)، ولم يُشغَّل خط الدمج (يقوم به القائد).
+**ملخص عربي.** رُقِّم كل متطلب في التوجيه الرئيسي والمتطلبات العشرة الإضافية (1343 بنداً) وقُورن بقاعدة الميزات (2,970 صفاً) والمتطلبات الوظيفية والاختبارات. النتيجة: مغطّى 538، مغطّى جزئياً 631، جديد 174. البنود الجديدة لها 64 صفاً مقترحاً (S-0108…S-0171) و82 حالة اختبار مقترحة (TC-01152…TC-01233)، ولم يُشغَّل خط الدمج (يقوم به القائد).
 
 ## 1. Verdict rules
 
@@ -21,8 +21,8 @@
 
 | Verdict | Items |
 |---|---|
-| COVERED | 535 |
-| PARTIAL | 634 |
+| COVERED | 538 |
+| PARTIAL | 631 |
 | NEW | 174 |
 | **Total** | **1343** |
 
@@ -31,7 +31,7 @@
 | FEAT | 225 | 202 | 148 |
 | LIST | 0 | 360 | 0 |
 | RULE | 53 | 14 | 8 |
-| RES | 164 | 3 | 3 |
+| RES | 167 | 0 | 3 |
 | PROC | 86 | 2 | 0 |
 | TEST | 1 | 53 | 15 |
 | CTX | 6 | 0 | 0 |
@@ -132,7 +132,7 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | 20 | REQUIRED DELIVERABLES | 1 | 1 | 0 | 0 |
 | 20.1 | Master Registries | 17 | 17 | 0 | 0 |
 | 20.2 | Compatibility and Testing Reports | 10 | 7 | 0 | 3 |
-| 20.3 | Technical Documentation | 15 | 12 | 3 | 0 |
+| 20.3 | Technical Documentation | 15 | 15 | 0 | 0 |
 | 21 | REGISTRY DATA STRUCTURE | 27 | 27 | 0 | 0 |
 | 22 | SUPPORT STATUS DEFINITIONS | 11 | 11 | 0 | 0 |
 | 23 | IMPLEMENTATION PRIORITIZATION | 18 | 18 | 0 | 0 |
@@ -172,15 +172,15 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | S-0112 | F-FIL-0160 | Identification confidence and evidence record per resource (High/Medium/Low with the rules that matched); no i | P0 | R1a | 3 |
 | S-0113 | F-FIL-0161 | Capability separation per resource: detect / analyse / download / process / play / export shown separately wit | P0 | R1a | 7 |
 | S-0114 | F-PLG-0015 | Versioned adapter interface and capability registry (ID, version, identifiers, detection methods, dependencies | P0 | R1a | 36 |
-| S-0115 | F-FIL-0162 | Registry-driven detection data (formats, extensions, MIME, signatures, codecs, manifests) updated by signed da | P1 | R2a | 6 |
+| S-0115 | F-FIL-0162 | Registry-driven detection data (formats, extensions, MIME, signatures, codecs, manifests) updated by signed da | P1 | R2 | 6 |
 | S-0116 | F-FIL-0163 | Protocol identification from URI scheme, port and ALPN with an explicit UNSUPPORTED_SCHEME diagnostic for ever | P0 | R1a | 1 |
 | S-0117 | F-FIL-0164 | HTTP response header analysis record (Content-Type, Content-Length, Content-Range, Accept-Ranges, ETag, Last-M | P1 | R1a | 1 |
 | S-0118 | F-BRW-0705 | Media-source correlation: group requests by media identity (same video, same stream, matching audio track, thu | P0 | R1b | 14 |
 | S-0119 | F-BRW-0706 | Document-start script instrumentation of media APIs (video/audio elements, fetch/XHR, MediaSource and SourceBu | P1 | R1b | 13 |
-| S-0120 | F-BRW-0707 | Embedded-player configuration detection (hls.js, dash.js, Shaka, video.js, JW Player configs) to find manifest | P2 | R2b | 3 |
-| S-0121 | F-BRW-0708 | Service-worker request observation through ServiceWorkerClient with an explicit "not visible" diagnostic when  | P2 | R2b | 1 |
-| S-0122 | F-FIL-0165 | CDN source identification and multi-CDN grouping (one media identity across hosts; Content Steering pathways) | P2 | R2b | 4 |
-| S-0123 | F-FIL-0166 | Resource dependency analysis: list what a resource needs (init segment, key URI, subtitles, audio rendition, c | P1 | R2a | 1 |
+| S-0120 | F-BRW-0707 | Embedded-player configuration detection (hls.js, dash.js, Shaka, video.js, JW Player configs) to find manifest | P2 | R2 | 3 |
+| S-0121 | F-BRW-0708 | Service-worker request observation through ServiceWorkerClient with an explicit "not visible" diagnostic when  | P2 | R2 | 1 |
+| S-0122 | F-FIL-0165 | CDN source identification and multi-CDN grouping (one media identity across hosts; Content Steering pathways) | P2 | R2 | 4 |
+| S-0123 | F-FIL-0166 | Resource dependency analysis: list what a resource needs (init segment, key URI, subtitles, audio rendition, c | P1 | R2 | 1 |
 | S-0124 | F-MED-0264 | Manifest analysis report for HLS/DASH: variants, bandwidth, resolution, frame rate, codecs, audio and subtitle | P0 | R1b | 48 |
 | S-0125 | F-MED-0265 | Manifest consistency validation (resolvable variants, parseable CODECS, target duration vs segment durations,  | P1 | R1b | 1 |
 | S-0126 | F-MED-0266 | Adaptive quality selection modes for stream downloads: automatic, highest, lowest, by resolution, by bitrate,  | P0 | R1b | 6 |
@@ -192,7 +192,7 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | S-0132 | F-MED-0272 | DRM metadata inspection report (PSSH boxes, KIDs, initialization data, licence-server URL as recorded text, ke | P2 | R3 | 5 |
 | S-0133 | F-UIX-0551 | Authorized DRM test laboratory (debug/lab builds and CI only): self-generated Clear Key content with project k | P2 | R4 | 20 |
 | S-0134 | F-UIX-0552 | Widevine / PlayReady / FairPlay testing only through the vendors' legitimate developer and test programmes (ag | P4 | Unscheduled | 1 |
-| S-0135 | F-MED-0273 | Subtitle and caption track listing from manifests with language, forced and default flags, and per-track selec | P1 | R2a | 4 |
+| S-0135 | F-MED-0273 | Subtitle and caption track listing from manifests with language, forced and default flags, and per-track selec | P1 | R2 | 4 |
 | S-0136 | F-MED-0274 | CEA-608/708 closed-caption detection (DASH Accessibility descriptors, HLS CLOSED-CAPTIONS) and extraction to s | P2 | R3 | 1 |
 | S-0137 | F-MED-0275 | Subtitle synchronisation (offset and frame-rate correction, X-TIMESTAMP-MAP handling) | P2 | R4 | 1 |
 | S-0138 | F-CLD-0142 | e-learning package identification (SCORM, IMS Common Cartridge, cmi5, H5P) with course-structure listing; neve | P2 | R3 | 5 |
@@ -205,30 +205,30 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | S-0145 | F-FIL-0167 | NVR export and proprietary camera-format identification (DAV, Hikvision) with remux where a public demuxer exi | P3 | R3 | 3 |
 | S-0146 | F-FIL-0168 | Professional broadcasting format identification (MXF, GXF, ProRes/DNxHD in MOV/MXF, DPX, Cineon) and safe remu | P3 | R3 | 1 |
 | S-0147 | F-MED-0276 | Separate recording workflow for real-time protocols (RTSP, RTMP, SRT, RIST, Icecast) shown as "record", never  | P2 | R4 | 13 |
-| S-0148 | F-NET-0112 | Explicit routing policy with DNS-leak prevention for every transport (remote DNS through SOCKS5/HTTP proxy; no | P1 | R2a | 2 |
+| S-0148 | F-NET-0112 | Explicit routing policy with DNS-leak prevention for every transport (remote DNS through SOCKS5/HTTP proxy; no | P1 | R2 | 2 |
 | S-0149 | F-PRO-0280 | Conservative default seeding policy: no seeding on mobile data and a low ratio by default; explicit opt-in to  | P0 | R1b | 1 |
-| S-0150 | F-MED-0277 | Metadata preservation: keep server timestamps, source URL, referrer, checksums and container tags with the fil | P1 | R2a | 1 |
-| S-0151 | F-ENG-0240 | Session-expiry handling: detect expired authorised sessions, pause with NEEDS_USER and ask the user to sign in | P1 | R2a | 1 |
-| S-0152 | F-MED-0278 | Media inspection of downloaded files: container, codecs, duration, resolution, frame rate, bitrate, audio/vide | P1 | R2a | 8 |
-| S-0153 | F-MED-0279 | Quality-preservation rule: remux by default, transcode only on explicit request and only with an available dec | P1 | R2a | 4 |
+| S-0150 | F-MED-0277 | Metadata preservation: keep server timestamps, source URL, referrer, checksums and container tags with the fil | P1 | R2 | 1 |
+| S-0151 | F-ENG-0240 | Session-expiry handling: detect expired authorised sessions, pause with NEEDS_USER and ask the user to sign in | P1 | R2 | 1 |
+| S-0152 | F-MED-0278 | Media inspection of downloaded files: container, codecs, duration, resolution, frame rate, bitrate, audio/vide | P1 | R2 | 8 |
+| S-0153 | F-MED-0279 | Quality-preservation rule: remux by default, transcode only on explicit request and only with an available dec | P1 | R2 | 4 |
 | S-0154 | F-SEC-0045 | SSRF guard: links received from other apps, pages or plug-ins cannot reach loopback, link-local or private add | P1 | R1a | 1 |
-| S-0155 | F-SEC-0046 | Malicious-file precautions without a scanner: warn on executable or macro types and double extensions, never a | P1 | R2a | 1 |
+| S-0155 | F-SEC-0046 | Malicious-file precautions without a scanner: warn on executable or macro types and double extensions, never a | P1 | R2 | 1 |
 | S-0156 | F-UIX-0553 | Sensitive-data redaction in logs, diagnostics and reports (cookies, Authorization, tokens, signed URL paramete | P0 | R1a | 1 |
 | S-0157 | F-ENG-0241 | Memory and parser limits for every detector and parser (bounded reads, maximum manifest size, XML without exte | P1 | R1a | 1 |
 | S-0158 | F-FIL-0169 | Structured 16-step acquisition pipeline with a persisted step record per resource (discovery → identification  | P0 | R1a | 11 |
-| S-0159 | F-UIX-0554 | Workspaces for Media Discovery, Streaming Manager and Media Processing in the main navigation | P2 | R2b | 5 |
+| S-0159 | F-UIX-0554 | Workspaces for Media Discovery, Streaming Manager and Media Processing in the main navigation | P2 | R2 | 5 |
 | S-0160 | F-BRW-0709 | Media discovery panel and screen with the §6.5 fields (detection method, protocol, container, codec, bitrate,  | P0 | R1b | 36 |
-| S-0161 | F-BRW-0710 | Download source inspection: show the request chain, headers and origin behind a captured download | P2 | R2b | 1 |
+| S-0161 | F-BRW-0710 | Download source inspection: show the request chain, headers and origin behind a captured download | P2 | R2 | 1 |
 | S-0162 | F-UIX-0555 | Download details: resource type, connection status, retry status and integrity status fields | P0 | R1a | 4 |
 | S-0163 | F-BRW-0711 | Platform extractor adapters limited to public, documented interfaces (oEmbed, official APIs) beside the generi | P2 | R4 | 1 |
-| S-0164 | F-BRW-0712 | Advanced browser network diagnostics: request inspector, resource timing, redirect analysis, response metadata | P2 | R2b | 1 |
-| S-0165 | F-UIX-0556 | Download-engine benchmark suite: throughput, concurrent connections, CPU, RAM, battery, recovery reliability a | P1 | R2a | 1 |
-| S-0166 | F-PLG-0016 | Technology registry update process: candidate intake, evidence class, verification, review, signed data-pack r | P1 | R2a | 1 |
+| S-0164 | F-BRW-0712 | Advanced browser network diagnostics: request inspector, resource timing, redirect analysis, response metadata | P2 | R2 | 1 |
+| S-0165 | F-UIX-0556 | Download-engine benchmark suite: throughput, concurrent connections, CPU, RAM, battery, recovery reliability a | P1 | R2 | 1 |
+| S-0166 | F-PLG-0016 | Technology registry update process: candidate intake, evidence class, verification, review, signed data-pack r | P1 | R2 | 1 |
 | S-0167 | F-MSC-0060 | External dependency governance: pinned versions, licence check, published advisories watch, compatibility and  | P1 | R1a | 1 |
 | S-0168 | F-AOS-0075 | Localisation of file metadata and multilingual media-track names (language codes shown as Arabic/English names | P1 | R1b | 1 |
 | S-0169 | F-BRW-0713 | Import of download lists and metadata from other download managers where the format is documented (aria2 input | P2 | R3 | 1 |
 | S-0170 | F-PRO-0281 | Identification and diagnostics for specialised or proprietary transports (Zixi, NDI, SMPTE ST 2110, RTCP insid | P4 | Unscheduled | 7 |
-| S-0171 | F-UIX-0557 | Structured local logs and performance metrics with reproducible bug-report bundles (redacted), on device only  | P1 | R2a | 1 |
+| S-0171 | F-UIX-0557 | Structured local logs and performance metrics with reproducible bug-report bundles (redacted), on device only  | P1 | R2 | 1 |
 
 ## 6. Proposed release changes of existing rows
 

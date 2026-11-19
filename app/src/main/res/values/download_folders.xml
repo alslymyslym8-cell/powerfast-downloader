@@ -1,0 +1,7 @@
+<resources>
+    <string name="folder_grant_failed">تعذّر الاحتفاظ بإذن الوصول إلى هذا المجلد</string>
+    <string name="folder_unfavorite">إزالة من المفضلة</string>
+    <string name="folder_favorite">إضافة إلى المفضلة</string>
+    <string name="folder_browse">تصفح المجلدات أو بطاقة الذاكرة</string>
+    <string name="folder_save_default">حفظ كمجلد افتراضي</string>
+</resources>

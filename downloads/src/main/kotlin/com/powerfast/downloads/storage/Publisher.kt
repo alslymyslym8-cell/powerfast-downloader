@@ -68,18 +68,43 @@ internal class Publisher(private val context: Context) {
      * since nobody can be asked in the background) writes "name (1).ext"; OVERWRITE replaces the old file when
      * this app may delete it (else renames); SKIP keeps the existing file and discards the new copy.
      */
-    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME): Published {
+    @Synchronized
+    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, destination: String? = null): Published {
         val name = FileNames.sanitize(wantedName)
+        if (destination?.startsWith("content://") == true) {
+            return try {
+                TreePublisher(context.contentResolver).publish(src, Uri.parse(destination), name, mimeFor(name, serverMime), policy)
+            } catch (e: Exception) {
+                throw classify(e)
+            }
+        }
         val existing = findExisting(name)
-        when (ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)) {
+        val decision = ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)
+        when (decision) {
             ConflictRules.FileDecision.KEEP_EXISTING -> {
                 src.delete()
                 return Published(existing!!, name, keptExisting = true)
             }
-            ConflictRules.FileDecision.OVERWRITE -> deletePublished(existing, name)
-            ConflictRules.FileDecision.WRITE_NEW_NAME -> Unit
+            ConflictRules.FileDecision.OVERWRITE, ConflictRules.FileDecision.WRITE_NEW_NAME -> Unit
         }
-        return if (Build.VERSION.SDK_INT >= 29) publishMediaStore(src, name, mimeFor(name, serverMime)) else publishLegacy(src, name)
+        val overwrite = decision == ConflictRules.FileDecision.OVERWRITE
+        return if (Build.VERSION.SDK_INT >= 29) {
+            publishMediaStore(src, name, mimeFor(name, serverMime), existing.takeIf { overwrite })
+        } else {
+            publishLegacy(src, name, overwrite)
+        }
+    }
+
+    /** Only a positively identified filesystem imposes this limit; opaque/cloud trees stay eligible. */
+    fun fatSizeError(destination: String, size: Long?): String? {
+        if (size == null || size <= FileSizeLimit.FAT_MAX_BYTES || !destination.startsWith("content://")) return null
+        val tree = Uri.parse(destination)
+        if (tree.authority != "com.android.externalstorage.documents") return null
+        val volume = runCatching { android.provider.DocumentsContract.getTreeDocumentId(tree).substringBefore(':') }.getOrNull() ?: return null
+        val fat = runCatching {
+            File("/proc/self/mounts").useLines { lines -> FileSizeLimit.knownFatVolume(lines, volume) }
+        }.getOrDefault(false)
+        return if (fat) context.getString(com.powerfast.downloads.R.string.pf_fat_file_limit) else null
     }
 
     /** URI of a file named [name] in Download/PowerFast that this app can see, or null. */
@@ -102,7 +127,7 @@ internal class Publisher(private val context: Context) {
     }
 
     @RequiresApi(29)
-    private fun publishMediaStore(src: File, name: String, mime: String): Published {
+    private fun publishMediaStore(src: File, name: String, mime: String, replaceUri: String?): Published {
         val resolver = context.contentResolver
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val values = ContentValues().apply {
@@ -120,24 +145,28 @@ internal class Publisher(private val context: Context) {
             val pfd = resolver.openFileDescriptor(uri, "w") ?: throw IOException("no descriptor for $uri")
             pfd.use { d ->
                 FileOutputStream(d.fileDescriptor).channel.use { out ->
-                    FileInputStream(src).channel.use { input ->
-                        var pos = 0L
-                        val size = input.size()
-                        while (pos < size) pos += input.transferTo(pos, size - pos, out)
+                    FileInputStream(src).use { input ->
+                        input.copyTo(java.nio.channels.Channels.newOutputStream(out))
                     }
                     out.force(true)
                 }
             }
             values.clear()
             values.put(MediaStore.MediaColumns.IS_PENDING, 0)
-            resolver.update(uri, values, null, null)
+            if (resolver.update(uri, values, null, null) != 1) throw IOException("MediaStore did not publish $uri")
         } catch (e: Exception) {
             runCatching { resolver.delete(uri, null, null) }
             throw classify(e)
         }
-        val finalName = resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+        // Keep the previous file until its replacement is durable and visible.
+        if (replaceUri != null && runCatching { resolver.delete(Uri.parse(replaceUri), null, null) }.getOrNull() == 1) {
+            values.clear()
+            values.put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            runCatching { resolver.update(uri, values, null, null) }
+        }
+        val finalName = runCatching { resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0) else null
-        } ?: name
+        } }.getOrNull() ?: name
         src.delete()
         return Published(uri.toString(), finalName)
     }
@@ -145,30 +174,32 @@ internal class Publisher(private val context: Context) {
     @Suppress("DEPRECATION")
     private fun publicDirLegacy(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), SUBDIR)
 
-    private fun publishLegacy(src: File, name: String): Published {
+    private fun publishLegacy(src: File, name: String, overwrite: Boolean): Published {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             throw PublishException(FailureKind.STORAGE_DENIED, "storage permission not granted (needed on Android 8–9)")
         }
         val dir = publicDirLegacy()
         if (!dir.isDirectory && !dir.mkdirs()) throw PublishException(FailureKind.STORAGE_DENIED, "cannot create $dir")
-        val finalName = FileNames.deduplicate(name) { File(dir, it).exists() }
+        val finalName = if (overwrite) name else FileNames.deduplicate(name) { File(dir, it).exists() }
         val dest = File(dir, finalName)
         // §24 containment: the canonical target must stay inside Download/PowerFast.
         if (dest.canonicalFile.parentFile != dir.canonicalFile) throw PublishException(FailureKind.STORAGE_DENIED, "name escapes the folder")
         try {
             if (!src.renameTo(dest)) {
-                FileInputStream(src).channel.use { input ->
-                    FileOutputStream(dest).channel.use { out ->
-                        var pos = 0L
-                        val size = input.size()
-                        while (pos < size) pos += input.transferTo(pos, size - pos, out)
-                        out.force(true)
+                // Cross-volume copy: stage beside the destination so the final rename is atomic.
+                val stage = File.createTempFile(".powerfast-", ".part", dir)
+                try {
+                    FileOutputStream(stage).use { out ->
+                        FileInputStream(src).use { input -> input.copyTo(out) }
+                        out.fd.sync()
                     }
+                    if (!stage.renameTo(dest)) throw IOException("cannot publish $finalName")
+                    src.delete()
+                } finally {
+                    stage.delete()
                 }
-                src.delete()
             }
         } catch (e: Exception) {
-            dest.delete()
             throw classify(e)
         }
         MediaScannerConnection.scanFile(context, arrayOf(dest.absolutePath), null, null)
@@ -180,8 +211,11 @@ internal class Publisher(private val context: Context) {
     fun deletePublished(uri: String?, name: String) {
         if (uri == null) return
         try {
-            if (Build.VERSION.SDK_INT >= 29) {
-                context.contentResolver.delete(Uri.parse(uri), null, null)
+            val target = Uri.parse(uri)
+            if (android.provider.DocumentsContract.isDocumentUri(context, target)) {
+                android.provider.DocumentsContract.deleteDocument(context.contentResolver, target)
+            } else if (Build.VERSION.SDK_INT >= 29) {
+                context.contentResolver.delete(target, null, null)
             } else {
                 val f = File(publicDirLegacy(), FileNames.sanitize(name))
                 if (f.canonicalFile.parentFile == publicDirLegacy().canonicalFile) f.delete()
@@ -194,6 +228,9 @@ internal class Publisher(private val context: Context) {
     private fun classify(e: Exception): PublishException {
         if (e is PublishException) return e
         val msg = e.message ?: e.javaClass.simpleName
+        if (msg.contains("EFBIG", ignoreCase = true) || msg.contains("File too large", ignoreCase = true)) {
+            return PublishException(FailureKind.STORAGE_DENIED, context.getString(com.powerfast.downloads.R.string.pf_file_too_large))
+        }
         val kind = if (isNoSpace(msg)) FailureKind.NO_SPACE else FailureKind.STORAGE_DENIED
         return PublishException(kind, "publish failed: $msg")
     }

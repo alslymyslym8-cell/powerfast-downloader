@@ -51,6 +51,21 @@ object Platform {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) toast(context, context.getString(R.string.link_copied))
     }
 
+    fun shareFile(context: Context, target: String?, mime: String?) {
+        val uri = target?.let(Uri::parse)
+        if (uri == null || uri.scheme != "content") {
+            toast(context, context.getString(R.string.open_unavailable))
+            return
+        }
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = mime ?: "*/*"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri(null, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startSafely(context, Intent.createChooser(send, null))
+    }
+
     fun shareText(context: Context, text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         try {
@@ -79,14 +94,21 @@ object Platform {
         }
     }
 
-    /** First http(s) link on the clipboard, or null. Only called while the app is in front. */
+    /** Capture text and web URIs without loading a clipboard provider or opening attachments. */
     fun clipboardUrl(context: Context): String? {
         val cm = context.getSystemService(ClipboardManager::class.java) ?: return null
         val clip = runCatching { cm.primaryClip }.getOrNull() ?: return null
-        if (clip.itemCount == 0) return null
-        val text = clip.getItemAt(0).coerceToText(context) ?: return null
-        return Capture.firstUrl(text)
+        for (i in 0 until clip.itemCount) {
+            val item = clip.getItemAt(i)
+            item.text?.let { Capture.firstUrl(it) }?.let { return it }
+            item.uri?.toString()?.let { Capture.firstUrl(it) }?.let { return it }
+        }
+        return null
     }
+
+    fun clipboardTimestamp(context: Context): Long? = runCatching {
+        context.getSystemService(ClipboardManager::class.java)?.primaryClipDescription?.timestamp
+    }.getOrNull()
 
     fun freeBytes(context: Context): Long? = runCatching {
         val dir = context.getExternalFilesDir(null) ?: context.filesDir

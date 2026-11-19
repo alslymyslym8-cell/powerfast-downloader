@@ -1,0 +1,7 @@
+<resources>
+    <string name="queue_order">ترتيب الطابور</string>
+    <string name="queue_to_top">إلى أول الطابور</string>
+    <string name="queue_up">نقل لأعلى</string>
+    <string name="queue_down">نقل لأسفل</string>
+    <string name="queue_to_bottom">إلى آخر الطابور</string>
+</resources>

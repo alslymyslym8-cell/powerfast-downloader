@@ -1,5 +1,6 @@
 package com.powerfast.downloader.ui.settings
 
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import android.app.AlarmManager
 import android.content.Intent
 import android.net.Uri
@@ -47,7 +48,7 @@ import com.powerfast.model.HostRule
 import com.powerfast.model.NamedProxy
 import com.powerfast.model.Settings
 
-private enum class MoreDialog { DUPLICATE, FILE_EXISTS, WINDOW, PROXIES, HOST_RULES, LOW_SPACE }
+private enum class MoreDialog { DUPLICATE, FILE_EXISTS, WINDOW, PROXIES, HOST_RULES, LOW_SPACE, WIFI_ABOVE }
 
 /**
  * R1a increment 2 settings rows (duplicate / file-exists policy, per-host limits, daily window, exact alarms,
@@ -92,6 +93,10 @@ fun MoreSettingsSection(s: Settings, vm: SettingsViewModel) {
         if (s.hostRules.isEmpty()) stringResource(R.string.more_none) else s.hostRules.joinToString(", ") { "${it.pattern}: ${it.maxConnections}" },
         stringResource(R.string.more_host_rules_note),
     ) { dialog = MoreDialog.HOST_RULES }
+    Row2(
+        stringResource(R.string.more_wifi_above),
+        s.wifiAboveBytes?.let { stringResource(R.string.more_mb, Fmt.num(it shr 20)) } ?: stringResource(R.string.more_none),
+    ) { dialog = MoreDialog.WIFI_ABOVE }
     Row2(stringResource(R.string.more_low_space), stringResource(R.string.more_mb, Fmt.num(s.lowSpaceThresholdBytes shr 20)), stringResource(R.string.more_low_space_note)) {
         dialog = MoreDialog.LOW_SPACE
     }
@@ -136,6 +141,14 @@ fun MoreSettingsSection(s: Settings, vm: SettingsViewModel) {
         MoreDialog.FILE_EXISTS -> ChoiceDialog(
             title = stringResource(R.string.more_file_exists), options = policies, selected = s.fileExistsPolicy,
             onSelect = { p -> vm.update { it.copy(fileExistsPolicy = p) } }, onDismiss = { dialog = null },
+        )
+        MoreDialog.WIFI_ABOVE -> ChoiceDialog(
+            title = stringResource(R.string.more_wifi_above),
+            options = listOf(0L to stringResource(R.string.more_none)) +
+                listOf(10L, 50L, 100L, 250L, 500L, 1024L).map { (it shl 20) to stringResource(R.string.more_mb, Fmt.num(it)) },
+            selected = s.wifiAboveBytes ?: 0L,
+            onSelect = { bytes -> vm.update { it.copy(wifiAboveBytes = bytes.takeIf { n -> n > 0 }) } },
+            onDismiss = { dialog = null },
         )
         MoreDialog.LOW_SPACE -> ChoiceDialog(
             title = stringResource(R.string.more_low_space),
@@ -206,7 +219,7 @@ internal fun parseHostRules(text: String): List<HostRule>? {
         if (line.isEmpty()) continue
         val host = line.substringBefore('=', "").trim()
         val n = line.substringAfter('=', "").trim().toIntOrNull()
-        if (host.isEmpty() || host.contains(' ') || n == null || n !in 1..16) return null
+        if (host.isEmpty() || host.contains(' ') || n == null || n !in 1..MAX_DOWNLOAD_CONNECTIONS) return null
         out += HostRule(host, n)
     }
     return out

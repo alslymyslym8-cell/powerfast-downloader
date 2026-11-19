@@ -10,6 +10,15 @@ import java.nio.charset.StandardCharsets
 
 class FileNamesTest {
     @Test
+    fun cleanNamePreservesRealExtension() {
+        assertEquals("My File.pdf", FileNames.cleaned("My%20File.pdf"))
+        assertEquals("video.mp4", FileNames.cleaned("video.mp4?utm_source=x&fbclid=y"))
+        assertEquals("archive.zip", FileNames.cleaned("archive.zip.zip"))
+        assertEquals("photo.jpg.exe", FileNames.cleaned("photo.jpg.exe"))
+        assertEquals("report.tar.gz", FileNames.cleaned("report.tar.gz"))
+    }
+
+    @Test
     fun pathTraversalIsContained() {
         assertEquals("passwd", FileNames.sanitize("../../etc/passwd"))
         assertEquals("evil.txt", FileNames.sanitize("..\\..\\windows\\evil.txt"))

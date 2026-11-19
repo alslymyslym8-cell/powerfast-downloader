@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filters_title">فرز وتصفية</string>
+    <string name="sort_order">ترتيب الطابور</string>
+    <string name="sort_name">الاسم</string>
+    <string name="sort_size">الحجم</string>
+    <string name="sort_time">وقت الإضافة</string>
+    <string name="sort_category">الفئة</string>
+    <string name="sort_title">الفرز</string>
+    <string name="sort_reverse">ترتيب تنازلي</string>
+    <string name="sort_apply">تطبيق الترتيب على الطابور</string>
+    <string name="filters_status">الحالة</string>
+    <string name="filters_today">اليوم</string>
+    <string name="filters_week">آخر سبعة أيام</string>
+    <string name="filters_from">من تاريخ</string>
+    <string name="filters_until">إلى تاريخ</string>
+    <string name="filters_reset">مسح عوامل التصفية</string>
+    <string name="clear_completed">مسح المكتملة</string>
+    <string name="clear_failed">مسح الفاشلة</string>
+    <string name="clear_all_downloads">مسح جميع التنزيلات</string>
+    <string name="group_video">فيديو</string>
+    <string name="group_audio">صوت</string>
+    <string name="group_image">صور</string>
+    <string name="group_text">مستندات</string>
+    <string name="group_archive">أرشيفات</string>
+    <string name="group_app">تطبيقات</string>
+    <string name="group_other">أخرى</string>
+</resources>

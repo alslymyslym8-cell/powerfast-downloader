@@ -108,7 +108,12 @@ data class AddRequest(
     val proxyName: String? = null,
     /** Duplicate-link policy for this add; null = the setting (an interactive ASK has already asked). */
     val onDuplicate: ConflictPolicy? = null,
+    /** Saved SAF tree, or Download/PowerFast for the public collection. Null inherits settings. */
+    val destination: String? = null,
 )
+
+/** Upper bound for the R1a 1/4/16/32-part transfer profiles. */
+const val MAX_DOWNLOAD_CONNECTIONS = 32
 
 data class Settings(
     val defaultConnections: Int = 8,          // S1 Tab S7+: ≤ 8 writers on FUSE
@@ -137,6 +142,11 @@ data class Settings(
     val exactAlarms: Boolean = true,
     /** Daily download window "HH:MM-HH:MM" (B-0596); null = always. */
     val dailyWindow: String? = null,
+    val checkpointSeconds: Int = 2,
+    /** Null uses the default time budget. Zero disables retries. */
+    val maxRetries: Int? = null,
+    /** When set, require Wi-Fi for tasks larger than this many bytes. */
+    val wifiAboveBytes: Long? = null,
 )
 
 /** Everything the UI may ask of the download service. Implemented in :downloads. */
@@ -151,6 +161,9 @@ interface DownloadsApi {
     suspend fun cancel(id: Long)
     suspend fun delete(id: Long, deleteFile: Boolean)
     suspend fun move(id: Long, toPosition: Int)
+    suspend fun applyQueueOrder(orderedIds: List<Long>) {
+        orderedIds.forEachIndexed { index, id -> move(id, index) }
+    }
     suspend fun pauseAll()
     suspend fun resumeAll()
     suspend fun updateSettings(transform: (Settings) -> Settings)

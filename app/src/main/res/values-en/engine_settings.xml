@@ -1,0 +1,5 @@
+<resources>
+    <string name="settings_retry_limit">Maximum retries</string>
+    <string name="settings_retry_default">Auto</string>
+    <string name="settings_checkpoint_seconds">Save progress interval in seconds</string>
+</resources>

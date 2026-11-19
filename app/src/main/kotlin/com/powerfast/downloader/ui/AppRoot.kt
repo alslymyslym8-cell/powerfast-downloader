@@ -20,6 +20,10 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -43,6 +47,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
@@ -155,16 +160,44 @@ fun AppRoot(
         fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
 
         fun openAdd(prefill: String?, shared: Boolean) {
-            val url = prefill ?: if (settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
+            val url = prefill ?: if (!shared && settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
             addVm.open(url, shared, settings)
             addOpen = true
         }
 
-        val openItem: (DownloadItem) -> Unit = { item ->
-            scope.launch {
-                val target = runCatching { downloadsVm.openTarget(item.id) }.getOrNull()
-                Platform.openFile(context, target, item.mimeType)
+        var completedChoice by remember { mutableStateOf<DownloadItem?>(null) }
+        val openItem: (DownloadItem) -> Unit = { item -> completedChoice = item }
+        completedChoice?.let { item ->
+            var resolved by remember(item.id) { mutableStateOf(false) }
+            var target by remember(item.id) { mutableStateOf<String?>(null) }
+            LaunchedEffect(item.id) {
+                val candidate = downloadsVm.openTarget(item.id)
+                target = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    candidate?.takeIf { value ->
+                        runCatching {
+                            context.contentResolver.openFileDescriptor(android.net.Uri.parse(value), "r")?.use { true } ?: false
+                        }.getOrDefault(false)
+                    }
+                }
+                resolved = true
             }
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { completedChoice = null },
+                title = { Text(item.fileName) },
+                text = { Text(stringResource(if (resolved && target == null) R.string.finished_unavailable else R.string.finished_choose)) },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(enabled = target != null, onClick = {
+                        completedChoice = null
+                        Platform.openFile(context, target, item.mimeType)
+                    }) { Text(stringResource(R.string.action_open)) }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        completedChoice = null
+                        openAdd(item.url, shared = false)
+                    }) { Text(stringResource(R.string.finished_again)) }
+                },
+            )
         }
 
         // Links from the share sheet, "open with" and the launcher shortcut (B1).
@@ -173,7 +206,11 @@ fun AppRoot(
             val c = capture ?: return@LaunchedEffect
             while (stack.size > 1) stack.removeAt(stack.lastIndex)
             homeTab = 0
-            openAdd(c.url, c.fromShare)
+            torrentAdd = null
+            streamPick = null
+            val links = c.sharedLinks
+            addVm.reviewSharedLinks(if (links.size > 1) links else emptyList())
+            if (links.size > 1) addOpen = false else openAdd(c.url, c.fromShare)
             onCaptureConsumed()
         }
 
@@ -185,6 +222,29 @@ fun AppRoot(
                 is Incoming.Stream -> { addOpen = false; streamPick = i.pick }
             }
             onIncomingConsumed()
+        }
+
+        // B-0029: Android only permits clipboard access while our activity has window focus.
+        val foreground = LocalWindowInfo.current.isWindowFocused
+        var lastClipboardTime by rememberSaveable { mutableStateOf<Long?>(null) }
+        val canOfferClipboard = foreground && settings.clipboardOnOpen && capture == null && inc == null &&
+            !addOpen && torrentAdd == null && streamPick == null && addVm.pendingSharedLinks.isEmpty() &&
+            stack.last() == Route.Home && homeTab == TAB_DOWNLOADS
+        LaunchedEffect(canOfferClipboard) {
+            if (!canOfferClipboard) return@LaunchedEffect
+            val timestamp = Platform.clipboardTimestamp(context) ?: return@LaunchedEffect
+            if (timestamp == lastClipboardTime) return@LaunchedEffect
+            val link = Platform.clipboardUrl(context) ?: return@LaunchedEffect
+            lastClipboardTime = timestamp
+            val result = snackbar.showSnackbar(
+                message = context.getString(R.string.capture_clipboard_offer),
+                actionLabel = context.getString(R.string.action_add_download),
+                withDismissAction = true,
+                duration = SnackbarDuration.Long,
+            )
+            if (result == SnackbarResult.ActionPerformed && Platform.clipboardTimestamp(context) == timestamp) {
+                openAdd(link, shared = false)
+            }
         }
 
         // The add sheet hands a magnet link or a manifest to the torrent / streams sheet.
@@ -221,9 +281,13 @@ fun AppRoot(
 
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when (val route = stack.last()) {
-                Route.Home -> Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        when (homeTab) {
+                Route.Home -> com.powerfast.downloader.ui.theme.HomeMenu(
+                    tab = homeTab,
+                    selectTab = { homeTab = it },
+                    browser = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
+                    toggleTheme = { settingsVm.update { it.copy(theme = if (dark) "light" else "dark") } },
+                ) {
+                    when (homeTab) {
                             TAB_DOWNLOADS -> DownloadsScreen(
                                 vm = downloadsVm,
                                 snackbarHostState = snackbar,
@@ -242,33 +306,6 @@ fun AppRoot(
                                 onTorrentSettings = { push(Route.TorrentSettings) },
                             )
                         }
-                    }
-                    NavigationBar {
-                        NavigationBarItem(
-                            selected = homeTab == TAB_DOWNLOADS,
-                            onClick = { homeTab = TAB_DOWNLOADS },
-                            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_downloads)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_TORRENTS,
-                            onClick = { homeTab = TAB_TORRENTS },
-                            icon = { Icon(Icons.Filled.Hub, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_torrents)) },
-                        )
-                        NavigationBarItem(
-                            selected = false,
-                            onClick = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
-                            icon = { Icon(Icons.Filled.Public, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_browser)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_MORE,
-                            onClick = { homeTab = TAB_MORE },
-                            icon = { Icon(Icons.Filled.MoreHoriz, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_more)) },
-                        )
-                    }
                 }
                 is Route.Details -> DetailsScreen(
                     id = route.id,
@@ -285,6 +322,31 @@ fun AppRoot(
                 is Route.TorrentDetails -> TorrentDetailsRoute(route.id, onBack = { pop() })
                 Route.TorrentSettings -> TorrentSettingsRoute(onBack = { pop() })
             }
+        }
+
+        if (!addOpen && torrentAdd == null && streamPick == null && addVm.pendingSharedLinks.isNotEmpty()) {
+            AlertDialog(
+                onDismissRequest = { addVm.reviewSharedLinks(emptyList()) },
+                title = { Text(stringResource(R.string.action_add_download)) },
+                text = {
+                    LazyColumn {
+                        items(addVm.pendingSharedLinks, key = { it }) { link ->
+                            TextButton(
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = {
+                                    addVm.selectSharedLink(link)
+                                    openAdd(link, shared = true)
+                                },
+                            ) { Text(Fmt.isolate(link)) }
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { addVm.reviewSharedLinks(emptyList()) }) {
+                        Text(stringResource(R.string.action_cancel))
+                    }
+                },
+            )
         }
 
         if (addOpen) {

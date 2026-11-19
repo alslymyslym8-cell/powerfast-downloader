@@ -1,5 +1,8 @@
 package com.powerfast.downloader.ui.settings
 
+import android.content.ComponentName
+import android.content.pm.PackageManager
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -26,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import com.powerfast.downloader.ui.theme.appearanceToolbarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,7 +80,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
     val language = SettingsViewModel.currentLanguage()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
+        topBar = { TopAppBar(colors = appearanceToolbarColors(), title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { padding ->
         Column(
@@ -101,9 +105,9 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
                 value = Fmt.num(s.defaultConnections),
                 supporting = stringResource(R.string.settings_connections_note),
                 canDecrease = s.defaultConnections > 1,
-                canIncrease = s.defaultConnections < 16,
+                canIncrease = s.defaultConnections < MAX_DOWNLOAD_CONNECTIONS,
                 onDecrease = { vm.update { it.copy(defaultConnections = (it.defaultConnections - 1).coerceAtLeast(1)) } },
-                onIncrease = { vm.update { it.copy(defaultConnections = (it.defaultConnections + 1).coerceAtMost(16)) } },
+                onIncrease = { vm.update { it.copy(defaultConnections = (it.defaultConnections + 1).coerceAtMost(MAX_DOWNLOAD_CONNECTIONS)) } },
             )
             val limit = s.globalSpeedLimitBytesPerSecond
             ValueRow(
@@ -115,6 +119,35 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
                 checked = s.autoRetry,
                 supporting = stringResource(R.string.settings_auto_retry_note, Fmt.num(s.retryBudgetMinutes)),
             ) { on -> vm.update { it.copy(autoRetry = on) } }
+            val maxRetries = s.maxRetries
+            StepperRow(
+                title = stringResource(R.string.settings_retry_limit),
+                value = maxRetries?.let { Fmt.num(it) } ?: stringResource(R.string.settings_retry_default),
+                canDecrease = maxRetries != null,
+                canIncrease = maxRetries == null || maxRetries < 128,
+                onDecrease = { vm.update { it.copy(maxRetries = it.maxRetries?.minus(1)?.takeIf { n -> n >= 0 }) } },
+                onIncrease = { vm.update { it.copy(maxRetries = ((it.maxRetries ?: -1) + 1).coerceAtMost(128)) } },
+            )
+            StepperRow(
+                title = stringResource(R.string.settings_checkpoint_seconds),
+                value = Fmt.num(s.checkpointSeconds),
+                canDecrease = s.checkpointSeconds > 1,
+                canIncrease = s.checkpointSeconds < 5,
+                onDecrease = { vm.update { it.copy(checkpointSeconds = (it.checkpointSeconds - 1).coerceAtLeast(1)) } },
+                onIncrease = { vm.update { it.copy(checkpointSeconds = (it.checkpointSeconds + 1).coerceAtMost(5)) } },
+            )
+            val linkHandler = remember(context) { ComponentName(context, "com.powerfast.downloader.capture.HttpLinkHandler") }
+            var handlesLinks by remember(linkHandler) {
+                mutableStateOf(context.packageManager.getComponentEnabledSetting(linkHandler) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED)
+            }
+            SwitchRow(label = stringResource(R.string.capture_links_setting), checked = handlesLinks) { enabled ->
+                context.packageManager.setComponentEnabledSetting(
+                    linkHandler,
+                    if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+                handlesLinks = enabled
+            }
             SwitchRow(label = stringResource(R.string.settings_clipboard), checked = s.clipboardOnOpen) { on -> vm.update { it.copy(clipboardOnOpen = on) } }
             HorizontalDivider()
 
@@ -129,7 +162,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_storage))
-            ValueRow(stringResource(R.string.settings_destination), s.destinationLabel, ltrValue = true) { dialog = SettingDialog.DESTINATION }
+            ValueRow(stringResource(R.string.settings_destination), com.powerfast.downloader.ui.common.folderLabel(s.destinationLabel), ltrValue = true) { dialog = SettingDialog.DESTINATION }
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_notifications))
@@ -156,6 +189,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_interface))
+            com.powerfast.downloader.ui.theme.AppearanceSettings()
             ValueRow(stringResource(R.string.settings_language), stringResource(languageLabel(language))) { dialog = SettingDialog.LANGUAGE }
             ValueRow(stringResource(R.string.settings_theme), stringResource(themeLabel(s.theme))) { dialog = SettingDialog.THEME }
             val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -172,6 +206,9 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
 
             SectionTitle(stringResource(R.string.settings_group_about))
             ValueRow(stringResource(R.string.settings_version), BuildConfig.VERSION_NAME, ltrValue = true, onClick = null)
+            ValueRow(stringResource(R.string.pf_updates), null) {
+                context.startActivity(android.content.Intent(context, com.powerfast.downloader.update.UpdateActivity::class.java))
+            }
             ValueRow(stringResource(R.string.settings_licences), null, onClick = onLicences)
         }
     }
@@ -205,13 +242,12 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             onConfirm = { v -> vm.update { it.copy(proxy = v.ifBlank { null }) } },
             onDismiss = { dialog = null },
         )
-        SettingDialog.DESTINATION -> TextInputDialog(
-            title = stringResource(R.string.settings_destination),
-            initial = s.destinationLabel,
-            label = stringResource(R.string.settings_destination),
-            ltr = true,
-            validate = { v -> if (v.isNotBlank()) null else "" },
-            onConfirm = { v -> vm.update { it.copy(destinationLabel = v.trim().trim('/')) } },
+        SettingDialog.DESTINATION -> com.powerfast.downloader.ui.common.DestinationChooser(
+            current = s.destinationLabel,
+            onSelect = { folder ->
+                vm.update { it.copy(destinationLabel = folder) }
+                dialog = null
+            },
             onDismiss = { dialog = null },
         )
         SettingDialog.LANGUAGE -> ChoiceDialog(

@@ -2,6 +2,7 @@ import com.github.jk1.license.filter.LicenseBundleNormalizer
 import com.github.jk1.license.render.InventoryHtmlReportRenderer
 import com.github.jk1.license.render.JsonReportRenderer
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.net.URI
 
 // :app — PowerFast Downloader UI (R1a, D-101). Talks to the download service only through
 // com.powerfast.model.DownloadsApi (:model); see PowerFastApp.kt for the single injection seam.
@@ -16,12 +17,21 @@ plugins {
 // No key is stored in this repository.
 val releaseKeystore: String? = System.getenv("PF_KEYSTORE_FILE")
 
+// Base directory containing powerfast-update.json and powerfast-<version>-release.apk.
+val updateBase = URI(System.getenv("PF_UPDATE_BASE_URL")?.takeIf { it.isNotBlank() }
+    ?: "https://github.com/alslymyslym8-cell/powerfast-downloader/releases/latest/download/")
+require(updateBase.scheme == "https" && updateBase.host != null && updateBase.rawUserInfo == null &&
+    updateBase.port in setOf(-1, 443) && updateBase.rawQuery == null && updateBase.rawFragment == null)
+val updateBaseUrl = updateBase.toASCIIString().trimEnd('/') + "/"
+
 android {
     namespace = "com.powerfast.downloader"
     compileSdk = 36
 
     defaultConfig {
+        buildConfigField("String", "UPDATE_BASE_URL", "\"$updateBaseUrl\"")
         applicationId = "com.powerfast.downloader" // permanent (D-094)
+        testInstrumentationRunner = "com.powerfast.downloader.widget.WidgetAcceptance"
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
@@ -76,6 +86,7 @@ kotlin {
 }
 
 dependencies {
+    testImplementation(libs.junit4)
     implementation(project(":core"))
     implementation(project(":model"))
     implementation(project(":downloads"))
@@ -83,6 +94,7 @@ dependencies {
     implementation(project(":torrent"))
     implementation(project(":streams"))
     implementation(project(":browser"))
+    testImplementation(libs.junit4)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

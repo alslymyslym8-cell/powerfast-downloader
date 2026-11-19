@@ -48,9 +48,25 @@ class AddViewModel : ViewModel() {
         private set
     var name by mutableStateOf("")
         private set
+    var cleanNames by mutableStateOf(false)
+        private set
+    private var originalName = ""
+
+    fun toggleCleanName(enabled: Boolean) {
+        if (enabled) {
+            originalName = name
+            if (name.isNotBlank()) name = com.powerfast.core.util.FileNames.cleaned(name)
+        } else {
+            name = originalName
+        }
+        cleanNames = enabled
+    }
+
     var probe by mutableStateOf<ProbeUi>(ProbeUi.Idle)
         private set
     var networkRule by mutableStateOf(NetworkRule.ANY)
+    var selectedFolder by mutableStateOf<String?>(null)
+    var rememberFolder by mutableStateOf(false)
     var startPaused by mutableStateOf(false)
     var connections by mutableStateOf(8)
     var speedLimitKb by mutableStateOf("")
@@ -69,6 +85,17 @@ class AddViewModel : ViewModel() {
     var route by mutableStateOf<AddRoute?>(null)
         private set
 
+    var pendingSharedLinks by mutableStateOf<List<String>>(emptyList())
+        private set
+
+    fun reviewSharedLinks(links: List<String>) {
+        pendingSharedLinks = links
+    }
+
+    fun selectSharedLink(link: String) {
+        pendingSharedLinks = pendingSharedLinks - link
+    }
+
     fun consumeRoute() { route = null }
 
     private var probeJob: Job? = null
@@ -78,8 +105,12 @@ class AddViewModel : ViewModel() {
         probeJob?.cancel()
         url = ""
         name = ""
+        cleanNames = false
+        originalName = ""
         probe = ProbeUi.Idle
         fromShare = shared
+        selectedFolder = null
+        rememberFolder = false
         networkRule = settings.networkRule
         startPaused = false
         connections = settings.defaultConnections
@@ -148,13 +179,16 @@ class AddViewModel : ViewModel() {
             route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
             return
         }
-        if (done != null && name.isBlank()) name = done.result.fileName
+        if (done != null && name.isBlank()) {
+            originalName = done.result.fileName
+            name = if (cleanNames) com.powerfast.core.util.FileNames.cleaned(originalName) else originalName
+        }
     }
 
-    fun onNameChange(value: String) { name = value }
+    fun onNameChange(value: String) { cleanNames = false; name = value }
 
     fun keepOriginalName() {
-        (probe as? ProbeUi.Done)?.let { name = it.result.fileName }
+        (probe as? ProbeUi.Done)?.let { onNameChange(it.result.fileName) }
     }
 
     fun headers(): Map<String, String> = buildMap {
@@ -185,6 +219,7 @@ class AddViewModel : ViewModel() {
         busy = true
         val request = AddRequest(
             url = cleanUrl,
+            destination = selectedFolder,
             fileName = finalName.ifBlank { null },
             headers = headers(),
             connections = connections,
@@ -196,7 +231,14 @@ class AddViewModel : ViewModel() {
         )
         viewModelScope.launch {
             runCatching { api.add(request) }
-                .onSuccess { onAdded(request.fileName ?: cleanUrl) }
+                .onSuccess {
+                    val folder = request.destination
+                    if (rememberFolder && folder != null) {
+                        runCatching { api.updateSettings { it.copy(destinationLabel = folder) } }
+                            .onFailure { e -> onError(e.message ?: e.javaClass.simpleName) }
+                    }
+                    onAdded(request.fileName ?: cleanUrl)
+                }
                 .onFailure { onError(it.message ?: it.javaClass.simpleName) }
             busy = false
         }
@@ -238,7 +280,7 @@ class AddViewModel : ViewModel() {
     companion object {
         fun isHttpUrl(text: String): Boolean {
             val t = text.trim()
-            if (t.contains(' ')) return false
+            if (t.any { it.isWhitespace() }) return false
             val lower = t.lowercase()
             val rest = when {
                 lower.startsWith("https://") -> t.substring(8)

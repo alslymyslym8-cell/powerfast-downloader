@@ -1,0 +1,5 @@
+<resources>
+    <string name="finished_choose">Open the file or download it again?</string>
+    <string name="finished_unavailable">The saved file is missing or cannot be read.</string>
+    <string name="finished_again">Download again</string>
+</resources>

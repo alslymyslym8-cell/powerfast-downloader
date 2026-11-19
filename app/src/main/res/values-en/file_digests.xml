@@ -1,0 +1,9 @@
+<resources>
+    <string name="file_digests_action">Calculate file checksums</string>
+    <string name="file_digests_busy">Calculating checksums…</string>
+    <string name="file_digests_unavailable">Could not read the file to calculate its checksums.</string>
+    <string name="file_digests_compare">Compare with clipboard</string>
+    <string name="file_digests_invalid">Copy a hexadecimal checksum first.</string>
+    <string name="file_digests_match">Checksum matches.</string>
+    <string name="file_digests_mismatch">Checksum differs.</string>
+</resources>

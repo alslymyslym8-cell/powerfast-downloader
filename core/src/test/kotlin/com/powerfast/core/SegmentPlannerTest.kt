@@ -22,6 +22,22 @@ class SegmentPlannerTest {
     }
 
     @Test
+    fun arbitraryMinimumIsHonouredAlongWithBlockAlignment() {
+        for (minimum in listOf(32_769L, 100_000L, 164_000L)) {
+            for (size in listOf(100_000L, 210_000L, 240_000L, 900_000L)) {
+                val parts = SegmentPlanner.plan(size, 32, minimum)
+                assertEquals(0L, parts.first().start)
+                assertEquals(size, parts.last().end)
+                assertTrue(parts.size == 1 || parts.all { it.end - it.start >= minimum })
+                parts.zipWithNext().forEach { (a, b) ->
+                    assertEquals(a.end, b.start)
+                    assertEquals(0L, b.start % SegmentPlanner.BLOCK)
+                }
+            }
+        }
+    }
+
+    @Test
     fun smallFileGetsOneSegment() {
         assertEquals(1, SegmentPlanner.plan(300_000, 8, MIB).size)
     }

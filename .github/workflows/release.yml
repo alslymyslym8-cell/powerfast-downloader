@@ -9,6 +9,12 @@ on:
         description: 'versionCode for this build (integer, must increase)'
         required: true
         default: '1'
+      updateBaseUrl:
+        description: 'Optional official HTTPS directory that will host the manifest and APK'
+        required: false
+      changes:
+        description: 'Changes in this release for the in-app update screen'
+        required: true
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ jobs:
     timeout-minutes: 45
     # Secrets go only to the steps that need them, never to third-party actions (IR-10 #19).
     env:
+      PF_UPDATE_BASE_URL: ${{ inputs.updateBaseUrl }}
       PF_VERSION_CODE: ${{ github.event.inputs.versionCode }}
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +56,11 @@ jobs:
           cache-read-only: true # a release build never writes the shared Gradle cache
       - run: chmod +x gradlew
 
+      - name: Verify self-update identity fixtures
+        run: |
+          javac -d "$RUNNER_TEMP" app/src/main/java/com/powerfast/downloader/update/UpdateIdentity.java tools/update-fixtures/UpdateIdentityFixtures.java
+          java -cp "$RUNNER_TEMP" UpdateIdentityFixtures
+
       - name: Decode keystore to the runner's temp folder
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -71,6 +83,12 @@ jobs:
           mkdir -p dist
           cp "$APK" "dist/powerfast-${PF_VERSION_CODE}-release.apk"
           sha256sum dist/*.apk | tee dist/SHA256SUMS.txt
+          cp app/src/main/assets/update/install.html dist/install.html
+
+      - name: Generate release update manifest
+        env:
+          PF_RELEASE_CHANGES: ${{ inputs.changes }}
+        run: python3 tools/build_update_manifest.py "dist/powerfast-${PF_VERSION_CODE}-release.apk" "$PF_VERSION_CODE" "$PF_RELEASE_CHANGES"
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4

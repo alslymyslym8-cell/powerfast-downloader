@@ -1,0 +1,20 @@
+<resources>
+  <string name="pf_updates">تحديث PowerFast</string>
+  <string name="pf_check_opt_in">السماح بفحص التحديثات دوريًا عبر شبكة Wi-Fi غير مدفوعة</string>
+  <string name="pf_check_now">البحث عن تحديث</string>
+  <string name="pf_feed_loaded">تمت قراءة معلومات الإصدار.</string>
+  <string name="pf_releases">فتح صفحة إصدارات PowerFast</string>
+  <string name="pf_pick_manifest">اختيار ملف معلومات الإصدار الرسمي</string>
+  <string name="pf_pick_apk">اختيار APK للتحقق والتثبيت</string>
+  <string name="pf_install_help">اسمح لـ PowerFast بتثبيت التطبيقات في إعدادات أندرويد إن رغبت، ثم اختر APK مرة أخرى.</string>
+  <string name="pf_installed">أكمل أندرويد تثبيت التحديث.</string>
+  <string name="pf_refused">لم يكتمل التحديث. يمكنك متابعة استخدام النسخة المثبتة. افتح صفحة الإصدارات لتنزيل APK الرسمي. إذا رفض أندرويد التثبيت، راجع خيارات التثبيت المتقدمة على جهازك أو استخدم adb install -r على حاسوب موثوق.</string>
+  <string name="pf_update_help">نزّل APK الرسمي واختره هنا. يمكنك أيضًا اختيار ملف powerfast-update.json المطابق من الإصدار نفسه.</string>
+  <string name="pf_no_manifest">ابحث عن تحديث أو اختر ملف معلومات الإصدار.</string>
+  <string name="pf_current">لا يحتوي ملف الإصدار على تحديث أحدث من نسختك.</string>
+  <string name="pf_changes">إصدار %1$d\n%2$s</string>
+  <string name="pf_feed_failed">تعذّر قراءة معلومات الإصدار أو الملف. استخدم ملف الإصدار الرسمي وAPK المطابق، أو افتح صفحة الإصدارات.</string>
+  <string name="pf_wrong_apk">رُفض الملف. يجب أن يطابق بصمة الإصدار وتوقيع النسخة المثبتة وأن يكون تحديثًا أحدث لتطبيق PowerFast.</string>
+  <string name="pf_download_apk">تنزيل التحديث وتثبيته</string>
+  <string name="pf_install_guide">دليل التثبيت</string>
+</resources>

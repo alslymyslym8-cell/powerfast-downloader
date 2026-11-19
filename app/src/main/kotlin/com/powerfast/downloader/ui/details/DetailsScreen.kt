@@ -37,7 +37,10 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import com.powerfast.downloader.ui.theme.appearanceToolbarColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -95,6 +98,7 @@ fun DetailsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                colors = appearanceToolbarColors(),
                 title = { Text(stringResource(R.string.details_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
@@ -150,6 +154,29 @@ fun DetailsScreen(
             }
 
             ActionButtons(item, vm, onOpen)
+            if (item.state != DownloadState.COMPLETED) SourceLinks(item)
+
+            if (item.state != DownloadState.COMPLETED) {
+                val queue = items.orEmpty().withIndex().filter { it.value.state != DownloadState.COMPLETED }
+                val rank = queue.indexOfFirst { it.value.id == item.id }
+                if (rank >= 0 && queue.size > 1) {
+                    SectionTitle(stringResource(R.string.queue_order))
+                    val destinations = listOf(
+                        R.string.queue_to_top to 0,
+                        R.string.queue_up to rank - 1,
+                        R.string.queue_down to rank + 1,
+                        R.string.queue_to_bottom to queue.lastIndex,
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        destinations.forEach { (label, destination) ->
+                            TextButton(
+                                enabled = destination in queue.indices && destination != rank,
+                                onClick = { vm.move(item.id, queue[destination].index) },
+                            ) { Text(stringResource(label)) }
+                        }
+                    }
+                }
+            }
 
             SectionTitle(stringResource(R.string.details_segments))
             if (item.segments.isEmpty()) {
@@ -160,6 +187,9 @@ fun DetailsScreen(
 
             SectionTitle(stringResource(R.string.details_overview))
             Properties(item)
+            if (item.state == DownloadState.COMPLETED) {
+                FileDigests(item.id, vm::openTarget)
+            }
         }
     }
 
@@ -176,6 +206,7 @@ fun DetailsScreen(
 @Composable
 private fun ActionButtons(item: DownloadItem, vm: DownloadsViewModel, onOpen: (DownloadItem) -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when (primaryAction(item)) {
             RowAction.PAUSE -> Button(onClick = { vm.pause(item.id) }) { Text(stringResource(R.string.action_pause)) }
@@ -183,6 +214,14 @@ private fun ActionButtons(item: DownloadItem, vm: DownloadsViewModel, onOpen: (D
             RowAction.RETRY -> Button(onClick = { vm.retry(item.id) }) { Text(stringResource(R.string.action_retry)) }
             RowAction.OPEN -> Button(onClick = { onOpen(item) }) { Text(stringResource(R.string.action_open)) }
             null -> Unit
+        }
+        if (item.state == DownloadState.COMPLETED) {
+            OutlinedButton(onClick = {
+                scope.launch {
+                    val target = vm.openTarget(item.id)
+                    Platform.shareFile(context, target, item.mimeType)
+                }
+            }) { Text(stringResource(R.string.share_saved_file)) }
         }
         val label = stringResource(R.string.details_link)
         OutlinedButton(onClick = { Platform.copyText(context, label, item.url) }) {
@@ -290,7 +329,7 @@ private fun Properties(item: DownloadItem) {
     val rows = buildList {
         add(R.string.details_status to stateLabel(item))
         add(R.string.details_name to item.fileName)
-        add(R.string.details_path to "${item.destinationLabel}/${item.fileName}")
+        add(R.string.details_path to "${com.powerfast.downloader.ui.common.folderLabel(item.destinationLabel)}/${item.fileName}")
         add(R.string.details_link to item.url)
         add(R.string.details_percent to (percent?.let { "$it%" } ?: none))
         add(R.string.details_size to (total?.let { Fmt.bytes(it) } ?: stringResource(R.string.value_unknown)))

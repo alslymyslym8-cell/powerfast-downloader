@@ -1,5 +1,6 @@
 package com.powerfast.downloads.engine
 
+import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import com.powerfast.core.engine.DownloadConfig
 import com.powerfast.core.engine.DownloadListener
 import com.powerfast.core.engine.DownloadResult
@@ -29,9 +30,11 @@ import com.powerfast.core.util.Checksums
 import com.powerfast.downloads.DownloadsRuntime
 import com.powerfast.downloads.db.RoomJournal
 import com.powerfast.downloads.db.TaskEntity
+import com.powerfast.downloads.storage.StagingStorage
 import com.powerfast.downloads.storage.Publisher
 import com.powerfast.model.DownloadState
 import com.powerfast.model.FailureKind
+import com.powerfast.model.NetworkRule
 import com.powerfast.model.Settings
 import com.powerfast.model.WaitReason
 import java.io.File
@@ -93,6 +96,9 @@ internal class TaskRunner(
 
     private fun run() {
         var t = rt.dao.get(taskId) ?: return
+        // Check again on this worker: a network callback may arrive between queue selection and start.
+        rt.publisher.fatSizeError(t.destinationLabel, t.totalBytes)?.let { return fail(FailureKind.STORAGE_DENIED, it) }
+        if (parkForNetwork(t, t.totalBytes)) return
         // Proxy manager (A-0246/A-0248), fail closed: an unknown named proxy or a bad spec never goes direct.
         val route = try {
             ProxyChooser.route(t.proxyName, settings.proxy, settings.proxies.map { NamedProxy(it.name, it.spec) })
@@ -141,6 +147,9 @@ internal class TaskRunner(
                 p.code == 401 || p.code == 403 || p.code == 410 -> return failOrFailover(FailureKind.LINK_EXPIRED, "HTTP ${p.code}", p.code)
                 else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
+            // A successful probe establishes the size before discovery ranges or payload transfer.
+            rt.publisher.fatSizeError(t.destinationLabel, p.totalSize)?.let { return fail(FailureKind.STORAGE_DENIED, it) }
+            if (parkForNetwork(t, p.totalSize.takeIf { it > 0 })) return
             // Universal Resource Discovery (D-105, architecture §8): identify the resource and let the engine selection decide.
             val dv = Discovery.run(transport, t.url, p) { c ->
                 pauseHook = { c.cancel() }
@@ -179,7 +188,7 @@ internal class TaskRunner(
             val dir = temp.parentFile ?: rt.publisher.tempDir()
             // Free-space check before start (C-0278) → PAUSED with LOW_SPACE, resumed when space returns (API §2.2).
             val freeNow = rt.freeSpace()
-            val remainingNow = if (total != null && total > 0) total - t.doneBytes else null
+            val remainingNow = StagingStorage.remaining(temp, total, t.doneBytes)
             if (SpaceRule.shouldPause(freeNow, settings.lowSpaceThresholdBytes, remainingNow)) {
                 return lowSpace("needs ${(remainingNow ?: 0) shr 20} MiB, ${freeNow shr 20} MiB free")
             }
@@ -188,12 +197,12 @@ internal class TaskRunner(
             val connections = HostLimits.connectionsFor(t.url, t.maxConnections, settings.hostRules.map { HostLimits.HostRule(it.pattern, it.maxConnections) })
             val config = DownloadConfig(
                 blockSize = t.blockSize,
-                connections = connections.coerceIn(1, 16),
-                checkpointIntervalMs = 2_000,
+                connections = connections.coerceIn(1, MAX_DOWNLOAD_CONNECTIONS),
+                checkpointIntervalMs = settings.checkpointSeconds * 1_000L,
                 checkpointEveryBytes = 16L shl 20,
                 speedFloorBytesPerSec = floorBytesPerSec,
                 speedFloorWindowMs = 10_000,
-                maxRetriesPerSegment = 6,
+                maxRetriesPerSegment = if (settings.maxRetries == null && settings.autoRetry) 6 else 0,
             )
             val listener = object : DownloadListener {
                 override fun onProgress(committedOrWritten: Long, total: Long) {
@@ -203,7 +212,10 @@ internal class TaskRunner(
             dir.mkdirs()
             portal.expectBinary = expectsBinary(t.displayName, t.mimeType)
             val result: DownloadResult = if (total != null && total > 0) {
-                FileChannelStorage.open(temp).use { storage ->
+                StagingStorage(temp) { reserved ->
+                    if (reserved) rt.events.info(taskId, "SPACE_RESERVED", "reserved storage for the known-size transfer")
+                    else rt.events.info(taskId, "SPARSE_FALLBACK", "filesystem cannot reserve blocks; free-space margin applies")
+                }.use { storage ->
                     val d = SegmentedDownloader(t.publicId, t.url, portal, storage, RoomJournal(rt.dao, taskId, t.publicId, rt.dbLock), config, listener)
                     pauseHook = { d.pause() }
                     if (stopped) d.pause()
@@ -234,6 +246,18 @@ internal class TaskRunner(
             }
         }
 
+        // A journal can survive removal or truncation of the staging file. Check before hashing or publishing.
+        if (!temp.isFile || t.totalBytes != temp.length()) {
+            if (temp.exists() && !temp.delete()) return fail(FailureKind.UNKNOWN, "could not reset incomplete staging file")
+            synchronized(rt.dbLock) {
+                rt.dao.clearJournal(taskId)
+                rt.mutateRunning(taskId) {
+                    it.copy(dataComplete = false, probed = false, doneBytes = 0, hashState = if (it.expectedHash == null) "NONE" else "PENDING")
+                }
+            }
+            return transient("staging file missing or length changed; starting again", 0, committedBefore, 0)
+        }
+
         // 3. Optional checksum (A-0095).
         val expected = Checksums.parse(t.expectedHash)
         if (expected != null && t.hashState != "MATCH") {
@@ -252,13 +276,8 @@ internal class TaskRunner(
         if (stopped) return endStopped(temp)
 
         // 4. Publish to Download/PowerFast.
-        if (!temp.isFile) {
-            rt.dao.clearJournal(taskId)
-            rt.mutateRunning(taskId) { it.copy(dataComplete = false, probed = false, doneBytes = 0) }
-            return transient("partial file missing; starting again", 0, committedBefore, 0)
-        }
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy)
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, t.destinationLabel)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)
@@ -315,14 +334,24 @@ internal class TaskRunner(
         val policy = RetryPolicy(budgetMs = settings.retryBudgetMinutes.coerceAtLeast(1) * 60_000L)
         val latest = rt.dao.get(taskId) ?: return
         val progressed = latest.doneBytes > committedBefore || (!latest.resumable && sessionBytes >= PROGRESS_BYTES)
-        val attempts = (if (progressed) 0 else latest.retryCount) + 1
+        val attempts = (if (progressed && settings.maxRetries == null) 0 else latest.retryCount) + 1
         val episode = (if (progressed) null else latest.retryEpisodeStartedAt) ?: now
-        if (!settings.autoRetry || policy.exhausted(attempts, episode, now)) {
-            return failOrFailover(FailureKind.NETWORK, "$detail (gave up after $attempts attempts)", null)
+        val exhausted = settings.maxRetries?.let { attempts > it } ?: policy.exhausted(attempts, episode, now)
+        if (!settings.autoRetry || exhausted) {
+            val reason = "$detail (gave up after $attempts attempts)"
+            if (settings.maxRetries != null || !settings.autoRetry) return fail(FailureKind.NETWORK, reason)
+            return failOrFailover(FailureKind.NETWORK, reason, null)
         }
         // A source that keeps failing hands over to a verified mirror (Directive §9.2) instead of waiting out the budget.
         if (attempts >= FAILOVER_AFTER_ATTEMPTS && rt.sources.failover(latest, detail, null) != null) {
-            rt.mutateRunning(taskId) { it.copy(state = DownloadState.QUEUED.name, errorDetail = "switched to a mirror after: $detail", retryCount = 0, retryEpisodeStartedAt = null) }
+            rt.mutateRunning(taskId) {
+                it.copy(
+                    state = DownloadState.QUEUED.name,
+                    errorDetail = "switched to a mirror after: $detail",
+                    retryCount = if (settings.maxRetries == null) 0 else attempts,
+                    retryEpisodeStartedAt = if (settings.maxRetries == null) null else episode,
+                )
+            }
             return
         }
         val delay = policy.delayMs(attempts, retryAfterMs)
@@ -408,6 +437,15 @@ internal class TaskRunner(
             it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = detail, nextRetryAt = null)
         }
         rt.events.warn(taskId, "LOW_SPACE", detail)
+    }
+
+    private fun parkForNetwork(t: TaskEntity, knownSize: Long?): Boolean {
+        val rules = rt.settingsNow()
+        val network = rt.network.state
+        val taskRule = com.powerfast.downloads.Mapping.enumOr(t.networkPolicy, NetworkRule.ANY)
+        if (network.allowsDownload(rules.networkRule, taskRule, knownSize, rules.wifiAboveBytes)) return false
+        rt.mutateRunning(taskId) { it.copy(state = rt.network.waitState(network).name, totalBytes = knownSize ?: it.totalBytes) }
+        return true
     }
 
     private fun endStopped(temp: File?) {

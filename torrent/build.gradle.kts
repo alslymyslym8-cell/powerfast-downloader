@@ -45,7 +45,10 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
-        unitTests.all { it.useJUnitPlatform() }
+        unitTests.all {
+            it.useJUnitPlatform()
+            it.testLogging { events("passed", "failed", "skipped") }
+        }
     }
 }
 

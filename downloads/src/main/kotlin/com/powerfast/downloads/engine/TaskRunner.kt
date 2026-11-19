@@ -189,11 +189,11 @@ internal class TaskRunner(
             val config = DownloadConfig(
                 blockSize = t.blockSize,
                 connections = connections.coerceIn(1, 16),
-                checkpointIntervalMs = 2_000,
+                checkpointIntervalMs = settings.checkpointSeconds * 1_000L,
                 checkpointEveryBytes = 16L shl 20,
                 speedFloorBytesPerSec = floorBytesPerSec,
                 speedFloorWindowMs = 10_000,
-                maxRetriesPerSegment = 6,
+                maxRetriesPerSegment = if (settings.maxRetries == null && settings.autoRetry) 6 else 0,
             )
             val listener = object : DownloadListener {
                 override fun onProgress(committedOrWritten: Long, total: Long) {
@@ -317,7 +317,8 @@ internal class TaskRunner(
         val progressed = latest.doneBytes > committedBefore || (!latest.resumable && sessionBytes >= PROGRESS_BYTES)
         val attempts = (if (progressed) 0 else latest.retryCount) + 1
         val episode = (if (progressed) null else latest.retryEpisodeStartedAt) ?: now
-        if (!settings.autoRetry || policy.exhausted(attempts, episode, now)) {
+        val exhausted = settings.maxRetries?.let { attempts > it } ?: policy.exhausted(attempts, episode, now)
+        if (!settings.autoRetry || exhausted) {
             return failOrFailover(FailureKind.NETWORK, "$detail (gave up after $attempts attempts)", null)
         }
         // A source that keeps failing hands over to a verified mirror (Directive §9.2) instead of waiting out the budget.

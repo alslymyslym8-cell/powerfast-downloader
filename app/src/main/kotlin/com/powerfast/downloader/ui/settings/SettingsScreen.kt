@@ -115,6 +115,23 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
                 checked = s.autoRetry,
                 supporting = stringResource(R.string.settings_auto_retry_note, Fmt.num(s.retryBudgetMinutes)),
             ) { on -> vm.update { it.copy(autoRetry = on) } }
+            val maxRetries = s.maxRetries
+            StepperRow(
+                title = stringResource(R.string.settings_retry_limit),
+                value = maxRetries?.let { Fmt.num(it) } ?: stringResource(R.string.settings_retry_default),
+                canDecrease = maxRetries != null,
+                canIncrease = maxRetries == null || maxRetries < 128,
+                onDecrease = { vm.update { it.copy(maxRetries = it.maxRetries?.minus(1)?.takeIf { n -> n >= 0 }) } },
+                onIncrease = { vm.update { it.copy(maxRetries = ((it.maxRetries ?: -1) + 1).coerceAtMost(128)) } },
+            )
+            StepperRow(
+                title = stringResource(R.string.settings_checkpoint_seconds),
+                value = Fmt.num(s.checkpointSeconds),
+                canDecrease = s.checkpointSeconds > 1,
+                canIncrease = s.checkpointSeconds < 5,
+                onDecrease = { vm.update { it.copy(checkpointSeconds = (it.checkpointSeconds - 1).coerceAtLeast(1)) } },
+                onIncrease = { vm.update { it.copy(checkpointSeconds = (it.checkpointSeconds + 1).coerceAtMost(5)) } },
+            )
             SwitchRow(label = stringResource(R.string.settings_clipboard), checked = s.clipboardOnOpen) { on -> vm.update { it.copy(clipboardOnOpen = on) } }
             HorizontalDivider()
 

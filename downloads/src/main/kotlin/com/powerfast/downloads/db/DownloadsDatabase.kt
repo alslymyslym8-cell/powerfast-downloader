@@ -16,7 +16,7 @@ import java.io.File
  */
 @Database(
     entities = [TaskEntity::class, SegmentEntity::class, SettingsEntity::class, SourceEntity::class, BlockHashEntity::class, EventEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class DownloadsDatabase : RoomDatabase() {
@@ -74,13 +74,21 @@ abstract class DownloadsDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE settings ADD COLUMN checkpointSeconds INTEGER NOT NULL DEFAULT 2")
+                db.execSQL("ALTER TABLE settings ADD COLUMN maxRetries INTEGER")
+                db.execSQL("ALTER TABLE settings ADD COLUMN wifiAboveBytes INTEGER")
+            }
+        }
+
         fun builder(context: Context, name: String?): RoomDatabase.Builder<DownloadsDatabase> {
             val b = if (name == null) {
                 Room.inMemoryDatabaseBuilder(context.applicationContext, DownloadsDatabase::class.java)
             } else {
                 Room.databaseBuilder(context.applicationContext, DownloadsDatabase::class.java, name)
             }
-            return b.addMigrations(MIGRATION_1_2)
+            return b.addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(object : Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {

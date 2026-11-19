@@ -137,6 +137,11 @@ data class Settings(
     val exactAlarms: Boolean = true,
     /** Daily download window "HH:MM-HH:MM" (B-0596); null = always. */
     val dailyWindow: String? = null,
+    val checkpointSeconds: Int = 2,
+    /** Null uses the default time budget. Zero disables retries. */
+    val maxRetries: Int? = null,
+    /** When set, require Wi-Fi for tasks larger than this many bytes. */
+    val wifiAboveBytes: Long? = null,
 )
 
 /** Everything the UI may ask of the download service. Implemented in :downloads. */

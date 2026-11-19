@@ -127,7 +127,7 @@ fun DuplicateDialog(existing: DownloadItem, onChoice: (DuplicateChoice) -> Unit,
 fun NotificationRationaleDialog(onContinue: () -> Unit, onNotNow: () -> Unit) {
     AlertDialog(
         onDismissRequest = onNotNow,
-        icon = { Icon(Icons.Filled.Notifications, contentDescription = null) },
+        icon = { Icon(Icons.Filled.Notifications, contentDescription = null, tint = com.powerfast.downloader.ui.theme.menuIconColor()) },
         title = { Text(stringResource(R.string.perm_title), modifier = Modifier.semantics { heading() }) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

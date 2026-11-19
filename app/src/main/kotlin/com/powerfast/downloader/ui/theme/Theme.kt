@@ -13,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalContext
 
 // Colours taken from the approved artboards (Main.dc.html, ListDark.dc.html):
@@ -102,8 +103,17 @@ fun PowerFastTheme(theme: String, dynamicColor: Boolean, content: @Composable ()
         dark -> DarkColors
         else -> LightColors
     }
-    CompositionLocalProvider(LocalExtraColors provides if (dark) DarkExtra else LightExtra) {
-        MaterialTheme(colorScheme = scheme, content = content)
+    val appearance = rememberAppearance()
+    androidx.compose.runtime.SideEffect {
+        com.powerfast.downloader.ui.common.Fmt.easternDigits = appearance.easternDigits
+    }
+    val custom = scheme.copy(
+        primary = appearance.accent?.let { Color(it).compositeOver(scheme.surface) } ?: scheme.primary,
+        surface = appearance.surface?.let { Color(it).compositeOver(scheme.surface) } ?: scheme.surface,
+        background = appearance.surface?.let { Color(it).compositeOver(scheme.background) } ?: scheme.background,
+    )
+    CompositionLocalProvider(LocalAppearance provides appearance, LocalExtraColors provides if (dark) DarkExtra else LightExtra) {
+        MaterialTheme(colorScheme = custom, content = content)
     }
 }
 

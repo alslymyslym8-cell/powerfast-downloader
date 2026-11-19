@@ -60,3 +60,8 @@ The S6 build-plan criterion names four manufacturers; with D-097 it can only be 
 - SOCKS4/4a is refused (fail closed) until R2 (FR-037).
 - CycloneDX SBOM not yet added (only dependency lists).
 - Library versions are unverified until the first CI run (`gradle/libs.versions.toml`).
+- Ranged download with no strong validator (no strong ETag, no Last-Modified at least 1 s older than Date): ADR-004 rule 5 asks for verified resume (N-003). R0 does not have it, so such files use one stream from zero and are never resumed (IR-10 #6, #14). Verified resume is R1a work.
+- Resume check: R0 records a CRC32 of the last 64 KiB committed in each segment and checks it on resume; a segment that fails restarts. This stands in for "re-check the last committed blocks" (ADR-004 rule 5) until the R1a block ledger (IR-10 #8). Back-ends that cannot read back skip the check and say so in an event.
+- ADR-003 decision 4 (start with 1 connection, then ramp up) and the cost rule for splits in decision 2(b) are not implemented: the engine opens `connections` (default 4) at once and splits on remaining size only (IR-10 #15). R1a work.
+- The probe in the default connection mode goes through the HTTP/1.1-only client, so `protocolSeen` is always `http/1.1` (IR-10 #16). Probing with the routed client changes OT-1(a)'s connection path and needs its own CI run; R1a work.
+- OT-1 exact connection counts assume every worker claims its first segment before any segment ends (IR-10 #25); unlikely to fail on CI, not yet hardened.

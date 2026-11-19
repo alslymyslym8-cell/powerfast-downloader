@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filters_title">Sort and filter</string>
+    <string name="sort_order">Queue order</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_size">Size</string>
+    <string name="sort_time">Time added</string>
+    <string name="sort_category">Category</string>
+    <string name="sort_title">Sort</string>
+    <string name="sort_reverse">Descending</string>
+    <string name="sort_apply">Apply order to queue</string>
+    <string name="filters_status">Status</string>
+    <string name="filters_today">Today</string>
+    <string name="filters_week">Last seven days</string>
+    <string name="filters_from">From date</string>
+    <string name="filters_until">Through date</string>
+    <string name="filters_reset">Reset filters</string>
+    <string name="clear_completed">Clear completed</string>
+    <string name="clear_failed">Clear failed</string>
+    <string name="clear_all_downloads">Clear all downloads</string>
+    <string name="group_video">Video</string>
+    <string name="group_audio">Audio</string>
+    <string name="group_image">Images</string>
+    <string name="group_text">Documents</string>
+    <string name="group_archive">Archives</string>
+    <string name="group_app">Applications</string>
+    <string name="group_other">Other</string>
+</resources>

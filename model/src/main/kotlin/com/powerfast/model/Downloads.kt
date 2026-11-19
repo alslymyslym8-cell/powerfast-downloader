@@ -161,6 +161,9 @@ interface DownloadsApi {
     suspend fun cancel(id: Long)
     suspend fun delete(id: Long, deleteFile: Boolean)
     suspend fun move(id: Long, toPosition: Int)
+    suspend fun applyQueueOrder(orderedIds: List<Long>) {
+        orderedIds.forEachIndexed { index, id -> move(id, index) }
+    }
     suspend fun pauseAll()
     suspend fun resumeAll()
     suspend fun updateSettings(transform: (Settings) -> Settings)

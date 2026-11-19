@@ -304,6 +304,19 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         rt.kick()
     }
 
+    override suspend fun applyQueueOrder(orderedIds: List<Long>) = withContext(Dispatchers.IO) {
+        synchronized(rt.dbLock) {
+            val current = dao.all().map { it.id }
+            val currentSet = current.toSet()
+            val reordered = linkedSetOf<Long>()
+            for (id in orderedIds) if (id in currentSet) reordered.add(id)
+            // Preserve tasks added after the screen snapshot.
+            reordered.addAll(current)
+            dao.applyPositions(reordered.withIndex().associate { it.value to it.index })
+        }
+        rt.kick()
+    }
+
     override suspend fun pauseAll() = withContext(Dispatchers.IO) {
         dao.inStates(Scheduler.WORK_STATES).forEach { pauseInternal(it.id) }
         rt.kick()

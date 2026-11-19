@@ -111,7 +111,7 @@ class ResourceIdentifier(
             if (urlExt == null || hint !in registries.formatsForExtension(urlExt)) declaredSources += Declared(DetectionMethod.URL_EXTENSION, "URL manifest pattern ($hint)", listOf(hint), 0.3)
         }
         for (d in declaredSources) {
-            val w = if (d.ids.size > 1) d.weight * 0.7 else d.weight
+            val w = if (d.ids.size > 1) d.weight * 0.8 else d.weight
             for (id in d.ids) add(id, Evidence(d.method, d.label, w))
         }
 
@@ -120,6 +120,9 @@ class ResourceIdentifier(
         val contentBest = strongContent.groupBy { it.formatId }.mapValues { g -> g.value.maxOf { it.confidence } }
         for (d in declaredSources) for (child in d.ids) {
             if (child in contentBest) continue
+            if (d.ids.any { it in contentBest }) continue // an ambiguous extension whose other reading the content already confirms
+            val childRules = ruleResults.filter { it.rule.formatId == child }
+            if (childRules.isNotEmpty() && childRules.all { it.outcome == MatchOutcome.NO_MATCH }) continue // the child's own signature was checked and is absent
             val anc = registries.ancestors(child)
             val parent = anc.firstOrNull { it in contentBest } ?: continue
             if (zipComplete && child in zipDetector.producedFormatIds) continue // the full entry list would have shown it
@@ -160,7 +163,7 @@ class ResourceIdentifier(
             top == null -> Verdict.UNKNOWN
             top.contentVerified && top.confidence >= 0.8 -> Verdict.IDENTIFIED
             top.contentVerified && top.confidence >= 0.5 -> Verdict.PROBABLE
-            !top.contentVerified && top.confidence >= 0.3 && (!haveContent || !enoughBytes || topFormat?.contentDetectable == false ||
+            !top.contentVerified && top.confidence >= 0.2 && (!haveContent || !enoughBytes || topFormat?.contentDetectable == false ||
                 notEvaluable.any { it.rule.formatId == top.formatId }) -> Verdict.PROBABLE
             else -> Verdict.UNKNOWN
         }
@@ -172,7 +175,9 @@ class ResourceIdentifier(
         if (observed != null) {
             val o = observed.formatId
             for (d in declaredSources) {
-                if (d.ids.any { registries.compatible(it, o) || registries.compatible(o, it) }) continue
+                // With the complete ZIP entry list, a declared ZIP-based package that the entries do not show is a mismatch.
+                val disprovedPackage = zipComplete && d.ids.all { it in zipDetector.producedFormatIds && o in registries.ancestors(it) }
+                if (!disprovedPackage && d.ids.any { registries.compatible(it, o) || registries.compatible(o, it) }) continue
                 if (d.method == DetectionMethod.CONTENT_TYPE && d.weight < 0.3 && d.ids.any { registries.format(it)?.family in Registries.BROAD_FAMILIES }) continue // generic MIME: weak claim
                 val type = when (d.method) {
                     DetectionMethod.CONTENT_TYPE -> ConflictType.MIME_MISMATCH

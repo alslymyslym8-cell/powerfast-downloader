@@ -356,6 +356,8 @@ class UrlResolver(private val registries: Registries = Registries.default(), pri
     private fun manifestHintOf(path: String, p: Map<String, String>): String? {
         val l = path.lowercase()
         return when {
+            Regex("\\.isml?/manifest\\(.*format=m3u8").containsMatchIn(l) -> "hls"
+            Regex("\\.isml?/manifest\\(.*format=mpd").containsMatchIn(l) -> "dash-mpd"
             l.endsWith(".m3u8") || p.entries.any { it.key.equals("format", true) && it.value.startsWith("m3u8") } -> "hls"
             l.endsWith(".mpd") || p.entries.any { it.key.equals("format", true) && it.value.startsWith("mpd") } -> "dash-mpd"
             Regex("\\.isml?/manifest(\\(.*\\))?$").containsMatchIn(l) -> "smooth-client-manifest"
@@ -372,7 +374,7 @@ class UrlResolver(private val registries: Registries = Registries.default(), pri
     private fun Char.isHex() = this in "0123456789abcdefABCDEF"
 
     companion object {
-        private val NON_DIRECT = setOf(UrlKind.MANIFEST, UrlKind.MAGNET, UrlKind.ED2K, UrlKind.DATA, UrlKind.BLOB, UrlKind.IPNS,
+        private val NON_DIRECT = setOf(UrlKind.SIGNED, UrlKind.MANIFEST, UrlKind.MAGNET, UrlKind.ED2K, UrlKind.DATA, UrlKind.BLOB, UrlKind.IPNS,
             UrlKind.REAL_TIME_STREAM, UrlKind.LOCAL, UrlKind.INVALID, UrlKind.UNKNOWN_SCHEME)
         private val SESSION_PARAMS = setOf("jsessionid", "phpsessid", "sid", "sessionid", "session_id", "session", "aspsessionid", "cfid", "cftoken")
         private val AUTH_PARAMS = setOf("access_token", "id_token", "auth", "authorization", "apikey", "api_key", "password", "token")

@@ -1,0 +1,245 @@
+## 1 "add to homescreen" (2)
+  ODM-0409 T1 [B2 Built-in |Browser menu] Browser menu (menu action). Menu action || 1DM+ 20.0
+  ODM-1333 T1 [C8 Platform |Shortcuts] Pinned shortcuts: add webpage to home screen, create browser shortcut, webpage shortcut dialog (icon + label) || 1DM+ 20.0
+## 2 "ask before opening new tabs" (2)
+  ODM-0281 T1 [B2 Built-in |Advanced] Browser settings > Advanced Settings (switch). Default: false || 1DM+ 20.0
+  ODM-0426 T1 [B2 Built-in |Browser menu] Browser menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+## 3 "change settings" (2)
+  ODM-0522 T1 [A1 Download |Change settings] Download row context menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0912 T1 [C4 File mana|Change settings] Change settings dialog (screen). Bulk/individual change of: Wifi only, Retry, Use proxy, skip-if-url-exists, s || 1DM+ 20.0
+## 4 "check for updates automatically" (2)
+  ODM-0757 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). checkable || 1DM+ 20.0
+  ODM-1092 T1 [B2 Built-in |Userscripts] Check for updates automatically; updates asking for more access wait for user review || 1DM+ 20.0
+## 5 "clone tab" (2)
+  B-0173 T1 [B2 Built-in |Tabs] Clone tab action. || 1DM; 1DM+ 20.0 (APK)
+  ODM-1139 T1 [B2 Built-in |Tabs] Clone tab dialog (screen). Clone tab: clone count (default 1, max 3 digits), request desktop site, load page i || 1DM+ 20.0
+## 6 "copy download link" (3)
+  ODM-0525 T1 [B1 Link capt|Row actions] Download row context menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0526 T1 [B1 Link capt|Row actions] Download row context menu (menu action). Copies download link together with file name (multi-select variant) || 1DM+ 20.0
+  ODM-0355 T1 [B3 Media and|Sniffer] Captured file row menu (browser) (menu action). Menu action || 1DM+ 20.0
+## 7 "copy link" (6)
+  ODM-0408 T1 [B2 Built-in |Browser menu] Browser menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0558 T1 [B2 Built-in |Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0585 T1 [B2 Built-in |History] Browser history menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0620 T1 [B2 Built-in |History] Browser history row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0685 T1 [B2 Built-in |Page resources] Page resources: network row menu (menu action). Menu action || 1DM+ 20.0
+  C-0084 T0 [C1 Main inte|Context menu] Item action to copy the download link. ADM: "Copy link" in Properties; tapping a property value copies it ("co || ADM; AB Download Manager; Gopeed; FDM Android 6.36
+## 8 "delete" (14)
+  ODM-0557 T1 [B2 Built-in |Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0568 T1 [B2 Built-in |Saved pages] Saved pages (archive) row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0581 T1 [B2 Built-in |History] Browser history menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0613 T1 [B2 Built-in |Hide element] Hide-element rules menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0622 T1 [B2 Built-in |History] Browser history row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0626 T1 [B2 Built-in |Adblock] Hosts file row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0628 T1 [B2 Built-in |Adblock] Hosts source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0702 T1 [B2 Built-in |Site settings] Site settings list menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0732 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0739 T1 [B2 Built-in |Userscripts] Userscript row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0761 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0696 T1 [B7 Hoster/ac|Saved passwords] Saved passwords row menu (downloader) (menu action). Menu action || 1DM+ 20.0
+  ODM-0690 T1 [C6 Security |Password manager] Password manager menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0765 T1 [C7 Statistic|Userscripts] Userscript logs menu (menu action). Menu action || 1DM+ 20.0
+## 9 "delete all" (4)
+  ODM-0597 T1 [A6 Queues an|Per-domain parts] Domain part limit menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0379 T1 [B2 Built-in |Adblock] Hosts whitelist menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0762 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0697 T1 [B7 Hoster/ac|Saved passwords] Saved passwords menu (downloader) (menu action). Menu action || 1DM+ 20.0
+## 10 "delete filter cache" (2)
+  ODM-0551 T1 [B2 Built-in |Adblock] Hosts & filters (adblock sources) menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0561 T1 [B2 Built-in |Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+## 11 "delete filters" (2)
+  ODM-0535 T1 [B2 Built-in |Adblock] Adblock manual filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0631 T1 [B2 Built-in |Adblock] Manual filters menu (menu action). Menu action || 1DM+ 20.0
+## 12 "details" (5)
+  ODM-0540 T1 [B2 Built-in |Adblock] Adblock manual filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0562 T1 [B2 Built-in |Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0639 T1 [B2 Built-in |Page resources] Page resources: cosmetic row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0687 T1 [B2 Built-in |Page resources] Page resources: network row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-1056 T1 [B2 Built-in |Adblock] Filter source details (field). Source details: name, enabled, source type, source url, source size, source las || 1DM+ 20.0
+## 13 "disable refresh" (2)
+  ODM-0176 T1 [B2 Built-in |General] Browser settings > General Settings (switch). Disable pull to refresh in browser; Default: false || 1DM+ 20.0
+  ODM-0034 T1 [C1 Main inte|General] Downloader settings > General Settings (switch). Disable pull to refresh in download list; Default: false || 1DM+ 20.0
+## 14 "download" (2)
+  ODM-0353 T1 [B3 Media and|Sniffer] Captured file row menu (browser) (menu action). Menu action || 1DM+ 20.0
+  ODM-1110 T1 [B3 Media and|Overlay player] Download current video from the player toolbar || 1DM+ 20.0
+## 15 "download link" (2)
+  ODM-0848 T1 [B1 Link capt|Download editor] Add download dialog (field). URL field (multi-line URI input) with copy / share / paste / show-hide toggles an || 1DM+ 20.0
+  ODM-0928 T1 [C7 Statistic|Properties] Download properties dialog (field). Download link || 1DM+ 20.0
+## 16 "edit" (4)
+  ODM-0556 T1 [B2 Built-in |Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0567 T1 [B2 Built-in |Saved pages] Saved pages (archive) row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0624 T1 [B2 Built-in |Adblock] Hosts file row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0627 T1 [B2 Built-in |Adblock] Hosts source row menu (menu action). Menu action || 1DM+ 20.0
+## 17 "edit filters" (3)
+  ODM-0533 T1 [B2 Built-in |Adblock] Adblock manual filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0614 T1 [B2 Built-in |Hide element] Hide-element rules menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0630 T1 [B2 Built-in |Adblock] Manual filters menu (menu action). Menu action || 1DM+ 20.0
+## 18 "export" (5)
+  ODM-0616 T1 [B2 Built-in |Hide element] Hide-element rules menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0734 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0738 T1 [B2 Built-in |Userscripts] Userscript row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0759 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0692 T1 [C6 Security |Password manager] Password manager menu (menu action). Menu action || 1DM+ 20.0
+## 19 "export all" (2)
+  ODM-0735 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0760 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+## 20 "filter" (4)
+  ODM-0577 T1 [B2 Built-in |History] Browser history menu (menu action). Menu action || 1DM+ 20.0
+  ODM-1141 T1 [B2 Built-in |History] Browser history (filter). History filter by start date / end date || 1DM+ 20.0
+  ODM-0601 T1 [B4 Site and |Grabber] Grabber menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0766 T1 [C7 Statistic|Userscripts] Userscript logs menu (menu action). Menu action || 1DM+ 20.0
+## 21 "general settings" (2)
+  ODM-0001 T1 [C5 Settings |Settings sections] Downloader settings (sections) (section). fragment GeneralPreferenceFragment || 1DM+ 20.0
+  ODM-0165 T1 [C5 Settings |Settings sections] Browser settings (sections) (section). fragment GeneralSettingsFragment || 1DM+ 20.0
+## 22 "help" (5)
+  ODM-0376 T1 [B2 Built-in |Adblock] Hosts management menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0542 T1 [B2 Built-in |Adblock] Hosts & filters (adblock sources) menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0726 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0745 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0484 T1 [C7 Statistic|Help] Main screen toolbar / overflow menu (menu action). Menu action || 1DM+ 20.0
+## 23 "if possible use webpage title as file name while saving webpages" (2)
+  ODM-0863 T1 [B1 Link capt|Download editor] Add download dialog (checkbox). Checkbox "Use webpage title as file name" (cbUseWebpageTitle; shown for browse || 1DM+ 20.0
+  ODM-0307 T1 [C4 File mana|Saved pages] Browser settings > Advanced Settings (switch). Default: true || 1DM+ 20.0
+## 24 "import" (4)
+  ODM-0615 T1 [B2 Built-in |Hide element] Hide-element rules menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0733 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0758 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0691 T1 [C6 Security |Password manager] Password manager menu (menu action). Menu action || 1DM+ 20.0
+## 25 "import from text file" (3)
+  ODM-0808 T1 [B1 Link capt|Add menu] FAB menu item: import links from a text file (also .urls files via intent filter) || 1DM+ 20.0
+  ODM-0916 T1 [B1 Link capt|Import] Import links dialog (screen). Import list: select all, skip server connection, hide/show duplicate, per-row se || 1DM+ 20.0
+  ODM-0380 T1 [B2 Built-in |Adblock] Hosts whitelist menu (menu action). Menu action || 1DM+ 20.0
+## 26 "limit" (2)
+  ODM-0578 T1 [B2 Built-in |History] Browser history menu (menu action). Limit number of history rows shown || 1DM+ 20.0
+  ODM-1142 T1 [B2 Built-in |History] Browser history (list). History row limit: 100, 500, 1000, 5000, 10000, All, Custom || 1DM+ 20.0
+## 27 "manage disabled filters" (2)
+  ODM-0549 T1 [B2 Built-in |Adblock] Hosts & filters (adblock sources) menu (menu action). Menu action || 1DM+ 20.0
+  ODM-1059 T1 [B2 Built-in |Adblock] Disabled filters (screen). "Bad/disabled filters" management screen || 1DM+ 20.0
+## 28 "manage permissions" (2)
+  ODM-0743 T1 [B2 Built-in |Userscripts] Userscript row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-1089 T1 [B2 Built-in |Userscripts] Userscript permissions (screen). Per-script permission screen: granted/requested/missing @grant permissions, G || 1DM+ 20.0
+## 29 "open in incognito tab" (3)
+  ODM-0584 T1 [B2 Built-in |History] Browser history menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0619 T1 [B2 Built-in |History] Browser history row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0683 T1 [B2 Built-in |Page resources] Page resources: network row menu (menu action). Menu action || 1DM+ 20.0
+## 30 "open in new tab" (3)
+  ODM-0582 T1 [B2 Built-in |History] Browser history menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0617 T1 [B2 Built-in |History] Browser history row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0682 T1 [B2 Built-in |Page resources] Page resources: network row menu (menu action). Menu action || 1DM+ 20.0
+## 31 "rendering mode" (2)
+  ODM-0304 T1 [B2 Built-in |Advanced] Browser settings > Advanced Settings (action/dialog). Options: Normal / Inverted / Grayscale / Inverted Graysc || 1DM+ 20.0
+  ODM-1171 T1 [B2 Built-in |Rendering] Rendering modes: Normal, Inverted, Grayscale, Inverted Grayscale, Increase Contrast || 1DM+ 20.0
+## 32 "reset" (2)
+  ODM-0736 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0588 T1 [C3 Appearanc|Themes] Custom theme editor menu (menu action). Menu action || 1DM+ 20.0
+## 33 "save" (2)
+  ODM-0704 T1 [B2 Built-in |Text viewer] Text / page-source viewer menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0776 T1 [B2 Built-in |Reader] Reader mode menu (menu action). Menu action || 1DM+ 20.0
+## 34 "search" (18)
+  ODM-0378 T1 [B2 Built-in |Adblock] Hosts whitelist menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0541 T1 [B2 Built-in |Adblock] Hosts & filters (adblock sources) menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0571 T1 [B2 Built-in |History] Browser history menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0612 T1 [B2 Built-in |Hide element] Hide-element rules menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0629 T1 [B2 Built-in |Adblock] Manual filters menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0640 T1 [B2 Built-in |Page resources] Page resources list menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0699 T1 [B2 Built-in |Site settings] Site settings menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0701 T1 [B2 Built-in |Site settings] Site settings list menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0703 T1 [B2 Built-in |Text viewer] Text / page-source viewer menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0725 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0744 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0770 T1 [B2 Built-in |Reader] Reader mode menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0600 T1 [B4 Site and |Grabber] Grabber menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0446 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0587 T1 [C3 Appearanc|Themes] Custom theme editor menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0361 T1 [C4 File mana|Folder picker] Folder picker menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0688 T1 [C6 Security |Password manager] Password manager menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0764 T1 [C7 Statistic|Userscripts] Userscript logs menu (menu action). Menu action || 1DM+ 20.0
+## 35 "select all" (6)
+  ODM-0982 T1 [A4 Torrent/P|File selection] Torrent file selection dialog (checkbox). Select all files || 1DM+ 20.0
+  ODM-0579 T1 [B2 Built-in |History] Browser history menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0698 T1 [B2 Built-in |Saved pages] Saved pages (archive) row menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  C-0050 T0 [C1 Main inte|Multi-select] Select all (ADM bottom menu per tutorial); Gopeed also has deselect. || ADM; Download Navi; Gopeed; AB Download Manager; F
+  ODM-0460 T1 [C1 Main inte|Selection] Main screen toolbar / overflow menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0502 T1 [C1 Main inte|Selection] Download row context menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+## 36 "settings" (3)
+  ODM-0416 T1 [B2 Built-in |Browser menu] Browser menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0689 T1 [C6 Security |Password manager] Password manager menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0767 T1 [C7 Statistic|Userscripts] Userscript logs menu (menu action). Menu action || 1DM+ 20.0
+## 37 "share" (5)
+  ODM-0569 T1 [C1 Main inte|Saved pages] Saved pages (archive) row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0580 T1 [C1 Main inte|History] Browser history menu (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0621 T1 [C1 Main inte|History] Browser history row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0625 T1 [C1 Main inte|Adblock] Hosts file row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0638 T1 [C1 Main inte|Page resources] Page resources: cosmetic row menu (menu action). Menu action || 1DM+ 20.0
+## 38 "share link" (2)
+  ODM-0559 T1 [C1 Main inte|Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0686 T1 [C1 Main inte|Page resources] Page resources: network row menu (menu action). Menu action || 1DM+ 20.0
+## 39 "size" (2)
+  ODM-0858 T1 [B1 Link capt|Download editor] Add download dialog (indicator). Size line (probed from server; "~" prefix marks a guessed size) || 1DM+ 20.0
+  ODM-0932 T1 [C7 Statistic|Properties] Download properties dialog (field). Size || 1DM+ 20.0
+## 40 "sort" (7)
+  ODM-0709 T1 [A4 Torrent/P|Details] Torrent details menu (menu action). hidden by default, shown contextually; Opens sort submenu || 1DM+ 20.0
+  ODM-0572 T1 [B2 Built-in |History] Browser history menu (menu action). Opens sort submenu || 1DM+ 20.0
+  ODM-0727 T1 [B2 Built-in |Open in app] Domain to app mapping menu (menu action). hidden by default, shown contextually; Opens sort submenu || 1DM+ 20.0
+  ODM-0746 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu action). hidden by default, shown contextually; Opens sort submenu || 1DM+ 20.0
+  ODM-0602 T1 [B4 Site and |Grabber] Grabber menu (menu action). Opens sort submenu || 1DM+ 20.0
+  ODM-0447 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu action). Opens sort submenu || 1DM+ 20.0
+  ODM-0362 T1 [C4 File mana|Folder picker] Folder picker menu (menu action). Opens sort submenu || 1DM+ 20.0
+## 41 "sort date asc" (3)
+  ODM-0574 T1 [B2 Built-in |History] Browser history menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0449 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0364 T1 [C4 File mana|Folder picker] Folder picker menu (menu option). Sort option || 1DM+ 20.0
+## 42 "sort date desc" (3)
+  ODM-0573 T1 [B2 Built-in |History] Browser history menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0448 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0363 T1 [C4 File mana|Folder picker] Folder picker menu (menu option). Sort option || 1DM+ 20.0
+## 43 "sort name asc" (6)
+  ODM-0712 T1 [A4 Torrent/P|Details] Torrent details menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0576 T1 [B2 Built-in |History] Browser history menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0747 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0608 T1 [B4 Site and |Grabber] Grabber menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0451 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0366 T1 [C4 File mana|Folder picker] Folder picker menu (menu option). Sort option || 1DM+ 20.0
+## 44 "sort name desc" (6)
+  ODM-0711 T1 [A4 Torrent/P|Details] Torrent details menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0575 T1 [B2 Built-in |History] Browser history menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0748 T1 [B2 Built-in |Userscripts] Userscripts list menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0607 T1 [B4 Site and |Grabber] Grabber menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0450 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0365 T1 [C4 File mana|Folder picker] Folder picker menu (menu option). Sort option || 1DM+ 20.0
+## 45 "sort size asc" (3)
+  ODM-0714 T1 [A4 Torrent/P|Details] Torrent details menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0604 T1 [B4 Site and |Grabber] Grabber menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0368 T1 [C4 File mana|Folder picker] Folder picker menu (menu option). Sort option || 1DM+ 20.0
+## 46 "sort size desc" (4)
+  ODM-0713 T1 [A4 Torrent/P|Details] Torrent details menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0603 T1 [B4 Site and |Grabber] Grabber menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0452 T1 [C1 Main inte|Main menu] Main screen toolbar / overflow menu (menu option). Sort option || 1DM+ 20.0
+  ODM-0367 T1 [C4 File mana|Folder picker] Folder picker menu (menu option). Sort option || 1DM+ 20.0
+## 47 "stream" (2)
+  ODM-0349 T1 [B3 Media and|Stream] Captured file row menu (browser) (menu action). hidden by default, shown contextually || 1DM+ 20.0
+  ODM-0350 T1 [B3 Media and|Stream] Captured file row menu (browser) (menu action). hidden by default, shown contextually || 1DM+ 20.0
+## 48 "submit theme" (2)
+  ODM-0592 T1 [C3 Appearanc|Themes] Custom theme editor menu (menu action). Menu action || 1DM+ 20.0
+  ODM-1261 T1 [C3 Appearanc|Themes] Submit theme (screen). Submit theme for review: title, description, author name, email, screenshot of current  || 1DM+ 20.0
+## 49 "text color" (2)
+  ODM-0774 T1 [C2 Notificat|Reader] Reader mode menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0345 T1 [C3 Appearanc|Custom theme colours] Set the text color of the app || 1DM+ 20.0
+## 50 "text size" (4)
+  ODM-0238 T1 [B2 Built-in |Display] Browser settings > Display Settings (action/dialog). Options: Largest / Large / Normal / Small / Smallest (wit || 1DM+ 20.0
+  ODM-0705 T1 [B2 Built-in |Text viewer] Text / page-source viewer menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0773 T1 [B2 Built-in |Reader] Reader mode menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0157 T1 [C2 Notificat|Overlay window] Downloader settings > Overlay notification window (seekbar). Range 0-99 dp; Default: 11; Depends on: idm_pref_ || 1DM+ 20.0
+## 51 "update" (2)
+  ODM-0554 T1 [B2 Built-in |Adblock] Adblock filter source row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0695 T1 [B7 Hoster/ac|Saved passwords] Saved passwords row menu (downloader) (menu action). Menu action || 1DM+ 20.0
+## 52 "view" (3)
+  ODM-0563 T1 [B2 Built-in |Saved pages] Saved pages (archive) row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0623 T1 [B2 Built-in |Adblock] Hosts file row menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0737 T1 [B2 Built-in |Userscripts] Userscript row menu (menu action). Menu action || 1DM+ 20.0
+## 53 "watch tutorial" (2)
+  ODM-0553 T1 [B2 Built-in |Adblock] Hosts & filters (adblock sources) menu (menu action). Menu action || 1DM+ 20.0
+  ODM-0486 T1 [C7 Statistic|Help] Main screen toolbar / overflow menu (menu action). Menu action || 1DM+ 20.0
+## 54 "wifi only" (2)
+  ODM-1038 T1 [A5 Cloud, ho|Backup] Backup & Restore (switch). Automatic backup over Wifi only || 1DM+ 20.0
+  ODM-0930 T1 [C7 Statistic|Properties] Download properties dialog (field). Wifi only flag || 1DM+ 20.0

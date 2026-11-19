@@ -1,0 +1,716 @@
+# Dependency Map — Download Module (fast track, Wave 1)
+
+| Field | Value |
+|---|---|
+| Phase | 10 Development and Testing Roadmap (fast track D-075, download module only) |
+| Owner role | RD (Deliverables_Map.md, "Dependency map (Part 1 §11)") |
+| Date | 2026-11-18 |
+| Status | DRAFT — fast track D-075, not yet reviewed. NOT INDEPENDENTLY VERIFIED (Research_Standards §15) |
+| Inputs used | `08_PRODUCT_REQUIREMENTS/Feature_Prioritization.csv` (column `dependencies`, `fr_id`, `essential_safety_24`) and `.md` §5; `Functional_Requirements.md` (FR-001…FR-347); `Non_Functional_Requirements.md`; `Performance_Standards.md`; `09_SYSTEM_ARCHITECTURE/System_Architecture.md` §4–§6, §10–§12; the 17 ADRs in `09_SYSTEM_ARCHITECTURE/ADR/`; `API_Specifications.md`; `Performance_Engineering_Plan.md` §6; `SPIKES/SUMMARY.md` and each `RESULT.md`; `SPIKES/DEVICE_SPIKE_REQUESTS.md`; `/home/claude/out/build_plan.md` (cited "BP §n") §2, §5, §6, §12; Decision_Log D-075, D-076 |
+| Not available | Phase 2 deliverables (dossiers, Download Engine Specification, Authentication and Encryption Report, Browser and Content Detection Architecture, File_Format_Registry rows, Website_Platform_Compatibility_Matrix rows), Phase 5 (Red Team, Risk Register), Phase 6 (Global Innovation Proposal) and Phase 7 (feasibility, legal, distribution decision): their teams were stopped at 10:16 (AUTONOMOUS_PLAN.md log). Nothing in this map is taken from them; where a requirement depends on them the dependency is listed as an open node (§7) |
+| Limits | The FR-level map is derived mechanically from the Phase 8 `dependencies` field (66 distinct strings) and mapped to modules and ADRs with the rules in §9.1, which are RD's reading of System_Architecture §4. No dependency was tested. Device tests are the spike requests in `SPIKES/DEVICE_SPIKE_REQUESTS.md`; no `PROJECT_CONTROL/DEVICE_TESTS/DT-###.md` file exists yet, so no DT- ID is cited. No diagram is used: every relation is a table row |
+
+## ملخص عربي
+
+هذه خريطة الاعتمادات لوحدة التنزيل: بين الموديولات، وبين المتطلبات (FR و NFR)، وسجلات القرار المعماري (ADR)، والـ spikes، واختبارات الأجهزة، وأعمال صاحب المشروع والمحامي. كل سطر فيها له مصدر مكتوب. التغطية: المتطلبات الوظيفية الـ 347 كلها (FR-001 إلى FR-347) لها سطر اعتمادات بمصدر، والمتطلبات غير الوظيفية الـ 76 كلها، وسجلات القرار الـ 17 كلها، وكل الـ spikes. لكن الخريطة ليست «محلولة» بالكامل: 98 متطلباً تعتمد على عقدة مفتوحة (قرار بلا ADR، أو تقرير من المرحلة 2 أو 7 لم يُكتب لأن فرقها أُوقفت، أو رأي محامٍ، أو عمل لصاحب المشروع). المسار الحرج يبدأ بأعمال صاحب المشروع (اسم الحزمة، مفتاح التوقيع، التسجيل لدى Google، رأي المحامي، جرد ADM على جهاز حقيقي) ثم اختبارات الأجهزة S2 و S6 و S1، ولا برمجة قبل موافقة المرحلة 11.
+
+## 1. How to read this map
+
+| Node type | ID scheme | Defined in |
+|---|---|---|
+| Module | name in backticks, e.g. `engine-core` | System_Architecture.md §4 (BP §3.2) |
+| Functional requirement | FR-001…FR-347 | Functional_Requirements.md |
+| Non-functional requirement | NFR-<group>-nn | Non_Functional_Requirements.md |
+| Performance standard | PS-01…PS-24 | Performance_Standards.md |
+| Architecture decision | ADR-001…ADR-017 | 09_SYSTEM_ARCHITECTURE/ADR/ |
+| Spike (server workspace) | S2, S16, X2–X6 | SPIKES/<id>/RESULT.md; SPIKES/SUMMARY.md |
+| Spike or device test (needs a phone, a lawyer or the sponsor) | S1–S20 | BP §6; SPIKES/DEVICE_SPIKE_REQUESTS.md |
+| Release | R0, R1, R2a, R2b, R3, R4, R5, R5+ | Development_Roadmap.md §3 (R2a/R2b split by this phase) |
+| Sponsor or external action | SP-n (this document only) | §6 |
+| Open node | ON-n (this document only) | §7 |
+
+Rule: "A depends on B" means A cannot be accepted (or, for an ADR, cannot leave status Proposed) before B exists or has a written verdict. Every row names its source.
+
+## 2. Module-to-module dependencies
+
+All rules are checked by a module-graph check in CI (System_Architecture §5; BP §3.3).
+
+| # | From | To | Kind | Source |
+|---|---|---|---|---|
+| M1 | `app` | every feature module, public interfaces only | compile | System_Architecture §5 DR1 |
+| M2 | `browser`, `capture`, `remote`, `torrent`, `media`, `hosters` | `engine-core`, `data`, `security` | compile; no feature-to-feature edges, events through `engine-core` | DR2 |
+| M3 | `scheduler` | `engine-core`, `net`, `data` | compile; `engine-core` gets a `HostLease`, never depends on `scheduler` | DR3; API_Specifications §2.4 |
+| M4 | `protocol-*`, `storage`, `net` | interfaces in `engine-core` (`Transport`, `StorageBackend`, `NetworkSelector`) | dependency inversion | DR4; API_Specifications §2.1, §2.2, §2.5 |
+| M5 | `data` | `Journal` interface in `engine-core` | dependency inversion | API_Specifications §2.3; ADR-004 |
+| M6 | `engine-core`, `rules`, `pipeline-core` | Kotlin stdlib, kotlinx.coroutines only (no Android) | constraint | DR5; ADR-001 |
+| M7 | `plugin-host` | public interfaces of `capture`, `rules`, `pipeline` | compile | DR6; ADR-012 |
+| M8 | closed core modules | no GPL/AGPL dependency (licence scan fails the build) | constraint | DR7; NFR-COMP-08 |
+| M9 | core APK and Extractor Pack | published IPC contract only; no shared code | runtime (bound service) | DR8; ADR-009; API_Specifications §3 |
+| M10 | every module | SQLite only through `data`; only the main process opens the main DB | runtime | DR9; ADR-016 |
+| M11 | `torrent`, optional `media-ffmpeg`, optional `protocol-h3` | 16 KB alignment check | constraint | DR10; NFR-COMP-03 |
+| M12 | `:browser` process | main process | bound-service messages "discovery", "request cookies for origin" | System_Architecture §6; API_Specifications §2.7 |
+| M13 | `:media` process (FFmpeg, archive extraction) | main process | bound service, job in / progress out; own `mediaProcessing` FGS budget | System_Architecture §6; ADR-011; ADR-005 |
+| M14 | `:sandbox` process | main process broker | bound service, declared capabilities | System_Architecture §6; ADR-012 |
+| M15 | `updater` | `engine-core` (fetches updates as downloads) | compile | ADR-015 Decision item 8 |
+| M16 | `remote` | `capture` validation; a live `HostLease` | runtime | ADR-013 Decision |
+| M17 | `torrent` | `engine-core` rate limiter (`ADR-017`) and journal | runtime | ADR-016 Decision; ADR-017 Decision |
+
+## 3. Module → ADR → gating spike or device test
+
+| Module | ADR(s) | Decision status (ADR header) | Gated by | Source |
+|---|---|---|---|---|
+| `app` | ADR-001 | Proposed (rests on D-076 (a)) | S9 (Arabic text at target 36) | System_Architecture §4; ADR-001; Feature_Prioritization.md §5.1 |
+| `engine-core` | ADR-001, ADR-002, ADR-004, ADR-017 | Proposed; ADR-004 pending S2/X2 and S2 device part; ADR-017 pending X4 | S2, X2, X4 (filed), S2 device part (not run) | System_Architecture §4; ADR headers |
+| `protocol-http` | ADR-002, ADR-003 | ADR-003 pending S16 | S16 (filed, INCONCLUSIVE), S16 device part, S18 | ADR-003 header; SPIKES/S16/RESULT.md |
+| `protocol-h3` | ADR-002 | Proposed | S20 | ADR-002 |
+| `protocol-ftp/sftp/smb` | ADR-002 (library choice not a separate ADR) | Proposed | — | ADR-002 Decision; System_Architecture §11 |
+| `torrent` | ADR-007 | wrapper and version pinned by S3 | S3 | ADR-007 header |
+| `media` | ADR-011 | pending S11 | S11, S5 (DRM) | ADR-011 header |
+| `browser` | ADR-008 | capture limits pending S5 | S5 | ADR-008 header |
+| `capture` | ADR-008; API_Specifications §4 | Proposed | S5; ADM 14.0.38 extras (API §4.3) | System_Architecture §4 |
+| `pipeline` | ADR-011 | pending S11 | S11; archive library (no ADR, ON-4) | System_Architecture §4, §11 |
+| `rules` | — | no ADR | — | System_Architecture §4 (Main ADR "—") |
+| `plugin-host` | ADR-009, ADR-010, ADR-012 | ADR-009 legal sufficiency for counsel; ADR-010 decided by S4 | S4, S12, S17 | ADR headers |
+| `storage` | ADR-006 | pending S1, S19, X3 | S1, S19 (not run), X3 (filed, INCONCLUSIVE for phones) | ADR-006 header; SPIKES/X3 |
+| `data` | ADR-004, ADR-016; Database_Design | Proposed | S2, X2, S17 | System_Architecture §4 |
+| `scheduler` | ADR-005 | pending S6, S7, S8 | S6, S7, S8 | ADR-005 header |
+| `net` | ADR-002 (multi-network has no ADR, ON-3) | Proposed | S10, S20, X5 | System_Architecture §4, §11 |
+| `remote` | ADR-013 | Proposed | — (AriaNg compatibility untested) | ADR-013 |
+| `diagnostics` | ADR-014 | hosting jurisdiction open | — | ADR-014 header |
+| `updater` | ADR-015 | pending S15 | S15, S13 | ADR-015 header |
+| `security` | System_Architecture §9 (no ADR) | — | owning-domain reports (ON-6) | System_Architecture §9 |
+| `sync`, `hosters` | none ("Outside Wave 1 depth") | — | lawyer review (hosters) | System_Architecture §4 rows 16, 21 |
+
+## 4. ADR → evidence state on 2026-11-18
+
+| ADR | Needs | Evidence now | Can it leave "Proposed"? | Source |
+|---|---|---|---|---|
+| ADR-001 Pure Kotlin/JVM core | D-076 (a) | Working decision in force (sponsor instruction) | Yes, at the Phase 11 gate | ADR-001; D-076 |
+| ADR-002 OkHttp 5 + own segmentation | S16 device part (OkHttp never ran) | JDK client only; OkHttp could not be fetched | No: S16 device part | SPIKES/S16/RESULT.md Verdict |
+| ADR-003 HTTP/1.1 multi-connection | S16 | Shown on JVM: shared HTTP/2 client = 1 TCP connection; pool per segment = N | Not yet: criterion targets OkHttp on Android | SPIKES/S16/RESULT.md |
+| ADR-004 Journal write → sync → commit | S2, X2, S2 device part | 1,306 kills, 55/55 SHA-256; X2 WAL PASS; power cuts NOT RUN | No: S2 device part | SPIKES/S2/RESULT.md; SPIKES/X2/RESULT.md |
+| ADR-005 Execution host | S6, S7, S8 | None (device only) | No | ADR-005; DEVICE_SPIKE_REQUESTS |
+| ADR-006 Storage back-ends | S1, S19, X3 | X3 ext4 only (INCONCLUSIVE for phones) | No | SPIKES/X3/RESULT.md |
+| ADR-007 libtorrent wrapper | S3 | None | No | ADR-007 |
+| ADR-008 WebView behind interface | S5 | None | Decision yes (D-076); capture limits no | ADR-008 |
+| ADR-009 Extractor Pack over IPC | S12, lawyer | None | No: counsel | ADR-009; BP §2.1 |
+| ADR-010 yt-dlp runtime in pack | S4 | None | No | ADR-010 |
+| ADR-011 Media3 first, LGPL FFmpeg | S11 | None | No | ADR-011 |
+| ADR-012 Plug-in sandbox | S17 (memory) | None | Structure only; sandbox security research DEFERRED (§25) | ADR-012 |
+| ADR-013 Local RPC | AriaNg test (R3 exit) | None | Yes for design; acceptance at R3 | ADR-013; BP §5.5 |
+| ADR-014 Crash reporting | hosting decision (BC M22) | None | Design yes; hosting open | ADR-014 |
+| ADR-015 Self-updater | S15, S13 | None | No | ADR-015 |
+| ADR-016 Process model | S17 | None | No | ADR-016 |
+| ADR-017 Rate limiter | X4 | PASS at 0.1 s burst, FAIL at 1 s burst (JVM) | Yes with "burst ≈ 0.1 s per node"; phone accuracy is RT-5 | SPIKES/X4/RESULT.md |
+
+## 5. Spikes and device tests: state and what they gate
+
+"Needed before" follows BP §12 group C: S1, S2, S3, S5, S6, S7, S8, S9, S16, S18, S19 need a written verdict before R1 coding; S12, S13 need a verdict or an active fallback; S4, S10, S11, S14, S15, S17, S20 need a verdict or a date before the release that needs them.
+
+| Spike | Question (short) | Where it runs | State on 2026-11-18 | Needed before | Gates | Source |
+|---|---|---|---|---|---|---|
+| S1 | SAF/FUSE random-write cost | Devices + SD/OTG | NOT RUN (request filed) | R1 coding | ADR-006; NFR-STO-02/-04; PS-19; RT-4; every C4 FR and 186 R2a rows | DEVICE_SPIKE_REQUESTS S1; BP §12 C |
+| S2 | Resume and journal correctness | JVM (done) + device power cut | INCONCLUSIVE (partial PASS): 1,306 kills, 55/55 match; power cuts not run | R1 coding | ADR-004; NFR-REL-01..03; PS-06..08; every A1 FR | SPIKES/S2/RESULT.md |
+| S3 | Torrent wrapper on 16 KB pages, API 26 | Pixel 16 KB + API 26 emulator | NOT RUN | R1 coding | ADR-007; NFR-COMP-03; all A4 FRs (R1 basic torrent) | DEVICE_SPIKE_REQUESTS S3 |
+| S4 | yt-dlp on Android | 2 GB + mid-range devices | NOT RUN | R4 | ADR-010; PS-23; B3 extractor rows | DEVICE_SPIKE_REQUESTS S4; BP §12 C |
+| S5 | WebView capture limits, DRM signals | 2 devices | NOT RUN | R1 coding | ADR-008; PS-24; NFR-LEG-01; all B2 FRs (417 rows), B3 sniffing | DEVICE_SPIKE_REQUESTS S5 |
+| S6 | UIDT across manufacturers | Pixel, Samsung, Xiaomi, Huawei, Oppo | NOT RUN | R1 coding | ADR-005; NFR-REL-07/-08; G2; readiness check | DEVICE_SPIKE_REQUESTS S6 |
+| S7 | FGS in deep Doze, six-hour limit | Pixel 15+, Samsung | NOT RUN | R1 coding | ADR-005; NFR-REL-07; PS-18 | DEVICE_SPIKE_REQUESTS S7 |
+| S8 | Swipe-away "stopped" state | Xiaomi, Samsung, Huawei | NOT RUN | R1 coding | ADR-005; B6 scheduler FRs; PS-18 | DEVICE_SPIKE_REQUESTS S8 |
+| S9 | Arabic text at target 36 | Samsung, Pixel | NOT RUN | R1 coding | NFR-RTL-06; NFR-A11Y-05; every FR with UI (Feature_Prioritization.md §5.1 "All UI rows") | DEVICE_SPIKE_REQUESTS S9 |
+| S10 | Multi-network binding | Device with Wi-Fi + SIM | NOT RUN | R2a | Multi-network rows (FR-036); NFR-DATA-01; PS-13, PS-15 | DEVICE_SPIKE_REQUESTS S10 |
+| S11 | LGPL FFmpeg build, Media3 coverage | Build machine (NDK) + 16 KB device | NOT RUN (NDK unavailable in workspace) | R1 (Media3 merge of HLS/DASH is in R1) | ADR-011; NFR-COMP-03; B3 merge FRs | DEVICE_SPIKE_REQUESTS S11; BP §5.3 |
+| S12 | IPC separation; lawyer opinion | Lawyer + prototype | NOT RUN | Before R1 coding per BP §12 A (D1 with lawyer opinion); pack work in R4 | ADR-009; NFR-COMP-08; Extractor Pack | DEVICE_SPIKE_REQUESTS S12; BP §12 A |
+| S13 | Developer registration from Yemen | Sponsor | NOT RUN | R0 week 1 (BP §2.7) | Distribution of every release; ADR-015; Release_Strategy | DEVICE_SPIKE_REQUESTS S13; D-076 |
+| S14 | — | — | **UNDEFINED**: named in BP §12 C but absent from the BP §6 spike table | — | Nothing known | BP §6, §12 C |
+| S15 | Self-update via PackageInstaller | Android 14–17 devices | NOT RUN | R1 (signed updater is P0, C-0473) | ADR-015; FR-294; C9 FRs | DEVICE_SPIKE_REQUESTS S15; Feature_Prioritization.md §3 |
+| S16 | Segmentation, HTTP/2, SOCKS5 | JVM (done) + device OkHttp | INCONCLUSIVE: dynamic 7.15 s vs fixed 26.44 s (8 conns, mixed speeds); JDK client bypassed SOCKS silently | R1 coding | ADR-002, ADR-003; RT-1, RT-2; FR-032/FR-037 proxy | SPIKES/S16/RESULT.md |
+| S17 | Android 17 memory limiter | 4 GB device on Android 17 | NOT RUN | Before the release that needs it (BP §12 C); RD places it before R2a; R1's low-RAM check uses PS-21 | ADR-012, ADR-016; PS-04, PS-21 | DEVICE_SPIKE_REQUESTS S17 |
+| S18 | ADM/1DM/FDM baseline and ADM settings inventory | Mid-range device | NOT RUN | R1 scope freeze | Signed ADM parity list (U4 of every P0 FR); thresholds of PS-01..05, 09, 10, 13, 16, 17 | DEVICE_SPIKE_REQUESTS S18; BP §5.2 |
+| S19 | Pre-allocation and volumes | Devices with SD/OTG | NOT RUN | R1 coding | ADR-006; NFR-STO-02/-03; PS-20 | DEVICE_SPIKE_REQUESTS S19 |
+| S20 | Cronet / HttpEngine network binding | Android 14+ device | NOT RUN | R2a (HTTP/3 lane) | `protocol-h3`; whether HTTP/3 and multi-network combine | DEVICE_SPIKE_REQUESTS S20 |
+| X2 | Journal write cost | JVM | PASS (WAL FULL 0.53 ms p95) | done | ADR-004; Database_Design §7.1 | SPIKES/X2/RESULT.md |
+| X3 | Pre-allocation, sparse files (ext4) | JVM | INCONCLUSIVE for phones | done (reference only) | ADR-006 | SPIKES/X3/RESULT.md |
+| X4 | Hierarchical rate limiter | JVM | PASS at 0.1 s burst, FAIL at 1 s | done | ADR-017; PS-14; FR-016 speed limiting | SPIKES/X4/RESULT.md |
+| X5 | Captive-portal HTML | JVM | PASS (simulated 200-HTML case only) | done | FR-305 (R-0087), FR-333 (N-007); NFR-REL-06 | SPIKES/X5/RESULT.md |
+| X6 | Multi-mirror scheduling | JVM | PASS (own criterion) | done | FR-015, FR-021 mirrors | SPIKES/X6/RESULT.md |
+
+## 6. Sponsor, legal and external actions (SP-n)
+
+| ID | Action | Owner | Gates | Source |
+|---|---|---|---|---|
+| SP-1 | Phase 11 approval (no coding of the product before it) | Sponsor after the Board | All of R0 engineering and every release | Research_Standards §27; D-076 (c) |
+| SP-2 | Freeze final package names (core and Extractor Pack) | Sponsor | SP-3, SP-4; ADR-009, ADR-015 | D-076 (a); BP §2.3 steps 1–2 |
+| SP-3 | Generate signing keys offline, two encrypted backups, recovery test | Sponsor / release manager (never an AI agent) | SP-4; every public APK | BP §9.1, §11.2; D-076 (a) |
+| SP-4 | Developer-verification registration attempt from Yemen (S13) | Sponsor | Mainstream distribution after global enforcement; R1 public beta at scale | BP §2.3; team7 §4.1, §4.3; D-076 (a) |
+| SP-5 | Lawyer review of licence strategy (b) and the IPC separation (S12) | Sponsor engages counsel | BP §12 A (before R1 coding); ADR-009; R4 Extractor Pack | D-076 (a); BP §2.1, §12 A |
+| SP-6 | Lawyer review of debrid and hoster integration | Sponsor engages counsel | R4 `hosters` rows | BP §5.6; PRD Q6 |
+| SP-7 | Answers Q1–Q7 (numerals, help bundling, phone models in Yemen, voucher networks, nearby permission, lawyer, Huawei in matrix) | Sponsor | Q1 → NFR-RTL-03 default; Q3 → device matrix and low-RAM defaults; Q7 → Huawei in the matrix; Q2 → NFR-L10N-04 and APK size | PRD §9 |
+| SP-8 | Run the device tests S1–S11, S15–S20 (or supply devices) | Sponsor (class B evidence, Research_Standards §14) | §5 | DEVICE_SPIKE_REQUESTS.md; D-076 (c) |
+| SP-9 | ADM 14.0.x device inventory (every screen and setting) and signed parity list | Sponsor with QA | R1 scope freeze; U4 of every P0 FR | BP §5.2; Board A finding quoted in BP header |
+| SP-10 | Recruit ≥ 200 beta testers and ≥ 10 Yemeni users per R5 innovation | Sponsor / PR | R1 exit (crash-free, ANR); R5 exit | BP §5.3 exit 6, §5.7 |
+| SP-11 | Data on Android versions and devices of target users | Sponsor | minSdk 26 confirmation (BP §2.6); device matrix | BP §2.6, §7.2; BC M20 |
+
+## 7. Open nodes (ON-n): dependencies whose target does not exist
+
+| ID | Missing target | Who would produce it | Requirements and decisions that depend on it | Source |
+|---|---|---|---|---|
+| ON-1 | Phase 2 domain reports: Authentication and Encryption Report (UA-4), Protocol and Transfer Matrix rows (UA-3), Android Feasibility Report (Team I, UA-10), Download Engine Specification (UA-7), archive papers (Team Q) | Phase 2 teams (stopped) | NFR-SAF-01..06 ("covered in requirements, not yet backed by domain research"); FR-269…FR-279 (C6); every row with a tag in the `essential_safety_24` column | Non_Functional_Requirements.md §12; FAST_TRACK task brief |
+| ON-2 | File_Format_Registry and Website_Platform_Compatibility_Matrix rows (header only) | Phase 2 UA-1, UA-2 (stopped) | Content-detection FRs FR-305, FR-306; Quality standard 10 (format handling corpus); extractor reference-site list | 03_TECHNICAL_RESEARCH/Universal_Acquisition/*.csv (header only); Quality_Acceptance_Standards §2 item 10 |
+| ON-3 | ADR for multi-network bonding | Phase 9 re-run | 16 FRs (A3 multi-network and S10 rows) | System_Architecture §11 |
+| ON-4 | ADR for archive library (libarchive-android vs 7-Zip-JBinding) | Phase 9 re-run | 11 B5 FRs; NFR-SAF-06 | System_Architecture §11 |
+| ON-5 | ADR or design for `hosters`, `sync`, cloud | Phase 9 re-run | Up to 12 FRs (A5, B7) | System_Architecture §4, §11 |
+| ON-6 | ADR for backup format (only Database_Design) | Phase 9 re-run | 11 C5 FRs | Database_Design; System_Architecture §11 |
+| ON-7 | Content-detection module in the module catalogue | Phase 9 re-run | FR-305, FR-306 | System_Architecture §4 (no such module) |
+| ON-8 | Correct dependency field for FR-307…FR-312 (enterprise, open-data, transfer-mode categories carry the content-detection string) | Phase 8 re-run | FR-307…FR-312 | Feature_Prioritization.csv rows of those categories (finding of this phase) |
+| ON-9 | Phase 5 Red Team objections and Risk Register | Phase 5 (stopped) | Baseline approval (§27 Phase 5 exit); priorities of every FR | Research_Standards §27; Feature_Prioritization.md §7 |
+| ON-10 | Phase 6 Global Innovation Proposal with prior-art search | Phase 6 (stopped) | P3 FRs FR-313…FR-346 | Research_Standards §27 |
+| ON-11 | Phase 7 feasibility: implementation-class confirmation, legal sign-off, distribution and licence decisions | Phase 7 (stopped) | Implementation class of all 2,741 prioritised rows (§17); Release_Strategy channel decision (§12: "fixed no earlier than Phase 7") | Research_Standards §12, §17, §27 |
+| ON-12 | Spike S14 definition | Build-plan owner | Unknown | BP §6 vs §12 C |
+| ON-13 | 16 baseline rows added after Phase 8 by the four-app merge review (master 2,711 → 2,727) have no priority, FR or dependency | Phase 8 re-run | Unknown until prioritised | AUTONOMOUS_PLAN.md log 10:39 |
+| ON-14 | Lawyer opinions (SP-5, SP-6) | Counsel | 17 FRs with the Extractor Pack dependency; 8 FRs with "legal review where noted" | §6; Feature_Prioritization.csv |
+
+## 8. Requirement-level dependencies
+
+### 8.1 Feature-to-feature chains that change release order
+
+| Dependent | Depends on | Consequence for the roadmap | Source |
+|---|---|---|---|
+| N-013 commit card, N-014 spend history, N-015 ledger, N-016 planner (FR-313…FR-315, FR-335) | Exact byte accounting (A3 data-usage rows, PS-15) | Byte accounting exact in R1 although the ledger ships in R5 | Feature_Prioritization.md §5.2 |
+| N-002 link re-capture (FR-332, R2b) | B2 browser; N-003 verified resume (FR-327, R1); R-0087 HTML-instead-of-file (FR-305, R2a) | R2b's N-002 cannot pass before R2a's FR-305 | Feature_Prioritization.md §5.2 |
+| N-087 decision trace (FR-320, R5) | A6 queue state machine and B6 scheduler | Every state carries a reason code from R1 (FR X-1) | Feature_Prioritization.md §5.2; Functional_Requirements §4 X-1 |
+| N-028, N-029 offline sharing (FR-321, FR-322) | N-061 provenance (FR-325); B5 hash verification | Hash and provenance before sharing | Feature_Prioritization.md §5.2 |
+| N-106 phone-to-phone update (FR-323) | N-111 verifier (FR-324); C-0473 signed updater (FR-294, R1) | Updater in R1 | Feature_Prioritization.md §5.2 |
+| Remote control (aria2 JSON-RPC, web UI) | NFR-SAF-02 served-API safety | R3 | Feature_Prioritization.md §5.2; ADR-013 |
+| B5 archive extraction rows | NFR-SAF-06 extraction suite | Cannot ship before the suite passes | Feature_Prioritization.md §5.2 |
+| Debrid / hoster accounts (A5, B7) | NFR-SAF-01 credential store; lawyer review | R4 | Feature_Prioritization.md §5.2; BP §5.6 |
+| Every R2b B2 row from 1DM+ (301 ODM- rows) | Re-check against the genuine 1DM app (rows come from a third-party repackaged APK) | R2b entry gate (Development_Roadmap §4) | PRD §10; Feature_Prioritization.md §2.2 |
+| B3 R2 rows carrying the Extractor Pack dependency (70 rows) | Extractor Pack (R4) | Rows that truly need the pack cannot ship in R2a; re-check per row before R2a scope freeze | Feature_Prioritization.csv (B3 R2 rows); this phase |
+
+### 8.2 Defects exposed by the spikes → requirements that must prevent them
+
+| # | Defect (SPIKES/SUMMARY.md) | Requirements | Test case | Source |
+|---|---|---|---|---|
+| 1 | Thread interrupt closes a shared FileChannel | FR-006, FR-009; NFR-REL-01, -02; ADR-004 | TC-00602 | SPIKES/S2/RESULT.md defect 1 |
+| 2 | Endless retries when length changes and If-Range is ignored | FR-003, FR-009, FR-010; NFR-REL-04, -06 | TC-00603 | S2 defect 2 |
+| 3 | Slow-loris defeats a silence-only watchdog | FR-006 (A-0078, promoted to P0), FR-011; NFR-REL-06 | TC-00604 | S2 defect 3; Feature_Prioritization.md §3 |
+| 4 | No body read timeout in the JDK client | FR-011; NFR-REL-06; ADR-002 | TC-00605 | S2 defect 4 |
+| 5 | Size probe buffers the whole body | FR-002 (A-0035); NFR-PERF-03 | TC-00606 | S2 defect 5 |
+| 6 | Without If-Range, versions mix silently | FR-009, FR-327; NFR-REL-04; ADR-004 | TC-00607 | S2 negative control; SUMMARY defect 6 |
+| 7 | Proxy silently bypassed (IP leak) | FR-032, FR-037; NFR-PRIV-02, NFR-SAF-02; RT-1 | TC-00608 | SPIKES/S16/RESULT.md; PEP §6 RT-1 |
+
+### 8.3 Non-functional requirements → performance standards → spikes → modules and ADRs
+
+Module and ADR columns are RD's mapping from the System_Architecture §4 module catalogue and §9; PS and spike columns come from the NFR text and the "Gating spike" column of Performance_Standards §3.
+
+| NFR | PS | Spikes / device tests | Modules | ADR or design section | Source |
+|---|---|---|---|---|---|
+| NFR-REL-01 | PS-06 | S2 | engine-core, data, scheduler | ADR-004 | Non_Functional_Requirements.md NFR-REL-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-02 | — | S2, X2 | engine-core, data, scheduler | ADR-004 | Non_Functional_Requirements.md NFR-REL-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-03 | PS-07 | S2 | engine-core, data, scheduler | ADR-004 | Non_Functional_Requirements.md NFR-REL-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-04 | — | — | engine-core, data, scheduler | ADR-003, ADR-004 | Non_Functional_Requirements.md NFR-REL-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-05 | — | — | engine-core, data, scheduler | ADR-004 | Non_Functional_Requirements.md NFR-REL-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-06 | — | — | engine-core, data, scheduler | ADR-002, ADR-003 | Non_Functional_Requirements.md NFR-REL-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-07 | — | S6, S7, S8 | engine-core, data, scheduler | ADR-005 | Non_Functional_Requirements.md NFR-REL-07; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-08 | — | S6, S19 | engine-core, data, scheduler | ADR-005, ADR-006, ADR-007 | Non_Functional_Requirements.md NFR-REL-08; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-09 | — | S6, S8 | engine-core, data, scheduler | ADR-004, ADR-005 | Non_Functional_Requirements.md NFR-REL-09; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-REL-10 | PS-13 | S10, S18 | engine-core, data, scheduler | ADR-002, ADR-005 | Non_Functional_Requirements.md NFR-REL-10; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PERF-01 | PS-01 | S16, S18 | engine-core, protocol-http, app | ADR-002, ADR-003 | Non_Functional_Requirements.md NFR-PERF-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PERF-02 | PS-02 | S18 | engine-core, protocol-http, app | ADR-016, ADR-017 | Non_Functional_Requirements.md NFR-PERF-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PERF-03 | PS-03, PS-04, PS-21 | S17, S18 | engine-core, protocol-http, app | ADR-016, ADR-017 | Non_Functional_Requirements.md NFR-PERF-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PERF-04 | PS-05, PS-09, PS-11, PS-16 | S18 | engine-core, protocol-http, app | ADR-016, ADR-017 | Non_Functional_Requirements.md NFR-PERF-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PERF-05 | PS-08, PS-14 | S2, X2, X4 | engine-core, protocol-http, app | ADR-016, ADR-017 | Non_Functional_Requirements.md NFR-PERF-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PERF-06 | PS-12 | S4, S11 | engine-core, protocol-http, app | ADR-009, ADR-011 | Non_Functional_Requirements.md NFR-PERF-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-BAT-01 | PS-10 | S18 | scheduler | ADR-005 | Non_Functional_Requirements.md NFR-BAT-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-BAT-02 | — | — | scheduler | ADR-005 | Non_Functional_Requirements.md NFR-BAT-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-BAT-03 | PS-22 | — | scheduler | ADR-005 | Non_Functional_Requirements.md NFR-BAT-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-BAT-04 | — | — | scheduler | ADR-005 | Non_Functional_Requirements.md NFR-BAT-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-DATA-01 | — | S10 | net, engine-core, diagnostics | ADR-017 | Non_Functional_Requirements.md NFR-DATA-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-DATA-02 | — | — | net, engine-core, diagnostics | ADR-017 | Non_Functional_Requirements.md NFR-DATA-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-DATA-03 | PS-15 | S10 | net, engine-core, diagnostics | ADR-017 | Non_Functional_Requirements.md NFR-DATA-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-DATA-04 | PS-07 | S2 | net, engine-core, diagnostics | ADR-017 | Non_Functional_Requirements.md NFR-DATA-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-DATA-05 | — | — | net, engine-core, diagnostics | ADR-015 | Non_Functional_Requirements.md NFR-DATA-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-DATA-06 | — | — | net, engine-core, diagnostics | ADR-007, ADR-017 | Non_Functional_Requirements.md NFR-DATA-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-STO-01 | — | — | storage | ADR-006 | Non_Functional_Requirements.md NFR-STO-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-STO-02 | — | S1, S19 | storage | ADR-006 | Non_Functional_Requirements.md NFR-STO-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-STO-03 | — | S19 | storage | ADR-006 | Non_Functional_Requirements.md NFR-STO-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-STO-04 | — | S1, X3 | storage | ADR-006 | Non_Functional_Requirements.md NFR-STO-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-STO-05 | — | S1, S19 | storage | ADR-006 | Non_Functional_Requirements.md NFR-STO-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-STO-06 | — | — | storage | ADR-006 | Non_Functional_Requirements.md NFR-STO-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-01 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-02 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-03 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-04 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-05 | — | S9 | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-06 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-A11Y-07 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-A11Y-07; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-01 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-02 | — | S9 | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-03 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-04 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-05 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-06 | — | S9 | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-07 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-07; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-08 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-08; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-RTL-09 | — | — | app, security (sanitiser) | ADR-001 | Non_Functional_Requirements.md NFR-RTL-09; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-L10N-01 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-L10N-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-L10N-02 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-L10N-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-L10N-03 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-L10N-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-L10N-04 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-L10N-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-L10N-05 | — | — | app | ADR-001 | Non_Functional_Requirements.md NFR-L10N-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-01 | — | — | diagnostics, app, browser | ADR-014 | Non_Functional_Requirements.md NFR-PRIV-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-02 | — | — | diagnostics, app, browser | ADR-014 | Non_Functional_Requirements.md NFR-PRIV-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-03 | — | — | diagnostics, app, browser | ADR-014 | Non_Functional_Requirements.md NFR-PRIV-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-04 | — | — | diagnostics, app, browser | ADR-014 | Non_Functional_Requirements.md NFR-PRIV-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-05 | — | — | diagnostics, app, browser | ADR-014 | Non_Functional_Requirements.md NFR-PRIV-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-06 | — | — | diagnostics, app, browser | ADR-005 | Non_Functional_Requirements.md NFR-PRIV-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-PRIV-07 | — | S5 | diagnostics, app, browser | ADR-008 | Non_Functional_Requirements.md NFR-PRIV-07; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-01 | — | — | all | ADR-001 | Non_Functional_Requirements.md NFR-COMP-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-02 | — | — | all | ADR-005 | Non_Functional_Requirements.md NFR-COMP-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-03 | — | S3, S11 | all | ADR-007, ADR-011 | Non_Functional_Requirements.md NFR-COMP-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-04 | — | S5 | all | ADR-008 | Non_Functional_Requirements.md NFR-COMP-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-05 | — | S6, S8 | all | ADR-001 | Non_Functional_Requirements.md NFR-COMP-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-06 | — | S13, S15 | all | ADR-015 | Non_Functional_Requirements.md NFR-COMP-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-07 | — | — | all | API_Specifications §4 | Non_Functional_Requirements.md NFR-COMP-07; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-COMP-08 | — | S12 | all | ADR-009, ADR-010 | Non_Functional_Requirements.md NFR-COMP-08; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-LEG-01 | — | S5 | media, browser | ADR-008, ADR-011 | Non_Functional_Requirements.md NFR-LEG-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-LEG-02 | — | — | media, browser | ADR-008, ADR-011 | Non_Functional_Requirements.md NFR-LEG-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-SAF-01 | — | — | security | System_Architecture §9.1; Database_Design §4.6 | Non_Functional_Requirements.md NFR-SAF-01; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-SAF-02 | — | S16 | security | System_Architecture §9.2; ADR-008; ADR-013 | Non_Functional_Requirements.md NFR-SAF-02; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-SAF-03 | — | — | security | System_Architecture §9.6 | Non_Functional_Requirements.md NFR-SAF-03; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-SAF-04 | — | — | security | System_Architecture §9.5 | Non_Functional_Requirements.md NFR-SAF-04; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-SAF-05 | — | — | security | System_Architecture §9.4 | Non_Functional_Requirements.md NFR-SAF-05; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+| NFR-SAF-06 | — | — | security | System_Architecture §9.3; ADR-016 (:media process) | Non_Functional_Requirements.md NFR-SAF-06; Performance_Standards.md (PS gating spike column); module/ADR: System_Architecture §4, §9 |
+
+### 8.4 Release-to-release dependencies
+
+| Release | Depends on | Why | Source |
+|---|---|---|---|
+| R1 | R0 complete: spike verdicts (BP §12 C), signed ADM parity list, PS thresholds fixed, SP-1…SP-5 | "Ready to start coding" list | BP §12; Performance_Standards §1 rule 5 |
+| R2a | R1 engine core, journal, queue, storage | Every A1/A3/A6 P1 row extends R1 engine components | Feature_Prioritization.csv `dependencies`; Feature_Prioritization.md §5.1 |
+| R2b | R1 browser (B2 P0 rows), R2a FR-305 (for N-002), re-check of 1DM+ rows | B2 P1 rows extend the R1 browser; N-002 needs R-0087 | Feature_Prioritization.md §5.2; PRD §10 |
+| R3 | R2a (mirrors, protocols, queues), R2b (browser for the site grabber), NFR-SAF-06 suite, ON-4 | Desktop-parity rows build on the Android-parity engine; extraction needs the safe-extraction suite | BP §5.5; Feature_Prioritization.md §5.2 |
+| R4 | SP-5, SP-6 (lawyer), S4, S12, ADR-009/010/012 accepted, ON-5 | Extractor Pack, plugins, hosters | BP §5.6; ADR-009, ADR-010 |
+| R5 | R1 byte accounting (PS-15), R1 reason codes (X-1), FR-325 provenance before FR-321/322, SP-10 (≥ 10 users per innovation) | Innovations rely on exact accounting and state reasons | Feature_Prioritization.md §5.2; BP §5.7 |
+
+## 9. Functional requirements: dependency table (FR-001…FR-347)
+
+### 9.1 How the table was built
+
+1. For every FR, all rows of `Feature_Prioritization.csv` with that `fr_id` were read (2,741 prioritised rows; every one has an FR).
+2. Their `dependencies` strings (66 distinct strings) were matched to components with fixed rules. Each rule maps a component to modules and ADRs as the System_Architecture §4 module catalogue ("Main ADR" column) lists them. Rule list: built-in browser → `browser`, `capture`, ADR-008; data model and list UI → `data`, `app`, ADR-004, ADR-016; Media3/FFmpeg → `media`, `pipeline`, ADR-011; Extractor Pack → `plugin-host`, ADR-009, ADR-010; DRM detection → ADR-008, ADR-011; intent API → `capture`, `data`, ADR-008; torrent wrapper → `torrent`, ADR-007; storage layer → `storage`, ADR-006; engine core → `engine-core`, `data`, ADR-001, ADR-004 (segmented HTTP adds `protocol-http`, ADR-002, ADR-003); event log → `diagnostics`, ADR-014; UI theme and Arabic text → `app`, ADR-001; archive libraries → `pipeline`, ADR-016 (open node ON-4); provider API → `hosters`, `remote`, `sync`, `security`, ADR-013 (ON-5); network layer → `net`, `protocol-http`, ADR-002, ADR-003; S10 → `net`, ADR-005 (ON-3); S20 → `protocol-h3`, ADR-002; notifications and background → `app`, `scheduler`, ADR-005; protocol client libraries → `protocol-ftp/sftp/smb`, ADR-002; settings and backup → `data`, `sync` (ON-6); essential safety items → `security`, System_Architecture §9 (ON-1); content detection → no module (ON-7); innovation on R1 core → `engine-core`, `data`, ADR-004; updater → `updater`, ADR-015, S13, S15; rate limiter → ADR-017; any FR whose statement names plug-ins → `plugin-host`, ADR-012.
+3. Spikes are those named in the strings, plus three additions with their own sources: S18 for every P0 FR (U4 ADM parity needs the R0 device inventory, Functional_Requirements §2, BP §5.2); X6 for FR-015 and FR-021 (mirrors, SPIKES/X6); X5 for FR-305 and FR-333 (captive-portal HTML, SPIKES/X5); S13 and S15 for the FR holding C-0473/C-0475 (updater, Feature_Prioritization.md §3).
+4. S9 applies to every FR with a user interface (Feature_Prioritization.md §5.1, "All UI rows"); it is shown only where the Phase 8 string names it, to keep the table faithful to its source.
+5. Essential-safety NFRs come from the rows' `essential_safety_24` tags; every B5 FR also carries NFR-SAF-06 (Feature_Prioritization.md §5.2).
+6. Source of every row in the table: `Feature_Prioritization.csv` (rows with that `fr_id`, columns `dependencies`, `release_phase`, `essential_safety_24`) plus the rule list above.
+
+Category codes: A1–C9 as in Feature_Prioritization; NEW-CD content detection; NEW-ENT enterprise transfer; NEW-OD open-data sources; NEW-TM transfer modes; INNOV innovations.
+
+| FR | Title | Cat. | Pri. | Release (rows) | Components | Modules | ADRs | Spikes / device tests | Essential safety | Open node |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FR-001 | Segmentation | A1 | P0 | R1 (8) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, S18, X2, X3, X4 | — | — |
+| FR-002 | Connections | A1 | P0 | R1 (4) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, S18, X2, X3, X4 | NFR-SAF-01 | — |
+| FR-003 | Retry | A1 | P0 | R1 (3) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, S18, X2, X3, X4 | — | — |
+| FR-004 | Integrity | A1 | P0 | R1 (3) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, S18, X2, X3, X4 | NFR-SAF-03, NFR-SAF-05 | — |
+| FR-005 | Error handling | A1 | P0 | R1 (3) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, S18, X2, X3, X4 | — | — |
+| FR-006 | Other P0 features of this category | A1 | P0 | R1 (13) | Engine core; Rate limiter; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-017 | S2, S16, S18, X2, X3, X4 | — | — |
+| FR-007 | Segmentation | A1 | P1 | R2 (10) | Engine core; Rate limiter; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-017 | S2, S16, X2, X3, X4 | NFR-SAF-05 | — |
+| FR-008 | Connections | A1 | P1 | R2 (7) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-009 | Resume | A1 | P1 | R2 (13) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-010 | Retry | A1 | P1 | R2 (10) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | NFR-SAF-05 | — |
+| FR-011 | Timeouts | A1 | P1 | R2 (3) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-012 | Buffers and I/O | A1 | P1 | R2 (4) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-013 | Allocation | A1 | P1 | R2 (3) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-014 | Integrity | A1 | P1 | R2 (5) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | NFR-SAF-03, NFR-SAF-05 | — |
+| FR-015 | Mirrors | A1 | P1 | R2 (5) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4, X6 | — | — |
+| FR-016 | Speed limiting | A1 | P1 | R2 (4) | Engine core; Rate limiter; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-017 | S2, S16, X2, X3, X4 | — | — |
+| FR-017 | Quotas | A1 | P1 | R2 (3) | Background execution host; Engine core; Segmented HTTP transport | data, engine-core, protocol-http, scheduler | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S2, S6, S8, S16, X2, X3, X4 | — | — |
+| FR-018 | Error handling | A1 | P1 | R2 (6) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | NFR-SAF-05 | — |
+| FR-019 | Link refresh | A1 | P1 | R2 (3) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-020 | Other P1 features of this category | A1 | P1 | R2 (13) | Engine core; Rate limiter; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-017 | S2, S16, X2, X3, X4 | — | — |
+| FR-021 | Grouped P2 requirements | A1 | P2 | R3 (34), R4 (2) | Background execution host; Engine core; Rate limiter; Segmented HTTP transport | data, engine-core, protocol-http, scheduler | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005, ADR-017 | S2, S6, S8, S16, X2, X3, X4, X6 | NFR-SAF-01, NFR-SAF-03, NFR-SAF-05 | — |
+| FR-022 | Grouped P4 requirements | A1 | P4 | Unscheduled (2) | Engine core; Segmented HTTP transport | data, engine-core, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004 | S2, S16, X2, X3, X4 | — | — |
+| FR-023 | HTTP family | A2 | P0 | R1 (3) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16, S18 | — | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-024 | Other P0 features of this category | A2 | P0 | R1 (1) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16, S18 | — | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-025 | HTTP family | A2 | P1 | R2 (4) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16 | — | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-026 | FTP family | A2 | P1 | R2 (6) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16 | NFR-SAF-02, NFR-SAF-03 | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-027 | Metalink | A2 | P1 | R3 (7) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16 | NFR-SAF-05 | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-028 | Other P1 features of this category | A2 | P1 | R2 (3), R3 (3), R4 (2) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16 | NFR-SAF-03 | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-029 | Grouped P2 requirements | A2 | P2 | R3 (23), R4 (11) | Engine core; HTTP/3 lane (Cronet); Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb, protocol-h3 | ADR-001, ADR-002, ADR-004 | S16, S20 | NFR-SAF-01, NFR-SAF-02, NFR-SAF-03, NFR-SAF-04, NFR-SAF-05 | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-030 | Grouped P4 requirements | A2 | P4 | Unscheduled (12) | Engine core; Protocol client libraries | data, engine-core, protocol-ftp/sftp/smb | ADR-001, ADR-002, ADR-004 | S16 | NFR-SAF-05 | Protocol library choice not yet a separate ADR (System_Architecture §11) |
+| FR-031 | Wi-Fi and mobile rules | A3 | P0 | R1 (6) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S18, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-032 | Proxy | A3 | P0 | R1 (3) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S18, S20 | NFR-SAF-01, NFR-SAF-03 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-033 | User-Agent | A3 | P0 | R1 (4) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S18, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-034 | Other P0 features of this category | A3 | P0 | R1 (4) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S18, S20 | NFR-SAF-02, NFR-SAF-03 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-035 | Wi-Fi and mobile rules | A3 | P1 | R2 (4) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-036 | Multi-network | A3 | P1 | R2 (7) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-037 | Proxy | A3 | P1 | R2 (13) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | NFR-SAF-01, NFR-SAF-03 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-038 | DNS | A3 | P1 | R2 (6) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | NFR-SAF-02 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-039 | TLS | A3 | P1 | R2 (3) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | NFR-SAF-02 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-040 | Cookies | A3 | P1 | R2 (3) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | NFR-SAF-03 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-041 | Authentication | A3 | P1 | R2 (10) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | NFR-SAF-01, NFR-SAF-03 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-042 | Data usage limit | A3 | P1 | R2 (3) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-043 | Other P1 features of this category | A3 | P1 | R2 (10) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-044 | Grouped P2 requirements | A3 | P2 | R3 (18) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | NFR-SAF-01, NFR-SAF-02, NFR-SAF-03 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-045 | Grouped P4 requirements | A3 | P4 | Unscheduled (3) | Engine core; HTTP/3 lane (Cronet); Multi-network binding; Network layer | data, engine-core, net, protocol-h3, protocol-http | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 | S10, S16, S20 | — | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-046 | Sources and metadata | A4 | P0 | R1 (3) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | — | — |
+| FR-047 | Transport and connectivity | A4 | P0 | R1 (6) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | — | — |
+| FR-048 | Files and download control | A4 | P0 | R1 (6) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | — | — |
+| FR-049 | Seeding | A4 | P0 | R1 (4) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | — | — |
+| FR-050 | Settings and info | A4 | P0 | R1 (6) | HTTP/3 lane (Cronet); Storage back-ends; Torrent wrapper | protocol-h3, storage, torrent | ADR-002, ADR-006, ADR-007 | S1, S3, S18, S19, S20 | — | — |
+| FR-051 | Properties | A4 | P0 | R1 (11) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | NFR-SAF-05 | — |
+| FR-052 | Settings | A4 | P0 | R1 (3) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | — | — |
+| FR-053 | Other P0 features of this category | A4 | P0 | R1 (9) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S18, S19 | — | — |
+| FR-054 | Sources and metadata | A4 | P1 | R2 (6), R3 (1) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | NFR-SAF-05 | — |
+| FR-055 | Trackers | A4 | P1 | R2 (8) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | — | — |
+| FR-056 | Transport and connectivity | A4 | P1 | R2 (6) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | — | — |
+| FR-057 | Files and download control | A4 | P1 | R2 (18), R3 (2) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | NFR-SAF-05 | — |
+| FR-058 | Queueing | A4 | P1 | R2 (3) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | — | — |
+| FR-059 | RSS | A4 | P1 | R3 (3) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | — | — |
+| FR-060 | Torrent settings | A4 | P1 | R2 (13) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | NFR-SAF-02 | — |
+| FR-061 | Details | A4 | P1 | R2 (12) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | — | — |
+| FR-062 | Other P1 features of this category | A4 | P1 | R2 (11), R3 (3) | Storage back-ends; Torrent wrapper | storage, torrent | ADR-006, ADR-007 | S1, S3, S19 | — | — |
+| FR-063 | Grouped P2 requirements | A4 | P2 | R3 (27) | Background execution host; Rate limiter; Storage back-ends; Torrent wrapper | engine-core, scheduler, storage, torrent | ADR-005, ADR-006, ADR-007, ADR-017 | S1, S3, S6, S8, S19, X4 | NFR-SAF-02 | — |
+| FR-064 | Grouped P4 requirements | A4 | P4 | Unscheduled (7) | Plug-in host; Storage back-ends; Torrent wrapper | plugin-host, storage, torrent | ADR-006, ADR-007, ADR-012 | S1, S3, S19 | — | — |
+| FR-065 | Other P0 features of this category | A5 | P0 | R1 (1) | Credential vault; Engine core; Legal review; Provider or remote API | data, engine-core, hosters, remote, security, sync | ADR-001, ADR-004, ADR-013 | S18 | — | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-066 | Cloud storage | A5 | P1 | R4 (4) | Credential vault; Engine core; Legal review; Provider or remote API | data, engine-core, hosters, remote, security, sync | ADR-001, ADR-004, ADR-013 | — | NFR-SAF-03 | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-067 | Remote control of other tools | A5 | P1 | R3 (7) | Credential vault; Engine core; Legal review; Provider or remote API | data, engine-core, hosters, remote, security, sync | ADR-001, ADR-004, ADR-013 | — | NFR-SAF-01, NFR-SAF-02 | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-068 | Served API and web UI | A5 | P1 | R3 (11) | Credential vault; Engine core; Legal review; Provider or remote API | data, engine-core, hosters, remote, security, sync | ADR-001, ADR-004, ADR-013 | — | NFR-SAF-02, NFR-SAF-03 | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-069 | Cross-device | A5 | P1 | R3 (2), R4 (1) | Credential vault; Engine core; Legal review; Provider or remote API | data, engine-core, hosters, remote, security, sync | ADR-001, ADR-004, ADR-013 | — | NFR-SAF-01 | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-070 | Other P1 features of this category | A5 | P1 | R2 (1), R3 (2), R4 (1) | Credential vault; Engine core; Legal review; Provider or remote API | data, engine-core, hosters, remote, security, sync | ADR-001, ADR-004, ADR-013 | — | NFR-SAF-04 | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-071 | Grouped P2 requirements | A5 | P2 | R3 (24), R4 (27) | Credential vault; Engine core; Legal review; Plug-in host; Provider or remote API | data, engine-core, hosters, plugin-host, remote, security, sync | ADR-001, ADR-004, ADR-012, ADR-013 | — | NFR-SAF-01, NFR-SAF-03, NFR-SAF-05 | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-072 | Grouped P4 requirements | A5 | P4 | Unscheduled (8) | Credential vault; Engine core; Legal review; Plug-in host; Provider or remote API | data, engine-core, hosters, plugin-host, remote, security, sync | ADR-001, ADR-004, ADR-012, ADR-013 | — | — | Lawyer review pending (build plan §5.6); hosters and sync have no ADR (System_Architecture §4, §11) |
+| FR-073 | Concurrency | A6 | P0 | R1 (7) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8, S18 | — | — |
+| FR-074 | Other P0 features of this category | A6 | P0 | R1 (2) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8, S18 | — | — |
+| FR-075 | Concurrency | A6 | P1 | R2 (6) | Background execution host; Engine core; Rate limiter | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005, ADR-017 | S6, S7, S8, X4 | — | — |
+| FR-076 | Multiple queues | A6 | P1 | R2 (5) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8 | — | — |
+| FR-077 | Per-queue settings | A6 | P1 | R2 (5) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8 | — | — |
+| FR-078 | Ordering and priority | A6 | P1 | R2 (4) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8 | — | — |
+| FR-079 | Per-domain parts | A6 | P1 | R2 (3) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8 | — | — |
+| FR-080 | Other P1 features of this category | A6 | P1 | R2 (4) | Background execution host; Engine core | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005 | S6, S7, S8 | — | — |
+| FR-081 | Grouped P2 requirements | A6 | P2 | R3 (17) | Background execution host; Engine core; Rate limiter | data, engine-core, scheduler | ADR-001, ADR-004, ADR-005, ADR-017 | S6, S7, S8, X4 | — | — |
+| FR-082 | Share and open-with | B1 | P0 | R1 (8) | Intent API and share target | capture, data | ADR-008 | S18 | — | — |
+| FR-083 | Add-download dialog | B1 | P0 | R1 (12) | Background execution host; HTTP/3 lane (Cronet); Intent API and share target | capture, data, protocol-h3, scheduler | ADR-002, ADR-005, ADR-008 | S6, S8, S18, S20 | NFR-SAF-01, NFR-SAF-03, NFR-SAF-05 | — |
+| FR-084 | Import and export of link lists | B1 | P0 | R1 (3) | Intent API and share target | capture, data | ADR-008 | S18 | — | — |
+| FR-085 | Other P0 features of this category | B1 | P0 | R1 (6) | HTTP/3 lane (Cronet); Intent API and share target | capture, data, protocol-h3 | ADR-002, ADR-008 | S18, S20 | — | — |
+| FR-086 | Share and open-with | B1 | P1 | R2 (17) | Intent API and share target | capture, data | ADR-008 | — | NFR-SAF-04 | — |
+| FR-087 | Clipboard | B1 | P1 | R2 (3) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-088 | Desktop browser integration | B1 | P1 | R2 (4) | Intent API and share target | capture, data | ADR-008 | — | NFR-SAF-03 | — |
+| FR-089 | Add-download dialog | B1 | P1 | R2 (12) | Intent API and share target | capture, data | ADR-008 | — | NFR-SAF-01, NFR-SAF-03 | — |
+| FR-090 | Batch and pattern URLs | B1 | P1 | R2 (3) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-091 | Link grabber and crawler | B1 | P1 | R2 (9) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-092 | Intent API and deep links | B1 | P1 | R2 (3) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-093 | Add download (batch) | B1 | P1 | R2 (3) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-094 | Download editor | B1 | P1 | R2 (14) | Background execution host; Intent API and share target | capture, data, scheduler | ADR-005, ADR-008 | S6, S8 | — | — |
+| FR-095 | Export links | B1 | P1 | R2 (5) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-096 | Batch download | B1 | P1 | R2 (6) | Intent API and share target | capture, data | ADR-008 | — | NFR-SAF-01 | — |
+| FR-097 | Import | B1 | P1 | R2 (3) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-098 | Thumbnails > Advanced | B1 | P1 | R2 (3) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-099 | Other P1 features of this category | B1 | P1 | R2 (18) | Intent API and share target | capture, data | ADR-008 | — | NFR-SAF-04 | — |
+| FR-100 | Grouped P2 requirements | B1 | P2 | R3 (45), R4 (1) | HTTP/3 lane (Cronet); Intent API and share target | capture, data, protocol-h3 | ADR-002, ADR-008 | S20 | NFR-SAF-01, NFR-SAF-03, NFR-SAF-04 | — |
+| FR-101 | Grouped P4 requirements | B1 | P4 | Unscheduled (8) | Intent API and share target | capture, data | ADR-008 | — | — | — |
+| FR-102 | Settings | B2 | P0 | R1 (8) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-103 | Browser UI | B2 | P0 | R1 (10) | Built-in browser | browser, capture | ADR-008 | S5, S18 | NFR-SAF-01, NFR-SAF-02 | — |
+| FR-104 | Tabs | B2 | P0 | R1 (4) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-105 | Bookmarks and history | B2 | P0 | R1 (4) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-106 | Download hooks | B2 | P0 | R1 (4) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-107 | Resource sniffer | B2 | P0 | R1 (3) | Built-in browser | browser, capture | ADR-008 | S5, S18 | NFR-SAF-03 | — |
+| FR-108 | Ad blocking | B2 | P0 | R1 (3) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-109 | System integration | B2 | P0 | R1 (3) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-110 | Other P0 features of this category | B2 | P0 | R1 (8) | Built-in browser | browser, capture | ADR-008 | S5, S18 | — | — |
+| FR-111 | Tabs | B2 | P1 | R2 (14) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-112 | Bookmarks and history | B2 | P1 | R2 (4) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-113 | Download hooks | B2 | P1 | R2 (3) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-114 | Resource sniffer | B2 | P1 | R2 (7) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-115 | Privacy | B2 | P1 | R2 (10) | Built-in browser | browser, capture | ADR-008 | S5 | NFR-SAF-02 | — |
+| FR-116 | Ad blocking | B2 | P1 | R2 (6) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-117 | Passwords, cookies and login | B2 | P1 | R2 (5) | Built-in browser | browser, capture | ADR-008 | S5 | NFR-SAF-01, NFR-SAF-03 | — |
+| FR-118 | Site rules | B2 | P1 | R2 (3) | Built-in browser | browser, capture | ADR-008 | S5 | NFR-SAF-01, NFR-SAF-03, NFR-SAF-04 | — |
+| FR-119 | Reading and page tools | B2 | P1 | R2 (7) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-120 | Search and start page | B2 | P1 | R2 (3) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-121 | Toolbar and gestures | B2 | P1 | R2 (3) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-122 | General | B2 | P1 | R2 (8) | Built-in browser; HTTP/3 lane (Cronet) | browser, capture, protocol-h3 | ADR-002, ADR-008 | S5, S20 | — | — |
+| FR-123 | Bookmarks | B2 | P1 | R2 (4) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-124 | Display | B2 | P1 | R2 (10) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-125 | Browser privacy | B2 | P1 | R2 (4) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-126 | Accessibility | B2 | P1 | R2 (8) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-127 | Advanced | B2 | P1 | R2 (16) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-128 | Adblock | B2 | P1 | R2 (68) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-129 | Browser menu | B2 | P1 | R2 (16) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-130 | Saved pages | B2 | P1 | R2 (6) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-131 | History | B2 | P1 | R2 (21) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-132 | Hide element | B2 | P1 | R2 (5) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-133 | Page resources | B2 | P1 | R2 (47) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-134 | Site settings | B2 | P1 | R2 (4) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-135 | Text viewer | B2 | P1 | R2 (4) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-136 | Open in app | B2 | P1 | R2 (13) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-137 | Userscripts | B2 | P1 | R2 (34) | Built-in browser | browser, capture | ADR-008 | S5 | NFR-SAF-04, NFR-SAF-05 | — |
+| FR-138 | Reader | B2 | P1 | R2 (5) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-139 | Options (strings only) | B2 | P1 | R2 (6) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-140 | Engine | B2 | P1 | R2 (3) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-141 | Other P1 features of this category | B2 | P1 | R2 (21) | Built-in browser | browser, capture | ADR-008 | S5 | NFR-SAF-01, NFR-SAF-04 | — |
+| FR-142 | Grouped P2 requirements | B2 | P2 | R3 (3) | Built-in browser | browser, capture | ADR-008 | S5 | NFR-SAF-05 | — |
+| FR-143 | Other P0 features of this category | B3 | P0 | R1 (3) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12, S18 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-144 | Extraction engine | B3 | P1 | R4 (10) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-145 | Formats and quality | B3 | P1 | R4 (12) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-146 | Playlists and channels | B3 | P1 | R4 (11) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-147 | Workflow | B3 | P1 | R2 (5) | DRM detection and refusal; Extractor Pack over IPC; HTTP/3 lane (Cronet); Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host, protocol-h3 | ADR-002, ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12, S20 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-148 | Subtitles | B3 | P1 | R4 (5) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-149 | Stream protocols | B3 | P1 | R2 (9), R4 (1) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-150 | Live streams | B3 | P1 | R2 (3) | Background execution host; DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host, scheduler | ADR-005, ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S6, S8, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-151 | Metadata | B3 | P1 | R2 (4), R4 (5) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-152 | SponsorBlock | B3 | P1 | R4 (4) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-153 | Sniffer | B3 | P1 | R2 (14) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-154 | Browser media | B3 | P1 | R2 (13) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-155 | Stream | B3 | P1 | R2 (3) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-156 | Overlay player | B3 | P1 | R2 (12), R4 (2) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | — | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-157 | Other P1 features of this category | B3 | P1 | R2 (7), R4 (1) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | NFR-SAF-03 | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-158 | Grouped P2 requirements | B3 | P2 | R3 (37), R4 (27) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg); Plug-in host | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011, ADR-012 | S4, S5, S11, S12 | NFR-SAF-01, NFR-SAF-03, NFR-SAF-05 | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-159 | Grouped P4 requirements | B3 | P4 | Unscheduled (9) | DRM detection and refusal; Extractor Pack over IPC; Media merge (Media3, LGPL FFmpeg) | browser, media, pipeline, plugin-host | ADR-008, ADR-009, ADR-010, ADR-011 | S4, S5, S11, S12 | NFR-SAF-03 | Lawyer review of licence strategy (b) pending (D-076; S12) |
+| FR-160 | Site grabber | B4 | P1 | R3 (7) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-161 | Page saving | B4 | P1 | R2 (2), R4 (1) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-162 | Grabber | B4 | P1 | R2 (16) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-163 | Other P1 features of this category | B4 | P1 | R2 (2) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-164 | Grouped P2 requirements | B4 | P2 | R3 (49), R4 (7) | Background execution host; Built-in browser | browser, capture, scheduler | ADR-005, ADR-008 | S5, S6, S8 | NFR-SAF-01, NFR-SAF-03, NFR-SAF-05 | — |
+| FR-165 | Grouped P4 requirements | B4 | P4 | Unscheduled (5) | Built-in browser | browser, capture | ADR-008 | S5 | — | — |
+| FR-166 | Checksums | B5 | P0 | R1 (5) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S18, S19 | NFR-SAF-03, NFR-SAF-05, NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-167 | Other P0 features of this category | B5 | P0 | R1 (5) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S18, S19 | NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-168 | Archive extraction | B5 | P1 | R3 (6) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-01, NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-169 | Conversion | B5 | P1 | R2 (4) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-170 | Renaming | B5 | P1 | R2 (4) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-06, NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-171 | Duplicates | B5 | P1 | R2 (2), R3 (1) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-172 | Player and viewer | B5 | P1 | R2 (15) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-173 | Move after finish | B5 | P1 | R2 (3) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-174 | Other P1 features of this category | B5 | P1 | R2 (18) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-05, NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-175 | Grouped P2 requirements | B5 | P2 | R3 (27) | Archive and checksum libraries; Storage back-ends | pipeline, storage | ADR-006, ADR-016 | S1, S19 | NFR-SAF-01, NFR-SAF-05, NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-176 | Grouped P4 requirements | B5 | P4 | Unscheduled (3) | Archive and checksum libraries; HTTP/3 lane (Cronet); Storage back-ends | pipeline, protocol-h3, storage | ADR-002, ADR-006, ADR-016 | S1, S19, S20 | NFR-SAF-06 (B5 extraction rows) | Archive library choice has no ADR (System_Architecture §11) |
+| FR-177 | Scheduler | B6 | P0 | R1 (7) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8, S18 | — | — |
+| FR-178 | Conditions | B6 | P0 | R1 (4) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8, S18 | — | — |
+| FR-179 | Actions after completion | B6 | P0 | R1 (4) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8, S18 | — | — |
+| FR-180 | Other P0 features of this category | B6 | P0 | R1 (1) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8, S18 | — | — |
+| FR-181 | Scheduler | B6 | P1 | R2 (17) | Background execution host; Queue engine; Rate limiter | engine-core, scheduler | ADR-001, ADR-005, ADR-017 | S6, S7, S8, X4 | NFR-SAF-04 | — |
+| FR-182 | Extensions and plugins | B6 | P1 | R4 (4) | Background execution host; Plug-in host; Queue engine | engine-core, plugin-host, scheduler | ADR-001, ADR-005, ADR-012 | S6, S7, S8 | — | — |
+| FR-183 | Other P1 features of this category | B6 | P1 | R2 (7), R4 (2) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8 | — | — |
+| FR-184 | Grouped P2 requirements | B6 | P2 | R3 (23), R4 (8) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8 | NFR-SAF-01 | — |
+| FR-185 | Grouped P4 requirements | B6 | P4 | Unscheduled (11) | Background execution host; Queue engine | engine-core, scheduler | ADR-001, ADR-005 | S6, S7, S8 | — | — |
+| FR-186 | Saved passwords | B7 | P1 | R3 (3) | Built-in browser; Credential vault; Hoster login in browser | browser, capture, hosters, security | ADR-008 | S5 | NFR-SAF-01 | hosters has no ADR (System_Architecture §4, §11) |
+| FR-187 | Other P1 features of this category | B7 | P1 | R3 (4) | Built-in browser; Credential vault; Hoster login in browser | browser, capture, hosters, security | ADR-008 | S5 | NFR-SAF-01, NFR-SAF-03 | hosters has no ADR (System_Architecture §4, §11) |
+| FR-188 | Grouped P2 requirements | B7 | P2 | R3 (7), R4 (9) | Built-in browser; Credential vault; Hoster login in browser; Plug-in host | browser, capture, hosters, plugin-host, security | ADR-008, ADR-012 | S5 | NFR-SAF-01 | hosters has no ADR (System_Architecture §4, §11) |
+| FR-189 | Grouped P4 requirements | B7 | P4 | Unscheduled (4) | Background execution host; Built-in browser; Credential vault; Hoster login in browser | browser, capture, hosters, scheduler, security | ADR-005, ADR-008 | S5, S6, S8 | — | hosters has no ADR (System_Architecture §4, §11) |
+| FR-190 | Quick options | C1 | P0 | R1 (3) | Data model and list UI; HTTP/3 lane (Cronet) | app, data, protocol-h3 | ADR-002, ADR-004, ADR-016 | S18, S20 | — | — |
+| FR-191 | Properties | C1 | P0 | R1 (25) | Background execution host; Data model and list UI | app, data, scheduler | ADR-004, ADR-005, ADR-016 | S6, S8, S18 | NFR-SAF-03, NFR-SAF-05 | — |
+| FR-192 | Lists and tabs | C1 | P0 | R1 (6) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-193 | Row content | C1 | P0 | R1 (8) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-194 | Filtering | C1 | P0 | R1 (4) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-195 | Multi-select | C1 | P0 | R1 (3) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-196 | Bulk actions | C1 | P0 | R1 (3) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-197 | Gestures | C1 | P0 | R1 (4) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-198 | Drawers and toolbars | C1 | P0 | R1 (11) | Data model and list UI; HTTP/3 lane (Cronet) | app, data, protocol-h3 | ADR-002, ADR-004, ADR-016 | S18, S20 | — | — |
+| FR-199 | Context menu | C1 | P0 | R1 (8) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-200 | Editor | C1 | P0 | R1 (13) | Background execution host; Data model and list UI | app, data, scheduler | ADR-004, ADR-005, ADR-016 | S6, S8, S18 | NFR-SAF-05 | — |
+| FR-201 | Other P0 features of this category | C1 | P0 | R1 (10) | Data model and list UI | app, data | ADR-004, ADR-016 | S18 | — | — |
+| FR-202 | Lists and tabs | C1 | P1 | R2 (6) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-203 | Grouping | C1 | P1 | R2 (3) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-204 | Bulk actions | C1 | P1 | R2 (3) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-205 | Drawers and toolbars | C1 | P1 | R2 (4) | Data model and list UI; HTTP/3 lane (Cronet) | app, data, protocol-h3 | ADR-002, ADR-004, ADR-016 | S20 | — | — |
+| FR-206 | Properties | C1 | P1 | R2 (5) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-207 | Editor | C1 | P1 | R2 (5) | Data model and list UI | app, data | ADR-004, ADR-016 | — | NFR-SAF-01, NFR-SAF-03 | — |
+| FR-208 | General | C1 | P1 | R2 (11) | Data model and list UI; HTTP/3 lane (Cronet) | app, data, protocol-h3 | ADR-002, ADR-004, ADR-016 | S20 | — | — |
+| FR-209 | Tabs | C1 | P1 | R2 (4) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-210 | Main menu | C1 | P1 | R2 (9) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-211 | Selection | C1 | P1 | R2 (3) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-212 | Drawer filters | C1 | P1 | R2 (5) | Background execution host; Data model and list UI | app, data, scheduler | ADR-004, ADR-005, ADR-016 | S6, S8 | — | — |
+| FR-213 | List | C1 | P1 | R2 (5) | Data model and list UI; HTTP/3 lane (Cronet) | app, data, protocol-h3 | ADR-002, ADR-004, ADR-016 | S20 | — | — |
+| FR-214 | States | C1 | P1 | R2 (16) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-215 | Other P1 features of this category | C1 | P1 | R2 (27) | Data model and list UI; Multi-network binding | app, data, net | ADR-004, ADR-005, ADR-016 | S10 | NFR-SAF-05 | Multi-network bonding has no ADR (System_Architecture §11) |
+| FR-216 | Grouped P2 requirements | C1 | P2 | R3 (25) | Data model and list UI | app, data | ADR-004, ADR-016 | — | — | — |
+| FR-217 | Service notification | C2 | P0 | R1 (3) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6, S18 | — | — |
+| FR-218 | Command buttons | C2 | P0 | R1 (3) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6, S18 | — | — |
+| FR-219 | Notification settings | C2 | P0 | R1 (7) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6, S8, S18 | — | — |
+| FR-220 | Sounds and vibration | C2 | P0 | R1 (7) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6, S18 | — | — |
+| FR-221 | Overlay | C2 | P0 | R1 (6) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6, S18 | — | — |
+| FR-222 | Other P0 features of this category | C2 | P0 | R1 (10) | Background execution host; HTTP/3 lane (Cronet); Notifications and overlay | app, protocol-h3, scheduler | ADR-002, ADR-005 | S6, S18, S20 | — | — |
+| FR-223 | Notification settings | C2 | P1 | R2 (7) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | — | — |
+| FR-224 | Notification content | C2 | P1 | R2 (4) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | NFR-SAF-04 | — |
+| FR-225 | Sounds and vibration | C2 | P1 | R2 (3) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | — | — |
+| FR-226 | Completion dialogs | C2 | P1 | R2 (3) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | — | — |
+| FR-227 | Notifications | C2 | P1 | R2 (13) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | — | — |
+| FR-228 | Overlay window | C2 | P1 | R2 (5) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | NFR-SAF-04 | — |
+| FR-229 | Other P1 features of this category | C2 | P1 | R2 (13) | Background execution host; HTTP/3 lane (Cronet); Notifications and overlay | app, protocol-h3, scheduler | ADR-002, ADR-005 | S6, S20 | — | — |
+| FR-230 | Grouped P2 requirements | C2 | P2 | R3 (8) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | — | — |
+| FR-231 | Grouped P4 requirements | C2 | P4 | Unscheduled (1) | Background execution host; Notifications and overlay | app, scheduler | ADR-005 | S6 | — | — |
+| FR-232 | Themes | C3 | P0 | R1 (6) | HTTP/3 lane (Cronet); UI theme and Arabic text | app, protocol-h3 | ADR-001, ADR-002 | S9, S18, S20 | — | — |
+| FR-233 | Colours | C3 | P0 | R1 (5) | UI theme and Arabic text | app | ADR-001 | S9, S18 | — | — |
+| FR-234 | Languages | C3 | P0 | R1 (4) | UI theme and Arabic text | app | ADR-001 | S9, S18 | — | — |
+| FR-235 | Screen sizes | C3 | P0 | R1 (3) | UI theme and Arabic text | app | ADR-001 | S9, S18 | — | — |
+| FR-236 | Other P0 features of this category | C3 | P0 | R1 (5) | UI theme and Arabic text | app | ADR-001 | S9, S18 | — | — |
+| FR-237 | Themes | C3 | P1 | R2 (13) | UI theme and Arabic text | app | ADR-001 | S9 | — | — |
+| FR-238 | Custom theme colours | C3 | P1 | R2 (37) | UI theme and Arabic text | app | ADR-001 | S9 | — | — |
+| FR-239 | Other P1 features of this category | C3 | P1 | R2 (13) | UI theme and Arabic text | app | ADR-001 | S9 | — | — |
+| FR-240 | Grouped P2 requirements | C3 | P2 | R3 (7) | UI theme and Arabic text | app | ADR-001 | S9 | — | — |
+| FR-241 | Grouped P4 requirements | C3 | P4 | Unscheduled (1) | UI theme and Arabic text | app | ADR-001 | S9 | — | — |
+| FR-242 | Save locations | C4 | P0 | R1 (4) | Storage back-ends | storage | ADR-006 | S1, S18, S19 | — | — |
+| FR-243 | Categories | C4 | P0 | R1 (4) | Storage back-ends | storage | ADR-006 | S1, S18, S19 | — | — |
+| FR-244 | SD card and external storage | C4 | P0 | R1 (3) | Storage back-ends | storage | ADR-006 | S1, S18, S19 | — | — |
+| FR-245 | File operations | C4 | P0 | R1 (3) | Storage back-ends | storage | ADR-006 | S1, S18, S19 | — | — |
+| FR-246 | Other P0 features of this category | C4 | P0 | R1 (7) | Storage back-ends | storage | ADR-006 | S1, S18, S19 | — | — |
+| FR-247 | Save locations | C4 | P1 | R2 (5) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-248 | Categories | C4 | P1 | R2 (3) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-249 | SD card and external storage | C4 | P1 | R2 (4) | Storage back-ends | storage | ADR-006 | S1, S19 | NFR-SAF-04 | — |
+| FR-250 | Naming | C4 | P1 | R2 (4) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-251 | Temporary files | C4 | P1 | R2 (7) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-252 | File operations | C4 | P1 | R2 (7) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-253 | Folder picker | C4 | P1 | R2 (10) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-254 | Download editor | C4 | P1 | R2 (3) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-255 | Other P1 features of this category | C4 | P1 | R2 (19) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-256 | Grouped P2 requirements | C4 | P2 | R3 (8) | Storage back-ends | storage | ADR-006 | S1, S19 | NFR-SAF-04 | — |
+| FR-257 | Grouped P4 requirements | C4 | P4 | Unscheduled (2) | Storage back-ends | storage | ADR-006 | S1, S19 | — | — |
+| FR-258 | Backup | C5 | P0 | R1 (3) | Settings store and backup | data, sync | — | S18 | — | No ADR for backup format; Database_Design only |
+| FR-259 | Startup | C5 | P0 | R1 (4) | Background execution host; Settings store and backup | data, scheduler, sync | ADR-005 | S6, S8, S18 | — | No ADR for backup format; Database_Design only |
+| FR-260 | Exit behaviour | C5 | P0 | R1 (3) | Settings store and backup | data, sync | — | S18 | — | No ADR for backup format; Database_Design only |
+| FR-261 | Profiles | C5 | P0 | R1 (3) | Settings store and backup | data, sync | — | S18 | — | No ADR for backup format; Database_Design only |
+| FR-262 | Other P0 features of this category | C5 | P0 | R1 (9) | Background execution host; Settings store and backup | data, scheduler, sync | ADR-005 | S6, S8, S18 | — | No ADR for backup format; Database_Design only |
+| FR-263 | Settings structure | C5 | P1 | R2 (5) | HTTP/3 lane (Cronet); Settings store and backup | data, protocol-h3, sync | ADR-002 | S20 | — | No ADR for backup format; Database_Design only |
+| FR-264 | Exit behaviour | C5 | P1 | R2 (3) | Settings store and backup | data, sync | — | — | — | No ADR for backup format; Database_Design only |
+| FR-265 | Backup | C5 | P1 | R2 (15) | Background execution host; Settings store and backup | data, scheduler, sync | ADR-005 | S6, S8 | NFR-SAF-01 | No ADR for backup format; Database_Design only |
+| FR-266 | Settings sections | C5 | P1 | R2 (12) | Settings store and backup | data, sync | — | — | NFR-SAF-04 | No ADR for backup format; Database_Design only |
+| FR-267 | Other P1 features of this category | C5 | P1 | R2 (16) | Rate limiter; Settings store and backup | data, engine-core, sync | ADR-017 | X4 | NFR-SAF-01, NFR-SAF-04 | No ADR for backup format; Database_Design only |
+| FR-268 | Grouped P2 requirements | C5 | P2 | R3 (4) | Settings store and backup | data, sync | — | — | NFR-SAF-05 | No ADR for backup format; Database_Design only |
+| FR-269 | Permissions | C6 | P0 | R1 (5) | Essential safety items | security | — | S18 | NFR-SAF-04 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-270 | Other P0 features of this category | C6 | P0 | R1 (6) | Essential safety items | security | — | S18 | NFR-SAF-01, NFR-SAF-02, NFR-SAF-03 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-271 | Password vault | C6 | P1 | R2 (4) | Essential safety items | security | — | — | NFR-SAF-01 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-272 | Privacy | C6 | P1 | R2 (4) | Essential safety items | security | — | — | — | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-273 | Certificates | C6 | P1 | R2 (3) | Essential safety items | security | — | — | NFR-SAF-02, NFR-SAF-05 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-274 | Browser privacy | C6 | P1 | R2 (3) | Essential safety items | security | — | — | — | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-275 | Website permissions | C6 | P1 | R2 (9) | Essential safety items | security | — | — | NFR-SAF-04 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-276 | Password manager | C6 | P1 | R2 (7) | Essential safety items | security | — | — | NFR-SAF-01 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-277 | Permissions | C6 | P1 | R2 (3) | Essential safety items | security | — | — | NFR-SAF-01, NFR-SAF-04 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-278 | Other P1 features of this category | C6 | P1 | R2 (8) | Essential safety items | security | — | — | NFR-SAF-01, NFR-SAF-04, NFR-SAF-05 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-279 | Grouped P2 requirements | C6 | P2 | R3 (4) | Essential safety items | security | — | — | NFR-SAF-04 | Owning domain reports (UA-4, UA-3, Team I, UA-7, Team Q; Phase 2) missing |
+| FR-280 | Error explanations | C7 | P0 | R1 (3) | Event log and statistics | data, diagnostics | ADR-014 | S18 | NFR-SAF-03, NFR-SAF-05 | — |
+| FR-281 | Other P0 features of this category | C7 | P0 | R1 (28) | Event log and statistics | data, diagnostics | ADR-014 | S18 | NFR-SAF-03 | — |
+| FR-282 | History | C7 | P1 | R2 (4) | Event log and statistics | data, diagnostics | ADR-014 | — | — | — |
+| FR-283 | Logs | C7 | P1 | R2 (7) | Event log and statistics | data, diagnostics | ADR-014 | — | — | — |
+| FR-284 | Debug export | C7 | P1 | R2 (4), R4 (1) | Event log and statistics; Plug-in host | data, diagnostics, plugin-host | ADR-012, ADR-014 | — | NFR-SAF-05 | — |
+| FR-285 | Help | C7 | P1 | R2 (4) | Background execution host; Event log and statistics | data, diagnostics, scheduler | ADR-005, ADR-014 | S6, S8 | — | — |
+| FR-286 | Userscripts | C7 | P1 | R2 (6) | Event log and statistics | data, diagnostics | ADR-014 | — | — | — |
+| FR-287 | Properties | C7 | P1 | R2 (9) | Event log and statistics | data, diagnostics | ADR-014 | — | — | — |
+| FR-288 | Errors | C7 | P1 | R2 (39) | Event log and statistics | data, diagnostics | ADR-014 | S1, S19 | NFR-SAF-01, NFR-SAF-02, NFR-SAF-03, NFR-SAF-04 | — |
+| FR-289 | Other P1 features of this category | C7 | P1 | R2 (7) | Event log and statistics | data, diagnostics | ADR-014 | — | NFR-SAF-02, NFR-SAF-03 | — |
+| FR-290 | Grouped P2 requirements | C7 | P2 | R3 (3) | Event log and statistics | data, diagnostics | ADR-014 | — | — | — |
+| FR-291 | Grouped P4 requirements | C7 | P4 | Unscheduled (2) | Event log and statistics | data, diagnostics | ADR-014 | — | — | — |
+| FR-292 | Link handling | C8 | P0 | R1 (4) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S1, S6, S8, S9, S18, S19 | — | — |
+| FR-293 | Intent API | C8 | P0 | R1 (5) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9, S18 | — | — |
+| FR-294 | Other P0 features of this category | C8 | P0 | R1 (9), R4 (1) | Arabic text; Background execution host; Platform integration; Signing key and self-updater | app, capture, scheduler, updater | ADR-001, ADR-005, ADR-015 | S6, S8, S9, S13, S15, S18 | — | Sponsor actions: signing key, developer verification (D-076; S13) |
+| FR-295 | Link handling | C8 | P1 | R2 (4) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | — | — |
+| FR-296 | Intent API | C8 | P1 | R2 (5) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | — | — |
+| FR-297 | Permissions | C8 | P1 | R2 (9) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | NFR-SAF-01, NFR-SAF-04 | — |
+| FR-298 | System download service | C8 | P1 | R2 (6) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | — | — |
+| FR-299 | Other P1 features of this category | C8 | P1 | R2 (12) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | NFR-SAF-04 | — |
+| FR-300 | Grouped P2 requirements | C8 | P2 | R3 (10) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | — | — |
+| FR-301 | Grouped P4 requirements | C8 | P4 | Unscheduled (2) | Arabic text; Background execution host; Platform integration | app, capture, scheduler | ADR-001, ADR-005 | S6, S8, S9 | — | — |
+| FR-302 | Distribution | C9 | P0 | R1 (6) | Signing key and self-updater | updater | ADR-015 | S15, S18 | — | Sponsor actions: signing key, developer verification (D-076; S13) |
+| FR-303 | Distribution | C9 | P1 | R2 (4) | Signing key and self-updater | updater | ADR-015 | S15 | — | Sponsor actions: signing key, developer verification (D-076; S13) |
+| FR-304 | Other P1 features of this category | C9 | P1 | R2 (1) | Signing key and self-updater | updater | ADR-015 | S15 | — | Sponsor actions: signing key, developer verification (D-076; S13) |
+| FR-305 | Other P1 features of this category | NEW-CD | P1 | R2 (3) | Content detection | (not in module catalogue) | — | X5 | NFR-SAF-03, NFR-SAF-05 | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only |
+| FR-306 | Grouped P2 requirements | NEW-CD | P2 | R3 (19) | Content detection | (not in module catalogue) | — | — | — | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only |
+| FR-307 | Grouped P4 requirements | NEW-ENT | P4 | Unscheduled (6) | Content detection | (not in module catalogue) | — | — | — | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only; Phase 8 dependency field gives the content-detection string for a non-content category: real dependency UNKNOWN, correct in Phase 8 re-run |
+| FR-308 | Grouped P2 requirements | NEW-OD | P2 | R4 (16) | Content detection | (not in module catalogue) | — | — | NFR-SAF-03, NFR-SAF-05 | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only; Phase 8 dependency field gives the content-detection string for a non-content category: real dependency UNKNOWN, correct in Phase 8 re-run |
+| FR-309 | Grouped P4 requirements | NEW-OD | P4 | Unscheduled (1) | Content detection | (not in module catalogue) | — | — | — | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only; Phase 8 dependency field gives the content-detection string for a non-content category: real dependency UNKNOWN, correct in Phase 8 re-run |
+| FR-310 | Other P1 features of this category | NEW-TM | P1 | R4 (1) | Content detection | (not in module catalogue) | — | — | — | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only; Phase 8 dependency field gives the content-detection string for a non-content category: real dependency UNKNOWN, correct in Phase 8 re-run |
+| FR-311 | Grouped P2 requirements | NEW-TM | P2 | R4 (7) | Content detection | (not in module catalogue) | — | — | NFR-SAF-03, NFR-SAF-05 | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only; Phase 8 dependency field gives the content-detection string for a non-content category: real dependency UNKNOWN, correct in Phase 8 re-run |
+| FR-312 | Grouped P4 requirements | NEW-TM | P4 | Unscheduled (1) | Content detection | (not in module catalogue) | — | — | — | Content detection module absent from System_Architecture §4; File_Format_Registry (Phase 2) header only; Phase 8 dependency field gives the content-detection string for a non-content category: real dependency UNKNOWN, correct in Phase 8 re-run |
+| FR-313 | Commit card: cost, time and risk before download (N-013) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-314 | Use-it-before-it-expires planner (N-016) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-315 | Bundle ledger with expiry and voucher types (N-015) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-316 | Visit mode: fill a limited-time connection (N-021) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-317 | Link-expiry clock and expiry-aware queue (N-001) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-318 | Self-healing block ledger for power cuts (N-004) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-319 | Survival self-test and kill forensics (N-008) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-320 | Decision trace: a 'why?' on everything (N-087) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-321 | Built-in offline sharing with resume and verification (N-028) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-322 | Sneakernet shopping list (N-029) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-323 | Offline app and engine updates phone to phone (N-106) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-324 | Genuine-copy verifier (N-111) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-325 | Provenance record for every file (N-061) | INNOV | P3 | R5 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-326 | Family profiles with an approval queue (N-064) | INNOV | P3 | R5+ (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-327 | Verified resume by overlap and sampling (N-003) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-328 | Trickle mode for very slow links (N-006) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-329 | Arabic-first interface engineering (N-084) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-330 | Screen-reader-complete experience (N-085) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-331 | Simple and expert modes with bundled searchable Arabic help (N-086) | INNOV | P3 | R1 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-332 | Re-capture recipe for expired links (N-002) | INNOV | P3 | R2 (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-333 | Voucher and captive-network guard (N-007) | INNOV | P3 | R2 (1) | Innovation on R1 core | data, engine-core | ADR-004 | X5 | — | — |
+| FR-334 | Grouped P3 innovations: 01 Reliability & recovery | INNOV | P3 | R5 (1), R5+ (4) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-335 | Grouped P3 innovations: 02 Data cost & weak networks | INNOV | P3 | R5 (9), R5+ (6) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-336 | Grouped P4 innovations: 02 Data cost & weak networks | INNOV | P4 | Unscheduled (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-337 | Grouped P3 innovations: 03 Intelligence (on-device) | INNOV | P3 | R5 (1), R5+ (9) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-338 | Grouped P3 innovations: 04 Universality & plugins | INNOV | P3 | R5+ (13) | Innovation on R1 core; Plug-in host | data, engine-core, plugin-host | ADR-004, ADR-012 | — | — | — |
+| FR-339 | Grouped P3 innovations: 05 Trust & safety | INNOV | P3 | R5 (2), R5+ (2) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-340 | Grouped P3 innovations: 06 Multi-device & remote | INNOV | P3 | R5 (1), R5+ (6) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-341 | Grouped P4 innovations: 06 Multi-device & remote | INNOV | P4 | Unscheduled (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-342 | Grouped P3 innovations: 07 Organisation & lifecycle | INNOV | P3 | R5+ (8) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-343 | Grouped P3 innovations: 08 UX & accessibility | INNOV | P3 | R5 (2), R5+ (5) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-344 | Grouped P3 innovations: 09 Developer & power-user surface | INNOV | P3 | R5+ (6) | Innovation on R1 core; Plug-in host | data, engine-core, plugin-host | ADR-004, ADR-012 | — | — | — |
+| FR-345 | Grouped P3 innovations: 10 Energy & device health | INNOV | P3 | R5 (1), R5+ (4) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-346 | Grouped P3 innovations: 11 Community & distribution | INNOV | P3 | R5 (1), R5+ (4) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+| FR-347 | Grouped P4 innovations: 11 Community & distribution | INNOV | P4 | Unscheduled (1) | Innovation on R1 core | data, engine-core | ADR-004 | — | — | — |
+
+## 10. Ordered critical path
+
+The path below is the longest chain of "cannot start before" relations from today to the R1 gate, then the release chain. Durations are not part of this map; see Development_Roadmap.md §5 for labelled estimates.
+
+| Step | Item | Cannot start before | Why it is critical | Source |
+|---|---|---|---|---|
+| CP-1 | Phase 11 decision (Board, then sponsor) | Phase 10 gate | No coding before Phase 11 approval | Research_Standards §27; D-076 (c) |
+| CP-2 | SP-2 freeze package names (core, pack) | CP-1 (can be prepared now) | Registration and key generation need the final names | BP §2.3 steps 1–2; D-076 (a) |
+| CP-3 | SP-3 generate and back up signing keys; one recovery test | CP-2 | A lost key makes the package unregistrable | BP §9.1; team7 §4.1 |
+| CP-4 | SP-4 developer-registration attempt (S13) | CP-3 | Failure changes the distribution path (organisation or partner route) | BP §2.3, §6 S13; team7 §4.3 |
+| CP-5 | SP-5 lawyer opinion on strategy (b) and IPC separation (S12) | CP-1 | BP §12 A requires it before any coding, including pure `engine-core` | BP §12 A; ADR-009 |
+| CP-6 | SP-9 + S18: ADM device inventory, ADM/1DM/FDM baseline | device access | Parity list freezes R1 scope; PS thresholds come from it | BP §5.2, §12 B; Performance_Standards §1 rule 5 |
+| CP-7 | Device spikes that can change the architecture: S2 device part, S6, S1 | devices (SP-8) | BP §6: "S2, S6, S1, S13, S12 first because their failure changes the architecture or feasibility" | BP §6 last line |
+| CP-8 | Remaining pre-coding verdicts: S3, S5, S7, S8, S9, S16 device part, S19 | devices (SP-8) | BP §12 C group 1 | BP §12 C |
+| CP-9 | Re-read ADR-002…ADR-008 against the verdicts; accept or reopen | CP-7, CP-8 | "Any spike marked FAILED reopens its ADR" | System_Architecture §10 |
+| CP-10 | R0 engineering base: repository with module-graph check; CI with licence scan, SBOM, 16 KB check; product fault-injection server; reference devices and SD/OTG media | CP-1 | BP §12 E; the spike rig is throwaway and is not reused (D-076 (c)) | BP §12 E; D-076 |
+| CP-11 | R1 build, inside-out: `engine-core` + journal → `protocol-http` → `storage` → `scheduler` host → `data` + list UI → `capture` + `browser` → `media` merge → `torrent` → `updater` | CP-9, CP-10 | Dependency direction points inward (DR1–DR5); the gating chain of Feature_Prioritization §5.1 starts at the engine core | System_Architecture §5; Feature_Prioritization.md §5.1 (order is RD's derivation) |
+| CP-12 | S11 and S15 verdicts | before `media` merge and `updater` are accepted | Media3 HLS/DASH merge and the signed updater are R1 P0 content | BP §5.3; ADR-011, ADR-015 |
+| CP-13 | R1 gate (exit criteria in Development_Roadmap §4) | CP-11, CP-12, SP-10 (≥ 200 beta testers) | First release | BP §5.3; Quality_Acceptance_Standards §3 |
+| CP-14 | R2a, then R2b (R2b's N-002 needs R2a's FR-305; 1DM+ rows re-checked) | CP-13; S10, S17, S20 verdicts | Release chain | §8.1, §8.4 |
+| CP-15 | R3 | R2a, R2b; ON-4 | | BP §5.5 |
+| CP-16 | R4 | R3; SP-5, SP-6; S4, S12; ON-5 | Extractor Pack and hosters | BP §5.6 |
+| CP-17 | R5 | R4 (BP order); SP-10 | | BP §5.7 |
+
+Parallel tracks off the critical path: SP-7 answers (needed before R1 UI freeze: Q1 numerals, Q2 help bundling, Q3 devices, Q7 Huawei); S10, S17, S20 (before R2a); S4 (before R4); the Phase 5–7 re-runs on the full baseline (D-075).
+
+## 11. Coverage and completeness report
+
+### 11.1 Coverage of FR-001…FR-347
+
+| Priority | FRs | With a sourced dependency row | With ≥ 1 ADR | With ≥ 1 spike or device test | With ≥ 1 open node | With ≥ 1 test case (staging CSV) |
+|---|---|---|---|---|---|---|
+| P0 | 84 | 84 | see note | 84 (S18 at least) | 19 | 84 |
+| P1 | 185 | 185 | see note | see note | 59 | 185 |
+| P2 | 24 | 24 | see note | see note | 11 | 0 (written when scheduled) |
+| P3 | 32 | 32 | see note | see note | 0 | 9 (the R1/R2 innovations) |
+| P4 | 22 | 22 | see note | see note | 9 | 0 |
+| **Total** | **347** | **347 (100%)** | **322 (92.8%)** | **255 (73.5%)** | **98 (28.2%)** | **278** |
+
+Note: 25 FRs have no ADR: 11 C6 FRs (FR-269…FR-279) rest on System_Architecture §9; 6 C5 FRs on Database_Design only (ON-6); 8 NEW-category FRs (FR-305…FR-312) on no design at all (ON-7, ON-8). 92 FRs have no spike because their components (data model, list UI, intent API, event log, settings store) need none in the build plan; S9 still applies to those with UI (§9.1 rule 4).
+
+### 11.2 Coverage of other node types
+
+| Node type | Total | Placed in the map | Source of the total |
+|---|---|---|---|
+| NFR | 76 | 76 (§8.3) | Non_Functional_Requirements.md |
+| PS | 24 | 24 (through §8.3 and §5) | Performance_Standards.md §3 |
+| ADR | 17 | 17 (§3, §4; every ADR is reached by at least one FR in §9) | ADR folder |
+| Modules | 20 (numbers 1–21, 19 absent) | 20 (§2, §3) | System_Architecture §4 |
+| Spikes | S1–S20 and X2–X6 | all; S14 undefined (ON-12) | BP §6; SPIKES/ |
+| Spike defects | 7 | 7 (§8.2) | SPIKES/SUMMARY.md |
+| Sponsor and external actions | 11 | 11 (§6) | this document |
+
+### 11.3 Verdict on completeness
+
+- **Coverage: complete.** Every FR (347 of 347) and every NFR (76 of 76) has a dependency row with a source; every ADR, module, spike and spike defect is placed.
+- **Resolution: not complete.** 98 FRs depend on at least one open node (§7). Fourteen open nodes exist; six of them (ON-1, ON-2, ON-9, ON-10, ON-11 and the lawyer part of ON-14) exist because Phases 2, 5, 6 and 7 were stopped or have not been run, and are not RD's to close. ON-3…ON-8 belong to a Phase 8/9 re-run. ON-12 and ON-13 need the build-plan owner and the Phase 8 re-run.
+- **Reading for the Phase 10 exit.** The map is complete as a map: no requirement lacks its dependencies, and every missing target is named rather than hidden. It is not a resolved dependency graph. See Development_Roadmap.md, "Phase 10 exit check".

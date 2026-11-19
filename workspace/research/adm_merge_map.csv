@@ -1,0 +1,554 @@
+adm_id,decision,baseline_ids,target_category,reason
+ADM-0001,MATCH,C-0001,C1 Main interface and download list,Queue tab; C-0001 lists the ADM tab labels
+ADM-0002,MATCH,C-0001;C-0005;C-0406,C1 Main interface and download list,Finished tab with badge counter
+ADM-0003,MATCH,C-0001;C-0010;A-0387,C1 Main interface and download list,"Torrents tab/filter in list header | Review 2 (2026-11-18): C-0035 not in master (merged into A-0387, already cited): dropped"
+ADM-0004,MATCH,C-0001,C1 Main interface and download list,All tab/filter label named in C-0001
+ADM-0005,MATCH,C-0129;C-0071;C-0097,C1 Main interface and download list,"Add action / FAB opens Editor | Review 2 (2026-11-18): B-0061 not in master (merged into C-0097, already cited): dropped"
+ADM-0006,MATCH,C-0129;A-0512,C1 Main interface and download list,"Start all (menu action; intent variant is C-0459) | Review 2 (2026-11-18): C-0053 not in master (merged into A-0512, already cited): dropped | C-0459 WRONG: C-0459 is start-all/pause-all via external intents/service; item is the main-menu Start all action (A-0512, C-0129 cover it)"
+ADM-0007,MATCH,C-0129;A-0512,C1 Main interface and download list,"Stop all | Review 2 (2026-11-18): C-0053 not in master (merged into A-0512, already cited): dropped | C-0459 WRONG: C-0459 is start-all/pause-all via external intents/service; item is the main-menu Stop all action (A-0512, C-0129 cover it)"
+ADM-0008,MATCH,C-0054;C-0129,C1 Main interface and download list,Clear all with Clear list? confirmation
+ADM-0009,MATCH,C-0060;C-0129,C1 Main interface and download list,Clear failed
+ADM-0010,MATCH,C-0060;C-0129,C1 Main interface and download list,Clear successful
+ADM-0011,MATCH,A-0380;C-0129,A4 Torrent/P2P,"To seed all = baseline ""Seeding All"""
+ADM-0012,MATCH,C-0041;C-0129,C1 Main interface and download list,Search in list by name
+ADM-0013,MATCH,C-0359;C-0129,C5 Settings and profiles,Help menu FAQ / Chat / Email
+ADM-0014,MATCH,C-0129,C1 Main interface and download list,"umbrella: ""List"" overflow button is named in the main-menu actions row"
+ADM-0015,MATCH,C-0032;C-0129,C1 Main interface and download list,Filter button opens the filter/sort drawer
+ADM-0016,MATCH,C-0129,C1 Main interface and download list,umbrella: Settings entry named in main-menu actions row
+ADM-0017,MATCH,C-0129;B-0169,C1 Main interface and download list,Browser entry opens built-in browser
+ADM-0018,MATCH,C-0327;C-0129,C5 Settings and profiles,Exit program
+ADM-0019,MATCH,C-0050;C-0052;C-0049,C1 Main interface and download list,Select all in multi-select mode
+ADM-0020,MATCH,C-0052,C1 Main interface and download list,Invert selection
+ADM-0021,MATCH,C-0052,C1 Main interface and download list,Interval (range) selection named in C-0052
+ADM-0022,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs","""Service is started"" toast named in C-0195"
+ADM-0023,MATCH,C-0120,C1 Main interface and download list,Empty-list placeholder
+ADM-0024,MATCH,C-0081;A-0046,C1 Main interface and download list,Start selected download | Review 2 (2026-11-18): C-0062 WRONG: C-0062 is the tap-on-item gesture; item is the Start action in the context menu/action bar
+ADM-0025,MATCH,C-0081;A-0046,C1 Main interface and download list,Stop selected download | Review 2 (2026-11-18): C-0062 WRONG: C-0062 is the tap-on-item gesture; item is the Stop action in the context menu/action bar
+ADM-0026,MATCH,C-0085;C-0081;A-0046,C1 Main interface and download list,Restart with confirmation
+ADM-0027,MATCH,C-0086;C-0081,C1 Main interface and download list,Delete with choices (list only / with file / torrent variants)
+ADM-0028,MATCH,C-0086,C1 Main interface and download list,Delete with file
+ADM-0029,MATCH,C-0086,C1 Main interface and download list,Delete with .torrent (named in C-0086)
+ADM-0030,MATCH,C-0086,C1 Main interface and download list,Delete with torrent and files (named in C-0086)
+ADM-0031,MATCH,C-0090;C-0081,C1 Main interface and download list,Open Properties window
+ADM-0032,MATCH,C-0088;C-0081;A-0143,C1 Main interface and download list,Edit re-opens item in Editor incl. link (A-0143 upgraded)
+ADM-0033,MATCH,C-0083;C-0081,C1 Main interface and download list,Send / share finished file
+ADM-0034,MATCH,C-0082;C-0081,C1 Main interface and download list,Open finished file via system chooser | Review 2 (2026-11-18): B-0579 WRONG: B-0579 is per-file-type default apps (1DM); item opens the file through the system chooser (C-0082 covers it) | C-0062 WRONG: C-0062 is the tap-on-item gesture; item is the Open action in the context menu
+ADM-0035,MATCH,C-0125;A-0543;C-0081,C1 Main interface and download list,Move up in queue
+ADM-0036,MATCH,C-0125;A-0543;C-0081,C1 Main interface and download list,Move down in queue
+ADM-0037,MATCH,C-0125;A-0544;C-0081,C1 Main interface and download list,To top (A-0544 upgraded)
+ADM-0038,MATCH,C-0125;A-0544;C-0081,C1 Main interface and download list,To bottom (A-0544 upgraded)
+ADM-0039,MATCH,A-0352;C-0081,A4 Torrent/P2P,"Force recheck = baseline ""Force check"""
+ADM-0040,MATCH,A-0322;C-0081,A4 Torrent/P2P,"Force announce = baseline ""Manual announce"""
+ADM-0041,MATCH,A-0380;C-0081,A4 Torrent/P2P,To seed (single torrent)
+ADM-0042,MATCH,C-0081,C1 Main interface and download list,"umbrella: ""Options"" overflow entry is named in the context-menu row"
+ADM-0043,MATCH,C-0205;C-0054,"C2 Notifications, widgets, tiles, overlays and dialogs",Clear list? confirmation
+ADM-0044,MATCH,C-0205,"C2 Notifications, widgets, tiles, overlays and dialogs",Delete download? confirmation
+ADM-0045,MATCH,C-0205;C-0085,"C2 Notifications, widgets, tiles, overlays and dialogs",Restart download? confirmation
+ADM-0046,MATCH,C-0205;B-0088,"C2 Notifications, widgets, tiles, overlays and dialogs",Warning before stopping a non-resumable download (B-0088 upgraded) | Review 2 (2026-11-18): C-0018 WRONG: C-0018 is the resume-capability indicator; the stop warning dialog is B-0088 / C-0205
+ADM-0047,MATCH,C-0327,C5 Settings and profiles,Exit confirmation while downloads run (named in C-0327)
+ADM-0048,MATCH,C-0327,C5 Settings and profiles,Exit confirmation while scheduler is on (named in C-0327)
+ADM-0049,MATCH,C-0124;A-0518,C1 Main interface and download list,Stop or force start beyond the limit (A-0518 upgraded)
+ADM-0050,MATCH,C-0123,C1 Main interface and download list,Open or download again? prompt
+ADM-0051,MATCH,C-0028,C1 Main interface and download list,"Apply sorting? makes sort the queue order | Review 2 (2026-11-18): A-0546 not in master (merged into C-0028, already cited): dropped"
+ADM-0052,MATCH,C-0205,"C2 Notifications, widgets, tiles, overlays and dialogs",Close without saving? confirmation
+ADM-0053,MATCH,C-0205;C-0358,"C2 Notifications, widgets, tiles, overlays and dialogs",Reset settings confirmation
+ADM-0054,MATCH,B-0211,C6 Security and privacy,"Clear browser cache confirmation | Review 2 (2026-11-18): C-0385 not in master (merged into B-0211, already cited): dropped"
+ADM-0055,MATCH,B-0211,C6 Security and privacy,"Clear browser cookies confirmation | Review 2 (2026-11-18): C-0385 not in master (merged into B-0211, already cited): dropped"
+ADM-0056,MATCH,B-0211,C6 Security and privacy,"Clear browser history confirmation | Review 2 (2026-11-18): C-0385 not in master (merged into B-0211, already cited): dropped"
+ADM-0057,NOISE,,,"Generic dialog button labels (OK, Cancel, Close, Yes, No); the only functional one, ""Don't ask again"", is already in C-0205"
+ADM-0058,MATCH,C-0067,C1 Main interface and download list,"Quick-options section ""Downloading"" (named in C-0067)"
+ADM-0059,MATCH,C-0067;C-0247,C1 Main interface and download list,Quick option: folder for files
+ADM-0060,MATCH,C-0067;A-0509,C1 Main interface and download list,Quick slider: simultaneous downloads
+ADM-0061,MATCH,C-0067;A-0002,C1 Main interface and download list,Quick slider: threads per download
+ADM-0062,MATCH,C-0067;C-0343;A-0112,C1 Main interface and download list,Quick slider: download speed with MAX
+ADM-0063,MATCH,C-0067;A-0016,C1 Main interface and download list,Quick toggle: Smart download
+ADM-0064,MATCH,C-0067;A-0047,C1 Main interface and download list,Quick toggle: Auto-resume
+ADM-0065,MATCH,A-0389;C-0067,A4 Torrent/P2P,Quick torrent options; this row supplies the option list A-0389 lacks
+ADM-0066,MATCH,C-0067,C1 Main interface and download list,umbrella: Notifications section of the drawer; its four quick toggles are not itemised in C-0067
+ADM-0067,MATCH,C-0067,C1 Main interface and download list,umbrella: Options section of the drawer; its five quick toggles are not itemised in C-0067
+ADM-0068,MATCH,C-0328;B-0642,C5 Settings and profiles,Exit after finishing toggle
+ADM-0069,MATCH,C-0067;C-0119;C-0210,C1 Main interface and download list,umbrella: Interface section of the drawer (quick toggles)
+ADM-0070,MATCH,C-0210;C-0207,C3 Appearance and personalisation,Quick dark-theme toggle
+ADM-0071,MATCH,C-0130,C1 Main interface and download list,Tools section in drawer
+ADM-0072,MATCH,C-0130;C-0336,C1 Main interface and download list,"Open Site manager | Review 2 (2026-11-18): A-0282 not in master (merged into C-0336, already cited): dropped | B-0242 not in master (merged into C-0336, already cited): dropped"
+ADM-0073,MATCH,C-0130;B-0110,C1 Main interface and download list,Open Batch loading (B-0110 upgraded)
+ADM-0074,MATCH,B-0120;C-0130,C5 Settings and profiles,"Export downloads in txt file (now under drawer > Tools) | Review 2 (2026-11-18): C-0354 not in master (merged into B-0120, already cited): dropped"
+ADM-0075,MATCH,B-0117;C-0130,B1 Link capture and adding downloads,Import downloads from txt file
+ADM-0076,MATCH,C-0361,C5 Settings and profiles,App section of drawer
+ADM-0077,MATCH,C-0047,C1 Main interface and download list,Show folders toggle for torrent file tree
+ADM-0078,MATCH,C-0033,C1 Main interface and download list,Filter by category with ADM values
+ADM-0079,MATCH,C-0034,C1 Main interface and download list,Filter by status
+ADM-0080,MATCH,C-0034;C-0023;A-0387,C1 Main interface and download list,"Status filter values incl. Seeding | Review 2 (2026-11-18): C-0035 not in master (merged into A-0387, already cited): dropped"
+ADM-0081,MATCH,C-0036,C1 Main interface and download list,Filter by time
+ADM-0082,MATCH,C-0036,C1 Main interface and download list,Time filter values
+ADM-0083,MATCH,C-0026,C1 Main interface and download list,Sorting keys in two directions
+ADM-0084,MATCH,C-0026,C1 Main interface and download list,Sort keys Order and Size
+ADM-0085,MATCH,C-0097,C1 Main interface and download list,"Editor screen (add / edit download) | Review 2 (2026-11-18): B-0061 not in master (merged into C-0097, already cited): dropped"
+ADM-0086,MATCH,C-0135;B-0063;C-0058,C1 Main interface and download list,Multi-line link field with badges (B-0063 upgraded) | Review 2 (2026-11-18): B-0062 not in master (merged into C-0058): replaced by C-0058
+ADM-0087,MATCH,C-0135;B-0096;C-0097,C1 Main interface and download list,Name field with auto-complete and size
+ADM-0088,MATCH,C-0097;A-0511,C1 Main interface and download list,"Editor Start (download now) | Review 2 (2026-11-18): B-0061 not in master (merged into C-0097, already cited): dropped"
+ADM-0089,MATCH,C-0097;A-0511;B-0089,C1 Main interface and download list,"Editor Add (queue without starting) | Review 2 (2026-11-18): B-0061 not in master (merged into C-0097, already cited): dropped"
+ADM-0090,NOISE,,,Generic Close button of the Editor screen; no behaviour beyond dismissing the screen
+ADM-0091,MATCH,C-0134;A-0142,C1 Main interface and download list,Editor Refresh: re-request info / refresh outdated link (A-0142 upgraded)
+ADM-0092,MATCH,C-0103,C1 Main interface and download list,"Paste links from clipboard button | Review 2 (2026-11-18): B-0030 not in master (merged into C-0103, already cited): dropped"
+ADM-0093,MATCH,C-0058,C1 Main interface and download list,"Add all (multi-link), named in C-0058"
+ADM-0094,MATCH,C-0058,C1 Main interface and download list,"Start all (multi-link) | Review 2 (2026-11-18): B-0062 not in master (merged into C-0058, already cited): dropped"
+ADM-0095,MATCH,C-0058,C1 Main interface and download list,"Change all (multi-link) | Review 2 (2026-11-18): B-0062 not in master (merged into C-0058, already cited): dropped"
+ADM-0096,MATCH,A-0343,A4 Torrent/P2P,Choose files/folders inside a torrent from the Editor
+ADM-0097,NEW,,B3 Media and stream download,"Editor ""Streams"" picker for a detected media stream; B-0301 (quality picker, T1) is only a possible relative, what is selectable is unverified, so kept as its own row"
+ADM-0098,MATCH,C-0098,C1 Main interface and download list,Advanced section with per-row enable checkboxes
+ADM-0099,MATCH,C-0100;B-0069,C1 Main interface and download list,Per-download path
+ADM-0100,MATCH,C-0100,C1 Main interface and download list,Path state labels named in C-0100
+ADM-0101,MATCH,C-0099;A-0003;C-0098,C1 Main interface and download list,"Per-download threads slider | Review 2 (2026-11-18): B-0072 not in master (merged into A-0003, already cited): dropped"
+ADM-0102,MATCH,C-0099;A-0114;C-0098,C1 Main interface and download list,"Per-download speed slider | Review 2 (2026-11-18): B-0073 not in master (merged into A-0114, already cited): dropped"
+ADM-0103,MATCH,A-0375;C-0098,A4 Torrent/P2P,"Per-download upload speed for torrents (set in Editor, not only context menu)"
+ADM-0104,MATCH,C-0131;B-0093,C1 Main interface and download list,Per-download category (B-0093 upgraded)
+ADM-0105,MATCH,C-0132;A-0028,C1 Main interface and download list,"Per-download Downloading flags incl. Only via Wi-Fi (A-0225, B-0625 upgraded) | Review 2 (2026-11-18): B-0077 not in master (merged into A-0028, already cited): dropped | A-0225 WRONG: A-0225 is per-download choice of allowed network types incl. mobile and roaming (Loader Droid); ADM only has an Only-via-Wi-Fi flag (C-0132 covers it) | B-0625 WRONG: B-0625 is per-link allowed connection type incl. mobile and roaming; ADM only has an Only-via-Wi-Fi flag (C-0132 covers it)"
+ADM-0106,MATCH,B-0075;C-0098,B1 Link capture and adding downloads,"Per-download Scheduler dialog; confirms B-0075 (was ""likely"")"
+ADM-0107,MATCH,C-0132;B-0653;C-0184;B-0654,C1 Main interface and download list,"Per-download After finishing actions (B-0653, B-0654, C-0184 upgraded)"
+ADM-0108,MATCH,A-0093;B-0076;C-0096;A-0094;A-0095;B-0496;B-0497;B-0498;B-0501,A1 Download engine,"Checksum MD5 / SHA-1 / SHA-256 in Editor (algorithm rows upgraded) | Review 2 (2026-11-18): B-0495 not in master (merged into A-0093, already cited): dropped"
+ADM-0109,MATCH,C-0105;A-0270,C1 Main interface and download list,"Per-download User-Agent (A-0270, B-0078 upgraded) | Review 2 (2026-11-18): B-0078 not in master (merged into A-0270, already cited): dropped"
+ADM-0110,MATCH,C-0105;A-0246;B-0083,C1 Main interface and download list,"Per-download proxy from saved list (A-0246, B-0083 upgraded)"
+ADM-0111,MATCH,C-0133,C1 Main interface and download list,Remember these settings
+ADM-0112,MATCH,C-0133;C-0251,C1 Main interface and download list,Remember this folder
+ADM-0113,NEW,,C4 File management and storage,Cataloging checkbox inside the Editor folder options (per-download cataloging); baseline has only the global Cataloging setting (C-0258) and the path-state label (C-0100)
+ADM-0114,MATCH,A-0136;B-0087,A1 Download engine,Duplicate-link handling with three choices (B-0087 upgraded)
+ADM-0115,MATCH,A-0148,C4 File management and storage,"Existing-file handling choices (A-0148 upgraded) | Review 2 (2026-11-18): C-0289 not in master (merged into A-0148, already cited): dropped"
+ADM-0116,MATCH,C-0134;A-0142;B-0194;B-0098,C1 Main interface and download list,"Source page remembered; refresh outdated link via Browser button (A-0142, B-0194, B-0098 upgraded)"
+ADM-0117,MATCH,B-0022,A1 Download engine,"Web-page links offered to ADM Browser | Review 2 (2026-11-18): A-0131 not in master (merged into B-0022, already cited): dropped"
+ADM-0118,MATCH,B-0110;C-0130,B1 Link capture and adding downloads,Batch loading mode (B-0110 upgraded; ADM placeholder is $ not *)
+ADM-0119,MATCH,B-0110,B1 Link capture and adding downloads,Batch pattern with $ and leading zeros
+ADM-0120,MATCH,B-0110;B-0111,B1 Link capture and adding downloads,"Batch ranges: numbers with Step, letters A-Z (B-0111 upgraded; Step also relates to B-0114)"
+ADM-0121,MATCH,B-0110,B1 Link capture and adding downloads,Generate link list button
+ADM-0122,MATCH,C-0248,C4 File management and storage,Folder picker screen
+ADM-0123,MATCH,C-0248,C4 File management and storage,"New folder in picker (B-0070 upgraded) | Review 2 (2026-11-18): B-0070 not in master (merged into C-0248, already cited): dropped"
+ADM-0124,MATCH,C-0270;C-0269;C-0248,C4 File management and storage,SD-card button in picker
+ADM-0125,MATCH,C-0250;C-0248,C4 File management and storage,Clear all remembered paths
+ADM-0126,MATCH,C-0403,C6 Security and privacy,Give permission STORAGE prompt
+ADM-0127,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Status named in C-0090
+ADM-0128,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Name named in C-0090
+ADM-0129,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Category named in C-0090
+ADM-0130,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Path named in C-0090
+ADM-0131,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Link named in C-0090
+ADM-0132,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Percent named in C-0090
+ADM-0133,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Size named in C-0090
+ADM-0134,NEW,,A4 Torrent/P2P,"Torrent property row ""Total size""; A-0390 / C-0090 only say ""torrent rows"" without naming it"
+ADM-0135,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Downloaded named in C-0090
+ADM-0136,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Remaining named in C-0090
+ADM-0137,MATCH,A-0390,A4 Torrent/P2P,"Torrent property Uploaded (A-0392 upgraded) | Review 2 (2026-11-18): A-0392 TOO BROAD: A-0392 bundles torrent stats with peer-list views (client names, piece map, peers tab); ADM only shows this one count row in Properties (A-0390 covers it)"
+ADM-0138,MATCH,A-0390,A4 Torrent/P2P,"Torrent property Share ratio (A-0392 upgraded) | Review 2 (2026-11-18): A-0392 TOO BROAD: A-0392 bundles torrent stats with peer-list views (client names, piece map, peers tab); ADM only shows this one count row in Properties (A-0390 covers it)"
+ADM-0139,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Speed named in C-0090
+ADM-0140,NEW,,A4 Torrent/P2P,"Torrent property row ""Upload"" (current upload speed); not named in any baseline row"
+ADM-0141,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Download time named in C-0090
+ADM-0142,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Time left named in C-0090
+ADM-0143,MATCH,A-0390,A4 Torrent/P2P,"Torrent property Seeding time = share duration (A-0392 upgraded) | Review 2 (2026-11-18): A-0392 TOO BROAD: A-0392 bundles torrent stats with peer-list views (client names, piece map, peers tab); ADM only shows this one count row in Properties (A-0390 covers it)"
+ADM-0144,NEW,,A4 Torrent/P2P,"Torrent property row ""Availability""; not named in any baseline row"
+ADM-0145,MATCH,A-0390,A4 Torrent/P2P,"Torrent property Peers (A-0392 upgraded) | Review 2 (2026-11-18): A-0392 TOO BROAD: A-0392 bundles torrent stats with peer-list views (client names, piece map, peers tab); ADM only shows this one count row in Properties (A-0390 covers it)"
+ADM-0146,MATCH,A-0390,A4 Torrent/P2P,"Torrent property Seeds (A-0392 upgraded) | Review 2 (2026-11-18): A-0392 TOO BROAD: A-0392 bundles torrent stats with peer-list views (client names, piece map, peers tab); ADM only shows this one count row in Properties (A-0390 covers it)"
+ADM-0147,MATCH,A-0390,A4 Torrent/P2P,"Torrent property Leechers (A-0392 upgraded) | Review 2 (2026-11-18): A-0392 TOO BROAD: A-0392 bundles torrent stats with peer-list views (client names, piece map, peers tab); ADM only shows this one count row in Properties (A-0390 covers it)"
+ADM-0148,NEW,,A4 Torrent/P2P,"Torrent property row ""Selected files""; not named in any baseline row"
+ADM-0149,NEW,,A4 Torrent/P2P,"Torrent property row ""Pieces"" (count); A-0392 names only a piece map"
+ADM-0150,NEW,,A4 Torrent/P2P,"Torrent property row ""Piece size""; not named in any baseline row"
+ADM-0151,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Threads named in C-0090
+ADM-0152,MATCH,C-0090,C1 Main interface and download list,"umbrella: property row download speed limit (""speed limits"" in C-0090)"
+ADM-0153,MATCH,C-0090,C1 Main interface and download list,"umbrella: property row upload speed limit (""speed limits"" in C-0090)"
+ADM-0154,MATCH,C-0433;C-0090,"C7 Statistics, logs and diagnostics",Property row Message (last status/error)
+ADM-0155,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Downloading flags named in C-0090
+ADM-0156,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Scheduler named in C-0090
+ADM-0157,MATCH,C-0090,C1 Main interface and download list,umbrella: property row After finishing named in C-0090
+ADM-0158,MATCH,C-0096;C-0090,C1 Main interface and download list,Property row Checksum MD5 / SHA-1 / SHA-256
+ADM-0159,MATCH,C-0018;C-0090,C1 Main interface and download list,"Property row Resuming supported or not (A-0032 upgraded) | Review 2 (2026-11-18): A-0032 not in master (merged into C-0018, already cited): dropped"
+ADM-0160,NEW,,A4 Torrent/P2P,"Torrent property row ""Creation time""; not named in any baseline row"
+ADM-0161,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Addition time named in C-0090
+ADM-0162,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Starting time named in C-0090
+ADM-0163,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Finishing time named in C-0090
+ADM-0164,NEW,,A4 Torrent/P2P,"Torrent property row ""Hash sum"" (info-hash); not named in any baseline row"
+ADM-0165,NEW,,A4 Torrent/P2P,"Torrent property row ""Comment""; not named in any baseline row"
+ADM-0166,NEW,,A4 Torrent/P2P,"Torrent property row ""Created in app"" (creating client); not named in any baseline row"
+ADM-0167,MATCH,C-0090,C1 Main interface and download list,umbrella: property row User-Agent named in C-0090
+ADM-0168,MATCH,C-0090,C1 Main interface and download list,umbrella: property row Proxy named in C-0090
+ADM-0169,NEW,,A4 Torrent/P2P,"Trackers label/list in torrent Properties; baseline has tracker editing (A-0315, T1, unproven for ADM) but no tracker display row"
+ADM-0170,MATCH,C-0084;C-0195,C1 Main interface and download list,"""copied"" toast when a property value is tapped"
+ADM-0171,MATCH,C-0084,C1 Main interface and download list,Copy link in Properties
+ADM-0172,MATCH,C-0336,C5 Settings and profiles,"Site manager screen with site list and Clear all | Review 2 (2026-11-18): A-0282 not in master (merged into C-0336, already cited): dropped | B-0242 not in master (merged into C-0336, already cited): dropped"
+ADM-0173,MATCH,C-0336,C5 Settings and profiles,Site manager field: Site (host)
+ADM-0174,MATCH,C-0336,C5 Settings and profiles,Site manager field: folder for files
+ADM-0175,MATCH,C-0336;A-0513,C5 Settings and profiles,Per-site simultaneous downloads (A-0513 upgraded)
+ADM-0176,MATCH,C-0336;A-0026;C-0338,C5 Settings and profiles,"Per-site threads per download (A-0026, B-0244, C-0338 upgraded) | Review 2 (2026-11-18): B-0244 not in master (merged into C-0338, already cited): dropped"
+ADM-0177,MATCH,C-0336,C5 Settings and profiles,Site manager field: download speed
+ADM-0178,MATCH,C-0336;A-0391,C5 Settings and profiles,Torrent profile: simultaneous seeding
+ADM-0179,MATCH,C-0336;A-0391,C5 Settings and profiles,Torrent profile: upload speed
+ADM-0180,MATCH,C-0336,C5 Settings and profiles,"Site manager Downloading flags | Review 2 (2026-11-18): A-0282 not in master (merged into C-0336, already cited): dropped | B-0242 not in master (merged into C-0336, already cited): dropped"
+ADM-0181,MATCH,C-0336,C5 Settings and profiles,Site manager field: User-Agent
+ADM-0182,MATCH,C-0336,C5 Settings and profiles,Site manager field: Proxy
+ADM-0183,MATCH,C-0247,C4 File management and storage,Default folder for files (with SAF URI)
+ADM-0184,MATCH,A-0085,A1 Download engine,Create empty file (pre-allocation)
+ADM-0185,MATCH,A-0047,A1 Download engine,Auto-resume after errors and connection breaks
+ADM-0186,MATCH,A-0237;A-0248,A3 Network,Global proxy with saved proxy list (host:port; no type/auth strings). A-0237 and A-0248 upgraded; no baseline row was T0 for proxy
+ADM-0187,MATCH,C-0339,C5 Settings and profiles,"Use profiles for each connection type | Review 2 (2026-11-18): A-0224 not in master (merged into C-0339, already cited): dropped | B-0626 not in master (merged into C-0339, already cited): dropped"
+ADM-0188,MATCH,C-0339,C5 Settings and profiles,Profile being edited selector
+ADM-0189,MATCH,C-0339,C5 Settings and profiles,Profile names named in C-0339
+ADM-0190,MATCH,A-0509;C-0339;A-0514,A6 Queues and concurrency,"Simultaneous downloads per connection profile (A-0514, B-0627 upgraded) | Review 2 (2026-11-18): B-0627 not in master (merged into A-0514, already cited): dropped"
+ADM-0191,MATCH,A-0002;A-0001;C-0339,A1 Download engine,"Threads per download per profile, defaults 4 / 6 / 5"
+ADM-0192,MATCH,A-0112;C-0339,A1 Download engine,Download speed limit per profile; top step = MAX
+ADM-0193,MATCH,C-0339;A-0006,C5 Settings and profiles,Minimum size of thread in kbyte (A-0006 upgraded)
+ADM-0194,MATCH,A-0075;A-0064;A-0065,A1 Download engine,"Maximum number of errors, default 128 (A-0065 upgraded)"
+ADM-0195,MATCH,A-0064,A1 Download engine,"Pause after error in seconds, default 16; A-0064 description corrected (aria2 retry-wait row A-0068 left T1: its 503 behaviour is unproven for ADM)"
+ADM-0196,NEW,,A1 Download engine,Multi-Threading algorithm choice Classic / Smart per connection profile; A-0016 covers only the Smart download toggle and it is not proven to be the same setting
+ADM-0197,NOISE,,,"Value labels (Classic, Smart) of setting ADM-0196; already listed in that row, no separate feature"
+ADM-0198,MATCH,A-0268;A-0271;A-0269;B-0207;C-0339,A3 Network,"Download User-Agent presets per profile (A-0268, A-0269, A-0271 upgraded)"
+ADM-0199,MATCH,A-0268;B-0207,A3 Network,Custom User-Agent text for downloads
+ADM-0200,MATCH,C-0367,C5 Settings and profiles,Tip: try Smart download (named in C-0367)
+ADM-0201,MATCH,C-0367;A-0085,C5 Settings and profiles,Tip: turn off empty-file creation (named in C-0367)
+ADM-0202,MATCH,C-0279;A-0091;A-0039,C4 File management and storage,Warning: files over 4 GB need exFAT/NTFS (A-0091 upgraded)
+ADM-0203,MATCH,C-0269,C4 File management and storage,Warning: SD card writable only in app temp folder (named in C-0269)
+ADM-0204,NEW,,A4 Torrent/P2P,"""Download torrents"" master switch for the torrent engine; A-0388 does not enumerate options and A-0292 is the engine itself"
+ADM-0205,MATCH,A-0347,A4 Torrent/P2P,Sequential download for torrents (A-0347 upgraded)
+ADM-0206,MATCH,A-0316,A4 Torrent/P2P,Default trackers list (A-0316 upgraded)
+ADM-0207,MATCH,A-0380,A4 Torrent/P2P,Seeding torrents switch
+ADM-0208,MATCH,A-0370,A4 Torrent/P2P,"Simultaneous seeding limit, default 5 (A-0370 upgraded)"
+ADM-0209,MATCH,A-0375;A-0374,A4 Torrent/P2P,Global upload speed limit (A-0374 upgraded)
+ADM-0210,MATCH,A-0381,A4 Torrent/P2P,Limit share ratio (A-0381 upgraded)
+ADM-0211,MATCH,A-0382,A4 Torrent/P2P,Limit seeding time in minutes (A-0382 upgraded)
+ADM-0212,MATCH,C-0256,A4 Torrent/P2P,"Individual torrent settings: separate folder and cataloging | Review 2 (2026-11-18): A-0358 not in master (merged into C-0256, already cited): dropped | B-0552 not in master (merged into C-0256, already cited): dropped"
+ADM-0213,MATCH,C-0256,A4 Torrent/P2P,"Cataloging for torrents | Review 2 (2026-11-18): A-0358 not in master (merged into C-0256, already cited): dropped | B-0552 not in master (merged into C-0256, already cited): dropped"
+ADM-0214,MATCH,C-0256,A4 Torrent/P2P,"Folder for torrent files | Review 2 (2026-11-18): A-0358 not in master (merged into C-0256, already cited): dropped | B-0552 not in master (merged into C-0256, already cited): dropped"
+ADM-0215,MATCH,A-0363,A4 Torrent/P2P,"Auto-add torrents from a watch directory (A-0363, B-0681 upgraded) | Review 2 (2026-11-18): B-0681 not in master (merged into A-0363, already cited): dropped"
+ADM-0216,NEW,,A4 Torrent/P2P,"""Remove added torrents"" from the watch directory after import; no baseline row names this option"
+ADM-0217,MATCH,A-0363,A4 Torrent/P2P,"Watch directory picker | Review 2 (2026-11-18): B-0681 not in master (merged into A-0363, already cited): dropped"
+ADM-0218,MATCH,A-0338,A4 Torrent/P2P,"Global number of connections, default 210 (A-0338 upgraded)"
+ADM-0219,MATCH,A-0338,A4 Torrent/P2P,"Connections per torrent, default 70"
+ADM-0220,MATCH,A-0338,A4 Torrent/P2P,"Upload slots per torrent, default 4"
+ADM-0221,MATCH,A-0306,A4 Torrent/P2P,Use DHT (A-0306 upgraded)
+ADM-0222,MATCH,A-0310,A4 Torrent/P2P,Use LSD (A-0310 upgraded)
+ADM-0223,MATCH,A-0326,A4 Torrent/P2P,Use uTP (A-0326 upgraded)
+ADM-0224,MATCH,A-0328,A4 Torrent/P2P,Use UPnP (A-0328 upgraded)
+ADM-0225,MATCH,A-0328,A4 Torrent/P2P,Use NAT-PMP (A-0328 upgraded)
+ADM-0226,NEW,,A4 Torrent/P2P,"""Incoming connections"" switch (allow incoming peers; key TORR_OUTGOING); no baseline row for it"
+ADM-0227,MATCH,A-0334,A4 Torrent/P2P,Anonymous mode (A-0334 upgraded from T2)
+ADM-0228,MATCH,A-0327,A4 Torrent/P2P,Encryption mode disable / prefer / require (A-0327 upgraded)
+ADM-0229,MATCH,A-0327,A4 Torrent/P2P,Encryption mode values
+ADM-0230,MATCH,A-0327,A4 Torrent/P2P,Sub-setting: apply encryption to incoming connections; add to A-0327 description
+ADM-0231,MATCH,A-0327,A4 Torrent/P2P,Sub-setting: apply encryption to outgoing connections; add to A-0327 description
+ADM-0232,MATCH,A-0329,A4 Torrent/P2P,Use random port (A-0329 upgraded)
+ADM-0233,MATCH,A-0329,A4 Torrent/P2P,"Port range start, default 37000"
+ADM-0234,MATCH,A-0329,A4 Torrent/P2P,"Port range end, default 57010"
+ADM-0235,NOISE,,,"Hidden/legacy preference keys with no visible string, so no provable user-facing setting; related rows A-0411, A-0357 and C-0298 must stay non-T0"
+ADM-0236,NEW,,A4 Torrent/P2P,"Torrent status text ""checking files""; not in the status rows C-0023 / C-0432"
+ADM-0237,NEW,,A4 Torrent/P2P,"Torrent status text ""torrent error""; not in the status rows C-0023 / C-0432"
+ADM-0238,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs",Pop-up messages after finishing
+ADM-0239,MATCH,C-0136;A-0040,"C2 Notifications, widgets, tiles, overlays and dialogs",Service icon in notification bar (needs restart)
+ADM-0240,MATCH,C-0145,"C2 Notifications, widgets, tiles, overlays and dialogs",Service notification priority
+ADM-0241,MATCH,C-0145,"C2 Notifications, widgets, tiles, overlays and dialogs",Priority values max..min
+ADM-0242,MATCH,C-0146,"C2 Notifications, widgets, tiles, overlays and dialogs",Service notification on lock screen
+ADM-0243,MATCH,C-0143;C-0144;C-0138,"C2 Notifications, widgets, tiles, overlays and dialogs",Command buttons on service notification
+ADM-0244,MATCH,C-0194,"C2 Notifications, widgets, tiles, overlays and dialogs",Show command names
+ADM-0245,MATCH,C-0193,"C2 Notifications, widgets, tiles, overlays and dialogs",Statistics in service notification
+ADM-0246,MATCH,C-0193,"C2 Notifications, widgets, tiles, overlays and dialogs",Statistic names
+ADM-0247,MATCH,C-0139;C-0148,"C2 Notifications, widgets, tiles, overlays and dialogs","Per-download notifications toggle ""Icons downloads"" (C-0148 upgraded) | Review 2 (2026-11-18): C-0142 WRONG: C-0142 is Android notification channels; item is the toggle for per-download notifications (C-0139, C-0148 cover it)"
+ADM-0248,MATCH,C-0145,"C2 Notifications, widgets, tiles, overlays and dialogs",Per-download notification priority
+ADM-0249,MATCH,C-0146,"C2 Notifications, widgets, tiles, overlays and dialogs",Per-download notifications on lock screen
+ADM-0250,MATCH,C-0147,"C2 Notifications, widgets, tiles, overlays and dialogs",Clear notifications after closing program
+ADM-0251,MATCH,C-0164,"C2 Notifications, widgets, tiles, overlays and dialogs",Vibration master switch
+ADM-0252,MATCH,C-0165;C-0198,"C2 Notifications, widgets, tiles, overlays and dialogs","Vibration of intercept, 50 ms"
+ADM-0253,MATCH,C-0165;C-0164,"C2 Notifications, widgets, tiles, overlays and dialogs","Vibration of success, 150 ms"
+ADM-0254,MATCH,C-0165,"C2 Notifications, widgets, tiles, overlays and dialogs","Vibration of error, 300 ms"
+ADM-0255,MATCH,C-0165;C-0198,"C2 Notifications, widgets, tiles, overlays and dialogs","Vibration of total finish, 500 ms"
+ADM-0256,MATCH,C-0161;C-0166,"C2 Notifications, widgets, tiles, overlays and dialogs",Sounds master switch
+ADM-0257,MATCH,C-0166;C-0198;C-0162,"C2 Notifications, widgets, tiles, overlays and dialogs",Sound of intercept
+ADM-0258,MATCH,C-0166;C-0161,"C2 Notifications, widgets, tiles, overlays and dialogs",Sound of success
+ADM-0259,MATCH,C-0166,"C2 Notifications, widgets, tiles, overlays and dialogs",Sound of error
+ADM-0260,MATCH,C-0166;C-0198,"C2 Notifications, widgets, tiles, overlays and dialogs",Sound of total finish
+ADM-0261,MATCH,C-0162,"C2 Notifications, widgets, tiles, overlays and dialogs",Sound source Internal / External
+ADM-0262,MATCH,C-0197,"C2 Notifications, widgets, tiles, overlays and dialogs",Audio stream for sounds
+ADM-0263,MATCH,C-0197,"C2 Notifications, widgets, tiles, overlays and dialogs",Stream values
+ADM-0264,MATCH,C-0367;C-0136,C5 Settings and profiles,Tip: service icon keeps the app alive (named in C-0367)
+ADM-0265,MATCH,C-0364,C5 Settings and profiles,Add downloads to top / bottom of list
+ADM-0266,MATCH,C-0364,C5 Settings and profiles,Values top / bottom
+ADM-0267,MATCH,B-0640;C-0328;B-0642,B6 Scheduling and automation,"Global After finishing actions: Send, Delete, Open, Exit, turn off Wi-Fi | Review 2 (2026-11-18): C-0132 WRONG: C-0132 is the per-download after-finishing action in the Editor; item is the global After-finishing setting in Settings > Automation (B-0640 covers it; ADM-0107 already matches C-0132)"
+ADM-0268,MATCH,B-0641;C-0132;A-0232,B6 Scheduling and automation,After finishing: turn off mobile internet / Wi-Fi (strings still present in 14.0.38)
+ADM-0269,MATCH,B-0029,B1 Link capture and adding downloads,Auto-interception of links from clipboard is still a setting in 14.0.38 (B-0029 description corrected)
+ADM-0270,MATCH,C-0110;A-0035,C1 Main interface and download list,"Auto-request for information on opening the Editor (B-0065 upgraded) | Review 2 (2026-11-18): B-0064 not in master (merged into A-0035, already cited): dropped | B-0065 not in master (merged into C-0110, already cited): dropped"
+ADM-0271,MATCH,B-0022,A1 Download engine,"Auto-open web pages in built-in browser | Review 2 (2026-11-18): A-0131 not in master (merged into B-0022, already cited): dropped"
+ADM-0272,MATCH,B-0067;B-0632,B1 Link capture and adding downloads,Auto-add downloads without opening the Editor
+ADM-0273,MATCH,C-0363,C5 Settings and profiles,Auto-start downloads after adding
+ADM-0274,MATCH,C-0323;B-0614,C5 Settings and profiles,"Auto-start downloads after starting service (A-0059, B-0614 upgraded) | Review 2 (2026-11-18): A-0059 not in master (merged into C-0323, already cited): dropped"
+ADM-0275,MATCH,C-0322,C5 Settings and profiles,"Auto-start service after boot | Review 2 (2026-11-18): A-0060 not in master (merged into C-0322, already cited): dropped | B-0630 not in master (merged into C-0322, already cited): dropped"
+ADM-0276,MATCH,C-0365,C5 Settings and profiles,Auto-stop service if inactive
+ADM-0277,MATCH,A-0222,A3 Network,"Start/stop downloads when Wi-Fi turns on/off | Review 2 (2026-11-18): B-0617 not in master (merged into A-0222, already cited): dropped"
+ADM-0278,MATCH,A-0222,A3 Network,"Only via Wi-Fi | Review 2 (2026-11-18): B-0617 not in master (merged into A-0222, already cited): dropped"
+ADM-0279,MATCH,A-0222,A3 Network,Auto-start downloads after connecting to Wi-Fi
+ADM-0280,MATCH,A-0129;A-0223,A1 Download engine,"Auto-stop if file is big for mobile internet (baseline ""auto-cancel large"" rows; descriptions corrected) | Review 2 (2026-11-18): B-0619 not in master (merged into A-0129, already cited): dropped | B-0618 not in master (merged into A-0223, already cited): dropped"
+ADM-0281,MATCH,A-0223,A3 Network,"Resume those large downloads once on Wi-Fi; confirms the ""likely"" rows | Review 2 (2026-11-18): B-0618 not in master (merged into A-0223, already cited): dropped"
+ADM-0282,MATCH,B-0620,B6 Scheduling and automation,Auto-stop below battery percentage
+ADM-0283,MATCH,B-0621,B6 Scheduling and automation,Start/stop downloads with charging (B-0621 upgraded)
+ADM-0284,MATCH,B-0620,B6 Scheduling and automation,"Auto-start after battery level is restored; resume half of the battery rule, add to B-0620 description | Review 2 (2026-11-18): C-0024 WRONG: C-0024 is the set of waiting status labels; item is the rule that auto-starts downloads when battery recovers (B-0620 covers it)"
+ADM-0285,MATCH,C-0307,C4 File management and storage,"Clear finished downloads older than N days | Review 2 (2026-11-18): B-0645 not in master (merged into C-0307, already cited): dropped"
+ADM-0286,MATCH,B-0015,B1 Link capture and adding downloads,"Disable Editor from System | Review 2 (2026-11-18): C-0437 not in master (merged into B-0015, already cited): dropped"
+ADM-0287,MATCH,C-0333,C5 Settings and profiles,Keep the screen on
+ADM-0288,MATCH,C-0200;B-0167;C-0171,"C2 Notifications, widgets, tiles, overlays and dialogs",First tile action
+ADM-0289,MATCH,C-0200,"C2 Notifications, widgets, tiles, overlays and dialogs",Second tile action
+ADM-0290,MATCH,C-0200,"C2 Notifications, widgets, tiles, overlays and dialogs",Tile action names
+ADM-0291,MATCH,C-0258;B-0551,C4 File management and storage,Sort files into folders by category
+ADM-0292,MATCH,C-0258;C-0260,C4 File management and storage,Folder name per category
+ADM-0293,MATCH,C-0260;B-0551,C4 File management and storage,Editable extension list per category
+ADM-0294,MATCH,C-0258,C4 File management and storage,Folder per category
+ADM-0295,MATCH,C-0259,C4 File management and storage,Built-in category list
+ADM-0296,MATCH,B-0590,B6 Scheduling and automation,Download files on schedule
+ADM-0297,MATCH,B-0590;B-0593;B-0596,B6 Scheduling and automation,"Scheduler start time (B-0593, B-0596 upgraded)"
+ADM-0298,MATCH,B-0593;B-0596,B6 Scheduling and automation,Scheduler stop time
+ADM-0299,MATCH,A-0232;B-0592,B6 Scheduling and automation,"Scheduler: turn mobile internet on/off at start/stop; baseline has only the Wi-Fi variant (B-0592) | Review 2 (2026-11-18): NEW row; A-0232 states ADM 14.0.38 scheduler options turn Wi-Fi and mobile internet on/off, and B-0592 (scheduler Wi-Fi switch) names the mobile-internet variant"
+ADM-0300,MATCH,B-0592;A-0232,B6 Scheduling and automation,Scheduler Wi-Fi on/off still present in 14.0.38 with CHANGE_WIFI_STATE (descriptions corrected)
+ADM-0301,MATCH,C-0196,"C2 Notifications, widgets, tiles, overlays and dialogs",Prohibit notifications (silent mode) during schedule
+ADM-0302,MATCH,B-0595,B6 Scheduling and automation,Turn off scheduler after stopping = one-shot vs daily (B-0595 upgraded from T2)
+ADM-0303,NEW,,B6 Scheduling and automation,Scheduler: close program after stopping; distinct from exit-after-finishing (C-0328)
+ADM-0304,MATCH,B-0591,B6 Scheduling and automation,Use system alarm clock
+ADM-0305,NEW,,C5 Settings and profiles,"umbrella: scheduler tip (needs running service); not among the examples quoted in C-0367 | Review 2 (2026-11-18): C-0367 TOO BROAD: C-0367 is the general tips-and-warnings row and does not name this scheduler tip (needs running service); unnamed message rows were made NEW elsewhere in this map (e.g. ADM-0423, ADM-0441)"
+ADM-0306,MATCH,C-0175;C-0176,"C2 Notifications, widgets, tiles, overlays and dialogs",Top window overlay switch
+ADM-0307,MATCH,C-0201,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay statistics
+ADM-0308,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay text colour
+ADM-0309,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay background colour
+ADM-0310,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay progress-bar colour
+ADM-0311,MATCH,C-0203,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay transparency
+ADM-0312,MATCH,C-0203,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay width
+ADM-0313,MATCH,C-0203,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay line height
+ADM-0314,MATCH,C-0203,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay text size
+ADM-0315,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay horizontal alignment
+ADM-0316,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay vertical alignment
+ADM-0317,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay horizontal offset
+ADM-0318,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Overlay vertical offset
+ADM-0319,MATCH,C-0212,C3 Appearance and personalisation,Material You
+ADM-0320,MATCH,C-0244,C3 Appearance and personalisation,Individual colour settings toggle
+ADM-0321,MATCH,C-0207,C3 Appearance and personalisation,Theme light / dark (no black option; see C-0209 correction) | Review 2 (2026-11-18): C-0206 WRONG: C-0206 is the app's Material design style (and old Material/Holo variants); item is the light/dark theme setting (C-0207 covers it)
+ADM-0322,MATCH,C-0221,C3 Appearance and personalisation,Accent colour per theme
+ADM-0323,MATCH,C-0219;C-0244,C3 Appearance and personalisation,Background colour of bars
+ADM-0324,MATCH,C-0244,C3 Appearance and personalisation,Background colour of list (named in C-0244)
+ADM-0325,MATCH,C-0244,C3 Appearance and personalisation,Colour of filename (named in C-0244)
+ADM-0326,MATCH,C-0244,C3 Appearance and personalisation,Colour of information (named in C-0244)
+ADM-0327,MATCH,C-0244,C3 Appearance and personalisation,Progress-bar background colour (named in C-0244)
+ADM-0328,MATCH,C-0244,C3 Appearance and personalisation,Progress-bar colour (named in C-0244)
+ADM-0329,MATCH,C-0244,C3 Appearance and personalisation,Colour of creating file (named in C-0244)
+ADM-0330,MATCH,C-0244,C3 Appearance and personalisation,Success message colour (named in C-0244)
+ADM-0331,MATCH,C-0244,C3 Appearance and personalisation,Error message colour (named in C-0244)
+ADM-0332,MATCH,C-0020,C1 Main interface and download list,Size units style
+ADM-0333,MATCH,C-0019;C-0021,C1 Main interface and download list,Speed display current/average and byte/bit
+ADM-0334,MATCH,C-0121;C-0015,C1 Main interface and download list,Additional statistics in rows (C-0015 upgraded)
+ADM-0335,MATCH,C-0018;C-0121,C1 Main interface and download list,Mark started download without resume support
+ADM-0336,MATCH,C-0122;C-0302,C1 Main interface and download list,Mark finished download whose file is missing
+ADM-0337,MATCH,C-0119,C1 Main interface and download list,Single list
+ADM-0338,MATCH,C-0127,C1 Main interface and download list,Swap side menus
+ADM-0339,MATCH,C-0246;C-0239,C3 Appearance and personalisation,Hide Left menu on tablets in landscape
+ADM-0340,MATCH,C-0245,C3 Appearance and personalisation,Colored icons
+ADM-0341,MATCH,C-0126,C1 Main interface and download list,Top bar at bottom
+ADM-0342,MATCH,C-0070,C1 Main interface and download list,Bottom action bar for list
+ADM-0343,MATCH,C-0073,C1 Main interface and download list,Buttons in menu
+ADM-0344,MATCH,C-0070,C1 Main interface and download list,Bottom action bar in left menu (named in C-0070)
+ADM-0345,MATCH,C-0128,C1 Main interface and download list,Swap Exit and Browser buttons
+ADM-0346,MATCH,C-0220,C3 Appearance and personalisation,Colour picker with Palette and Presets
+ADM-0347,NEW,,C3 Appearance and personalisation,"Interface string ""Show in menu"" with no described behaviour; possibly part of ""Buttons in menu"" (C-0073) but unverified, so not merged"
+ADM-0348,NEW,,B2 Built-in browser,"Browser setting ""Visit history"" (keep history on/off); B-0187 covers only the history list"
+ADM-0349,MATCH,B-0255,B2 Built-in browser,Enable JavaScript (B-0255 upgraded)
+ADM-0350,MATCH,B-0255,B2 Built-in browser,Load images (B-0255 upgraded)
+ADM-0351,MATCH,B-0177,B2 Built-in browser,Save open tabs between sessions (B-0177 upgraded)
+ADM-0352,NEW,,B2 Built-in browser,"Browser setting ""Playing video in landscape"" (full-screen video); no baseline row"
+ADM-0353,MATCH,B-0183,B2 Built-in browser,Folders with bookmarks at top (B-0183 upgraded for folders; custom sort not seen)
+ADM-0354,MATCH,B-0252,B2 Built-in browser,Dark web mode (B-0252 upgraded)
+ADM-0355,MATCH,B-0257,B2 Built-in browser,Search engine choice Google/Bing/Yahoo/Baidu/Yandex (B-0257 upgraded)
+ADM-0356,MATCH,B-0207,B2 Built-in browser,Browser User-Agent preset
+ADM-0357,MATCH,B-0207,B2 Built-in browser,Custom browser User-Agent
+ADM-0358,MATCH,B-0221,B2 Built-in browser,"Pop-up tabs allowed switch; confirms the ""likely"" pop-up blocker row"
+ADM-0359,NEW,,B2 Built-in browser,Setting for how pop-up/new-window links open: Question / New tab / In background / Open; B-0222 (1DM popup handler) and B-0178 are only partial relatives
+ADM-0360,MATCH,B-0223,B2 Built-in browser,Hosts-based ad blocker with bundled list (B-0223 upgraded; no network/cosmetic filters seen)
+ADM-0361,MATCH,B-0224,B2 Built-in browser,Auto-update hosts every N days (B-0224 upgraded)
+ADM-0362,MATCH,B-0224,B2 Built-in browser,Editable host sources list with default URL
+ADM-0363,MATCH,B-0211,B2 Built-in browser,"Clear cookies | Review 2 (2026-11-18): C-0385 not in master (merged into B-0211, already cited): dropped"
+ADM-0364,MATCH,B-0211,B2 Built-in browser,"Clear history | Review 2 (2026-11-18): C-0385 not in master (merged into B-0211, already cited): dropped"
+ADM-0365,MATCH,B-0211,B2 Built-in browser,"Clear cache | Review 2 (2026-11-18): C-0385 not in master (merged into B-0211, already cited): dropped"
+ADM-0366,MATCH,C-0174,B2 Built-in browser,"Browser icon in Launcher | Review 2 (2026-11-18): B-0268 not in master (merged into C-0174, already cited): dropped"
+ADM-0367,MATCH,B-0269;C-0438,B2 Built-in browser,Disable Browser from System
+ADM-0368,NEW,,B2 Built-in browser,Browser setting: swap left and right side menus (browser-specific; C-0127 is the list-screen switch)
+ADM-0369,NEW,,B2 Built-in browser,Browser setting: reverse order of open tabs in left menu
+ADM-0370,MATCH,B-0261,B2 Built-in browser,Address bar at bottom (B-0261 upgraded)
+ADM-0371,NEW,,B2 Built-in browser,Browser setting: bottom action bar for the context menu
+ADM-0372,NEW,,B2 Built-in browser,Browser setting: option list in left menu
+ADM-0373,NEW,,B2 Built-in browser,Browser setting: bottom action bar in browser left menu
+ADM-0374,NEW,,B2 Built-in browser,Address bar with search fallback through the selected engine; baseline has no row for the URL bar itself
+ADM-0375,NEW,,B2 Built-in browser,Browser Back action; no baseline row (B-0181 mentions it only for 1DM tablets)
+ADM-0376,NEW,,B2 Built-in browser,Browser Forward action; no baseline row
+ADM-0377,NEW,,B2 Built-in browser,Browser Home action; no baseline row
+ADM-0378,NEW,,B2 Built-in browser,Browser Refresh page action; no baseline row
+ADM-0379,MATCH,B-0170;B-0171;B-0271,B2 Built-in browser,Tabs list in left drawer with paste and close-all buttons
+ADM-0380,MATCH,B-0170,B2 Built-in browser,New tab
+ADM-0381,MATCH,B-0182;B-0183,B2 Built-in browser,Bookmarks with folders
+ADM-0382,MATCH,B-0187,B2 Built-in browser,History list
+ADM-0383,MATCH,B-0182,B2 Built-in browser,Add current page to bookmarks
+ADM-0384,MATCH,B-0197;B-0205,B2 Built-in browser,Media Sniffer on/off (B-0205 upgraded)
+ADM-0385,MATCH,B-0208,B2 Built-in browser,Desktop mode (B-0208 upgraded)
+ADM-0386,MATCH,B-0198;B-0197,B2 Built-in browser,Media drawer listing sniffed media with clear button (B-0198 upgraded)
+ADM-0387,MATCH,B-0198;B-0197,B2 Built-in browser,Video item label inside the sniffed-media list
+ADM-0388,MATCH,B-0221,B2 Built-in browser,"""blocked new tab"" notice from pop-up blocker"
+ADM-0389,MATCH,B-0171,B2 Built-in browser,"Close tabs: Current / Others / All; add the ""Others"" choice to B-0171"
+ADM-0390,MATCH,B-0178,B2 Built-in browser,Open link in background tab (B-0178 upgraded)
+ADM-0391,NEW,,B2 Built-in browser,"Link long-press action ""Copy link"" in the browser; B-0190 names it only for Download Navi"
+ADM-0392,MATCH,B-0266,B2 Built-in browser,Send page link
+ADM-0393,MATCH,B-0266,B2 Built-in browser,Open in external app
+ADM-0394,MATCH,B-0191,B2 Built-in browser,Save image on long-press (B-0191 upgraded)
+ADM-0395,MATCH,B-0183;B-0182,B2 Built-in browser,Bookmark folder / New folder (B-0183 upgraded)
+ADM-0396,NEW,,B2 Built-in browser,Ad-blocker outdated banner with manual update action; B-0224 covers only auto-update
+ADM-0397,MATCH,B-0186,B2 Built-in browser,Import list / Export list in the browser (B-0186 description corrected: not under Settings > Data)
+ADM-0398,NEW,,B2 Built-in browser,"HTTP authorization dialog (username/password) in the browser; baseline credential rows are about downloads, not WebView auth"
+ADM-0399,NEW,,B2 Built-in browser,"SSL certificate error dialog with six reasons and ""continue anyway?""; B-0217 / C-0391 describe a global ignore switch that ADM lacks"
+ADM-0400,NEW,,B2 Built-in browser,"""WebView error"" message in the browser"
+ADM-0401,NOISE,,,"Generic list-editing button labels (New, Change, File); their functions are already recorded in ADM-0186 (proxy list) and ADM-0362 (host sources)"
+ADM-0402,MATCH,C-0345,C5 Settings and profiles,Export list of downloads (.db)
+ADM-0403,MATCH,C-0345,C5 Settings and profiles,Import list of downloads (.db)
+ADM-0404,MATCH,C-0345;C-0357,C5 Settings and profiles,Export settings (.xml) (C-0357 upgraded)
+ADM-0405,MATCH,C-0345;C-0357,C5 Settings and profiles,Import settings (.xml) (C-0357 upgraded)
+ADM-0406,MATCH,C-0358,C5 Settings and profiles,Reset settings
+ADM-0407,NEW,,C5 Settings and profiles,"Backup result messages: successfully saved / loaded, error saving / loading; C-0345 does not record them"
+ADM-0408,MATCH,C-0361,C5 Settings and profiles,About dialog
+ADM-0409,NOISE,,,Literal credit names shown in About; not a feature (the About dialog itself is C-0361)
+ADM-0410,MATCH,C-0361,C5 Settings and profiles,Send feedback by e-mail
+ADM-0411,MATCH,C-0515;C-0361,C9 Monetisation and distribution,Rate this App
+ADM-0412,MATCH,C-0389;C-0361,C6 Security and privacy,Privacy policy link
+ADM-0413,MATCH,C-0359,C5 Settings and profiles,Need help? FAQ / Chat / Email
+ADM-0414,MATCH,C-0359,C5 Settings and profiles,Telegram group banner
+ADM-0415,MATCH,C-0435,"C7 Statistics, logs and diagnostics",App crash? Send me video!
+ADM-0416,MATCH,C-0484;C-0361,C9 Monetisation and distribution,Disable Ads opens purchase
+ADM-0417,MATCH,C-0512;C-0484,C9 Monetisation and distribution,"Buy dialog with monthly / annual / lifetime / cheap / expensive options (C-0484, C-0499 corrected) | Review 2 (2026-11-18): C-0499 WRONG: C-0499 is a price-benchmark row (market data), not the Buy dialog; C-0512 and C-0484 cover the item"
+ADM-0418,MATCH,C-0514,C9 Monetisation and distribution,Store fallback messages | Review 2 (2026-11-18): C-0505 WRONG: C-0505 is the list of store distribution channels; item is the in-app store-fallback message (C-0514 covers it)
+ADM-0419,MATCH,C-0405,C6 Security and privacy,"SDK (MRAID) ad-consent strings, not an app feature; already recorded as anti-feature in C-0405"
+ADM-0420,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: message named in catalogue row C-0432
+ADM-0421,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: message named in catalogue row C-0432
+ADM-0422,MATCH,C-0432;A-0134,"C7 Statistics, logs and diagnostics",umbrella: redirect error named in C-0432
+ADM-0423,NEW,,"C7 Statistics, logs and diagnostics","Status message ""client error"" (generic HTTP 4xx); not among the texts named in C-0432"
+ADM-0424,NEW,,"C7 Statistics, logs and diagnostics","Status message ""server error"" (generic HTTP 5xx); not among the texts named in C-0432"
+ADM-0425,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 305 text named in C-0432
+ADM-0426,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 400 text named in C-0432
+ADM-0427,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 401 text named in C-0432
+ADM-0428,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 403 text named in C-0432
+ADM-0429,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 404 text named in C-0432
+ADM-0430,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 410 text named in C-0432
+ADM-0431,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 500 text named in C-0432
+ADM-0432,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 502 text named in C-0432
+ADM-0433,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 503 text named in C-0432
+ADM-0434,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: HTTP 504 text named in C-0432
+ADM-0435,MATCH,C-0432;C-0018,"C7 Statistics, logs and diagnostics",umbrella: no-resume/multi-threading message named in C-0432
+ADM-0436,MATCH,C-0432,"C7 Statistics, logs and diagnostics",umbrella: unsupported protocol named in C-0432
+ADM-0437,MATCH,C-0023,C1 Main interface and download list,"State ""request for information"" named in C-0023"
+ADM-0438,MATCH,C-0024,C1 Main interface and download list,"State ""waiting for connection"" named in C-0024"
+ADM-0439,MATCH,C-0432;B-0022,"C7 Statistics, logs and diagnostics","""is web-page - open it in browser"" named in C-0432 | Review 2 (2026-11-18): A-0131 not in master (merged into B-0022, already cited): dropped"
+ADM-0440,MATCH,C-0432;C-0134;A-0142,"C7 Statistics, logs and diagnostics","""link is outdated - need to refresh it"" named in C-0432"
+ADM-0441,NEW,,"C7 Statistics, logs and diagnostics","Status message ""link has been refreshed""; not named in C-0432 (function itself is C-0134 / A-0142)"
+ADM-0442,MATCH,C-0432;C-0278,"C7 Statistics, logs and diagnostics","""not enough space"" (A-0088 upgraded) | Review 2 (2026-11-18): A-0088 not in master (merged into C-0278, already cited): dropped"
+ADM-0443,NEW,,"C7 Statistics, logs and diagnostics","Status text ""downloaded""; not named in C-0023 or C-0432"
+ADM-0444,MATCH,C-0023,C1 Main interface and download list,"State ""creating file"" named in C-0023"
+ADM-0445,NEW,,"C7 Statistics, logs and diagnostics","Status text ""deleting file""; not named in C-0023 or C-0432"
+ADM-0446,MATCH,C-0023;A-0510,C1 Main interface and download list,"State ""waiting in queue"" named in C-0023"
+ADM-0447,MATCH,C-0432;A-0075,"C7 Statistics, logs and diagnostics","""too many errors"" named in C-0432"
+ADM-0448,NEW,,"C7 Statistics, logs and diagnostics","Status message ""unknown error""; not named in C-0432"
+ADM-0449,MATCH,A-0136;B-0087,A1 Download engine,"Duplicate message ""such link is already in list"""
+ADM-0450,MATCH,B-0556,B5 Post-download processing,"""file has already been downloaded""; confirms the ""likely"" B-0556"
+ADM-0451,NEW,,"C7 Statistics, logs and diagnostics","Error message ""system can not open file""; not named in C-0432 or C-0082"
+ADM-0452,MATCH,C-0297,C4 File management and storage,"""renaming file"" named in C-0297"
+ADM-0453,MATCH,C-0299,C4 File management and storage,"""copying to new file"" named in C-0299"
+ADM-0454,NEW,,"C7 Statistics, logs and diagnostics","File-operation message ""deleting old file""; not named in C-0289 / C-0299"
+ADM-0455,NEW,,"C7 Statistics, logs and diagnostics","File-operation message ""deleting new file""; not named in C-0289 / C-0299"
+ADM-0456,MATCH,C-0299,C4 File management and storage,"""error moving"" named in C-0299"
+ADM-0457,MATCH,C-0297,C4 File management and storage,"""error renaming"" named in C-0297"
+ADM-0458,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs","Toast ""added"" named in C-0195"
+ADM-0459,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs","Toast ""saved"" named in C-0195"
+ADM-0460,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs","Toast ""deleted"" named in C-0195"
+ADM-0461,NOISE,,,"Generic value label ""disabled"" used inside other settings; no feature of its own"
+ADM-0462,NOISE,,,"Generic value label ""forbidden"" with no described behaviour; no feature of its own"
+ADM-0463,MATCH,C-0511,C9 Monetisation and distribution,YouTube prohibited message named in C-0511 (B-0277 stays T1: ADM excludes it)
+ADM-0464,MATCH,C-0269,C4 File management and storage,"""system has blocked SD-card for write"" named in C-0269"
+ADM-0465,NEW,,"C7 Statistics, logs and diagnostics","Short site-specific status for the same social network as C-0434 | Review 2 (2026-11-18): C-0434 TOO BROAD: C-0434 is the long site-specific help hint; the short status ""vkontakte blocked link"" is a different message that no master row names; unnamed messages were made NEW elsewhere in this map"
+ADM-0466,MATCH,A-0136;B-0087,A1 Download engine,"""such download already exists in list"""
+ADM-0467,MATCH,A-0148,C4 File management and storage,"""such file already exists in folder"" | Review 2 (2026-11-18): C-0289 not in master (merged into A-0148): replaced by A-0148"
+ADM-0468,MATCH,C-0299,C4 File management and storage,"""file moved"" named in C-0299"
+ADM-0469,MATCH,C-0297,C4 File management and storage,"""file renamed"" named in C-0297"
+ADM-0470,MATCH,C-0096;B-0502,C1 Main interface and download list,"""checksum calculation"" state (B-0502 upgraded)"
+ADM-0471,MATCH,C-0432;C-0096;A-0095;B-0501,"C7 Statistics, logs and diagnostics","""checksum does not match"" named in C-0432"
+ADM-0472,MATCH,C-0432;A-0223,"C7 Statistics, logs and diagnostics","""file size is big for mobile internet"" named in C-0432 | Review 2 (2026-11-18): B-0618 not in master (merged into A-0223, already cited): dropped"
+ADM-0473,MATCH,C-0024,C1 Main interface and download list,"""waiting to connect to Wi-Fi"" named in C-0024"
+ADM-0474,MATCH,C-0024,C1 Main interface and download list,"""waiting for restoration of battery level"" named in C-0024"
+ADM-0475,NEW,,"C7 Statistics, logs and diagnostics","Status message ""connecting to Wi-Fi is not available""; not named in C-0024 or C-0432"
+ADM-0476,MATCH,C-0432;B-0620,"C7 Statistics, logs and diagnostics","""battery level is low"" named in C-0432"
+ADM-0477,MATCH,C-0023;B-0366,C1 Main interface and download list,"""converting file"" named in C-0023 (TS to MP4)"
+ADM-0478,MATCH,C-0434,"C7 Statistics, logs and diagnostics",Long site-specific help message
+ADM-0479,MATCH,C-0470,C8 Platform integration and accessibility,Battery saver warning
+ADM-0480,MATCH,C-0470,C8 Platform integration and accessibility,Battery optimisation warning
+ADM-0481,MATCH,C-0170,"C2 Notifications, widgets, tiles, overlays and dialogs",Home-screen widget with five progress rows
+ADM-0482,MATCH,C-0199,"C2 Notifications, widgets, tiles, overlays and dialogs",Widget config: dark theme
+ADM-0483,MATCH,C-0199,"C2 Notifications, widgets, tiles, overlays and dialogs",Widget config: transparency
+ADM-0484,MATCH,C-0199,"C2 Notifications, widgets, tiles, overlays and dialogs",Widget config: statistics
+ADM-0485,MATCH,C-0316,C5 Settings and profiles,Settings sections map
+ADM-0486,MATCH,C-0316,C5 Settings and profiles,Section title Data named in C-0316
+ADM-0487,MATCH,C-0316,C5 Settings and profiles,Section title Automation named in C-0316
+ADM-0488,MATCH,C-0367,C5 Settings and profiles,"""Warning"" title of tips named in C-0367"
+ADM-0489,MATCH,C-0096;B-0502,C1 Main interface and download list,Checksum Check button (B-0502 upgraded)
+ADM-0490,MATCH,B-0118,B1 Link capture and adding downloads,Delete doubles in txt import list | Review 2 (2026-11-18): A-0136 WRONG: A-0136 is the policy for a duplicate link when adding a download; item is the Delete doubles button inside the txt-import list (B-0118 covers it)
+ADM-0491,NOISE,,,"Application label strings (ADM, ADM Browser, SDK artefact ""encryptor""); naming only, the browser launcher icon is already C-0174"
+ADM-0492,NEW,,C6 Security and privacy,"Remote vendor endpoints contacted by the app (FAQ page and data endpoint adm.dimonvideo.ru); only the FAQ link is in C-0359, the data endpoint is unrecorded"
+ADM-0493,MATCH,C-0508;C-0403;C-0404;C-0366,C9 Monetisation and distribution,"Manifest flags: minSdk 26 / targetSdk 34, legacy storage, cleartext, allowBackup"
+ADM-0494,MATCH,C-0369,C6 Security and privacy,Permission named in C-0369
+ADM-0495,MATCH,C-0369,C6 Security and privacy,Permission named in C-0369
+ADM-0496,MATCH,C-0369,C6 Security and privacy,Permission named in C-0369
+ADM-0497,MATCH,C-0369;A-0232,C6 Security and privacy,Permission named in C-0369 (Wi-Fi switching)
+ADM-0498,MATCH,C-0369,C6 Security and privacy,Permission named in C-0369
+ADM-0499,MATCH,C-0369;B-0591,C6 Security and privacy,Permission named in C-0369 (exact alarms)
+ADM-0500,MATCH,C-0369;C-0403,C6 Security and privacy,Permission named in C-0369
+ADM-0501,MATCH,C-0369;C-0403,C6 Security and privacy,Permission named in C-0369
+ADM-0502,MATCH,C-0369;C-0322,C6 Security and privacy,Permission named in C-0369 (boot autostart)
+ADM-0503,MATCH,C-0369;C-0175,C6 Security and privacy,Permission named in C-0369 (overlay)
+ADM-0504,MATCH,C-0369,C6 Security and privacy,"WAKE_LOCK named in C-0369; no user-facing wake-lock setting seen, so A-0041 / C-0334 stay T1"
+ADM-0505,MATCH,C-0369;C-0164,C6 Security and privacy,Permission named in C-0369 (vibration)
+ADM-0506,MATCH,C-0369;A-0040,C6 Security and privacy,Permission named in C-0369
+ADM-0507,MATCH,C-0369;A-0040,C6 Security and privacy,Permission named in C-0369
+ADM-0508,MATCH,C-0369,C6 Security and privacy,"POST_NOTIFICATIONS named in C-0369; runtime prompt row C-0372 not proven, stays T1"
+ADM-0509,MATCH,C-0369;C-0405,C6 Security and privacy,"Ad-SDK permission (C-0369 counts six merged permissions, names AD_ID)"
+ADM-0510,MATCH,C-0369;C-0405,C6 Security and privacy,Ad-SDK permission covered by C-0369 / C-0405
+ADM-0511,MATCH,C-0369;C-0405,C6 Security and privacy,Ad-SDK permission covered by C-0369 / C-0405
+ADM-0512,MATCH,C-0369;C-0405,C6 Security and privacy,Ad-SDK permission covered by C-0369 / C-0405
+ADM-0513,MATCH,C-0369,C6 Security and privacy,Ad-SDK permission (one of the six merged permissions in C-0369)
+ADM-0514,MATCH,C-0369,C6 Security and privacy,Ad-SDK permission (one of the six merged permissions in C-0369)
+ADM-0515,MATCH,C-0369,C6 Security and privacy,Absent permissions (stated in C-0369 notes); evidence for removing the ADM claim from B-0587 and fixing C-0369 Arabic text
+ADM-0516,MATCH,C-0451;C-0459;C-0447;C-0445;B-0001;B-0002;A-0506,C8 Platform integration and accessibility,"Exported Editor: SEND / SEND_MULTIPLE and START_ALL / STOP_ALL actions (B-0002, A-0507, B-0683 upgraded) | Review 2 (2026-11-18): A-0507 not in master (merged into C-0459, already cited): dropped | B-0683 not in master (merged into C-0459, already cited): dropped | B-0155 not in master (merged into C-0451, already cited): dropped"
+ADM-0517,MATCH,C-0451;C-0452;C-0453;A-0506;A-0272,C8 Platform integration and accessibility,"Intent extras read by the Editor (links, path, headers) | Review 2 (2026-11-18): B-0155 not in master (merged into C-0451, already cited): dropped | B-0156 not in master (merged into C-0452, already cited): dropped | B-0157 not in master (merged into C-0453, already cited): dropped"
+ADM-0518,MATCH,C-0436;B-0003,C8 Platform integration and accessibility,VIEW http/https handler with extension patterns
+ADM-0519,MATCH,B-0006;B-0007;C-0439;C-0440;A-0293;A-0294;A-0208,B1 Link capture and adding downloads,"magnet / .torrent handlers over file and content schemes (A-0208 upgraded) | Review 2 (2026-11-18): A-0395 WRONG: A-0395 is user on/off switches for .torrent/magnet association (qBittorrent); ADM only registers the handlers, no switch (C-0439, C-0440, B-0006, B-0007 cover it)"
+ADM-0520,MATCH,C-0440,C8 Platform integration and accessibility,No ftp:// intent filter: C-0440 title/description corrected so ftp/sftp is not read as ADM parity; A-0159 and B-0004 correctly stay T1
+ADM-0521,MATCH,B-0008;C-0438;C-0174,B1 Link capture and adding downloads,"Browser activity: share target, system browser role, optional launcher icon | Review 2 (2026-11-18): C-0446 not in master (merged into B-0008, already cited): dropped | B-0267 not in master (merged into C-0438, already cited): dropped | B-0268 not in master (merged into C-0174): replaced by C-0174"
+ADM-0522,MATCH,C-0463;C-0242,C8 Platform integration and accessibility,Leanback (Android TV) and multi-window launcher entries
+ADM-0523,MATCH,C-0173;B-0166,"C2 Notifications, widgets, tiles, overlays and dialogs",Three static app shortcuts
+ADM-0524,MATCH,C-0171;C-0200;B-0167,"C2 Notifications, widgets, tiles, overlays and dialogs",Two Quick Settings tile services
+ADM-0525,MATCH,A-0040;C-0136,A1 Download engine,Foreground download service (dataSync)
+ADM-0526,MATCH,C-0322;C-0170,C5 Settings and profiles,"Boot / widget / exact-alarm receiver | Review 2 (2026-11-18): B-0630 not in master (merged into C-0322, already cited): dropped | A-0060 not in master (merged into C-0322, already cited): dropped"
+ADM-0527,MATCH,C-0459;C-0143,C8 Platform integration and accessibility,"Exported command receivers (open, start, stop, exit, scheduler)"
+ADM-0528,MATCH,C-0083;C-0082,C1 Main interface and download list,FileProvider used to share/open files
+ADM-0529,MATCH,C-0366,C5 Settings and profiles,Android system backup
+ADM-0530,NOISE,,,Manifest package-visibility queries; platform plumbing with no user-facing behaviour of its own
+ADM-0531,MATCH,A-0292,A4 Torrent/P2P,Torrent engine identity jlibtorrent 1.2.19.0; add to A-0292
+ADM-0532,MATCH,C-0430;C-0479;B-0366,"C7 Statistics, logs and diagnostics",Crash/ad native libs; no ffmpeg so TS to MP4 is done in Java
+ADM-0533,MATCH,C-0479;C-0405,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0534,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0535,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0536,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0537,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0538,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0539,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0540,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0541,MATCH,C-0479,C9 Monetisation and distribution,Ad SDK named in C-0479
+ADM-0542,MATCH,C-0479;C-0513,C9 Monetisation and distribution,Huawei HMS / IAP named in C-0479 and C-0513
+ADM-0543,MATCH,C-0430,"C7 Statistics, logs and diagnostics",Sentry crash reporting named in C-0430
+ADM-0544,MATCH,C-0479,C9 Monetisation and distribution,IAB Open Measurement SDK named in C-0479
+ADM-0545,MATCH,C-0513,C9 Monetisation and distribution,Google Play Billing client
+ADM-0546,MATCH,C-0479,C9 Monetisation and distribution,"Further mediated ad networks (A4G, Notsy, GAM); not named individually in C-0479, add there"
+ADM-0547,MATCH,C-0231;C-0237,C3 Appearance and personalisation,29 resource locales incl. Arabic
+ADM-0548,MATCH,B-0257,B2 Built-in browser,Search engine URL templates (B-0257 upgraded)
+ADM-0549,MATCH,B-0223;B-0224,B2 Built-in browser,"Hosts-file ad blocker with remote update (B-0223, B-0224 upgraded)"
+ADM-0550,MATCH,C-0166;C-0198,"C2 Notifications, widgets, tiles, overlays and dialogs",Four bundled default sounds
+ADM-0551,NEW,,C4 File management and storage,Built-in extension-to-MIME table used to name files when the server sends only a content type; B-0540 / C-0285 (T1) describe a different fix-up
+ADM-0552,NEW,,B1 Link capture and adding downloads,CP1251 fallback encoding when reading link lists / names; no baseline row on import text encoding
+ADM-0553,MATCH,A-0268;A-0271;B-0207,A3 Network,Default User-Agent string (Android 14 SM-S911B WebView Chrome 121)

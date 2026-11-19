@@ -1,0 +1,20 @@
+| Product | Records | CONFIRMED | LIKELY | PARTIAL | NOT FOUND | CONTRADICTED | NOT CHECKED | INADMISSIBLE (D-082) |
+|---|---|---|---|---|---|---|---|---|
+| ADM (AND-001) | 479 | 451 | 9 | 8 | 9 | 0 | 2 | 0 |
+| 1DM / 1DM+ (AND-002) | 1,242 | 98 | 0 | 0 | 6 | 2 | 3 | 1,133 |
+| IDM (DSK-001) | 258 | 228 | 0 | 0 | 23 | 0 | 7 | 0 |
+| JDownloader 2 (DSK-002) | 175 | 144 | 0 | 1 | 23 | 0 | 7 | 0 |
+| FDM desktop (DSK-003) | 49 | 37 | 0 | 0 | 11 | 0 | 1 | 0 |
+| FDM Android (AND-006) | 337 | 259 | 28 | 25 | 23 | 2 | 0 | 0 |
+| **Total** | **2,540** | **1,217** | **37** | **34** | **95** | **4** | **20** | **1,133** |
+
+| Basis | Records | CONFIRMED | LIKELY | PARTIAL | NOT FOUND | CONTRADICTED | NOT CHECKED | INADMISSIBLE (D-082) |
+|---|---|---|---|---|---|---|---|---|
+| DIRECT | 614 | 540 | 2 | 1 | 69 | 2 | 0 | 0 |
+| CROSS-REFERENCE: merge map | 985 | 548 | 31 | 33 | 25 | 2 | 0 | 346 |
+| CROSS-REFERENCE: APK delta | 921 | 129 | 4 | 0 | 1 | 0 | 0 | 787 |
+| NONE | 20 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+Counter({'D (static APK reading; repackaged source)': 1133, 'D (static APK reading)': 774, 'A': 378, 'C': 120, 'E': 63, 'D': 52, 'F': 20})
+Counter({'Low': 1267, 'Medium': 872, 'High': 401})
+admissible 1407 Counter({'CONFIRMED': 1217, 'NOT FOUND': 95, 'LIKELY': 37, 'PARTIAL': 34, 'NOT CHECKED': 20, 'CONTRADICTED': 4})
+distinct rows 1921

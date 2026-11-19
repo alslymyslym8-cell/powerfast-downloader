@@ -1,0 +1,242 @@
+tdm_id,decision,baseline_ids,target_category,reason
+TDM-0001,MATCH,A-0002,A1 Download engine,"Same global maximum threads/connections setting; TDM range 1-9, default 3"
+TDM-0002,MATCH,A-0509,A6 Queues and concurrency,Same maximum simultaneous downloads setting; TDM range 1-4
+TDM-0003,MATCH,A-0114,A1 Download engine,Per-download speed cap with MAX position
+TDM-0004,MATCH,A-0234,A3 Network,The multi-network selector itself
+TDM-0005,MATCH,A-0222,A3 Network,Wi-Fi-only downloading as a selector value
+TDM-0006,MATCH,A-0234,A3 Network,Default single-network value of the same selector; no separate behaviour to add
+TDM-0007,MATCH,A-0234,A3 Network,The multi-network value of the selector (Wi-Fi + cellular together)
+TDM-0008,NEW,,A3 Network,"User-defined subset of networks is not in the master list (A-0225 is per-link allowed type, A-0236 is desktop interface splitting)"
+TDM-0009,NEW,,A3 Network,Picker dialog listing detected adapters; UI companion of the user-defined mode
+TDM-0010,NEW,,A3 Network,Guided shortcut to system mobile-data settings for dual-network use
+TDM-0011,MATCH,A-0017,A1 Download engine,"Turbo mode toggle; APK wording is ""Maximize All Open Connections"""
+TDM-0012,MATCH,A-0080,A1 Download engine,Read/write buffer size list
+TDM-0013,MATCH,A-0233,A3 Network,Wi-Fi lock while downloading
+TDM-0014,MATCH,A-0077,A1 Download engine,Read (socket I/O) timeout setting
+TDM-0015,MATCH,A-0150,A2 Protocols and sources,HTTP keep-alive toggle
+TDM-0016,NEW,,A1 Download engine,"Named ""defensive"" mode against servers that reject multiple connections; closest row A-0031 is automatic fallback, not a toggle"
+TDM-0017,MATCH,A-0047,A1 Download engine,Auto-reconnect after a dropped connection
+TDM-0018,MATCH,A-0047,A1 Download engine,Auto-retry when connectivity returns | Review 2 (2026-11-18): C-0024 WRONG: C-0024 is the waiting-for-network status display; TDM item is the auto-retry-on-reconnect switch (A-0047)
+TDM-0019,MATCH,A-0525,A6 Queues and concurrency,Periodic re-run of the queue at an interval
+TDM-0020,MATCH,A-0525,A6 Queues and concurrency,Interval value for the periodic queue re-run
+TDM-0021,NEW,,A3 Network,Wi-Fi-only rule scoped to automatic retries only
+TDM-0022,MATCH,A-0065,A1 Download engine,"Maximum retries setting (1-20, default 5)"
+TDM-0023,MATCH,C-0367,C5 Settings and profiles,In-settings warning text about background limits
+TDM-0024,NEW,,A3 Network,Shortcut to system Wi-Fi sleep policy; little value on current Android
+TDM-0025,NEW,,C8 Platform integration and accessibility,review WRONG: C-0470 is about battery saver / optimisation; Background Mobile Data is the Data Saver restriction status (getRestrictBackgroundStatus) with a shortcut; no master row
+TDM-0026,MATCH,C-0470,C8 Platform integration and accessibility,Battery-optimisation status and deep link
+TDM-0027,MATCH,C-0470,C8 Platform integration and accessibility,Battery-saver status and deep link
+TDM-0028,MATCH,C-0470,C8 Platform integration and accessibility,"Battery-optimisation warning dialog | Review 2 (2026-11-18): C-0471 WRONG: C-0471 is FAQ-style survival guidance (dontkillmyapp, Recents lock); TDM dialog only warns about battery optimisation (C-0470)"
+TDM-0029,MATCH,C-0247;C-0248,C4 File management and storage,review WRONG: The setting is the default download directory (C-0247); C-0248 is only the picker used to choose it
+TDM-0030,MATCH,A-0085,A1 Download engine,Pre-allocation toggle
+TDM-0031,MATCH,B-0292,B3 Media and stream download,Title used in file names of captured links
+TDM-0032,MATCH,B-0292,B3 Media and stream download,Page title as video file name when the server gives none
+TDM-0033,MATCH,R-0109,C8 Platform integration and accessibility,Publish finished media to the device media library
+TDM-0034,MATCH,C-0269;C-0271,C4 File management and storage,SD-card saving through the system folder picker
+TDM-0035,MATCH,C-0274,C4 File management and storage,App-private storage mode
+TDM-0036,MATCH,A-0092,A1 Download engine,Missing or unwritable folder safety messages
+TDM-0037,MATCH,C-0012,C1 Main interface and download list,Media thumbnails in lists
+TDM-0038,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Thumbnail inside the download notification
+TDM-0039,NEW,,C3 Appearance and personalisation,Thumbnail/icon size setting
+TDM-0040,NEW,,C3 Appearance and personalisation,Thumbnail quality setting
+TDM-0041,NEW,,B4 Site and content capture,review WRONG: B-0457 is IDM thumbnail view of grabbed pictures; Turbo shows an image preview of a URL link in the add flow; no master row for link image preview
+TDM-0042,NEW,,B1 Link capture and adding downloads,Toggle for probing image sizes in the grabbed list
+TDM-0043,MATCH,B-0570,B5 Post-download processing,Video preview before download
+TDM-0044,NEW,,B1 Link capture and adding downloads,Restrict video previews to large files
+TDM-0045,NEW,,B1 Link capture and adding downloads,Toggle for probing video sizes in the grabbed list (data-use warning)
+TDM-0046,NEW,,B5 Post-download processing,Photo strip in the image viewer
+TDM-0047,MATCH,C-0148,"C2 Notifications, widgets, tiles, overlays and dialogs",Master notification toggle
+TDM-0048,MATCH,C-0139;C-0141,"C2 Notifications, widgets, tiles, overlays and dialogs",Per-download versus combined notifications
+TDM-0049,MATCH,C-0152,"C2 Notifications, widgets, tiles, overlays and dialogs","review DUPLICATE: Notify on download start is covered by selectable notification event types (start, pause, stop, complete, error) C-0152"
+TDM-0050,MATCH,C-0149,"C2 Notifications, widgets, tiles, overlays and dialogs",Completion notification toggle
+TDM-0051,MATCH,C-0151,"C2 Notifications, widgets, tiles, overlays and dialogs",Failure notification
+TDM-0052,MATCH,C-0161,"C2 Notifications, widgets, tiles, overlays and dialogs",Notification sound toggle | Review 2 (2026-11-18): C-0168 WRONG: C-0168 chooses between visual and sound notification type; TDM item is a plain sound on/off switch (C-0161)
+TDM-0053,MATCH,C-0164,"C2 Notifications, widgets, tiles, overlays and dialogs",Notification vibration toggle
+TDM-0054,MATCH,C-0169,"C2 Notifications, widgets, tiles, overlays and dialogs",review DUPLICATE: Same as LED indicator notification setting C-0169
+TDM-0055,MATCH,C-0146,C6 Security and privacy,review DUPLICATE: Same as notification lock-screen visibility C-0146
+TDM-0056,MATCH,C-0142,"C2 Notifications, widgets, tiles, overlays and dialogs",Notification channels (APK evidence is code-level or unreferenced strings only)
+TDM-0057,MATCH,C-0136,"C2 Notifications, widgets, tiles, overlays and dialogs","Progress notification content: name, speed, progress, size, time"
+TDM-0058,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Configurable tap action for the notification (open list or open finished file); dormant in 8.05
+TDM-0059,MATCH,C-0112;C-0014,C1 Main interface and download list,Per-connection (segmented) progress display toggle
+TDM-0060,MATCH,C-0021,C1 Main interface and download list,Speed unit bytes or bits
+TDM-0061,MATCH,C-0363;A-0511,C5 Settings and profiles,Start immediately or queue on add; dormant in 8.05
+TDM-0062,MATCH,B-0644,B6 Scheduling and automation,Remove finished entries automatically; dormant in 8.05
+TDM-0063,MATCH,A-0547,A6 Queues and concurrency,Per-download priority; dormant in 8.05
+TDM-0064,NEW,,C5 Settings and profiles,review PARTIAL: C-0327 covers exit from menu/notification with confirmations; a Back-press policy (always prompt / pause and exit / keep working in background) has no master row
+TDM-0065,MATCH,A-0148,A1 Download engine,File-exists conflict policy; dormant strings in 8.05
+TDM-0066,MATCH,C-0187,"C2 Notifications, widgets, tiles, overlays and dialogs","Download confirmation dialog on/off with ""don't show again"""
+TDM-0067,MATCH,C-0333,C5 Settings and profiles,Keep screen on (APK evidence is code-level or unreferenced strings only)
+TDM-0068,MATCH,C-0232,C3 Appearance and personalisation,In-app language picker
+TDM-0069,MATCH,ADM-0377,B2 Built-in browser,Browser home page setting | Review 2 (2026-11-18): B-0258 WRONG: B-0258 is start-page shortcuts and voice search; TDM item is a single home-page URL setting (ADM-0377)
+TDM-0070,MATCH,B-0257,B2 Built-in browser,Search engine choice
+TDM-0071,MATCH,B-0261,B2 Built-in browser,Address bar position incl. bottom and auto-hide
+TDM-0072,MATCH,B-0255,B2 Built-in browser,JavaScript toggle
+TDM-0073,MATCH,B-0213,B2 Built-in browser,Cookies toggle
+TDM-0074,NEW,,C6 Security and privacy,Third-party cookies toggle
+TDM-0075,MATCH,B-0220;B-0223,B2 Built-in browser,Domain-based content blocker toggle
+TDM-0076,MATCH,B-0221,B2 Built-in browser,Stricter pop-up blocking mode
+TDM-0077,MATCH,B-0221,B2 Built-in browser,Pop-up blocker toggle
+TDM-0078,MATCH,B-0255,B2 Built-in browser,Block images
+TDM-0079,MATCH,B-0211,B2 Built-in browser,Clear browsing history
+TDM-0080,MATCH,B-0211,B2 Built-in browser,Clear cookies
+TDM-0081,MATCH,B-0211,B2 Built-in browser,Clear cache
+TDM-0082,MATCH,B-0208,A3 Network,Mobile / desktop User-Agent choice; hidden in 8.05 | Review 2 (2026-11-18): A-0269 WRONG: A-0269 is a downloader UA setting (1DM Advanced); TDM item is the browser UA / desktop-site switch (B-0208)
+TDM-0083,NEW,,C6 Security and privacy,Three-level cookie/tracking protection policy; hidden in 8.05
+TDM-0084,MATCH,B-0197,B2 Built-in browser,Download/media detection in the browser; dormant setting text
+TDM-0085,NOISE,,B2 Built-in browser,"Flash-era plugin toggle; unreferenced legacy string, not buildable on current WebView (APK evidence is code-level or unreferenced strings only)"
+TDM-0086,NEW,,B2 Built-in browser,Fullscreen-video toggle for the browser; dormant setting text
+TDM-0087,MATCH,C-0316,C5 Settings and profiles,Settings section map
+TDM-0088,NEW,,"C7 Statistics, logs and diagnostics",review WRONG: C-0431 is CLI --debug/--dry-run start flags; Turbo has a debug settings category and hidden per-row debug text and memory panel (current/max/total)
+TDM-0089,NOISE,,B1 Link capture and adding downloads,Empty settings category with no controls in this build
+TDM-0090,MATCH,C-0365,C5 Settings and profiles,Auto-stop service when idle; dormant text in an empty category
+TDM-0091,NOISE,,C5 Settings and profiles,ABSENCE: no backup/export in Turbo DM; do not add it to found_in of C-0345 / C-0357
+TDM-0092,NEW,,A1 Download engine,Selectable HTTP client implementation (native / OkHttp / custom sockets) (APK evidence is code-level or unreferenced strings only)
+TDM-0093,MATCH,A-0004,A1 Download engine,Dynamic re-splitting of chunks; hidden flag
+TDM-0094,NEW,,A1 Download engine,Connection balancer flag; behaviour unverified (APK evidence is code-level or unreferenced strings only)
+TDM-0095,MATCH,C-0344,C5 Settings and profiles,Limiter on/off switch; hidden flag
+TDM-0096,MATCH,C-0391,C6 Security and privacy,Ignore SSL certificate errors; hidden flag
+TDM-0097,NOISE,,A1 Download engine,Internal I/O implementation flag with no user-facing behaviour (APK evidence is code-level or unreferenced strings only)
+TDM-0098,MATCH,A-0049;A-0061,A1 Download engine,Frequent state save for crash-safe resume (APK evidence is code-level or unreferenced strings only)
+TDM-0099,MATCH,A-0078,A1 Download engine,Stop stalled/idle transfers (APK evidence is code-level or unreferenced strings only)
+TDM-0100,MATCH,A-0235,A3 Network,Force binding to chosen adapters (APK evidence is code-level or unreferenced strings only)
+TDM-0101,MATCH,A-0066,A1 Download engine,Delay between automatic retries of one download (APK evidence is code-level or unreferenced strings only)
+TDM-0102,MATCH,C-0334,C5 Settings and profiles,Wake/Wi-Fi lock during scheduled work (APK evidence is code-level or unreferenced strings only)
+TDM-0103,MATCH,A-0290,A3 Network,401 prompt gated by a switch (APK evidence is code-level or unreferenced strings only)
+TDM-0104,MATCH,A-0001,A1 Download engine,Segmented download with per-part state (APK evidence is code-level or unreferenced strings only) | Review 2 (2026-11-18): C-0025 WRONG: C-0025 is a UI parts view with per-part connection state; TDM item is engine chunk tracking in the database (A-0001)
+TDM-0105,MATCH,A-0046,A1 Download engine,Pause/resume with ranges (APK evidence is code-level or unreferenced strings only)
+TDM-0106,MATCH,A-0031;B-0088,A1 Download engine,Single-connection restart when the server lacks range support (APK evidence is code-level or unreferenced strings only)
+TDM-0107,MATCH,A-0149;A-0206,A2 Protocols and sources,HTTP/HTTPS plus data: URLs (APK evidence is code-level or unreferenced strings only)
+TDM-0108,NOISE,,A1 Download engine,ABSENCE: FTP/FTPS are rejected; do not add Turbo DM to found_in of A-0159 / A-0164
+TDM-0109,MATCH,A-0206;B-0196,A2 Protocols and sources,data: URI saving (APK evidence is code-level or unreferenced strings only)
+TDM-0110,MATCH,A-0138,A1 Download engine,Content-Disposition file name parsing (APK evidence is code-level or unreferenced strings only)
+TDM-0111,MATCH,C-0287,C4 File management and storage,Automatic renaming on collision
+TDM-0112,MATCH,A-0148;C-0288,A1 Download engine,Overwrite prompt
+TDM-0113,MATCH,C-0105;A-0273,C1 Main interface and download list,"Cookie, Referer and User-Agent sent with the request (APK evidence is code-level or unreferenced strings only)"
+TDM-0114,MATCH,B-0056,B1 Link capture and adding downloads,Browser cookies passed to the downloader (APK evidence is code-level or unreferenced strings only)
+TDM-0115,MATCH,A-0134,A1 Download engine,Redirect handling (APK evidence is code-level or unreferenced strings only)
+TDM-0116,MATCH,A-0035,A1 Download engine,Fetch size and name before start
+TDM-0117,MATCH,A-0031,A1 Download engine,Unknown-size handling (APK evidence is code-level or unreferenced strings only)
+TDM-0118,MATCH,C-0023,C1 Main interface and download list,Download status set
+TDM-0119,MATCH,A-0141,A1 Download engine,Distinct error codes (APK evidence is code-level or unreferenced strings only)
+TDM-0120,MATCH,A-0077,A1 Download engine,Timeout error text for the same read timeout
+TDM-0121,MATCH,C-0424,"C7 Statistics, logs and diagnostics",Troubleshooting tips
+TDM-0122,MATCH,C-0433,"C7 Statistics, logs and diagnostics",Show last error text for an item
+TDM-0123,MATCH,A-0290,A3 Network,401 login prompt
+TDM-0124,MATCH,A-0094;B-0496;B-0497;B-0498;B-0502,A1 Download engine,On-demand MD5/SHA-1/SHA-256 of a finished file
+TDM-0125,MATCH,A-0061;C-0411,A1 Download engine,Database-backed download list (APK evidence is code-level or unreferenced strings only)
+TDM-0126,MATCH,A-0040;X-0009,A1 Download engine,Foreground dataSync service
+TDM-0127,NEW,,C8 Platform integration and accessibility,"Service control actions (internal only in TDM) | Review 2 (2026-11-18): C-0459 WRONG: C-0459 is an exported Intent API for other apps; TDM service is not exported, so these actions are internal only"
+TDM-0128,MATCH,C-0334;A-0233,C5 Settings and profiles,Wake lock and Wi-Fi lock
+TDM-0129,MATCH,B-0277;C-0511,B3 Media and stream download,YouTube explicitly blocked
+TDM-0130,MATCH,A-0143,A1 Download engine,Manual URL replacement
+TDM-0131,MATCH,C-0099,C1 Main interface and download list,Per-download threads and speed
+TDM-0132,MATCH,C-0367,C5 Settings and profiles,Warning tip about too many connections
+TDM-0133,MATCH,B-0384;B-0197,B3 Media and stream download,Stream-segment / blob detection only; no HLS downloader (APK evidence is code-level or unreferenced strings only)
+TDM-0134,NOISE,,A1 Download engine,Unreferenced legacy upload strings from the developer's shared code (APK evidence is code-level or unreferenced strings only)
+TDM-0135,MATCH,A-0234,A3 Network,Mechanism of the multi-network feature (APK evidence is code-level or unreferenced strings only)
+TDM-0136,MATCH,A-0234;A-0235,A3 Network,Per-network socket binding (APK evidence is code-level or unreferenced strings only)
+TDM-0137,MATCH,A-0235,A3 Network,Bind to interface source address (APK evidence is code-level or unreferenced strings only)
+TDM-0138,MATCH,A-0234,A3 Network,Adapter types covered by multi-network (APK evidence is code-level or unreferenced strings only)
+TDM-0139,NEW,,C1 Main interface and download list,Per-row icons showing which networks carry the download
+TDM-0140,MATCH,A-0234,A3 Network,Rule text of the multi-network feature
+TDM-0141,NEW,,A3 Network,One-time prompt offering multi-network boost
+TDM-0142,MATCH,A-0225,A3 Network,Per-download network choice in the add dialog
+TDM-0143,NEW,,C5 Settings and profiles,Warning texts about mobile-data use and background disconnects | Review 2 (2026-11-18): C-0367 WRONG: C-0367 is static tip text inside settings; TDM item is runtime notices about missing networks and mobile-data use
+TDM-0144,NEW,,A3 Network,Block cellular use while in background; dormant text
+TDM-0145,MATCH,A-0232,A3 Network,"Switch Wi-Fi on from the app; dormant, blocked for apps since Android 10"
+TDM-0146,MATCH,A-0047,A1 Download engine,"Triggers behind auto-resume (APK evidence is code-level or unreferenced strings only) | Review 2 (2026-11-18): C-0024 WRONG: C-0024 is a waiting-state display; TDM item is the set of system triggers (connectivity, screen, power) that fire auto-retry (A-0047)"
+TDM-0147,MATCH,A-0525,A6 Queues and concurrency,Alarm behind the periodic queue re-run
+TDM-0148,MATCH,C-0001,C1 Main interface and download list,Active list separate from finished History (drawer destinations instead of tabs)
+TDM-0149,MATCH,C-0013;C-0112,C1 Main interface and download list,Row info and segmented progress
+TDM-0150,NEW,,C1 Main interface and download list,"Total speed text in the drawer header (master has a speed graph, C-0068)"
+TDM-0151,NEW,,C1 Main interface and download list,Main navigation drawer with five destinations
+TDM-0152,MATCH,C-0097;C-0106,C1 Main interface and download list,Add-download dialog fields
+TDM-0153,MATCH,C-0099,C1 Main interface and download list,"Quick sliders for threads, simultaneous downloads and speed | Review 2 (2026-11-18): C-0067 WRONG: C-0067 is ADM's left options drawer; TDM item is a three-slider dialog for connections, downloads and speed (C-0099)"
+TDM-0154,NEW,,A1 Download engine,review PARTIAL: A-0132 blocks HTML pages and B-0008 is sharing a page into the browser; the three-way prompt (save page as HTML / open in browser / get files from page) has no master row
+TDM-0155,NEW,,B1 Link capture and adding downloads,URL validation feedback in the add dialog
+TDM-0156,MATCH,A-0540,A6 Queues and concurrency,Start / start queue
+TDM-0157,MATCH,A-0512,A6 Queues and concurrency,Pause all / selected
+TDM-0158,MATCH,A-0046,A1 Download engine,Resume
+TDM-0159,MATCH,A-0512,A6 Queues and concurrency,Cancel all / selected
+TDM-0160,MATCH,C-0060;C-0054,C1 Main interface and download list,Clear finished / remove all
+TDM-0161,MATCH,C-0086,C1 Main interface and download list,Delete with file
+TDM-0162,MATCH,C-0085,C1 Main interface and download list,Restart
+TDM-0163,NEW,,A6 Queues and concurrency,Reset an item back to queued state (bulk)
+TDM-0164,MATCH,C-0049;C-0050,C1 Main interface and download list,Multi-select and select all
+TDM-0165,MATCH,C-0026,C1 Main interface and download list,Sort keys with order
+TDM-0166,MATCH,C-0091,C1 Main interface and download list,Details / properties
+TDM-0167,MATCH,C-0297,C4 File management and storage,Rename
+TDM-0168,MATCH,C-0298,C4 File management and storage,Move finished files
+TDM-0169,MATCH,C-0082,C1 Main interface and download list,Open / Open with / Open folder
+TDM-0170,MATCH,C-0083,C1 Main interface and download list,Share file and link
+TDM-0171,MATCH,C-0084,C1 Main interface and download list,Copy link
+TDM-0172,MATCH,A-0510,A6 Queues and concurrency,Implicit waiting queue (APK evidence is code-level or unreferenced strings only)
+TDM-0173,MATCH,C-0327,C5 Settings and profiles,Exit with confirmation
+TDM-0174,MATCH,C-0359;C-0360,C5 Settings and profiles,Help and FAQ link
+TDM-0175,MATCH,C-0325,C5 Settings and profiles,First-run hints
+TDM-0176,MATCH,C-0515,C9 Monetisation and distribution,Rate-this-app prompt
+TDM-0177,MATCH,C-0389,C6 Security and privacy,"Privacy policy, EULA and open-source notices | Review 2 (2026-11-18): C-0507 WRONG: C-0507 is the app's own open-source licence (GPL/Apache); TDM shows EULA acceptance and third-party licence credits"
+TDM-0178,MATCH,C-0406;C-0409,"C7 Statistics, logs and diagnostics",History list with search
+TDM-0179,NEW,,B5 Post-download processing,Media library of downloaded files by media type
+TDM-0180,MATCH,C-0011,C1 Main interface and download list,List / grid switch
+TDM-0181,MATCH,R-0109,C8 Platform integration and accessibility,Hand a file to the device music library
+TDM-0182,MATCH,C-0310;C-0248,C4 File management and storage,Built-in file/folder picker with new folder
+TDM-0183,NEW,,C1 Main interface and download list,Bundled per-extension icon set (APK evidence is code-level or unreferenced strings only)
+TDM-0184,MATCH,C-0033;C-0259,C1 Main interface and download list,File-type groups
+TDM-0185,NOISE,,A4 Torrent/P2P,ABSENCE: no torrent engine or handler; only a file-type group label
+TDM-0186,MATCH,C-0258,C4 File management and storage,Folder per file type; dormant layout
+TDM-0187,MATCH,B-0568,B5 Post-download processing,Built-in media player
+TDM-0188,MATCH,B-0569;A-0010,B5 Post-download processing,Play while downloading (APK evidence is code-level or unreferenced strings only)
+TDM-0189,MATCH,B-0572,B5 Post-download processing,Volume/brightness in the player (APK evidence is code-level or unreferenced strings only)
+TDM-0190,MATCH,B-0583,B5 Post-download processing,External player hand-off
+TDM-0191,MATCH,B-0581,B3 Media and stream download,Play http/rtsp streams directly (APK evidence is code-level or unreferenced strings only) | Review 2 (2026-11-18): B-0387 WRONG: B-0387 is downloading RTMP/MMS/RTSP streams; TDM item is the built-in player accepting rtsp/http sources (B-0581)
+TDM-0192,MATCH,B-0580,B5 Post-download processing,Built-in image viewer
+TDM-0193,MATCH,B-0206;B-0580,B2 Built-in browser,Text / page-source viewer; dormant labels
+TDM-0194,MATCH,B-0003;C-0436,B1 Link capture and adding downloads,VIEW handler for http/https
+TDM-0195,MATCH,B-0001;C-0445,B1 Link capture and adding downloads,SEND text/plain target
+TDM-0196,MATCH,B-0008,B1 Link capture and adding downloads,Open shared link in the built-in browser
+TDM-0197,MATCH,B-0159;C-0455,B1 Link capture and adding downloads,Named extras for a download (APK evidence is code-level or unreferenced strings only)
+TDM-0198,MATCH,B-0131;B-0048,B1 Link capture and adding downloads,Page-level link grabber
+TDM-0199,MATCH,B-0133;B-0199,B1 Link capture and adding downloads,Grabber filters incl. regex and type
+TDM-0200,MATCH,B-0131,B1 Link capture and adding downloads,Sources parsed by the grabber (APK evidence is code-level or unreferenced strings only)
+TDM-0201,NEW,,B1 Link capture and adding downloads,Grabber also reads iframe contents through injected script (APK evidence is code-level or unreferenced strings only)
+TDM-0202,MATCH,B-0138,B1 Link capture and adding downloads,Deep analysis of a page; hidden flag
+TDM-0203,MATCH,B-0131,B2 Built-in browser,Captured list row contents | Review 2 (2026-11-18): B-0198 WRONG: B-0198 is the sniffer badge that opens a captured list; TDM row belongs to the 'Get Files from Webpage' grabber list (replace with B-0131)
+TDM-0204,MATCH,B-0048,B1 Link capture and adding downloads,Batch add of ticked links
+TDM-0205,NEW,,B4 Site and content capture,review WRONG: B-0461 is IDM grabber retry attempts per file; Turbo shows capped-display / partial-retrieval / no-files notices in the grabber
+TDM-0206,MATCH,B-0197,B2 Built-in browser,Media sniffer in the browser (APK evidence is code-level or unreferenced strings only)
+TDM-0207,MATCH,B-0169,B2 Built-in browser,Built-in browser; in TDM the browser is the launcher screen | Review 2 (2026-11-18): C-0174 WRONG: C-0174 is a setting that adds a separate browser launcher icon; TDM simply uses the browser as its launcher activity (B-0169)
+TDM-0208,MATCH,B-0170;B-0171,B2 Built-in browser,Tabs and close all tabs
+TDM-0209,NEW,,B2 Built-in browser,review WRONG: B-0262 is assignable address-bar actions; URL autocomplete from bundled regional domain lists and awesome-bar suggestions has no master row (B-0257 only search-provider suggestions)
+TDM-0210,MATCH,B-0253,B2 Built-in browser,Find in page
+TDM-0211,MATCH,B-0182,B2 Built-in browser,Bookmarks
+TDM-0212,MATCH,B-0187,B2 Built-in browser,Browsing history
+TDM-0213,MATCH,B-0208,B2 Built-in browser,Desktop mode
+TDM-0214,MATCH,ADM-0377,B2 Built-in browser,Set current page as home
+TDM-0215,MATCH,B-0266,B2 Built-in browser,Share current page
+TDM-0216,MATCH,ADM-0375;ADM-0376;ADM-0378,B2 Built-in browser,Back / forward / refresh
+TDM-0217,MATCH,B-0272,B2 Built-in browser,Home-screen shortcut for a page (APK evidence is code-level or unreferenced strings only)
+TDM-0218,MATCH,B-0220;B-0223,B2 Built-in browser,Domain block list manager
+TDM-0219,MATCH,B-0223,B2 Built-in browser,Hosts-format list import for the blocker (APK evidence is code-level or unreferenced strings only)
+TDM-0220,NEW,,B2 Built-in browser,review PARTIAL: B-0220 is hosts-based site blocking; blocking a single link or image from the page context menu is not described (Block Domain part covered)
+TDM-0221,MATCH,B-0220,B2 Built-in browser,Blocked-site page (APK evidence is code-level or unreferenced strings only)
+TDM-0222,MATCH,B-0222,B2 Built-in browser,Popup handler with remember choice (APK evidence is code-level or unreferenced strings only)
+TDM-0223,MATCH,B-0178,B2 Built-in browser,Link long-press menu | Review 2 (2026-11-18): B-0192 WRONG: B-0192 is user-configurable long-press actions; TDM has a fixed link menu (B-0178 covers new-window)
+TDM-0224,MATCH,B-0191,B2 Built-in browser,Image long-press menu
+TDM-0225,MATCH,ADM-0399;C-0391,B2 Built-in browser,SSL error dialog with proceed
+TDM-0226,NEW,,B2 Built-in browser,Fullscreen video in the browser (APK evidence is code-level or unreferenced strings only)
+TDM-0227,NEW,,B2 Built-in browser,Prompt to update the system WebView
+TDM-0228,NOISE,,B2 Built-in browser,Library assets only; no evidence the app exposes reader view or the extra search plugins (APK evidence is code-level or unreferenced strings only)
+TDM-0229,MATCH,C-0369,C6 Security and privacy,Requested permission set
+TDM-0230,NEW,,C6 Security and privacy,Permission backing multi-network | Review 2 (2026-11-18): C-0369 TOO BROAD: C-0369 only lists permissions; TDM item is the use of CHANGE_NETWORK_STATE to back multi-network binding
+TDM-0231,MATCH,C-0372;C-0403,C6 Security and privacy,Runtime notification and storage prompts (APK evidence is code-level or unreferenced strings only)
+TDM-0232,MATCH,C-0403,C6 Security and privacy,Legacy storage flags
+TDM-0233,MATCH,C-0083,C1 Main interface and download list,FileProvider behind sharing/opening
+TDM-0234,MATCH,C-0404,C6 Security and privacy,Cleartext HTTP allowed
+TDM-0235,NOISE,,"C2 Notifications, widgets, tiles, overlays and dialogs","ABSENCE: no widget, tile, shortcuts or boot start; do not add Turbo DM to C-0170 / C-0171 / C-0173 / C-0322"
+TDM-0236,NOISE,,C8 Platform integration and accessibility,"Build metadata, not a feature"
+TDM-0237,NOISE,,C3 Appearance and personalisation,ABSENCE: no dark theme or theme setting; do not add Turbo DM to C-0207
+TDM-0238,MATCH,C-0231,C3 Appearance and personalisation,Five app languages; Arabic absent
+TDM-0239,MATCH,C-0477,C9 Monetisation and distribution,Banner ad
+TDM-0240,MATCH,C-0479;C-0405,C9 Monetisation and distribution,AdMob with UMP consent; no Firebase SDK found
+TDM-0241,NOISE,,C9 Monetisation and distribution,ABSENCE: no billing library; do not add Turbo DM to C-0513

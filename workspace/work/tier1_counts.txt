@@ -1,0 +1,13 @@
+5 1DM_mixed_flag
+1214 class_changed
+1804 conf_changed
+42 review2_flag
+1906 total
+1145 ('1DM / 1DM+ (AND-002)', 'class')
+19 ('ADM (AND-001)', 'class')
+433 ('ADM (AND-001)', 'conf-only')
+4 ('FDM Android (AND-006)', 'class')
+259 ('FDM Android (AND-006)', 'conf-only')
+34 ('FDM desktop (DSK-003)', 'class')
+10 ('IDM (DSK-001)', 'class')
+2 ('JDownloader 2 (DSK-002)', 'class')

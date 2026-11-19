@@ -1,0 +1,52 @@
+9.2|multiple queues|queues?\b
+9.3|queue.{0,20}priorit|priorit|move (up|down|to top)|reorder
+9.4|pause
+9.5|start all|stop all|start/stop
+9.6|batch
+9.7|schedul
+9.8|recurring|repeat|periodic|every (day|week|hour)|cron|RSS auto|watch (url|page|folder)|re-?download if
+9.9|auto.?start|queue (auto|starts)|start (queue|automatically)
+9.10|dependen|after (another|download X)|chain(ed)? (download|task)|prerequisite|start after|wait for
+9.11|sequential|one (at a time|by one)|synchronous queue
+9.12|simultaneous|concurrent downloads|parallel downloads
+9.13|group|package
+9.14|categor.{0,15}queue|queues? by categor
+9.15|per.(download|task|item) (setting|option)|properties
+9.16|retry failed|restart failed|redownload|re-download
+9.17|auto.{0,10}(clean|remove|delete)|remove (finished|completed)
+9.18|history
+9.19|statistic
+9.20|export|import
+10.3|renam
+10.4|template|pattern|placeholder|\{.*\}|%\(
+10.6|extension (correct|fix|detect|from)|missing extension|wrong extension|from content-type
+10.7|MIME
+10.8|magic|signature|file header|sniff.{0,10}content|libmagic|content.based
+10.9|destination|save (path|folder) (rule|by)|folder per
+10.10|rule.{0,20}url|url (pattern|regex)
+10.11|rule.{0,25}(type|extension)|by extension
+10.12|per.(site|host|domain)
+10.13|size (filter|rule|limit|threshold)|larger than|file size
+10.14|source (tag|rule|label)|by (source|referrer|origin)|per-source
+10.15|extract|unzip|unpack
+10.16|checksum|hash check|verify
+10.17|post.download|after (download|complet)|on.complete
+10.18|notification
+10.19|retry (polic|rule|count|delay)
+10.20|workflow|automation|tasker|script|if.{0,5}then|trigger
+14.5|schedul
+14.6|per.network|network profile|SSID|network.specific
+14.7|wi-?fi only
+14.8|mobile data|cellular|metered
+14.9|roaming
+14.10|battery
+14.11|charging|plugged
+14.12|free space|storage
+14.13|proxy
+14.14|DNS|DoH
+14.17|connect(ion)? timeout|timeout
+14.18|read timeout|stall|idle timeout
+14.19|max(imum)? (retries|tries)|retry (count|limit)
+14.20|folder|destination|save (to|path)
+14.21|naming|filename (template|pattern)
+14.22|queue.{0,15}(setting|limit|speed|folder|schedule)|per-queue

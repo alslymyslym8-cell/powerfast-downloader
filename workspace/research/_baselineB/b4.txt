@@ -1,0 +1,64 @@
+Site grabber|Site grabber / spider|زاحف يتتبع روابط الموقع وينزّل الملفات المطابقة للفلاتر أو ينسخ الموقع كاملاً للتصفح دون اتصال.|IDM Site Grabber (since 5.0); FDM 3.9 HTML Spider with extension filter; HTTrack; wget recursive.|IDM; FDM; HTTrack; wget|2|m|c|Own crawler needed (HTTrack is GPL-3.0); JS-heavy sites need WebView rendering
+Site grabber|Four-step grabber wizard|معالج من أربع خطوات: صفحة البداية ثم موقع الحفظ ثم فلاتر الصفحات ثم فلاتر الملفات.|Step 1 start page, 2 save location, 3 page filters, 4 file filters.|IDM|2|h|c|
+Site grabber|Project templates|قوالب مشاريع جاهزة: كل الصور، كل الفيديو، كل الصوت، موقع كامل مع حفظ الإعدادات كقالب جديد.|Four built-in templates plus user templates.|IDM|2|h|c|
+Site grabber|Start page and protocol|إدخال صفحة البداية مع افتراض HTTP ما لم يُكتب بروتوكول آخر.|HTTP assumed unless typed otherwise.|IDM|2|h|c|
+Site grabber|Site login for crawling|حقول اسم مستخدم وكلمة مرور للموقع أو تسجيل دخول يدوي في نافذة متصفح تفتح بعد الخطوة الرابعة.|Login/password fields; "enter login and password manually" with a login-page URL.|IDM|2|h|c|In-app browser session can be reused on Android
+Site grabber|Logout page exclusion|قائمة روابط تسجيل الخروج التي يجب ألا يفتحها الزاحف.|List of logout URLs.|IDM|2|h|c|
+Site grabber|Named saved projects|مشاريع محفوظة بأسماء تظهر في شجرة الفئات مع قائمة Open و Schedule و Delete.|"Grabber projects" node.|IDM|2|h|c|
+Site grabber|Save by category or to a single folder|حفظ كل ملف في مجلد فئته أو كل شيء في مجلد فئة واحدة.|Two save modes.|IDM|2|h|c|
+Site grabber|Keep relative sub-folders|إعادة إنشاء بنية مجلدات الموقع محلياً.|Recreates the site's directory structure.|IDM; HTTrack; wget|2|h|c|
+Site grabber|Convert links for offline browsing|إعادة كتابة الروابط في الصفحات المحفوظة لتصبح نسبية محلية مع إبقاء الأصل كنسخة احتياطية.|IDM rewrites to relative for downloaded files, absolute for the rest; wget -k -K.|IDM; wget; HTTrack|2|m|c|
+Site grabber|Overwrite existing files|استبدال الملفات الموجودة وإلا تُضاف لاحقة مثل _2.|If off, duplicates get _2 style suffixes.|IDM|2|h|c|
+Site grabber|Add checked files to the main list|إرسال الملفات المؤشَّرة إلى قائمة التنزيل الرئيسية عند الإغلاق أو بزر.|Toolbar button or on close.|IDM|2|h|c|
+Site grabber|Crawl depth levels|عدد مستويات التعمق للموقع الحالي وللمواقع الأخرى كل على حدة.|Separate level counts; wget default depth 5 or infinite.|IDM; wget; HTTrack; 1DM|1|h|c|1DM has a single recursion level
+Site grabber|Ignore popup windows|تجاهل النوافذ المنبثقة أثناء الزحف.|Scope toggle.|IDM|2|h|c|
+Site grabber|Do not explore parent directories|عدم الصعود إلى المجلدات الأب.|Scope toggle; wget --no-parent equivalent.|IDM; wget|2|h|c|
+Site grabber|Explore all sites within the main domain|استكشاف كل النطاقات الفرعية ضمن النطاق الرئيسي.|Scope toggle.|IDM|2|h|c|
+Site grabber|JavaScript processing while crawling|تشغيل scripts الصفحة لاكتشاف روابط إضافية.|Option to run page scripts.|IDM|2|m|c|Hidden WebView rendering
+Site grabber|Page include / exclude filters|فلاتر تضمين واستبعاد للصفحات حسب النطاق والمسار مع wildcard.|Domain and path filters with asterisk.|IDM; HTTrack; wget|2|h|c|
+Site grabber|File-type filters|تضمين أو استبعاد الملفات حسب النوع (قائمة بفواصل، wildcard، رمز <start page>) مع نافذة Edit Filters.|Comma-separated types.|IDM|2|h|c|
+Site grabber|Search files on this site only|حصر البحث عن الملفات في الموقع نفسه.|File-filter toggle.|IDM|2|h|c|
+Site grabber|Hide duplicates found in different locations|إخفاء الملفات المكررة بنفس الاسم والحجم من مواقع مختلفة.|Same name and size.|IDM|2|h|c|
+Site grabber|Size and path filters|فلاتر متقدمة لمسارات ونطاقات التنزيل وللحجم الأدنى والأقصى.|Min and max file size.|IDM|2|h|c|
+Site grabber|Auto-download all matches|بدء تنزيل كل الملفات المطابقة فوراً.|Checkbox.|IDM|2|h|c|
+Site grabber|Grabber main window|نافذة رئيسية بشريط أدوات (بدء/إيقاف الاستكشاف، تأشير الكل، بدء/إيقاف التنزيل، تحديث الكل، جدولة، إحصاءات) وقائمة ملفات وشجرة الموقع.|Toolbar plus file list and site tree.|IDM|2|h|c|
+Site grabber|Grabber item actions|فتح الملف أو المجلد وخصائص (إعادة تسمية، نسخ الرابط أو referrer) وتحديد متعدد.|Shift-click multi-select.|IDM|2|h|c|
+Site grabber|Grabber statistics window|نافذة إحصاءات دائمة الظهور أثناء تشغيل المشروع.|Always-on-top statistics.|IDM|2|m|c|
+Site grabber|Thumbnail view for grabbed pictures|عرض مصغّرات للصور الملتقطة.|Since 5.01.|IDM|2|h|c|
+Site grabber|Grabber concurrency settings|عدد الملفات المستكشَفة في آن واحد وعدد التنزيلات المتزامنة.|Two numeric settings.|IDM|2|h|c|
+Site grabber|Link text used as description|استخدام نص الرابط كوصف للملف.|Grabber setting.|IDM|2|h|c|
+Site grabber|Look up files in browser cache|البحث عن الملفات في cache متصفح IE أولاً (مفعّل افتراضياً).|"Look up files in IE cache".|IDM|2|l|c|Obsolete; desktop only
+Site grabber|Grabber retry limit|محاولتا بدء فقط لكل ملف مع اقتراح نقله إلى الطابور الرئيسي.|Two start attempts per file.|IDM|2|h|c|Listed as a limitation
+Site grabber|Back navigation in the wizard|العودة لأي خطوة وتغيير الفلاتر أو المسارات والمتابعة من آخر مرحلة.|Return to any step.|IDM|2|h|c|
+Site grabber|Scheduled grabber projects|جدولة مشروع: استكشاف فقط أو استكشاف وتنزيل الكل أو تنزيل المؤشَّر، بوقت بدء وإيقاف ومزامنة دورية كل N دقيقة/ساعة.|Periodic synchronisation forces overwrite on.|IDM|2|m|c|Periodic work via WorkManager is quota-bound
+Site grabber|Crawl limits and robots.txt|حدود العمق والحجم والتعامل مع robots.txt.|HTTrack and wget options.|HTTrack; wget|3|h|l|
+Site grabber|Page requisites|جلب الصور و CSS و scripts اللازمة لعرض صفحة واحدة.|wget -p.|wget|3|h|c|
+Site grabber|Mirror update / timestamping|إعادة التشغيل لجلب الملفات المتغيّرة فقط واستئناف النسخ المتقطعة.|wget -m / -N; HTTrack update; IDM periodic sync.|wget; HTTrack; IDM|2|h|c|Conditional GET
+Site grabber|Pre-fetch and delete|تنزيل ثم حذف (تسخين الـ cache).|wget --delete-after.|wget|3|h|c|Niche
+Site grabber|Site Explorer / FTP browser|تصفح بنية مجلدات موقع أو خادم FTP واختيار الملفات.|FDM 3.9 Site Explorer; Internet Download Accelerator FTP browser; DAP FTP browser add-on.|FDM; Internet Download Accelerator; DAP|2|h|c|FlashGet site explorer unverified
+Site grabber|Integrated offline reader|قارئ داخلي للصفحات المحفوظة دون اتصال.|Offline reader.|FlashGet|2|h|c|Wikipedia-level source
+Page saving|Save page offline|حفظ الصفحة للتصفح دون اتصال مع قائمة «الصفحات المحفوظة» وموقع قابل للتحديد.|1DM "Save page"; Opera Mini offline pages.|1DM; Opera Mini|1|h|c|
+Page saving|Single-file HTML page|تضمين كل الموارد داخل ملف HTML واحد.|SingleFile extension + CLI.|SingleFile; ArchiveBox|3|m|c|SingleFile core is AGPL-3.0 (commercial licence sold by author); own implementation otherwise
+Page saving|Auto-save pages|حفظ الصفحات تلقائياً بعد تحميلها للتبويب الحالي أو كل التبويبات.|Auto-save.|SingleFile|3|m|c|
+Page saving|Annotate before saving|تظليل وإضافة ملاحظات وحذف عناصر قبل الحفظ.|Annotation editor.|SingleFile|3|m|c|
+Page saving|Self-extracting ZIP page|صفحة مخزّنة كملف ZIP قابل للعرض كـ HTML أيضاً.|ZIP/HTML hybrid.|SingleFile|3|l|c|Low priority
+Page saving|Proof of existence and cloud upload of saved pages|إثبات وجود بالـ hash ورفع الصفحة إلى Drive أو GitHub.|Blockchain proof; upload.|SingleFile|3|l|c|
+Page saving|MHTML web archive|حفظ الصفحة بصيغة أرشيف الويب MHTML.|WebView saveWebArchive; Chrome.|Chrome; Android WebView|3|h|u|Board B could not confirm the API page
+Page saving|WARC capture|حفظ تبادلات HTTP الخام في حاوية WARC.|wget WARC; ArchiveBox stores a wget WARC.|wget; ArchiveBox|3|m|l|jwarc (Apache-2.0); Android fit unverified
+Page saving|Page to PDF|تحويل الصفحة إلى PDF.|ArchiveBox headless Chrome; 1DM print page.|ArchiveBox; 1DM|1|h|l|PrintManager / print adapter unverified this session
+Page saving|Full-page screenshot|لقطة PNG للصفحة كاملة.|Screenshot output.|ArchiveBox|3|h|l|
+Page saving|Reader-mode text extraction|استخراج نص المقال فقط.|Readability/Mercury; 1DM reader mode can save.|ArchiveBox; 1DM|1|h|l|
+Page saving|Multi-format snapshot bundle|رابط واحد ينتج HTML و PDF ولقطة و WARC ونصاً ووسائط و favicon و headers ورابط archive.org.|Redundant formats per URL.|ArchiveBox|3|m|c|
+Galleries and social|Image gallery download|تنزيل معارض وألبومات وملفات مستخدمين كاملة من نحو 370 موقعاً مع تسمية خاصة بكل موقع.|gallery-dl ~370 sites.|gallery-dl; JDownloader|3|m|c|gallery-dl is GPL-2.0: reference only
+Galleries and social|Gallery filters and ranges|فلاتر بتعبيرات على الملفات والمنشورات ومدى الفهارس والتفرّد وحدود التاريخ.|Python-expression filters.|gallery-dl|3|m|c|
+Galleries and social|Ugoira conversion|تحويل رسوم Pixiv المتحركة من ZIP إلى WebM/MP4.|Via ffmpeg (mkvmerge for exact timing).|gallery-dl|3|m|c|
+Galleries and social|Version compare of saved files|اكتشاف نسخ متغيّرة لملف محفوظ واستبداله أو ترقيمه.|compare post-processor.|gallery-dl|3|h|c|
+Galleries and social|Social-media profile saver|حفظ المنشورات و reels و stories والـ carousels من الملفات العامة أو الخاصة بعد تسجيل الدخول.|XDM saves all videos and images of a profile, merging audio+video and skipping ads; Instaloader adds captions, comments, geotags.|XDM; cobalt; Instaloader; yt-dlp; gallery-dl|2|m|c|Account-ban risk when logged in
+Galleries and social|Incremental profile sync|التوقف عند أول عنصر معروف وجلب الأحدث فقط ومتابعة تغيير اسم الحساب.|--fast-update, --latest-stamps; follows profile renames.|Instaloader|3|m|c|
+Comics and e-books|Manga chapter download|تنزيل فصول المانغا مع فلاتر مدى الفصول.|gallery-dl chapter filter; Tachiyomi/Mihon family on Android.|gallery-dl; Mihon|1|l|c|Legal exposure: Tachiyomi halted Jan 2024 after Kakao threats
+Comics and e-books|Comic archive output (CBZ / ZIP)|حزم الفصل كملف ZIP أو CBZ.|zip post-processor.|gallery-dl|3|h|c|
+Comics and e-books|Web serial to e-book with incremental update|بناء EPUB أو HTML من أكثر من 100 موقع قصص مع جلب الفصول الجديدة فقط عند إعادة التشغيل.|Calibre plugin and pip CLI.|FanFicFare|3|m|c|Added by Board B
+Comics and e-books|News / recipe-based e-book builder|بناء كتب إلكترونية من مصادر أخبار عبر recipes.|Calibre recipes.|Calibre|3|m|u|Named as a research gap; not sourced
+Podcasts|Podcast subscription|الاشتراك في خلاصات RSS/Atom وتنزيل الحلقات تلقائياً مع OPML وطابور وحذف تلقائي.|AntennaPod (GPL-3.0); feature details not read on the fetched page.|AntennaPod|1|h|l|Own RSS parser + WorkManager
+Other capture|Git / code repository capture|استنساخ مستودعات الكود ضمن الأرشفة.|ArchiveBox clones repos.|ArchiveBox|3|l|l|JGit (EDL/BSD-3) needs Java 11
+Other capture|Proxy-based capture of other devices|proxy من نوع MITM يؤرشف كل حركة المرور المارة عبره.|ArchiveBox proxy.|ArchiveBox|3|l|l|Out of scope on a phone

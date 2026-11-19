@@ -1,0 +1,289 @@
+fdm_id,decision,baseline_ids,target_category,reason
+FDM-0001,MATCH,C-0010,C1 Main interface and download list,Same function as baseline: Unified list for HTTP and torrent items
+FDM-0002,MATCH,C-0034,C1 Main interface and download list,Same function as baseline: Filter by status
+FDM-0003,MATCH,C-0034,C1 Main interface and download list,Same function as baseline: Filter by status
+FDM-0004,MATCH,C-0122;C-0034,C1 Main interface and download list,Same function as baseline: Mark finished item whose file is missing; Filter by status
+FDM-0005,MATCH,C-0026;C-0027,C1 Main interface and download list,"Same function as baseline: Sort keys: order, size, name, time, category; Sort by progress, speed, remaining time, status"
+FDM-0006,MATCH,C-0026,C1 Main interface and download list,"Same function as baseline: Sort keys: order, size, name, time, category"
+FDM-0007,MATCH,C-0041,C1 Main interface and download list,Same function as baseline: Search in download list
+FDM-0008,MATCH,C-0120,C1 Main interface and download list,Same function as baseline: Empty-list placeholder
+FDM-0009,MATCH,C-0049,C1 Main interface and download list,Same function as baseline: Multi-select mode
+FDM-0010,NEW,,C1 Main interface and download list,Selection by state (downloads / uploads / completed / stopped) is not described by C-0050 or C-0052
+FDM-0011,MATCH,C-0049;C-0050;C-0055,C1 Main interface and download list,"Same function as baseline: Multi-select mode; Select all; Batch delete with ""delete files"" option"
+FDM-0012,MATCH,C-0062,C1 Main interface and download list,"Same function as baseline: Tap to start/stop, tap finished to open"
+FDM-0013,MATCH,C-0013,C1 Main interface and download list,"Same function as baseline: Row info: speed, size, time"
+FDM-0014,MATCH,C-0012,C1 Main interface and download list,Same function as baseline: Media thumbnails in the list
+FDM-0015,MATCH,A-0046,A1 Download engine,Same function as baseline: Pause / resume / restart
+FDM-0016,MATCH,C-0081,C1 Main interface and download list,Same function as baseline: Item context menu
+FDM-0017,MATCH,C-0023,C1 Main interface and download list,Same function as baseline: Download status set
+FDM-0018,MATCH,C-0023,C1 Main interface and download list,Same function as baseline: Download status set
+FDM-0019,MATCH,C-0122,C1 Main interface and download list,Same function as baseline: Mark finished item whose file is missing
+FDM-0020,MATCH,C-0024,C1 Main interface and download list,Same function as baseline: Waiting-for-network and waiting-for-retry states
+FDM-0021,MATCH,C-0046,C1 Main interface and download list,Same function as baseline: Packages (grouped links)
+FDM-0022,MATCH,C-0070;C-0071,C1 Main interface and download list,Same function as baseline: Bottom toolbar (can be switched off); Floating add button (FAB) with off switch
+FDM-0023,MATCH,C-0067;C-0071,C1 Main interface and download list,Same function as baseline: Left drawer with quick options; Floating add button (FAB) with off switch
+FDM-0024,MATCH,C-0129,C1 Main interface and download list,Same function as baseline: Main menu actions
+FDM-0025,MATCH,B-0032;C-0103,B1 Link capture and adding downloads,Same function as baseline: Multi-link clipboard import; Insert links from clipboard button
+FDM-0026,MATCH,B-0117,B1 Link capture and adding downloads,Same function as baseline: Import links from a text file
+FDM-0027,MATCH,C-0327,C5 Settings and profiles,Same function as baseline: Exit options
+FDM-0028,NEW,,C5 Settings and profiles,Exit warning that enumerates non-resumable running operations with counts
+FDM-0029,NEW,,C1 Main interface and download list,Layered Back-key behaviour is not described in the master list
+FDM-0030,MATCH,A-0113;C-0342,A1 Download engine,Same function as baseline: Speed presets / traffic modes; Speed mode presets
+FDM-0031,MATCH,A-0123,A1 Download engine,"Same function as baseline: One-click temporary throttle (""Snail mode"")"
+FDM-0032,NEW,,A1 Download engine,Finalise-as-is action for a running download; nearest baseline B-0390 is limited to live streams
+FDM-0033,NEW,,C1 Main interface and download list,Abort of a post-download operation from the item menu
+FDM-0034,MATCH,A-0547,A6 Queues and concurrency,Same function as baseline: Per-download priority
+FDM-0035,MATCH,C-0085,C1 Main interface and download list,Same function as baseline: Redownload / restart
+FDM-0036,MATCH,C-0082,C1 Main interface and download list,Same function as baseline: Open / Open with / Open folder
+FDM-0037,MATCH,C-0082,C1 Main interface and download list,Same function as baseline: Open / Open with / Open folder
+FDM-0038,MATCH,C-0083,C1 Main interface and download list,Same function as baseline: Share file and share link
+FDM-0039,MATCH,C-0429,"C7 Statistics, logs and diagnostics",Same function as baseline: Plugin-defect status and error reports
+FDM-0040,MATCH,R-0009;A-0070,A1 Download engine,"Same function as baseline: Retry classification switches (connection refused, chosen HT; Per-error-class retry wait times"
+FDM-0041,MATCH,C-0090;C-0091,C1 Main interface and download list,Same function as baseline: Properties window; Details sheet
+FDM-0042,MATCH,C-0047,C1 Main interface and download list,Same function as baseline: Tree / folder view of multi-file tasks
+FDM-0043,MATCH,C-0297,C4 File management and storage,Same function as baseline: Rename
+FDM-0044,MATCH,C-0299;C-0298,C4 File management and storage,Same function as baseline: Change folder of an existing download; Move after download
+FDM-0045,MATCH,C-0086;C-0087,C1 Main interface and download list,"Same function as baseline: Delete with downloaded file; Delete options: list only, trash, permanent"
+FDM-0046,MATCH,C-0087,C1 Main interface and download list,"Same function as baseline: Delete options: list only, trash, permanent"
+FDM-0047,NEW,,C4 File management and storage,Recovery choices when deleting files fails
+FDM-0048,NEW,,C4 File management and storage,Protects foreign files inside a download folder from deletion
+FDM-0049,MATCH,A-0010;A-0347,A1 Download engine,Same function as baseline: Sequential (in-order) download for preview; Sequential download
+FDM-0050,MATCH,B-0569,B5 Post-download processing,Same function as baseline: Play while downloading
+FDM-0051,MATCH,A-0102;B-0084,A1 Download engine,Same function as baseline: Multi-source (mirror) download; Mirrors field
+FDM-0052,MATCH,C-0095;B-0098,C1 Main interface and download list,Same function as baseline: Source page link; Open page URL from editor
+FDM-0053,MATCH,C-0084,C1 Main interface and download list,Same function as baseline: Copy link
+FDM-0054,MATCH,A-0058,A1 Download engine,"Same function as baseline: Re-download if the file changed (""check for update"")"
+FDM-0055,MATCH,A-0143,A1 Download engine,Same function as baseline: Manual URL replacement on an existing download
+FDM-0056,MATCH,B-0307;B-0527,B3 Media and stream download,Same function as baseline: Audio extraction with format and quality; Transcode / convert format
+FDM-0057,MATCH,B-0527;B-0366,B5 Post-download processing,Same function as baseline: Transcode / convert format; TS to MP4 conversion
+FDM-0058,MATCH,B-0502,B5 Post-download processing,Same function as baseline: On-demand hash calculation in details
+FDM-0059,MATCH,B-0075,B1 Link capture and adding downloads,Same function as baseline: Per-download Scheduler option
+FDM-0060,MATCH,A-0315,A4 Torrent/P2P,Same function as baseline: Edit trackers per torrent
+FDM-0061,MATCH,A-0380,A4 Torrent/P2P,Same function as baseline: Enable / disable seeding and scope
+FDM-0062,MATCH,A-0381,A4 Torrent/P2P,Same function as baseline: Share-ratio limit
+FDM-0063,MATCH,A-0322,A4 Torrent/P2P,Same function as baseline: Manual announce
+FDM-0064,MATCH,A-0380;A-0373,A4 Torrent/P2P,Same function as baseline: Enable / disable seeding and scope; Pause / resume whole session
+FDM-0065,MATCH,C-0092,C1 Main interface and download list,Same function as baseline: Task detail tabs
+FDM-0066,MATCH,ADM-0127;ADM-0133;ADM-0135;ADM-0136;ADM-0132,C1 Main interface and download list,Same function as baseline: Properties window: Status; Properties window: Size; Properties window: Downloaded
+FDM-0067,MATCH,ADM-0152;ADM-0153,C1 Main interface and download list,Same function as baseline: Properties window: Download speed; Properties window: Upload speed
+FDM-0068,MATCH,ADM-0140,A4 Torrent/P2P,Same function as baseline: Properties window: Upload
+FDM-0069,MATCH,ADM-0161;C-0022,C1 Main interface and download list,Same function as baseline: Properties window: Addition time; Relative or absolute dates
+FDM-0070,MATCH,ADM-0130;ADM-0128,C1 Main interface and download list,Same function as baseline: Properties window: Path; Properties window: Name
+FDM-0071,MATCH,C-0095;ADM-0131,C1 Main interface and download list,Same function as baseline: Source page link; Properties window: Link
+FDM-0072,MATCH,A-0547,A6 Queues and concurrency,Same function as baseline: Per-download priority
+FDM-0073,MATCH,C-0112;C-0114,C1 Main interface and download list,Same function as baseline: Segmented progress bar; Piece map
+FDM-0074,MATCH,C-0093;C-0025,C1 Main interface and download list,Same function as baseline: Servers and peers tabs; Per-part connection state
+FDM-0075,MATCH,C-0047;A-0343;A-0344,C1 Main interface and download list,Same function as baseline: Tree / folder view of multi-file tasks; File and folder selection; Search and sort inside the file list
+FDM-0076,MATCH,A-0345;A-0346,A4 Torrent/P2P,Same function as baseline: File and folder priorities; Change selection and priority mid-download
+FDM-0077,MATCH,C-0047;C-0082,C1 Main interface and download list,Same function as baseline: Tree / folder view of multi-file tasks; Open / Open with / Open folder
+FDM-0078,NEW,,B5 Post-download processing,Dedicated list of conversion outputs attached to the source download
+FDM-0079,MATCH,A-0392,A4 Torrent/P2P,Same function as baseline: Torrent statistics and peer views
+FDM-0080,MATCH,ADM-0144;A-0392,A4 Torrent/P2P,Same function as baseline: Properties window: Availability; Torrent statistics and peer views
+FDM-0081,MATCH,ADM-0169;A-0323,A4 Torrent/P2P,Same function as baseline: Properties window: trackers; Tracker status filter
+FDM-0082,MATCH,C-0097,C1 Main interface and download list,Same function as baseline: Editor: link and file name with Start / Add
+FDM-0083,MATCH,B-0037;B-0031,B1 Link capture and adding downloads,Same function as baseline: Add-links dialog pre-filled from clipboard; Clipboard check when app comes to foreground
+FDM-0084,MATCH,A-0293,A4 Torrent/P2P,Same function as baseline: Add .torrent file / URL
+FDM-0085,MATCH,A-0035,A1 Download engine,Same function as baseline: Fetch size and name before start
+FDM-0086,MATCH,B-0089;A-0511,B1 Link capture and adding downloads,Same function as baseline: Download later / add paused; Add to queue vs start now
+FDM-0087,MATCH,A-0132;B-0022,A1 Download engine,Same function as baseline: Block HTML page downloads; Non-direct link opens in built-in browser
+FDM-0088,MATCH,B-0093;C-0250,B1 Link capture and adding downloads,Same function as baseline: Category picker and recent folders; Recent and favourite folders
+FDM-0089,MATCH,B-0069;C-0100,B1 Link capture and adding downloads,Same function as baseline: Per-download destination folder; Per-download folder
+FDM-0090,MATCH,B-0096,B1 Link capture and adding downloads,Same function as baseline: Rename before download / keep original name
+FDM-0091,MATCH,C-0102;C-0278,C1 Main interface and download list,Same function as baseline: Free-space display in editor; Free-space check before start
+FDM-0092,MATCH,B-0569,B5 Post-download processing,Same function as baseline: Play while downloading
+FDM-0093,MATCH,B-0075,B1 Link capture and adding downloads,Same function as baseline: Per-download Scheduler option
+FDM-0094,MATCH,A-0343;A-0364,A4 Torrent/P2P,Same function as baseline: File and folder selection; Add-torrent dialog options
+FDM-0095,MATCH,B-0150,B1 Link capture and adding downloads,Same function as baseline: Sub-folder by package
+FDM-0096,MATCH,B-0100;B-0316,B1 Link capture and adding downloads,Same function as baseline: Resolve step with file list; Per-item playlist editing
+FDM-0097,NEW,,B1 Link capture and adding downloads,Hard cap on links per batch with an explanatory message
+FDM-0098,NEW,,B1 Link capture and adding downloads,Paged retrieval of batch / playlist entries inside the add dialog
+FDM-0099,NEW,,B1 Link capture and adding downloads,Counts of duplicate / invalid / unsupported links dropped from a batch
+FDM-0100,MATCH,B-0087;A-0136,B1 Link capture and adding downloads,Same function as baseline: Duplicate-link dialog on add; Duplicate link policy
+FDM-0101,MATCH,A-0290;B-0082,A3 Network,Same function as baseline: Auth detection and 401/403 prompt; Username / password per download
+FDM-0102,MATCH,A-0237;A-0244,A3 Network,Same function as baseline: HTTP/HTTPS proxy with authentication; Proxy authentication schemes
+FDM-0103,MATCH,A-0283,A3 Network,Same function as baseline: Saved site logins list
+FDM-0104,MATCH,C-0391;C-0392,C6 Security and privacy,Same function as baseline: Ignore SSL certificate errors; Certificate details view
+FDM-0105,MATCH,A-0167,A2 Protocols and sources,Same function as baseline: SSH host-key pinning
+FDM-0106,MATCH,A-0229,A3 Network,Same function as baseline: Cellular prompt (once / always / never)
+FDM-0107,MATCH,A-0148;C-0288,A1 Download engine,Same function as baseline: File-exists conflict policy; Replace-file prompt
+FDM-0108,MATCH,A-0056;A-0058,A1 Download engine,"Same function as baseline: Validator checks on resume (ETag / size change); Re-download if the file changed (""check for update"")"
+FDM-0109,MATCH,A-0142;B-0194,A1 Download engine,Same function as baseline: Refresh download address through the browser; Refresh an expired link from the browser
+FDM-0110,MATCH,B-0088;C-0018,B1 Link capture and adding downloads,Same function as baseline: Resume-unsupported warning; Resume-capability indicator
+FDM-0111,MATCH,B-0003,B1 Link capture and adding downloads,Same function as baseline: Open-with handler for http/https links (ACTION_VIEW)
+FDM-0112,MATCH,B-0003;B-0026,B1 Link capture and adding downloads,Same function as baseline: Open-with handler for http/https links (ACTION_VIEW); File-types list for automatic capture
+FDM-0113,MATCH,B-0006,B1 Link capture and adding downloads,Same function as baseline: magnet: link handler
+FDM-0114,MATCH,B-0007,B1 Link capture and adding downloads,Same function as baseline: .torrent file association
+FDM-0115,MATCH,B-0007;A-0208,B1 Link capture and adding downloads,Same function as baseline: .torrent file association; file: and content: URIs
+FDM-0116,MATCH,C-0443,C8 Platform integration and accessibility,Same function as baseline: Custom deep-link scheme
+FDM-0117,MATCH,B-0001,B1 Link capture and adding downloads,Same function as baseline: Share-sheet target for links (ACTION_SEND)
+FDM-0118,MATCH,B-0001,B1 Link capture and adding downloads,Same function as baseline: Share-sheet target for links (ACTION_SEND)
+FDM-0119,MATCH,B-0008,B1 Link capture and adding downloads,Same function as baseline: Share a web page to the built-in browser
+FDM-0120,MATCH,B-0169,B2 Built-in browser,Same function as baseline: Built-in web browser
+FDM-0121,NEW,,B2 Built-in browser,One-time intro dialog explaining why the built-in browser exists
+FDM-0122,MATCH,B-0170;B-0177,B2 Built-in browser,Same function as baseline: Multiple tabs; Remember tabs on exit
+FDM-0123,MATCH,B-0178,B2 Built-in browser,Same function as baseline: Open link in new or background tab
+FDM-0124,MATCH,ADM-0374,B2 Built-in browser,Same function as baseline: Browser: Url
+FDM-0125,MATCH,ADM-0378,B2 Built-in browser,Same function as baseline: Browser: Refresh
+FDM-0126,MATCH,ADM-0375,B2 Built-in browser,Same function as baseline: Browser: Back
+FDM-0127,MATCH,B-0182,B2 Built-in browser,Same function as baseline: Bookmarks
+FDM-0128,MATCH,B-0197,B2 Built-in browser,Same function as baseline: Media sniffer in the browser
+FDM-0129,MATCH,B-0048;B-0131,B1 Link capture and adding downloads,"Same function as baseline: ""Download all links"" on a page with filter dialog; Page-level link grabber"
+FDM-0130,MATCH,B-0047,B1 Link capture and adding downloads,Same function as baseline: Add all links inside selected text
+FDM-0131,MATCH,B-0208,B2 Built-in browser,Same function as baseline: Desktop mode
+FDM-0132,MATCH,B-0211,B2 Built-in browser,"Same function as baseline: Clear cookies, history and cache"
+FDM-0133,MATCH,B-0211,B2 Built-in browser,"Same function as baseline: Clear cookies, history and cache"
+FDM-0134,MATCH,B-0190;A-0275,B2 Built-in browser,Same function as baseline: Tapped links are passed to the download editor; Browser-session cookies for login-required sites
+FDM-0135,MATCH,R-0013,B1 Link capture and adding downloads,Same function as baseline: Form-based (POST) download with custom method and body
+FDM-0136,MATCH,ADM-0399,B2 Built-in browser,Same function as baseline: Browser: SSL Certificate Error — Date of certificate is inva
+FDM-0137,MATCH,B-0252,B2 Built-in browser,Same function as baseline: Dark mode for web pages
+FDM-0138,MATCH,B-0179,B2 Built-in browser,Same function as baseline: Paste-and-go
+FDM-0139,MATCH,A-0275,A3 Network,Same function as baseline: Browser-session cookies for login-required sites
+FDM-0140,MATCH,A-0156,A2 Protocols and sources,Same function as baseline: HLS (m3u8) as a download protocol
+FDM-0141,MATCH,B-0389,B3 Media and stream download,Same function as baseline: Live stream recording
+FDM-0142,MATCH,B-0377,B3 Media and stream download,Same function as baseline: Concurrent fragment downloads
+FDM-0143,MATCH,B-0364,B3 Media and stream download,Same function as baseline: Merge separate audio and video
+FDM-0144,MATCH,B-0300,B3 Media and stream download,Same function as baseline: Quality / codec / container presets
+FDM-0145,MATCH,B-0350,B3 Media and stream download,Same function as baseline: Subtitle download with language list
+FDM-0146,MATCH,C-0511;B-0277,C9 Monetisation and distribution,Same function as baseline: Store-policy exclusions; YouTube downloading
+FDM-0147,MATCH,B-0569;C-0158,B5 Post-download processing,Same function as baseline: Play while downloading; Open or share from completion notification
+FDM-0148,MATCH,B-0307,B3 Media and stream download,Same function as baseline: Audio extraction with format and quality
+FDM-0149,MATCH,B-0307,B3 Media and stream download,Same function as baseline: Audio extraction with format and quality
+FDM-0150,MATCH,B-0307,B3 Media and stream download,Same function as baseline: Audio extraction with format and quality
+FDM-0151,MATCH,B-0527;B-0366,B5 Post-download processing,Same function as baseline: Transcode / convert format; TS to MP4 conversion
+FDM-0152,NEW,,B5 Post-download processing,Batch conflict policy for conversion outputs
+FDM-0153,NEW,,B5 Post-download processing,Per-file failure report after a conversion batch
+FDM-0154,MATCH,B-0527,B5 Post-download processing,Same function as baseline: Transcode / convert format
+FDM-0155,MATCH,B-0496;B-0497;B-0498;B-0502,B5 Post-download processing,Same function as baseline: MD5; SHA-1; SHA-256
+FDM-0156,MATCH,C-0096;A-0095,C1 Main interface and download list,Same function as baseline: Hashes in properties with clipboard compare; Expected-hash verification per download
+FDM-0157,MATCH,A-0388,A4 Torrent/P2P,Same function as baseline: Settings > Torrent section
+FDM-0158,MATCH,A-0327,A4 Torrent/P2P,Same function as baseline: Protocol encryption (MSE/PE)
+FDM-0159,MATCH,A-0306,A4 Torrent/P2P,Same function as baseline: Mainline DHT (BEP 5)
+FDM-0160,MATCH,A-0309,A4 Torrent/P2P,Same function as baseline: Peer Exchange (PEX) toggle
+FDM-0161,MATCH,A-0310,A4 Torrent/P2P,Same function as baseline: Local Peer Discovery (LSD)
+FDM-0162,MATCH,A-0326,A4 Torrent/P2P,Same function as baseline: uTP and transport preference
+FDM-0163,MATCH,A-0329;ADM-0226,A4 Torrent/P2P,Same function as baseline: Listening port control; Settings > Torrent: Incoming connections
+FDM-0164,MATCH,A-0329,A4 Torrent/P2P,Same function as baseline: Listening port control
+FDM-0165,MATCH,A-0328,A4 Torrent/P2P,Same function as baseline: UPnP / NAT-PMP / PCP port mapping
+FDM-0166,MATCH,A-0316;A-0317,A4 Torrent/P2P,Same function as baseline: Default / auto-added tracker list; Fetch tracker list from URL / subscription
+FDM-0167,MATCH,A-0381,A4 Torrent/P2P,Same function as baseline: Share-ratio limit
+FDM-0168,MATCH,A-0411,A4 Torrent/P2P,Same function as baseline: Wi-Fi-only and network/battery rules for torrents
+FDM-0169,MATCH,A-0294,A4 Torrent/P2P,Same function as baseline: Magnet links with metadata download
+FDM-0170,MATCH,A-0292,A4 Torrent/P2P,Same function as baseline: Built-in torrent client
+FDM-0171,MATCH,A-0354,A4 Torrent/P2P,Same function as baseline: Fast resume data
+FDM-0172,NEW,,A4 Torrent/P2P,Tracker merge offered on duplicate torrent add
+FDM-0173,MATCH,A-0113;C-0342,A1 Download engine,Same function as baseline: Speed presets / traffic modes; Speed mode presets
+FDM-0174,MATCH,A-0123,A1 Download engine,"Same function as baseline: One-click temporary throttle (""Snail mode"")"
+FDM-0175,MATCH,C-0342,C5 Settings and profiles,Same function as baseline: Speed mode presets
+FDM-0176,MATCH,A-0112,A1 Download engine,"Same function as baseline: Global speed limit, changeable live"
+FDM-0177,MATCH,A-0374;A-0375,A4 Torrent/P2P,Same function as baseline: Global upload / download limits; Upload speed for seeding
+FDM-0178,MATCH,A-0515,A6 Queues and concurrency,"Same function as baseline: Independent limits for tasks, stream connections and BT peer"
+FDM-0179,MATCH,A-0025,A1 Download engine,Same function as baseline: Max connections per server
+FDM-0180,MATCH,A-0509,A6 Queues and concurrency,Same function as baseline: Maximum simultaneous downloads
+FDM-0181,MATCH,A-0516,A6 Queues and concurrency,Same function as baseline: Auto-increase parallel downloads on low speed
+FDM-0182,MATCH,A-0521,A6 Queues and concurrency,Same function as baseline: Pause slow downloads so others go first
+FDM-0183,MATCH,C-0367,C5 Settings and profiles,Same function as baseline: In-settings tips and warnings
+FDM-0184,MATCH,A-0510,A6 Queues and concurrency,Same function as baseline: Implicit waiting queue
+FDM-0185,MATCH,A-0118,A1 Download engine,Same function as baseline: Remember limiter state across restarts
+FDM-0186,MATCH,A-0001,A1 Download engine,Same function as baseline: Multi-part segmented download
+FDM-0187,MATCH,A-0046;C-0018,A1 Download engine,Same function as baseline: Pause / resume / restart; Resume-capability indicator
+FDM-0188,MATCH,A-0221,A2 Protocols and sources,Same function as baseline: Embedded libcurl engine
+FDM-0189,MATCH,A-0149,A2 Protocols and sources,Same function as baseline: HTTP / HTTPS
+FDM-0190,MATCH,A-0159;A-0164,A2 Protocols and sources,Same function as baseline: FTP; FTPS (explicit and implicit TLS)
+FDM-0191,MATCH,A-0166,A2 Protocols and sources,Same function as baseline: SFTP
+FDM-0192,MATCH,A-0064,A1 Download engine,Same function as baseline: Automatic retry on failure
+FDM-0193,MATCH,A-0132;B-0024,A1 Download engine,Same function as baseline: Block HTML page downloads; Block page-only downloads
+FDM-0194,MATCH,A-0137;C-0303,A1 Download engine,Same function as baseline: Server file time on local file; Use server time for the file
+FDM-0195,MATCH,A-0056,A1 Download engine,Same function as baseline: Validator checks on resume (ETag / size change)
+FDM-0196,MATCH,A-0138;R-0015,A1 Download engine,Same function as baseline: Server file-name parsing; File naming after redirects and from Content-Disposition as 
+FDM-0197,MATCH,A-0269,A3 Network,Same function as baseline: Mobile / desktop User-Agent choice
+FDM-0198,MATCH,C-0291,C4 File management and storage,Same function as baseline: Incomplete-file suffix
+FDM-0199,MATCH,C-0432;ADM-0426;ADM-0427;ADM-0428;ADM-0429;ADM-0431;ADM-0432;ADM-0433,"C7 Statistics, logs and diagnostics",Same function as baseline: Status and error message catalogue; Status and error messages: bad request; Status and error messages: authentication is required
+FDM-0200,MATCH,C-0432;ADM-0420;ADM-0421;ADM-0436;ADM-0448,"C7 Statistics, logs and diagnostics",Same function as baseline: Status and error message catalogue; Status and error messages: unable to write to file; Status and error messages: unable to connect to server
+FDM-0201,MATCH,C-0432,"C7 Statistics, logs and diagnostics",Same function as baseline: Status and error message catalogue
+FDM-0202,MATCH,A-0062;C-0350,A1 Download engine,Same function as baseline: Session list backups; Scheduled / automatic backups
+FDM-0203,MATCH,C-0427;A-0062,"C7 Statistics, logs and diagnostics",Same function as baseline: Database integrity check; Session list backups
+FDM-0204,MATCH,A-0047,A1 Download engine,Same function as baseline: Auto-resume after errors or connection loss
+FDM-0205,MATCH,A-0222,A3 Network,Same function as baseline: Wi-Fi-only downloading
+FDM-0206,MATCH,A-0230,A3 Network,Same function as baseline: Roaming control
+FDM-0207,MATCH,A-0242;A-0240,A3 Network,Same function as baseline: Use system proxy; Per-protocol proxy and proxy types
+FDM-0208,MATCH,A-0237;A-0240,A3 Network,Same function as baseline: HTTP/HTTPS proxy with authentication; Per-protocol proxy and proxy types
+FDM-0209,MATCH,A-0240,A3 Network,Same function as baseline: Per-protocol proxy and proxy types
+FDM-0210,MATCH,A-0238,A3 Network,Same function as baseline: SOCKS5 proxy
+FDM-0211,MATCH,C-0367,C5 Settings and profiles,Same function as baseline: In-settings tips and warnings
+FDM-0212,MATCH,A-0247,A3 Network,Same function as baseline: Scoped proxy (downloads / updates / trackers)
+FDM-0213,MATCH,C-0404,C6 Security and privacy,Same function as baseline: Cleartext HTTP allowed
+FDM-0214,MATCH,B-0593;B-0075,B6 Scheduling and automation,Same function as baseline: Start and stop times; Per-download Scheduler option
+FDM-0215,MATCH,B-0596;B-0593,B6 Scheduling and automation,Same function as baseline: Daily download window; Start and stop times
+FDM-0216,MATCH,B-0594,B6 Scheduling and automation,Same function as baseline: Weekday selection
+FDM-0217,MATCH,C-0133;B-0075,C1 Main interface and download list,Same function as baseline: Remember these settings / Remember this folder; Per-download Scheduler option
+FDM-0218,MATCH,B-0591;B-0603,B6 Scheduling and automation,Same function as baseline: Use system alarm for exact starts; Wake device for a scheduled queue
+FDM-0219,MATCH,C-0322;B-0599,C5 Settings and profiles,Same function as baseline: Autostart after boot; Scheduler survives reboot
+FDM-0220,NEW,,B6 Scheduling and automation,Charger-connected broadcast used as a wake-up trigger (not a charging-only rule)
+FDM-0221,MATCH,B-0620,B6 Scheduling and automation,Same function as baseline: Battery low auto-stop
+FDM-0222,MATCH,B-0644;C-0307,B6 Scheduling and automation,Same function as baseline: Remove finished entries automatically; Clear old finished downloads automatically
+FDM-0223,MATCH,C-0302;B-0561,C4 File management and storage,Same function as baseline: Track files deleted outside the app; History clean-up: remove duplicates and deleted
+FDM-0224,MATCH,B-0067,B1 Link capture and adding downloads,Same function as baseline: Quick auto-add without editor
+FDM-0225,MATCH,C-0247,C4 File management and storage,Same function as baseline: Default download folder
+FDM-0226,MATCH,C-0258;B-0551,C4 File management and storage,Same function as baseline: Cataloging: folder per file type; Cataloguing by file type
+FDM-0227,MATCH,C-0254;B-0553,C4 File management and storage,"Same function as baseline: Sub-folder per site, playlist or metadata; Category rules by extension, URL pattern and site"
+FDM-0228,MATCH,C-0253,C4 File management and storage,Same function as baseline: Path placeholders
+FDM-0229,MATCH,C-0259,C4 File management and storage,Same function as baseline: Built-in category list
+FDM-0230,MATCH,A-0148;C-0287,A1 Download engine,Same function as baseline: File-exists conflict policy; Automatic renaming on name collision
+FDM-0231,MATCH,C-0248;C-0269;C-0272,C4 File management and storage,Same function as baseline: Folder picker with new-folder; Save to SD card; Storage root selection
+FDM-0232,MATCH,C-0248,C4 File management and storage,Same function as baseline: Folder picker with new-folder
+FDM-0233,NEW,,C4 File management and storage,Sorting inside the folder picker
+FDM-0234,NEW,,C4 File management and storage,Live tracking of storage volumes with a missing-disk state
+FDM-0235,MATCH,C-0403;C-0369,C6 Security and privacy,Same function as baseline: Storage permission prompt; Requested permission set
+FDM-0236,MATCH,C-0136;C-0193,"C2 Notifications, widgets, tiles, overlays and dialogs",Same function as baseline: Persistent service notification; Statistics shown in service notification
+FDM-0237,MATCH,C-0144;A-0512,"C2 Notifications, widgets, tiles, overlays and dialogs",Same function as baseline: Start / stop all from notification; Start all / stop all / pause all
+FDM-0238,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Throttle toggle inside the ongoing notification
+FDM-0239,MATCH,C-0142,"C2 Notifications, widgets, tiles, overlays and dialogs",Same function as baseline: Notification channels
+FDM-0240,MATCH,C-0151,"C2 Notifications, widgets, tiles, overlays and dialogs","Same function as baseline: Notifications for finished, queued and failed"
+FDM-0241,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Notice that a download is blocked waiting for a user decision
+FDM-0242,MATCH,C-0161,"C2 Notifications, widgets, tiles, overlays and dialogs",Same function as baseline: Completion sound
+FDM-0243,MATCH,C-0166;C-0162;C-0167,"C2 Notifications, widgets, tiles, overlays and dialogs","Same function as baseline: Per-event sounds; Custom completion tone; Sound event list: complete, failed, queue started, queue sto"
+FDM-0244,MATCH,C-0370;C-0403;C-0372,C6 Security and privacy,Same function as baseline: Permission wizard with reasons; Storage permission prompt; Notification permission prompt
+FDM-0245,MATCH,C-0334,C5 Settings and profiles,Same function as baseline: Keep device awake (wake lock / Wi-Fi lock)
+FDM-0246,MATCH,C-0207;C-0208,C3 Appearance and personalisation,Same function as baseline: Dark theme; Follow system dark mode
+FDM-0247,NEW,,C3 Appearance and personalisation,User switch between two complete interface generations
+FDM-0248,MATCH,C-0225;C-0468,C3 Appearance and personalisation,Same function as baseline: UI scale; Large text / OS font scale
+FDM-0249,MATCH,C-0231;C-0232,C3 Appearance and personalisation,Same function as baseline: Multi-language interface; In-app language picker
+FDM-0250,MATCH,C-0236;C-0235,C3 Appearance and personalisation,Same function as baseline: Partial translations shipped; Community translation
+FDM-0251,MATCH,C-0237,C3 Appearance and personalisation,Same function as baseline: Right-to-left languages
+FDM-0252,MATCH,C-0206,C3 Appearance and personalisation,Same function as baseline: Material design interface
+FDM-0253,MATCH,C-0241,C3 Appearance and personalisation,Same function as baseline: Responsive adaptive layout
+FDM-0254,MATCH,C-0316,C5 Settings and profiles,Same function as baseline: Settings sections map
+FDM-0255,MATCH,C-0358,C5 Settings and profiles,Same function as baseline: Reset / clear app data
+FDM-0256,MATCH,C-0473;C-0505,C8 Platform integration and accessibility,Same function as baseline: In-app updater; Store distribution channels
+FDM-0257,MATCH,C-0420,"C7 Statistics, logs and diagnostics",Same function as baseline: Logger enabled on demand
+FDM-0258,MATCH,C-0424,"C7 Statistics, logs and diagnostics",Same function as baseline: Troubleshooting page
+FDM-0259,MATCH,C-0426,"C7 Statistics, logs and diagnostics",Same function as baseline: Diagnostic ZIP export
+FDM-0260,MATCH,C-0421,"C7 Statistics, logs and diagnostics",Same function as baseline: Log window and log levels
+FDM-0261,MATCH,C-0422,"C7 Statistics, logs and diagnostics",Same function as baseline: Peer and DHT event logs
+FDM-0262,MATCH,C-0421,"C7 Statistics, logs and diagnostics",Same function as baseline: Log window and log levels
+FDM-0263,NOISE,,"C7 Statistics, logs and diagnostics","Developer test hooks, not a user feature"
+FDM-0264,NOISE,,"C7 Statistics, logs and diagnostics",Internal QA mode
+FDM-0265,MATCH,C-0366,C5 Settings and profiles,Same function as baseline: Android system backup
+FDM-0266,MATCH,C-0428;C-0360,"C7 Statistics, logs and diagnostics","Same function as baseline: Crash-report dialog with comment; In-app changelog, help pages and feedback"
+FDM-0267,MATCH,C-0359,C5 Settings and profiles,Same function as baseline: Help menu
+FDM-0268,MATCH,C-0361,C5 Settings and profiles,Same function as baseline: App info and policy page
+FDM-0269,MATCH,C-0428,"C7 Statistics, logs and diagnostics",Same function as baseline: Crash-report dialog with comment
+FDM-0270,NEW,,C5 Settings and profiles,One-tap in-app restart for settings that need it
+FDM-0271,MATCH,A-0501;A-0475,"A5 Cloud, hosters, debrid, remote control and sync",Same function as baseline: Cloud-relayed remote control without port forwarding; Remote start on PC from Android app
+FDM-0272,NEW,,"A5 Cloud, hosters, debrid, remote control and sync",QR pairing for remote control (B-0153 covers QR only for adding a download)
+FDM-0273,NEW,,"A5 Cloud, hosters, debrid, remote control and sync",Persistent auto-reconnect to the paired desktop instance
+FDM-0274,MATCH,A-0501,"A5 Cloud, hosters, debrid, remote control and sync",Same function as baseline: Cloud-relayed remote control without port forwarding
+FDM-0275,MATCH,A-0501;A-0479,"A5 Cloud, hosters, debrid, remote control and sync",Same function as baseline: Cloud-relayed remote control without port forwarding; RPC authentication and TLS
+FDM-0276,MATCH,A-0501,"A5 Cloud, hosters, debrid, remote control and sync",Same function as baseline: Cloud-relayed remote control without port forwarding
+FDM-0277,MATCH,C-0405;C-0387,C6 Security and privacy,Same function as baseline: Advertising identifiers and ad consent; Usage-analytics toggle
+FDM-0278,MATCH,C-0387,C6 Security and privacy,Same function as baseline: Usage-analytics toggle
+FDM-0279,MATCH,C-0369,C6 Security and privacy,Same function as baseline: Requested permission set
+FDM-0280,MATCH,C-0368,C6 Security and privacy,Same function as baseline: No account required
+FDM-0281,MATCH,X-0009;A-0040,C8 Platform integration and accessibility,Same function as baseline: Foreground-service type declarations (specialUse / dataSync); Background downloading service
+FDM-0282,MATCH,A-0489;A-0040,"A5 Cloud, hosters, debrid, remote control and sync",Same function as baseline: Daemon / thin-client split; Background downloading service
+FDM-0283,MATCH,C-0234,C3 Appearance and personalisation,Same function as baseline: First-launch language detection
+FDM-0284,NEW,,C8 Platform integration and accessibility,Platform support envelope (ABI and minimum OS) is not recorded in the master list
+FDM-0285,MATCH,C-0482,C9 Monetisation and distribution,Same function as baseline: Ad-free free product
+FDM-0286,MATCH,C-0504,C9 Monetisation and distribution,Same function as baseline: Donation / sponsorship option
+FDM-0287,MATCH,C-0515,C9 Monetisation and distribution,Same function as baseline: Rate-this-app link
+FDM-0288,MATCH,C-0505,C9 Monetisation and distribution,Same function as baseline: Store distribution channels

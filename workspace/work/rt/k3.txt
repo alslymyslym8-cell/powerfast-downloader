@@ -1,0 +1,41 @@
+6.4|bearer
+6.6|api.key
+7.2|video download
+7.3|audio (download|extract)|extract audio|mp3
+7.4|image
+7.5|playlist
+7.6|podcast
+7.7|subtitle
+7.8|live ?stream|live (record|from start)|\bVOD\b
+7.9|resolution|1080|quality
+7.10|format (select|pick|list)|container
+7.11|audio.only|extract audio
+7.12|metadata
+7.13|thumbnail
+7.14|batch.{0,20}(media|video)|channel download|whole channel|multiple videos
+7.15|playlist
+7.16|stream (detect|identif|sniff)|sniffer
+7.17|codec|ffprobe|media info
+7.18|quality (select|pick|preset)|preferred quality
+7.19|adaptive|DASH|HLS
+7.20|WebM|opus|AAC|\bSRT\b|VTT|\bASS\b
+7.21|DRM|widevine
+8.2|built-in browser|in-app browser
+8.3|external browser|chrome|firefox
+8.4|intercept
+8.5|auto.{0,15}(detect|catch|capture)
+8.6|link intercept|open.with|ACTION_VIEW|default handler|app link
+8.7|confirm|editor (dialog|before)|ask before
+8.8|context menu
+8.9|long.press
+8.10|share
+8.11|clipboard
+8.12|download button
+8.13|file.type|extension (list|filter)|mime
+8.14|browser (list|choice|package)|multiple browsers|supported browsers|extension for
+8.15|browser.{0,15}(cookie|session)
+8.16|rule
+8.17|categor
+8.18|duplicate
+8.19|rout(e|ing)|which (engine|queue)|hand ?off|per-site (engine|rule)
+8.20|intent|WebView|GeckoView|custom tabs|browser extension|native messaging

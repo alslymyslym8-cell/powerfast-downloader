@@ -1,0 +1,153 @@
+146 Counter({'message': 84, 'sentence string': 39, 'permission/constant': 17, 'component': 6})
+Counter({'ODM': 102, 'ADM': 30, 'C': 8, 'A': 4, 'FDM': 1, 'R': 1})
+Counter({'P1': 105, 'P0': 35, 'P4': 2, 'P2': 2, 'new': 1, 'OUT OF CURRENT SCOPE': 1})
+== message
+  ADM-0236 | Status | Torrent status: checking files | P0 T0
+  ADM-0237 | Status | Torrent status: torrent error | P0 T0
+  ODM-1179 | Options (strings only) | Disable download link extraction from webpage html | P1 T1
+  ODM-1173 | Options (strings only) | Stop video auto play in browser | P1 T1
+  ODM-1174 | Options (strings only) | Close current tab after opening new tab | P1 T1
+  ODM-1175 | Options (strings only) | Capture anchor & image long press event | P1 T1
+  ODM-1176 | Options (strings only) | Try to fix the keyboard fluctuation when browser menu is opened while keyboard i | P1 T1
+  ODM-1177 | Options (strings only) | Show tabs in navigation drawer | P1 T1
+  ODM-1178 | Options (strings only) | Set maximum number of lines for target url shown in the popup/new tab warning di | P1 T1
+  C-0023 | Statuses | Download status set | P0 T0
+  C-0024 | Statuses | Waiting-for-network and waiting-for-retry states | P0 T0
+  C-0025 | Statuses | Per-part connection state | P1 T1
+  FDM-0018 | Statuses | Long-operation states | P1 T1
+  ODM-0027 | Toasts | Disable download added/started/errored toast message | P1 T1
+  ADM-0420 | Status/Error: I/O | Status and error messages: unable to write to file | P0 T0
+  ADM-0421 | Status/Error: Network | Status and error messages: unable to connect to server | P0 T0
+  ADM-0422 | Status/Error: HTTP | Status and error messages: redirect error | P0 T0
+  ADM-0423 | Status/Error: HTTP 4xx | Status and error messages: client error | P0 T0
+  ADM-0424 | Status/Error: HTTP 5xx | Status and error messages: server error | P0 T0
+  ADM-0425 | Status/Error: HTTP 305 | Status and error messages: use proxy | P0 T0
+  ADM-0426 | Status/Error: HTTP 400 | Status and error messages: bad request | P0 T0
+  ADM-0427 | Status/Error: HTTP 401 | Status and error messages: authentication is required | P0 T0
+  ADM-0428 | Status/Error: HTTP 403 | Status and error messages: access is denied | P0 T0
+  ADM-0429 | Status/Error: HTTP 404 | Status and error messages: file not found | P0 T0
+  ADM-0430 | Status/Error: HTTP 410 | Status and error messages: link is deprecated | P0 T0
+  ADM-0431 | Status/Error: HTTP 500 | Status and error messages: internal server error | P0 T0
+  ADM-0432 | Status/Error: HTTP 502 | Status and error messages: bad gateway | P0 T0
+  ADM-0433 | Status/Error: HTTP 503 | Status and error messages: service is unavailable | P0 T0
+  ADM-0434 | Status/Error: HTTP 504 | Status and error messages: gateway does not answer | P0 T0
+  ADM-0435 | Status/Error: Capability | Status and error messages: server does not support resuming and multi-threading | P0 T0
+  ADM-0436 | Status/Error: Protocol | Status and error messages: unsupported protocol | P0 T0
+  ADM-0441 | Status/Error: Link refres | Status and error messages: link has been refreshed | P0 T0
+  ADM-0443 | Status/Error: State | Status and error messages: downloaded | P0 T0
+  ADM-0445 | Status/Error: State | Status and error messages: deleting file | P0 T0
+  ADM-0448 | Status/Error: Unknown | Status and error messages: unknown error | P0 T0
+  ADM-0451 | Status/Error: Open | Status and error messages: system can not open file | P0 T0
+  ADM-0454 | Status/Error: File ops | Status and error messages: deleting old file | P0 T0
+  ADM-0455 | Status/Error: File ops | Status and error messages: deleting new file | P0 T0
+  ADM-0465 | Status/Error: Site specif | Status and error messages: vkontakte blocked link | new T0
+  ADM-0475 | Status/Error: Waiting | Status and error messages: connecting to Wi-Fi is not available | P0 T0
+  C-0432 | Error explanations | Status and error message catalogue | P0 T0
+  C-0433 | Error explanations | Last message in Properties | P0 T0
+  C-0434 | Error explanations | Site-specific help message | P0 T0
+  C-0423 | Error explanations | Friendly error messages with fixes | P1 T1
+  C-0424 | Error explanations | Troubleshooting page | P1 T1
+  ODM-1198 | Errors | Access denied by server. Resume after sometime | P1 T1
+  ODM-1200 | Errors | Access forbidden by server | P1 T1
+  ODM-1202 | Errors | File part(s) not found on server | P1 T1
+  ODM-1203 | Errors | Authentication failed | P1 T1
+  ODM-1204 | Errors | Invalid login credentials | P1 T1
+  ODM-1205 | Errors | Invalid login credentials or missing browser cookies | P1 T1
+  ODM-1207 | Errors | Connection timeout(seconds) | P1 T1
+  ODM-1209 | Errors | Unable to resolve host name | P1 T1
+  ODM-1212 | Errors | Wifi only is enabled for download(s) but wifi is not connected. Do you want to d | P1 T1
+  ODM-1215 | Errors | http get inputStream error | P1 T1
+  ODM-1216 | Errors | UnSupported response code | P1 T1
+  ODM-1219 | Errors | Wrong file size sent from the server | P1 T1
+  ODM-1220 | Errors | Invalid file type received from server | P1 T1
+  ODM-1221 | Errors | The url returned a web page | P1 T1
+  ODM-1223 | Errors | Refresh download link. If you continue to face issue refresh link after few hour | P1 T1
+  ODM-1225 | Errors | File doesn't exist, it might have been deleted. Resuming the download will corru | P1 T1
+  ODM-1226 | Errors | Download link exists but downloaded file doesn't exist | P1 T1
+  ODM-1227 | Errors | Invalid file name. Please rename and resume | P1 T1
+  ODM-1228 | Errors | Error creating file | P1 T1
+  ODM-1229 | Errors | Error merging file | P1 T1
+  ODM-1230 | Errors | Error decrypting file | P1 T1
+  ODM-1231 | Errors | Error moving file: %s | P1 T1
+  ODM-1232 | Errors | There is not enough space left in download location | P1 T1
+  ODM-1233 | Errors | Permission denied on download location | P1 T1
+  ODM-1234 | Errors | Download location is read only | P1 T1
+  ODM-1236 | Errors | Write access denied to SD card. Using Phone/Emulated storage | P1 T1
+  ODM-1237 | Errors | The folder is not writable. Please use %s menu option in home window to provide  | P1 T1
+  ODM-1238 | Errors | The download location is not writable. You might have to reinstall the app to fi | P1 T1
+  ODM-1239 | Errors | Failed to connect to proxy | P1 T1
+  ODM-1240 | Errors | I2P is not running. | P1 T1
+  ODM-1241 | Errors | Download stopped because battery level was below %d%% | P1 T1
+  ODM-1242 | Errors | Torrent file is invalid | P1 T1
+  ODM-1243 | Errors | Failed to add IP Filter. Look like file is corrupted or has an incorrect format | P1 T1
+  ODM-1244 | Errors | Can only download "http" or "https" URLs. | P1 T1
+  ODM-1245 | Errors | Valid url not found | P1 T1
+  ODM-1246 | Errors | Download link already exists! | P1 T1
+  ODM-1248 | Errors | Browser has crashed so it's going to be closed | P1 T1
+  ODM-1249 | Errors | WebView package not found, Please make sure WebView provider is installed and up | P1 T1
+  ODM-1250 | Errors | Connection to this site is not secure: %1$s Proceed anyway? | P1 T1
+== permission/constant
+  A-0149 | HTTP family | HTTP / HTTPS | P0 T0
+  A-0166 | SSH family | SFTP | P1 T1
+  A-0176 | Legacy streaming | RTSP | P4 T2
+  A-0177 | Legacy streaming | RTMP | P4 T2
+  ODM-0778 | Tabs | DOWNLOADING | P1 T1
+  ODM-1305 | Permissions | HIDE_OVERLAY_WINDOWS | P1 T1
+  ODM-1307 | Permissions | MANAGE_EXTERNAL_STORAGE | P1 T1
+  ODM-1308 | Permissions | REQUEST_INSTALL_PACKAGES | P1 T1
+  ODM-1311 | Permissions | READ_PHONE_STATE | P2 T1
+  ODM-1299 | Permissions | FOREGROUND_SERVICE_MEDIA_PLAYBACK | P1 T1
+  ODM-1309 | Permissions | QUERY_ALL_PACKAGES | P1 T1
+  ODM-1310 | Permissions | PACKAGE_USAGE_STATS | P1 T1
+  ODM-1312 | Permissions | CAMERA | P1 T1
+  ODM-1313 | Permissions | RECORD_AUDIO | P1 T1
+  ODM-1314 | Permissions | ACCESS_FINE_LOCATION | P1 T1
+  ODM-1315 | Permissions | USE_BIOMETRIC / USE_FINGERPRINT | P1 T1
+  ODM-1317 | Permissions | INSTALL_SHORTCUT | P1 T1
+== component
+  ODM-1338 | Services | IDMVpnService | P1 T1
+  ODM-1337 | Services | MediaPlaybackService | P1 T1
+  ODM-1335 | Services | TempFilesDeletionService | P1 T1
+  ODM-1336 | Services | MediaScannerService | P1 T1
+  ODM-1339 | Services | LogcatCaptureService | P1 T1
+  ODM-1343 | Receivers | SystemDownloadCompleteReceiver | P1 T1
+== sentence string
+  ODM-1002 | Data usage limit | Count data used by all applications instead of just %s | P1 T1
+  ODM-1004 | Data usage limit | Data usage has exceeded the limit in current session. To fix it disable the limi | P1 T1
+  ODM-0990 | Trackers | Do you want to add trackers to existing download? | P1 T1
+  ODM-0891 | Download editor | Select any file to download. (%s represents a possible download link for the req | P1 T1
+  ODM-0892 | Download editor | Server returned an invalid file type %s. If you know the correct file type (e.g. | P1 T1
+  ODM-0918 | Import | Total links imported: %s | P1 T1
+  ODM-1188 | Site policy | We are sorry download from Youtube is unavailable as it violates Youtube's terms | P1 T1
+  ADM-0399 | Browser UI | Browser: SSL Certificate Error — Date of certificate is invalid. — Certificate i | P0 T0
+  ODM-0288 | Advanced | Show message when these are blocked: ... | P1 T1
+  ODM-0375 | Adblock | Auto download and rebuild hosts every %s days | P1 T1
+  ODM-1053 | Adblock | Enable iframe url caching so they can be matched & blocked (Note: it may add som | P1 T1
+  ODM-1063 | Adblock | Adblock filters are outdated. Do you want to update them? | P1 T1
+  ODM-1083 | Password manager | Reset Password Manager? | P1 T1
+  ODM-1091 | Userscripts | This script uses GM_cookie, so it can steal your cookies. Only use it if you tru | P1 T1
+  ODM-1161 | Tabs | CPU: %s RAM: %s Open Tabs: %s | P1 T1
+  ODM-1164 | Permissions | %s would like to use your %s | P1 T1
+  ODM-0899 | Video+audio | %1$s (video %2$s + audio %3$s) | P1 T1
+  ODM-0972 | Sniffer | 1) If the Video player provides multiple video source and video is not captured, | P1 T1
+  ODM-0973 | Sniffer | Note: Always preview link using the %s or %s option from the 3 dot menu before d | P1 T1
+  ODM-1120 | Overlay player | This video could not be decoded. | P1 T1
+  ODM-0957 | Scheduler | Note: If you use a task killer to kill the app or kill the app from recent tasks | P1 T1
+  ODM-0959 | Scheduler | In order to use download scheduler the app requires schedule alarms permission.  | P1 T1
+  ODM-0880 | Authorization | Use the password for all subdomains (Note: use this option carefully since it'll | P1 T1
+  ODM-0812 | List | Storage: %s free | P1 T1
+  ODM-0818 | List | T:%s F:%s D:%s Q:%s P:%s E:%s | P1 T1
+  ODM-0819 | Selection | Total selected: %d / %d | P1 T1
+  ODM-1252 | Notification | If notification is not shown Android may kill the download process when memory i | P1 T1
+  ODM-1256 | Overlay window | %s needs overlay permission to show overlay notification. Press %s to continue | P1 T1
+  ODM-1181 | Themes | Apply custom theme in %s | P1 T1
+  ODM-1020 | Open with | Select default app to open %s files | P1 T1
+  ODM-1023 | Scoped storage | Android has introduced Scoped storage which restricts file access to apps. %s ne | P1 T1
+  ADM-0305 | Scheduler | Settings > Scheduler: For downloading on schedule requires a running service of  | P0 T0
+  ODM-1042 | Backup | Last successful backup: %s | P1 T1
+  ODM-1274 | Reset | Make sure you have exported the data if it needs to be imported later.Are you su | P1 T1
+  ODM-1045 | Backup | Continue without encryption? Passwords and tokens will be in raw format, which i | P1 T1
+  ODM-1275 | Legal | Before viewing/downloading any file always keep copyright in your mind. Using a  | P1 T1
+  ODM-1284 | Upsell | Are you tired of waiting for ads to finish or maybe you'd like to support develo | OUT OF CURRENT SCOPE T1
+  ODM-1290 | Rating | It would really help me to continue development and support of the app if you to | P1 T1
+  R-0091 | Formats: scientific data | HDF5 signature at offsets 0, 512, 1024, 2048 ... | P2 T4

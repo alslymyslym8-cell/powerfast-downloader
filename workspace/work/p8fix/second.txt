@@ -1,0 +1,107 @@
+FDM-0032 | Download context menu | Save and complete | P1
+A-0425 | Vendor cloud services | Offline (cloud) download | EXCLUDED (non-goal)
+A-0426 | Vendor cloud services | High-speed member channel | OUT OF CURRENT SCOPE
+A-0427 | Vendor cloud services | Membership tiers unlocking speed and removing ads | OUT OF CURRENT SCOPE
+A-0522 | Multiple queues | Multiple named queues | P1
+A-0525 | Multiple queues | Periodic queue runs | P1
+A-0527 | Multiple queues | Queue selection on add | P1
+A-0528 | Multiple queues | Queue membership column and context actions | P1
+A-0530 | Multiple queues | Download without a queue | P1
+A-0523 | Multiple queues | Main (one-time) download queue | P2
+A-0524 | Multiple queues | Synchronization queue | P2
+A-0526 | Multiple queues | Queues by category | P2
+A-0529 | Multiple queues | Move items between queues | P2
+A-0531 | Multiple queues | Packages / groups as queue units | P2
+B-0063 | Add-download dialog | Multi-line link entry (one link per line) | P0
+B-0067 | Add-download dialog | Quick auto-add without editor | P0
+B-0069 | Add-download dialog | Per-download destination folder | P0
+B-0075 | Add-download dialog | Per-download Scheduler option | P0
+B-0076 | Add-download dialog | Checksum field in the add dialog | P0
+B-0083 | Add-download dialog | Per-task proxy | P0
+B-0087 | Add-download dialog | Duplicate-link dialog on add | P0
+B-0088 | Add-download dialog | Resume-unsupported warning | P0
+B-0089 | Add-download dialog | Download later / add paused | P0
+B-0093 | Add-download dialog | Category picker and recent folders | P0
+B-0096 | Add-download dialog | Rename before download / keep original name | P0
+B-0098 | Add-download dialog | Open page URL from editor | P0
+B-0080 | Add-download dialog | Custom HTTP headers per task | P1
+B-0081 | Add-download dialog | Cookies per download | P1
+B-0082 | Add-download dialog | Username / password per download | P1
+B-0084 | Add-download dialog | Mirrors field | P1
+B-0086 | Add-download dialog | Per-download auto-extract flag | P1
+B-0090 | Add-download dialog | Queue picker on add | P1
+B-0091 | Add-download dialog | Remember last queue + long-press Add | P1
+B-0097 | Add-download dialog | Name and extension split fields | P1
+B-0100 | Add-download dialog | Resolve step with file list | P1
+B-0101 | Add-download dialog | Direct download (skip resolving) | P1
+B-0106 | Add-download dialog | Download-later prompt (now / on Wi-Fi / at time) | P1
+B-0099 | Add-download dialog | Start downloading while the dialog is shown | P2
+B-0103 | Add-download dialog | Add-links dialog package fields | P2
+B-0104 | Add-download dialog | Download-folder and package-name history | P2
+B-0108 | Add-download dialog | Archive content preview before download | P2
+B-0109 | Add-download dialog | Partial ZIP download | P2
+ODM-0703 | Text viewer | Search | P1
+ODM-0704 | Text viewer | Save | P1
+ODM-0705 | Text viewer | Text size | P1
+ODM-0706 | Text viewer | Word wrap | P1
+ODM-1090 | Userscripts | Allow connection? | P1
+ODM-0967 | Grabber | Grabber is already running. Please cancel it or let it finish | P1
+FDM-0152 | Converter dialogs | Destination-exists policy for conversion | P1
+FDM-0153 | Converter dialogs | 'Convert failed' dialog with the list of failed files | P1
+ODM-1196 | Conversion | Note: If you enable file conversion external subtitles might get out of sync in some  | P1
+ODM-1026 | Auth prompt | Sign In | P1
+B-0709 | Debrid services | Debrid link unlock | EXCLUDED (access-control circumvention)
+B-0710 | Debrid services | Delayed-link polling and redirector extraction | P2
+C-0081 | Context menu | Item context menu | P0
+C-0082 | Context menu | Open / Open with / Open folder | P0
+C-0083 | Context menu | Share file and share link | P0
+C-0084 | Context menu | Copy link | P0
+C-0085 | Context menu | Redownload / restart | P0
+C-0086 | Context menu | Delete with downloaded file | P0
+C-0088 | Context menu | Edit download | P0
+C-0125 | Context menu | Move up / down / to top / to bottom | P0
+C-0087 | Context menu | Delete options: list only, trash, permanent | P1
+FDM-0033 | Download context menu | Abort (running file operation) | P1
+C-0089 | Context menu | Drag finished files out of the app | P2
+C-0136 | Service notification | Persistent service notification | P0
+C-0138 | Service notification | Shutdown / exit action in notification | P0
+C-0184 | Completion dialogs | Launch file automatically on completion | P0
+C-0193 | Service notification | Statistics shown in service notification | P0
+C-0205 | Completion dialogs | Confirmation dialogs with "Don't ask again" | P0
+C-0137 | Service notification | Foreground service only while needed | P1
+C-0183 | Completion dialogs | Completion dialog toggle, global and per download | P1
+C-0185 | Completion dialogs | Cancellable warning before post-download action | P1
+C-0187 | Completion dialogs | Download confirmation popup toggle | P1
+C-0182 | Completion dialogs | Download-complete dialog | P2
+C-0186 | Completion dialogs | Silent mode (no dialogs) | P2
+FDM-0047 | Dialogs | Delete-failure dialog: Try again / Ignore / Ignore all / Abort | P1
+FDM-0048 | Dialogs | Extraneous-files warning when deleting a download folder | P1
+FLD-0057 | Service | Keep running in background | P1
+ODM-1341 | Services | AppActionBackupService + WorkManager | P1
+C-0369 | Permissions | Requested permission set | P0
+C-0403 | Permissions | Storage permission prompt | P0
+C-0370 | Permissions | Permission wizard with reasons | P0
+C-0371 | Permissions | Minimal-permission posture | P0
+C-0372 | Permissions | Notification permission prompt | P0
+ODM-0257 | Website permissions | Camera access | P1
+ODM-0258 | Website permissions | Microphone access | P1
+ODM-0259 | Website permissions | Location Access | P1
+ODM-0260 | Website permissions | Camera access (Incognito) | P1
+ODM-0261 | Website permissions | Microphone access (Incognito) | P1
+ODM-0262 | Website permissions | Location Access (Incognito) | P1
+ODM-0263 | Website permissions | Allow sites to open new windows | P1
+ODM-0264 | Website permissions | Allow website to open external apps | P1
+ODM-0265 | Website permissions | Allow website to open preview dialog | P1
+TDM-0230 | Permissions | CHANGE_NETWORK_STATE for multi-network use | new
+FDM-0039 | Download context menu | Report problem (failed download) | P1
+ODM-1318 | Permissions | c2dm RECEIVE | P1
+ODM-1340 | Services | CheckAppVersion service | P1
+R-0104 | System download service | System DownloadManager capability envelope for hand-off decisions | P1
+R-0105 | System download service | System downloader constraints: metered, roaming, charging, device idle, extra headers | P1
+R-0106 | System download service | System downloader destination limits and automatic clean-up on Android 10+ | P1
+R-0107 | System download service | System downloader status and reason codes surfaced in our list | P1
+R-0109 | System download service | Publish finished files through MediaStore.Downloads instead of addCompletedDownload | P1
+R-0108 | System download service | System recommended size limit over mobile data as an advisory default | P1
+R-0099 | Formats: source code and  | Text, source-code and subtitle identification (BOM, charset, shebang, WEBVTT header) | P2
+R-0119 | Managed transfer services | OS-level managed transfer service model (jobs that outlive the app, upload-reply jobs | P4
+R-0124 | Managed transfer services | LAN peer caching of already-downloaded content | P4

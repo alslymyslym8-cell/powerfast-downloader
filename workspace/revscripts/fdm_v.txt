@@ -1,0 +1,17 @@
+FDM-0004|NEW||PARTIAL|C-0034 filter values do not include missing files and C-0122 only marks rows; no master row for a 'Missing Files' list filter
+FDM-0012|NEW||WRONG|C-0062 is tap = start/stop; FDM tap opens details for unfinished, opens folder for folders, drills into batch parents (different behaviour)
+FDM-0015|MATCH|C-0062|WRONG|A-0046 is the engine pause/resume capability; start/stop directly from the list row is C-0062
+FDM-0018|NEW||PARTIAL|C-0023 status set lists none of Moving / Converting to mp3/mp4 / Calculating hash; ODM-0837 only covers a converting state
+FDM-0039|NEW||WRONG|C-0429 is JDownloader plugin-defect status; FDM sends a per-download failure report to the server with consent dialog
+FDM-0067|MATCH|ADM-0139;ADM-0140|WRONG|ADM-0152/ADM-0153 are speed LIMIT rows; live speeds are ADM-0139 Speed and ADM-0140 Upload speed now
+FDM-0068|MATCH|A-0392|WRONG|ADM-0140 is upload speed; uploaded amount and share ratio are listed in A-0392
+FDM-0080|NEW||PARTIAL|ADM-0144 covers Availability only; 'Last seen complete' has no master row
+FDM-0081|MATCH|ADM-0169;A-0392|WRONG|A-0323 is a tracker status FILTER (qBittorrent), not a per-tracker status table; use trackers list ADM-0169 and trackers view A-0392
+FDM-0087|MATCH|ODM-1221|WRONG|ODM-1221 is exactly 'url returned a web page, tap to open in browser'; A-0132 blocks HTML and B-0022 auto-opens built-in browser
+FDM-0126|NEW||WRONG|ADM-0375 is the browser page Back button; FDM 'Back to FDM' menu item leaves the browser and returns to the download list
+FDM-0135|NEW||WRONG|R-0013 is a manual wget-style POST download; FDM injects a script into the built-in browser to capture form-submit/XHR POST downloads
+FDM-0147|NEW||PARTIAL|B-0569/C-0158 cover play-while-downloading and completion-notification actions, not a separate 'Ready to play' notification for a partial file
+FDM-0155|NEW||PARTIAL|B-0496..B-0498 list MD5, SHA-1, SHA-256 only; SHA-512 has no master row
+FDM-0228|NEW||PARTIAL|C-0253 covers only date placeholders; %content_type%, %server% and %path_on_server% path macros have no master row
+FDM-0172|MATCH|ODM-0990;ODM-0100|DUPLICATE|Same as 1DM+ prompt/setting to add trackers to an existing duplicate torrent (ODM-0990, ODM-0100)
+FDM-0233|MATCH|ODM-0362|DUPLICATE|Same as folder-picker sort menu (date / name / size, asc / desc) ODM-0362..ODM-0368

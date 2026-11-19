@@ -1,0 +1,52 @@
+2.13|\bPOST\b
+2.18|mirror|multiple (IP|address)|multi-source|edge
+3.3|kiwix|moodle|MOOC|course|student|OpenCourse
+3.5|wayback|archive\.org|internet archive
+3.10|soundcloud|bandcamp|spotify|audio-only|music (site|service)
+3.17|thread|attachment|discord|reddit
+4.32|\btus\b|resumable|multipart
+2.4|max.{0,10}redirect|redirect (limit|count|chain)|meta.refresh
+5.2|multi.connection|connections per (server|download|host)|multi-part
+5.3|parallel connection|connections per|threads
+5.4|segment
+5.5|dynamic (segment|split|part)|re-?split|split.{0,20}(largest|remaining|slow)
+5.6|segment allocat|piece select|slow(est)? (part|segment|connection)|steal|reassign|lowest.speed
+5.7|connection (reuse|pool|optimi)|keep-alive|tcp|socket buffer
+5.8|accelerat|turbo
+5.9|retr(y|ies)
+5.10|backoff|back-off
+5.11|resume
+5.12|process death|app (kill|terminat)|killed|swipe|force.stop
+5.13|reboot|boot|restart(ed)? (of )?(the )?(device|phone)|BOOT_COMPLETED
+5.14|network (loss|drop|disconnect|change|return)|reconnect|connectivity
+5.15|server (error|interrupt|drop|close)|5\d\d|503|connection reset
+5.16|range
+5.17|capabilit|accept-ranges|HEAD request|probe|resum(e|able) support
+5.18|bandwidth|speed limit
+5.19|connection limit|max(imum)? connections|per.(host|server) (limit|connection)
+5.20|priorit
+5.21|adaptive (concurrency|thread|connection|part)|auto.{0,15}(thread|connection|part) (count|number)|AIMD|auto-tun
+5.22|network.aware|metered|network type|wi-?fi only|signal
+5.23|integrity|checksum|hash
+5.24|error recover|auto.{0,10}(recover|repair|restart)|self-heal
+5.25|large.file|4 ?GB|64-bit|FAT32
+5.26|memory|buffer size|RAM
+5.27|free space|storage.aware|disk space|pre-?allocat|low storage|insufficient
+6.2|HTTP auth|basic auth|WWW-Authenticate|401
+6.3|basic auth
+6.4|digest
+6.5|bearer|authorization header
+6.6|oauth
+6.7|api.key|API token
+6.8|cookie
+6.9|browser session|session cookie
+6.10|session token|token
+6.11|temporary (access|credential)|STS|short-lived|device code
+6.12|signed.url|presigned|SAS\b
+6.13|custom (request )?header|extra header
+6.14|referer|referrer
+6.15|user.agent
+6.16|google drive|onedrive|dropbox|MEGA account
+6.17|credential|password manager|site login|keystore|site manager
+6.18|session expir|expired (session|login|cookie)|re-?login|login expired|403
+6.19|refresh token|re-?authenticat|renew|token refresh

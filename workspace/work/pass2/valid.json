@@ -1,0 +1,192 @@
+{
+ "all": {
+  "AboutLicences": [],
+  "Accounts": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2872}}}"
+  ],
+  "Accounts2": [],
+  "AddExpert": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":3502}}}"
+  ],
+  "AddSheet": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2652}}}"
+  ],
+  "ArchiveExtract": [],
+  "BatchAdd": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1891}}}"
+  ],
+  "Browser": [],
+  "BrowserAdblock": [],
+  "BrowserAdblock2": [],
+  "BrowserBookmarks": [],
+  "BrowserLogin": [],
+  "BrowserMenu": [],
+  "BrowserPermissions": [],
+  "BrowserReader": [],
+  "BrowserResources": [],
+  "BrowserStart": [],
+  "BrowserTabs": [],
+  "BrowserUserscripts": [],
+  "Categories": [],
+  "ChecksumVerify": [],
+  "CompanionIntegration": [],
+  "CompletionSnackbar": [],
+  "ConnectionTest": [],
+  "ConvertDialog": [],
+  "CopiedLink": [],
+  "CreateTorrent": [],
+  "DangerousFile": [],
+  "Data": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1354}}}"
+  ],
+  "DeleteConfirm": [],
+  "Details": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1574}}}"
+  ],
+  "DeviceTransfer": [],
+  "DuplicateDialog": [],
+  "EditDownload": [],
+  "ErrorExplainer": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1152}}}"
+  ],
+  "ExpiredLink": [],
+  "FamilyProfiles": [],
+  "FileManager": [],
+  "FilterSort": [],
+  "FolderPicker": [],
+  "Help": [],
+  "HosterPrompt": [],
+  "ImportExport": [],
+  "IntentCard": [],
+  "KnowledgePacks": [],
+  "LinkChecker": [],
+  "LinkGrabber": [],
+  "LinkInbox": [],
+  "ListDark": [],
+  "ListEnglish": [],
+  "ListExpert": [],
+  "ListLargeText": [],
+  "LiveRecord": [],
+  "LogViewer": [],
+  "Main": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2723}}}"
+  ],
+  "MediaChoice": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":3338}}}"
+  ],
+  "MediaLibrary": [],
+  "MediaPlayer": [],
+  "MediaPlayer2": [],
+  "More": [],
+  "Notifications": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1944}}}"
+  ],
+  "OfflineShare": [],
+  "Onboarding": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1073}}}"
+  ],
+  "Overlay": [],
+  "Permissions": [],
+  "PhoneUpdate": [],
+  "PlaylistPicker": [],
+  "Plugins": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":3338}}}"
+  ],
+  "Properties": [],
+  "QueueManager": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2067}}}"
+  ],
+  "QuickOptions": [],
+  "QuitConfirm": [],
+  "Readiness": [],
+  "RemoteArchive": [],
+  "RemoteControl": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2392}}}"
+  ],
+  "RemoteFolder": [],
+  "RemoteServers": [],
+  "RenameMove": [],
+  "RepositoryBrowser": [],
+  "RowMenu": [],
+  "RulesEditor": [],
+  "Scheduler": [],
+  "SearchResults": [],
+  "SearchSources": [],
+  "Settings": [],
+  "SettingsAdvanced": [],
+  "SettingsAdvanced2": [],
+  "SettingsAutomation": [],
+  "SettingsBrowser": [],
+  "SettingsBrowser2": [],
+  "SettingsBrowser3": [],
+  "SettingsBrowser4": [],
+  "SettingsDataBackup": [],
+  "SettingsExpert": [],
+  "SettingsInterface": [],
+  "SettingsInterface2": [],
+  "SettingsInterface3": [],
+  "SettingsMedia": [],
+  "SettingsMedia2": [],
+  "SettingsNetwork": [],
+  "SettingsNetwork2": [],
+  "SettingsNetwork3": [],
+  "SettingsNotifications": [],
+  "SettingsNotifications2": [],
+  "SettingsPrivacy": [],
+  "SettingsStorage": [],
+  "SettingsStorage2": [],
+  "SettingsThemeEditor": [],
+  "SettingsThemeEditor2": [],
+  "SettingsTorrent": [],
+  "SettingsTorrent2": [],
+  "SettingsTorrent3": [],
+  "SiteCapture": [],
+  "SiteGrabber": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2872}}}"
+  ],
+  "SiteGrabber2": [],
+  "SiteProfiles": [],
+  "Sneakernet": [],
+  "Statistics": [],
+  "StorageManager": [],
+  "Subscriptions": [],
+  "TV": [],
+  "Tablet": [],
+  "TorrentAdd": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":1102}}}"
+  ],
+  "TorrentDetails": [
+   "data-props not valid JSON: {\"$preview\":{\"width\":390,\"height\":2048}}}"
+  ],
+  "TorrentFiles": [],
+  "Updates": [],
+  "UploadManager": [],
+  "Vault": [],
+  "VisitMode": [],
+  "WearOS": [],
+  "WebLinkChoice": [],
+  "WidgetTiles": []
+ },
+ "sample": [
+  "AboutLicences",
+  "Browser",
+  "DeleteConfirm",
+  "FileManager",
+  "KnowledgePacks",
+  "LinkGrabber",
+  "ListDark",
+  "ListEnglish",
+  "ListExpert",
+  "Notifications",
+  "OfflineShare",
+  "Permissions",
+  "QuitConfirm",
+  "RemoteControl",
+  "SearchSources",
+  "SettingsNetwork",
+  "Tablet",
+  "Vault",
+  "VisitMode",
+  "WearOS"
+ ]
+}

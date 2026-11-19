@@ -1,0 +1,104 @@
+Core browser|Built-in web browser|متصفح ويب مدمج للتصفح وبدء التنزيلات دون مغادرة التطبيق.|WebView-based in-app browser.|ADM; 1DM; Download Navi; AB DM; Turbo DM; DAP Android; GigaGet; FDM Android; Loader Droid; Aria2App; Videoder; VidMate; Xunlei; DAP|0|h|c|FDM Android browser reported slow and buried in settings
+Tabs|Multiple tabs|دعم عدة تبويبات في المتصفح المدمج.|Multi-tab browsing.|ADM; 1DM; AB DM; DAP Android|0|h|c|Each tab is a WebView; memory heavy
+Tabs|Close all tabs|زر لإغلاق كل التبويبات دفعة واحدة.|Left menu shows only Tabs with "Close all tabs" (ADM 7.22o).|ADM|0|h|c|
+Tabs|Tab drawer with drag reorder|درج تبويبات مع إعادة الترتيب بالسحب.|Tab drawer, drag to reorder.|1DM|1|h|c|
+Tabs|Clone tab|تكرار التبويب الحالي.|Clone tab action.|1DM|1|h|c|
+Tabs|Multi-select and range-select tabs|تحديد عدة تبويبات أو مدى منها وتحديث المحدد أو إعادة تحميل الكل.|Multi-select, range select, refresh selected, reload all.|1DM|1|h|c|
+Tabs|Frozen tabs|تجميد التبويبات غير النشطة مع خيار تحميل كل المجمّد.|"Load all frozen tabs" action.|1DM|1|h|c|
+Tabs|Reopen closed tabs / undo close|استعادة التبويبات المغلقة والتراجع عن الإغلاق.|Reopen closed tabs, undo close; DAP "restore tab".|1DM; DAP Android|1|h|c|
+Tabs|Remember tabs on exit|حفظ التبويبات النشطة عند الخروج (مفعّل افتراضياً) مع خيار استعادة تبويبات incognito.|Save active tabs on exit, default on; incognito tab restore optional.|1DM|1|h|c|
+Tabs|Open link in new or background tab|فتح الرابط في تبويب جديد أو في الخلفية.|Open in new/background tab.|AB DM; 1DM|1|h|c|
+Tabs|Paste-and-go|لصق الرابط من الحافظة والانتقال إليه بخطوة واحدة.|Address-bar paste-and-go.|AB DM|1|h|c|
+Tabs|Swipe on address bar to switch tabs|السحب على شريط العنوان للتنقل بين التبويبات.|Swipe to switch tabs.|1DM|1|h|c|
+Tabs|Multi-window and tablet toolbar|دعم النوافذ المتعددة وأزرار رجوع/تقدّم في شريط الأدوات على الأجهزة اللوحية.|Multi-window support; back/forward in toolbar on tablets.|1DM|1|h|c|
+Bookmarks and history|Bookmarks|إضافة المفضلة وتعديلها وحذفها.|Add, edit, remove bookmarks.|ADM; 1DM; Download Navi; AB DM; Turbo DM; DAP Android|0|h|c|
+Bookmarks and history|Bookmark folders with custom sort|تنظيم المفضلة في مجلدات مع ترتيب مخصّص وإعداد عرض العنصر.|Folders, custom sort, item width setting.|1DM|1|h|c|
+Bookmarks and history|Open all bookmarks in a folder|فتح كل روابط المجلد مع أو بدون المجلدات الفرعية.|Open all in folder, with or without subfolders.|1DM|1|h|c|
+Bookmarks and history|Bookmark all tabs|إضافة كل التبويبات المفتوحة إلى المفضلة.|Bookmark all tabs.|1DM|1|h|c|
+Bookmarks and history|Import / export bookmarks|استيراد المفضلة وتصديرها.|ADM Settings > Data import/export (format unverified); 1DM HTML import/export.|ADM; 1DM|0|h|c|
+Bookmarks and history|Browsing history|سجل التصفح.|History list.|ADM; 1DM; Turbo DM; DAP Android|0|h|c|
+Bookmarks and history|History multi-select and open in background tab|تحديد عدة عناصر من السجل وفتحها في تبويب خلفي.|Revamped history screen with multi-select.|1DM|1|h|c|
+Bookmarks and history|Bookmarklets|اقتراح bookmarklets من شريط العنوان وتشغيلها.|Bookmarklets suggested in the address bar (20.0).|1DM|1|h|c|
+Download hooks|Tapped links are passed to the download editor|الضغط على رابط قابل للتنزيل داخل المتصفح يرسله إلى المحرر.|Links tapped in the browser go to the Editor; Navi long-press offers Download / Copy link.|ADM; 1DM; Download Navi; Loader Droid; Turbo DM|0|h|c|
+Download hooks|Long-press image download|تنزيل الصورة بالضغط المطوّل مع خيار اسم الملف من الخادم وسؤال عن الموقع والاسم.|Long-press image; server file name option; location/name prompt.|1DM|1|h|c|
+Download hooks|Configurable long-press menus|قوائم ضغط مطوّل قابلة للتخصيص للروابط والصور: معاينة ونسخ ومشاركة وفتح في المحرر وبحث بالصورة.|Configurable actions for links and images.|1DM|1|h|c|
+Download hooks|Floating download button over pages|زر تنزيل عائم أسفل يمين صفحة المتصفح المدمج.|Floating button at lower right in the in-app browser.|Videoder; TubeMate|1|h|l|Third-party sources only
+Download hooks|Refresh an expired link from the browser|فتح الصفحة في المتصفح المدمج واختيار «تحديث رابط تنزيل موجود» لاستئناف ملف منتهي الرابط.|1DM "Update existing download link" (multiple at once since 12.1); AB DM "Update from download page"; Aria2App WebView grabs non-permanent links.|1DM; AB DM; Aria2App|1|h|c|Link-refresh engine logic belongs to part A
+Download hooks|File upload from the browser|رفع الملفات إلى المواقع عبر المتصفح المدمج.|Upload support (ADM 10.5.2c); 1DM multi-file upload and camera capture.|ADM; 1DM|0|h|c|
+Download hooks|blob: and data: URI downloads|حفظ ملفات blob: و data: التي لا يستطيع DownloadListener جلبها.|1DM handles blob files and data-URI images.|1DM|1|m|c|JS FileReader bridge is memory-bound for large files (unverified detail)
+Resource sniffer|Media sniffer in the browser|كاشف يلتقط ملفات الصوت والفيديو التي تطلبها الصفحة ويعرضها للتنزيل.|Detects streaming audio/video (MP3 from archives, MP4 from video sites) on pages; GigaGet "video detector"; DAP catches music/video links.|ADM; 1DM; GigaGet; DAP Android; Loader Droid|0|h|c|shouldInterceptRequest sees URL and headers, not bodies
+Resource sniffer|Sniffer badge and captured list|شارة في المتصفح تعرض عدد العناصر الملتقطة وتفتح قائمتها.|Badge opens the captured list.|1DM|1|h|c|
+Resource sniffer|Captured list: size and type filters|تصفية القائمة الملتقطة حسب الحجم (KB/MB) والنوع.|Filter by size and type.|1DM|1|h|c|
+Resource sniffer|Captured list: duration, resolution and language filters|تصفية حسب أدنى/أقصى مدة والدقة واللغة.|Min/max duration, resolution, language filters.|1DM|1|h|c|
+Resource sniffer|Captured list: regex name search and page title|بحث regex في الأسماء وإظهار عنوان الصفحة لكل عنصر.|Regex name search; show page title.|1DM|1|h|c|
+Resource sniffer|Captured list: hide experimental or no-audio items|إخفاء العناصر التجريبية أو التي بلا صوت.|Hide experimental or no-audio items.|1DM|1|h|c|
+Resource sniffer|Captured list: multi-download and share link|تنزيل عدة عناصر ملتقطة معاً ومشاركة رابطها.|Multi-download; share link.|1DM|1|h|c|
+Resource sniffer|Custom sniffer types|إضافة أو استثناء امتدادات وأنواع محتوى للكاشف مع نفي بعلامة !.|Add or skip extensions and content types; ! negation.|1DM|1|h|c|
+Resource sniffer|Capture audio/video toggle|مفتاح لإيقاف الالتقاط مؤقتاً في صفحات تسجيل الدخول أو CAPTCHA.|Switch capture off for login or CAPTCHA pages.|1DM|1|h|c|
+Resource sniffer|View page source and page resources|عرض مصدر الصفحة وقائمة مواردها.|View source / page resources.|1DM|1|h|c|
+User agent|Custom User-Agent|خيار User-Agent لتقديم المتصفح كمتصفح آخر.|ADM "User-Agent" option; 1DM mobile or desktop UA (new downloads only).|ADM; 1DM; Turbo DM|0|h|c|ADM desktop/mobile/tablet presets unverified
+User agent|Desktop mode|وضع سطح المكتب للصفحات بشكل دائم أو لكل موقع مع اختصار تبديل.|Persistent option, per-site, toggle shortcut; Navi per-page; Turbo mobile/desktop switch.|1DM; Download Navi; Turbo DM; Aria2App|1|h|c|ADM unverified
+Privacy|Incognito mode|وضع تصفح خفي لا يحفظ السجل أو cookies.|Incognito tabs with clear on exit.|1DM|1|h|c|ADM unverified; use a separate WebView profile
+Privacy|Incognito-specific options|إعدادات محرك بحث مستقلة لوضع incognito ووضع «incognito secure mode».|Separate search-engine settings; incognito secure mode.|1DM|1|h|c|
+Privacy|Clear cookies, history and cache|مسح cookies والسجل والـ cache من إعدادات المتصفح.|Settings > Browser (ADM 7.22o); 1DM also clears web storage and full WebView data; Navi clear cache / delete cookies.|ADM; 1DM; Download Navi; Aria2App|0|h|c|
+Privacy|Clear browsing data on exit|مسح بيانات التصفح تلقائياً عند الخروج.|Clear on exit.|1DM|1|h|c|
+Privacy|Cache and cookies enable toggles|مفتاحان لتفعيل أو تعطيل الـ cache و cookies.|Toggles for cache and cookies.|Download Navi|1|h|c|
+Privacy|Do Not Track|إرسال ترويسة DNT.|Sends DNT.|Download Navi|1|h|c|
+Privacy|Save-Data header and Safe Browsing toggle|إرسال ترويسة Save-Data ومفتاح Safe Browsing.|Privacy headers and Safe Browsing switch.|1DM|1|h|c|
+Privacy|WebRTC blocking|حجب WebRTC عامّاً أو لكل موقع.|Global or per site (20.0).|1DM|1|m|c|
+Privacy|Ignore SSL errors|خيار لتجاهل أخطاء شهادات SSL في المتصفح.|Browser privacy setting (12.1).|1DM|1|h|c|Security risk; warn the user
+Privacy|SSL padlock details|عرض معلومات الشهادة مع بصمتي SHA-1 و SHA-256 من أيقونة القفل.|Certificate info from the padlock.|1DM|1|h|c|
+Privacy|External-app confirmation|سؤال المستخدم قبل أن يفتح الموقع تطبيقاً آخر مع رسائل حجب الأحداث.|Ask before a site opens another app; block-event messages.|1DM|1|h|c|
+Privacy|Block website|حجب مواقع بعينها عبر قائمة hosts.|Hosts-based site blocking (12.5, 15.5).|1DM|1|h|c|
+Ad blocking|Pop-up blocker|حاجب النوافذ المنبثقة الإعلانية.|ADM pop-up ad blocker valued by a Play reviewer; Navi "allow popup windows" toggle.|ADM; Download Navi|0|h|l|ADM evidence is one user review
+Ad blocking|Popup handler with preview|معالج نوافذ منبثقة مع معاينة وورقة سفلية وفتح في المقدمة أو الخلفية وتحذير من طول الرابط.|Preview, bottom sheet, foreground/background, URL-length warning (12.8, 14.0).|1DM|1|h|c|
+Ad blocking|Ad blocker (hosts, network and cosmetic filters)|حاجب إعلانات بقوائم hosts وقواعد شبكة وفلاتر تجميلية.|1DM hosts + network + cosmetic; Turbo "content block manager" blocks images, ads and scripts.|1DM; Turbo DM; Brave|1|m|c|adblock-rust (MPL-2.0) needs a JNI wrapper; AdblockAndroid is LGPL-2.1
+Ad blocking|Default filter sources with auto-update|مصادر فلاتر افتراضية كثيرة (OISD و 50 ألف host ومصدر بمليون سجل) مع فترة تحديث تلقائي.|Many default sources; auto-update interval.|1DM|1|h|c|
+Ad blocking|"Subscribe" links add filter lists|روابط Subscribe في المواقع تضيف قوائم الفلاتر مباشرة.|Subscribe links add lists.|1DM|1|h|c|
+Ad blocking|Per-site ad-block disable|تعطيل الحاجب لموقع محدد.|Per-site switch.|1DM|1|h|c|
+Ad blocking|Blocked counter and reset|عدّاد للعناصر المحجوبة وزر إعادة ضبط.|Blocked counter; reset.|1DM|1|h|c|
+Ad blocking|Filter creation dialog and loadurl rule type|نافذة لإنشاء فلتر يدوياً ونوع قاعدة loadurl.|Filter creation dialog; loadurl rule.|1DM|1|h|c|
+Ad blocking|Hide element picker|اختيار عناصر الصفحة ومعاينة إخفائها مع قواعد لكل موقع واستيراد/تصدير.|Pick and preview elements, per-site rules, import/export (20.0).|1DM|1|h|c|
+Ad blocking|uBO-syntax scriptlets, redirect resources and user rules|دعم صيغة uBO مع scriptlets وموارد إعادة التوجيه وقواعد المستخدم والتحقق من checksum القوائم.|Extended CSS, scriptlet injection, redirect resources; background list update with checksum validation.|Brave; adblock-rust; AdblockAndroid|3|m|c|Inject via evaluateJavascript; engines are libraries, not managers
+User scripts and extensions|Userscript manager|مدير userscripts مع قوائم وسجلات وتبعيات وموارد.|Script manager with menus, logs, dependencies/resources (20.0).|1DM|1|m|c|GM_* API emulation needed in WebView
+User scripts and extensions|Per-script permissions and updates|أذونات مواقع وشبكة لكل script مع تحديث يدوي ويومي.|Per-script site and network permissions; manual and daily updates.|1DM|1|m|c|
+User scripts and extensions|Real browser-extension support|تشغيل إضافات متصفح حقيقية داخل المتصفح المدمج.|Kiwi allowed Chrome desktop extensions on Android (archived Jan 2025); GeckoView bundles WebExtensions with native messaging.|Kiwi Browser; GeckoView|1|l|c|Not possible in System WebView; GeckoView adds roughly 50–80 MB per ABI (unverified estimate)
+Passwords, cookies and login|Password manager vault|خزنة كلمات مرور مشفّرة بقفل PIN أو بصمة مع مولّد كلمات مرور.|Encrypted vault, PIN/biometric, generator (20.0); Ninja DM and Folx keep encrypted site logins on desktop.|1DM; Ninja DM; Folx|1|m|c|Use Android Keystore
+Passwords, cookies and login|Password autofill, save prompts, multiple accounts and notes|تعبئة تلقائية وعروض حفظ مع عدة حسابات وملاحظات لكل موقع.|Multiple accounts, notes, autofill and save prompts.|1DM|1|m|c|
+Passwords, cookies and login|Password import / export|استيراد وتصدير مشفّر واستيراد CSV من المتصفحات ومديري كلمات المرور.|Encrypted import/export; CSV import from major browsers and managers.|1DM|1|h|c|
+Passwords, cookies and login|Login-required sites through the browser|استخدام المتصفح المدمج لتسجيل الدخول في المواقع التي تتطلب جلسة قبل التنزيل.|Signed-in session is reused for downloads.|ADM; 1DM; 4K Video Downloader Plus|0|h|c|
+Passwords, cookies and login|Login through an external browser and cookie import|نسخ script وتسجيل الدخول في متصفح خارجي ثم جلب cookies أو استيرادها.|Copy a script, log in elsewhere, bring cookies back; cookie import (18.0).|1DM|1|h|c|
+Passwords, cookies and login|Per-site cookie generation via WebView login|توليد cookies لكل موقع بتسجيل الدخول داخل WebView وتصديرها بصيغة Netscape ومسحها.|Generate cookies per site, Netscape cookie file, cookie list, clear all.|Seal; YTDLnis; yt-dlp|1|h|c|Warn that a full export exposes all sites' cookies
+Passwords, cookies and login|Separate WebView process for incognito cookies|تشغيل WebView في عملية منفصلة لعزل cookies في الوضع الخفي.|Separate WebView process.|YTDLnis|1|m|c|
+Passwords, cookies and login|Cloudflare / CAPTCHA fix option|خيار لإصلاح حلقات تحقق Cloudflare و CAPTCHA في المتصفح.|Fix option (18.0) plus advice to pause media capture during checks.|1DM|1|m|c|
+Site rules|Site Manager (per-site profiles)|ملفات تعريف لكل موقع تحوي خيارات Downloading وتُستخدم أيضاً للـ torrents.|Per-site profiles ("Multisite" under Tools); Downloading options inside Site Manager (6.3.5).|ADM|0|h|c|Exact profile fields unverified (needs device)
+Site rules|Per-host settings rules|قواعد حسب اسم المضيف (مع wildcards) تطبّق تلقائياً عدد الخيوط وحد السرعة وبيانات الدخول و User-Agent.|Rules by hostname auto-apply thread count, speed limit, credentials, UA to matching downloads.|AB DM; IDM; JDownloader; DLMan; FDM|1|h|c|IDM per-server connection table; JD domain rules; FDM 3.9 Site Manager
+Site rules|Per-domain part count|تحديد عدد الأجزاء لكل نطاق خادم.|Parts number per server domain (Home menu > Other stuffs).|1DM|1|h|c|
+Site rules|Site logins scoped by URL path|قائمة بيانات دخول (رابط + مستخدم + كلمة مرور) يمكن أن تختلف لكل مجلد في الموقع.|URL + user + password entries; 1DM saved site credentials; DLMan prompts on 401/403.|IDM; 1DM; DLMan; JDownloader|1|h|c|1DM path scoping unverified
+Site rules|Per-site browser permissions|أذونات لكل موقع: الكاميرا والميكروفون والموقع وفتح تطبيق خارجي.|Reached from the padlock.|1DM|1|h|c|
+Site rules|Per-site display settings|إعدادات لكل موقع: viewport وحجم النص ووضع سطح المكتب والحاجب ومطابقة معدل التحديث.|Viewport, text size, desktop mode, adblock, refresh-rate match.|1DM|1|h|c|
+Reading and page tools|Reader mode|وضع القراءة مع بحث وحفظ وتحويل النص إلى كلام.|Reader mode with search, save, text-to-speech.|1DM|1|h|c|Readability.js (Apache-2.0, unverified)
+Reading and page tools|Read page aloud|قراءة الصفحة صوتياً من قائمة المتصفح أو من Quick Settings tile.|Browser menu and quick-settings tile.|1DM|1|h|c|
+Reading and page tools|Page translation|ترجمة الصفحات بشريط مضغوط ولغة لكل تبويب وإظهار الأصل وترجمة تلقائية وتفضيل لكل موقع.|Compact bar, per-tab language, show original, auto-translate, per-site preference (20.0).|1DM|1|m|c|Needs a translation backend
+Reading and page tools|Print page|طباعة الصفحة.|Print page (11.0).|1DM|1|h|c|
+Reading and page tools|Dark mode for web pages|وضع داكن لصفحات الويب مع اتباع سمة النظام.|Web dark mode plus follow-system (17.2).|1DM|1|h|c|
+Reading and page tools|Find in page|بحث داخل الصفحة بأسلوب Chrome.|Find in page.|1DM|1|h|c|
+Reading and page tools|Reverse image search|بحث عكسي بالصورة عبر Google Lens و Bing و Yandex و SauceNAO و TinEye.|Six engines on the start page.|1DM|1|h|c|
+Reading and page tools|JavaScript toggle and block images|مفتاح JavaScript وخيار حجب الصور.|Navi "Allow JavaScript"; Turbo blocks images and scripts.|1DM; Download Navi; Turbo DM|1|h|c|
+Reading and page tools|Forced interactions|فرض التكبير وتحديد النص والضغط المطوّل في المواقع التي تمنعها.|Force zoom, force text selection, force long press (11.4).|1DM|1|h|c|
+Search and start page|Search engine choice|اختيار محرك البحث: Google و Bing و Yahoo و Yandex و Brave و AOL مع مزوّد الاقتراحات.|Google, Bing, Yahoo, Yahoo Japan, Yandex, Brave, AOL; suggestions provider or none; Navi start page and search engine.|1DM; Download Navi|1|h|c|ADM unverified
+Search and start page|Start page shortcuts and voice search|صفحة بداية بحتى 40 اختصاراً قابلاً للتعديل مع بحث صوتي.|Up to 40 editable shortcuts, voice search.|1DM|1|h|c|
+Search and start page|News feed and simple homepage switch|موجز أخبار اختياري (Google/Bing) مع إمكانية الحجب ومفتاح «صفحة بسيطة».|Optional news feed with blocking; "simple homepage" switch.|1DM|1|m|c|
+Search and start page|In-browser search to download|البحث داخل التطبيق ثم الضغط على Download في النتيجة.|In-app browser with search and a Download action on results.|4K Video Downloader Plus|1|h|l|Vendor page only
+Toolbar and gestures|Bottom address bar|وضع شريط العنوان في الأسفل.|Layout option.|1DM; Download Navi|1|h|c|
+Toolbar and gestures|Address bar actions|أكثر من 50 إجراء قابل للتعيين في شريط العنوان مع إخفاء زر Download وعرض الرابط بدون المخطط.|50+ assignable actions; hide Download button; URL without scheme.|1DM|1|h|c|
+Toolbar and gestures|Reorderable shortcut / menu strip|شريط اختصارات وقائمة متصفح قابلة لإعادة الترتيب مع ألوان للأيقونات.|50+ actions, reorderable browser menu, icon colours.|1DM|1|h|c|
+Toolbar and gestures|One-hand mode and gesture options|وضع اليد الواحدة وارتفاع إيماءة الحافة وتجاوز إيماءات النظام وسلوك الضغط المطوّل على Back.|One-hand mode, edge-gesture height, override system gesture navigation.|1DM|1|h|c|Predictive back is default at target SDK 36
+Toolbar and gestures|Movable floating browser button|زر متصفح عائم قابل للتحريك والتبديل مع زر الإجراء.|Movable browser button, swap with action button.|1DM|1|h|c|
+System integration|Top menu Send and Open|إرسال الصفحة الحالية أو فتحها في تطبيق آخر من القائمة العلوية.|Send (share) and Open for the current page (ADM 6.4.0); Turbo "open link in external browser".|ADM; Turbo DM|0|h|c|
+System integration|Registered as a system browser|إضافة المتصفح المدمج إلى قائمة متصفحات النظام وإمكانية جعله الافتراضي.|Added to the system browser list (ADM 6.4.0); AB DM can be the default browser, which is how its link interception works.|ADM; AB DM|0|h|c|
+System integration|Separate launcher icon for the browser|إعداد يضع أيقونة مستقلة للمتصفح في الـ launcher.|Launcher icon setting.|ADM; Download Navi; AB DM|0|h|c|
+System integration|Disable browser from system|خيار يزيل المتصفح من قائمة متصفحات النظام ومعالجة الروابط.|Settings > Browser > "Disable Browser from System" (7.5).|ADM; Download Navi|0|h|c|
+System integration|Hide browser from the app menu|إخفاء مدخل المتصفح من قائمة التطبيق.|Third independent switch.|Download Navi|1|h|c|
+System integration|Tabs-only left menu and selection mode|قائمة يسرى للمتصفح تعرض التبويبات فقط مع وضع تحديد العناصر.|Left menu reworked (6.2.4, 7.22o).|ADM|0|h|c|
+System integration|Home-screen shortcut to the WebView|اختصار على الشاشة الرئيسية يفتح المتصفح المدمج مباشرة مع تخطي النافذة عند المشاركة.|Shortcut to WebView; skip dialog on share.|Aria2App|1|h|c|

@@ -1,0 +1,47 @@
+45 Counter({'R1a': 40, 'R1b': 5})
+Counter({'W2': 28, 'W1': 17, 'W3': 13, 'W4': 5})
+R1a|A-0047|T0|FR-006|W2 FDM Android NOT FOUND
+R1a|A-0064|T0|FR-003|W1 status likely
+R1a|A-0075|T0|FR-003|W1 status likely
+R1a|A-0136|T0|FR-005|W2 JDownloader 2 NOT FOUND
+R1a|A-0223|T0|FR-031|W1 status likely
+R1a|A-0246|T0|FR-032|W1 status likely
+R1a|A-0269|T0|FR-033|W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|A-0270|T0|FR-033|W2 IDM NOT FOUND
+R1b|A-0343|T0|FR-048|W2 FDM desktop NOT FOUND
+R1b|A-0380|T0|FR-049|W2 FDM desktop NOT FOUND
+R1b|ADM-0226|T0|FR-052|W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|A-0512|T0|FR-073|W1 status likely
+R1a|A-0514|T0|FR-073|W1 status likely
+R1a|A-0543|T0|FR-074|W1 status likely
+R1a|ADM-0552|T0|FR-085|W1 status likely
+R1a|B-0075|T0|FR-083|W1 status likely
+R1a|B-0087|T0|FR-083|W2 JDownloader 2 NOT FOUND
+R1a|B-0088|T0|FR-083|W3 FDM Android stale link re-checked: PARTIAL
+R1a|B-0110|T0|FR-085|W2 FDM desktop NOT FOUND
+R1b|B-0221|T0|FR-108|W1 status likely
+R1b|B-0366|T0|FR-143|W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|B-0496|T0|FR-166|W2 JDownloader 2 NOT FOUND
+R1a|B-0497|T0|FR-166|W2 JDownloader 2 NOT FOUND
+R1a|B-0556|T0|FR-167|W1 status likely
+R1a|B-0579|T0|FR-167|W3 ADM stale link re-checked: PARTIAL; W4 T0 without admissible ADM evidence (ADM PARTIAL, no APK ID)
+R1a|B-0595|T0|FR-177|W2 IDM NOT FOUND
+R1a|B-0642|T0|FR-179|W1 status likely
+R1a|B-0653|T0|FR-179|W1 status unverified; W2 IDM NOT FOUND
+R1a|B-0599|T1|FR-177|W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|C-0062|T0|FR-197|W2 ADM NOT FOUND; W3 ADM stale link re-checked: NOT FOUND; W4 T0 without admissible ADM evidence (ADM NOT FOUND, no APK ID)
+R1a|C-0071|T0|FR-198|W3 FDM Android stale link re-checked: PARTIAL
+R1a|C-0142|T0|FR-222|W2 ADM NOT FOUND; W3 ADM stale link re-checked: NOT FOUND; W4 T0 without admissible ADM evidence (ADM NOT FOUND, no APK ID)
+R1a|C-0151|T0|FR-219|W1 status likely
+R1a|C-0193|T0|FR-217|W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|C-0206|T0|FR-232|W2 ADM NOT FOUND; W3 ADM stale link re-checked: NOT FOUND; W4 T0 without admissible ADM evidence (ADM NOT FOUND, no APK ID)
+R1a|C-0222|T0|FR-236|W2 1DM / 1DM+ NOT FOUND
+R1a|C-0235|T0|FR-234|W2 1DM / 1DM+ NOT FOUND; W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|C-0238|T3|FR-236|W1 status unverified
+R1a|ADM-0551|T0|FR-246|W1 status likely
+R1a|C-0367|T0|FR-262|W2 FDM Android NOT FOUND; W3 FDM Android stale link re-checked: NOT FOUND
+R1a|C-0388|T1|FR-270|W2 IDM NOT FOUND
+R1a|C-0467|T0|FR-294|W1 status likely; W2 ADM NOT FOUND; W4 T0 without admissible ADM evidence (ADM NOT FOUND, no APK ID)
+R1a|C-0468|T1|FR-294|W2 JDownloader 2 NOT FOUND
+R1a|C-0473|T1|FR-294|W2 FDM Android CONTRADICTED
+R1a|C-0511|T0|FR-302|W2 1DM / 1DM+ CONTRADICTED

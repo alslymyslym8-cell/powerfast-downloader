@@ -1,0 +1,76 @@
+Stream protocols|Progressive media files|تنزيل ملفات MP4/WebM/MP3 المفردة عبر HTTP مع range requests.|Simplest case; core HTTP engine.|ADM; 1DM; IDM; all others|0|h|c|
+Stream protocols|HLS (m3u8) download|تحليل قوائم m3u8 وتنزيل المقاطع بالترتيب ودمجها.|Master/media playlist parsing; Neat merges to one .ts; AB DM non-encrypted HLS only.|ADM; 1DM; IDM; XDM; AB DM; Neat DM; Rayburst; Ghost Downloader 3; Brisk; yt-dlp; N_m3u8DL-RE; streamlink|0|h|c|Media3 HLS parser (Apache-2.0) or own
+Stream protocols|HLS AES-128 clear-key decryption|فك تشفير مقاطع HLS المشفّرة بـ AES-128 حين يكون المفتاح معلناً في القائمة.|Not DRM; key URI served to any authorised client.|1DM; yt-dlp; N_m3u8DL-RE; streamlink|1|h|c|ADM unverified; javax.crypto AES-CBC
+Stream protocols|HLS key and IV supplied by the user|تزويد مفتاح HLS و IV يدوياً عبر معاملات الرابط m3u8_key_base64 و m3u8_iv_base64.|1DM URL parameters (17.0); streamlink key-URI override.|1DM; streamlink|1|h|c|Only for AES-128 clear-key streams, never for DRM
+Stream protocols|HLS fMP4 / CMAF segments|دعم مقاطع fMP4 مع init segment بدل TS.|Concatenate init + fragments, then remux.|yt-dlp; N_m3u8DL-RE; Media3|3|m|l|
+Stream protocols|HLS discontinuities and ad-segment filtering|تقسيم أو إسقاط الأقسام عند وسوم discontinuity وفلترة مقاطع الإعلانات بكلمة مفتاحية.|--hls-split-discontinuity; --ad-keyword.|yt-dlp; N_m3u8DL-RE|3|m|c|
+Stream protocols|MPEG-DASH (MPD) download|تحليل manifest من نوع MPD وتنزيل representations.|Periods, adaptation sets, segment templates/timelines.|ADM; 1DM; XDM; Rayburst; Ghost Downloader 3; yt-dlp; N_m3u8DL-RE; streamlink|0|h|c|IDM DASH by name is unverified
+Stream protocols|DASH live (dynamic MPD)|تسجيل بث DASH مباشر مع إعادة تحميل الـ manifest.|Harder than HLS live.|streamlink; N_m3u8DL-RE|3|m|c|
+Stream protocols|Smooth Streaming (ISM)|دعم صيغة Microsoft Smooth Streaming.|ISM manifests.|N_m3u8DL-RE; Media3|3|m|c|
+Stream protocols|Merge separate audio and video|دمج مساري الصوت والفيديو المنفصلين في ملف واحد.|IDM since 6.40; 1DM for new or existing downloads (20.0); XDM muxes MP4 without ffmpeg; NewPipe muxes.|IDM; 1DM; XDM; NewPipe; yt-dlp; JDownloader; cobalt; Persepolis|1|m|c|ADM unverified
+Stream protocols|Force merge with missing parts|فرض الدمج حتى مع وجود أجزاء ناقصة في m3u8/mpd.|Force merge (12.5).|1DM|1|h|c|
+Stream protocols|TS to MP4 conversion|تحويل ناتج TS إلى MP4 بعد الاكتمال مع الرجوع إلى TS عند الفشل.|ADM converts after completion; 1DM auto-convert with fallback to TS; IDM built-in.|ADM; 1DM; IDM|0|m|c|
+Stream protocols|MP4 instead of TS switch|عرض MP4 بدل TS وإمكانية إيقاف TS من الإعدادات.|IDM 6.43.|IDM|2|m|c|
+Stream protocols|MKV output|تجميع بعض الـ streams في حاوية MKV.|IDM MKV muxing; Rayburst MP4/MKV output.|IDM; Rayburst; Seal|1|m|c|
+Stream protocols|MPEG-TS container for live HLS|كتابة TS حتى تبقى التسجيلات الجزئية قابلة للتشغيل.|--hls-use-mpegts.|yt-dlp|3|h|c|
+Stream protocols|Track selection filters|اختيار أو إسقاط مسارات الفيديو والصوت والترجمة حسب اللغة و codec والدقة و fps والقنوات والمدى الديناميكي.|N_m3u8DL-RE select/drop language; Media3 DownloadHelper; Rayburst track selection.|N_m3u8DL-RE; Media3; Rayburst|2|m|c|
+Stream protocols|Multi-audio and multi-subtitle muxing|إبقاء عدة لغات في ملف MKV/MP4 واحد مع وسوم اللغة واستيراد مسارات خارجية.|--mux-import.|N_m3u8DL-RE; yt-dlp|3|m|c|
+Stream protocols|Partial range of a stream|تنزيل فترات أو أجزاء محددة فقط من الـ stream.|--custom-range, VOD part selection.|N_m3u8DL-RE; yt-dlp|3|m|c|
+Stream protocols|Download sections / clip by time or chapter|تنزيل مدى زمني أو فصول محددة فقط.|yt-dlp --download-sections; Seal clip start/end (experimental); Ghost Downloader 3 clip selection.|yt-dlp; YTDLnis; Seal; Ghost Downloader 3|1|m|c|Frame-accurate cuts need re-encode
+Stream protocols|Multi-cut with merge|عدد غير محدود من القصّات بالتوقيت أو الفصل مع دمجها في ملف واحد وفرض keyframes.|Unlimited cuts, merge cuts, force keyframes.|YTDLnis|1|m|c|
+Stream protocols|Crop video|قص إطار الفيديو بنسبة الأبعاد والمقاسات والإزاحات.|Aspect ratio, dimensions, offsets.|YTDLnis|1|l|c|Needs re-encode
+Stream protocols|Binary merge vs remux modes|اختيار بين الدمج الثنائي المباشر أو concat عبر ffmpeg.|Several concat modes.|N_m3u8DL-RE|3|m|c|
+Stream protocols|Concurrent fragment downloads|تنزيل عدة مقاطع HLS/DASH بالتوازي.|yt-dlp -N; N_m3u8DL-RE default 10 threads; streamlink 1–10.|yt-dlp; N_m3u8DL-RE; streamlink; Seal; YTDLnis|1|h|c|
+Stream protocols|Skip or abort on unavailable fragments|اختيار هل يُعد المقطع المفقود خطأً قاتلاً.|--skip-unavailable-fragments / --abort-on-unavailable-fragments.|yt-dlp|3|h|c|
+Stream protocols|Keep fragments|الاحتفاظ بالمقاطع الخام بعد الدمج.|Keep raw segments; YTDLnis also has "no .part files".|yt-dlp; N_m3u8DL-RE; YTDLnis|1|h|c|
+Stream protocols|HTTP chunk size for throttled hosts|طلب ranges بحجم ثابت لتفادي الخنق من الخادم.|--http-chunk-size (YouTube throttles chunks above 10 MB).|yt-dlp|3|h|c|
+Stream protocols|Throttle detection with re-extraction|إعادة الاستخراج عندما تهبط السرعة تحت حد معيّن.|--throttled-rate.|yt-dlp|3|m|c|
+Stream protocols|Separate retry counters and backoff|عدّادات منفصلة لإعادة محاولة الملف والمقطع والمستخرج مع دوال انتظار.|YTDLnis retries, fragment retries, socket timeout, buffer size.|yt-dlp; gallery-dl; streamlink; N_m3u8DL-RE; YTDLnis|1|h|c|
+Stream protocols|Offline cache download with requirements|تنزيل مسارات مختارة إلى cache مفهرس مع شروط الشبكة والخمول والشحن.|Media3 DownloadManager/DownloadService; output is a cache, not a portable file.|Media3|3|m|c|Export step needed
+Stream protocols|blob: / MSE playback detection|اكتشاف التشغيل عبر MediaSource و blob: والتقاط طلبات الـ manifest بدلاً منه.|Network sniffers capture m3u8/mpd requests.|Video DownloadHelper; IDM; 1DM|1|m|l|JS hook details unverified
+Stream protocols|HLS redundant-stream failover and interstitials|التحويل إلى موقع بديل عند خطأ التحميل ودعم وسوم interstitial.|Media3 1.10 (playback).|Media3|3|m|c|
+Stream protocols|SABR-era YouTube delivery handling|التعامل مع بروتوكول YouTube التكيّفي الجديد بتغيير العملاء.|Workaround in NewPipe Extractor v0.26.3.|yt-dlp; NewPipe|1|l|l|Follow upstream only
+Stream protocols|RTMP / MMS / RTSP legacy streams|تنزيل بروتوكولات البث القديمة RTMP و MMS و RTSP.|IDM MMS, RTMP resume and resolution selection; EagleGet MMS, RTSP; FDM 3.9 FLV, RTSP, MMS.|IDM; EagleGet; FDM; FlashGet; yt-dlp|2|l|c|Low value; via FFmpeg if demanded
+Stream protocols|Adobe HDS|دعم بث Adobe HDS.|XDM v7/8 legacy.|XDM|2|l|c|Obsolete
+Live streams|Live stream recording|تسجيل البث المباشر الجاري مع الاستمرار في الخلفية.|Ghost Downloader 3 records live M3U8 on Android in the background; Rayburst live recording.|Ghost Downloader 3; yt-dlp; streamlink; N_m3u8DL-RE; Video DownloadHelper; Rayburst|1|m|c|dataSync foreground service capped at 6 h per 24 h on target 35+
+Live streams|Live stream stop-and-save|إيقاف تسجيل البث المباشر والاحتفاظ بما تم تنزيله.|Stop and keep a live broadcast (6.15).|IDM|2|h|c|
+Live streams|Live from start|إرجاع البث المباشر والتقاطه من بدايته (تجريبي).|--live-from-start.|yt-dlp; YTDLnis|1|m|c|
+Live streams|Wait for scheduled video|الانتظار حتى يبدأ العرض الأول أو البث مع فترة إعادة محاولة.|--wait-for-video; streamlink --retry-streams.|yt-dlp; streamlink; YTDLnis|1|m|c|
+Live streams|Live edge, DVR window and catch-up|البدء من N مقطع قبل الحافة الحية وتحديد المدة واللحاق من وقت سابق.|--live-catchup, record limit, wait time, idle timeout.|streamlink; N_m3u8DL-RE|3|m|c|
+Live streams|Real-time merge while recording|دمج المقاطع الحية فوراً أثناء التسجيل.|Pipe-mux to ffmpeg.|N_m3u8DL-RE|3|l|c|ffmpeg pipes are awkward on Android; TS append is simpler
+Live streams|Record while playing|الكتابة إلى ملف والتشغيل في نفس الوقت.|streamlink -r.|streamlink|3|m|c|
+Live streams|Low-latency and platform options|خيارات خاصة بالمنصات مثل Twitch low-latency وتفضيل codec.|API headers that can avoid ads.|streamlink|3|l|c|
+Site authentication|Cookies from an installed browser profile|قراءة cookies مباشرة من ملف تعريف متصفح مثبت.|--cookies-from-browser.|yt-dlp; gallery-dl|3|b|c|Platform limit: Android app sandboxes; use in-app WebView login
+Site authentication|Username / password, 2FA and netrc|تسجيل الدخول للمواقع ببيانات الاعتماد.|-u/-p, --twofactor, --netrc.|yt-dlp; gallery-dl|3|m|c|Store in Keystore-backed storage
+Site authentication|OAuth login to sites|تدفقات OAuth لمواقع مثل Pixiv و DeviantArt و Flickr و Reddit و Tumblr.|Token flows.|gallery-dl|3|m|c|
+Site authentication|Video password|كلمة مرور لكل فيديو محمي.|--video-password.|yt-dlp; streamlink|3|m|c|
+Site authentication|TV-provider (Adobe Pass) login|تسجيل دخول مزوّد الكابل الأمريكي.|Adobe Pass auth.|yt-dlp|3|l|c|Niche
+Site authentication|Cookie injection into the native extractor|تمرير cookies إلى المستخرج الداخلي للفيديوهات الخاصة.|Cookies into NewPipe Extractor (1.9.1).|YTDLnis|1|m|c|
+Metadata|Embed thumbnail / cover art|تضمين الصورة المصغّرة كغلاف داخل ملف الصوت أو الفيديو.|Crop artwork to square; thumbnail format conversion.|yt-dlp; Seal; YTDLnis; spotDL|1|m|c|
+Metadata|Save thumbnail as file|حفظ الصورة المصغّرة كملف مستقل.|Option.|Seal; yt-dlp|1|h|c|
+Metadata|Embed metadata tags|تضمين وسوم العنوان والفنان والألبوم والتاريخ داخل الملف.|--embed-metadata.|yt-dlp; Seal; YTDLnis; spotDL|1|m|c|jaudiotagger licence not verified
+Metadata|Edit metadata before download|تعديل وسوم العنوان والمؤلف والألبوم والمسار والقرص والسنة والنوع مع تعبئة تلقائية.|Title, author, album, track, disc, year, genre and more; autofill.|YTDLnis|1|m|c|
+Metadata|Album-artist and playlist-as-album options|وضع كل الفنانين في album-artist واستخدام اسم القائمة كألبوم.|Tagging options.|YTDLnis|1|m|c|
+Metadata|Parse / replace metadata by regex|استخراج حقول من العنوان بـ regex والاستبدال فيها.|--parse-metadata, --replace-in-metadata.|yt-dlp|3|m|c|
+Metadata|Embed chapters|كتابة علامات الفصول داخل الملف.|--embed-chapters.|yt-dlp; YTDLnis|1|m|c|
+Metadata|Split by chapters|ملف مستقل لكل فصل.|--split-chapters.|yt-dlp; Seal; YTDLnis|1|m|c|
+Metadata|Remove chapters by regex|قص الفصول التي يطابق عنوانها نمطاً.|--remove-chapters.|yt-dlp|3|m|c|
+Metadata|Embed info JSON|إرفاق JSON البيانات الوصفية الكامل داخل MKV.|--embed-info-json.|yt-dlp|3|m|c|
+Metadata|Metadata sidecar files|كتابة ملفات JSON أو وصف أو رابط بجانب الوسائط.|--write-info-json / description; gallery-dl metadata; YTDLnis save description, disable info-json.|yt-dlp; gallery-dl; YTDLnis|1|h|c|
+Metadata|Lyrics fetch and embed|جلب كلمات الأغاني المتزامنة أو العادية وتضمينها أو حفظها كملف .lrc مع إزاحة.|lrclib.net (registered client); synced or plain; offset.|YTDLnis; spotDL|1|h|c|
+Metadata|Internet shortcut files|كتابة ملف اختصار .url/.webloc/.desktop بجانب الوسائط.|--write-link.|yt-dlp|3|h|c|
+Metadata|Extended attributes|تخزين رابط المصدر في xattrs الملف.|--xattrs.|yt-dlp|3|l|c|Not meaningful on Android shared storage
+Metadata|Comments download|حفظ تعليقات الفيديو بحدود.|max_comments extractor arg.|yt-dlp; Instaloader|3|m|c|
+Metadata|Container fixups|إصلاح تلقائي لأعطال الحاوية المعروفة (AAC مشوّه، DASH m4a).|--fixup.|yt-dlp|3|m|c|
+Metadata|Concatenate playlist into one file|ضم عناصر القائمة في ملف واحد.|--concat-playlist; N_m3u8DL-RE concat.|yt-dlp; N_m3u8DL-RE|3|m|c|
+SponsorBlock|SponsorBlock: mark segments as chapters|تحويل المقاطع المبلّغ عنها جماعياً إلى فصول.|Categories: sponsor, self-promo, interaction, intro, outro, preview, filler, non-music, highlight.|yt-dlp; YTDLnis; Seal|1|m|c|Database licence not confirmed (commercial use unknown)
+SponsorBlock|SponsorBlock: remove segments|قص تلك المقاطع من الملف مع خيار فرض keyframes.|Remove chosen categories.|yt-dlp; YTDLnis; Seal|1|m|c|Exact cuts need re-encode
+SponsorBlock|SponsorBlock custom API URL|تحديد عنوان API مخصّص لـ SponsorBlock.|Custom API URL.|YTDLnis|1|h|c|
+SponsorBlock|Privacy-preserving segment lookup|الاستعلام بأول 4–32 حرفاً من SHA-256 لمعرّف الفيديو كي لا يعرف الخادم الفيديو بالضبط.|Hash-prefix query.|SponsorBlock API|3|h|c|
+SponsorBlock|DeArrow and Return YouTube Dislike add-ons|إضافات تشغيل DeArrow و RYD.|Playback add-ons.|LibreTube|1|m|c|Playback only
+DRM|DRM detection and refusal|اكتشاف إشارات Widevine/PlayReady/FairPlay والتوقف مع رسالة واضحة عن القيود القانونية.|IDM shows a legal-restrictions message; yt-dlp declines DRM-only services; XDM 9 and cobalt exclude DRM.|IDM; yt-dlp; XDM; cobalt|2|h|c|Signal list (DASH ContentProtection, SAMPLE-AES key formats, EME requests) still to compile
+DRM|Panel for protected content with fallback attempt|لوحة اختيارية على الفيديو المحمي تحاول بروتوكولاً غير محمي قبل عرض تحذير القيود القانونية.|Optional IDM panel.|IDM|2|m|c|Only an unprotected variant may be fetched
+DRM|DRM play-request handling option|خيار يحدد كيف يرد المتصفح على طلبات تشغيل DRM مما قد يجعل الموقع يعود إلى m3u8 قابل للالتقاط.|1DM option (Lite 5.0).|1DM|1|m|c|Needs legal review; never decrypt
+DRM|Key-supplied CENC decryption|فك تشفير المحتوى بمفاتيح يزوّدها المستخدم.|N_m3u8DL-RE --key with mp4decrypt/shaka-packager.|N_m3u8DL-RE|3|b|c|illegal, detect and refuse (17 U.S.C. §1201 and equivalents)
+DRM|CDM key extraction / licence-server spoofing / RTMPE|تجاوز DRM باستخراج مفاتيح CDM أو انتحال خادم التراخيص أو تنزيل RTMPE.|Not offered by reputable tools; a 2013 German ruling treated RTMPE download in JDownloader nightlies as unlawful.|none (JDownloader nightly, historical)|3|b|c|illegal, detect and refuse
+DRM|Licensed offline DRM playback|تراخيص offline شرعية مرتبطة بتنزيل لمحتوى مرخّص للمشغّل نفسه.|Media3 key-set ids.|Media3|3|l|c|Not applicable to a generic downloader

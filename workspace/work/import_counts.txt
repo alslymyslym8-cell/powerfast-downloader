@@ -1,0 +1,20 @@
+186 class_letter_changed
+2343 conf_changed
+2367 total
+4 ('ADJ-011', 'class')
+23 ('AND-001', 'class')
+419 ('AND-001', 'label/conf')
+26 ('AND-002', 'class')
+1100 ('AND-002', 'label/conf')
+58 ('AND-005', 'class')
+175 ('AND-005', 'label/conf')
+43 ('AND-006', 'class')
+286 ('AND-006', 'label/conf')
+10 ('AND-028', 'class')
+103 ('AND-028', 'label/conf')
+5 ('AND-029', 'class')
+98 ('AND-029', 'label/conf')
+3 ('TEC-041', 'class')
+2 ('TEC-069', 'class')
+1 ('TEC-076; TEC-074', 'class')
+11 ('none (document or standard)', 'class')

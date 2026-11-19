@@ -1,0 +1,553 @@
+0001|M|C-0001|Queue tab; C-0001 lists the ADM tab labels
+0002|M|C-0001;C-0005;C-0406|Finished tab with badge counter
+0003|M|C-0001;C-0010;C-0035;A-0387|Torrents tab/filter in list header
+0004|M|C-0001|All tab/filter label named in C-0001
+0005|M|C-0129;C-0071;B-0061;C-0097|Add action / FAB opens Editor
+0006|M|C-0053;C-0129;A-0512;C-0459|Start all (menu action; intent variant is C-0459)
+0007|M|C-0053;C-0129;A-0512;C-0459|Stop all
+0008|M|C-0054;C-0129|Clear all with Clear list? confirmation
+0009|M|C-0060;C-0129|Clear failed
+0010|M|C-0060;C-0129|Clear successful
+0011|M|A-0380;C-0129|To seed all = baseline "Seeding All"
+0012|M|C-0041;C-0129|Search in list by name
+0013|M|C-0359;C-0129|Help menu FAQ / Chat / Email
+0014|M|C-0129|umbrella: "List" overflow button is named in the main-menu actions row
+0015|M|C-0032;C-0129|Filter button opens the filter/sort drawer
+0016|M|C-0129|umbrella: Settings entry named in main-menu actions row
+0017|M|C-0129;B-0169|Browser entry opens built-in browser
+0018|M|C-0327;C-0129|Exit program
+0019|M|C-0050;C-0052;C-0049|Select all in multi-select mode
+0020|M|C-0052|Invert selection
+0021|M|C-0052|Interval (range) selection named in C-0052
+0022|M|C-0195|"Service is started" toast named in C-0195
+0023|M|C-0120|Empty-list placeholder
+0024|M|C-0081;A-0046;C-0062|Start selected download
+0025|M|C-0081;A-0046;C-0062|Stop selected download
+0026|M|C-0085;C-0081;A-0046|Restart with confirmation
+0027|M|C-0086;C-0081|Delete with choices (list only / with file / torrent variants)
+0028|M|C-0086|Delete with file
+0029|M|C-0086|Delete with .torrent (named in C-0086)
+0030|M|C-0086|Delete with torrent and files (named in C-0086)
+0031|M|C-0090;C-0081|Open Properties window
+0032|M|C-0088;C-0081;A-0143|Edit re-opens item in Editor incl. link (A-0143 upgraded)
+0033|M|C-0083;C-0081|Send / share finished file
+0034|M|C-0082;C-0081;B-0579;C-0062|Open finished file via system chooser
+0035|M|C-0125;A-0543;C-0081|Move up in queue
+0036|M|C-0125;A-0543;C-0081|Move down in queue
+0037|M|C-0125;A-0544;C-0081|To top (A-0544 upgraded)
+0038|M|C-0125;A-0544;C-0081|To bottom (A-0544 upgraded)
+0039|M|A-0352;C-0081|Force recheck = baseline "Force check"
+0040|M|A-0322;C-0081|Force announce = baseline "Manual announce"
+0041|M|A-0380;C-0081|To seed (single torrent)
+0042|M|C-0081|umbrella: "Options" overflow entry is named in the context-menu row
+0043|M|C-0205;C-0054|Clear list? confirmation
+0044|M|C-0205|Delete download? confirmation
+0045|M|C-0205;C-0085|Restart download? confirmation
+0046|M|C-0205;C-0018;B-0088|Warning before stopping a non-resumable download (B-0088 upgraded)
+0047|M|C-0327|Exit confirmation while downloads run (named in C-0327)
+0048|M|C-0327|Exit confirmation while scheduler is on (named in C-0327)
+0049|M|C-0124;A-0518|Stop or force start beyond the limit (A-0518 upgraded)
+0050|M|C-0123|Open or download again? prompt
+0051|M|C-0028;A-0546|Apply sorting? makes sort the queue order
+0052|M|C-0205|Close without saving? confirmation
+0053|M|C-0205;C-0358|Reset settings confirmation
+0054|M|C-0385;B-0211|Clear browser cache confirmation
+0055|M|C-0385;B-0211|Clear browser cookies confirmation
+0056|M|C-0385;B-0211|Clear browser history confirmation
+0057|X||Generic dialog button labels (OK, Cancel, Close, Yes, No); the only functional one, "Don't ask again", is already in C-0205
+0058|M|C-0067|Quick-options section "Downloading" (named in C-0067)
+0059|M|C-0067;C-0247|Quick option: folder for files
+0060|M|C-0067;A-0509|Quick slider: simultaneous downloads
+0061|M|C-0067;A-0002|Quick slider: threads per download
+0062|M|C-0067;C-0343;A-0112|Quick slider: download speed with MAX
+0063|M|C-0067;A-0016|Quick toggle: Smart download
+0064|M|C-0067;A-0047|Quick toggle: Auto-resume
+0065|M|A-0389;C-0067|Quick torrent options; this row supplies the option list A-0389 lacks
+0066|M|C-0067|umbrella: Notifications section of the drawer; its four quick toggles are not itemised in C-0067
+0067|M|C-0067|umbrella: Options section of the drawer; its five quick toggles are not itemised in C-0067
+0068|M|C-0328;B-0642|Exit after finishing toggle
+0069|M|C-0067;C-0119;C-0210|umbrella: Interface section of the drawer (quick toggles)
+0070|M|C-0210;C-0207|Quick dark-theme toggle
+0071|M|C-0130|Tools section in drawer
+0072|M|C-0130;C-0336;A-0282;B-0242|Open Site manager
+0073|M|C-0130;B-0110|Open Batch loading (B-0110 upgraded)
+0074|M|C-0354;B-0120;C-0130|Export downloads in txt file (now under drawer > Tools)
+0075|M|B-0117;C-0130|Import downloads from txt file
+0076|M|C-0361|App section of drawer
+0077|M|C-0047|Show folders toggle for torrent file tree
+0078|M|C-0033|Filter by category with ADM values
+0079|M|C-0034|Filter by status
+0080|M|C-0034;C-0023;C-0035;A-0387|Status filter values incl. Seeding
+0081|M|C-0036|Filter by time
+0082|M|C-0036|Time filter values
+0083|M|C-0026|Sorting keys in two directions
+0084|M|C-0026|Sort keys Order and Size
+0085|M|C-0097;B-0061|Editor screen (add / edit download)
+0086|M|C-0135;B-0063;B-0062|Multi-line link field with badges (B-0063 upgraded)
+0087|M|C-0135;B-0096;C-0097|Name field with auto-complete and size
+0088|M|C-0097;B-0061;A-0511|Editor Start (download now)
+0089|M|C-0097;B-0061;A-0511;B-0089|Editor Add (queue without starting)
+0090|X||Generic Close button of the Editor screen; no behaviour beyond dismissing the screen
+0091|M|C-0134;A-0142|Editor Refresh: re-request info / refresh outdated link (A-0142 upgraded)
+0092|M|C-0103;B-0030|Paste links from clipboard button
+0093|M|C-0058|Add all (multi-link), named in C-0058
+0094|M|C-0058;B-0062|Start all (multi-link)
+0095|M|C-0058;B-0062|Change all (multi-link)
+0096|M|A-0343|Choose files/folders inside a torrent from the Editor
+0097|N|B3|Editor "Streams" picker for a detected media stream; B-0301 (quality picker, T1) is only a possible relative, what is selectable is unverified, so kept as its own row
+0098|M|C-0098|Advanced section with per-row enable checkboxes
+0099|M|C-0100;B-0069|Per-download path
+0100|M|C-0100|Path state labels named in C-0100
+0101|M|C-0099;A-0003;B-0072;C-0098|Per-download threads slider
+0102|M|C-0099;A-0114;B-0073;C-0098|Per-download speed slider
+0103|M|A-0375;C-0098|Per-download upload speed for torrents (set in Editor, not only context menu)
+0104|M|C-0131;B-0093|Per-download category (B-0093 upgraded)
+0105|M|C-0132;A-0028;B-0077;A-0225;B-0625|Per-download Downloading flags incl. Only via Wi-Fi (A-0225, B-0625 upgraded)
+0106|M|B-0075;C-0098|Per-download Scheduler dialog; confirms B-0075 (was "likely")
+0107|M|C-0132;B-0653;C-0184;B-0654|Per-download After finishing actions (B-0653, B-0654, C-0184 upgraded)
+0108|M|A-0093;B-0076;B-0495;C-0096;A-0094;A-0095;B-0496;B-0497;B-0498;B-0501|Checksum MD5 / SHA-1 / SHA-256 in Editor (algorithm rows upgraded)
+0109|M|C-0105;A-0270;B-0078|Per-download User-Agent (A-0270, B-0078 upgraded)
+0110|M|C-0105;A-0246;B-0083|Per-download proxy from saved list (A-0246, B-0083 upgraded)
+0111|M|C-0133|Remember these settings
+0112|M|C-0133;C-0251|Remember this folder
+0113|N|C4|Cataloging checkbox inside the Editor folder options (per-download cataloging); baseline has only the global Cataloging setting (C-0258) and the path-state label (C-0100)
+0114|M|A-0136;B-0087|Duplicate-link handling with three choices (B-0087 upgraded)
+0115|M|C-0289;A-0148|Existing-file handling choices (A-0148 upgraded)
+0116|M|C-0134;A-0142;B-0194;B-0098|Source page remembered; refresh outdated link via Browser button (A-0142, B-0194, B-0098 upgraded)
+0117|M|A-0131;B-0022|Web-page links offered to ADM Browser
+0118|M|B-0110;C-0130|Batch loading mode (B-0110 upgraded; ADM placeholder is $ not *)
+0119|M|B-0110|Batch pattern with $ and leading zeros
+0120|M|B-0110;B-0111|Batch ranges: numbers with Step, letters A-Z (B-0111 upgraded; Step also relates to B-0114)
+0121|M|B-0110|Generate link list button
+0122|M|C-0248|Folder picker screen
+0123|M|C-0248;B-0070|New folder in picker (B-0070 upgraded)
+0124|M|C-0270;C-0269;C-0248|SD-card button in picker
+0125|M|C-0250;C-0248|Clear all remembered paths
+0126|M|C-0403|Give permission STORAGE prompt
+0127|M|C-0090|umbrella: property row Status named in C-0090
+0128|M|C-0090|umbrella: property row Name named in C-0090
+0129|M|C-0090|umbrella: property row Category named in C-0090
+0130|M|C-0090|umbrella: property row Path named in C-0090
+0131|M|C-0090|umbrella: property row Link named in C-0090
+0132|M|C-0090|umbrella: property row Percent named in C-0090
+0133|M|C-0090|umbrella: property row Size named in C-0090
+0134|N|A4|Torrent property row "Total size"; A-0390 / C-0090 only say "torrent rows" without naming it
+0135|M|C-0090|umbrella: property row Downloaded named in C-0090
+0136|M|C-0090|umbrella: property row Remaining named in C-0090
+0137|M|A-0392;A-0390|Torrent property Uploaded (A-0392 upgraded)
+0138|M|A-0392;A-0390|Torrent property Share ratio (A-0392 upgraded)
+0139|M|C-0090|umbrella: property row Speed named in C-0090
+0140|N|A4|Torrent property row "Upload" (current upload speed); not named in any baseline row
+0141|M|C-0090|umbrella: property row Download time named in C-0090
+0142|M|C-0090|umbrella: property row Time left named in C-0090
+0143|M|A-0392;A-0390|Torrent property Seeding time = share duration (A-0392 upgraded)
+0144|N|A4|Torrent property row "Availability"; not named in any baseline row
+0145|M|A-0392;A-0390|Torrent property Peers (A-0392 upgraded)
+0146|M|A-0392;A-0390|Torrent property Seeds (A-0392 upgraded)
+0147|M|A-0392;A-0390|Torrent property Leechers (A-0392 upgraded)
+0148|N|A4|Torrent property row "Selected files"; not named in any baseline row
+0149|N|A4|Torrent property row "Pieces" (count); A-0392 names only a piece map
+0150|N|A4|Torrent property row "Piece size"; not named in any baseline row
+0151|M|C-0090|umbrella: property row Threads named in C-0090
+0152|M|C-0090|umbrella: property row download speed limit ("speed limits" in C-0090)
+0153|M|C-0090|umbrella: property row upload speed limit ("speed limits" in C-0090)
+0154|M|C-0433;C-0090|Property row Message (last status/error)
+0155|M|C-0090|umbrella: property row Downloading flags named in C-0090
+0156|M|C-0090|umbrella: property row Scheduler named in C-0090
+0157|M|C-0090|umbrella: property row After finishing named in C-0090
+0158|M|C-0096;C-0090|Property row Checksum MD5 / SHA-1 / SHA-256
+0159|M|C-0018;C-0090;A-0032|Property row Resuming supported or not (A-0032 upgraded)
+0160|N|A4|Torrent property row "Creation time"; not named in any baseline row
+0161|M|C-0090|umbrella: property row Addition time named in C-0090
+0162|M|C-0090|umbrella: property row Starting time named in C-0090
+0163|M|C-0090|umbrella: property row Finishing time named in C-0090
+0164|N|A4|Torrent property row "Hash sum" (info-hash); not named in any baseline row
+0165|N|A4|Torrent property row "Comment"; not named in any baseline row
+0166|N|A4|Torrent property row "Created in app" (creating client); not named in any baseline row
+0167|M|C-0090|umbrella: property row User-Agent named in C-0090
+0168|M|C-0090|umbrella: property row Proxy named in C-0090
+0169|N|A4|Trackers label/list in torrent Properties; baseline has tracker editing (A-0315, T1, unproven for ADM) but no tracker display row
+0170|M|C-0084;C-0195|"copied" toast when a property value is tapped
+0171|M|C-0084|Copy link in Properties
+0172|M|C-0336;A-0282;B-0242|Site manager screen with site list and Clear all
+0173|M|C-0336|Site manager field: Site (host)
+0174|M|C-0336|Site manager field: folder for files
+0175|M|C-0336;A-0513|Per-site simultaneous downloads (A-0513 upgraded)
+0176|M|C-0336;A-0026;B-0244;C-0338|Per-site threads per download (A-0026, B-0244, C-0338 upgraded)
+0177|M|C-0336|Site manager field: download speed
+0178|M|C-0336;A-0391|Torrent profile: simultaneous seeding
+0179|M|C-0336;A-0391|Torrent profile: upload speed
+0180|M|C-0336;A-0282;B-0242|Site manager Downloading flags
+0181|M|C-0336|Site manager field: User-Agent
+0182|M|C-0336|Site manager field: Proxy
+0183|M|C-0247|Default folder for files (with SAF URI)
+0184|M|A-0085|Create empty file (pre-allocation)
+0185|M|A-0047|Auto-resume after errors and connection breaks
+0186|M|A-0237;A-0248|Global proxy with saved proxy list (host:port; no type/auth strings). A-0237 and A-0248 upgraded; no baseline row was T0 for proxy
+0187|M|C-0339;A-0224;B-0626|Use profiles for each connection type
+0188|M|C-0339|Profile being edited selector
+0189|M|C-0339|Profile names named in C-0339
+0190|M|A-0509;C-0339;A-0514;B-0627|Simultaneous downloads per connection profile (A-0514, B-0627 upgraded)
+0191|M|A-0002;A-0001;C-0339|Threads per download per profile, defaults 4 / 6 / 5
+0192|M|A-0112;C-0339|Download speed limit per profile; top step = MAX
+0193|M|C-0339;A-0006|Minimum size of thread in kbyte (A-0006 upgraded)
+0194|M|A-0075;A-0064;A-0065|Maximum number of errors, default 128 (A-0065 upgraded)
+0195|M|A-0064|Pause after error in seconds, default 16; A-0064 description corrected (aria2 retry-wait row A-0068 left T1: its 503 behaviour is unproven for ADM)
+0196|N|A1|Multi-Threading algorithm choice Classic / Smart per connection profile; A-0016 covers only the Smart download toggle and it is not proven to be the same setting
+0197|X||Value labels (Classic, Smart) of setting ADM-0196; already listed in that row, no separate feature
+0198|M|A-0268;A-0271;A-0269;B-0207;C-0339|Download User-Agent presets per profile (A-0268, A-0269, A-0271 upgraded)
+0199|M|A-0268;B-0207|Custom User-Agent text for downloads
+0200|M|C-0367|Tip: try Smart download (named in C-0367)
+0201|M|C-0367;A-0085|Tip: turn off empty-file creation (named in C-0367)
+0202|M|C-0279;A-0091;A-0039|Warning: files over 4 GB need exFAT/NTFS (A-0091 upgraded)
+0203|M|C-0269|Warning: SD card writable only in app temp folder (named in C-0269)
+0204|N|A4|"Download torrents" master switch for the torrent engine; A-0388 does not enumerate options and A-0292 is the engine itself
+0205|M|A-0347|Sequential download for torrents (A-0347 upgraded)
+0206|M|A-0316|Default trackers list (A-0316 upgraded)
+0207|M|A-0380|Seeding torrents switch
+0208|M|A-0370|Simultaneous seeding limit, default 5 (A-0370 upgraded)
+0209|M|A-0375;A-0374|Global upload speed limit (A-0374 upgraded)
+0210|M|A-0381|Limit share ratio (A-0381 upgraded)
+0211|M|A-0382|Limit seeding time in minutes (A-0382 upgraded)
+0212|M|A-0358;B-0552;C-0256|Individual torrent settings: separate folder and cataloging
+0213|M|A-0358;B-0552;C-0256|Cataloging for torrents
+0214|M|A-0358;B-0552;C-0256|Folder for torrent files
+0215|M|A-0363;B-0681|Auto-add torrents from a watch directory (A-0363, B-0681 upgraded)
+0216|N|A4|"Remove added torrents" from the watch directory after import; no baseline row names this option
+0217|M|A-0363;B-0681|Watch directory picker
+0218|M|A-0338|Global number of connections, default 210 (A-0338 upgraded)
+0219|M|A-0338|Connections per torrent, default 70
+0220|M|A-0338|Upload slots per torrent, default 4
+0221|M|A-0306|Use DHT (A-0306 upgraded)
+0222|M|A-0310|Use LSD (A-0310 upgraded)
+0223|M|A-0326|Use uTP (A-0326 upgraded)
+0224|M|A-0328|Use UPnP (A-0328 upgraded)
+0225|M|A-0328|Use NAT-PMP (A-0328 upgraded)
+0226|N|A4|"Incoming connections" switch (allow incoming peers; key TORR_OUTGOING); no baseline row for it
+0227|M|A-0334|Anonymous mode (A-0334 upgraded from T2)
+0228|M|A-0327|Encryption mode disable / prefer / require (A-0327 upgraded)
+0229|M|A-0327|Encryption mode values
+0230|M|A-0327|Sub-setting: apply encryption to incoming connections; add to A-0327 description
+0231|M|A-0327|Sub-setting: apply encryption to outgoing connections; add to A-0327 description
+0232|M|A-0329|Use random port (A-0329 upgraded)
+0233|M|A-0329|Port range start, default 37000
+0234|M|A-0329|Port range end, default 57010
+0235|X||Hidden/legacy preference keys with no visible string, so no provable user-facing setting; related rows A-0411, A-0357 and C-0298 must stay non-T0
+0236|N|A4|Torrent status text "checking files"; not in the status rows C-0023 / C-0432
+0237|N|A4|Torrent status text "torrent error"; not in the status rows C-0023 / C-0432
+0238|M|C-0195|Pop-up messages after finishing
+0239|M|C-0136;A-0040|Service icon in notification bar (needs restart)
+0240|M|C-0145|Service notification priority
+0241|M|C-0145|Priority values max..min
+0242|M|C-0146|Service notification on lock screen
+0243|M|C-0143;C-0144;C-0138|Command buttons on service notification
+0244|M|C-0194|Show command names
+0245|M|C-0193|Statistics in service notification
+0246|M|C-0193|Statistic names
+0247|M|C-0139;C-0148;C-0142|Per-download notifications toggle "Icons downloads" (C-0148 upgraded)
+0248|M|C-0145|Per-download notification priority
+0249|M|C-0146|Per-download notifications on lock screen
+0250|M|C-0147|Clear notifications after closing program
+0251|M|C-0164|Vibration master switch
+0252|M|C-0165;C-0198|Vibration of intercept, 50 ms
+0253|M|C-0165;C-0164|Vibration of success, 150 ms
+0254|M|C-0165|Vibration of error, 300 ms
+0255|M|C-0165;C-0198|Vibration of total finish, 500 ms
+0256|M|C-0161;C-0166|Sounds master switch
+0257|M|C-0166;C-0198;C-0162|Sound of intercept
+0258|M|C-0166;C-0161|Sound of success
+0259|M|C-0166|Sound of error
+0260|M|C-0166;C-0198|Sound of total finish
+0261|M|C-0162|Sound source Internal / External
+0262|M|C-0197|Audio stream for sounds
+0263|M|C-0197|Stream values
+0264|M|C-0367;C-0136|Tip: service icon keeps the app alive (named in C-0367)
+0265|M|C-0364|Add downloads to top / bottom of list
+0266|M|C-0364|Values top / bottom
+0267|M|B-0640;C-0328;B-0642;C-0132|Global After finishing actions: Send, Delete, Open, Exit, turn off Wi-Fi
+0268|M|B-0641;C-0132;A-0232|After finishing: turn off mobile internet / Wi-Fi (strings still present in 14.0.38)
+0269|M|B-0029|Auto-interception of links from clipboard is still a setting in 14.0.38 (B-0029 description corrected)
+0270|M|C-0110;A-0035;B-0064;B-0065|Auto-request for information on opening the Editor (B-0065 upgraded)
+0271|M|A-0131;B-0022|Auto-open web pages in built-in browser
+0272|M|B-0067;B-0632|Auto-add downloads without opening the Editor
+0273|M|C-0363|Auto-start downloads after adding
+0274|M|C-0323;A-0059;B-0614|Auto-start downloads after starting service (A-0059, B-0614 upgraded)
+0275|M|C-0322;A-0060;B-0630|Auto-start service after boot
+0276|M|C-0365|Auto-stop service if inactive
+0277|M|A-0222;B-0617|Start/stop downloads when Wi-Fi turns on/off
+0278|M|A-0222;B-0617|Only via Wi-Fi
+0279|M|A-0222|Auto-start downloads after connecting to Wi-Fi
+0280|M|A-0129;B-0619;A-0223;B-0618|Auto-stop if file is big for mobile internet (baseline "auto-cancel large" rows; descriptions corrected)
+0281|M|A-0223;B-0618|Resume those large downloads once on Wi-Fi; confirms the "likely" rows
+0282|M|B-0620|Auto-stop below battery percentage
+0283|M|B-0621|Start/stop downloads with charging (B-0621 upgraded)
+0284|M|B-0620;C-0024|Auto-start after battery level is restored; resume half of the battery rule, add to B-0620 description
+0285|M|C-0307;B-0645|Clear finished downloads older than N days
+0286|M|B-0015;C-0437|Disable Editor from System
+0287|M|C-0333|Keep the screen on
+0288|M|C-0200;B-0167;C-0171|First tile action
+0289|M|C-0200|Second tile action
+0290|M|C-0200|Tile action names
+0291|M|C-0258;B-0551|Sort files into folders by category
+0292|M|C-0258;C-0260|Folder name per category
+0293|M|C-0260;B-0551|Editable extension list per category
+0294|M|C-0258|Folder per category
+0295|M|C-0259|Built-in category list
+0296|M|B-0590|Download files on schedule
+0297|M|B-0590;B-0593;B-0596|Scheduler start time (B-0593, B-0596 upgraded)
+0298|M|B-0593;B-0596|Scheduler stop time
+0299|N|B6|Scheduler: turn mobile internet on/off at start/stop; baseline has only the Wi-Fi variant (B-0592)
+0300|M|B-0592;A-0232|Scheduler Wi-Fi on/off still present in 14.0.38 with CHANGE_WIFI_STATE (descriptions corrected)
+0301|M|C-0196|Prohibit notifications (silent mode) during schedule
+0302|M|B-0595|Turn off scheduler after stopping = one-shot vs daily (B-0595 upgraded from T2)
+0303|N|B6|Scheduler: close program after stopping; distinct from exit-after-finishing (C-0328)
+0304|M|B-0591|Use system alarm clock
+0305|M|C-0367|umbrella: scheduler tip (needs running service); not among the examples quoted in C-0367
+0306|M|C-0175;C-0176|Top window overlay switch
+0307|M|C-0201|Overlay statistics
+0308|M|C-0202|Overlay text colour
+0309|M|C-0202|Overlay background colour
+0310|M|C-0202|Overlay progress-bar colour
+0311|M|C-0203|Overlay transparency
+0312|M|C-0203|Overlay width
+0313|M|C-0203|Overlay line height
+0314|M|C-0203|Overlay text size
+0315|M|C-0204|Overlay horizontal alignment
+0316|M|C-0204|Overlay vertical alignment
+0317|M|C-0204|Overlay horizontal offset
+0318|M|C-0204|Overlay vertical offset
+0319|M|C-0212|Material You
+0320|M|C-0244|Individual colour settings toggle
+0321|M|C-0207;C-0206|Theme light / dark (no black option; see C-0209 correction)
+0322|M|C-0221|Accent colour per theme
+0323|M|C-0219;C-0244|Background colour of bars
+0324|M|C-0244|Background colour of list (named in C-0244)
+0325|M|C-0244|Colour of filename (named in C-0244)
+0326|M|C-0244|Colour of information (named in C-0244)
+0327|M|C-0244|Progress-bar background colour (named in C-0244)
+0328|M|C-0244|Progress-bar colour (named in C-0244)
+0329|M|C-0244|Colour of creating file (named in C-0244)
+0330|M|C-0244|Success message colour (named in C-0244)
+0331|M|C-0244|Error message colour (named in C-0244)
+0332|M|C-0020|Size units style
+0333|M|C-0019;C-0021|Speed display current/average and byte/bit
+0334|M|C-0121;C-0015|Additional statistics in rows (C-0015 upgraded)
+0335|M|C-0018;C-0121|Mark started download without resume support
+0336|M|C-0122;C-0302|Mark finished download whose file is missing
+0337|M|C-0119|Single list
+0338|M|C-0127|Swap side menus
+0339|M|C-0246;C-0239|Hide Left menu on tablets in landscape
+0340|M|C-0245|Colored icons
+0341|M|C-0126|Top bar at bottom
+0342|M|C-0070|Bottom action bar for list
+0343|M|C-0073|Buttons in menu
+0344|M|C-0070|Bottom action bar in left menu (named in C-0070)
+0345|M|C-0128|Swap Exit and Browser buttons
+0346|M|C-0220|Colour picker with Palette and Presets
+0347|N|C3|Interface string "Show in menu" with no described behaviour; possibly part of "Buttons in menu" (C-0073) but unverified, so not merged
+0348|N|B2|Browser setting "Visit history" (keep history on/off); B-0187 covers only the history list
+0349|M|B-0255|Enable JavaScript (B-0255 upgraded)
+0350|M|B-0255|Load images (B-0255 upgraded)
+0351|M|B-0177|Save open tabs between sessions (B-0177 upgraded)
+0352|N|B2|Browser setting "Playing video in landscape" (full-screen video); no baseline row
+0353|M|B-0183|Folders with bookmarks at top (B-0183 upgraded for folders; custom sort not seen)
+0354|M|B-0252|Dark web mode (B-0252 upgraded)
+0355|M|B-0257|Search engine choice Google/Bing/Yahoo/Baidu/Yandex (B-0257 upgraded)
+0356|M|B-0207|Browser User-Agent preset
+0357|M|B-0207|Custom browser User-Agent
+0358|M|B-0221|Pop-up tabs allowed switch; confirms the "likely" pop-up blocker row
+0359|N|B2|Setting for how pop-up/new-window links open: Question / New tab / In background / Open; B-0222 (1DM popup handler) and B-0178 are only partial relatives
+0360|M|B-0223|Hosts-based ad blocker with bundled list (B-0223 upgraded; no network/cosmetic filters seen)
+0361|M|B-0224|Auto-update hosts every N days (B-0224 upgraded)
+0362|M|B-0224|Editable host sources list with default URL
+0363|M|B-0211;C-0385|Clear cookies
+0364|M|B-0211;C-0385|Clear history
+0365|M|B-0211;C-0385|Clear cache
+0366|M|B-0268;C-0174|Browser icon in Launcher
+0367|M|B-0269;C-0438|Disable Browser from System
+0368|N|B2|Browser setting: swap left and right side menus (browser-specific; C-0127 is the list-screen switch)
+0369|N|B2|Browser setting: reverse order of open tabs in left menu
+0370|M|B-0261|Address bar at bottom (B-0261 upgraded)
+0371|N|B2|Browser setting: bottom action bar for the context menu
+0372|N|B2|Browser setting: option list in left menu
+0373|N|B2|Browser setting: bottom action bar in browser left menu
+0374|N|B2|Address bar with search fallback through the selected engine; baseline has no row for the URL bar itself
+0375|N|B2|Browser Back action; no baseline row (B-0181 mentions it only for 1DM tablets)
+0376|N|B2|Browser Forward action; no baseline row
+0377|N|B2|Browser Home action; no baseline row
+0378|N|B2|Browser Refresh page action; no baseline row
+0379|M|B-0170;B-0171;B-0271|Tabs list in left drawer with paste and close-all buttons
+0380|M|B-0170|New tab
+0381|M|B-0182;B-0183|Bookmarks with folders
+0382|M|B-0187|History list
+0383|M|B-0182|Add current page to bookmarks
+0384|M|B-0197;B-0205|Media Sniffer on/off (B-0205 upgraded)
+0385|M|B-0208|Desktop mode (B-0208 upgraded)
+0386|M|B-0198;B-0197|Media drawer listing sniffed media with clear button (B-0198 upgraded)
+0387|M|B-0198;B-0197|Video item label inside the sniffed-media list
+0388|M|B-0221|"blocked new tab" notice from pop-up blocker
+0389|M|B-0171|Close tabs: Current / Others / All; add the "Others" choice to B-0171
+0390|M|B-0178|Open link in background tab (B-0178 upgraded)
+0391|N|B2|Link long-press action "Copy link" in the browser; B-0190 names it only for Download Navi
+0392|M|B-0266|Send page link
+0393|M|B-0266|Open in external app
+0394|M|B-0191|Save image on long-press (B-0191 upgraded)
+0395|M|B-0183;B-0182|Bookmark folder / New folder (B-0183 upgraded)
+0396|N|B2|Ad-blocker outdated banner with manual update action; B-0224 covers only auto-update
+0397|M|B-0186|Import list / Export list in the browser (B-0186 description corrected: not under Settings > Data)
+0398|N|B2|HTTP authorization dialog (username/password) in the browser; baseline credential rows are about downloads, not WebView auth
+0399|N|B2|SSL certificate error dialog with six reasons and "continue anyway?"; B-0217 / C-0391 describe a global ignore switch that ADM lacks
+0400|N|B2|"WebView error" message in the browser
+0401|X||Generic list-editing button labels (New, Change, File); their functions are already recorded in ADM-0186 (proxy list) and ADM-0362 (host sources)
+0402|M|C-0345|Export list of downloads (.db)
+0403|M|C-0345|Import list of downloads (.db)
+0404|M|C-0345;C-0357|Export settings (.xml) (C-0357 upgraded)
+0405|M|C-0345;C-0357|Import settings (.xml) (C-0357 upgraded)
+0406|M|C-0358|Reset settings
+0407|N|C5|Backup result messages: successfully saved / loaded, error saving / loading; C-0345 does not record them
+0408|M|C-0361|About dialog
+0409|X||Literal credit names shown in About; not a feature (the About dialog itself is C-0361)
+0410|M|C-0361|Send feedback by e-mail
+0411|M|C-0515;C-0361|Rate this App
+0412|M|C-0389;C-0361|Privacy policy link
+0413|M|C-0359|Need help? FAQ / Chat / Email
+0414|M|C-0359|Telegram group banner
+0415|M|C-0435|App crash? Send me video!
+0416|M|C-0484;C-0361|Disable Ads opens purchase
+0417|M|C-0512;C-0484;C-0499|Buy dialog with monthly / annual / lifetime / cheap / expensive options (C-0484, C-0499 corrected)
+0418|M|C-0514;C-0505|Store fallback messages
+0419|M|C-0405|SDK (MRAID) ad-consent strings, not an app feature; already recorded as anti-feature in C-0405
+0420|M|C-0432|umbrella: message named in catalogue row C-0432
+0421|M|C-0432|umbrella: message named in catalogue row C-0432
+0422|M|C-0432;A-0134|umbrella: redirect error named in C-0432
+0423|N|C7|Status message "client error" (generic HTTP 4xx); not among the texts named in C-0432
+0424|N|C7|Status message "server error" (generic HTTP 5xx); not among the texts named in C-0432
+0425|M|C-0432|umbrella: HTTP 305 text named in C-0432
+0426|M|C-0432|umbrella: HTTP 400 text named in C-0432
+0427|M|C-0432|umbrella: HTTP 401 text named in C-0432
+0428|M|C-0432|umbrella: HTTP 403 text named in C-0432
+0429|M|C-0432|umbrella: HTTP 404 text named in C-0432
+0430|M|C-0432|umbrella: HTTP 410 text named in C-0432
+0431|M|C-0432|umbrella: HTTP 500 text named in C-0432
+0432|M|C-0432|umbrella: HTTP 502 text named in C-0432
+0433|M|C-0432|umbrella: HTTP 503 text named in C-0432
+0434|M|C-0432|umbrella: HTTP 504 text named in C-0432
+0435|M|C-0432;C-0018|umbrella: no-resume/multi-threading message named in C-0432
+0436|M|C-0432|umbrella: unsupported protocol named in C-0432
+0437|M|C-0023|State "request for information" named in C-0023
+0438|M|C-0024|State "waiting for connection" named in C-0024
+0439|M|C-0432;A-0131;B-0022|"is web-page - open it in browser" named in C-0432
+0440|M|C-0432;C-0134;A-0142|"link is outdated - need to refresh it" named in C-0432
+0441|N|C7|Status message "link has been refreshed"; not named in C-0432 (function itself is C-0134 / A-0142)
+0442|M|C-0432;C-0278;A-0088|"not enough space" (A-0088 upgraded)
+0443|N|C7|Status text "downloaded"; not named in C-0023 or C-0432
+0444|M|C-0023|State "creating file" named in C-0023
+0445|N|C7|Status text "deleting file"; not named in C-0023 or C-0432
+0446|M|C-0023;A-0510|State "waiting in queue" named in C-0023
+0447|M|C-0432;A-0075|"too many errors" named in C-0432
+0448|N|C7|Status message "unknown error"; not named in C-0432
+0449|M|A-0136;B-0087|Duplicate message "such link is already in list"
+0450|M|B-0556|"file has already been downloaded"; confirms the "likely" B-0556
+0451|N|C7|Error message "system can not open file"; not named in C-0432 or C-0082
+0452|M|C-0297|"renaming file" named in C-0297
+0453|M|C-0299|"copying to new file" named in C-0299
+0454|N|C7|File-operation message "deleting old file"; not named in C-0289 / C-0299
+0455|N|C7|File-operation message "deleting new file"; not named in C-0289 / C-0299
+0456|M|C-0299|"error moving" named in C-0299
+0457|M|C-0297|"error renaming" named in C-0297
+0458|M|C-0195|Toast "added" named in C-0195
+0459|M|C-0195|Toast "saved" named in C-0195
+0460|M|C-0195|Toast "deleted" named in C-0195
+0461|X||Generic value label "disabled" used inside other settings; no feature of its own
+0462|X||Generic value label "forbidden" with no described behaviour; no feature of its own
+0463|M|C-0511|YouTube prohibited message named in C-0511 (B-0277 stays T1: ADM excludes it)
+0464|M|C-0269|"system has blocked SD-card for write" named in C-0269
+0465|M|C-0434|Short site-specific status for the same social network as C-0434
+0466|M|A-0136;B-0087|"such download already exists in list"
+0467|M|C-0289|"such file already exists in folder"
+0468|M|C-0299|"file moved" named in C-0299
+0469|M|C-0297|"file renamed" named in C-0297
+0470|M|C-0096;B-0502|"checksum calculation" state (B-0502 upgraded)
+0471|M|C-0432;C-0096;A-0095;B-0501|"checksum does not match" named in C-0432
+0472|M|C-0432;A-0223;B-0618|"file size is big for mobile internet" named in C-0432
+0473|M|C-0024|"waiting to connect to Wi-Fi" named in C-0024
+0474|M|C-0024|"waiting for restoration of battery level" named in C-0024
+0475|N|C7|Status message "connecting to Wi-Fi is not available"; not named in C-0024 or C-0432
+0476|M|C-0432;B-0620|"battery level is low" named in C-0432
+0477|M|C-0023;B-0366|"converting file" named in C-0023 (TS to MP4)
+0478|M|C-0434|Long site-specific help message
+0479|M|C-0470|Battery saver warning
+0480|M|C-0470|Battery optimisation warning
+0481|M|C-0170|Home-screen widget with five progress rows
+0482|M|C-0199|Widget config: dark theme
+0483|M|C-0199|Widget config: transparency
+0484|M|C-0199|Widget config: statistics
+0485|M|C-0316|Settings sections map
+0486|M|C-0316|Section title Data named in C-0316
+0487|M|C-0316|Section title Automation named in C-0316
+0488|M|C-0367|"Warning" title of tips named in C-0367
+0489|M|C-0096;B-0502|Checksum Check button (B-0502 upgraded)
+0490|M|B-0118;A-0136|Delete doubles in txt import list
+0491|X||Application label strings (ADM, ADM Browser, SDK artefact "encryptor"); naming only, the browser launcher icon is already C-0174
+0492|N|C6|Remote vendor endpoints contacted by the app (FAQ page and data endpoint adm.dimonvideo.ru); only the FAQ link is in C-0359, the data endpoint is unrecorded
+0493|M|C-0508;C-0403;C-0404;C-0366|Manifest flags: minSdk 26 / targetSdk 34, legacy storage, cleartext, allowBackup
+0494|M|C-0369|Permission named in C-0369
+0495|M|C-0369|Permission named in C-0369
+0496|M|C-0369|Permission named in C-0369
+0497|M|C-0369;A-0232|Permission named in C-0369 (Wi-Fi switching)
+0498|M|C-0369|Permission named in C-0369
+0499|M|C-0369;B-0591|Permission named in C-0369 (exact alarms)
+0500|M|C-0369;C-0403|Permission named in C-0369
+0501|M|C-0369;C-0403|Permission named in C-0369
+0502|M|C-0369;C-0322|Permission named in C-0369 (boot autostart)
+0503|M|C-0369;C-0175|Permission named in C-0369 (overlay)
+0504|M|C-0369|WAKE_LOCK named in C-0369; no user-facing wake-lock setting seen, so A-0041 / C-0334 stay T1
+0505|M|C-0369;C-0164|Permission named in C-0369 (vibration)
+0506|M|C-0369;A-0040|Permission named in C-0369
+0507|M|C-0369;A-0040|Permission named in C-0369
+0508|M|C-0369|POST_NOTIFICATIONS named in C-0369; runtime prompt row C-0372 not proven, stays T1
+0509|M|C-0369;C-0405|Ad-SDK permission (C-0369 counts six merged permissions, names AD_ID)
+0510|M|C-0369;C-0405|Ad-SDK permission covered by C-0369 / C-0405
+0511|M|C-0369;C-0405|Ad-SDK permission covered by C-0369 / C-0405
+0512|M|C-0369;C-0405|Ad-SDK permission covered by C-0369 / C-0405
+0513|M|C-0369|Ad-SDK permission (one of the six merged permissions in C-0369)
+0514|M|C-0369|Ad-SDK permission (one of the six merged permissions in C-0369)
+0515|M|C-0369|Absent permissions (stated in C-0369 notes); evidence for removing the ADM claim from B-0587 and fixing C-0369 Arabic text
+0516|M|C-0451;C-0459;C-0447;C-0445;B-0001;B-0002;A-0506;A-0507;B-0683;B-0155|Exported Editor: SEND / SEND_MULTIPLE and START_ALL / STOP_ALL actions (B-0002, A-0507, B-0683 upgraded)
+0517|M|C-0451;C-0452;C-0453;A-0506;B-0155;B-0156;B-0157;A-0272|Intent extras read by the Editor (links, path, headers)
+0518|M|C-0436;B-0003|VIEW http/https handler with extension patterns
+0519|M|B-0006;B-0007;C-0439;C-0440;A-0293;A-0294;A-0395;A-0208|magnet / .torrent handlers over file and content schemes (A-0208 upgraded)
+0520|M|C-0440|No ftp:// intent filter: C-0440 title/description corrected so ftp/sftp is not read as ADM parity; A-0159 and B-0004 correctly stay T1
+0521|M|B-0008;C-0446;B-0267;C-0438;B-0268|Browser activity: share target, system browser role, optional launcher icon
+0522|M|C-0463;C-0242|Leanback (Android TV) and multi-window launcher entries
+0523|M|C-0173;B-0166|Three static app shortcuts
+0524|M|C-0171;C-0200;B-0167|Two Quick Settings tile services
+0525|M|A-0040;C-0136|Foreground download service (dataSync)
+0526|M|C-0322;B-0630;A-0060;C-0170|Boot / widget / exact-alarm receiver
+0527|M|C-0459;C-0143|Exported command receivers (open, start, stop, exit, scheduler)
+0528|M|C-0083;C-0082|FileProvider used to share/open files
+0529|M|C-0366|Android system backup
+0530|X||Manifest package-visibility queries; platform plumbing with no user-facing behaviour of its own
+0531|M|A-0292|Torrent engine identity jlibtorrent 1.2.19.0; add to A-0292
+0532|M|C-0430;C-0479;B-0366|Crash/ad native libs; no ffmpeg so TS to MP4 is done in Java
+0533|M|C-0479;C-0405|Ad SDK named in C-0479
+0534|M|C-0479|Ad SDK named in C-0479
+0535|M|C-0479|Ad SDK named in C-0479
+0536|M|C-0479|Ad SDK named in C-0479
+0537|M|C-0479|Ad SDK named in C-0479
+0538|M|C-0479|Ad SDK named in C-0479
+0539|M|C-0479|Ad SDK named in C-0479
+0540|M|C-0479|Ad SDK named in C-0479
+0541|M|C-0479|Ad SDK named in C-0479
+0542|M|C-0479;C-0513|Huawei HMS / IAP named in C-0479 and C-0513
+0543|M|C-0430|Sentry crash reporting named in C-0430
+0544|M|C-0479|IAB Open Measurement SDK named in C-0479
+0545|M|C-0513|Google Play Billing client
+0546|M|C-0479|Further mediated ad networks (A4G, Notsy, GAM); not named individually in C-0479, add there
+0547|M|C-0231;C-0237|29 resource locales incl. Arabic
+0548|M|B-0257|Search engine URL templates (B-0257 upgraded)
+0549|M|B-0223;B-0224|Hosts-file ad blocker with remote update (B-0223, B-0224 upgraded)
+0550|M|C-0166;C-0198|Four bundled default sounds
+0551|N|C4|Built-in extension-to-MIME table used to name files when the server sends only a content type; B-0540 / C-0285 (T1) describe a different fix-up
+0552|N|B1|CP1251 fallback encoding when reading link lists / names; no baseline row on import text encoding
+0553|M|A-0268;A-0271;B-0207|Default User-Agent string (Android 14 SM-S911B WebView Chrome 121)

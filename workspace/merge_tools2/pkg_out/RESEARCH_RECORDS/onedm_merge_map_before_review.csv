@@ -1,0 +1,1370 @@
+odm_id,decision,baseline_ids,target_category,reason
+ODM-0001,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0002,MATCH,C-0316,C5 Settings and profiles,Covered by C-0316 (Settings sections map)
+ODM-0003,MATCH,C-0316,C5 Settings and profiles,Covered by C-0316 (Settings sections map)
+ODM-0004,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0005,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0006,MATCH,A-0388;C-0316,A4 Torrent/P2P,Covered by A-0388 (Settings > Torrent section)
+ODM-0007,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0008,MATCH,C-0316,C5 Settings and profiles,Covered by C-0316 (Settings sections map)
+ODM-0009,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0010,MATCH,C-0223,C3 Appearance and personalisation,Same setting as C-0223 (App icon choice)
+ODM-0011,MATCH,C-0207;C-0215,C3 Appearance and personalisation,Same setting as C-0207 (Dark theme)
+ODM-0012,MATCH,C-0208,C3 Appearance and personalisation,Same setting as C-0208 (Follow system dark mode)
+ODM-0013,MATCH,C-0232,C3 Appearance and personalisation,Same setting as C-0232 (In-app language picker)
+ODM-0014,MATCH,C-0172;C-0200,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0172 (Up to four configurable tiles)
+ODM-0015,MATCH,C-0172;C-0200,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0172 (Up to four configurable tiles)
+ODM-0016,MATCH,C-0172;C-0200,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0172 (Up to four configurable tiles)
+ODM-0017,MATCH,C-0172;C-0200,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0172 (Up to four configurable tiles)
+ODM-0018,MATCH,B-0033;C-0136,B1 Link capture and adding downloads,Same setting as B-0033 (Clipboard capture can skip the editor)
+ODM-0019,MATCH,C-0136,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0136 (Persistent service notification)
+ODM-0020,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0021,MATCH,B-0035,B1 Link capture and adding downloads,Same setting as B-0035 (Clipboard monitoring filtered by extension list)
+ODM-0022,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0003 (Open-with handler for http/https links (ACTION_VIE) does not describe it
+ODM-0023,NEW,,C4 File management and storage,No master row describes this 1DM+ item
+ODM-0024,MATCH,B-0033,B1 Link capture and adding downloads,Covered by B-0033 (Clipboard capture can skip the editor)
+ODM-0025,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0026,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0027,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0195 (Pop-up (toast) message after finishing)
+ODM-0028,MATCH,C-0164,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0164 (Vibration on completion)
+ODM-0029,NEW,,C3 Appearance and personalisation,No master row describes this 1DM+ item
+ODM-0030,MATCH,C-0258,C4 File management and storage,Same setting as C-0258 (Cataloging: folder per file type)
+ODM-0031,MATCH,A-0222,A3 Network,Same setting as A-0222 (Wi-Fi-only downloading)
+ODM-0032,MATCH,C-0033,C1 Main interface and download list,Same setting as C-0033 (Filter by file type / category)
+ODM-0033,MATCH,C-0036,C1 Main interface and download list,Same setting as C-0036 (Filter by date added)
+ODM-0034,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0035,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0036,NEW,,C9 Monetisation and distribution,Granular 1DM+ item not named in the master list; nearest umbrella row A-0333 (VPN detection and integration) does not describe it
+ODM-0037,MATCH,C-0021,C1 Main interface and download list,Same setting as C-0021 (Speed unit: bits or bytes)
+ODM-0038,MATCH,C-0014,C1 Main interface and download list,Same setting as C-0014 (Progress display options)
+ODM-0039,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0040,MATCH,C-0112,C1 Main interface and download list,Same setting as C-0112 (Segmented progress bar)
+ODM-0041,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0042,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0043,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0044,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0045,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0014 (Progress display options) does not describe it
+ODM-0046,MATCH,C-0014;C-0112,C1 Main interface and download list,Covered by C-0014 (Progress display options)
+ODM-0047,MATCH,C-0014;C-0112,C1 Main interface and download list,Covered by C-0014 (Progress display options)
+ODM-0048,MATCH,C-0155,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0155 (Opt-out of event / push notifications)
+ODM-0049,MATCH,C-0309;B-0644,C4 File management and storage,Same setting as C-0309 (Remove links after download)
+ODM-0050,MATCH,C-0298;A-0357,C4 File management and storage,Same setting as C-0298 (Move after download)
+ODM-0051,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0309 (Remove links after download) does not describe it
+ODM-0052,MATCH,B-0644,B6 Scheduling and automation,Covered by B-0644 (Remove finished entries automatically)
+ODM-0053,MATCH,B-0641;A-0232,B6 Scheduling and automation,Same setting as B-0641 (Turn Wi-Fi off after downloads)
+ODM-0054,MATCH,B-0641,B6 Scheduling and automation,Same setting as B-0641 (Turn Wi-Fi off after downloads)
+ODM-0055,MATCH,C-0329,C5 Settings and profiles,"Same setting as C-0329 (App behaviour after finish, pause, stop or error)"
+ODM-0056,MATCH,C-0139,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0139 (Per-download notifications)
+ODM-0057,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0141 (Combined notification) does not describe it
+ODM-0058,MATCH,C-0146,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0146 (Lock-screen visibility)
+ODM-0059,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0141 (Combined notification) does not describe it
+ODM-0060,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0141 (Combined notification) does not describe it
+ODM-0061,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0141 (Combined notification) does not describe it
+ODM-0062,MATCH,C-0141,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0141 (Combined notification)
+ODM-0063,MATCH,C-0141,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0141 (Combined notification)
+ODM-0064,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0141 (Combined notification) does not describe it
+ODM-0065,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0195 (Pop-up (toast) message after finishing)
+ODM-0066,MATCH,C-0147,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0147 (Clear notifications on exit)
+ODM-0067,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0195 (Pop-up (toast) message after finishing)
+ODM-0068,MATCH,C-0195,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0195 (Pop-up (toast) message after finishing)
+ODM-0069,MATCH,C-0166;C-0161;C-0163,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0166 (Per-event sounds)
+ODM-0070,MATCH,C-0166,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0166 (Per-event sounds)
+ODM-0071,MATCH,C-0166,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0166 (Per-event sounds)
+ODM-0072,MATCH,C-0166;C-0161,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0166 (Per-event sounds)
+ODM-0073,MATCH,C-0166,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0166 (Per-event sounds)
+ODM-0074,MATCH,C-0164,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0164 (Vibration on completion)
+ODM-0075,MATCH,C-0165,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0165 (Vibration duration)
+ODM-0076,MATCH,C-0165,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0165 (Vibration duration)
+ODM-0077,MATCH,C-0165;C-0164,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0165 (Vibration duration)
+ODM-0078,MATCH,C-0165,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0165 (Vibration duration)
+ODM-0079,MATCH,A-0067,A1 Download engine,Same setting as A-0067 (Always retry (even unrecoverable errors))
+ODM-0080,MATCH,A-0072;A-0066,A1 Download engine,Same setting as A-0072 (Per-download retry flag)
+ODM-0081,MATCH,A-0066,A1 Download engine,Same setting as A-0066 (Unlimited retries with custom delay)
+ODM-0082,MATCH,A-0066,A1 Download engine,Same setting as A-0066 (Unlimited retries with custom delay)
+ODM-0083,MATCH,A-0237,A3 Network,Same setting as A-0237 (HTTP/HTTPS proxy with authentication)
+ODM-0084,MATCH,B-0216,B2 Built-in browser,Same setting as B-0216 (WebRTC blocking)
+ODM-0085,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0237 (HTTP/HTTPS proxy with authentication) does not describe it
+ODM-0086,MATCH,A-0240;A-0239,A3 Network,Same setting as A-0240 (Per-protocol proxy and proxy types)
+ODM-0087,MATCH,A-0246;A-0237,A3 Network,Covered by A-0246 (Per-download proxy)
+ODM-0088,MATCH,A-0237;A-0240,A3 Network,Covered by A-0237 (HTTP/HTTPS proxy with authentication)
+ODM-0089,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0237 (HTTP/HTTPS proxy with authentication) does not describe it
+ODM-0090,MATCH,A-0246;A-0237,A3 Network,Covered by A-0246 (Per-download proxy)
+ODM-0091,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0092,MATCH,A-0292,A4 Torrent/P2P,Covered by A-0292 (Built-in torrent client)
+ODM-0093,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0094,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0095,MATCH,A-0318,A4 Torrent/P2P,Same setting as A-0318 (Always contact all trackers)
+ODM-0096,MATCH,A-0317,A4 Torrent/P2P,Same setting as A-0317 (Fetch tracker list from URL / subscription)
+ODM-0097,MATCH,A-0316,A4 Torrent/P2P,Same setting as A-0316 (Default / auto-added tracker list)
+ODM-0098,MATCH,A-0294,A4 Torrent/P2P,Same setting as A-0294 (Magnet links with metadata download)
+ODM-0099,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0100,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0101,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0102,MATCH,A-0306,A4 Torrent/P2P,Same setting as A-0306 (Mainline DHT (BEP 5))
+ODM-0103,MATCH,A-0310,A4 Torrent/P2P,Covered by A-0310 (Local Peer Discovery (LSD))
+ODM-0104,MATCH,A-0309,A4 Torrent/P2P,Same setting as A-0309 (Peer Exchange (PEX) toggle)
+ODM-0105,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0106,MATCH,A-0328,A4 Torrent/P2P,Same setting as A-0328 (UPnP / NAT-PMP / PCP port mapping)
+ODM-0107,MATCH,A-0328,A4 Torrent/P2P,Same setting as A-0328 (UPnP / NAT-PMP / PCP port mapping)
+ODM-0108,MATCH,A-0347,A4 Torrent/P2P,Same setting as A-0347 (Sequential download)
+ODM-0109,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0110,MATCH,A-0380,A4 Torrent/P2P,Same setting as A-0380 (Enable / disable seeding and scope)
+ODM-0111,MATCH,A-0327,A4 Torrent/P2P,Same setting as A-0327 (Protocol encryption (MSE/PE))
+ODM-0112,MATCH,A-0327,A4 Torrent/P2P,Same setting as A-0327 (Protocol encryption (MSE/PE))
+ODM-0113,MATCH,A-0327,A4 Torrent/P2P,Same setting as A-0327 (Protocol encryption (MSE/PE))
+ODM-0114,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0115,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0116,MATCH,A-0335,A4 Torrent/P2P,Same setting as A-0335 (IP filter / blocklists)
+ODM-0117,MATCH,A-0335,A4 Torrent/P2P,Same setting as A-0335 (IP filter / blocklists)
+ODM-0118,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0119,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0120,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0316 (Default / auto-added tracker list) does not describe it
+ODM-0121,MATCH,C-0306,C4 File management and storage,Same setting as C-0306 (Default apps per file type)
+ODM-0122,MATCH,B-0223,B2 Built-in browser,"Covered by B-0223 (Ad blocker (hosts, network and cosmetic filters))"
+ODM-0123,MATCH,C-0333,C5 Settings and profiles,Same setting as C-0333 (Keep screen on)
+ODM-0124,MATCH,C-0334,C5 Settings and profiles,Same setting as C-0334 (Keep device awake (wake lock / Wi-Fi lock))
+ODM-0125,MATCH,A-0233;C-0334,A3 Network,Same setting as A-0233 (Wi-Fi lock)
+ODM-0126,MATCH,B-0366,B3 Media and stream download,Same setting as B-0366 (TS to MP4 conversion)
+ODM-0127,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row B-0366 (TS to MP4 conversion) does not describe it
+ODM-0128,MATCH,A-0013,A1 Download engine,Same setting as A-0013 (Merge parts on phone storage / force phone storage)
+ODM-0129,NEW,,B5 Post-download processing,No master row describes this 1DM+ item
+ODM-0130,MATCH,B-0349,B3 Media and stream download,Covered by B-0349 (Subtitle capture in the sniffer)
+ODM-0131,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0349 (Subtitle capture in the sniffer) does not describe it
+ODM-0132,MATCH,A-0015,A1 Download engine,Same setting as A-0015 (Advanced download method (extra queued parts))
+ODM-0133,MATCH,TDM-0092,A1 Download engine,Same setting as TDM-0092 (HTTP client selector)
+ODM-0134,MATCH,A-0085,A1 Download engine,"Same setting as A-0085 (Pre-allocation (""create empty file""))"
+ODM-0135,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0136,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0005 (Download count on tabs / completed counter) does not describe it
+ODM-0137,MATCH,C-0005;C-0006,C1 Main interface and download list,Covered by C-0005 (Download count on tabs / completed counter)
+ODM-0138,MATCH,B-0015,B1 Link capture and adding downloads,Same setting as B-0015 (Disable link handler / Editor from system)
+ODM-0139,MATCH,B-0269,B2 Built-in browser,Same setting as B-0269 (Disable browser from system)
+ODM-0140,NEW,,A1 Download engine,Granular 1DM+ item not named in the master list; nearest umbrella row A-0046 (Pause / resume / restart) does not describe it
+ODM-0141,MATCH,A-0076,A1 Download engine,Same setting as A-0076 (Connection timeout setting)
+ODM-0142,MATCH,A-0268,A3 Network,Same setting as A-0268 (Custom User-Agent for downloads)
+ODM-0143,MATCH,A-0509,A6 Queues and concurrency,Same setting as A-0509 (Maximum simultaneous downloads)
+ODM-0144,MATCH,A-0002,A1 Download engine,Same setting as A-0002 (Global maximum parts/threads setting)
+ODM-0145,MATCH,B-0620,B6 Scheduling and automation,Same setting as B-0620 (Battery low auto-stop)
+ODM-0146,MATCH,A-0112,A1 Download engine,"Same setting as A-0112 (Global speed limit, changeable live)"
+ODM-0147,MATCH,A-0112,A1 Download engine,"Same setting as A-0112 (Global speed limit, changeable live)"
+ODM-0148,MATCH,A-0112,A1 Download engine,"Same setting as A-0112 (Global speed limit, changeable live)"
+ODM-0149,MATCH,A-0374;A-0375,A4 Torrent/P2P,Covered by A-0374 (Global upload / download limits)
+ODM-0150,MATCH,C-0418;A-0140,"C7 Statistics, logs and diagnostics",Same setting as C-0418 (Diagnostics switch with log sharing)
+ODM-0151,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0177 (Overlay settings with combined progress) does not describe it
+ODM-0152,MATCH,C-0175;C-0177,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0175 (Overlay progress bar over all windows)
+ODM-0153,MATCH,C-0177,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0177 (Overlay settings with combined progress)
+ODM-0154,MATCH,C-0201,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0201 (Overlay statistics selection)
+ODM-0155,MATCH,C-0175,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0175 (Overlay progress bar over all windows)
+ODM-0156,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0177 (Overlay settings with combined progress) does not describe it
+ODM-0157,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0177 (Overlay settings with combined progress) does not describe it
+ODM-0158,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0202 (Overlay colours)
+ODM-0159,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0202 (Overlay colours)
+ODM-0160,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0202 (Overlay colours)
+ODM-0161,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0204 (Overlay alignment and offsets)
+ODM-0162,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0204 (Overlay alignment and offsets)
+ODM-0163,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0204 (Overlay alignment and offsets)
+ODM-0164,MATCH,C-0204,"C2 Notifications, widgets, tiles, overlays and dialogs",Covered by C-0204 (Overlay alignment and offsets)
+ODM-0165,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0166,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0167,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0168,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0169,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0170,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0171,MATCH,B-0246;B-0247,B2 Built-in browser,Same setting as B-0246 (Per-site browser permissions)
+ODM-0172,MATCH,B-0231,B2 Built-in browser,Same setting as B-0231 (Userscript manager)
+ODM-0173,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0174,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0175,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0316 (Settings sections map) does not describe it
+ODM-0176,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0177,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0178,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0179,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0180,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0181,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0182,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0183,MATCH,B-0191,B2 Built-in browser,Covered by B-0191 (Long-press image download)
+ODM-0184,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0292 (File name from page title) does not describe it
+ODM-0185,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0186,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0187,MATCH,B-0255,B2 Built-in browser,Same setting as B-0255 (JavaScript toggle and block images)
+ODM-0188,MATCH,B-0255,B2 Built-in browser,Same setting as B-0255 (JavaScript toggle and block images)
+ODM-0189,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0190,MATCH,B-0172,B2 Built-in browser,Covered by B-0172 (Tab drawer with drag reorder)
+ODM-0191,MATCH,B-0207;A-0269,B2 Built-in browser,Same setting as B-0207 (Custom User-Agent)
+ODM-0192,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0193,MATCH,B-0259,B2 Built-in browser,Same setting as B-0259 (News feed and simple homepage switch)
+ODM-0194,MATCH,B-0259,B2 Built-in browser,Covered by B-0259 (News feed and simple homepage switch)
+ODM-0195,MATCH,B-0257,B2 Built-in browser,Same setting as B-0257 (Search engine choice)
+ODM-0196,MATCH,B-0257,B2 Built-in browser,Covered by B-0257 (Search engine choice)
+ODM-0197,MATCH,B-0254,B2 Built-in browser,Same setting as B-0254 (Reverse image search)
+ODM-0198,MATCH,B-0210,B2 Built-in browser,Covered by B-0210 (Incognito-specific options)
+ODM-0199,MATCH,B-0257,B2 Built-in browser,Covered by B-0257 (Search engine choice)
+ODM-0200,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0257 (Search engine choice) does not describe it
+ODM-0201,MATCH,B-0568,B5 Post-download processing,Covered by B-0568 (Built-in media player)
+ODM-0202,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0203,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0204,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0205,MATCH,B-0568;B-0571,B5 Post-download processing,Covered by B-0568 (Built-in media player)
+ODM-0206,MATCH,B-0576,B5 Post-download processing,Same setting as B-0576 (Match display refresh rate to video)
+ODM-0207,MATCH,B-0571,B5 Post-download processing,Covered by B-0571 (Picture-in-picture and background play)
+ODM-0208,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0209,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0210,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0211,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0212,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0213,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0214,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0215,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0216,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0217,MATCH,B-0572,B5 Post-download processing,Covered by B-0572 (Player gestures)
+ODM-0218,MATCH,B-0574,B5 Post-download processing,Covered by B-0574 (External subtitles in the player)
+ODM-0219,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-0220,MATCH,B-0183,B2 Built-in browser,Covered by B-0183 (Bookmark folders with custom sort)
+ODM-0221,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0182 (Bookmarks) does not describe it
+ODM-0222,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0182 (Bookmarks) does not describe it
+ODM-0223,MATCH,B-0183,B2 Built-in browser,Covered by B-0183 (Bookmark folders with custom sort)
+ODM-0224,MATCH,B-0182;B-0186;B-0185,B2 Built-in browser,Covered by B-0182 (Bookmarks)
+ODM-0225,MATCH,B-0182;B-0186;B-0185,B2 Built-in browser,Covered by B-0182 (Bookmarks)
+ODM-0226,MATCH,B-0182;B-0185,B2 Built-in browser,Covered by B-0182 (Bookmarks)
+ODM-0227,MATCH,B-0252,B2 Built-in browser,Same setting as B-0252 (Dark mode for web pages)
+ODM-0228,MATCH,B-0252,B2 Built-in browser,Covered by B-0252 (Dark mode for web pages)
+ODM-0229,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0230,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0231,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0232,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0233,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0234,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0235,MATCH,B-0247,B2 Built-in browser,Covered by B-0247 (Per-site display settings)
+ODM-0236,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0237,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0238,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0247 (Per-site display settings) does not describe it
+ODM-0239,MATCH,B-0234,B2 Built-in browser,Same setting as B-0234 (Password manager vault)
+ODM-0240,MATCH,A-0255;A-0256;A-0257,A3 Network,Same setting as A-0255 (Custom DNS servers)
+ODM-0241,MATCH,TDM-0074,C6 Security and privacy,Same setting as TDM-0074 (Enable Third Party Cookies)
+ODM-0242,MATCH,C-0391,C6 Security and privacy,Same setting as C-0391 (Ignore SSL certificate errors)
+ODM-0243,MATCH,B-0210,B2 Built-in browser,Covered by B-0210 (Incognito-specific options)
+ODM-0244,NEW,,C6 Security and privacy,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0211 (Clear cookies, history and cache) does not describe it"
+ODM-0245,MATCH,B-0215,B2 Built-in browser,Same setting as B-0215 (Save-Data header and Safe Browsing toggle)
+ODM-0246,NEW,,C6 Security and privacy,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0211 (Clear cookies, history and cache) does not describe it"
+ODM-0247,NEW,,C6 Security and privacy,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0211 (Clear cookies, history and cache) does not describe it"
+ODM-0248,MATCH,B-0216,B2 Built-in browser,Same setting as B-0216 (WebRTC blocking)
+ODM-0249,MATCH,B-0212,B2 Built-in browser,Same setting as B-0212 (Clear browsing data on exit)
+ODM-0250,MATCH,B-0212,B2 Built-in browser,Same setting as B-0212 (Clear browsing data on exit)
+ODM-0251,MATCH,B-0212,B2 Built-in browser,Same setting as B-0212 (Clear browsing data on exit)
+ODM-0252,MATCH,B-0212,B2 Built-in browser,Same setting as B-0212 (Clear browsing data on exit)
+ODM-0253,MATCH,B-0211,B2 Built-in browser,"Same setting as B-0211 (Clear cookies, history and cache)"
+ODM-0254,MATCH,B-0211,B2 Built-in browser,"Same setting as B-0211 (Clear cookies, history and cache)"
+ODM-0255,MATCH,B-0211,B2 Built-in browser,"Same setting as B-0211 (Clear cookies, history and cache)"
+ODM-0256,MATCH,B-0211,B2 Built-in browser,"Same setting as B-0211 (Clear cookies, history and cache)"
+ODM-0257,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0258,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0259,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0260,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0261,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0262,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0263,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0264,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0265,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0266,MATCH,B-0272,B2 Built-in browser,Covered by B-0272 (Home-screen shortcut to the WebView)
+ODM-0267,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0268,MATCH,B-0261,B2 Built-in browser,Same setting as B-0261 (Bottom address bar)
+ODM-0269,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0270,MATCH,B-0250,B2 Built-in browser,Same setting as B-0250 (Page translation)
+ODM-0271,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0272,MATCH,B-0180,B2 Built-in browser,Same setting as B-0180 (Swipe on address bar to switch tabs)
+ODM-0273,MATCH,B-0261;B-0262;B-0180,B2 Built-in browser,Covered by B-0261 (Bottom address bar)
+ODM-0274,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0275,MATCH,B-0263,B2 Built-in browser,Same setting as B-0263 (Reorderable shortcut / menu strip)
+ODM-0276,MATCH,B-0264,B2 Built-in browser,Same setting as B-0264 (One-hand mode and gesture options)
+ODM-0277,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0278,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0279,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0261 (Bottom address bar) does not describe it
+ODM-0280,MATCH,B-0204,B2 Built-in browser,Same setting as B-0204 (Custom sniffer types)
+ODM-0281,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0282,MATCH,B-0178,B2 Built-in browser,Same setting as B-0178 (Open link in new or background tab)
+ODM-0283,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0284,MATCH,B-0222,B2 Built-in browser,Same setting as B-0222 (Popup handler with preview)
+ODM-0285,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0286,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0287,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0288,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0289,MATCH,B-0210,B2 Built-in browser,Same setting as B-0210 (Incognito-specific options)
+ODM-0290,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0291,MATCH,B-0264,B2 Built-in browser,Same setting as B-0264 (One-hand mode and gesture options)
+ODM-0292,MATCH,B-0176,B2 Built-in browser,Same setting as B-0176 (Reopen closed tabs / undo close)
+ODM-0293,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0294,MATCH,B-0205,B2 Built-in browser,Covered by B-0205 (Capture audio/video toggle)
+ODM-0295,MATCH,B-0292,B3 Media and stream download,Same setting as B-0292 (File name from page title)
+ODM-0296,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0297,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0210 (Incognito-specific options) does not describe it
+ODM-0298,MATCH,B-0210,B2 Built-in browser,Covered by B-0210 (Incognito-specific options)
+ODM-0299,MATCH,B-0177,B2 Built-in browser,Same setting as B-0177 (Remember tabs on exit)
+ODM-0300,MATCH,B-0215,B2 Built-in browser,Same setting as B-0215 (Save-Data header and Safe Browsing toggle)
+ODM-0301,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0302,MATCH,B-0427,B3 Media and stream download,Same setting as B-0427 (DRM play-request handling option)
+ODM-0303,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0304,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0305,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0306,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0307,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0308,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0309,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0310,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0311,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-0312,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0313,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0314,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0315,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0316,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0317,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0318,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0319,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0320,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0321,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0322,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0323,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0324,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0325,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0326,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0327,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0328,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0329,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0330,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0331,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0332,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0333,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0334,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0335,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0336,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0337,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0338,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0339,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0340,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0341,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0342,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0343,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0344,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0345,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0346,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0347,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0348,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-0349,NEW,,B3 Media and stream download,No master row describes this 1DM+ item
+ODM-0350,NEW,,B3 Media and stream download,No master row describes this 1DM+ item
+ODM-0351,MATCH,B-0570,B5 Post-download processing,Same setting as B-0570 (Preview before download)
+ODM-0352,MATCH,B-0570,B5 Post-download processing,Same setting as B-0570 (Preview before download)
+ODM-0353,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0354,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0355,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0356,MATCH,C-0083;B-0203,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0357,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0358,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0359,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0360,MATCH,C-0248,C4 File management and storage,Covered by C-0248 (Folder picker with new-folder)
+ODM-0361,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0362,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0363,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0364,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0365,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0366,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0367,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0368,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0369,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0248 (Folder picker with new-folder) does not describe it
+ODM-0370,MATCH,B-0223,B2 Built-in browser,"Covered by B-0223 (Ad blocker (hosts, network and cosmetic filters))"
+ODM-0371,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0372,MATCH,B-0220,B2 Built-in browser,Covered by B-0220 (Block website)
+ODM-0373,MATCH,B-0223,B2 Built-in browser,"Covered by B-0223 (Ad blocker (hosts, network and cosmetic filters))"
+ODM-0374,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0375,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0376,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0377,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0378,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0379,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0380,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0381,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0382,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0383,MATCH,B-0170,B2 Built-in browser,Same setting as B-0170 (Multiple tabs)
+ODM-0384,MATCH,B-0209;B-0210,B2 Built-in browser,Covered by B-0209 (Incognito mode)
+ODM-0385,MATCH,B-0177,B2 Built-in browser,Covered by B-0177 (Remember tabs on exit)
+ODM-0386,MATCH,A-0246;A-0237;A-0240,A3 Network,Covered by A-0246 (Per-download proxy)
+ODM-0387,MATCH,B-0223,B2 Built-in browser,"Same setting as B-0223 (Ad blocker (hosts, network and cosmetic filters))"
+ODM-0388,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0389,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0390,MATCH,B-0205,B2 Built-in browser,Same setting as B-0205 (Capture audio/video toggle)
+ODM-0391,MATCH,B-0454;B-0133,B4 Site and content capture,Same setting as B-0454 (Grabber main window)
+ODM-0392,MATCH,B-0187,B2 Built-in browser,Same setting as B-0187 (Browsing history)
+ODM-0393,MATCH,B-0251,B2 Built-in browser,Same setting as B-0251 (Print page)
+ODM-0394,MATCH,B-0182,B2 Built-in browser,Same setting as B-0182 (Bookmarks)
+ODM-0395,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0396,MATCH,B-0169,B2 Built-in browser,Same setting as B-0169 (Built-in web browser)
+ODM-0397,MATCH,A-0269,A3 Network,Same setting as A-0269 (Mobile / desktop User-Agent choice)
+ODM-0398,MATCH,B-0255,B2 Built-in browser,Same setting as B-0255 (JavaScript toggle and block images)
+ODM-0399,MATCH,B-0248,B2 Built-in browser,Same setting as B-0248 (Reader mode)
+ODM-0400,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0401,MATCH,B-0177,B2 Built-in browser,Covered by B-0177 (Remember tabs on exit)
+ODM-0402,MATCH,A-0278,A3 Network,Same setting as A-0278 (Cookie import via external-browser login)
+ODM-0403,MATCH,B-0212,B2 Built-in browser,Covered by B-0212 (Clear browsing data on exit)
+ODM-0404,MATCH,B-0206,B2 Built-in browser,Same setting as B-0206 (View page source and page resources)
+ODM-0405,MATCH,B-0206,B2 Built-in browser,Covered by B-0206 (View page source and page resources)
+ODM-0406,MATCH,B-0470,B4 Site and content capture,Same setting as B-0470 (Save page offline)
+ODM-0407,MATCH,B-0470,B4 Site and content capture,Same setting as B-0470 (Save page offline)
+ODM-0408,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0409,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0410,MATCH,B-0272;B-0263;B-0258,B2 Built-in browser,Covered by B-0272 (Home-screen shortcut to the WebView)
+ODM-0411,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0412,MATCH,B-0182,B2 Built-in browser,Same setting as B-0182 (Bookmarks)
+ODM-0413,MATCH,C-0361,C5 Settings and profiles,Same setting as C-0361 (App info and policy page)
+ODM-0414,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0415,MATCH,B-0153,B1 Link capture and adding downloads,Same setting as B-0153 (Add a download by scanning a QR code)
+ODM-0416,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0417,MATCH,B-0173,B2 Built-in browser,Same setting as B-0173 (Clone tab)
+ODM-0418,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0419,MATCH,B-0135,B1 Link capture and adding downloads,Same setting as B-0135 (Open a tab for all links)
+ODM-0420,MATCH,B-0246;B-0247,B2 Built-in browser,Same setting as B-0246 (Per-site browser permissions)
+ODM-0421,MATCH,B-0177,B2 Built-in browser,Covered by B-0177 (Remember tabs on exit)
+ODM-0422,MATCH,B-0177,B2 Built-in browser,Covered by B-0177 (Remember tabs on exit)
+ODM-0423,MATCH,B-0206,B2 Built-in browser,Covered by B-0206 (View page source and page resources)
+ODM-0424,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0425,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0426,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0427,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0428,MATCH,B-0252;C-0208,B2 Built-in browser,Covered by B-0252 (Dark mode for web pages)
+ODM-0429,MATCH,B-0206,B2 Built-in browser,Covered by B-0206 (View page source and page resources)
+ODM-0430,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0431,MATCH,B-0185,B2 Built-in browser,Same setting as B-0185 (Bookmark all tabs)
+ODM-0432,MATCH,B-0211,B2 Built-in browser,"Covered by B-0211 (Clear cookies, history and cache)"
+ODM-0433,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0434,MATCH,A-0278,A3 Network,Same setting as A-0278 (Cookie import via external-browser login)
+ODM-0435,MATCH,B-0198;B-0203;B-0199,B2 Built-in browser,Covered by B-0198 (Sniffer badge and captured list)
+ODM-0436,MATCH,B-0241,B2 Built-in browser,Same setting as B-0241 (Cloudflare / CAPTCHA fix option)
+ODM-0437,MATCH,A-0255,A3 Network,Covered by A-0255 (Custom DNS servers)
+ODM-0438,MATCH,A-0255,A3 Network,Covered by A-0255 (Custom DNS servers)
+ODM-0439,MATCH,B-0231,B2 Built-in browser,Same setting as B-0231 (Userscript manager)
+ODM-0440,MATCH,B-0250,B2 Built-in browser,Same setting as B-0250 (Page translation)
+ODM-0441,MATCH,B-0234,B2 Built-in browser,Same setting as B-0234 (Password manager vault)
+ODM-0442,MATCH,B-0229,B2 Built-in browser,Same setting as B-0229 (Hide element picker)
+ODM-0443,MATCH,TDM-0226,B2 Built-in browser,Covered by TDM-0226 (Fullscreen video in browser)
+ODM-0444,MATCH,B-0571,B5 Post-download processing,Same setting as B-0571 (Picture-in-picture and background play)
+ODM-0445,MATCH,B-0571,B5 Post-download processing,Same setting as B-0571 (Picture-in-picture and background play)
+ODM-0446,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0447,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0448,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0449,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0450,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0451,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0452,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0453,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0454,MATCH,A-0543,A6 Queues and concurrency,Same setting as A-0543 (Manual reorder of the queue)
+ODM-0455,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0456,MATCH,A-0293,A4 Torrent/P2P,Same setting as A-0293 (Add .torrent file / URL)
+ODM-0457,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0458,MATCH,A-0540,A6 Queues and concurrency,Same setting as A-0540 (Start Now / Start Queue / Stop Queue controls)
+ODM-0459,MATCH,A-0540,A6 Queues and concurrency,Same setting as A-0540 (Start Now / Start Queue / Stop Queue controls)
+ODM-0460,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0049 (Multi-select mode) does not describe it
+ODM-0461,MATCH,C-0054,C1 Main interface and download list,Same setting as C-0054 (Delete all / Remove all)
+ODM-0462,MATCH,C-0054,C1 Main interface and download list,Same setting as C-0054 (Delete all / Remove all)
+ODM-0463,MATCH,A-0356,A4 Torrent/P2P,Covered by A-0356 (Incomplete-download handling)
+ODM-0464,MATCH,A-0497,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0497 (Export / import an unfinished download)
+ODM-0465,NEW,,C1 Main interface and download list,"Granular 1DM+ item not named in the master list; nearest umbrella row C-0026 (Sort keys: order, size, name, time, category) does not describe it"
+ODM-0466,MATCH,B-0570,B5 Post-download processing,Same setting as B-0570 (Preview before download)
+ODM-0467,MATCH,B-0110,B1 Link capture and adding downloads,Same setting as B-0110 (Batch pattern downloader with * placeholder)
+ODM-0468,MATCH,B-0120,B1 Link capture and adding downloads,Same setting as B-0120 (Export links / downloads to a text file)
+ODM-0469,MATCH,C-0147,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0147 (Clear notifications on exit)
+ODM-0470,MATCH,B-0234,B2 Built-in browser,Same setting as B-0234 (Password manager vault)
+ODM-0471,MATCH,C-0338,C5 Settings and profiles,Same setting as C-0338 (Per-domain part count)
+ODM-0472,MATCH,A-0513,A6 Queues and concurrency,Same setting as A-0513 (Max simultaneous downloads per host)
+ODM-0473,MATCH,C-0277,C4 File management and storage,Same setting as C-0277 (Storage info screen)
+ODM-0474,MATCH,A-0140,A1 Download engine,Same setting as A-0140 (Download diagnostics and logs)
+ODM-0475,MATCH,C-0358,C5 Settings and profiles,Covered by C-0358 (Reset / clear app data)
+ODM-0476,MATCH,C-0216,C3 Appearance and personalisation,Same setting as C-0216 (Theme marketplace)
+ODM-0477,MATCH,C-0274;C-0247,C4 File management and storage,Covered by C-0274 (App-private storage and storage-mode choice)
+ODM-0478,MATCH,B-0223,B2 Built-in browser,"Covered by B-0223 (Ad blocker (hosts, network and cosmetic filters))"
+ODM-0479,MATCH,B-0454;B-0133,B4 Site and content capture,Same setting as B-0454 (Grabber main window)
+ODM-0480,MATCH,C-0473;C-0475,C8 Platform integration and accessibility,Same setting as C-0473 (In-app updater)
+ODM-0481,MATCH,C-0470,C8 Platform integration and accessibility,Same setting as C-0470 (Battery-saver and battery-optimisation warnings)
+ODM-0482,MATCH,A-0127,A1 Download engine,Same setting as A-0127 (Daily download / data-usage limit)
+ODM-0483,MATCH,C-0318,C5 Settings and profiles,Same setting as C-0318 (Settings search)
+ODM-0484,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0359 (Help menu) does not describe it
+ODM-0485,MATCH,C-0359,C5 Settings and profiles,Covered by C-0359 (Help menu)
+ODM-0486,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0359 (Help menu) does not describe it
+ODM-0487,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0359 (Help menu) does not describe it
+ODM-0488,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0359 (Help menu) does not describe it
+ODM-0489,MATCH,A-0499;C-0345,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0499 (Cloud backup and restore of app data)
+ODM-0490,MATCH,A-0417,"A5 Cloud, hosters, debrid, remote control and sync",Covered by A-0417 (MEGA public file and folder links)
+ODM-0491,MATCH,C-0403,C6 Security and privacy,Covered by C-0403 (Storage permission prompt)
+ODM-0492,MATCH,C-0346,C5 Settings and profiles,Covered by C-0346 (Selective export / import of data)
+ODM-0493,MATCH,C-0346,C5 Settings and profiles,Covered by C-0346 (Selective export / import of data)
+ODM-0494,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0170 (Multiple tabs) does not describe it
+ODM-0495,MATCH,C-0360,C5 Settings and profiles,"Same setting as C-0360 (In-app changelog, help pages and feedback)"
+ODM-0496,MATCH,C-0359,C5 Settings and profiles,Covered by C-0359 (Help menu)
+ODM-0497,MATCH,C-0361,C5 Settings and profiles,Same setting as C-0361 (App info and policy page)
+ODM-0498,MATCH,A-0046,A1 Download engine,Same setting as A-0046 (Pause / resume / restart)
+ODM-0499,NEW,,A1 Download engine,Granular 1DM+ item not named in the master list; nearest umbrella row C-0085 (Redownload / restart) does not describe it
+ODM-0500,MATCH,C-0125;A-0544,C1 Main interface and download list,Covered by C-0125 (Move up / down / to top / to bottom)
+ODM-0501,MATCH,C-0125,C1 Main interface and download list,Same setting as C-0125 (Move up / down / to top / to bottom)
+ODM-0502,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0049 (Multi-select mode) does not describe it
+ODM-0503,MATCH,B-0357,B3 Media and stream download,Same setting as B-0357 (HLS AES-128 clear-key decryption)
+ODM-0504,MATCH,B-0365;A-0013;B-0374,B3 Media and stream download,Covered by B-0365 (Force merge with missing parts)
+ODM-0505,MATCH,A-0013;B-0365,A1 Download engine,Covered by A-0013 (Merge parts on phone storage / force phone storage)
+ODM-0506,MATCH,B-0365,B3 Media and stream download,Same setting as B-0365 (Force merge with missing parts)
+ODM-0507,MATCH,B-0364,B3 Media and stream download,Same setting as B-0364 (Merge separate audio and video)
+ODM-0508,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0083 (Share file and share link) does not describe it
+ODM-0509,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0510,MATCH,C-0082,C1 Main interface and download list,Same setting as C-0082 (Open / Open with / Open folder)
+ODM-0511,MATCH,A-0380,A4 Torrent/P2P,Same setting as A-0380 (Enable / disable seeding and scope)
+ODM-0512,MATCH,A-0390,A4 Torrent/P2P,Same setting as A-0390 (Torrent properties window)
+ODM-0513,MATCH,A-0352,A4 Torrent/P2P,Same setting as A-0352 (Force check (recheck))
+ODM-0514,MATCH,A-0371,A4 Torrent/P2P,Same setting as A-0371 (Force start)
+ODM-0515,MATCH,A-0418,"A5 Cloud, hosters, debrid, remote control and sync","Covered by A-0418 (MEGA account, cloud drive and transfer quota)"
+ODM-0516,NEW,,B4 Site and content capture,Granular 1DM+ item not named in the master list; nearest umbrella row A-0417 (MEGA public file and folder links) does not describe it
+ODM-0517,MATCH,B-0194;A-0145,B2 Built-in browser,Same setting as B-0194 (Refresh an expired link from the browser)
+ODM-0518,MATCH,B-0194;A-0142,B2 Built-in browser,Same setting as B-0194 (Refresh an expired link from the browser)
+ODM-0519,MATCH,A-0273;A-0143,A3 Network,Same setting as A-0273 (Referer field)
+ODM-0520,MATCH,B-0590,B6 Scheduling and automation,Same setting as B-0590 (Scheduler: start at a set time)
+ODM-0521,MATCH,B-0590,B6 Scheduling and automation,Same setting as B-0590 (Scheduler: start at a set time)
+ODM-0522,MATCH,A-0146;C-0299,A1 Download engine,Covered by A-0146 (Change URL / headers / proxy mid-download)
+ODM-0523,MATCH,C-0085,C1 Main interface and download list,Covered by C-0085 (Redownload / restart)
+ODM-0524,MATCH,C-0085,C1 Main interface and download list,Same setting as C-0085 (Redownload / restart)
+ODM-0525,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row C-0084 (Copy link) does not describe it
+ODM-0526,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row C-0084 (Copy link) does not describe it
+ODM-0527,MATCH,A-0497,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0497 (Export / import an unfinished download)
+ODM-0528,MATCH,C-0297;C-0300,C4 File management and storage,Same setting as C-0297 (Rename)
+ODM-0529,MATCH,B-0358,B3 Media and stream download,Same setting as B-0358 (HLS key and IV supplied by the user)
+ODM-0530,MATCH,C-0096,C1 Main interface and download list,Same setting as C-0096 (Hashes in properties with clipboard compare)
+ODM-0531,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0532,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0533,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0534,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0535,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0536,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0537,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0538,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0539,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0540,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0541,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0542,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0543,MATCH,B-0224;B-0223,B2 Built-in browser,Covered by B-0224 (Default filter sources with auto-update)
+ODM-0544,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0545,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0546,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0547,MATCH,B-0226,B2 Built-in browser,Same setting as B-0226 (Per-site ad-block disable)
+ODM-0548,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0549,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0550,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0551,MATCH,B-0213;B-0211,B2 Built-in browser,Covered by B-0213 (Cache and cookies enable toggles)
+ODM-0552,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0553,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0554,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0555,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0556,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0557,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0558,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0559,MATCH,C-0083;B-0203,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0560,MATCH,B-0223;B-0224,B2 Built-in browser,"Covered by B-0223 (Ad blocker (hosts, network and cosmetic filters))"
+ODM-0561,MATCH,B-0213;B-0211,B2 Built-in browser,Covered by B-0213 (Cache and cookies enable toggles)
+ODM-0562,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0563,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0564,MATCH,B-0248,B2 Built-in browser,Same setting as B-0248 (Reader mode)
+ODM-0565,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0566,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0567,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0568,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0569,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0570,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-0571,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0572,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0573,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0574,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0575,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0576,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0577,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0578,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0579,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0580,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0581,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0582,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0583,MATCH,B-0188,B2 Built-in browser,Covered by B-0188 (History multi-select and open in background tab)
+ODM-0584,MATCH,B-0209;B-0210,B2 Built-in browser,Covered by B-0209 (Incognito mode)
+ODM-0585,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0586,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0587,NEW,,C3 Appearance and personalisation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0207 (Dark theme) does not describe it
+ODM-0588,NEW,,C3 Appearance and personalisation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0207 (Dark theme) does not describe it
+ODM-0589,MATCH,C-0207;C-0216;C-0215,C3 Appearance and personalisation,Covered by C-0207 (Dark theme)
+ODM-0590,MATCH,C-0207;C-0216;C-0215,C3 Appearance and personalisation,Covered by C-0207 (Dark theme)
+ODM-0591,MATCH,C-0207;C-0216;C-0215,C3 Appearance and personalisation,Covered by C-0207 (Dark theme)
+ODM-0592,NEW,,C3 Appearance and personalisation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0207 (Dark theme) does not describe it
+ODM-0593,MATCH,C-0216,C3 Appearance and personalisation,Same setting as C-0216 (Theme marketplace)
+ODM-0594,MATCH,C-0361,C5 Settings and profiles,Same setting as C-0361 (App info and policy page)
+ODM-0595,NEW,,A6 Queues and concurrency,Granular 1DM+ item not named in the master list; nearest umbrella row C-0338 (Per-domain part count) does not describe it
+ODM-0596,NEW,,A6 Queues and concurrency,Granular 1DM+ item not named in the master list; nearest umbrella row C-0338 (Per-domain part count) does not describe it
+ODM-0597,NEW,,A6 Queues and concurrency,Granular 1DM+ item not named in the master list; nearest umbrella row C-0338 (Per-domain part count) does not describe it
+ODM-0598,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0599,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0600,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0601,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0602,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0603,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0604,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0605,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0606,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0607,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0608,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0609,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0610,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0611,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0120 (Export links / downloads to a text file) does not describe it
+ODM-0612,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0229 (Hide element picker) does not describe it
+ODM-0613,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0229 (Hide element picker) does not describe it
+ODM-0614,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0229 (Hide element picker) does not describe it
+ODM-0615,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0229 (Hide element picker) does not describe it
+ODM-0616,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0229 (Hide element picker) does not describe it
+ODM-0617,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0618,MATCH,B-0188,B2 Built-in browser,Covered by B-0188 (History multi-select and open in background tab)
+ODM-0619,MATCH,B-0209;B-0210,B2 Built-in browser,Covered by B-0209 (Incognito mode)
+ODM-0620,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0621,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0622,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-0623,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0624,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0625,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0626,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0627,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0628,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0629,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0630,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0631,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-0632,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0633,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0634,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0635,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0636,NOISE,,,Generic Edit/Delete/Search/Import/Export menus reused by list screens; the screens themselves are inventoried separately
+ODM-0637,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0638,MATCH,C-0083,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0639,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0640,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0641,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0642,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0643,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0644,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0645,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0646,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0647,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0648,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0649,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0650,MATCH,A-0256;A-0257,A3 Network,Same setting as A-0256 (DNS-over-HTTPS (DoH))
+ODM-0651,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0652,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0653,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0654,MATCH,B-0222,B2 Built-in browser,Covered by B-0222 (Popup handler with preview)
+ODM-0655,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0656,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0657,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0658,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0659,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0660,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0661,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0662,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0663,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0664,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0665,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0666,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0667,MATCH,B-0570,B5 Post-download processing,Same setting as B-0570 (Preview before download)
+ODM-0668,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0669,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0670,MATCH,B-0206,B2 Built-in browser,Covered by B-0206 (View page source and page resources)
+ODM-0671,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0672,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0673,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0674,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0675,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0676,MATCH,B-0206,B2 Built-in browser,Covered by B-0206 (View page source and page resources)
+ODM-0677,MATCH,B-0206,B2 Built-in browser,Covered by B-0206 (View page source and page resources)
+ODM-0678,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0679,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0680,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0681,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0682,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0683,MATCH,B-0209;B-0210,B2 Built-in browser,Covered by B-0209 (Incognito mode)
+ODM-0684,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0685,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0686,MATCH,C-0083;B-0203,C1 Main interface and download list,Same setting as C-0083 (Share file and share link)
+ODM-0687,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0206 (View page source and page resources) does not describe it
+ODM-0688,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-0689,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-0690,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-0691,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-0692,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-0693,MATCH,B-0234;C-0377,B2 Built-in browser,Covered by B-0234 (Password manager vault)
+ODM-0694,MATCH,B-0236;B-0234,B2 Built-in browser,Covered by B-0236 (Password import / export)
+ODM-0695,NEW,,B7 Hoster/account and captcha features,Granular 1DM+ item not named in the master list; nearest umbrella row A-0283 (Saved site logins list) does not describe it
+ODM-0696,NEW,,B7 Hoster/account and captcha features,Granular 1DM+ item not named in the master list; nearest umbrella row A-0283 (Saved site logins list) does not describe it
+ODM-0697,NEW,,B7 Hoster/account and captcha features,Granular 1DM+ item not named in the master list; nearest umbrella row A-0283 (Saved site logins list) does not describe it
+ODM-0698,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0470 (Save page offline) does not describe it
+ODM-0699,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0700,MATCH,B-0246;B-0247,B2 Built-in browser,Same setting as B-0246 (Per-site browser permissions)
+ODM-0701,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0702,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-0703,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0580 (Built-in viewers) does not describe it
+ODM-0704,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0580 (Built-in viewers) does not describe it
+ODM-0705,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0580 (Built-in viewers) does not describe it
+ODM-0706,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0580 (Built-in viewers) does not describe it
+ODM-0707,MATCH,A-0046,A1 Download engine,Same setting as A-0046 (Pause / resume / restart)
+ODM-0708,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0709,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0710,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0711,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0712,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0713,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0714,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0715,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0716,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0717,MATCH,A-0352,A4 Torrent/P2P,Same setting as A-0352 (Force check (recheck))
+ODM-0718,MATCH,A-0315,A4 Torrent/P2P,Same setting as A-0315 (Edit trackers per torrent)
+ODM-0719,MATCH,ADM-0164,A4 Torrent/P2P,Covered by ADM-0164 (Properties window: Hash sum)
+ODM-0720,MATCH,A-0294;A-0395,A4 Torrent/P2P,Covered by A-0294 (Magnet links with metadata download)
+ODM-0721,MATCH,ADM-0237;A-0390;ADM-0236,A4 Torrent/P2P,Covered by ADM-0237 (Torrent status: torrent error)
+ODM-0722,MATCH,ADM-0216,A4 Torrent/P2P,Covered by ADM-0216 (Settings > Torrent: Remove added torrents)
+ODM-0723,MATCH,A-0315,A4 Torrent/P2P,Same setting as A-0315 (Edit trackers per torrent)
+ODM-0724,MATCH,A-0374;A-0375,A4 Torrent/P2P,Covered by A-0374 (Global upload / download limits)
+ODM-0725,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0726,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0727,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0728,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0729,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0730,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0731,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0732,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0733,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0734,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0735,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0736,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-0737,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0738,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0739,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0740,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-0741,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0742,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0743,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0744,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0745,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0746,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0747,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0748,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0749,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0750,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0751,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0752,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0753,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0754,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0755,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0756,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0757,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0758,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0759,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0760,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0761,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0762,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0763,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-0764,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0765,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0766,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0767,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0768,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0769,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-0770,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0248 (Reader mode) does not describe it
+ODM-0771,MATCH,B-0248,B2 Built-in browser,Covered by B-0248 (Reader mode)
+ODM-0772,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0248 (Reader mode) does not describe it
+ODM-0773,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0248 (Reader mode) does not describe it
+ODM-0774,MATCH,C-0202,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0202 (Overlay colours)
+ODM-0775,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0248 (Reader mode) does not describe it
+ODM-0776,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0248 (Reader mode) does not describe it
+ODM-0777,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0005 (Download count on tabs / completed counter) does not describe it
+ODM-0778,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0005 (Download count on tabs / completed counter) does not describe it
+ODM-0779,MATCH,C-0005,C1 Main interface and download list,Covered by C-0005 (Download count on tabs / completed counter)
+ODM-0780,MATCH,C-0006,C1 Main interface and download list,Covered by C-0006 (Status tabs for the queue screen)
+ODM-0781,MATCH,B-0600,B6 Scheduling and automation,Covered by B-0600 (Disable auto scheduling)
+ODM-0782,MATCH,B-0597;B-0605,B6 Scheduling and automation,Covered by B-0597 (Wi-Fi-only scheduler)
+ODM-0783,NEW,,A4 Torrent/P2P,No master row describes this 1DM+ item
+ODM-0784,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0005 (Download count on tabs / completed counter) does not describe it
+ODM-0785,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0033 (Filter by file type / category) does not describe it
+ODM-0786,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0033 (Filter by file type / category) does not describe it
+ODM-0787,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0788,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0789,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0790,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0791,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0033 (Filter by file type / category) does not describe it
+ODM-0792,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0793,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0794,MATCH,C-0036,C1 Main interface and download list,Covered by C-0036 (Filter by date added)
+ODM-0795,MATCH,C-0036,C1 Main interface and download list,Covered by C-0036 (Filter by date added)
+ODM-0796,MATCH,C-0036,C1 Main interface and download list,Covered by C-0036 (Filter by date added)
+ODM-0797,MATCH,C-0036,C1 Main interface and download list,Covered by C-0036 (Filter by date added)
+ODM-0798,MATCH,C-0036,C1 Main interface and download list,Covered by C-0036 (Filter by date added)
+ODM-0799,MATCH,C-0036,C1 Main interface and download list,Covered by C-0036 (Filter by date added)
+ODM-0800,MATCH,C-0033,C1 Main interface and download list,Covered by C-0033 (Filter by file type / category)
+ODM-0801,MATCH,C-0365,C5 Settings and profiles,Covered by C-0365 (Auto-stop service when inactive)
+ODM-0802,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0033 (Filter by file type / category) does not describe it
+ODM-0803,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0033 (Filter by file type / category) does not describe it
+ODM-0804,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0033 (Filter by file type / category) does not describe it
+ODM-0805,NOISE,,,Layout plumbing of the navigation drawer rows; the drawer filters and toggles are separate rows
+ODM-0806,MATCH,B-0063,B1 Link capture and adding downloads,Same setting as B-0063 (Multi-line link entry (one link per line))
+ODM-0807,MATCH,B-0037;B-0032,B1 Link capture and adding downloads,Same setting as B-0037 (Add-links dialog pre-filled from clipboard)
+ODM-0808,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0063 (Multi-line link entry (one link per line)) does not describe it
+ODM-0809,MATCH,B-0063,B1 Link capture and adding downloads,Same setting as B-0063 (Multi-line link entry (one link per line))
+ODM-0810,MATCH,A-0293;A-0294,A4 Torrent/P2P,Same setting as A-0293 (Add .torrent file / URL)
+ODM-0811,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0293 (Add .torrent file / URL) does not describe it
+ODM-0812,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0012 (Media thumbnails in the list) does not describe it
+ODM-0813,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0012 (Media thumbnails in the list) does not describe it
+ODM-0814,MATCH,C-0229,C3 Appearance and personalisation,Covered by C-0229 (Compact menubar-app mode)
+ODM-0815,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0012 (Media thumbnails in the list) does not describe it
+ODM-0816,MATCH,C-0014,C1 Main interface and download list,Covered by C-0014 (Progress display options)
+ODM-0817,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0012 (Media thumbnails in the list) does not describe it
+ODM-0818,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0012 (Media thumbnails in the list) does not describe it
+ODM-0819,MATCH,C-0051,C1 Main interface and download list,Covered by C-0051 (Total size of selection)
+ODM-0820,MATCH,C-0018,C1 Main interface and download list,Covered by C-0018 (Resume-capability indicator)
+ODM-0821,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0822,MATCH,C-0024,C1 Main interface and download list,Covered by C-0024 (Waiting-for-network and waiting-for-retry states)
+ODM-0823,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0824,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0825,MATCH,C-0023,C1 Main interface and download list,Covered by C-0023 (Download status set)
+ODM-0826,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0827,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0828,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0829,MATCH,C-0024,C1 Main interface and download list,Covered by C-0024 (Waiting-for-network and waiting-for-retry states)
+ODM-0830,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0831,MATCH,C-0023,C1 Main interface and download list,Covered by C-0023 (Download status set)
+ODM-0832,MATCH,A-0129,A1 Download engine,Covered by A-0129 (Auto-cancel large downloads)
+ODM-0833,MATCH,C-0023,C1 Main interface and download list,Covered by C-0023 (Download status set)
+ODM-0834,MATCH,C-0023,C1 Main interface and download list,Covered by C-0023 (Download status set)
+ODM-0835,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0836,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0837,MATCH,C-0023,C1 Main interface and download list,Covered by C-0023 (Download status set)
+ODM-0838,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0839,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0840,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0841,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0842,MATCH,C-0255,C4 File management and storage,Covered by C-0255 (Separate video and audio folders)
+ODM-0843,MATCH,ADM-0236,A4 Torrent/P2P,Covered by ADM-0236 (Torrent status: checking files)
+ODM-0844,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0845,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0846,MATCH,C-0023,C1 Main interface and download list,Same setting as C-0023 (Download status set)
+ODM-0847,NEW,,C1 Main interface and download list,Granular 1DM+ item not named in the master list; nearest umbrella row C-0023 (Download status set) does not describe it
+ODM-0848,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0849,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0850,MATCH,B-0570,B5 Post-download processing,Covered by B-0570 (Preview before download)
+ODM-0851,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0852,MATCH,C-0277,C4 File management and storage,Covered by C-0277 (Storage info screen)
+ODM-0853,MATCH,C-0382,C6 Security and privacy,Same setting as C-0382 (Secure URL mode)
+ODM-0854,MATCH,B-0358,B3 Media and stream download,Same setting as B-0358 (HLS key and IV supplied by the user)
+ODM-0855,MATCH,B-0358,B3 Media and stream download,Same setting as B-0358 (HLS key and IV supplied by the user)
+ODM-0856,MATCH,A-0273,A3 Network,Same setting as A-0273 (Referer field)
+ODM-0857,NEW,,C4 File management and storage,No master row describes this 1DM+ item
+ODM-0858,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0859,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0293 (Add .torrent file / URL) does not describe it
+ODM-0860,MATCH,A-0315,A4 Torrent/P2P,Same setting as A-0315 (Edit trackers per torrent)
+ODM-0861,NEW,,C4 File management and storage,No master row describes this 1DM+ item
+ODM-0862,MATCH,C-0269;C-0270,C4 File management and storage,Covered by C-0269 (Save to SD card)
+ODM-0863,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0864,MATCH,A-0222,A3 Network,Same setting as A-0222 (Wi-Fi-only downloading)
+ODM-0865,MATCH,A-0072,A1 Download engine,Same setting as A-0072 (Per-download retry flag)
+ODM-0866,MATCH,A-0246,A3 Network,Same setting as A-0246 (Per-download proxy)
+ODM-0867,MATCH,C-0311,C4 File management and storage,Same setting as C-0311 (Hidden folder)
+ODM-0868,MATCH,A-0015,A1 Download engine,Same setting as A-0015 (Advanced download method (extra queued parts))
+ODM-0869,MATCH,A-0347,A4 Torrent/P2P,Same setting as A-0347 (Sequential download)
+ODM-0870,MATCH,C-0298,C4 File management and storage,Same setting as C-0298 (Move after download)
+ODM-0871,MATCH,A-0538,A6 Queues and concurrency,Covered by A-0538 (Queue auto-advance)
+ODM-0872,MATCH,A-0042,A1 Download engine,Same setting as A-0042 (Hand-off to Android system downloader)
+ODM-0873,MATCH,C-0266;C-0259,C4 File management and storage,Covered by C-0266 (Use category folder by default)
+ODM-0874,NEW,,A1 Download engine,Granular 1DM+ item not named in the master list; nearest umbrella row A-0072 (Per-download retry flag) does not describe it
+ODM-0875,MATCH,A-0114,A1 Download engine,Same setting as A-0114 (Per-download speed limit)
+ODM-0876,MATCH,A-0375;A-0374,A4 Torrent/P2P,Covered by A-0375 (Upload speed for seeding)
+ODM-0877,MATCH,A-0270,A3 Network,Same setting as A-0270 (Per-download User-Agent)
+ODM-0878,MATCH,B-0082,B1 Link capture and adding downloads,Covered by B-0082 (Username / password per download)
+ODM-0879,MATCH,A-0284,A3 Network,Covered by A-0284 (Per-download credentials)
+ODM-0880,NEW,,B7 Hoster/account and captcha features,Granular 1DM+ item not named in the master list; nearest umbrella row A-0283 (Saved site logins list) does not describe it
+ODM-0881,MATCH,B-0087,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0882,MATCH,B-0087,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0883,MATCH,B-0441;B-0087;A-0148,B4 Site and content capture,Covered by B-0441 (Overwrite existing files)
+ODM-0884,MATCH,B-0087,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0885,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0087 (Duplicate-link dialog on add) does not describe it
+ODM-0886,MATCH,B-0096;A-0148,B1 Link capture and adding downloads,Covered by B-0096 (Rename before download / keep original name)
+ODM-0887,MATCH,B-0087;A-0136,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0888,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0087 (Duplicate-link dialog on add) does not describe it
+ODM-0889,MATCH,B-0087;A-0136,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0890,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0891,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0892,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0893,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0033 (Clipboard capture can skip the editor) does not describe it
+ODM-0894,MATCH,A-0093,A1 Download engine,Same setting as A-0093 (Checksum option in Editor)
+ODM-0895,NEW,,C4 File management and storage,No master row describes this 1DM+ item
+ODM-0896,MATCH,B-0364;B-0303;B-0205,B3 Media and stream download,Covered by B-0364 (Merge separate audio and video)
+ODM-0897,MATCH,B-0364,B3 Media and stream download,Covered by B-0364 (Merge separate audio and video)
+ODM-0898,MATCH,B-0364,B3 Media and stream download,Covered by B-0364 (Merge separate audio and video)
+ODM-0899,MATCH,B-0364;B-0205,B3 Media and stream download,Covered by B-0364 (Merge separate audio and video)
+ODM-0900,MATCH,B-0364,B3 Media and stream download,Same setting as B-0364 (Merge separate audio and video)
+ODM-0901,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row B-0364 (Merge separate audio and video) does not describe it
+ODM-0902,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row B-0364 (Merge separate audio and video) does not describe it
+ODM-0903,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0364 (Merge separate audio and video) does not describe it
+ODM-0904,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0110 (Batch pattern downloader with * placeholder) does not describe it
+ODM-0905,MATCH,B-0112,B1 Link capture and adding downloads,Covered by B-0112 (BigNumber support in batch patterns)
+ODM-0906,MATCH,B-0111,B1 Link capture and adding downloads,Covered by B-0111 (Letter ranges in batch patterns)
+ODM-0907,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0110 (Batch pattern downloader with * placeholder) does not describe it
+ODM-0908,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0110 (Batch pattern downloader with * placeholder) does not describe it
+ODM-0909,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0110 (Batch pattern downloader with * placeholder) does not describe it
+ODM-0910,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0110 (Batch pattern downloader with * placeholder) does not describe it
+ODM-0911,MATCH,B-0010,B1 Link capture and adding downloads,Covered by B-0010 (Shared text file of links as batch input)
+ODM-0912,MATCH,C-0299;A-0146,C4 File management and storage,Covered by C-0299 (Change folder of an existing download)
+ODM-0913,MATCH,B-0087;A-0136;A-0148,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0914,MATCH,B-0087;A-0136;A-0148,B1 Link capture and adding downloads,Covered by B-0087 (Duplicate-link dialog on add)
+ODM-0915,MATCH,B-0203,B2 Built-in browser,Covered by B-0203 (Captured list: multi-download and share link)
+ODM-0916,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0117 (Import links from a text file) does not describe it
+ODM-0917,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0117 (Import links from a text file) does not describe it
+ODM-0918,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0117 (Import links from a text file) does not describe it
+ODM-0919,MATCH,A-0497,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0497 (Export / import an unfinished download)
+ODM-0920,MATCH,A-0497,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0497 (Export / import an unfinished download)
+ODM-0921,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0120 (Export links / downloads to a text file) does not describe it
+ODM-0922,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0120 (Export links / downloads to a text file) does not describe it
+ODM-0923,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0120 (Export links / downloads to a text file) does not describe it
+ODM-0924,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row B-0120 (Export links / downloads to a text file) does not describe it
+ODM-0925,MATCH,ADM-0164,A4 Torrent/P2P,Covered by ADM-0164 (Properties window: Hash sum)
+ODM-0926,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0927,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0928,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0929,MATCH,ADM-0130,C1 Main interface and download list,Covered by ADM-0130 (Properties window: Path)
+ODM-0930,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0931,MATCH,A-0046,A1 Download engine,Same setting as A-0046 (Pause / resume / restart)
+ODM-0932,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0933,MATCH,ADM-0157;ADM-0163,C1 Main interface and download list,Covered by ADM-0157 (Properties window: After finishing)
+ODM-0934,MATCH,ADM-0139;ADM-0152;ADM-0153,C1 Main interface and download list,Covered by ADM-0139 (Properties window: Speed)
+ODM-0935,NEW,,"C7 Statistics, logs and diagnostics",No master row names this property field
+ODM-0936,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0937,NEW,,"C7 Statistics, logs and diagnostics",No master row names this property field
+ODM-0938,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0096 (Hashes in properties with clipboard compare) does not describe it
+ODM-0939,MATCH,C-0096;A-0094,C1 Main interface and download list,Same setting as C-0096 (Hashes in properties with clipboard compare)
+ODM-0940,MATCH,C-0096;A-0094,C1 Main interface and download list,Same setting as C-0096 (Hashes in properties with clipboard compare)
+ODM-0941,MATCH,C-0096,C1 Main interface and download list,Same setting as C-0096 (Hashes in properties with clipboard compare)
+ODM-0942,MATCH,C-0096,C1 Main interface and download list,Covered by C-0096 (Hashes in properties with clipboard compare)
+ODM-0943,MATCH,B-0590,B6 Scheduling and automation,Same setting as B-0590 (Scheduler: start at a set time)
+ODM-0944,MATCH,B-0590,B6 Scheduling and automation,Same setting as B-0590 (Scheduler: start at a set time)
+ODM-0945,MATCH,B-0590,B6 Scheduling and automation,Same setting as B-0590 (Scheduler: start at a set time)
+ODM-0946,MATCH,B-0591,B6 Scheduling and automation,Same setting as B-0591 (Use system alarm for exact starts)
+ODM-0947,MATCH,B-0597,B6 Scheduling and automation,Same setting as B-0597 (Wi-Fi-only scheduler)
+ODM-0948,MATCH,A-0232,A3 Network,Same setting as A-0232 (Switch Wi-Fi on/off from the app)
+ODM-0949,MATCH,B-0641;A-0232,B6 Scheduling and automation,Same setting as B-0641 (Turn Wi-Fi off after downloads)
+ODM-0950,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0951,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0952,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0953,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0954,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0955,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0956,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0957,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0958,MATCH,B-0600,B6 Scheduling and automation,Covered by B-0600 (Disable auto scheduling)
+ODM-0959,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row B-0597 (Wi-Fi-only scheduler) does not describe it
+ODM-0960,MATCH,B-0454;B-0133,B4 Site and content capture,Same setting as B-0454 (Grabber main window)
+ODM-0961,MATCH,B-0443,B4 Site and content capture,Same setting as B-0443 (Crawl depth levels)
+ODM-0962,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0963,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0964,MATCH,B-0133;B-0452;B-0449,B1 Link capture and adding downloads,"Covered by B-0133 (Grabber: regex search, size filter, export links)"
+ODM-0965,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0966,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0967,NEW,,B4 Site and content capture,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0133 (Grabber: regex search, size filter, export links) does not describe it"
+ODM-0968,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0969,MATCH,B-0199;B-0202;B-0198,B2 Built-in browser,Covered by B-0199 (Captured list: size and type filters)
+ODM-0970,MATCH,B-0202,B2 Built-in browser,Covered by B-0202 (Captured list: hide experimental or no-audio items)
+ODM-0971,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0972,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0973,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0974,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0357 (HLS AES-128 clear-key decryption) does not describe it
+ODM-0975,MATCH,B-0307,B3 Media and stream download,Covered by B-0307 (Audio extraction with format and quality)
+ODM-0976,MATCH,B-0203,B2 Built-in browser,Same setting as B-0203 (Captured list: multi-download and share link)
+ODM-0977,MATCH,B-0349;B-0574;B-0350,B3 Media and stream download,Covered by B-0349 (Subtitle capture in the sniffer)
+ODM-0978,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0979,MATCH,B-0204,B2 Built-in browser,Covered by B-0204 (Custom sniffer types)
+ODM-0980,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0198 (Sniffer badge and captured list) does not describe it
+ODM-0981,MATCH,C-0047,C1 Main interface and download list,Same setting as C-0047 (Tree / folder view of multi-file tasks)
+ODM-0982,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0343 (File and folder selection) does not describe it
+ODM-0983,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0343 (File and folder selection) does not describe it
+ODM-0984,MATCH,A-0345,A4 Torrent/P2P,Covered by A-0345 (File and folder priorities)
+ODM-0985,MATCH,C-0092;ADM-0237;ADM-0236,C1 Main interface and download list,Covered by C-0092 (Task detail tabs)
+ODM-0986,MATCH,C-0093;A-0295;A-0390,C1 Main interface and download list,Covered by C-0093 (Servers and peers tabs)
+ODM-0987,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0988,MATCH,A-0315,A4 Torrent/P2P,Covered by A-0315 (Edit trackers per torrent)
+ODM-0989,MATCH,C-0093,C1 Main interface and download list,Covered by C-0093 (Servers and peers tabs)
+ODM-0990,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row A-0315 (Edit trackers per torrent) does not describe it
+ODM-0991,MATCH,A-0317;A-0316,A4 Torrent/P2P,Covered by A-0317 (Fetch tracker list from URL / subscription)
+ODM-0992,MATCH,A-0335,A4 Torrent/P2P,Covered by A-0335 (IP filter / blocklists)
+ODM-0993,NEW,,A4 Torrent/P2P,Granular 1DM+ item not named in the master list; nearest umbrella row C-0092 (Task detail tabs) does not describe it
+ODM-0994,MATCH,C-0338,C5 Settings and profiles,Same setting as C-0338 (Per-domain part count)
+ODM-0995,MATCH,C-0338,C5 Settings and profiles,Same setting as C-0338 (Per-domain part count)
+ODM-0996,MATCH,A-0513,A6 Queues and concurrency,Same setting as A-0513 (Max simultaneous downloads per host)
+ODM-0997,MATCH,A-0513,A6 Queues and concurrency,Same setting as A-0513 (Max simultaneous downloads per host)
+ODM-0998,MATCH,A-0127,A1 Download engine,Covered by A-0127 (Daily download / data-usage limit)
+ODM-0999,MATCH,A-0127,A1 Download engine,Covered by A-0127 (Daily download / data-usage limit)
+ODM-1000,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0127 (Daily download / data-usage limit) does not describe it
+ODM-1001,MATCH,A-0127,A1 Download engine,Covered by A-0127 (Daily download / data-usage limit)
+ODM-1002,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0127 (Daily download / data-usage limit) does not describe it
+ODM-1003,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0127 (Daily download / data-usage limit) does not describe it
+ODM-1004,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0127 (Daily download / data-usage limit) does not describe it
+ODM-1005,MATCH,C-0298;A-0357,C4 File management and storage,Covered by C-0298 (Move after download)
+ODM-1006,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row A-0357 (Move on completion / move storage) does not describe it
+ODM-1007,MATCH,C-0298;A-0357,C4 File management and storage,Covered by C-0298 (Move after download)
+ODM-1008,MATCH,C-0298;A-0357,C4 File management and storage,Covered by C-0298 (Move after download)
+ODM-1009,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row A-0357 (Move on completion / move storage) does not describe it
+ODM-1010,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row A-0357 (Move on completion / move storage) does not describe it
+ODM-1011,MATCH,C-0274,C4 File management and storage,Same setting as C-0274 (App-private storage and storage-mode choice)
+ODM-1012,MATCH,C-0269,C4 File management and storage,Same setting as C-0269 (Save to SD card)
+ODM-1013,MATCH,C-0274;C-0271,C4 File management and storage,Same setting as C-0274 (App-private storage and storage-mode choice)
+ODM-1014,MATCH,C-0258,C4 File management and storage,Covered by C-0258 (Cataloging: folder per file type)
+ODM-1015,MATCH,C-0248,C4 File management and storage,Covered by C-0248 (Folder picker with new-folder)
+ODM-1016,MATCH,C-0250,C4 File management and storage,Covered by C-0250 (Recent and favourite folders)
+ODM-1017,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0083 (Share file and share link) does not describe it
+ODM-1018,MATCH,C-0300,C4 File management and storage,Covered by C-0300 (Move / rename follow-through)
+ODM-1019,MATCH,C-0297,C4 File management and storage,Covered by C-0297 (Rename)
+ODM-1020,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0306 (Default apps per file type) does not describe it
+ODM-1021,MATCH,C-0277,C4 File management and storage,Same setting as C-0277 (Storage info screen)
+ODM-1022,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row A-0356 (Incomplete-download handling) does not describe it
+ODM-1023,NEW,,C4 File management and storage,Granular 1DM+ item not named in the master list; nearest umbrella row C-0271 (System folder picker (SAF)) does not describe it
+ODM-1024,MATCH,C-0279;A-0091,C4 File management and storage,Same setting as C-0279 (FAT32 large-file error)
+ODM-1025,MATCH,A-0283;A-0286,A3 Network,Covered by A-0283 (Saved site logins list)
+ODM-1026,NEW,,B7 Hoster/account and captcha features,Granular 1DM+ item not named in the master list; nearest umbrella row B-0082 (Username / password per download) does not describe it
+ODM-1027,MATCH,C-0345;A-0499;C-0348,C5 Settings and profiles,Covered by C-0345 (Backup and restore of downloads and settings)
+ODM-1028,MATCH,A-0499,"A5 Cloud, hosters, debrid, remote control and sync",Covered by A-0499 (Cloud backup and restore of app data)
+ODM-1029,MATCH,A-0499,"A5 Cloud, hosters, debrid, remote control and sync",Covered by A-0499 (Cloud backup and restore of app data)
+ODM-1030,MATCH,A-0416;A-0499,"A5 Cloud, hosters, debrid, remote control and sync",Covered by A-0416 (Dropbox download)
+ODM-1031,MATCH,A-0499,"A5 Cloud, hosters, debrid, remote control and sync",Covered by A-0499 (Cloud backup and restore of app data)
+ODM-1032,MATCH,C-0345;A-0499,C5 Settings and profiles,Covered by C-0345 (Backup and restore of downloads and settings)
+ODM-1033,MATCH,C-0348,C5 Settings and profiles,Covered by C-0348 (Password-protected backup)
+ODM-1034,MATCH,C-0350,C5 Settings and profiles,Covered by C-0350 (Scheduled / automatic backups)
+ODM-1035,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-1036,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-1037,MATCH,C-0350;C-0345;C-0348,C5 Settings and profiles,Covered by C-0350 (Scheduled / automatic backups)
+ODM-1038,MATCH,A-0499,"A5 Cloud, hosters, debrid, remote control and sync",Covered by A-0499 (Cloud backup and restore of app data)
+ODM-1039,MATCH,C-0345;C-0348;C-0350,C5 Settings and profiles,Covered by C-0345 (Backup and restore of downloads and settings)
+ODM-1040,MATCH,C-0345;C-0349;A-0499,C5 Settings and profiles,Covered by C-0345 (Backup and restore of downloads and settings)
+ODM-1041,MATCH,C-0348,C5 Settings and profiles,Covered by C-0348 (Password-protected backup)
+ODM-1042,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-1043,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-1044,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-1045,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row C-0348 (Password-protected backup) does not describe it
+ODM-1046,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0345 (Backup and restore of downloads and settings) does not describe it
+ODM-1047,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0357 (Settings and profile export / import) does not describe it
+ODM-1048,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1049,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1050,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1051,MATCH,B-0224,B2 Built-in browser,Covered by B-0224 (Default filter sources with auto-update)
+ODM-1052,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1053,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1054,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1055,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1056,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1057,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1058,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1059,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1060,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1061,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1062,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1063,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1064,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1065,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1066,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1067,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1068,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1069,NEW,,B2 Built-in browser,"Granular 1DM+ item not named in the master list; nearest umbrella row B-0223 (Ad blocker (hosts, network and cosmetic filters)) does not describe it"
+ODM-1070,MATCH,B-0229,B2 Built-in browser,Same setting as B-0229 (Hide element picker)
+ODM-1071,MATCH,B-0229,B2 Built-in browser,Covered by B-0229 (Hide element picker)
+ODM-1072,MATCH,B-0234;B-0236,B2 Built-in browser,Covered by B-0234 (Password manager vault)
+ODM-1073,MATCH,B-0235,B2 Built-in browser,"Covered by B-0235 (Password autofill, save prompts, multiple accounts and notes)"
+ODM-1074,MATCH,C-0377,C6 Security and privacy,Covered by C-0377 (PIN / biometric unlock)
+ODM-1075,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-1076,MATCH,B-0234;C-0377,B2 Built-in browser,Covered by B-0234 (Password manager vault)
+ODM-1077,MATCH,C-0378;B-0234;B-0236,C6 Security and privacy,Covered by C-0378 (Password generator)
+ODM-1078,MATCH,C-0378,C6 Security and privacy,Same setting as C-0378 (Password generator)
+ODM-1079,MATCH,B-0235,B2 Built-in browser,"Covered by B-0235 (Password autofill, save prompts, multiple accounts and notes)"
+ODM-1080,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-1081,MATCH,B-0236;C-0380;C-0376,B2 Built-in browser,Covered by B-0236 (Password import / export)
+ODM-1082,MATCH,C-0378;B-0234;B-0236,C6 Security and privacy,Covered by C-0378 (Password generator)
+ODM-1083,MATCH,B-0234;C-0377,B2 Built-in browser,Covered by B-0234 (Password manager vault)
+ODM-1084,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row B-0234 (Password manager vault) does not describe it
+ODM-1085,MATCH,B-0231,B2 Built-in browser,Same setting as B-0231 (Userscript manager)
+ODM-1086,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1087,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-1088,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-1089,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1090,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1091,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1092,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1093,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1094,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-1095,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-1096,MATCH,B-0231,B2 Built-in browser,Covered by B-0231 (Userscript manager)
+ODM-1097,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0231 (Userscript manager) does not describe it
+ODM-1098,MATCH,B-0568;B-0571,B5 Post-download processing,Covered by B-0568 (Built-in media player)
+ODM-1099,MATCH,B-0573,B5 Post-download processing,"Covered by B-0573 (Playback speed, loop, zoom, aspect, rotation, lock)"
+ODM-1100,MATCH,B-0573,B5 Post-download processing,"Covered by B-0573 (Playback speed, loop, zoom, aspect, rotation, lock)"
+ODM-1101,MATCH,B-0306,B3 Media and stream download,Covered by B-0306 (One-tap audio-only / mute / remux variants)
+ODM-1102,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1103,MATCH,B-0573,B5 Post-download processing,"Covered by B-0573 (Playback speed, loop, zoom, aspect, rotation, lock)"
+ODM-1104,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1105,MATCH,B-0575,B5 Post-download processing,"Same setting as B-0575 (Equalizer and ""Go live"")"
+ODM-1106,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1107,MATCH,B-0571,B5 Post-download processing,Same setting as B-0571 (Picture-in-picture and background play)
+ODM-1108,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1109,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1110,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1111,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1112,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1113,MATCH,B-0575,B5 Post-download processing,"Same setting as B-0575 (Equalizer and ""Go live"")"
+ODM-1114,MATCH,B-0572,B5 Post-download processing,Covered by B-0572 (Player gestures)
+ODM-1115,MATCH,B-0574,B5 Post-download processing,Same setting as B-0574 (External subtitles in the player)
+ODM-1116,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1117,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1118,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1119,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1120,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0568 (Built-in media player) does not describe it
+ODM-1121,MATCH,B-0570,B5 Post-download processing,Same setting as B-0570 (Preview before download)
+ODM-1122,NEW,,B3 Media and stream download,No master row describes this 1DM+ item
+ODM-1123,MATCH,B-0258,B2 Built-in browser,Covered by B-0258 (Start page shortcuts and voice search)
+ODM-1124,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0258 (Start page shortcuts and voice search) does not describe it
+ODM-1125,MATCH,B-0259,B2 Built-in browser,Covered by B-0259 (News feed and simple homepage switch)
+ODM-1126,MATCH,B-0258,B2 Built-in browser,Covered by B-0258 (Start page shortcuts and voice search)
+ODM-1127,MATCH,B-0254,B2 Built-in browser,Covered by B-0254 (Reverse image search)
+ODM-1128,MATCH,B-0250,B2 Built-in browser,Covered by B-0250 (Page translation)
+ODM-1129,MATCH,B-0250,B2 Built-in browser,Covered by B-0250 (Page translation)
+ODM-1130,MATCH,B-0250,B2 Built-in browser,Covered by B-0250 (Page translation)
+ODM-1131,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0250 (Page translation) does not describe it
+ODM-1132,MATCH,B-0250,B2 Built-in browser,Covered by B-0250 (Page translation)
+ODM-1133,MATCH,A-0255;A-0257,A3 Network,Covered by A-0255 (Custom DNS servers)
+ODM-1134,MATCH,A-0256;A-0257,A3 Network,Same setting as A-0256 (DNS-over-HTTPS (DoH))
+ODM-1135,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0255 (Custom DNS servers) does not describe it
+ODM-1136,MATCH,A-0255,A3 Network,Covered by A-0255 (Custom DNS servers)
+ODM-1137,MATCH,A-0255,A3 Network,Covered by A-0255 (Custom DNS servers)
+ODM-1138,NEW,,A3 Network,Granular 1DM+ item not named in the master list; nearest umbrella row A-0255 (Custom DNS servers) does not describe it
+ODM-1139,MATCH,B-0173,B2 Built-in browser,Same setting as B-0173 (Clone tab)
+ODM-1140,MATCH,B-0177,B2 Built-in browser,Covered by B-0177 (Remember tabs on exit)
+ODM-1141,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-1142,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0187 (Browsing history) does not describe it
+ODM-1143,MATCH,B-0187,B2 Built-in browser,Covered by B-0187 (Browsing history)
+ODM-1144,MATCH,B-0264,B2 Built-in browser,Covered by B-0264 (One-hand mode and gesture options)
+ODM-1145,MATCH,B-0263,B2 Built-in browser,Covered by B-0263 (Reorderable shortcut / menu strip)
+ODM-1146,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0263 (Reorderable shortcut / menu strip) does not describe it
+ODM-1147,MATCH,B-0172,B2 Built-in browser,Covered by B-0172 (Tab drawer with drag reorder)
+ODM-1148,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0264 (One-hand mode and gesture options) does not describe it
+ODM-1149,MATCH,B-0246;B-0247,B2 Built-in browser,Same setting as B-0246 (Per-site browser permissions)
+ODM-1150,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-1151,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-1152,MATCH,B-0241,B2 Built-in browser,Same setting as B-0241 (Cloudflare / CAPTCHA fix option)
+ODM-1153,MATCH,A-0278,A3 Network,Covered by A-0278 (Cookie import via external-browser login)
+ODM-1154,MATCH,B-0192;B-0178,B2 Built-in browser,Same setting as B-0192 (Configurable long-press menus)
+ODM-1155,MATCH,B-0191;B-0192,B2 Built-in browser,Same setting as B-0191 (Long-press image download)
+ODM-1156,MATCH,B-0478,B4 Site and content capture,Covered by B-0478 (Page to PDF)
+ODM-1157,MATCH,B-0248,B2 Built-in browser,Same setting as B-0248 (Reader mode)
+ODM-1158,MATCH,B-0580;B-0206,B5 Post-download processing,Covered by B-0580 (Built-in viewers)
+ODM-1159,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0170 (Multiple tabs) does not describe it
+ODM-1160,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0170 (Multiple tabs) does not describe it
+ODM-1161,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0170 (Multiple tabs) does not describe it
+ODM-1162,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0170 (Multiple tabs) does not describe it
+ODM-1163,MATCH,B-0218,B2 Built-in browser,Covered by B-0218 (SSL padlock details)
+ODM-1164,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0246 (Per-site browser permissions) does not describe it
+ODM-1165,MATCH,B-0153,B1 Link capture and adding downloads,Same setting as B-0153 (Add a download by scanning a QR code)
+ODM-1166,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-1167,MATCH,B-0182;B-0186;B-0185,B2 Built-in browser,Covered by B-0182 (Bookmarks)
+ODM-1168,MATCH,B-0257,B2 Built-in browser,Covered by B-0257 (Search engine choice)
+ODM-1169,MATCH,B-0257,B2 Built-in browser,Covered by B-0257 (Search engine choice)
+ODM-1170,MATCH,B-0254,B2 Built-in browser,Covered by B-0254 (Reverse image search)
+ODM-1171,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-1172,NEW,,B2 Built-in browser,No master row describes this 1DM+ item
+ODM-1173,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-1174,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-1175,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-1176,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-1177,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-1178,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0178 (Open link in new or background tab) does not describe it
+ODM-1179,NEW,,B1 Link capture and adding downloads,No master row describes this 1DM+ item
+ODM-1180,MATCH,B-0286,B3 Media and stream download,Covered by B-0286 (Social-media download buttons)
+ODM-1181,MATCH,C-0216;C-0215,C3 Appearance and personalisation,Covered by C-0216 (Theme marketplace)
+ODM-1182,MATCH,A-0417;A-0418,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0417 (MEGA public file and folder links)
+ODM-1183,MATCH,A-0412,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0412 (Google Drive file and folder download)
+ODM-1184,MATCH,B-0288;B-0286,B3 Media and stream download,Covered by B-0288 (Multi-item picker for carousel posts)
+ODM-1185,MATCH,B-0286,B3 Media and stream download,Covered by B-0286 (Social-media download buttons)
+ODM-1186,MATCH,B-0288,B3 Media and stream download,Covered by B-0288 (Multi-item picker for carousel posts)
+ODM-1187,MATCH,B-0288,B3 Media and stream download,Covered by B-0288 (Multi-item picker for carousel posts)
+ODM-1188,NEW,,B1 Link capture and adding downloads,Granular 1DM+ item not named in the master list; nearest umbrella row C-0511 (Store-policy exclusions) does not describe it
+ODM-1189,MATCH,B-0027,B1 Link capture and adding downloads,Covered by B-0027 (Cross-edition link hand-off)
+ODM-1190,MATCH,A-0156,A2 Protocols and sources,Same setting as A-0156 (HLS (m3u8) as a download protocol)
+ODM-1191,MATCH,A-0157,A2 Protocols and sources,Same setting as A-0157 (MPEG-DASH (mpd) as a download protocol)
+ODM-1192,MATCH,B-0357,B3 Media and stream download,Covered by B-0357 (HLS AES-128 clear-key decryption)
+ODM-1193,NEW,,B3 Media and stream download,Granular 1DM+ item not named in the master list; nearest umbrella row B-0427 (DRM play-request handling option) does not describe it
+ODM-1194,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row B-0366 (TS to MP4 conversion) does not describe it
+ODM-1195,MATCH,B-0365,B3 Media and stream download,Covered by B-0365 (Force merge with missing parts)
+ODM-1196,NEW,,B5 Post-download processing,Granular 1DM+ item not named in the master list; nearest umbrella row B-0366 (TS to MP4 conversion) does not describe it
+ODM-1197,MATCH,A-0207,A2 Protocols and sources,Covered by A-0207 (blob: URLs)
+ODM-1198,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1199,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1200,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1201,MATCH,ADM-0429,"C7 Statistics, logs and diagnostics",Covered by ADM-0429 (Status and error messages: file not found)
+ODM-1202,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1203,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1204,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1205,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1206,MATCH,ADM-0475;ADM-0421,"C7 Statistics, logs and diagnostics",Covered by ADM-0475 (Status and error messages: connecting to Wi-Fi is not available)
+ODM-1207,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1208,MATCH,ADM-0421,"C7 Statistics, logs and diagnostics",Covered by ADM-0421 (Status and error messages: unable to connect to server)
+ODM-1209,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1210,MATCH,ADM-0421,"C7 Statistics, logs and diagnostics",Covered by ADM-0421 (Status and error messages: unable to connect to server)
+ODM-1211,MATCH,ADM-0475,"C7 Statistics, logs and diagnostics",Covered by ADM-0475 (Status and error messages: connecting to Wi-Fi is not available)
+ODM-1212,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1213,MATCH,ADM-0436,"C7 Statistics, logs and diagnostics",Covered by ADM-0436 (Status and error messages: unsupported protocol)
+ODM-1214,MATCH,C-0423,"C7 Statistics, logs and diagnostics",Covered by C-0423 (Friendly error messages with fixes)
+ODM-1215,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1216,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1217,MATCH,ADM-0424;ADM-0431;ADM-0421,"C7 Statistics, logs and diagnostics",Covered by ADM-0424 (Status and error messages: server error)
+ODM-1218,MATCH,C-0423,"C7 Statistics, logs and diagnostics",Covered by C-0423 (Friendly error messages with fixes)
+ODM-1219,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1220,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1221,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1222,MATCH,A-0145;A-0135,A1 Download engine,Covered by A-0145 (Automatic refresh of expired links)
+ODM-1223,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1224,MATCH,ADM-0435,"C7 Statistics, logs and diagnostics",Covered by ADM-0435 (Status and error messages: server does not support resuming and multi-)
+ODM-1225,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1226,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1227,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1228,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1229,MATCH,ADM-0422;ADM-0448;ADM-0424,"C7 Statistics, logs and diagnostics",Covered by ADM-0422 (Status and error messages: redirect error)
+ODM-1230,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1231,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0423 (Friendly error messages with fixes) does not describe it
+ODM-1232,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1233,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1234,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1235,MATCH,ADM-0429,"C7 Statistics, logs and diagnostics",Covered by ADM-0429 (Status and error messages: file not found)
+ODM-1236,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1237,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1238,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1239,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1240,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1241,NEW,,"C7 Statistics, logs and diagnostics",No master row describes this 1DM+ item
+ODM-1242,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1243,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1244,MATCH,ADM-0425;ADM-0429;ADM-0422,"C7 Statistics, logs and diagnostics",Covered by ADM-0425 (Status and error messages: use proxy)
+ODM-1245,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1246,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1247,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row A-0042 (Hand-off to Android system downloader) does not describe it
+ODM-1248,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1249,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1250,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row ADM-0420 (Status and error messages: unable to write to file) does not describe it
+ODM-1251,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0144 (Start / stop all from notification) does not describe it
+ODM-1252,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0139 (Per-download notifications) does not describe it
+ODM-1253,MATCH,C-0155,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0155 (Opt-out of event / push notifications)
+ODM-1254,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",No master row describes this 1DM+ item
+ODM-1255,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0177 (Overlay settings with combined progress) does not describe it
+ODM-1256,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0177 (Overlay settings with combined progress) does not describe it
+ODM-1257,MATCH,C-0171;C-0172,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0171 (Quick Settings tile)
+ODM-1258,NEW,,"C2 Notifications, widgets, tiles, overlays and dialogs",Granular 1DM+ item not named in the master list; nearest umbrella row C-0171 (Quick Settings tile) does not describe it
+ODM-1259,MATCH,C-0215,C3 Appearance and personalisation,Same setting as C-0215 (Custom light / dark themes)
+ODM-1260,MATCH,C-0216,C3 Appearance and personalisation,Same setting as C-0216 (Theme marketplace)
+ODM-1261,NEW,,C3 Appearance and personalisation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0207 (Dark theme) does not describe it
+ODM-1262,NEW,,C3 Appearance and personalisation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0207 (Dark theme) does not describe it
+ODM-1263,MATCH,C-0223,C3 Appearance and personalisation,Covered by C-0223 (App icon choice)
+ODM-1264,MATCH,C-0231;C-0232;C-0236,C3 Appearance and personalisation,Same setting as C-0231 (Multi-language interface)
+ODM-1265,MATCH,C-0237,C3 Appearance and personalisation,Covered by C-0237 (Right-to-left languages)
+ODM-1266,MATCH,A-0140,A1 Download engine,Same setting as A-0140 (Download diagnostics and logs)
+ODM-1267,MATCH,C-0360,C5 Settings and profiles,"Same setting as C-0360 (In-app changelog, help pages and feedback)"
+ODM-1268,MATCH,C-0361,C5 Settings and profiles,Same setting as C-0361 (App info and policy page)
+ODM-1269,MATCH,C-0470,C8 Platform integration and accessibility,Same setting as C-0470 (Battery-saver and battery-optimisation warnings)
+ODM-1270,MATCH,C-0424,"C7 Statistics, logs and diagnostics",Covered by C-0424 (Troubleshooting page)
+ODM-1271,MATCH,C-0318,C5 Settings and profiles,Same setting as C-0318 (Settings search)
+ODM-1272,NEW,,C5 Settings and profiles,No master row describes this 1DM+ item
+ODM-1273,MATCH,C-0473;C-0475,C8 Platform integration and accessibility,Same setting as C-0473 (In-app updater)
+ODM-1274,NEW,,C5 Settings and profiles,Granular 1DM+ item not named in the master list; nearest umbrella row C-0358 (Reset / clear app data) does not describe it
+ODM-1275,NEW,,C6 Security and privacy,No master row describes this 1DM+ item
+ODM-1276,MATCH,C-0405,C6 Security and privacy,Same setting as C-0405 (Advertising identifiers and ad consent)
+ODM-1277,MATCH,C-0487,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1278,MATCH,C-0487,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1279,MATCH,C-0487,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1280,MATCH,C-0487;A-0255,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1281,MATCH,C-0487,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1282,MATCH,C-0487;A-0509,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1283,MATCH,C-0487;A-0001,C9 Monetisation and distribution,Same setting as C-0487 (What 1DM+ gates)
+ODM-1284,NEW,,C9 Monetisation and distribution,Granular 1DM+ item not named in the master list; nearest umbrella row C-0487 (What 1DM+ gates) does not describe it
+ODM-1285,NEW,,C9 Monetisation and distribution,Granular 1DM+ item not named in the master list; nearest umbrella row A-0333 (VPN detection and integration) does not describe it
+ODM-1286,NEW,,C9 Monetisation and distribution,Granular 1DM+ item not named in the master list; nearest umbrella row A-0333 (VPN detection and integration) does not describe it
+ODM-1287,NEW,,C9 Monetisation and distribution,Granular 1DM+ item not named in the master list; nearest umbrella row C-0477 (Banner ad) does not describe it
+ODM-1288,NEW,,C9 Monetisation and distribution,Granular 1DM+ item not named in the master list; nearest umbrella row C-0493 (Play licence check) does not describe it
+ODM-1289,MATCH,C-0504,C9 Monetisation and distribution,Same setting as C-0504 (Donation / sponsorship option)
+ODM-1290,NEW,,C9 Monetisation and distribution,No master row describes this 1DM+ item
+ODM-1291,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1292,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1293,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1294,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1295,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1296,MATCH,C-0334,C5 Settings and profiles,Covered by C-0334 (Keep device awake (wake lock / Wi-Fi lock))
+ODM-1297,MATCH,X-0009;C-0137;C-0369,C8 Platform integration and accessibility,Covered by X-0009 (Foreground-service type declarations (specialUse / dataSync))
+ODM-1298,MATCH,X-0009;C-0369,C8 Platform integration and accessibility,Covered by X-0009 (Foreground-service type declarations (specialUse / dataSync))
+ODM-1299,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1300,MATCH,X-0009,C8 Platform integration and accessibility,Covered by X-0009 (Foreground-service type declarations (specialUse / dataSync))
+ODM-1301,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1302,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1303,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1304,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1305,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1306,MATCH,C-0403;C-0369,C6 Security and privacy,Covered by C-0403 (Storage permission prompt)
+ODM-1307,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1308,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1309,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1310,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1311,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1312,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1313,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1314,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1315,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1316,MATCH,C-0369,C6 Security and privacy,Covered by C-0369 (Requested permission set)
+ODM-1317,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1318,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0369 (Requested permission set) does not describe it
+ODM-1319,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0463 (Android TV (leanback)) does not describe it
+ODM-1320,MATCH,C-0463,C8 Platform integration and accessibility,Same setting as C-0463 (Android TV (leanback))
+ODM-1321,MATCH,B-0001;C-0445,B1 Link capture and adding downloads,Same setting as B-0001 (Share-sheet target for links (ACTION_SEND))
+ODM-1322,MATCH,B-0003;C-0436,B1 Link capture and adding downloads,Same setting as B-0003 (Open-with handler for http/https links (ACTION_VIEW))
+ODM-1323,MATCH,B-0006,B1 Link capture and adding downloads,Same setting as B-0006 (magnet: link handler)
+ODM-1324,MATCH,B-0007;C-0439,B1 Link capture and adding downloads,Same setting as B-0007 (.torrent file association)
+ODM-1325,MATCH,C-0443;A-0506,C8 Platform integration and accessibility,Same setting as C-0443 (Custom deep-link scheme)
+ODM-1326,MATCH,B-0169;B-0009,B2 Built-in browser,Same setting as B-0169 (Built-in web browser)
+ODM-1327,MATCH,C-0174,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0174 (Separate launcher icon for the built-in browser)
+ODM-1328,NEW,,C6 Security and privacy,No master row describes this 1DM+ item
+ODM-1329,MATCH,C-0213,C3 Appearance and personalisation,Covered by C-0213 (Named theme set)
+ODM-1330,MATCH,B-0684,B6 Scheduling and automation,Same setting as B-0684 (Tasker-callable exit)
+ODM-1331,MATCH,C-0463,C8 Platform integration and accessibility,Covered by C-0463 (Android TV (leanback))
+ODM-1332,MATCH,C-0173,"C2 Notifications, widgets, tiles, overlays and dialogs",Same setting as C-0173 (Launcher app shortcuts)
+ODM-1333,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0173 (Launcher app shortcuts) does not describe it
+ODM-1334,MATCH,A-0040;X-0009,A1 Download engine,Same setting as A-0040 (Background downloading service)
+ODM-1335,NEW,,B5 Post-download processing,No master row describes this 1DM+ item
+ODM-1336,NEW,,C4 File management and storage,No master row describes this 1DM+ item
+ODM-1337,NEW,,B3 Media and stream download,No master row describes this 1DM+ item
+ODM-1338,NEW,,A3 Network,No master row describes this 1DM+ item
+ODM-1339,NEW,,"C7 Statistics, logs and diagnostics",No master row describes this 1DM+ item
+ODM-1340,NEW,,C8 Platform integration and accessibility,No master row describes this 1DM+ item
+ODM-1341,NEW,,C5 Settings and profiles,No master row describes this 1DM+ item
+ODM-1342,MATCH,C-0322,C5 Settings and profiles,Same setting as C-0322 (Autostart after boot)
+ODM-1343,NEW,,C8 Platform integration and accessibility,Granular 1DM+ item not named in the master list; nearest umbrella row C-0322 (Autostart after boot) does not describe it
+ODM-1344,NOISE,,,FileProvider / preference provider plumbing with no user-facing behaviour of its own
+ODM-1345,NOISE,,,"Absence note (no widget in this build), not a feature; kept in the .md contradictions section"
+ODM-1346,NOISE,,,"Absence note (no Tasker plug-in in manifest), not a feature; kept in the .md contradictions section"
+ODM-1347,MATCH,C-0404,C6 Security and privacy,Covered by C-0404 (Cleartext HTTP allowed)
+ODM-1348,MATCH,C-0463,C8 Platform integration and accessibility,Same setting as C-0463 (Android TV (leanback))
+ODM-1349,MATCH,B-0571,B5 Post-download processing,Covered by B-0571 (Picture-in-picture and background play)
+ODM-1350,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0443 (Custom deep-link scheme) does not describe it
+ODM-1351,NEW,,B6 Scheduling and automation,Granular 1DM+ item not named in the master list; nearest umbrella row C-0443 (Custom deep-link scheme) does not describe it
+ODM-1352,MATCH,A-0509,A6 Queues and concurrency,Same setting as A-0509 (Maximum simultaneous downloads)
+ODM-1353,MATCH,A-0002,A1 Download engine,Same setting as A-0002 (Global maximum parts/threads setting)
+ODM-1354,MATCH,A-0066,A1 Download engine,Same setting as A-0066 (Unlimited retries with custom delay)
+ODM-1355,MATCH,TDM-0092,A1 Download engine,Covered by TDM-0092 (HTTP client selector)
+ODM-1356,NOISE,,,Database schema detail; the user-facing behaviour is covered by segmentation and resume rows
+ODM-1357,NOISE,,,Implementation detail (library name) with no user-facing behaviour
+ODM-1358,MATCH,A-0093,A1 Download engine,Covered by A-0093 (Checksum option in Editor)
+ODM-1359,MATCH,C-0440,C8 Platform integration and accessibility,"Covered by C-0440 (Extra scheme handlers: magnet, ftp, sftp)"
+ODM-1360,MATCH,B-0207,B2 Built-in browser,Covered by B-0207 (Custom User-Agent)
+ODM-1361,MATCH,A-0246;A-0237;A-0240,A3 Network,Covered by A-0246 (Per-download proxy)
+ODM-1362,MATCH,A-0292,A4 Torrent/P2P,Same setting as A-0292 (Built-in torrent client)
+ODM-1363,MATCH,B-0353;B-0349,B3 Media and stream download,Covered by B-0353 (Subtitle format conversion)
+ODM-1364,NEW,,C6 Security and privacy,Granular 1DM+ item not named in the master list; nearest umbrella row C-0376 (Encrypted password vault) does not describe it
+ODM-1365,NEW,,B2 Built-in browser,Granular 1DM+ item not named in the master list; nearest umbrella row B-0169 (Built-in web browser) does not describe it
+ODM-1366,NEW,,C8 Platform integration and accessibility,No master row describes this 1DM+ item
+ODM-1367,NEW,,C8 Platform integration and accessibility,No master row describes this 1DM+ item
+ODM-1368,NEW,,"C7 Statistics, logs and diagnostics",Granular 1DM+ item not named in the master list; nearest umbrella row C-0479 (Ad networks and SDKs) does not describe it
+ODM-1369,MATCH,A-0506;C-0455;C-0457,"A5 Cloud, hosters, debrid, remote control and sync",Same setting as A-0506 (Intent API to add a download)

@@ -1,0 +1,6 @@
+FLD-0057|NEW||WRONG|C-0365 is the inverse (auto-stop the service when inactive); Flud keeps the service running in background with torrents paused for RSS refresh
+FLD-0115|MATCH|ADM-0169;A-0392|WRONG|C-0093 lists info/files/servers/peers tabs, not trackers; tracker list is ADM-0169 and trackers view with status is in A-0392
+FLD-0121|MATCH|ODM-0990;ODM-0100;A-0136|WRONG|Cited FDM-0172 is an excluded app row (and itself a duplicate); merging trackers into an existing duplicate torrent is ODM-0990/ODM-0100, duplicate policy A-0136
+TTL-0047|NEW||PARTIAL|A-0399 is in-app torrent search; handing the search query to a user-chosen external app has no master row
+TTL-0083|NEW||PARTIAL|C-0026 lists order/size/name/time/category; sort by share ratio, finished date and seeding time are absent from C-0026 and C-0027
+TTL-0115|MATCH|ADM-0169;A-0392|WRONG|C-0093 lists info/files/servers/peers tabs, not trackers; tracker list is ADM-0169 and trackers view with status is in A-0392

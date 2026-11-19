@@ -1,0 +1,185 @@
+ODM-0008|WRONG|MATCH|C-0177;C-0317|Overlay notification window section is not in C-0316 (ADM list, whose "Top window" differs); C-0317 lists the 1DM Overlay group and C-0177 is the overlay settings group
+ODM-0018|WRONG|MATCH|B-0029;B-0033|Smart download is background clipboard link capture (B-0029); C-0136 persistent service notification is a different feature
+ODM-0021|PARTIAL|NEW||Exclude-extension blacklist for smart download is the inverse of B-0035 (include list); a separate exclusion setting is not described
+ODM-0024|WRONG|MATCH|B-0067|Global skip-editor switch applies to every captured link; B-0033 is clipboard-only, B-0067 Quick auto-add without editor is the general feature
+ODM-0027|PARTIAL|NEW||Switch disabling added/started/errored toasts; C-0195 is the finish pop-up toggle and only lists other toasts by name
+ODM-0028|WRONG|MATCH|C-0198|Vibration when a link is captured (No/success/failure/both) is interception feedback (C-0198), not vibration on completion (C-0164)
+ODM-0038|PARTIAL|NEW||Progress-bar text format (% / MB) is one option in the C-0014 umbrella list
+ODM-0046|PARTIAL|NEW||Full-file-name-in-progress-bar switch only named inside the C-0014 umbrella list; C-0112 is segmented progress
+ODM-0047|PARTIAL|NEW||Bottom progress bar switch only named inside the C-0014 umbrella list; C-0112 is segmented progress
+ODM-0052|WRONG|MATCH|C-0307|Remove finished links after N days is C-0307 (clear finished older than N days); B-0644 is immediate removal
+ODM-0054|PARTIAL|NEW||Variant "turn Wi-Fi off only if all finished (not errored)" condition is not described by B-0641
+ODM-0065|PARTIAL|NEW||Disable added/started toast switch; C-0195 covers finish pop-ups and only lists other toasts by name
+ODM-0066|WRONG|NEW||Clear notifications after download completion; C-0147 clears notifications on program exit, a different trigger
+ODM-0067|PARTIAL|NEW||Toast-on-error switch; C-0195 is the finish pop-up and does not describe error toasts
+ODM-0092|WRONG|MATCH|A-0342|Torrent client name (peer agent string) is A-0342 Peer ID / client spoofing, not the generic built-in torrent client row
+ODM-0147|PARTIAL|NEW||Scope switch applying the limit to existing as well as new downloads is not described by A-0112
+ODM-0155|WRONG|MATCH|C-0203|Overlay window width setting is C-0203 (overlay size and transparency), not the overlay bar row C-0175
+ODM-0183|PARTIAL|NEW||Skip-editor switch for long-press image download is not described in B-0191 (which describes the prompt)
+ODM-0194|WRONG|NEW||Homepage choice (Default/Blank/Bookmarks/Webpage) is not the simple-homepage/news-feed switch of B-0259
+ODM-0207|WRONG|NEW||Select/reorder overlay player toolbar actions is a customisation setting, not PiP/background play (B-0571)
+ODM-0223|PARTIAL|NEW||Bookmark item width is only mentioned in passing inside B-0183 (bookmark folders row)
+ODM-0226|PARTIAL|NEW||Delete-all-bookmarks bulk action with confirmation is not described by basic add/edit/remove (B-0182) or bookmark-all-tabs (B-0185)
+ODM-0228|PARTIAL|NEW||Exception switch disabling dark mode in the page-preview dialog is not described by the general web dark-mode row B-0252
+ODM-0235|PARTIAL|NEW||Global "use wide viewport" switch; B-0247 is a per-site display umbrella that only names viewport in a list
+ODM-0249|PARTIAL|NEW||Separate clear-cache-on-exit switch; B-0212 is a single generic "clear on exit" row without per-data-type switches
+ODM-0250|PARTIAL|NEW||Separate clear-history-on-exit switch; B-0212 is a single generic "clear on exit" row without per-data-type switches
+ODM-0251|PARTIAL|NEW||Separate clear-cookies-on-exit switch; B-0212 is a single generic "clear on exit" row without per-data-type switches
+ODM-0252|PARTIAL|NEW||Separate clear-web-storage-on-exit switch; B-0212 is a single generic "clear on exit" row without per-data-type switches
+ODM-0276|PARTIAL|NEW||Hand-mode height percentage (default 60) is a numeric setting not described by the B-0264 umbrella (which names edge-gesture height)
+ODM-0289|WRONG|NEW||Make Incognito tab the default is not described by B-0210 (separate search engine, secure mode)
+ODM-0294|WRONG|NEW||Close current tab after a captured link is added/started is unrelated to B-0205 (capture audio/video toggle)
+ODM-0298|WRONG|NEW||Enable cookies in Incognito mode switch is not described by B-0210 (search engine, secure mode)
+ODM-0373|PARTIAL|NEW||Switch to disable the bundled default hosts file is not described by the B-0223 ad-blocker umbrella
+ODM-0385|WRONG|NEW||Exit Browser menu action is not "remember tabs on exit" (B-0177)
+ODM-0386|WRONG|NEW||Browser-menu toggle routing in-app browser traffic through the proxy; A-0237/A-0240/A-0246 are download proxies only
+ODM-0312|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0313|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0314|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0315|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0316|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0317|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0318|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0319|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0320|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0321|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0322|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0323|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0324|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0325|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0326|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0327|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0328|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0329|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0330|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0331|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0332|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0333|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0334|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0335|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0336|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0337|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0338|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0339|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0340|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0341|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0342|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0343|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0344|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0345|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0346|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0347|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0348|PARTIAL|NEW||Individual custom-theme colour slot; C-0215 only says custom themes have "many colour slots" and does not name this one
+ODM-0396|WRONG|MATCH|B-0253|Find in Page has its own master row B-0253; B-0169 is the generic built-in browser
+ODM-0397|WRONG|MATCH|B-0208|Request desktop site is the browser desktop mode (B-0208); A-0269 is the download User-Agent choice
+ODM-0403|WRONG|MATCH|B-0211|On-demand Clear browsing data action is B-0211; B-0212 is the clear-on-exit option
+ODM-0422|WRONG|MATCH|C-0327|Exit app menu action is C-0327 Exit options, not "remember tabs on exit" (B-0177)
+ODM-0458|WRONG|MATCH|A-0512|Start all is A-0512 (start all / stop all / pause all); A-0540 is IDM queue start/stop controls
+ODM-0459|WRONG|MATCH|A-0512|Pause all is A-0512 (start all / stop all / pause all); A-0540 is IDM queue start/stop controls
+ODM-0462|WRONG|MATCH|C-0060|Remove all finished is C-0060 Clear finished / purge results, not Remove all (C-0054)
+ODM-0463|PARTIAL|NEW||Manual "remove leftover part files" cleanup action; A-0356 only mentions .parts being cleaned after a move
+ODM-0469|WRONG|NEW||Clear inactive notifications menu action is not the clear-on-exit option C-0147
+ODM-0491|WRONG|MATCH|C-0271|Give Folder permission is the SAF folder grant (C-0271), not the legacy STORAGE permission prompt C-0403
+ODM-0504|WRONG|MATCH|A-0012;B-0365|Manual Merge file action re-runs part assembly (A-0012); B-0374 video multi-cut merge and A-0013 storage choice are different features
+ODM-0524|PARTIAL|NEW||Redownload with an extra-options dialog is a distinct action; C-0085 describes only plain restart/redownload
+ODM-0528|PARTIAL|NEW||Combined Copy/Move/Rename file action; C-0297 and C-0300 cover rename/move only, copying a finished file is not described
+ODM-0530|WRONG|MATCH|C-0090|Properties action is the Properties window (C-0090); C-0096 is only the hash rows inside it
+ODM-0551|WRONG|NEW||Delete adblock filter cache is unrelated to browser cache/cookie rows B-0213 and B-0211
+ODM-0559|WRONG|NEW||Share link of an adblock filter source; C-0083 and B-0203 share downloads/captured media links
+ODM-0560|PARTIAL|NEW||View source file of a filter list is a row action not described by the B-0223/B-0224 ad-blocker rows
+ODM-0561|WRONG|NEW||Delete cache of one filter source is unrelated to browser cache/cookie rows B-0213 and B-0211
+ODM-0569|WRONG|NEW||Share a saved (offline) page; C-0083 shares finished downloads
+ODM-0580|WRONG|NEW||Share selected browser-history entries; C-0083 shares finished downloads
+ODM-0584|PARTIAL|NEW||Open a history entry in an incognito tab is a context action not described by B-0209/B-0210
+ODM-0589|WRONG|NEW||Export custom theme to file is not described by C-0207 (dark theme), C-0215 or C-0216 (marketplace)
+ODM-0590|WRONG|NEW||Import custom theme from file is not described by C-0207 (dark theme), C-0215 or C-0216 (marketplace)
+ODM-0591|OK|MATCH|C-0216|Share theme matches C-0216 (share a theme by URL); C-0207 dark theme and C-0215 dropped as unrelated
+ODM-0619|PARTIAL|NEW||Open a history row in an incognito tab is a context action not described by B-0209/B-0210
+ODM-0621|WRONG|NEW||Share a browser-history row; C-0083 shares finished downloads
+ODM-0625|WRONG|NEW||Share a hosts-file row; C-0083 shares finished downloads
+ODM-0638|WRONG|NEW||Share a cosmetic-filter page-resource row; C-0083 shares finished downloads
+ODM-0650|WRONG|NEW||Type filter of the page-resources list; A-0256/A-0257 are DNS-over-HTTPS/TLS rows
+ODM-0654|WRONG|NEW||"Popup" value of the page-resources type filter; B-0222 is the popup handler
+ODM-0670|WRONG|NEW||Allow (whitelist) a single page resource; B-0206 only views page resources
+ODM-0676|WRONG|NEW||Block a page resource URL; B-0206 only views page resources
+ODM-0677|WRONG|NEW||Create a block filter from a page resource; B-0206 only views page resources
+ODM-0683|PARTIAL|NEW||Open a page resource in an incognito tab is a context action not described by B-0209/B-0210
+ODM-0686|WRONG|NEW||Share link of a page network resource; C-0083 shares downloads and B-0203 is the media-sniffer captured list
+ODM-0718|WRONG|MATCH|A-0322|Force reannounce is manual announce (A-0322), not tracker editing (A-0315)
+ODM-0720|WRONG|NEW||Copy magnet link of a torrent; A-0294 adds magnets and A-0395 is file association
+ODM-0721|WRONG|NEW||Save the .torrent file to storage; ADM-0237/ADM-0236 are torrent status strings and A-0390 the properties window
+ODM-0722|WRONG|MATCH|A-0366|Remove torrent action is A-0366 (safe torrent removal); ADM-0216 removes .torrent files from a watch directory
+ODM-0724|WRONG|MATCH|A-0114;A-0375|Per-torrent speed limit from the details menu is per-download limiting (A-0114/A-0375), not the global limit A-0374
+ODM-0774|WRONG|NEW||Reader-mode text colour; C-0202 is the overlay window colours
+ODM-0781|WRONG|MATCH|C-0006|Scheduled-files list tab matches the scheduled status tab of C-0006; B-0600 is "disable auto scheduling"
+ODM-0782|WRONG|MATCH|B-0590|Scheduler tab hosting the scheduler page is B-0590; B-0597 (Wi-Fi-only) and B-0605 (JDownloader rules) are other features
+ODM-0800|WRONG|MATCH|C-0034|Active-downloads status group is filter by status (C-0034), not file type (C-0033)
+ODM-0801|WRONG|MATCH|C-0034|Inactive-downloads status group is filter by status (C-0034); C-0365 is auto-stop of the service
+ODM-0806|WRONG|MATCH|C-0097|Add single link opening the editor is C-0097; B-0063 is multi-line link entry
+ODM-0814|WRONG|NEW||Compact (denser) list-row mode; C-0229 is the Gopeed desktop menubar-app mode
+ODM-0816|PARTIAL|NEW||Enable expand/collapse of rows only named inside the C-0014 progress-display umbrella list
+ODM-0819|WRONG|NEW||Selected-count indicator "Total selected n / m"; C-0051 is the total size of the selection
+ODM-0825|PARTIAL|NEW||Transitional "Pausing" state is not in the C-0023 status set list
+ODM-0831|PARTIAL|NEW||"Creating file" (pre-allocation) state is not in the C-0023 status set list
+ODM-0832|WRONG|NEW||Transitional "Canceling" state; A-0129 is auto-cancel of large downloads on mobile data
+ODM-0833|PARTIAL|NEW||"Fetching file details" probe state is not in the C-0023 status set list
+ODM-0834|PARTIAL|NEW||"Fetching parts list" (HLS/DASH segment list) state is not in the C-0023 status set list
+ODM-0837|PARTIAL|NEW||"Converting file (n%)" ffmpeg state with percentage is not in the C-0023 status set list
+ODM-0842|WRONG|MATCH|B-0364|"Merging audio and video" state belongs to B-0364 (merge separate audio and video); C-0255 is separate video/audio folders
+ODM-0846|PARTIAL|NEW||Torrent "Seeding" list state is not in the C-0023 status set (only queued/running/paused/finished/failed and others)
+ODM-0864|WRONG|MATCH|C-0132|Per-download Wi-Fi-only checkbox is a per-download flag (C-0132 lists Only via Wi-Fi); A-0222 is the global setting
+ODM-0871|WRONG|MATCH|C-0098|"Advance option" checkbox revealing advanced editor fields is C-0098; A-0538 is DLMan queue auto-advance (keyword collision)
+ODM-0879|WRONG|MATCH|A-0283|Save password for the host stores a site login (A-0283 saved site logins); A-0284 is per-download credentials only
+ODM-0899|PARTIAL|NEW||Size breakdown "total (video X + audio Y)" display is not described by B-0364; B-0205 is unrelated
+ODM-0905|WRONG|MATCH|B-0110|Numeric range mode From/To/Digits is B-0110 (numeric range with zero-padded width); B-0112 is only BigNumber support
+ODM-0911|WRONG|NEW||Shared per-download options (Wi-Fi only, retry, proxy, hidden, etc.) in the batch dialog; B-0010 is importing a shared .txt file of links
+ODM-0912|PARTIAL|NEW||Bulk/individual Change settings dialog (Wi-Fi only, retry, proxy, skip-if-exists, etc.); A-0146 and C-0299 cover only URL/headers/proxy and folder
+ODM-0522|PARTIAL|NEW||Change settings action opens the bulk settings dialog (Wi-Fi only, retry, proxy, skip rules); A-0146 and C-0299 cover only URL/headers/proxy and folder
+ODM-0931|WRONG|MATCH|C-0018|Resume-supported property field is C-0018 (Resume: Yes/No indicator); A-0046 is the pause/resume action
+ODM-0933|WRONG|MATCH|ADM-0135|Finished-bytes property is the Downloaded row (ADM-0135); ADM-0157 After finishing and ADM-0163 Finishing time are different rows
+ODM-0942|WRONG|MATCH|C-0084|Copy file name/path/link/page URL from properties is C-0084 (copy link; tap a property value to copy); C-0096 is hashes
+ODM-0945|WRONG|MATCH|A-0534;B-0590|Scheduler stop time is described by A-0534 (independent daily stop time); B-0590 alone covers start only
+ODM-0958|WRONG|MATCH|B-0590|Scheduler confirmation toasts belong to the scheduler (B-0590); B-0600 is "disable auto scheduling"
+ODM-1018|WRONG|MATCH|C-0299|Manual Move file(s) action is moving an existing download to another folder (C-0299); C-0300 is automatic follow-through after a package/path change
+ODM-1037|PARTIAL|NEW||Backup retention count (Backups to keep, 0 = unlimited) is not described by C-0350, C-0345 or C-0348
+ODM-1038|PARTIAL|NEW||Automatic backup over Wi-Fi only switch is not described by A-0499
+ODM-1041|WRONG|NEW||Delete backups (multi-select with search/filter) is unrelated to password-protected backup (C-0348)
+ODM-1083|PARTIAL|NEW||Reset Password Manager recovery flow when the encryption key is missing is not described by B-0234/C-0377
+ODM-1087|PARTIAL|NEW||Userscript website sources list for browsing script repositories is not described by B-0231
+ODM-1096|PARTIAL|NEW||Greasemonkey GM_* API surface (GM_xmlhttpRequest, GM_download, etc.) is not described by the B-0231 manager row
+ODM-1101|WRONG|NEW||Player Mute/Unmute control; B-0306 is audio-only/mute download variants (cobalt/YTDLnis) and B-0573 does not list mute
+ODM-1136|PARTIAL|NEW||Disconnect custom DNS when the app closes is a separate switch not described by A-0255
+ODM-1139|PARTIAL|NEW||Clone-tab dialog options (clone count up to 3 digits, request desktop site, load page) go beyond the bare Clone tab action B-0173
+ODM-1143|WRONG|NEW||Allow duplicate URLs in browsing history is a history setting not described by the generic history list B-0187
+ODM-1147|WRONG|MATCH|B-0263|Select/reorder browser menu items is B-0263 (reorderable browser menu); B-0172 is tab-drawer drag reorder
+ODM-1181|WRONG|NEW||Apply custom theme in the incognito browser is not described by C-0215 or C-0216
+ODM-1229|WRONG|NEW||"Error merging file / video file" is a merge error; ADM-0422 redirect, ADM-0448 unknown and ADM-0424 server error are unrelated
+ODM-1235|WRONG|MATCH|A-0092|Download location / directory not found is a local storage error (A-0092 missing folder); ADM-0429 is HTTP 404 on the server
+ODM-1244|WRONG|NEW||WebView error "Can only download http or https URLs" is unrelated to ADM HTTP 305/404/redirect messages
+ODM-1305|WRONG|NEW||HIDE_OVERLAY_WINDOWS (hide overlays on password screens) is not in the ADM permission set C-0369
+ODM-1307|WRONG|NEW||MANAGE_EXTERNAL_STORAGE all-files access; C-0369 explicitly says ADM does not declare it
+ODM-1308|WRONG|NEW||REQUEST_INSTALL_PACKAGES; C-0369 explicitly says ADM does not declare it
+ODM-1311|WRONG|NEW||READ_PHONE_STATE for the mobile data usage limit is not in the ADM permission set C-0369
+ODM-1326|WRONG|MATCH|C-0438;B-0009|Browser role (APP_BROWSER, http/https VIEW, WEB_SEARCH) is C-0438 (registered as system browser) plus B-0009 PROCESS_TEXT; B-0169 is only the generic in-app browser
+ODM-1329|WRONG|MATCH|C-0216|Theme deep links (idmtheme://, apps2sd.info/theme/id/...) belong to theme sharing by URL (C-0216); C-0213 is a named theme set
+ODM-1331|WRONG|MATCH|C-0171|SETTINGS / QS_TILE_PREFERENCES entry points (long-press tile opens settings) match C-0171; C-0463 is Android TV leanback
+ODM-1347|PARTIAL|NEW||Network security config trusting user-installed CA certificates is not described by C-0404 (cleartext HTTP only)
+ODM-1361|OK|MATCH|A-0237;A-0240;A-0202;A-0203|Proxy types are covered; Orbot (Tor) and I2P provider presets map to A-0202 and A-0203, added; A-0246 per-download proxy dropped
+ODM-0002|OK|MATCH|C-0317|Same section; C-0317 is the 1DM settings tree (C-0316 is the ADM map), ids refined
+ODM-0003|OK|MATCH|C-0317|Same section; C-0317 is the 1DM settings tree (C-0316 is the ADM map), ids refined
+ODM-0006|OK|MATCH|A-0388;C-0317|Same section; C-0317 is the 1DM settings tree (C-0316 is the ADM map), ids refined
+ODM-0014|OK|MATCH|C-0172|Same setting as C-0172; C-0200 dropped because it lists the ADM tile actions, which the APK shows do not apply to 1DM+
+ODM-0015|OK|MATCH|C-0172|Same setting as C-0172; C-0200 dropped because it lists the ADM tile actions, which the APK shows do not apply to 1DM+
+ODM-0016|OK|MATCH|C-0172|Same setting as C-0172; C-0200 dropped because it lists the ADM tile actions, which the APK shows do not apply to 1DM+
+ODM-0017|OK|MATCH|C-0172|Same setting as C-0172; C-0200 dropped because it lists the ADM tile actions, which the APK shows do not apply to 1DM+
+ODM-0007|DUPLICATE|MATCH|C-0317|Advanced settings section is already named in C-0317 (1DM groups include Advanced)
+ODM-0175|DUPLICATE|MATCH|C-0359|FAQ entry duplicates the FAQ item of the help menu C-0359 (ODM-0485 FAQs is already matched there)
+ODM-0453|DUPLICATE|MATCH|C-0026|Sort by size is already a sort key in C-0026 (order, size, name, time, category)
+ODM-0715|DUPLICATE|MATCH|A-0344|Sorting the torrent file list is A-0344 (1DM search and sort in file details)
+ODM-0786|DUPLICATE|MATCH|C-0033|Compressed (archives) value of the file-type filter is named in C-0033; sibling values ODM-0787..0793 are matched there
+ODM-0813|DUPLICATE|MATCH|C-0012|Image/video thumbnails in the download list is C-0012 (media thumbnails in the list)
+ODM-0968|DUPLICATE|MATCH|B-0198|"File(s) detected" with a count on the toolbar icon is the sniffer badge and captured list B-0198
+ODM-1080|DUPLICATE|MATCH|B-0235|Fill password into forms is password autofill (B-0235)
+ODM-1138|DUPLICATE|MATCH|A-0256;A-0257|Built-in DoH/DoT resolver presets are the 1DM DoH and DoT providers of A-0256 and A-0257
+ODM-1199|DUPLICATE|MATCH|ADM-0428|HTTP 403 access-forbidden message duplicates ADM-0428 (as ODM-1201 HTTP 404 is matched to ADM-0429)
+ODM-1288|DUPLICATE|MATCH|C-0493|Google Play licensing check (LVL) is C-0493 (1DM+ Play licence check)

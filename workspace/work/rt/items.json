@@ -1,0 +1,3705 @@
+[
+{
+"req_id": "REQ-1.1",
+"section": "1. CORE VISION",
+"requirement": "I want to build the most comprehensive, powerful, intelligent, and extensible Android download manager possible.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-1.2",
+"section": "1. CORE VISION",
+"requirement": "The objective is not to create another conventional download manager with a limited set of familiar features.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-1.3",
+"section": "1. CORE VISION",
+"requirement": "I want a universal downloading and digital resource acquisition platform capable of discovering, detecting, acquiring, downloading, transferring, organizing, monitoring, verifying, and managing the widest technically and legally feasible range of digital resources from the internet and supported network sources.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-1.4",
+"section": "1. CORE VISION",
+"requirement": "The platform must combine the best capabilities of existing download managers, browser download engines, media acquisition tools, torrent clients, cloud transfer tools, file transfer clients, and other relevant technologies.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-1.5",
+"section": "1. CORE VISION",
+"requirement": "Ordinary smartphone users",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.6",
+"section": "1. CORE VISION",
+"requirement": "Students and researchers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.7",
+"section": "1. CORE VISION",
+"requirement": "Developers and IT professionals",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.8",
+"section": "1. CORE VISION",
+"requirement": "Content creators",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.9",
+"section": "1. CORE VISION",
+"requirement": "Professionals handling large files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.10",
+"section": "1. CORE VISION",
+"requirement": "Advanced technical users",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.11",
+"section": "1. CORE VISION",
+"requirement": "Users who rely entirely on Android devices without owning a computer",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-1.12",
+"section": "1. CORE VISION",
+"requirement": "The interface must be simple for beginners while providing advanced controls for professionals.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-2.1",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Investigate every technically relevant method of discovering downloadable resources.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-2.2",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Direct download URLs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.3",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Indirect download URLs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.4",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Redirect chains",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.5",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Dynamic URLs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.6",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Temporary URLs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.7",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Signed URLs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.8",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Expiring links",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.9",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "JavaScript-generated links",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.10",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "HTML-based resource discovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.11",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Embedded download links",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.12",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Download buttons",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.13",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Form-based downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.14",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Authenticated resources",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.15",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Session-dependent resources",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.16",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Cookie-dependent resources",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.17",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "API-generated download links",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.18",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "CDN resources",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.19",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Cloud-hosted files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.20",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Public repositories",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.21",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Shared files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.22",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Batch URL lists",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.23",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Clipboard links",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.24",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Browser-generated requests",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.25",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Download links shared from other applications",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-2.26",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Investigate intelligent resource detection, automatic link extraction, content recognition, and download-source identification.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-2.27",
+"section": "2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY",
+"requirement": "Discover additional methods beyond this list.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-3.1",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "File hosting websites",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.2",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Cloud storage platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.3",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Educational platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.4",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Research repositories",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.5",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Public archives",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.6",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Software repositories",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.7",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Documentation websites",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.8",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Image platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.9",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Video platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.10",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Audio platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.11",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Podcast platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.12",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Public datasets",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.13",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Digital libraries",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.14",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Public document repositories",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.15",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Open-source repositories",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.16",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Social media platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.17",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Forums and community platforms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.18",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Websites offering downloadable resources",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.19",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Other relevant internet services",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-3.20",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Investigate platform-specific acquisition methods, official APIs, authentication requirements, browser integration, and supported download mechanisms.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-3.21",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Do not assume that every website supports direct downloading.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-3.22",
+"section": "3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION",
+"requirement": "Respect copyright, DRM, authorization, service terms, and legal restrictions. Do not circumvent access controls.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-4.1",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "HTTP",
+"kind": "bullet",
+"sub": "Web protocols"
+},
+{
+"req_id": "REQ-4.2",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "HTTPS",
+"kind": "bullet",
+"sub": "Web protocols"
+},
+{
+"req_id": "REQ-4.3",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "HTTP/1.1",
+"kind": "bullet",
+"sub": "Web protocols"
+},
+{
+"req_id": "REQ-4.4",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "HTTP/2",
+"kind": "bullet",
+"sub": "Web protocols"
+},
+{
+"req_id": "REQ-4.5",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "HTTP/3",
+"kind": "bullet",
+"sub": "Web protocols"
+},
+{
+"req_id": "REQ-4.6",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "QUIC",
+"kind": "bullet",
+"sub": "Web protocols"
+},
+{
+"req_id": "REQ-4.7",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "FTP",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.8",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "FTPS",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.9",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "SFTP",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.10",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "SCP",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.11",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "WebDAV",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.12",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "SMB",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.13",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Other relevant transfer protocols",
+"kind": "bullet",
+"sub": "File transfer protocols"
+},
+{
+"req_id": "REQ-4.14",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "BitTorrent",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.15",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Magnet links",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.16",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "DHT",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.17",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "PEX",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.18",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Trackers",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.19",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Private torrents where authorized",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.20",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Other relevant P2P technologies",
+"kind": "bullet",
+"sub": "Peer-to-peer"
+},
+{
+"req_id": "REQ-4.21",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "HLS",
+"kind": "bullet",
+"sub": "Streaming and segmented delivery"
+},
+{
+"req_id": "REQ-4.22",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "M3U8",
+"kind": "bullet",
+"sub": "Streaming and segmented delivery"
+},
+{
+"req_id": "REQ-4.23",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "MPEG-DASH",
+"kind": "bullet",
+"sub": "Streaming and segmented delivery"
+},
+{
+"req_id": "REQ-4.24",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Segmented media delivery",
+"kind": "bullet",
+"sub": "Streaming and segmented delivery"
+},
+{
+"req_id": "REQ-4.25",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Adaptive bitrate streams",
+"kind": "bullet",
+"sub": "Streaming and segmented delivery"
+},
+{
+"req_id": "REQ-4.26",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Other relevant streaming delivery mechanisms",
+"kind": "bullet",
+"sub": "Streaming and segmented delivery"
+},
+{
+"req_id": "REQ-4.27",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "CDN delivery",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.28",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Object storage",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.29",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Cloud transfer APIs",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.30",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Remote file access",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.31",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Network file transfer",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.32",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Resumable upload/download mechanisms",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.33",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Other relevant emerging protocols",
+"kind": "bullet",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-4.34",
+"section": "4. PROTOCOLS & TRANSFER TECHNOLOGIES",
+"requirement": "Evaluate actual Android feasibility and licensing for each technology.",
+"kind": "prose",
+"sub": "Additional technologies"
+},
+{
+"req_id": "REQ-5.1",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Research and implement the most capable download engine technically feasible.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-5.2",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Multi-connection downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.3",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Parallel connections",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.4",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Segmented downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.5",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Dynamic segmentation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.6",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Intelligent segment allocation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.7",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Connection optimization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.8",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Download acceleration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.9",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Automatic retries",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.10",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Exponential backoff",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.11",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Resume interrupted downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.12",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Recovery after application termination",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.13",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Recovery after device restart",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.14",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Recovery after network disconnection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.15",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Recovery after server interruption",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.16",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Range request support",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.17",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Server capability detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.18",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Bandwidth management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.19",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Connection limits",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.20",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Download prioritization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.21",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Adaptive concurrency",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.22",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Network-aware downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.23",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Download integrity verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.24",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Automatic error recovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.25",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Large-file handling",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.26",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Efficient memory utilization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.27",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Storage-aware downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-5.28",
+"section": "5. ADVANCED DOWNLOAD ENGINE",
+"requirement": "Investigate the limits imposed by servers, protocols, Android, and network conditions.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-6.1",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "HTTP authentication",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.2",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Basic authentication",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.3",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Digest authentication",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.4",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Bearer tokens",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.5",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "OAuth 2.0",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.6",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "API keys",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.7",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Cookies",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.8",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Browser sessions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.9",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Session tokens",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.10",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Temporary access credentials",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.11",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Signed URLs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.12",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Custom request headers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.13",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Referer requirements",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.14",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "User-Agent configuration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.15",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Authenticated cloud downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.16",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Credential management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.17",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Session expiration detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.18",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Authentication renewal through authorized flows",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-6.19",
+"section": "6. AUTHENTICATION & SESSION MANAGEMENT",
+"requirement": "Never expose or unnecessarily store sensitive credentials.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-7.1",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Research media acquisition from legally accessible sources.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-7.2",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Video downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.3",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Audio downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.4",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Images",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.5",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Playlists",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.6",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Podcasts",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.7",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Subtitles",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.8",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Live and on-demand streams where authorized",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.9",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Multiple available resolutions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.10",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Multiple available formats",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.11",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Audio-only extraction where permitted",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.12",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Metadata extraction",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.13",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Thumbnail acquisition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.14",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Batch media acquisition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.15",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Playlist detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.16",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Stream identification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.17",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Media format identification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.18",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Quality selection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.19",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Adaptive streaming support",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-7.20",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Investigate HLS, DASH, M3U8, MP4, WebM, audio codecs, subtitle formats, and other relevant technologies.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-7.21",
+"section": "7. UNIVERSAL MEDIA DOWNLOADING",
+"requirement": "Respect DRM and access restrictions.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-8.1",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Investigate building an advanced browser-download integration system.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-8.2",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Built-in browser",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.3",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "External browser integration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.4",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Download interception",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.5",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Automatic download detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.6",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Link interception",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.7",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Download confirmation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.8",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Context menus",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.9",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Long-press download actions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.10",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Share-to-download",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.11",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Clipboard monitoring",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.12",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Download button detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.13",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "File-type recognition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.14",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Multiple browser integration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.15",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Browser session integration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.16",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Custom download rules",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.17",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Automatic categorization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.18",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Duplicate detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.19",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Intelligent download routing",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-8.20",
+"section": "8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION",
+"requirement": "Explore Android Intents, Share Sheets, browser extensions, WebView, browser APIs, and other integration mechanisms.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-9.1",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Create a comprehensive download task management system.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-9.2",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Multiple download queues",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.3",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Queue prioritization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.4",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Pause and resume",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.5",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Start and stop",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.6",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Batch downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.7",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Scheduled downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.8",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Recurring download tasks",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.9",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Automatic queue execution",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.10",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Download dependencies",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.11",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Sequential downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.12",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Parallel downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.13",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Task grouping",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.14",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Category-based queues",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.15",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Per-task settings",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.16",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Retry failed downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.17",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Automatic cleanup",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.18",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Task history",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.19",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Download statistics",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-9.20",
+"section": "9. DOWNLOAD QUEUE & TASK MANAGEMENT",
+"requirement": "Queue import and export",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.1",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Investigate intelligent automation features.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-10.2",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic file categorization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.3",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic file renaming",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.4",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Filename templates",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.5",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Duplicate detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.6",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic extension recognition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.7",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "MIME-type identification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.8",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "File signature identification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.9",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic destination selection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.10",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Rules based on URL",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.11",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Rules based on file type",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.12",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Rules based on website",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.13",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Rules based on file size",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.14",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Rules based on download source",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.15",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic archive extraction",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.16",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic checksum verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.17",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic post-download actions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.18",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Download notifications",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.19",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Automatic retry policies",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-10.20",
+"section": "10. SMART DOWNLOAD MANAGEMENT",
+"requirement": "Allow users to create customizable rules and workflows.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-11.1",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Investigate comprehensive file identification.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-11.2",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "File extensions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.3",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "MIME types",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.4",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Magic bytes",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.5",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "File signatures",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.6",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "HTTP response headers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.7",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Content-Disposition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.8",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Actual file structure",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.9",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Metadata",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.10",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Archive structure",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.11",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Media container information",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.12",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Documents",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.13",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "PDFs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.14",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Office files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.15",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Images",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.16",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Audio",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.17",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Video",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.18",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Archives",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.19",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Executables",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.20",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Source code",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.21",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Databases",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.22",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "E-books",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.23",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Subtitles",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.24",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Fonts",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.25",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "3D files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.26",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Scientific datasets",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.27",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Compressed files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.28",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "Specialized technical formats",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-11.29",
+"section": "11. FILE FORMAT & CONTENT DETECTION",
+"requirement": "The platform should not depend exclusively on file extensions.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-12.1",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Google Drive",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.2",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Dropbox",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.3",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "OneDrive",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.4",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Other cloud providers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.5",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "WebDAV servers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.6",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "FTP servers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.7",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "SFTP servers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.8",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "SMB shares",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.9",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Remote storage",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.10",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "NAS devices",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.11",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Cloud-to-device transfers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.12",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Cloud-to-cloud transfers where supported",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.13",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Remote download management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.14",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Download synchronization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.15",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Background transfer monitoring",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.16",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Remote task management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.17",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Cloud authentication",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.18",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Provider-specific API integration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-12.19",
+"section": "12. CLOUD & REMOTE DOWNLOAD MANAGEMENT",
+"requirement": "Distinguish between direct downloading, remote transfer, synchronization, and server-side transfer.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-13.1",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Investigate a comprehensive torrent engine.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-13.2",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Magnet links",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.3",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Torrent files",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.4",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "DHT",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.5",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "PEX",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.6",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Trackers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.7",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Peer discovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.8",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Selective file downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.9",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Sequential downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.10",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Download prioritization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.11",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Bandwidth controls",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.12",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Seeding management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.13",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Pause and resume",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.14",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Torrent queue management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.15",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Integrity verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.16",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Connection management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.17",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Private tracker compatibility where authorized",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.18",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Storage management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-13.19",
+"section": "13. TORRENT & P2P MANAGEMENT",
+"requirement": "Evaluate Android restrictions, network requirements, and implementation licensing.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-14.1",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Global speed limits",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.2",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Per-download speed limits",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.3",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Maximum connections",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.4",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Maximum simultaneous downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.5",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Download scheduling",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.6",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Network-specific rules",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.7",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Wi-Fi-only downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.8",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Mobile-data restrictions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.9",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Roaming restrictions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.10",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Battery-aware downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.11",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Charging-aware downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.12",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Storage-aware downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.13",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Proxy configuration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.14",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Custom DNS where supported",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.15",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Custom HTTP headers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.16",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "User-Agent configuration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.17",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Connection timeout",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.18",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Read timeout",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.19",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Retry limits",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.20",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Custom destination folders",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.21",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Download naming patterns",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-14.22",
+"section": "14. ADVANCED DOWNLOAD CONTROLS",
+"requirement": "Queue-specific settings",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.1",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "SHA-256",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.2",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "SHA-512",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.3",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "MD5 compatibility for legacy verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.4",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "CRC checks",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.5",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "File integrity verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.6",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Digital signature verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.7",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Trusted source verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.8",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "TLS security",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.9",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Certificate validation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.10",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Suspicious download detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.11",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Malware scanning integrations",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.12",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "File reputation services",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.13",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Archive safety inspection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.14",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Executable-file warnings",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.15",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Download source history",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.16",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Security notifications",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.17",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Secure credential storage",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-15.18",
+"section": "15. DOWNLOAD SECURITY & VERIFICATION",
+"requirement": "Never disable essential certificate validation or weaken security to make downloads succeed.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-16.1",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Maximize Android capabilities.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-16.2",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Android foreground services",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.3",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Background execution",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.4",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "WorkManager",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.5",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "DownloadManager API",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.6",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Storage Access Framework",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.7",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "MediaStore",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.8",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Scoped storage",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.9",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Notification management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.10",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Battery optimization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.11",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Doze mode",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.12",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Network callbacks",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.13",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Wi-Fi handling",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.14",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "External SD cards",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.15",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "USB OTG",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.16",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "External storage",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.17",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Large-file support",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.18",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Process recovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.19",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Application lifecycle handling",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.20",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Android version compatibility",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.21",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Manufacturer-specific restrictions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.22",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Samsung devices",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.23",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Samsung DeX",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.24",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Tablets",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.25",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Foldables",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.26",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "External monitors",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.27",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Keyboard and mouse support",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-16.28",
+"section": "16. ANDROID-SPECIFIC OPTIMIZATION",
+"requirement": "Investigate how to make downloads reliable despite Android background restrictions and manufacturer-specific battery management.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-17.1",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Create an exceptionally intuitive interface.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-17.2",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Dashboard",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.3",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Active downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.4",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Download history",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.5",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Failed downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.6",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Scheduled downloads",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.7",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Download queues",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.8",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Categories",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.9",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Browser",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.10",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "URL input",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.11",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Batch URL import",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.12",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Clipboard detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.13",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Notifications",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.14",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Download details",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.15",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Speed indicators",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.16",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Progress visualization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.17",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "File previews",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.18",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Search",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.19",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Filters",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.20",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Sorting",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.21",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Favorites",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.22",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Custom themes",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.23",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Light and dark modes",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.24",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Advanced settings",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.25",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Quick actions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.26",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Widgets",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.27",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Customizable controls",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-17.28",
+"section": "17. DOWNLOAD USER EXPERIENCE",
+"requirement": "Provide both beginner-friendly and advanced interfaces.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-18.1",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "High-speed downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.2",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Large-file reliability",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.3",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Low-memory operation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.4",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Battery efficiency",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.5",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Network efficiency",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.6",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Storage efficiency",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.7",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Database optimization",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.8",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Download-state persistence",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.9",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Crash recovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.10",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Process recovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.11",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Network interruption recovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.12",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Efficient file writing",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.13",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Concurrent task management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.14",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Resource scheduling",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.15",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Performance monitoring",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-18.16",
+"section": "18. PERFORMANCE & RELIABILITY",
+"requirement": "Test different device classes and network conditions.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-19.1",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Design an extensible acquisition architecture.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-19.2",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Plugin architecture",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.3",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Download provider plugins",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.4",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Website-specific integration modules",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.5",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Protocol adapters",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.6",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Media extractors",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.7",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Browser connectors",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.8",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Cloud provider connectors",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.9",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Authentication adapters",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.10",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Custom download handlers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.11",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Third-party extensions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.12",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Public APIs",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.13",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Developer SDK",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.14",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Custom rules",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.15",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "Community integrations",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-19.16",
+"section": "19. EXTENSIBILITY & INTEGRATION",
+"requirement": "The platform must be able to support new websites, protocols, and acquisition technologies without redesigning the entire application.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-20.1",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Study existing applications and technologies across the download ecosystem.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-20.2",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Do not limit the investigation to conventional Android download managers.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-20.3",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Internet Download Manager",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.4",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Free Download Manager",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.5",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "JDownloader",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.6",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Motrix",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.7",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Xtreme Download Manager",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.8",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "aria2",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.9",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "yt-dlp",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.10",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "wget",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.11",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "curl",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.12",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "ADM",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.13",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "1DM",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.14",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Advanced browser download managers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.15",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Torrent clients",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.16",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Cloud download tools",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.17",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "FTP/SFTP clients",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.18",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Media acquisition tools",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.19",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Relevant open-source libraries and engines",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.20",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "These are starting examples, not an exclusive list.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-20.21",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Actual features",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.22",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Advanced settings",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.23",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Download mechanisms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.24",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Supported protocols",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.25",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Supported formats",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.26",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Browser integration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.27",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Authentication",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.28",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Queue management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.29",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Acceleration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.30",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Recovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.31",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Automation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.32",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Limitations",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.33",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Architecture where publicly documented",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.34",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Licensing",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.35",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Android compatibility",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.36",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Maintenance status",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-20.37",
+"section": "20. COMPETITOR & TECHNOLOGY RESEARCH",
+"requirement": "Look beyond marketing descriptions. Investigate documentation, release notes, source code, issue trackers, demonstrations, and actual application interfaces whenever accessible.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-21.1",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Every factual feature claim must be supported by evidence.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-21.2",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Feature name",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.3",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Description",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.4",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Source URL",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.5",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Application or library name",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.6",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Version",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.7",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Platform",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.8",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Access date",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.9",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Evidence type",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.10",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Verification status",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.11",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Confidence",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.12",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Limitations",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.13",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Technical notes",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.14",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Licensing implications",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.15",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Verified functionality",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.16",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Documented but untested functionality",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.17",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Theoretical capability",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.18",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Experimental functionality",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.19",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Unsupported functionality",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.20",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Unknown functionality",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-21.21",
+"section": "21. RESEARCH QUALITY",
+"requirement": "Never invent benchmarks, screenshots, application tests, compatibility claims, or research findings.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-22.1",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "The feature lists in this document are starting points, not boundaries.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-22.2",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "WHAT DOWNLOAD-RELATED CAPABILITIES, TECHNOLOGIES, PROTOCOLS, FORMATS, ACQUISITION METHODS, AND USER NEEDS HAVE WE NOT THOUGHT ABOUT YET?",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-22.3",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Additional download managers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.4",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Lesser-known acquisition tools",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.5",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "New protocols",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.6",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Unusual transfer mechanisms",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.7",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "New file formats",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.8",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Advanced browser interception techniques",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.9",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Alternative download engines",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.10",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Undocumented but legally accessible capabilities",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.11",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Enterprise download technologies",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.12",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Specialized professional workflows",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.13",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Emerging acquisition technologies",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.14",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Features available on desktop but missing from Android",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.15",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Entire download-related categories that have not yet been investigated",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-22.16",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Create new categories whenever research identifies missing areas.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-22.17",
+"section": "22. OPEN-ENDED DISCOVERY — MANDATORY",
+"requirement": "Do not declare the research complete merely because all listed items have been investigated.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-23.1",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Keep distribution and licensing decisions open while researching.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-23.2",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Direct APK distribution",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.3",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Google Play",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.4",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "F-Droid",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.5",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Alternative Android application stores",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.6",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Other distribution methods",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.7",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "License",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.8",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Commercial-use permissions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.9",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Redistribution conditions",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.10",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Modification rights",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.11",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Attribution requirements",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.12",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Copyleft obligations",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.13",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Compatibility",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.14",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Maintenance",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.15",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Security status",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-23.16",
+"section": "23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY",
+"requirement": "Do not prematurely exclude technically valuable capabilities. Document distribution-specific restrictions separately.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-24.1",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Build an Android download manager that goes far beyond ordinary downloading.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-24.2",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Universal resource discovery",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.3",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Website acquisition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.4",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Direct and indirect downloading",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.5",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Protocol support",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.6",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Media acquisition",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.7",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Browser interception",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.8",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Cloud transfers",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.9",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Torrent management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.10",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Download acceleration",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.11",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Advanced queue management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.12",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Authentication and session handling",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.13",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Automatic file detection",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.14",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Intelligent download management",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.15",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Recovery and reliability",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.16",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Security and integrity verification",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.17",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Advanced automation",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.18",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Extensible integrations",
+"kind": "bullet",
+"sub": ""
+},
+{
+"req_id": "REQ-24.19",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "The ambition is to create a platform that makes conventional download managers feel limited by comparison.",
+"kind": "prose",
+"sub": ""
+},
+{
+"req_id": "REQ-24.20",
+"section": "24. FINAL OBJECTIVE",
+"requirement": "Do not build only what I have listed. Discover everything valuable in the entire download and digital resource acquisition ecosystem that I have not yet thought to request.",
+"kind": "prose",
+"sub": ""
+}
+]

@@ -1,0 +1,69 @@
+{
+ "master_sha": "cf0d4312479aeba359b36ba3fcca79ee24be9d3dc11eed31444f2e8d921d0ce8",
+ "master_rows": 2738,
+ "staging_rows": 42,
+ "registry_rows": 2780,
+ "trace_rows": 3993,
+ "matrix_rows": 2780,
+ "unverified_rows": 1348,
+ "dup_rows": 253,
+ "audited": [
+  "AND-001",
+  "AND-002",
+  "AND-003",
+  "AND-005",
+  "AND-006",
+  "DSK-001",
+  "DSK-002",
+  "DSK-004",
+  "DSK-005",
+  "DSK-006",
+  "DSK-007",
+  "DSK-008"
+ ],
+ "doc_only": {
+  "AND-004": "D-086",
+  "AND-007": "D-086",
+  "AND-050": "D-086",
+  "DSK-003": "D-082 (3), D-086",
+  "DSK-009": "D-087"
+ },
+ "dossiers": {
+  "AND-001": "02_INDIVIDUAL_AUDITS/ADM/AND-001_Dossier.md",
+  "AND-005": "02_INDIVIDUAL_AUDITS/Other_Applications/AND-005_Dossier.md",
+  "DSK-009": "02_INDIVIDUAL_AUDITS/Other_Applications/DSK-009_Dossier.md",
+  "AND-003": "02_INDIVIDUAL_AUDITS/Other_Applications/AND-003_Dossier.md",
+  "DSK-004": "02_INDIVIDUAL_AUDITS/Other_Applications/DSK-004_Dossier.md",
+  "DSK-005": "02_INDIVIDUAL_AUDITS/Other_Applications/DSK-005_Dossier.md",
+  "AND-050": "02_INDIVIDUAL_AUDITS/Other_Applications/AND-050_Dossier.md",
+  "DSK-006": "02_INDIVIDUAL_AUDITS/Other_Applications/DSK-006_Dossier.md",
+  "AND-004": "02_INDIVIDUAL_AUDITS/Other_Applications/AND-004_Dossier.md",
+  "AND-007": "02_INDIVIDUAL_AUDITS/Other_Applications/AND-007_Dossier.md",
+  "DSK-008": "02_INDIVIDUAL_AUDITS/Other_Applications/DSK-008_Dossier.md",
+  "DSK-007": "02_INDIVIDUAL_AUDITS/Other_Applications/DSK-007_Dossier.md",
+  "AND-002": "02_INDIVIDUAL_AUDITS/1DM/AND-002_Dossier.md",
+  "DSK-001": "02_INDIVIDUAL_AUDITS/IDM/DSK-001_Dossier.md",
+  "DSK-003": "02_INDIVIDUAL_AUDITS/FDM/DSK-003_Dossier.md",
+  "AND-006": "02_INDIVIDUAL_AUDITS/FDM/AND-006_Dossier.md",
+  "DSK-002": "02_INDIVIDUAL_AUDITS/JDownloader/DSK-002_Dossier.md"
+ },
+ "class_master": {
+  "A": 459,
+  "D": 1108,
+  "E": 114,
+  "C": 123,
+  "F": 934
+ },
+ "class_all": {
+  "A": 476,
+  "D": 1108,
+  "E": 116,
+  "C": 146,
+  "F": 934
+ },
+ "class_staging": {
+  "C": 23,
+  "A": 17,
+  "E": 2
+ },
+ "conf_master": {

@@ -1,0 +1,731 @@
+BEYOND ADM — UNIVERSAL DOWNLOAD & DIGITAL RESOURCE ACQUISITION PLATFORM
+
+Comprehensive Feature Requirements & Open-Ended Technology Discovery
+
+1. CORE VISION
+
+I want to build the most comprehensive, powerful, intelligent, and extensible Android download manager possible.
+
+The objective is not to create another conventional download manager with a limited set of familiar features.
+
+I want a universal downloading and digital resource acquisition platform capable of discovering, detecting, acquiring, downloading, transferring, organizing, monitoring, verifying, and managing the widest technically and legally feasible range of digital resources from the internet and supported network sources.
+
+The platform must combine the best capabilities of existing download managers, browser download engines, media acquisition tools, torrent clients, cloud transfer tools, file transfer clients, and other relevant technologies.
+
+It must serve:
+
+- Ordinary smartphone users.
+- Students and researchers.
+- Developers and IT professionals.
+- Content creators.
+- Professionals handling large files.
+- Advanced technical users.
+- Users who rely entirely on Android devices without owning a computer.
+
+The interface must be simple for beginners while providing advanced controls for professionals.
+
+2. UNIVERSAL DOWNLOAD SOURCE DISCOVERY
+
+Investigate every technically relevant method of discovering downloadable resources.
+
+Include:
+
+- Direct download URLs.
+- Indirect download URLs.
+- Redirect chains.
+- Dynamic URLs.
+- Temporary URLs.
+- Signed URLs.
+- Expiring links.
+- JavaScript-generated links.
+- HTML-based resource discovery.
+- Embedded download links.
+- Download buttons.
+- Form-based downloads.
+- Authenticated resources.
+- Session-dependent resources.
+- Cookie-dependent resources.
+- API-generated download links.
+- CDN resources.
+- Cloud-hosted files.
+- Public repositories.
+- Shared files.
+- Batch URL lists.
+- Clipboard links.
+- Browser-generated requests.
+- Download links shared from other applications.
+
+Investigate intelligent resource detection, automatic link extraction, content recognition, and download-source identification.
+
+Discover additional methods beyond this list.
+
+3. UNIVERSAL WEBSITE & PLATFORM ACQUISITION
+
+Research downloading capabilities across different categories of websites and services:
+
+- File hosting websites.
+- Cloud storage platforms.
+- Educational platforms.
+- Research repositories.
+- Public archives.
+- Software repositories.
+- Documentation websites.
+- Image platforms.
+- Video platforms.
+- Audio platforms.
+- Podcast platforms.
+- Public datasets.
+- Digital libraries.
+- Public document repositories.
+- Open-source repositories.
+- Social media platforms.
+- Forums and community platforms.
+- Websites offering downloadable resources.
+- Other relevant internet services.
+
+Investigate platform-specific acquisition methods, official APIs, authentication requirements, browser integration, and supported download mechanisms.
+
+Do not assume that every website supports direct downloading.
+
+Respect copyright, DRM, authorization, service terms, and legal restrictions. Do not circumvent access controls.
+
+4. PROTOCOLS & TRANSFER TECHNOLOGIES
+
+Investigate comprehensive support for:
+
+Web protocols
+
+- HTTP.
+- HTTPS.
+- HTTP/1.1.
+- HTTP/2.
+- HTTP/3.
+- QUIC.
+
+File transfer protocols
+
+- FTP.
+- FTPS.
+- SFTP.
+- SCP.
+- WebDAV.
+- SMB.
+- Other relevant transfer protocols.
+
+Peer-to-peer
+
+- BitTorrent.
+- Magnet links.
+- DHT.
+- PEX.
+- Trackers.
+- Private torrents where authorized.
+- Other relevant P2P technologies.
+
+Streaming and segmented delivery
+
+- HLS.
+- M3U8.
+- MPEG-DASH.
+- Segmented media delivery.
+- Adaptive bitrate streams.
+- Other relevant streaming delivery mechanisms.
+
+Additional technologies
+
+- CDN delivery.
+- Object storage.
+- Cloud transfer APIs.
+- Remote file access.
+- Network file transfer.
+- Resumable upload/download mechanisms.
+- Other relevant emerging protocols.
+
+Evaluate actual Android feasibility and licensing for each technology.
+
+5. ADVANCED DOWNLOAD ENGINE
+
+Research and implement the most capable download engine technically feasible.
+
+Investigate:
+
+- Multi-connection downloads.
+- Parallel connections.
+- Segmented downloading.
+- Dynamic segmentation.
+- Intelligent segment allocation.
+- Connection optimization.
+- Download acceleration.
+- Automatic retries.
+- Exponential backoff.
+- Resume interrupted downloads.
+- Recovery after application termination.
+- Recovery after device restart.
+- Recovery after network disconnection.
+- Recovery after server interruption.
+- Range request support.
+- Server capability detection.
+- Bandwidth management.
+- Connection limits.
+- Download prioritization.
+- Adaptive concurrency.
+- Network-aware downloading.
+- Download integrity verification.
+- Automatic error recovery.
+- Large-file handling.
+- Efficient memory utilization.
+- Storage-aware downloading.
+
+Investigate the limits imposed by servers, protocols, Android, and network conditions.
+
+6. AUTHENTICATION & SESSION MANAGEMENT
+
+Investigate support for:
+
+- HTTP authentication.
+- Basic authentication.
+- Digest authentication.
+- Bearer tokens.
+- OAuth 2.0.
+- API keys.
+- Cookies.
+- Browser sessions.
+- Session tokens.
+- Temporary access credentials.
+- Signed URLs.
+- Custom request headers.
+- Referer requirements.
+- User-Agent configuration.
+- Authenticated cloud downloads.
+- Credential management.
+- Session expiration detection.
+- Authentication renewal through authorized flows.
+
+Never expose or unnecessarily store sensitive credentials.
+
+7. UNIVERSAL MEDIA DOWNLOADING
+
+Research media acquisition from legally accessible sources.
+
+Investigate:
+
+- Video downloading.
+- Audio downloading.
+- Images.
+- Playlists.
+- Podcasts.
+- Subtitles.
+- Live and on-demand streams where authorized.
+- Multiple available resolutions.
+- Multiple available formats.
+- Audio-only extraction where permitted.
+- Metadata extraction.
+- Thumbnail acquisition.
+- Batch media acquisition.
+- Playlist detection.
+- Stream identification.
+- Media format identification.
+- Quality selection.
+- Adaptive streaming support.
+
+Investigate HLS, DASH, M3U8, MP4, WebM, audio codecs, subtitle formats, and other relevant technologies.
+
+Respect DRM and access restrictions.
+
+8. BROWSER INTEGRATION & DOWNLOAD INTERCEPTION
+
+Investigate building an advanced browser-download integration system.
+
+Features:
+
+- Built-in browser.
+- External browser integration.
+- Download interception.
+- Automatic download detection.
+- Link interception.
+- Download confirmation.
+- Context menus.
+- Long-press download actions.
+- Share-to-download.
+- Clipboard monitoring.
+- Download button detection.
+- File-type recognition.
+- Multiple browser integration.
+- Browser session integration.
+- Custom download rules.
+- Automatic categorization.
+- Duplicate detection.
+- Intelligent download routing.
+
+Explore Android Intents, Share Sheets, browser extensions, WebView, browser APIs, and other integration mechanisms.
+
+9. DOWNLOAD QUEUE & TASK MANAGEMENT
+
+Create a comprehensive download task management system.
+
+Features:
+
+- Multiple download queues.
+- Queue prioritization.
+- Pause and resume.
+- Start and stop.
+- Batch downloading.
+- Scheduled downloading.
+- Recurring download tasks.
+- Automatic queue execution.
+- Download dependencies.
+- Sequential downloading.
+- Parallel downloading.
+- Task grouping.
+- Category-based queues.
+- Per-task settings.
+- Retry failed downloads.
+- Automatic cleanup.
+- Task history.
+- Download statistics.
+- Queue import and export.
+
+10. SMART DOWNLOAD MANAGEMENT
+
+Investigate intelligent automation features.
+
+Examples:
+
+- Automatic file categorization.
+- Automatic file renaming.
+- Filename templates.
+- Duplicate detection.
+- Automatic extension recognition.
+- MIME-type identification.
+- File signature identification.
+- Automatic destination selection.
+- Rules based on URL.
+- Rules based on file type.
+- Rules based on website.
+- Rules based on file size.
+- Rules based on download source.
+- Automatic archive extraction.
+- Automatic checksum verification.
+- Automatic post-download actions.
+- Download notifications.
+- Automatic retry policies.
+
+Allow users to create customizable rules and workflows.
+
+11. FILE FORMAT & CONTENT DETECTION
+
+Investigate comprehensive file identification.
+
+Support detection based on:
+
+- File extensions.
+- MIME types.
+- Magic bytes.
+- File signatures.
+- HTTP response headers.
+- Content-Disposition.
+- Actual file structure.
+- Metadata.
+- Archive structure.
+- Media container information.
+
+Research as many relevant formats as possible:
+
+- Documents.
+- PDFs.
+- Office files.
+- Images.
+- Audio.
+- Video.
+- Archives.
+- Executables.
+- Source code.
+- Databases.
+- E-books.
+- Subtitles.
+- Fonts.
+- 3D files.
+- Scientific datasets.
+- Compressed files.
+- Specialized technical formats.
+
+The platform should not depend exclusively on file extensions.
+
+12. CLOUD & REMOTE DOWNLOAD MANAGEMENT
+
+Investigate:
+
+- Google Drive.
+- Dropbox.
+- OneDrive.
+- Other cloud providers.
+- WebDAV servers.
+- FTP servers.
+- SFTP servers.
+- SMB shares.
+- Remote storage.
+- NAS devices.
+- Cloud-to-device transfers.
+- Cloud-to-cloud transfers where supported.
+- Remote download management.
+- Download synchronization.
+- Background transfer monitoring.
+- Remote task management.
+- Cloud authentication.
+- Provider-specific API integration.
+
+Distinguish between direct downloading, remote transfer, synchronization, and server-side transfer.
+
+13. TORRENT & P2P MANAGEMENT
+
+Investigate a comprehensive torrent engine.
+
+Features:
+
+- Magnet links.
+- Torrent files.
+- DHT.
+- PEX.
+- Trackers.
+- Peer discovery.
+- Selective file downloading.
+- Sequential downloading.
+- Download prioritization.
+- Bandwidth controls.
+- Seeding management.
+- Pause and resume.
+- Torrent queue management.
+- Integrity verification.
+- Connection management.
+- Private tracker compatibility where authorized.
+- Storage management.
+
+Evaluate Android restrictions, network requirements, and implementation licensing.
+
+14. ADVANCED DOWNLOAD CONTROLS
+
+Provide professional-level controls:
+
+- Global speed limits.
+- Per-download speed limits.
+- Maximum connections.
+- Maximum simultaneous downloads.
+- Download scheduling.
+- Network-specific rules.
+- Wi-Fi-only downloading.
+- Mobile-data restrictions.
+- Roaming restrictions.
+- Battery-aware downloading.
+- Charging-aware downloading.
+- Storage-aware downloading.
+- Proxy configuration.
+- Custom DNS where supported.
+- Custom HTTP headers.
+- User-Agent configuration.
+- Connection timeout.
+- Read timeout.
+- Retry limits.
+- Custom destination folders.
+- Download naming patterns.
+- Queue-specific settings.
+
+15. DOWNLOAD SECURITY & VERIFICATION
+
+Investigate:
+
+- SHA-256.
+- SHA-512.
+- MD5 compatibility for legacy verification.
+- CRC checks.
+- File integrity verification.
+- Digital signature verification.
+- Trusted source verification.
+- TLS security.
+- Certificate validation.
+- Suspicious download detection.
+- Malware scanning integrations.
+- File reputation services.
+- Archive safety inspection.
+- Executable-file warnings.
+- Download source history.
+- Security notifications.
+- Secure credential storage.
+
+Never disable essential certificate validation or weaken security to make downloads succeed.
+
+16. ANDROID-SPECIFIC OPTIMIZATION
+
+Maximize Android capabilities.
+
+Investigate:
+
+- Android foreground services.
+- Background execution.
+- WorkManager.
+- DownloadManager API.
+- Storage Access Framework.
+- MediaStore.
+- Scoped storage.
+- Notification management.
+- Battery optimization.
+- Doze mode.
+- Network callbacks.
+- Wi-Fi handling.
+- External SD cards.
+- USB OTG.
+- External storage.
+- Large-file support.
+- Process recovery.
+- Application lifecycle handling.
+- Android version compatibility.
+- Manufacturer-specific restrictions.
+- Samsung devices.
+- Samsung DeX.
+- Tablets.
+- Foldables.
+- External monitors.
+- Keyboard and mouse support.
+
+Investigate how to make downloads reliable despite Android background restrictions and manufacturer-specific battery management.
+
+17. DOWNLOAD USER EXPERIENCE
+
+Create an exceptionally intuitive interface.
+
+Investigate:
+
+- Dashboard.
+- Active downloads.
+- Download history.
+- Failed downloads.
+- Scheduled downloads.
+- Download queues.
+- Categories.
+- Browser.
+- URL input.
+- Batch URL import.
+- Clipboard detection.
+- Notifications.
+- Download details.
+- Speed indicators.
+- Progress visualization.
+- File previews.
+- Search.
+- Filters.
+- Sorting.
+- Favorites.
+- Custom themes.
+- Light and dark modes.
+- Advanced settings.
+- Quick actions.
+- Widgets.
+- Customizable controls.
+
+Provide both beginner-friendly and advanced interfaces.
+
+18. PERFORMANCE & RELIABILITY
+
+Investigate:
+
+- High-speed downloading.
+- Large-file reliability.
+- Low-memory operation.
+- Battery efficiency.
+- Network efficiency.
+- Storage efficiency.
+- Database optimization.
+- Download-state persistence.
+- Crash recovery.
+- Process recovery.
+- Network interruption recovery.
+- Efficient file writing.
+- Concurrent task management.
+- Resource scheduling.
+- Performance monitoring.
+
+Test different device classes and network conditions.
+
+19. EXTENSIBILITY & INTEGRATION
+
+Design an extensible acquisition architecture.
+
+Investigate:
+
+- Plugin architecture.
+- Download provider plugins.
+- Website-specific integration modules.
+- Protocol adapters.
+- Media extractors.
+- Browser connectors.
+- Cloud provider connectors.
+- Authentication adapters.
+- Custom download handlers.
+- Third-party extensions.
+- Public APIs.
+- Developer SDK.
+- Custom rules.
+- Community integrations.
+
+The platform must be able to support new websites, protocols, and acquisition technologies without redesigning the entire application.
+
+20. COMPETITOR & TECHNOLOGY RESEARCH
+
+Study existing applications and technologies across the download ecosystem.
+
+Do not limit the investigation to conventional Android download managers.
+
+Research:
+
+- Internet Download Manager.
+- Free Download Manager.
+- JDownloader.
+- Motrix.
+- Xtreme Download Manager.
+- aria2.
+- yt-dlp.
+- wget.
+- curl.
+- ADM.
+- 1DM.
+- Advanced browser download managers.
+- Torrent clients.
+- Cloud download tools.
+- FTP/SFTP clients.
+- Media acquisition tools.
+- Relevant open-source libraries and engines.
+
+These are starting examples, not an exclusive list.
+
+For each relevant application or technology, investigate:
+
+- Actual features.
+- Advanced settings.
+- Download mechanisms.
+- Supported protocols.
+- Supported formats.
+- Browser integration.
+- Authentication.
+- Queue management.
+- Acceleration.
+- Recovery.
+- Automation.
+- Limitations.
+- Architecture where publicly documented.
+- Licensing.
+- Android compatibility.
+- Maintenance status.
+
+Look beyond marketing descriptions. Investigate documentation, release notes, source code, issue trackers, demonstrations, and actual application interfaces whenever accessible.
+
+21. RESEARCH QUALITY
+
+Every factual feature claim must be supported by evidence.
+
+Record:
+
+- Feature name.
+- Description.
+- Source URL.
+- Application or library name.
+- Version.
+- Platform.
+- Access date.
+- Evidence type.
+- Verification status.
+- Confidence.
+- Limitations.
+- Technical notes.
+- Licensing implications.
+
+Distinguish clearly between:
+
+- Verified functionality.
+- Documented but untested functionality.
+- Theoretical capability.
+- Experimental functionality.
+- Unsupported functionality.
+- Unknown functionality.
+
+Never invent benchmarks, screenshots, application tests, compatibility claims, or research findings.
+
+22. OPEN-ENDED DISCOVERY — MANDATORY
+
+The feature lists in this document are starting points, not boundaries.
+
+Continuously ask:
+
+WHAT DOWNLOAD-RELATED CAPABILITIES, TECHNOLOGIES, PROTOCOLS, FORMATS, ACQUISITION METHODS, AND USER NEEDS HAVE WE NOT THOUGHT ABOUT YET?
+
+Search for:
+
+- Additional download managers.
+- Lesser-known acquisition tools.
+- New protocols.
+- Unusual transfer mechanisms.
+- New file formats.
+- Advanced browser interception techniques.
+- Alternative download engines.
+- Undocumented but legally accessible capabilities.
+- Enterprise download technologies.
+- Specialized professional workflows.
+- Emerging acquisition technologies.
+- Features available on desktop but missing from Android.
+- Entire download-related categories that have not yet been investigated.
+
+Create new categories whenever research identifies missing areas.
+
+Do not declare the research complete merely because all listed items have been investigated.
+
+23. DISTRIBUTION, LICENSING & TECHNICAL COMPATIBILITY
+
+Keep distribution and licensing decisions open while researching.
+
+Evaluate:
+
+- Direct APK distribution.
+- Google Play.
+- F-Droid.
+- Alternative Android application stores.
+- Other distribution methods.
+
+For every dependency, investigate:
+
+- License.
+- Commercial-use permissions.
+- Redistribution conditions.
+- Modification rights.
+- Attribution requirements.
+- Copyleft obligations.
+- Compatibility.
+- Maintenance.
+- Security status.
+
+Do not prematurely exclude technically valuable capabilities. Document distribution-specific restrictions separately.
+
+24. FINAL OBJECTIVE
+
+Build an Android download manager that goes far beyond ordinary downloading.
+
+It should provide the most comprehensive practical combination of:
+
+- Universal resource discovery.
+- Website acquisition.
+- Direct and indirect downloading.
+- Protocol support.
+- Media acquisition.
+- Browser interception.
+- Cloud transfers.
+- Torrent management.
+- Download acceleration.
+- Advanced queue management.
+- Authentication and session handling.
+- Automatic file detection.
+- Intelligent download management.
+- Recovery and reliability.
+- Security and integrity verification.
+- Advanced automation.
+- Extensible integrations.
+
+The ambition is to create a platform that makes conventional download managers feel limited by comparison.
+
+Do not build only what I have listed. Discover everything valuable in the entire download and digital resource acquisition ecosystem that I have not yet thought to request.

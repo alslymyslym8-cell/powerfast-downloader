@@ -1,0 +1,170 @@
+# Non-Functional Requirements Specification — Download Module (fast track)
+
+| Field | Value |
+|---|---|
+| Phase | 8 Product Requirements (fast track D-075, download module only) |
+| Owner role | PR with the Chief Architect (Deliverables_Map.md item 11); essential safety section collected per Research_Standards §24 |
+| Date | 2026-11-18 |
+| Status | DRAFT — circumvention correction 2026-11-18 (Team P with the Chief Architect: NFR-LEG-03 added; see the correction log at the end). Aligned after correction round 1 (alignment team PM-1 with PR, AR, RD, 2026-11-18: NFR-DATA-03 per OD-1, NFR-SAF-01 single rule CR-1 per OD-7, NFR-COMP-06 per OD-4). Revised after independent review (correction round 1). NOT INDEPENDENTLY VERIFIED after revision (Research_Standards §15). The Chief Architect's §24 coverage check (BD-06) has not taken place. Correction round 2 (2026-11-18, re-review N-9): every place that applies an overnight decision (OD-1…OD-8) or a §9.7 removal (OD-2) now carries the marker "provisional — overnight decision OD-n awaiting the sponsor" with the alternative it replaced; requirement substance unchanged. |
+| Entry condition | Phase 7 is not complete: entry condition not met (D-075, pending sponsor review) |
+| Inputs used | `/home/claude/out/build_plan.md` §1.3, §3.6–§3.9, §7.1–§7.4, §8.2, §9.5; `team8_user_needs.md` §1, §2, §5.2, §5.3; Research_Standards §18, §24, §25; Decision_Log D-012, D-076; `Feature_Prioritization.csv` (§24 tags from the registry import); `Performance_Standards.md` (this phase); `/home/claude/project/SPIKES/SUMMARY.md` and RESULT.md files of S2, S16, X2–X6 (workspace measurements on a Linux VM, not Android); `PROJECT_CONTROL/BATCH_REPORTS/Phase_8_9_Independent_Review.md` |
+| Not available | The §24 owner reports (UA-4 Authentication and Encryption Report, UA-3/UA-4 Protocol and Transfer Matrix, Team I Android Feasibility Report, UA-7 Download Engine Specification, Team Q archive papers) do not exist yet; `03_TECHNICAL_RESEARCH/` is empty apart from header-only CSVs. The safety section below therefore rests on the build plan and the baseline rows and must be re-checked against those reports |
+| Limits | Platform behaviour marked [U] is unverified in the build plan and needs the named spike. No number here is a measurement; numeric thresholds are either absolute correctness targets (0 or 100%) or build-plan proposals, labelled |
+
+## ملخص عربي
+
+هذه متطلبات الجودة التي لا تخص ميزة بعينها بل التطبيق كله: الموثوقية (لا يضيع بايت، والاستئناف بعد القتل وانقطاع الكهرباء مطابق 100%)، والأداء (طرق قياس، والأرقام تُثبَّت بعد قياس ADM و 1DM على الجهاز نفسه)، والبطارية، وكلفة البيانات (صفر بايت على شبكة ممنوعة)، والتخزين، وإمكانية الوصول مع TalkBack، والعربية واتجاه RTL، والترجمة، والخصوصية (بلا إعلانات وبلا تتبع)، والتوافق (minSdk 26 و targetSdk 36)، ثم قسم السلامة الأساسية بالبنود الستة: تخزين بيانات الدخول بأمان، واتصالات آمنة بشهادات مُتحقَّق منها، وتوافق طرق المصادقة، وحماية البيانات الأساسية، والتحقق من سلامة الملفات، والاستخراج الآمن للأرشيفات.
+
+## 1. Reliability (NFR-REL)
+
+Research_Standards §18 items covered: reliable download resumption, stable large-file downloads, correct handling of interrupted connections, predictable background behaviour, no silent data corruption, robust error reporting.
+
+| ID | Requirement | Measure and threshold | Source |
+|---|---|---|---|
+| NFR-REL-01 | No silent data corruption. A file is shown as complete only if every byte was written under a committed journal offset and, where a validator or checksum exists, verified | Kill/resume suite PS-06: 100% SHA-256 match in 10,000 random cycles (absolute). Power-cut suite: 0 silently corrupted files in 200 cuts on 3 devices (build-plan proposal, §5.3 exit 3) | build plan §1.3.1, §3.6, §7.3 |
+| NFR-REL-02 | Crash-safe journal: data written, then synced, then the offset recorded; a recorded offset never precedes synced data | Code review checklist plus property-based tests (any interleaving of pause/kill/resume yields an identical file) | build plan §3.6 items 1, 8 |
+| NFR-REL-03 | Bounded loss on hard kill | Re-downloaded data after a hard kill per segment within PS-07 (build-plan proposal ≤ 2 s of data per segment). Workspace evidence: spike S2 with a 2 s checkpoint re-fetched a median of 0.80 s and p90 of 1.80 s of transfer per kill, with no measurable throughput cost on the VM; the device threshold is still fixed on device flash | build plan §3.6 item 2; SPIKES/S2/RESULT.md |
+| NFR-REL-04 | Resume validation: every resumed range uses If-Range; before any validator logic, a 200 reply with an HTML type or HTML magic bytes for a non-HTML resource is classified as a captive-portal suspect (nothing written, nothing restarted); otherwise a 200 means the resource changed and the task restarts or asks; a length or total mismatch triggers one re-probe, never an endless retry; a weak validator triggers an overlap check | 100% of the validator matrix cases in the rig behave as specified, including the captive-portal and length-change cases (spike X5: 22 injected portal pages, 10 of 10 files intact; spike S2 defects 2 and 6) | build plan §3.6 item 4–5, §7.1; SPIKES/X5, S2 |
+| NFR-REL-05 | Robust error reporting: every failure has a reason code, an Arabic and English plain-language message and one suggested action | 100% of error codes in the catalogue have both texts and an action; review per release | build plan §1.3.7; Research_Standards §18 |
+| NFR-REL-06 | Interrupted connections: mid-body cut, stall, slow-loris trickle, throttling, 429/503 with Retry-After, GOAWAY, redirect loops, captive-portal HTML are each handled without restarting a segment from zero. Stalls are detected by a minimum-speed watchdog over a window, not by a silence timeout; every body read has an engine-level timeout; the size probe streams and stops after the headers; no thread that writes the file is ever interrupted | 100% of the fault-injection cases of build plan §7.1 reach the expected state, including the slow-loris case (1 byte every 2 s) dropped within the watchdog window | build plan §7.1; Team 8 need 9; SPIKES/S2 defects 1, 3, 4, 5 |
+| NFR-REL-07 | Predictable background behaviour: user-started downloads run as user-initiated data transfer jobs (Android 14+) or foreground services (Android 8–13), per the host matrix; at the six-hour dataSync limit the app checkpoints, stops within one second and posts a one-tap "continue" notification | S6, S7, S8 pass criteria; every system stop is detected at next launch (ApplicationExitInfo) and explained | build plan §3.7 (host matrix, rules 1–4) |
+| NFR-REL-08 | Stable large files: files > 4 GiB on capable filesystems; torrents with 100,000 files | 20 GB screen-off download completes on 4 manufacturers (S6, build-plan proposal); storage-matrix tests with > 4 GiB files pass | build plan §6 S6, §7.1 |
+| NFR-REL-09 | Soak: no lost download in a 72-hour queue soak with random kills on each reference manufacturer | 0 lost tasks; every kill detected and explained (build plan §5.3 exit 4) | build plan §5.3 |
+| NFR-REL-10 | Network change recovery: on Wi-Fi ↔ cellular switch, all segments resume without user action, under the active network rules | Time to resume within PS-13 | build plan §7.3 |
+
+## 2. Performance (NFR-PERF)
+
+All performance thresholds are defined in `Performance_Standards.md`. Rule (Research_Standards §9c, build plan §7.3): never assume more connections are faster; every performance statement has a method and server conditions; where no verified benchmark exists, the threshold is set after measuring ADM and 1DM (and FDM, Chrome where relevant) on the same device, network and files.
+
+| ID | Requirement | Standard |
+|---|---|---|
+| NFR-PERF-01 | Throughput not below the best competitor measured on the same device and server; reported as a ratio to curl | PS-01 |
+| NFR-PERF-02 | Weak-link completion (1 Mbps, 5% loss profile) not worse than ADM / 1DM | PS-02 |
+| NFR-PERF-03 | Engine CPU and memory bounded and without growth over time | PS-03, PS-04, PS-21 |
+| NFR-PERF-04 | Responsive UI: cold start not worse than ADM on the same device; list scrolling without jank at 10,000 history rows; no ANR from engine work on the main thread | PS-05, PS-09, PS-16; PS-11 (ANR) |
+| NFR-PERF-05 | Efficient resource consumption: checkpoint overhead and rate-limiter accuracy within their standards; limiter burst about 0.1 s of rate per node (spike X4 failed its own ±2% criterion with a 1 s burst: one download 9.4% over its cap) | PS-08, PS-14 |
+| NFR-PERF-06 | APK size per ABI (base, without optional engines) within the target fixed after the first full build (build-plan proposal < 25 MB) | PS-12 |
+
+## 3. Battery and thermal (NFR-BAT)
+
+| ID | Requirement | Measure |
+|---|---|---|
+| NFR-BAT-01 | Energy per downloaded GB on Wi-Fi not worse than Chrome downloading the same file on the same device (build-plan proposal: within 10% of Chrome) | PS-10 |
+| NFR-BAT-02 | No wake lock or job held while no transfer, merge or extraction is active | Battery Historian / dumpsys check in the soak: 0 wake locks outside active work |
+| NFR-BAT-03 | Thermal back-off: when the device reports thermal pressure, the app lowers connections and heavy work before the system stops it (innovation N-101) | PS-22 |
+| NFR-BAT-04 | Battery and charging conditions (start only when charging, stop below a level) are respected | 100% of scripted cases (B6 FRs) |
+
+## 4. Data cost (NFR-DATA)
+
+| ID | Requirement | Measure |
+|---|---|---|
+| NFR-DATA-01 | No unrequested data use. With a Wi-Fi-only or unmetered-only rule active, no task byte goes over a metered network | 0 bytes over cellular in a 30-minute test with Wi-Fi off (device traffic counter) |
+| NFR-DATA-02 | Metered networks are treated as costly by default: new installs default to asking before downloads above a size threshold on mobile data; the system's recommended mobile size limit (R-0108) is shown as advice | Default-settings inspection; Team 8 need 6 |
+| NFR-DATA-03 | Byte accounting: bytes counted per task, per network, per day and per SIM equal bytes on the wire within PS-15. Counters are committed with the same checkpoint as segment offsets, so a hard kill or power cut loses at most the bytes received after the last checkpoint (one checkpoint interval of transfer per active connection) and never counts a byte twice; accounting is not claimed to be exact across a hard kill (Functional_Requirements.md X-7; System_Architecture §13.3; alignment decision OD-1) (provisional — overnight decision OD-1 awaiting the sponsor; it replaced "exact" byte accounting) | PS-15; kill suite: counted bytes after 1,000 kills within one checkpoint interval per kill of the interface counter |
+| NFR-DATA-04 | Re-download is minimised: verified bytes are never discarded on resume, refresh or mirror change | PS-07; X-4 in Functional_Requirements.md |
+| NFR-DATA-05 | The app's own traffic (update check, catalogue packs) is off or user-scheduled, shown in the spend history and never on a metered network without consent | Network capture of an idle app: 0 connections except the user-enabled update check |
+| NFR-DATA-06 | Torrent upload counts against the same budget as downloads (innovation N-030, R5); before R5, upload is capped and shown | Seeding limit tests (A4 FRs) |
+
+## 5. Storage (NFR-STO)
+
+| ID | Requirement | Measure | Source |
+|---|---|---|---|
+| NFR-STO-01 | Pre-flight check: free space including temporary and merge overhead; refuse or ask before start; pause (not fail) when space falls below the threshold during download | 0 mid-download failures for lack of space in the storage suite | build plan §3.8; Team 8 need 10 |
+| NFR-STO-02 | Back-ends: MediaStore Downloads (default, no permission), app-specific storage, SAF tree, optional all-files access; SD (FAT32, exFAT) and USB-OTG | Storage matrix of build plan §7.1 passes with SHA-256 match | build plan §3.8, §7.1; S1, S19 |
+| NFR-STO-03 | Filesystem limits: 4 GiB on FAT32, reserved characters, 255-byte names, case collisions handled before start | 100% of limit fixtures refused or renamed with explanation | build plan §3.8 |
+| NFR-STO-04 | Write strategy chosen by target: in-place segments on ext4/f2fs; safe temporary-then-join on FAT/exFAT or non-seekable providers until S1 decides otherwise | S1 result recorded in the architecture | build plan §3.8 |
+| NFR-STO-05 | Removable media removed mid-write is a resumable error | Storage-matrix "remove SD/OTG" case resumes with SHA-256 match | build plan §7.1 |
+| NFR-STO-06 | Share and open use explicit URI grants (FLAG_GRANT_READ_URI_PERMISSION) | Share fixture works on Android 8–17 | build plan §3.8 |
+
+## 6. Accessibility (NFR-A11Y)
+
+From build plan §7.4 and Team 8 §5.2 (CHI 2026 study: unlabeled icon buttons, silent state changes, colour-only state, no confirmation).
+
+| ID | Requirement | Measure |
+|---|---|---|
+| NFR-A11Y-01 | Every control has a TalkBack label and a state description; no unlabeled icon buttons | Accessibility Scanner and Compose semantics tests in CI: 0 findings of these types |
+| NFR-A11Y-02 | Progress is exposed as range information; announcements via throttled live regions at user-chosen steps, not every percent; `announceForAccessibility` is not used (deprecated in Android 16) | Code check; manual TalkBack pass |
+| NFR-A11Y-03 | Every action has a spoken confirmation; completion and failure are announced and optionally vibrated | Manual TalkBack pass per release, Arabic and English |
+| NFR-A11Y-04 | Touch targets ≥ 48 dp; text contrast ≥ 4.5:1; colour is never the only signal of state | Accessibility Scanner; design review |
+| NFR-A11Y-05 | Font scale up to 200% without clipping; reduce-motion respected | S9 screen set at 100/150/200%: 0 clipped text |
+| NFR-A11Y-06 | Full operation by keyboard, D-pad and switch access with visible focus | Manual pass per release |
+| NFR-A11Y-07 | Manual TalkBack pass on every screen in Arabic and English before each release | 0 blocking issues (build plan §5.3 exit 5) |
+
+## 7. Arabic and RTL (NFR-RTL)
+
+From build plan §7.4 and Team 8 §5.3.
+
+| ID | Requirement | Measure |
+|---|---|---|
+| NFR-RTL-01 | `supportsRtl` on; start/end everywhere; direction icons mirrored; written decision for progress bar direction and play controls | Forced-RTL CI run: 0 layout defects of first class |
+| NFR-RTL-02 | Bidi isolation around URLs, file names, paths, speeds and sizes inside Arabic sentences; URLs and paths stay LTR | Fixture strings render in the correct order on screenshots (S9 set) |
+| NFR-RTL-03 | Numerals: locale default plus a user choice (Western or Arabic-Indic); default for the target audience is sponsor question Q1 | Setting exists; all numbers follow it |
+| NFR-RTL-04 | All six Arabic plural forms in resources; no string concatenation | Lint and resource review: 0 concatenated user strings |
+| NFR-RTL-05 | Arabic search and sort: search ignores diacritics and letter-form variants where the user expects it; sort is locale-aware | Fixture list of Arabic names returns expected results |
+| NFR-RTL-06 | A font with good Arabic coverage; line height and truncation tested at targetSdk 36 | S9 pass: no clipped diacritics or letters on 30 screens up to 200% scale |
+| NFR-RTL-07 | Arabic file names saved exactly as received (no transliteration); Content-Disposition `filename*` decoded correctly | Fixture downloads keep byte-identical UTF-8 names (AB DM #267 regression) |
+| NFR-RTL-08 | The name sanitiser neutralises RTL-override characters that hide an extension (N-062) | 100% of spoof fixtures shown with the true extension |
+| NFR-RTL-09 | Notifications, widgets and tiles render correctly in RTL | Screenshot review in Arabic locale |
+
+## 8. Localisation (NFR-L10N)
+
+| ID | Requirement | Measure |
+|---|---|---|
+| NFR-L10N-01 | Arabic and English are launch languages with 100% string coverage | 0 untranslated strings in release builds |
+| NFR-L10N-02 | Per-app language (`localeConfig`, [U] in build plan) and an in-app picker; first-launch language follows the system | Picker present; behaviour on Android 13+ and older verified |
+| NFR-L10N-03 | Native-speaker review of Arabic text each release; pseudo-locale run in CI | Review record per release |
+| NFR-L10N-04 | Arabic help content, searchable offline (bundled or downloaded: sponsor question Q2) | Help reachable with no network |
+| NFR-L10N-05 | Further languages added through a community workflow without code changes (C-0235) | Process documented before R2 |
+
+## 9. Privacy (NFR-PRIV)
+
+| ID | Requirement | Measure | Source |
+|---|---|---|---|
+| NFR-PRIV-01 | No advertising: no ad SDK, no advertising identifier, no ad consent dialogs | APK class scan and manifest check: 0 ad SDKs, no AD_ID permission | build plan §1.3.4; C-0405 excluded |
+| NFR-PRIV-02 | No tracking: no analytics SDK, no third-party crash SDK, no device identifiers sent | Tracker scan 0; network capture of a full test session: no third-party endpoints except those the user's own downloads contact | build plan §1.3.4; C-0388 P0; C-0430 excluded |
+| NFR-PRIV-03 | Crash reports are opt-in, go to an endpoint the project controls, carry no device IDs, redact URLs, names and paths, and are shown to the user before sending; offline export as a file | Review of the crash pipeline against these five points | build plan §9.5 |
+| NFR-PRIV-04 | No account required for any download function | C-0368 P0 | baseline C-0368 |
+| NFR-PRIV-05 | Download history, cookies and credentials stay on the device. Credential rule (one rule for all documents, NFR-SAF-01): credentials and cookies never enter Android auto-backup or device-to-device transfer; a user export includes them only when the user ticks "include passwords" and sets an export password (provisional — overnight decision OD-7 awaiting the sponsor; it replaced excluding credentials from every backup and export) | Backup inspection (see NFR-SAF-01, NFR-SAF-04) | build plan §3.5 |
+| NFR-PRIV-06 | Minimum permissions: the manifest holds only the approved list; each sensitive permission is optional and requested in context with a reason; no SMS, Accessibility service, notification listener or Device Admin | Manifest diff against the approved list in CI | build plan §1.3.5, §1.4 |
+| NFR-PRIV-07 | Incognito browsing and downloads leave no history, cookies or thumbnails | Storage inspection after an incognito session | C-0383, B2 FRs |
+| NFR-PRIV-08 | A configured proxy is never bypassed: every transport (HTTP engine, WebView capture, torrent where proxied, Extractor Pack) uses the proxy or refuses to connect; no silent direct fallback | Proxy-leak test per transport: connections counted at the proxy and at the origin, 0 direct connections (spike S16 found one HTTP client stack that ignored a SOCKS proxy without an error) | SPIKES/S16 defect 7; FR-032, FR-037 |
+
+## 10. Compatibility (NFR-COMP)
+
+| ID | Requirement | Measure | Source |
+|---|---|---|---|
+| NFR-COMP-01 | minSdk 26 (Android 8.0), targetSdk 36 | Build configuration review | D-076 |
+| NFR-COMP-02 | Behaviour correct on every Android version from 8 to 17 for the host matrix (FGS on 8–13, UIDT on 14+, six-hour rule on 15+) | Device matrix of build plan §7.2 | build plan §3.7, §7.2 |
+| NFR-COMP-03 | 16 KB page-size compatibility of every native library (torrent, FFmpeg) | Alignment check in CI; S3 and S11 pass | build plan §6 S3, S11 |
+| NFR-COMP-04 | Built-in browser uses Android System WebView; the app detects a missing or disabled WebView provider and explains it | Fixture with WebView disabled shows the explanation | D-076; ODM-1249 |
+| NFR-COMP-05 | Manufacturer matrix: Pixel (AOSP), Samsung One UI, Xiaomi HyperOS, Huawei without GMS (pending Q7), Oppo/realme ColorOS, plus one cheap device class (Tecno/Infinix or Android Go) | Release gate soak per manufacturer | build plan §7.2; SPIKES/DEVICE_SPIKE_REQUESTS.md |
+| NFR-COMP-06 | Releases are signed with the release key; the in-app updater downloads over TLS, checks the SHA-256 of the APK against the update manifest (NFR-SAF-05) and hands the APK to Android's package installer, which itself refuses an update not signed with the installed app's certificate (APK signature verification by Android, not dedicated security work); no signed-manifest chain, key pinning or detached-signature scheme (DEFERRED, §25; alignment decision OD-4) (provisional — overnight decision OD-4 awaiting the sponsor; it replaced a signed update manifest with pinned keys); developer verification registration per D-076. Direct APK distribution is the working assumption (D-012); the channel strategy stays open until Phase 7 | A foreign-signed APK offered through the updater is refused (by Android's installer) (provisional — overnight decision OD-4 awaiting the sponsor; it replaced a signed update manifest with pinned keys) and the user sees why; downgrades are refused; a hash mismatch is refused before install (C8/C9 FRs) | D-012, D-076 |
+| NFR-COMP-07 | ADM intent-API compatibility for callers that send downloads to ADM | Fixture calls produce identical tasks (C8 FRs) | baseline C-0453 and related |
+| NFR-COMP-08 | Licence compliance under strategy (b): closed core with permissive libraries; GPL components only in the separately distributed Extractor Pack; licence scan in CI | Licence report per build | D-076; build plan §3.12, §8.3 |
+
+## 11. Legal behaviour (NFR-LEG)
+
+| ID | Requirement | Measure |
+|---|---|---|
+| NFR-LEG-01 | DRM-protected content is detected and refused with an explanation; no decryption, key import or licence-server emulation exists in the product | 100% of the S5 DRM reference pages refused; code review: no CENC/CDM paths |
+| NFR-LEG-02 | No built-in content search or index of third-party content | Feature list review against Feature_Prioritization.md §4.1 |
+| NFR-LEG-03 | No access-control circumvention (circumvention correction 2026-11-18; Research_Standards §8, §23; client_requirements §3, §7): the product and its packs never fabricate client-address headers, imitate another client's TLS fingerprint or peer ID, solve or outsource captchas or JavaScript anti-bot challenges, provision PO tokens, unlock hoster links through debrid services, decrypt protected link containers, fetch variants a service withholds, or reset usage limits by changing IP address without counsel's release; the boundary for kept rows is FR §4 X-8 | Feature list review: 0 rows in `Feature_Prioritization.csv` outside scope_status EXCLUDED that `07_FEASIBILITY/Circumvention_Exclusions.md` classes (a); code review of the core and the Extractor Pack at each release: no such path (TC-00570 extended) |
+
+## 12. Essential safety considerations (Research_Standards §24)
+
+Collected here as §24 requires. Each item is owned by its technical domain; this section states what the product must do and how acceptance is measured. Dedicated security research and testing (threat model, penetration testing, sandbox-escape testing, fuzzing, malware scanning, reputation, sandboxing, secure deletion) is DEFERRED (§25) and is not part of these requirements or of any release gate (correction round 1, findings F-8 and F-9).
+
+| ID | §24 consideration | Requirement | Acceptance (measurable) | Owning domain / pending report | Rows tagged in the registry import |
+|---|---|---|---|---|---|
+| NFR-SAF-01 | Secure credential storage | Passwords, tokens and cookies are kept in platform-protected storage: values encrypted with a key held in Android Keystore; never in plain text in preferences, databases, logs, exports or crash reports; never in Android auto-backup or device-to-device transfer; included in a user export only when the user opts in and sets an export password, which encrypts the file (single rule CR-1 (alignment decision OD-7) (provisional — overnight decision OD-7 awaiting the sponsor; it replaced excluding credentials from every backup and export): credentials (passwords, tokens, cookies) never enter Android auto-backup or device-to-device transfer and never appear in plain text in any export; a user-initiated export includes them only when the user opts in ("include passwords") and sets an export password, which encrypts them (key derived from that password; restoring asks for it); restoring any other backup marks credentials "needs re-entry"; the same text is used in System_Architecture §9.1, Database_Design §4.6 and §8, UI_UX_Specification S-12 and S-14, Quality_Acceptance_Standards §2 item 8 and the FRs; review finding F-16); a vault can be locked (PIN/biometric) | Storage inspection on a debug build: 0 plain-text secrets in app files; automated log/export/crash-report scan: 0 secrets; Android backup and device transfer contain 0 secrets; an export without the opt-in contains 0 secrets (ODM-1045, ODM-1084 behaviour) | UA-4 Authentication and Encryption Report (not yet written) | 75 rows tagged "Secure credential storage" (e.g. A-0284, A-0287, C-0376, C-0380, ODM-1364) |
+| NFR-SAF-02 | Safe network connections | TLS with certificate validation on by default using the system trust store and Network Security Config; TLS 1.0/1.1 not offered; cleartext HTTP only for http:// URLs the user chose, never as a silent downgrade from HTTPS; certificate bypass only per task or per site, explicit, with a warning and a log entry (no global switch); HTTPS trackers validated; served APIs (RPC, web UI) off by default, authenticated, LAN-bound; WebView hardened (file access off, mixed content blocked) | 100% of the invalid-certificate fixture set refused by default; HTTPS→HTTP redirect fixture is flagged, not followed silently; MITM-proxy run without user CA shows 0 accepted connections; served API without credentials returns 401 in 100% of calls | UA-3, UA-4 (Protocol and Transfer Matrix; Authentication and Encryption Report, not yet written) | 26 rows tagged "Safe network connections" (A-0261, A-0262 promoted to P0; ODM-0101, A-0479, C-0391) |
+| NFR-SAF-03 | Authentication compatibility | Support the login and token methods sites actually use: Basic, Digest, Bearer, cookies imported from the built-in browser, per-site profiles, OAuth 2.0 for native apps with PKCE and external browser, device authorization grant, temporary signed links (presigned URLs) without breaking their signatures on Range requests | Each method passes against a reference endpoint; presigned-URL fixtures (R-0054) resume without signature errors; 401/403 always leads to a prompt | UA-4, UA-1 (compatibility matrix — header only) | 76 rows tagged "Authentication compatibility" (e.g. A-0284, R-0048 to R-0052) |
+| NFR-SAF-04 | Basic data protection | Sensitive data (history, cookies, credentials, logs) in app-private storage; only the approved permissions; sensitive permissions requested in context; exported components protected; intents from other apps cannot start downloads silently (visible confirmation, build plan §3.7 host matrix); private downloads kept out of the gallery when the user asks | Manifest review: every exported component justified; scripted intent tests send each documented intent of every exported component, with and without extras: 0 downloads start without the visible confirmation (unless the user allowed that caller); Private Space warning (C-0402) works. Fuzzing of exported components was removed in correction round 1 (dedicated security testing, DEFERRED) | Team I, UA-10 (Android Feasibility Report, not yet written) | 50 rows tagged "Basic data protection" (e.g. C-0370, C-0371) |
+| NFR-SAF-05 | File integrity verification | Checksums and hashes where sources publish them: MD5, SHA-1, SHA-256 (others as listed in B5 rows); verify on completion when a hash is supplied, published next to the file, carried by Metalink or by torrent pieces; a mismatch marks the file "failed verification", never "complete"; integrity status recorded in the provenance record (N-061) | Hash outputs equal a reference tool on 100% of test files (including > 4 GiB); 100% of corrupted fixtures detected when a hash is available | UA-7 (Download Engine Specification), Team F (not yet written) | 56 rows tagged "File integrity verification" (e.g. A-0098, B-0503) |
+| NFR-SAF-06 | Safe archive extraction | Limits on total extracted size, file count, compression ratio and path depth; entries with absolute paths, `..` components, or symlinks pointing outside the target are refused; extraction never overwrites files outside the chosen folder; free-space check before extraction; password lists stored per NFR-SAF-01 | Extraction suite (path traversal, absolute paths, symlink escape, zip bomb, quine, file-count bomb, Unicode and RTL-override names): 0 escapes, 0 overwrites outside target, extraction stopped at limits with an explanation | Team Q (archive dossiers and format papers, not yet written) | 1 row tagged (B-0543); applies to every B5 extraction row (R3) |
+
+**Coverage check for the Chief Architect (BD-06).** All six §24 items have a requirement and a measurable acceptance here. What is missing: none of the owning domain reports exists, so the requirements rest on the build plan (§3.6–§3.9, §7.1, §7.4, §9.5) and baseline rows, not on domain research. The check is therefore "covered in requirements, not yet backed by domain research".
+
+## Correction log — access-control circumvention (Team P with the Chief Architect, 2026-11-18)
+
+- NFR-LEG-03 "No access-control circumvention" added to §11, verified through TC-00570 (extended) and a feature-list review; register `07_FEASIBILITY/Circumvention_Exclusions.md`. One NFR added; NFR totals quoted in other files (e.g. Development_Roadmap "77 of 77") need +1 at their next sync.

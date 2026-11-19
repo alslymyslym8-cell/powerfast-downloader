@@ -1,0 +1,36 @@
+16.23|\bDeX\b|desktop windowing|freeform
+16.25|foldable|\bfold\b|hinge|window size class|large screen
+16.26|external (monitor|display)|second screen
+16.27|mouse|pointer|right-click|hover|drag.and.drop
+17.2|dashboard|home screen|overview
+17.4|history
+17.5|failed|error (tab|filter|list)
+17.6|scheduled (tab|list|downloads)
+17.16|preview
+17.17|search
+17.18|filter
+17.19|sort
+17.20|favou?rite|bookmark|pin(ned)?\b|star
+17.21|theme|accent|colou?r
+17.22|dark|amoled|light theme
+17.24|quick (action|setting)|swipe action|shortcut
+17.25|widget
+17.26|customi[sz](e|able) (toolbar|button|control|column|menu|row)|configurable
+17.28|simple mode|beginner|basic mode|easy mode|expert|advanced mode|progressive disclosure
+18.7|database|Room|SQLite|WAL
+18.12|fsync|write (buffer|cache)|direct write|sparse|fallocate|mmap
+18.14|scheduler|resource (govern|schedul|budget)|thermal|CPU
+18.15|performance (monitor|metric)|benchmark|profil|speed (graph|chart)|diagnos
+18.16|device matrix|low-end|network condition|throttl|emulat
+19.2|plugin|plug-in
+19.3|provider plugin|source (plugin|extension)|hoster plugin
+19.5|protocol (adapter|plugin|handler)|engine (plugin|adapter)
+19.6|extractor
+19.7|browser (connector|extension)|native messaging
+19.8|cloud (connector|provider|backend)|rclone
+19.9|auth(entication)? (adapter|plugin|provider)|login (plugin|script)|account plugin
+19.10|custom (handler|downloader|command|engine)|external downloader
+19.11|third.party (extension|plugin|add-on)|add-on
+19.12|public API|REST API|RPC|intent API
+19.13|SDK|library (mode|form)|embed
+19.15|community|plugin (store|repo|market)|shared (rule|recipe)

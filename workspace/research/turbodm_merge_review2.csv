@@ -1,0 +1,17 @@
+tdm_id,old_baseline_ids,new_decision,new_baseline_ids,verdict,reason
+TDM-0018,A-0047;C-0024,MATCH,A-0047,WRONG,C-0024 WRONG: C-0024 is the waiting-for-network status display; TDM item is the auto-retry-on-reconnect switch (A-0047)
+TDM-0028,C-0470;C-0471,MATCH,C-0470,WRONG,"C-0471 WRONG: C-0471 is FAQ-style survival guidance (dontkillmyapp, Recents lock); TDM dialog only warns about battery optimisation (C-0470)"
+TDM-0052,C-0161;C-0168,MATCH,C-0161,WRONG,C-0168 WRONG: C-0168 chooses between visual and sound notification type; TDM item is a plain sound on/off switch (C-0161)
+TDM-0069,ADM-0377;B-0258,MATCH,ADM-0377,WRONG,B-0258 WRONG: B-0258 is start-page shortcuts and voice search; TDM item is a single home-page URL setting (ADM-0377)
+TDM-0082,A-0269;B-0208,MATCH,B-0208,WRONG,A-0269 WRONG: A-0269 is a downloader UA setting (1DM Advanced); TDM item is the browser UA / desktop-site switch (B-0208)
+TDM-0104,A-0001;C-0025,MATCH,A-0001,WRONG,C-0025 WRONG: C-0025 is a UI parts view with per-part connection state; TDM item is engine chunk tracking in the database (A-0001)
+TDM-0127,C-0459,NEW,,WRONG,"C-0459 WRONG: C-0459 is an exported Intent API for other apps; TDM service is not exported, so these actions are internal only"
+TDM-0143,C-0367,NEW,,WRONG,C-0367 WRONG: C-0367 is static tip text inside settings; TDM item is runtime notices about missing networks and mobile-data use
+TDM-0146,A-0047;C-0024,MATCH,A-0047,WRONG,"C-0024 WRONG: C-0024 is a waiting-state display; TDM item is the set of system triggers (connectivity, screen, power) that fire auto-retry (A-0047)"
+TDM-0153,C-0099;C-0067,MATCH,C-0099,WRONG,"C-0067 WRONG: C-0067 is ADM's left options drawer; TDM item is a three-slider dialog for connections, downloads and speed (C-0099)"
+TDM-0177,C-0389;C-0507,MATCH,C-0389,WRONG,C-0507 WRONG: C-0507 is the app's own open-source licence (GPL/Apache); TDM shows EULA acceptance and third-party licence credits
+TDM-0191,B-0387;B-0581,MATCH,B-0581,WRONG,B-0387 WRONG: B-0387 is downloading RTMP/MMS/RTSP streams; TDM item is the built-in player accepting rtsp/http sources (B-0581)
+TDM-0203,B-0198,MATCH,B-0131,WRONG,B-0198 WRONG: B-0198 is the sniffer badge that opens a captured list; TDM row belongs to the 'Get Files from Webpage' grabber list (replace with B-0131)
+TDM-0207,B-0169;C-0174,MATCH,B-0169,WRONG,C-0174 WRONG: C-0174 is a setting that adds a separate browser launcher icon; TDM simply uses the browser as its launcher activity (B-0169)
+TDM-0223,B-0178;B-0192,MATCH,B-0178,WRONG,B-0192 WRONG: B-0192 is user-configurable long-press actions; TDM has a fixed link menu (B-0178 covers new-window)
+TDM-0230,C-0369,NEW,,TOO BROAD,C-0369 TOO BROAD: C-0369 only lists permissions; TDM item is the use of CHANGE_NETWORK_STATE to back multi-network binding

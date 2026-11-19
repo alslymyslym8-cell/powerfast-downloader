@@ -1,0 +1,74 @@
+2.2|direct (download )?(url|link)|add (url|link)
+2.3|indirect|landing page|resolve.{0,20}(link|url)
+2.4|redirect
+2.5|dynamic (url|link)|refresh.{0,15}(link|url|address)
+2.6|temporary (url|link)|expir
+2.7|signed.url|presigned|pre-signed|X-Amz|SAS token
+2.8|expir
+2.9|javascript.{0,30}(link|generated)|JS-generated|sniff
+2.10|html.{0,20}(pars|scan|link)|link (grabber|extract)|page links|grab.{0,10}links
+2.11|embedded|embed
+2.12|download button
+2.13|form.based|POST (request|method|data|bod)|post-data|--post|HTTP POST
+2.14|authenticat|login
+2.15|session
+2.16|cookie
+2.17|API.generated|official API|via (its|the) API
+2.18|CDN
+2.19|cloud.{0,10}(host|storage|drive)|google drive
+2.20|github|repositor
+2.21|shared (file|link|folder)|share link|public link
+2.22|batch|url list|import.{0,20}(txt|text|list)
+2.23|clipboard
+2.24|browser.generated|intercept|resource sniffer|network request
+2.25|share (sheet|intent|menu|target)|ACTION_SEND|shared from
+3.1|file.host|hoster
+3.2|cloud storage|google drive|dropbox|onedrive|mega\b
+3.3|education|course|moodle|coursera|udemy|lectur|LMS\b
+3.4|arxiv|zenodo|research repositor|DOI\b|unpaywall|OAI-PMH|academic|paper
+3.5|internet archive|archive\.org|wayback|public archive
+3.6|github release|software repositor|package registr|f-droid|apt\b|pypi|npm\b|maven
+3.7|documentation (site|web)|site grab|website (copy|mirror|download)|mirror.{0,10}site|HTTrack|offline (page|site)
+3.8|image (host|platform|galler|board)|gallery|imgur|pinterest|flickr|gallery-dl
+3.9|video (site|platform)|youtube|yt-dlp
+3.10|audio (site|platform)|soundcloud|bandcamp|music
+3.11|podcast|RSS
+3.12|dataset|hugging ?face|kaggle
+3.13|digital librar|library|gutenberg|e-?book|OPDS
+3.14|document repositor|scribd|slideshare|document
+3.15|open.source|github|gitlab|git clone
+3.16|social media|instagram|tiktok|facebook|twitter
+3.17|forum|reddit|community platform|telegram
+4.1|\bHTTP\b
+4.2|HTTPS
+4.3|HTTP/1\.1
+4.4|HTTP/2|\bh2\b
+4.5|HTTP/3|\bh3\b
+4.6|QUIC
+4.7|\bFTP\b
+4.8|FTPS|FTP over TLS|FTPES
+4.9|SFTP
+4.10|\bSCP\b
+4.11|WebDAV
+4.12|\bSMB\b|CIFS|samba
+4.13|\bNFS\b|rsync|TFTP|gopher|IPFS|metalink|\bed2k\b|usenet|NNTP|gemini
+4.14|bittorrent|torrent
+4.15|magnet
+4.16|\bDHT\b
+4.17|\bPEX\b|peer exchange
+4.18|tracker
+4.19|private (torrent|tracker)
+4.20|ed2k|emule|IPFS|webtorrent|usenet|soulseek|I2P|\buTP\b|web ?seed|LSD\b|direct connect
+4.21|\bHLS\b
+4.22|m3u8
+4.23|DASH|\bmpd\b
+4.24|segment(ed)? (media|stream)|\.ts segments|fragment
+4.25|adaptive (bitrate|stream)|variant|rendition|quality (select|variant)
+4.26|\bRTMP\b|\bRTSP\b|smooth streaming|\bHDS\b|f4m|\bMMS\b|icecast|shoutcast|\bISM\b|CMAF|WebRTC
+4.27|CDN
+4.28|object storage|\bS3\b|\bGCS\b|azure blob|bucket|MinIO
+4.29|cloud.{0,15}API|drive API|graph API|rclone
+4.30|remote file|remote (storage|browse)|browse.{0,15}(ftp|server|remote)
+4.31|LAN transfer|local network|nearby|wi-?fi direct|network file|DLNA|device.to.device
+4.32|resumable upload|\btus\b|multipart upload|upload
+4.33|emerging|WebTransport|MASQUE|multipath|MPTCP|IPFS|BBR|zstd|content-encoding

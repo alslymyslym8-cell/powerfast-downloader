@@ -1,0 +1,46 @@
+Hoster plugins|Hoster and decrypter plugin ecosystem|منظومة plugins لمئات مواقع الاستضافة ومواقع فك الروابط.|JDownloader mirror snapshot: 1,104 hoster and 680 decrypter plugin files; pyLoad about 210 downloader, 71 decrypter, 110 account plugins.|JDownloader; pyLoad|2|l|c|Continuous maintenance burden; plugins are code
+Hoster plugins|Silent plugin updates|تحديث الـ plugins بصمت دون إعادة تشغيل مع فحص كل 10 دقائق.|Install on exit, ask-before options.|JDownloader|2|m|c|Signed data-only rules preferred on Android
+Hoster plugins|Plugin blacklist|قائمة سوداء لتعطيل plugins بالاسم.|Plugin blacklists by name.|JDownloader|2|h|c|
+Hoster plugins|Per-plugin settings|إعدادات خاصة بكل plugin.|Extended guides for Pinterest, ARD Mediathek, GoPro Plus.|JDownloader|2|m|c|
+Hoster plugins|Plugin defect / outdated status|حالة «plugin معطوب/قديم» لكل رابط مع تقارير أخطاء آلية.|Reports exclude IP and file name.|JDownloader|2|m|c|
+Hoster plugins|Free-hoster wait handling|انتظار مهلات المستضيف المجاني ومعالجة حدود IP وقيد تنزيل واحد في كل مرة آلياً.|Waits out hoster timers.|JDownloader; pyLoad|2|m|c|
+Hoster plugins|Hoster-unavailable retry waits|مهلات إعادة المحاولة: 30 دقيقة عند «غير متاح مؤقتاً» و 60 دقيقة عند «المستضيف غير متاح».|Connection loss 5 min; unknown I/O error 10 min.|JDownloader|2|h|c|
+Hoster plugins|One-click hoster downloads with stored credentials|تنزيل بنقرة واحدة من مواقع الاستضافة ببيانات دخول محفوظة.|DAPsters with a website ignore list.|DAP|2|l|c|Service is dead
+Hoster plugins|Capture rules and guides for file-hosting sites|قواعد التقاط آلية وأدلة إعداد لمواقع مثل Rapidgator و TurboBit و MediaFire.|IDM 5.18; guides for DepositFiles, Uploaded, TurboBit, MediaFire, FileFactory, Rapidgator and others.|IDM|2|m|c|
+Hoster plugins|One-file-per-site recipe|نمط للمستضيفات ذات الاتصال الواحد: طابور خاص بملف واحد مع استثناء اتصال واحد للموقع.|Vendor-documented pattern.|IDM|2|h|c|
+Hoster plugins|File-hosting site downloads on a NAS service|تنزيل من عدة مواقع استضافة ملفات ضمن خدمة التنزيل.|Synology Download Station.|Synology Download Station|2|l|c|
+Hoster plugins|Generic XFileSharing and Cloudflare handlers|معالجات عامة لمواقع XFileSharing ولحماية Cloudflare.|pyLoad XFileSharing and CloudFlareDdos addons.|pyLoad|2|l|l|Names-only evidence
+Accounts|Premium account manager|مدير حسابات للمستضيفات والـ multi-hoster (debrid) يتيح عدة اتصالات لكل ملف.|JDownloader account manager; pyLoad account plugins.|JDownloader; pyLoad|2|m|c|
+Accounts|Premium on/off toggle and account refresh|مفتاح عام لتفعيل الحسابات المميزة وتحديث حالتها تلقائياً.|Refresh on by default.|JDownloader|2|h|c|
+Accounts|Account temp-disable timeouts|تعطيل مؤقت للحساب 5 دقائق عند خطأ مجهول و 60 دقيقة عند استنفاد الحصة.|5 min / 60 min.|JDownloader|2|h|c|
+Accounts|Account usage rules|قواعد لكل مستضيف ترتّب الحسابات وتجمعها (أي حساب أو الوضع المجاني يُجرَّب أولاً).|hosterrule package.|JDownloader|2|m|l|Names-only evidence
+Accounts|Cookie login|لصق cookies مصدَّرة من المتصفح بصيغة JSON بدل كلمة المرور.|Cookie-Editor, EditThisCookie V3, FlagCookies formats.|JDownloader|2|h|c|
+Accounts|Download password for protected hoster files|حقل كلمة مرور للملفات المحمية على المستضيف.|JDownloader download password; Real-Debrid unrestrict accepts a password.|JDownloader; Real-Debrid|2|h|c|
+Accounts|Premium-only mode|تنزيل الروابط التي لها حساب مميز فقط.|pyLoad JustPremium addon.|pyLoad|2|h|l|Behaviour inferred from addon name
+Accounts|Vendor membership tiers|عضوية VIP تزيل الإعلانات وتفتح قنوات سرعة عالية.|Xunlei high-speed channel with monthly traffic allowance, half rate 02:00–12:00.|Xunlei|2|l|l|Wikipedia-level source; needs vendor infrastructure
+Debrid services|Debrid link unlock|تحويل رابط مستضيف إلى رابط مباشر عبر خدمة debrid.|Real-Debrid /unrestrict/check, /link, /folder (250 requests/min); AllDebrid /link/unlock (12/s, 600/min); Premiumize transfer/directdl.|Real-Debrid; AllDebrid; Premiumize; TorBox; JDownloader|2|m|c|REST is easy; legal and business-continuity risk (RD restricted features Nov 2024)
+Debrid services|Delayed-link polling and redirector extraction|متابعة الروابط المؤجلة حتى تجهز واستخراج روابط redirectors.|AllDebrid delayed links and redirector endpoint.|AllDebrid|3|m|c|
+Debrid services|Supported-host detection|جلب قوائم المستضيفات المدعومة وأنماط regex لتوجيه الروابط تلقائياً إلى الحساب المناسب.|RD /hosts and /hosts/regex; AllDebrid /hosts; Premiumize services/list.|Real-Debrid; AllDebrid; Premiumize|3|h|c|Cache lists for hours
+Debrid services|Device-friendly login|تسجيل دخول عبر device code أو PIN أو PKCE دون تضمين مفاتيح خاصة.|RD OAuth2 device flow for open-source apps; AllDebrid PIN; Premiumize device code and PKCE; TorBox device code.|Real-Debrid; AllDebrid; Premiumize; TorBox|3|h|c|
+Debrid services|New-location verification|حظر تسجيل الدخول من جهاز جديد حتى التأكيد بالبريد.|AllDebrid AUTH_BLOCKED with status poll and one resend.|AllDebrid|3|h|c|
+Debrid services|Cache / instant availability check|فحص هل الرابط أو الـ hash مخزّن مسبقاً لدى الخدمة.|Premiumize cache/check; TorBox checkcached for torrents, Usenet, web links; Real-Debrid removed its equivalent.|Premiumize; TorBox|3|h|c|
+Debrid services|Streaming / transcode links|روابط stream محوّلة ومعلومات الوسائط لكل ملف.|Real-Debrid transcoded links; AllDebrid stream-quality selection.|Real-Debrid; AllDebrid|3|m|c|
+Captcha|Built-in captcha OCR|حل بعض صور captcha تلقائياً بمحرك OCR مدمج.|JAntiCaptcha (JAC).|JDownloader|2|l|c|Automated solving is a ToS/legal risk
+Captcha|Captcha dialogs|نوافذ حل captcha نصية وبالنقر ومتعددة النقرات مع عدّاد تنازلي واسم الملف وصوت تنبيه.|Text, click, multi-click; sound with volume setting.|JDownloader|2|h|c|
+Captcha|Browser / WebView captcha solver|فتح المتصفح لحل captcha تفاعلية مثل reCAPTCHA v2 و hCaptcha.|JDownloader browser solver (no Turnstile or CutCaptcha); altcha and powcaptcha must finish in the browser.|JDownloader|2|m|c|Android: in-app WebView solver reached from a notification
+Captcha|Paid captcha-solving services|ربط خدمات حل مدفوعة عبر مفاتيح API.|9kw.eu, Anti-Captcha, 2Captcha, DeathByCaptcha, ImageTyperz, CheapCaptcha, CaptchaSolutions, EndCaptcha; about $1.50 per 1000; pyLoad adds ExpertDecoders, BypassCaptcha, CaptchaAI, Solvecha.|JDownloader; pyLoad|2|m|c|pyLoad extras are names-only
+Captcha|Remote captcha solving|إرسال captcha إلى واجهة الويب أو الهاتف لحلها عن بُعد.|MyJDownloader web UI and apps; separate iOS captcha app.|JDownloader|2|m|c|Needs relay service
+Captcha|Captcha quality rules and skip logic|قواعد تتخطى الروابط عند كثرة الإجابات الخاطئة مع حدود معدل لكل نوع.|"captcha required – skipped"; reCAPTCHA v2 max 60 per 10 min.|JDownloader|2|h|c|
+Captcha|Silent mode for captcha dialogs|وضع صامت يكتم نوافذ captcha وغيرها.|Silent mode.|JDownloader|2|h|c|
+Captcha|Interactive captcha handlers|معالجات لـ reCAPTCHA و hCaptcha و Turnstile و SolveMedia و CircleCaptcha.|pyLoad plugin set.|pyLoad|2|m|l|Names-only evidence
+Captcha|Pause media capture during site checks|إيقاف الالتقاط أثناء صفحات التحقق لتفادي حلقات Cloudflare/CAPTCHA.|1DM guidance and fix option (18.0).|1DM|1|h|c|
+Reconnect|Automatic reconnect for a new IP|طلب IP جديد من الراوتر تلقائياً عند بلوغ حد IP لدى المستضيف.|Waiting downloads hold back new starts (toggle); may interrupt resumable downloads (toggle).|JDownloader|2|l|c|Phones rarely control the router; mobile-data toggling needs root or Shizuku
+Reconnect|Reconnect timing|مهلات: حتى 300 ثانية لتغيّر IP و 60 ثانية لعدم الاتصال و 5 ثوانٍ قبل أول فحص مع 5 محاولات.|300 s / 60 s / 5 s; 5 retries.|JDownloader|2|l|c|
+Reconnect|External IP check|فحص IP عبر خدمة مدمجة أو رابط مخصّص مع regex أو استعلام UPnP.|Custom URL + regex; UPnP external-IP query.|JDownloader|2|m|c|
+Reconnect|Reconnect wizard|معالج يختبر scripts وينفّذ جولات تحسين لإيجاد الأسرع.|Default 5 rounds (1–20).|JDownloader|2|l|c|
+Reconnect|Reconnect methods|طرق إعادة الاتصال: LiveHeader router scripts و UPnP وبرنامج خارجي وملف batch وأجهزة Speedport Hybrid و EasyBox 804.|Plus community scripts for OpenWRT and OpenVPN.|JDownloader|2|l|c|Upgraded by Board B from the source tree (names)
+Reconnect|Reconnect control from scheduler and API|تنفيذ reconnect الآن أو تفعيل/تعطيل التلقائي من المجدول أو الـ API.|Scheduler/API control.|JDownloader|2|l|c|
+Link checking|Bulk online-status check|فحص توفّر الروابط جماعياً دون تنزيل مع إمكانية إعادة الفحص.|LinkGrabber online check; startOnlineStatusCheck API.|JDownloader|2|h|c|HEAD/range probes
+Link checking|Colour-coded link checker|عرض حالة الرابط بالألوان قبل التنزيل: أخضر صالح وأحمر غير صالح ورمادي قيد التحليل.|Can be limited to non-direct links.|DAP|2|h|c|
+Link checking|Dry-run existence check|التحقق من وجود الملف البعيد فقط دون تنزيل.|aria2 --dry-run.|aria2|2|h|c|
+Link checking|Broken-link detection and recovery|اكتشاف الروابط المعطوبة واستعادتها.|Claimed for DAP Android by one list.|DAP Android|1|m|u|Single unverified list

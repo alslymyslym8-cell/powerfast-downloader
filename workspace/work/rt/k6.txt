@@ -1,0 +1,42 @@
+13.15|recheck|force re-?check|piece (hash|verif)
+11.11|ffprobe|mediainfo|media info
+15.1|SHA-?256
+15.2|SHA-?512
+15.3|MD5
+15.4|CRC|SFV
+15.6|PGP|GPG|signature verif|minisign|sigstore|code sign|apk signature
+15.7|trusted (source|site|domain)|allow-?list|provenance|whitelist
+15.8|TLS|SSL
+15.9|certificate
+15.10|suspicious|phishing|safe browsing|warning
+15.11|malware|virus|antivirus|virustotal
+15.12|reputation|virustotal|safe browsing
+15.13|zip bomb|archive (safety|bomb|guard)|path traversal|zip slip
+15.14|executable|APK warning|dangerous file
+15.15|source (history|record)|provenance|origin (page|url)|where.{0,15}came from
+15.16|security (notif|alert|warning)
+15.17|keystore|encrypted (password|credential|storage)|master password|biometric
+16.2|foreground service
+16.3|background (execution|work|limit|restrict)
+16.4|WorkManager
+16.5|DownloadManager|system download
+16.6|SAF\b|Storage Access Framework
+16.7|MediaStore
+16.8|scoped storage
+16.9|notification channel|notification
+16.10|battery optimi
+16.11|doze
+16.12|NetworkCallback|ConnectivityManager|network callback|network change
+16.13|wi-?fi lock|WifiLock|keep wi-?fi|wi-?fi sleep
+16.14|SD.card
+16.15|OTG|USB
+16.16|external storage|MANAGE_EXTERNAL
+16.19|lifecycle|configuration change|process death
+16.20|Android (1[0-7]|[5-9])|minSdk|API level|targetSdk
+16.21|OEM|xiaomi|MIUI|huawei|dontkillmyapp|manufacturer
+16.22|samsung
+16.23|DeX|desktop mode
+16.24|tablet
+16.25|foldable|fold|window size|large.screen|two.pane
+16.26|external (monitor|display)|second(ary)? display|presentation
+16.27|keyboard|mouse|shortcut key|hotkey|hover|right.click

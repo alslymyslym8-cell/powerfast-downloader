@@ -1,0 +1,44 @@
+9.3|queue.{0,25}(priorit|order)|move to (top|bottom)|drag.{0,15}reorder
+9.10|depend|only after|when .{0,20}finishes
+9.20|export.{0,25}(list|queue|links|downloads)|import.{0,25}(list|queue|downloads)|backup
+10.4|output template|naming (mask|template)|renaming mask|filename (mask|template)
+10.6|extension
+10.8|magic|file signature|content sniff|real (type|format)|spoof|true type|What is this file
+10.15|auto.{0,15}(extract|unpack|unzip)|extract (after|archive)
+10.20|tasker|script|plugin hook|on-complete command|automation
+11.2|MIME
+11.5|content-type|response header
+11.6|content-disposition
+11.7|file structure|corrupt|valid(ate|ity).{0,15}(file|archive|media)|test archive|playab
+11.8|metadata|EXIF|ID3|tags
+11.9|archive (content|preview|listing|browse)|list.{0,10}archive|inside (the )?(zip|archive)|remote zip
+11.10|container info|media info|ffprobe|codec
+11.12|PDF
+11.13|office|docx|xlsx
+11.19|source code|git
+11.20|database|sqlite
+11.21|e-?book|epub
+11.23|font|ttf|woff
+11.24|3D|STL|glTF|OBJ\b
+11.25|dataset|HDF5|NetCDF|parquet|scientific
+11.27|firmware|disk image|ISO\b|APK
+12.4|pCloud|Box\b|Yandex|MEGA|Nextcloud|iCloud|other cloud
+12.9|remote storage|rclone
+12.10|NAS|synology|QNAP
+12.11|cloud.to.device|save from cloud|download from (google drive|cloud)
+12.12|cloud.to.cloud|server.side|remote upload|transload|upload to (cloud|drive)|save to cloud
+12.13|remote (download|control)|aria2 RPC|remote (add|client)
+12.14|sync
+12.15|transfer monitor|background transfer|progress of remote
+12.16|remote (task|management|control)|web UI
+12.17|cloud (auth|login|account)|oauth
+12.18|drive API|graph API|provider API|official API|API integration
+13.7|peer (discover|source)|LSD|local peer
+13.8|file selection|select files
+13.11|speed limit|upload limit|bandwidth
+13.12|seed
+13.14|torrent queue|queueing
+13.15|recheck|piece hash|verif
+13.16|connection|port
+13.18|storage|pre-allocat|move (storage|data)|SD
+13.19|libtorrent|licen[cs]e

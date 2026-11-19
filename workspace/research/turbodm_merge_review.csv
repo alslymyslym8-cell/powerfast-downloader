@@ -1,0 +1,13 @@
+tdm_id,old_decision,new_decision,new_baseline_ids,verdict,reason
+TDM-0025,MATCH,NEW,,WRONG,C-0470 is about battery saver / optimisation; Background Mobile Data is the Data Saver restriction status (getRestrictBackgroundStatus) with a shortcut; no master row
+TDM-0029,MATCH,MATCH,C-0247;C-0248,WRONG,The setting is the default download directory (C-0247); C-0248 is only the picker used to choose it
+TDM-0041,MATCH,NEW,,WRONG,B-0457 is IDM thumbnail view of grabbed pictures; Turbo shows an image preview of a URL link in the add flow; no master row for link image preview
+TDM-0049,NEW,MATCH,C-0152,DUPLICATE,"Notify on download start is covered by selectable notification event types (start, pause, stop, complete, error) C-0152"
+TDM-0054,NEW,MATCH,C-0169,DUPLICATE,Same as LED indicator notification setting C-0169
+TDM-0055,NEW,MATCH,C-0146,DUPLICATE,Same as notification lock-screen visibility C-0146
+TDM-0064,MATCH,NEW,,PARTIAL,C-0327 covers exit from menu/notification with confirmations; a Back-press policy (always prompt / pause and exit / keep working in background) has no master row
+TDM-0088,MATCH,NEW,,WRONG,C-0431 is CLI --debug/--dry-run start flags; Turbo has a debug settings category and hidden per-row debug text and memory panel (current/max/total)
+TDM-0154,MATCH,NEW,,PARTIAL,A-0132 blocks HTML pages and B-0008 is sharing a page into the browser; the three-way prompt (save page as HTML / open in browser / get files from page) has no master row
+TDM-0205,MATCH,NEW,,WRONG,B-0461 is IDM grabber retry attempts per file; Turbo shows capped-display / partial-retrieval / no-files notices in the grabber
+TDM-0209,MATCH,NEW,,WRONG,B-0262 is assignable address-bar actions; URL autocomplete from bundled regional domain lists and awesome-bar suggestions has no master row (B-0257 only search-provider suggestions)
+TDM-0220,MATCH,NEW,,PARTIAL,B-0220 is hosts-based site blocking; blocking a single link or image from the page context menu is not described (Block Domain part covered)

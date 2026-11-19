@@ -1,0 +1,95 @@
+Checksums|Checksum option in the Editor|خيار Checksum داخل المحرر للتحقق من سلامة الملف.|Added in ADM 6.3.5.|ADM|0|h|c|Algorithms unverified; needs device
+Checksums|MD5|حساب MD5 للملف المنزّل.|MD5 digest.|1DM; Download Navi; GigaGet; NewPipe; Turbo DM; EagleGet; JDownloader; gallery-dl|1|h|c|
+Checksums|SHA-1|حساب SHA-1 للملف المنزّل.|SHA-1 digest.|Turbo DM; GigaGet; NewPipe; EagleGet; JDownloader; gallery-dl|1|h|c|
+Checksums|SHA-256|حساب SHA-256 للملف المنزّل.|SHA-256 digest.|1DM; Download Navi; Turbo DM; Gopeed|1|h|c|
+Checksums|CRC / SFV|التحقق عبر CRC وملفات SFV.|CRC/SFV/MD5/SHA1 check after download.|JDownloader|2|h|c|
+Checksums|Compare hash with clipboard|مقارنة الـ hash المحسوب مع القيمة الموجودة في الحافظة.|Properties: MD5, SHA-256, compare with clipboard.|1DM|1|h|c|Tier (free vs Plus) unclear
+Checksums|Verify against an expected hash after download|التحقق تلقائياً بعد التنزيل من قيمة hash متوقعة محفوظة مع العنصر.|Navi optional MD5/SHA-256; Gopeed algorithm + hash; AB DM saved checksum with edit page; XDM from completion window.|Download Navi; Gopeed; AB DM; XDM; aria2; pyLoad|1|h|c|
+Checksums|On-demand hash calculation in details|حساب الـ hash عند الطلب من نافذة التفاصيل أو الخصائص.|Navi MD5/SHA-256; GigaGet MD5/SHA1; NewPipe hash with its own notification channel.|Download Navi; GigaGet; NewPipe; 1DM; XDM|1|h|c|
+Checksums|Checksum checker tool for several items|أداة تحسب وتقارن الـ hash لعناصر محددة مع إعداد الخوارزمية الافتراضية.|Checker for selected items; default algorithm setting.|AB DM|1|h|c|
+Checksums|Automatic hash check with retry|فحص hash تلقائي مفعّل افتراضياً مع إعادة محاولة عند الفشل.|On by default; optional retry; 1 concurrent hash check; hash-failure retry wait 5 min.|JDownloader|2|h|c|
+Checksums|Sidecar / Metalink checksum compare|المقارنة مع ملف .sha256/.md5 مرافق أو مع hash من Metalink.|JDownloader via Metalink.|JDownloader; aria2|2|h|l|aria2 side tagged unverified by Team 6
+Checksums|Hash-check-only mode|التحقق فقط ثم الخروج دون تنزيل.|--hash-check-only.|aria2|2|h|c|
+Checksums|PGP signature verification|التحقق من توقيع .asc/.sig منفصل.|Not found in any surveyed manager.|none found|3|m|u|PGPainless (Apache-2.0) would allow it
+Archive extraction|Auto-extract after download|فك ضغط الأرشيف تلقائياً بعد اكتمال التنزيل.|Navi auto-uncompress (Android 8+); Gopeed; JDownloader on by default for ZIP, RAR, 7z; Synology auto-unzip.|Download Navi; Gopeed; JDownloader; pyLoad; Synology Download Station; Deluge|1|h|c|Guard against zip-slip and decompression bombs
+Archive extraction|Supported archive formats|صيغ الاستخراج المدعومة: zip و tar و 7z و gzip و bzip2 و xz وغيرها.|Navi: zip, tar, 7z, ar, cpio, dump, gzip, bzip2, xz, lzma, Pack200, DEFLATE(64), Z. 7-Zip-JBinding: 7z, Zip, Rar, Tar, GZip, BZip2, Cab, Iso, Lzh, Wim, Xar.|Download Navi; JDownloader; pyLoad; 7-Zip-JBinding|1|h|c|libarchive-android (Apache-2.0); 7-Zip-JBinding uses a 2016 engine
+Archive extraction|RAR / RAR5 extraction|استخراج أرشيفات RAR و RAR5.|JDownloader and pyLoad UnRar; Navi removed RAR for licence reasons.|JDownloader; pyLoad|2|m|c|unRAR licence terms and RAR5 coverage unverified
+Archive extraction|Multi-part archives|اكتشاف الأرشيفات متعددة الأجزاء وانتظار اكتمال كل الأجزاء قبل الاستخراج.|Gopeed "waiting for parts"; JDownloader multi-part RAR/7z.|Gopeed; JDownloader; 7-Zip-JBinding|1|h|c|
+Archive extraction|Archive password|إدخال كلمة مرور للأرشيف المحمي.|Archive password field.|Gopeed; JDownloader|1|h|c|
+Archive extraction|Password list with auto-try|قائمة كلمات مرور محفوظة تُجرَّب تلقائياً مع سؤال المستخدم عن المجهول.|Ask dialog timeout 10 min; fast password-finding optimisation.|JDownloader|2|h|c|
+Archive extraction|Delete archives after extraction|حذف ملفات الأرشيف بعد الاستخراج (لا/سلة/حذف) مع إزالة الروابط من القائمة.|Gopeed option; JDownloader no / recycle / delete, optionally remove links and info files.|Gopeed; JDownloader|1|h|c|JD enum values beyond "no delete" are likely
+Archive extraction|Custom extraction path and sub-folder pattern|مسار استخراج مخصّص ونمط مجلد فرعي (%PACKAGENAME%) يُستخدم فقط إذا احتوى الجذر N عناصر.|Default threshold 2.|JDownloader|2|h|c|
+Archive extraction|Deep extraction|استخراج الأرشيفات المتداخلة مع قائمة سوداء للمحتوى التنفيذي.|Skips archives containing exe, msi, bat, sh.|JDownloader|2|h|c|
+Archive extraction|Do-not-extract file blacklist|قائمة regex للملفات التي لا تُستخرج.|E.g. sample folders.|JDownloader|2|h|c|
+Archive extraction|Extraction overwrite policy and CPU priority|سياسة التعامل مع الملفات الموجودة وأولوية CPU للاستخراج مع استعادة التواريخ والأذونات.|If-exists ask by default; CPU priority HIGH.|JDownloader|2|h|c|
+Archive extraction|Extraction queue and progress|طابور استخراج مع عرض التقدم ودعم أسماء GBK.|Gopeed queue, progress display, GBK names; JDownloader bubbles and API control.|Gopeed; JDownloader|1|h|c|
+Archive extraction|ZIP preview and extract during download|معاينة واستخراج ZIP أثناء التنزيل.|DAP preview features.|DAP|2|m|c|AlternativeTo-level source
+Archive extraction|Archive creation|إنشاء أرشيفات 7z/Zip/Tar/GZip/BZip2.|Supported by the binding.|7-Zip-JBinding|3|m|c|Low priority
+Archive extraction|PAR2 repair and auto-unpack|إصلاح parity للمقاطع المفقودة ثم فك الضغط.|NZBGet post-processing.|NZBGet|3|l|l|par2cmdline is GPL-2.0; CPU-heavy on phones
+Archive extraction|Skip recovery volumes|تخطي ملفات .rev غير اللازمة.|pyLoad SkipRev addon.|pyLoad|2|h|l|Behaviour inferred from addon name
+File joining|Join split files (.001 / HJSplit)|ضم الأجزاء المقسّمة .001 أو HJSplit في ملف واحد.|7-Zip "Split" format; pyLoad MergeFiles and HJSplit extractor.|7-Zip-JBinding; pyLoad|2|h|c|
+File joining|Automatic capture of split files|التقاط الملفات المقسّمة تلقائياً كمجموعة.|IDM 5.12 build 8.|IDM|2|h|c|
+Conversion|Remux container|تغيير الحاوية دون إعادة ترميز.|--remux-video; cobalt remux.|yt-dlp; cobalt; 1DM; Seal|1|m|c|
+Conversion|Transcode / convert format|تحويل الفيديو أو الصوت إلى صيغة و codec آخر.|yt-dlp --recode-video; VDH MP4/MKV/WebM; FDM desktop converts after download; EagleGet; YTDLnis "compatible video".|yt-dlp; YTDLnis; Video DownloadHelper; FDM; EagleGet; Ninja DM; BiglyBT|1|m|c|Software encode is slow; codec patents; own LGPL FFmpeg build
+Conversion|Converter device presets|محوّل مدمج بأكثر من 100 إعداد مسبق للأجهزة.|XDM v7/8 legacy.|XDM|2|m|c|
+Conversion|Hardware transcode and edit on export|ترميز بالعتاد مع تحديد معدل الإطارات والسرعة والقص و tone-mapping.|Media3 Transformer (MediaCodec, API 23+).|Media3|3|m|c|Device-dependent codec support
+Conversion|FFmpeg command templates|قوالب أوامر ffmpeg: دمج إلى MP4/MKV/WebM وصوت DASH إلى M4A/AAC/Opus/Ogg مع تثبيت FFmpeg من داخل التطبيق.|Configurable ffmpeg/ffprobe paths.|JDownloader|2|m|c|
+Conversion|Sound editor add-on|محرّر صوت كإضافة.|DAP extra add-ons.|DAP|2|l|c|
+Conversion|Parallel post-processing|الدمج والنقل وبدء الـ torrent لا تحجب بقية التنزيلات.|1DM 20.0.|1DM|1|h|c|
+Tagging and library|Metadata refresh of an existing library|إعادة وسم ملفات منزّلة مسبقاً.|spotDL meta.|spotDL|3|m|c|
+Tagging and library|Tags per download with OS search|وسم التنزيلات بوسوم قابلة للبحث عبر Spotlight.|One or more tags per download.|Folx|2|m|c|In-app tags and search on Android
+Tagging and library|Add tagged downloads to music playlists|إضافة التنزيلات ذات وسم معيّن إلى قوائم تشغيل Apple Music تلقائياً.|Folx PRO.|Folx|2|l|c|macOS-specific
+Tagging and library|Media rescan|إدخال الملفات المنتهية في قاعدة وسائط Android لتظهر في المشغّلات.|Media scan after download.|Loader Droid; DAP Android|1|h|c|
+Tagging and library|Media-server naming presets|تسمية بنمط Jellyfin/Plex: Series (year)/Season 01/Series S01E01.ext وترجمات name.lang.srt.|yt-dlp templates can produce them.|yt-dlp|3|h|c|
+Tagging and library|Mark-of-the-Web / quarantine flag|وسم الملفات المنتهية كقادمة من الإنترنت لتفحصها SmartScreen/Gatekeeper.|XDM 9 (can be turned off); qBittorrent 5.0.|XDM; qBittorrent|2|l|c|OS-specific; store origin in app DB instead
+Tagging and library|File time from server|ضبط تاريخ الملف من Last-Modified أو تاريخ الرفع.|IDM 6.12; AB DM; Gopeed; aria2 --remote-time; JDownloader optional; YTDLnis mtime.|IDM; AB DM; Gopeed; aria2; JDownloader; EagleGet; YTDLnis|1|m|c|Limited under scoped storage
+Tagging and library|Fix mislabelled files|تصحيح الملفات ذات النوع أو الامتداد الخاطئ.|UC Browser handles wrongly typed files.|UC Browser|1|h|c|Detect true type from magic bytes
+Renaming|"Beautiful" file-name cleanup|خيار تنظيف اسم الملف وجعله مقروءاً.|ADM "beautiful file name".|ADM|0|h|c|
+Renaming|Automatic renaming on name collision|إعادة تسمية تلقائية عند وجود ملف بنفس الاسم.|Turbo auto rename; aria2 appends .1 to .9999.|Turbo DM; aria2; IDM|1|h|c|
+Renaming|Illegal-character fix and fallback name|إصلاح المحارف غير المسموحة تلقائياً واسم بديل من الرابط.|AB DM; Rayburst handles Content-Disposition, RFC 2047, non-UTF-8, percent-encoding, path traversal.|AB DM; Rayburst; Download Navi|1|h|c|Arabic names must not be transliterated (AB DM issue 267)
+Renaming|Restrict and trim file names|حصر الأسماء بمحارف متوافقة (ASCII) وقص الطول.|--restrict-filenames, --trim-filenames.|yt-dlp; Seal; YTDLnis|1|h|c|Needed for FAT/exFAT cards
+Renaming|Output name templates|قوالب تسمية من حقول البيانات الوصفية مع معاينة.|yt-dlp -o with traversal, arithmetic, date formatting; Seal presets with preview; YTDLnis saved templates with live preview.|yt-dlp; gallery-dl; N_m3u8DL-RE; streamlink; Seal; YTDLnis|1|h|c|
+Renaming|Renaming masks that create sub-folders|أقنعة تسمية تنشئ مجلدات فرعية تلقائياً.|DownThemAll renaming masks.|DownThemAll|2|h|c|
+Renaming|Regex file-name clean-up maps|خرائط استبدال regex للمحارف غير الصالحة ولتقصير الأسماء الطويلة.|For file and package names.|JDownloader|2|h|c|
+Renaming|Path routing by file role|مجلدات مختلفة للمؤقت والنهائي والمصغّرات والترجمات.|yt-dlp -P.|yt-dlp|3|m|c|SAF/MediaStore mapping needed
+Renaming|Sub-directory by playlist, site or tag|الحفظ في مجلد فرعي حسب عنوان القائمة أو الموقع أو وسم.|Seal by playlist title or website; YTDLnis by metadata tag.|Seal; YTDLnis|1|h|c|
+Renaming|Separate video and audio folders|مجلدان مستقلان للفيديو والصوت.|Settings.|Seal; YTDLnis; NewPipe|1|h|c|
+Auto-sorting|Cataloguing by file type|مجلد مختلف لكل نوع ملف: فيديو وموسيقى وصور ومستندات وأرشيفات وبرامج.|ADM Settings > Cataloging; FDM auto-sort; UC type folders; Persepolis sub-folders by type.|ADM; 1DM; FDM Android; UC Browser; IDM; Gopeed; AB DM; Persepolis|0|h|c|ADM category extension lists unverified
+Auto-sorting|Separate torrent folder with optional cataloguing|مجلد تنزيل مستقل للـ torrents مع فهرسة اختيارية.|ADM 10.5.2c.|ADM|0|h|c|
+Auto-sorting|Category rules by extension, URL pattern and site|فئات تُعرَّف بامتدادات وأنماط روابط ومواقع مع مجلد خاص لكل فئة.|AB DM extensions + URL patterns + folder; IDM site-specific category (6.11); Gopeed custom categories; DAP custom types and icon.|AB DM; IDM; Gopeed; XDM; DAP|1|h|c|
+Auto-sorting|Auto-categorise with reset|إسناد العناصر غير المصنفة تلقائياً مع إعادة الفئات للافتراضي.|Auto-categorise; reset to defaults.|AB DM|1|h|c|
+Auto-sorting|Move after download|نقل الملفات المنتهية إلى مجلد آخر مع مفتاح لكل تنزيل وقاعدة مستقلة للـ torrents.|1DM automation; Navi move after download; Persepolis.|1DM; Download Navi; Persepolis|1|h|c|
+Duplicates|Already-downloaded warning|تحذير عند محاولة تنزيل ملف سبق تنزيله.|ADM per an Arabic blog; LibreTube duplicate warning; NewPipe detects existing, in-progress or pending same-name item.|ADM; LibreTube; NewPipe|0|h|l|ADM evidence is third-party
+Duplicates|Replace duplicate downloads|إعداد يجعل العنصر الجديد بنفس الرابط يستبدل القديم.|Navi setting.|Download Navi|1|h|c|
+Duplicates|Prevent duplicates by URL, config or archive|منع التكرار حسب الرابط والنوع أو الإعدادات الكاملة أو أرشيف yt-dlp.|Three modes.|YTDLnis|1|h|c|
+Duplicates|Mirror detection by name and size|معاملة الروابط بنفس الاسم والحجم كـ mirrors.|Case-insensitive name; size threshold 100 % by default.|JDownloader|2|h|c|
+Duplicates|Duplicate detection by content hash|اكتشاف التكرار عبر hash المحتوى أو معرّف الأرشيف.|gallery-dl file-unique, archive, compare.|gallery-dl; yt-dlp|3|h|c|No general download manager does hash-based detection
+Duplicates|History clean-up: remove duplicates and deleted|حذف المكرر والعناصر المحذوفة ملفاتها من السجل.|History tools.|YTDLnis|1|h|c|
+Virus scan|Antivirus scan hook|تشغيل ماسح فيروسات خارجي على كل ملف منتهٍ مع معاملات ورمز [File].|IDM auto-fills parameters for known scanners; XDM optional scan; FDM 3.9, EagleGet, FlashGet, DAP; pyLoad AntiVirus addon.|IDM; XDM; FDM; EagleGet; FlashGet; DAP; pyLoad|2|l|c|Android has no generic scanner intent (unverified); offer hash lookup or hand-off to an installed AV
+Virus scan|Named scanner presets|إعدادات جاهزة لماسحات معروفة (Avast, AVG, McAfee, Norton...).|AdAware, Avast, Spybot, AVG, McAfee, Norton, SpywareBlaster, CCleaner.|IDM|2|l|c|
+Virus scan|Multi-antivirus check|عرض رأي عدة منتجات أمنية في الملف.|DAP security add-on.|DAP|2|l|c|
+Virus scan|Hash lookup against VirusTotal|الاستعلام عن hash الملف في VirusTotal.|Public API: 4 requests/min, 500/day, not for commercial products; Universal Installer offers a lookup.|Universal Installer|1|l|l|Free API terms exclude commercial use; needs user key or paid licence
+Virus scan|Community opinions on files|تعليقات وتحذيرات المستخدمين عن الملفات الضارة قبل التنزيل.|FDM 3.9 legacy.|FDM|2|l|c|Needs a server
+Virus scan|Trace cleaner and file shredder add-ons|إضافات لمسح الآثار وإتلاف الملفات.|DAP extra add-ons.|DAP|2|m|l|File shredder only on AlternativeTo
+Player and viewer|Built-in media player|مشغّل وسائط مدمج للفيديو والصوت والصور.|Turbo plays video, audio, images; µTorrent Android players; TubeMate player with shuffle and repeat.|Turbo DM; 1DM; VidMate; TubeMate; µTorrent Android|1|h|c|Media3 ExoPlayer (Apache-2.0)
+Player and viewer|Play while downloading|تشغيل الوسائط قبل اكتمال التنزيل.|Turbo preview before completion; Ninja sequential write; FDM media preview; DAP video preview; aria2 inorder selector.|Turbo DM; Ninja DM; FDM; DAP; Surge|1|m|c|Needs sequential writing
+Player and viewer|Preview before download|معاينة الصوت أو الفيديو قبل بدء التنزيل مع User-Agent مختار.|1DM audio/video preview; Videoder and VidMate in-app preview.|1DM; Videoder; VidMate|1|h|c|
+Player and viewer|Picture-in-picture and background play|تشغيل في نافذة عائمة PiP وفي الخلفية مع تحكم من الإشعار.|1DM overlay player; NewPipe popup and background players.|1DM; NewPipe|1|h|c|Android 17 background-audio hardening needs a proper foreground service
+Player and viewer|Player gestures|إيماءات للتقديم والسطوع والصوت داخل المشغّل.|Seek, brightness, volume gestures.|1DM|1|h|c|
+Player and viewer|Playback speed, loop, zoom, aspect, rotation, lock|التحكم في السرعة والتكرار والتكبير ونسبة الأبعاد والتدوير وقفل الشاشة.|Player controls.|1DM|1|h|c|
+Player and viewer|External subtitles in the player|تحميل ترجمات خارجية SRT و VTT و ASS مع تنسيق مظهرها.|Subtitle styling.|1DM|1|h|c|
+Player and viewer|Equalizer and "Go live"|معادل صوت وزر «Go live» للبث المباشر.|1DM 20.0.|1DM|1|h|c|
+Player and viewer|Match display refresh rate to video|مطابقة معدل تحديث الشاشة لمعدل إطارات الفيديو.|Off by default; also per site.|1DM|1|m|c|
+Player and viewer|Local playlist manager|قوائم تشغيل محلية مع سحب وإفلات وتشغيل عشوائي وتكرار.|TubeMate playlist manager.|TubeMate|1|h|l|
+Player and viewer|Offer the offline copy|عرض النسخة المنزّلة عند طلب تشغيل عنصر متوفر محلياً.|"Play from download folder" prompt.|LibreTube|1|h|c|
+Player and viewer|Open with preferred app|فتح الملف المنتهي عبر منتقي تطبيقات النظام.|Tap finished item opens it; 1DM default apps per file type.|ADM; 1DM; Download Navi; AB DM; all others|0|h|c|
+Player and viewer|Built-in viewers|عارض داخلي للصور و PDF والنص والأرشيفات.|Renkmobil image preview (likely); no first-party source for a full viewer set.|Download Manager for Android (Renkmobil)|1|h|u|PdfRenderer available on Android
+Player and viewer|Stream a remote file|تشغيل ملف موجود على الخادم البعيد مباشرة في مشغّل.|Aria2App DirectDownload "stream video".|Aria2App|1|h|c|
+Player and viewer|Floating video controls|عناصر تحكم عائمة بالإيماءات فوق الفيديو في المتصفح.|Samsung Video Assistant (playback helper).|Samsung Internet|1|m|c|
+Player and viewer|Hand-off to an external player or local HTTP|تمرير الـ stream إلى VLC/mpv أو خدمته عبر HTTP محلي لأجهزة أخرى.|streamlink player hand-off and external HTTP.|streamlink|3|m|c|
+Player and viewer|Quick Look preview|معاينة سريعة عبر Quick Look.|macOS integration.|Folx|2|l|c|macOS only
+Casting|Cast to Chromecast-class devices|إرسال التشغيل إلى أجهزة Cast.|Media3 CastPlayer; needs a receiver app.|Media3|3|m|l|Cast framework depends on Play services (unverified)
+Casting|DLNA / UPnP send and media server|تصفّح وإرسال المحتوى إلى أجهزة DLNA/UPnP.|BiglyBT media conversion and device casting.|BiglyBT|2|m|c|UPnP library choice unverified
+Install|Install APK after download|تثبيت ملف APK المنزّل بعد طلب إذن «تثبيت التطبيقات غير المعروفة».|ADM; YTDLnis offers install with installer choice.|ADM; YTDLnis|0|m|c|Play Protect may flag apps that install APKs
+Install|APK family types recognised|التعرّف على أنواع apks و apkm و xapk.|1DM 14.0.|1DM|1|h|c|
+Install|Split-APK / OBB installer|تثبيت حزم XAPK/APKS/APKM ووضع ملفات OBB مع معاينة قبل التثبيت.|Separate apps (SAI, Universal Installer v1.21.0); not found in any download manager.|Universal Installer; SAI|1|m|l|Security lead to rule (contradiction X17)

@@ -189,6 +189,17 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <service
+            android:name=".capture.AddDownloadTile"
+            android:exported="true"
+            android:icon="@drawable/ic_shortcut_add"
+            android:label="@string/shortcut_add_long"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- R1b: the browser (process ":browser") hands downloads to the main process through this bound service.
              Not exported: only this app's uid can bind; each message is also checked against our own uid. -->
         <service

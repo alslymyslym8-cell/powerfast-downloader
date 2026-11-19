@@ -53,6 +53,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
+import com.powerfast.downloader.ui.theme.appearanceToolbarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -166,6 +167,7 @@ fun DownloadsScreen(
                     )
                     searchOpen -> SearchBar(query = query, onQuery = vm::setQuery, onClose = { searchOpen = false; vm.setQuery("") })
                     else -> TopAppBar(
+                        colors = appearanceToolbarColors(),
                         title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
                         actions = {
                             IconButton(onClick = { scope.launch { drawer.open() } }) {
@@ -430,6 +432,7 @@ private fun SearchBar(query: String, onQuery: (String) -> Unit, onClose: () -> U
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     TopAppBar(
+        colors = appearanceToolbarColors(),
         navigationIcon = {
             IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close)) }
         },

@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import com.powerfast.downloader.ui.theme.appearanceToolbarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,7 +80,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
     val language = SettingsViewModel.currentLanguage()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
+        topBar = { TopAppBar(colors = appearanceToolbarColors(), title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { padding ->
         Column(
@@ -188,6 +189,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_interface))
+            com.powerfast.downloader.ui.theme.AppearanceSettings()
             ValueRow(stringResource(R.string.settings_language), stringResource(languageLabel(language))) { dialog = SettingDialog.LANGUAGE }
             ValueRow(stringResource(R.string.settings_theme), stringResource(themeLabel(s.theme))) { dialog = SettingDialog.THEME }
             val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S

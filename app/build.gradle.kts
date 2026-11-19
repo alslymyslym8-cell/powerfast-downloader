@@ -86,6 +86,7 @@ kotlin {
 }
 
 dependencies {
+    testImplementation(libs.junit4)
     implementation(project(":core"))
     implementation(project(":model"))
     implementation(project(":downloads"))

@@ -1,5 +1,8 @@
 package com.powerfast.downloader.ui.common
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -14,18 +17,24 @@ import java.time.format.FormatStyle
 import java.util.Locale
 
 /**
- * Number and text formatting. All numbers use Western digits (the Settings artboard default "123");
- * a numeral-style setting is not in the R1a contract yet. Arguments are passed to string resources
+ * Number and text formatting. The default is Western digits; Eastern Arabic digits can be selected.
+ * Arguments are passed to string resources
  * as already-formatted text so Android's locale formatting cannot switch digits.
  */
 object Fmt {
+    internal var easternDigits by mutableStateOf(false)
+
+    private fun digits(value: String): String = if (easternDigits) buildString(value.length) {
+        for (c in value) append(if (c in '0'..'9') '٠' + (c - '0') else c)
+    } else value
+
     private const val KB = 1024L
     private const val MB = KB * 1024
     private const val GB = MB * 1024
 
     fun bytes(value: Long): String {
         val b = value.coerceAtLeast(0)
-        return when {
+        return digits(when {
             b < KB -> "$b B"
             b < MB -> "${b / KB} KB"
             b < GB -> {
@@ -33,11 +42,11 @@ object Fmt {
                 if (mb < 100) String.format(Locale.US, "%.1f MB", mb) else String.format(Locale.US, "%.0f MB", mb)
             }
             else -> String.format(Locale.US, "%.1f GB", b.toDouble() / GB)
-        }
+        })
     }
 
-    fun num(n: Long): String = n.toString()
-    fun num(n: Int): String = n.toString()
+    fun num(n: Long): String = digits(n.toString())
+    fun num(n: Int): String = digits(n.toString())
 
     fun percent(item: DownloadItem): Int? {
         val total = item.totalBytes ?: return null
@@ -54,13 +63,13 @@ object Fmt {
     fun dateTime(millis: Long, locale: Locale): String =
         DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
             .withLocale(locale)
-            .withDecimalStyle(DecimalStyle.STANDARD)
+            .withDecimalStyle(if (easternDigits) DecimalStyle.STANDARD.withZeroDigit('٠') else DecimalStyle.STANDARD)
             .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
 
     fun time(millis: Long, locale: Locale): String =
         DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
             .withLocale(locale)
-            .withDecimalStyle(DecimalStyle.STANDARD)
+            .withDecimalStyle(if (easternDigits) DecimalStyle.STANDARD.withZeroDigit('٠') else DecimalStyle.STANDARD)
             .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
 
     /** Unicode first-strong isolate: keeps file names, URLs and sizes intact inside Arabic sentences. */

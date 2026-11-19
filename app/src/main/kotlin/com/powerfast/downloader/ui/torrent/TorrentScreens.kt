@@ -34,6 +34,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import com.powerfast.downloader.ui.theme.appearanceToolbarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -85,6 +86,7 @@ fun TorrentsScreen(onDetails: (String) -> Unit, onAdd: (TorrentSource) -> Unit) 
     Scaffold(
         topBar = {
             TopAppBar(
+                colors = appearanceToolbarColors(),
                 title = { Text(stringResource(R.string.torrents_title), modifier = Modifier.semantics { heading() }) },
                 actions = {
                     IconButton(onClick = { runCatching { pickFile.launch(arrayOf("application/x-bittorrent", "application/octet-stream")) } }) {
@@ -196,6 +198,7 @@ fun TorrentDetailsRoute(id: String, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
+                colors = appearanceToolbarColors(),
                 title = { Text(stringResource(R.string.torrent_details_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
@@ -226,6 +229,7 @@ fun TorrentSettingsRoute(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
+                colors = appearanceToolbarColors(),
                 title = { Text(stringResource(R.string.settings_torrent), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }

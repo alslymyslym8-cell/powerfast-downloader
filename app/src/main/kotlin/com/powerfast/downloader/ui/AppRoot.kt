@@ -281,9 +281,13 @@ fun AppRoot(
 
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when (val route = stack.last()) {
-                Route.Home -> Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        when (homeTab) {
+                Route.Home -> com.powerfast.downloader.ui.theme.HomeMenu(
+                    tab = homeTab,
+                    selectTab = { homeTab = it },
+                    browser = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
+                    toggleTheme = { settingsVm.update { it.copy(theme = if (dark) "light" else "dark") } },
+                ) {
+                    when (homeTab) {
                             TAB_DOWNLOADS -> DownloadsScreen(
                                 vm = downloadsVm,
                                 snackbarHostState = snackbar,
@@ -302,33 +306,6 @@ fun AppRoot(
                                 onTorrentSettings = { push(Route.TorrentSettings) },
                             )
                         }
-                    }
-                    NavigationBar {
-                        NavigationBarItem(
-                            selected = homeTab == TAB_DOWNLOADS,
-                            onClick = { homeTab = TAB_DOWNLOADS },
-                            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_downloads)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_TORRENTS,
-                            onClick = { homeTab = TAB_TORRENTS },
-                            icon = { Icon(Icons.Filled.Hub, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_torrents)) },
-                        )
-                        NavigationBarItem(
-                            selected = false,
-                            onClick = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
-                            icon = { Icon(Icons.Filled.Public, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_browser)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_MORE,
-                            onClick = { homeTab = TAB_MORE },
-                            icon = { Icon(Icons.Filled.MoreHoriz, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_more)) },
-                        )
-                    }
                 }
                 is Route.Details -> DetailsScreen(
                     id = route.id,

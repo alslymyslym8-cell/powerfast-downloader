@@ -70,3 +70,9 @@ Board (BD-01 … BD-06 Chief Architect), PM-1, PR (product requirements), AR (ar
 ## 7. Secrets
 
 No password, signing key, keystore or access token has been created or stored anywhere in this project (the release key is generated only in R0 key custody, and must never be put in a zip or a repository). Scans of both zips (2026-11-19 03:27) found no secret of this project. They found only public or test files that belong to other projects: FDM's public key `apk_extractions/fdm/extracted/qrc/qrc0/key.pub.pem` (a public key read from the FDM APK), and test certificates/keys published inside the yt-dlp and Motrix repositories' test folders (in the source-copies zip). None is a password or key of ours.
+
+## Update 2026-11-19 07:30 (Aden) — state for a new model
+- Decisions D-101…D-104: R1a started (D-101), signing key on private branch `signing-key` (D-102), sponsor does NO device tests — emulator results are the evidence (D-103), R1b started (D-104). Sponsor: "do what you recommend", full push permission, push everything to GitHub immediately.
+- GitHub (private) alslymyslym8-cell/powerfast-downloader branches: main (R0 + S2/S7 fixes, CI green 73a3bad), project-docs (all records; sync with /home/claude/pkgtools/sync_docs.sh), signing-key (never merge), powercut-emulator (emulator device-tests workflow; runs on push; results to branch device-results), r1a (contract :model), r1a-engine (:downloads service, in progress), r1a-ui (screens, green; swap FakeDownloadsApi → Downloads.api in PowerFastApp.onCreate), r1b (base), r1b-torrent, r1b-browser, r1b-streams (in progress).
+- Next: when r1a-engine is green, merge r1a-engine + r1a-ui into r1a, swap the API, add :downloads dependency, CI, merge to main, send APK. Analyse device-results, close R0. Then integrate R1b modules. Then R1a increments 2–3.
+- Device results so far: PROJECT_CONTROL/DEVICE_TESTS/results (S1, S2 Mode A, S7 analyses).

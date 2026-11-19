@@ -47,7 +47,7 @@ jobs:
         run: ./gradlew :discovery:test --stacktrace
 
       - name: Core tests (incl. OT-1…OT-6) and debug APKs
-        run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :spikes:assembleDebug --stacktrace
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :spikes:assembleDebug --stacktrace
 
       - name: R1a download service module (:downloads, D-101)
         run: ./gradlew :model:build :downloads:assembleDebug :downloads:testDebugUnitTest --stacktrace

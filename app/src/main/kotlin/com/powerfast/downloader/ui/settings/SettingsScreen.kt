@@ -1,5 +1,7 @@
 package com.powerfast.downloader.ui.settings
 
+import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -132,6 +134,18 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
                 onDecrease = { vm.update { it.copy(checkpointSeconds = (it.checkpointSeconds - 1).coerceAtLeast(1)) } },
                 onIncrease = { vm.update { it.copy(checkpointSeconds = (it.checkpointSeconds + 1).coerceAtMost(5)) } },
             )
+            val linkHandler = remember(context) { ComponentName(context, "com.powerfast.downloader.capture.HttpLinkHandler") }
+            var handlesLinks by remember(linkHandler) {
+                mutableStateOf(context.packageManager.getComponentEnabledSetting(linkHandler) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED)
+            }
+            SwitchRow(label = stringResource(R.string.capture_links_setting), checked = handlesLinks) { enabled ->
+                context.packageManager.setComponentEnabledSetting(
+                    linkHandler,
+                    if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+                handlesLinks = enabled
+            }
             SwitchRow(label = stringResource(R.string.settings_clipboard), checked = s.clipboardOnOpen) { on -> vm.update { it.copy(clipboardOnOpen = on) } }
             HorizontalDivider()
 

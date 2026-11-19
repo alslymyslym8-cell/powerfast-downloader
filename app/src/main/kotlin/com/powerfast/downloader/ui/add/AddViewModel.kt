@@ -83,6 +83,17 @@ class AddViewModel : ViewModel() {
     var route by mutableStateOf<AddRoute?>(null)
         private set
 
+    var pendingSharedLinks by mutableStateOf<List<String>>(emptyList())
+        private set
+
+    fun reviewSharedLinks(links: List<String>) {
+        pendingSharedLinks = links
+    }
+
+    fun selectSharedLink(link: String) {
+        pendingSharedLinks = pendingSharedLinks - link
+    }
+
     fun consumeRoute() { route = null }
 
     private var probeJob: Job? = null
@@ -257,7 +268,7 @@ class AddViewModel : ViewModel() {
     companion object {
         fun isHttpUrl(text: String): Boolean {
             val t = text.trim()
-            if (t.contains(' ')) return false
+            if (t.any { it.isWhitespace() }) return false
             val lower = t.lowercase()
             val rest = when {
                 lower.startsWith("https://") -> t.substring(8)

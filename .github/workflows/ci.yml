@@ -46,6 +46,9 @@ jobs:
       - name: Core tests (incl. OT-1…OT-6) and debug APKs
         run: ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
 
+      - name: R1b torrent module (:torrent, D-104) — JVM tests, AAR, packaging APK with libtorrent4j natives
+        run: ./gradlew :torrent:testDebugUnitTest :torrent:assembleDebug :torrent:assembleDebugAndroidTest --stacktrace
+
       - name: Collect APKs
         run: |
           mkdir -p dist
@@ -62,6 +65,7 @@ jobs:
           ./gradlew -q :core:dependencies --configuration runtimeClasspath > dist/dependencies-core.txt
           ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-app.txt
           ./gradlew -q :spikes:dependencies --configuration debugRuntimeClasspath > dist/dependencies-spikes.txt
+          ./gradlew -q :torrent:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-torrent.txt
 
       - name: Upload debug APKs
         if: always()
@@ -87,6 +91,8 @@ jobs:
           path: |
             core/build/reports/tests/test/
             core/build/test-results/test/
+            torrent/build/reports/tests/
+            torrent/build/test-results/
           if-no-files-found: warn
 
       - name: 16 KB page alignment check (zipalign -P 16)
@@ -98,6 +104,16 @@ jobs:
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null || { echo "::error::$apk is not 16 KB aligned"; exit 1; }
             echo "16 KB OK: $apk"
           done
+
+      - name: 16 KB check of the torrent native libraries (zipalign -P 16 + ELF PT_LOAD, ADR-007 S3)
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          APK=$(ls torrent/build/outputs/apk/androidTest/debug/*.apk | head -1)
+          "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$APK" | grep -E "\.so|Verification" || true
+          "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$APK" > /dev/null || { echo "::error::$APK is not 16 KB aligned"; exit 1; }
+          python3 torrent/scripts/check_so_alignment.py "$APK" | tee torrent-16k.txt
+          echo "### Torrent native libraries (16 KB)" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' torrent-16k.txt >> "$GITHUB_STEP_SUMMARY"
 
   licence:
     name: Licence scan (NFR-COMP-08)
@@ -115,7 +131,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :torrent:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -124,9 +140,10 @@ jobs:
           path: |
             core/build/reports/dependency-license/
             app/build/reports/dependency-license/
+            torrent/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :torrent:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

@@ -71,7 +71,9 @@ class SegmentJournal private constructor(private val file: File, val state: Stat
                 var pos = 0
                 var first = true
                 while (pos < bytes.size) {
-                    val nl = bytes.indexOf('\n'.code.toByte(), pos)
+                    var nl = pos
+                    while (nl < bytes.size && bytes[nl] != '\n'.code.toByte()) nl++
+                    if (nl >= bytes.size) nl = -1
                     if (nl < 0) break // torn tail
                     val line = String(bytes, pos, nl - pos, Charsets.US_ASCII)
                     if (first) {

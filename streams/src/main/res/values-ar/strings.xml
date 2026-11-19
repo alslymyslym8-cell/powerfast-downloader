@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pf_streams_pick_title">اختر الجودة</string>
+    <string name="pf_streams_from">من %1$s</string>
+    <string name="pf_streams_duration">المدة %1$s</string>
+    <string name="pf_streams_group_video">فيديو مع صوت</string>
+    <string name="pf_streams_group_audio_only">صوت فقط</string>
+    <string name="pf_streams_group_audio_track">المسار الصوتي</string>
+    <string name="pf_streams_group_subtitles">الترجمة</string>
+    <string name="pf_streams_recommended">مُوصى به</string>
+    <string name="pf_streams_size_unknown">الحجم غير معروف</string>
+    <string name="pf_streams_subtitle_side_file">حفظ الترجمة (%1$s) في ملف منفصل</string>
+    <string name="pf_streams_language_unknown">لغة غير معروفة</string>
+    <string name="pf_streams_drm_note">المحتوى المحمي بنظام إدارة الحقوق (DRM) لا يُنزَّل — يُعرض سبب الرفض بدلاً منه.</string>
+    <string name="pf_streams_download">تنزيل</string>
+    <string name="pf_streams_download_size">تنزيل، %1$s</string>
+    <string name="pf_streams_cancel">إلغاء</string>
+    <string name="pf_streams_close">إغلاق</string>
+    <string name="pf_streams_refused_title">لا يمكن تنزيل هذا البث</string>
+    <string name="pf_streams_selected">محدَّد</string>
+    <string name="pf_streams_not_selected">غير محدَّد</string>
+
+    <string name="pf_streams_refused_drm">المحتوى المحمي بنظام إدارة الحقوق (DRM) لا يُنزَّل.</string>
+    <string name="pf_streams_refused_encryption">هذا البث المشفّر لا يُنزَّل في هذا الإصدار.</string>
+    <string name="pf_streams_refused_live">تسجيل البث المباشر غير متاح في هذا الإصدار.</string>
+    <string name="pf_streams_refused_unsupported">لا يمكن حفظ صيغة هذا البث كملف واحد في هذا الإصدار.</string>
+    <string name="pf_streams_refused_not_stream">هذا الرابط ليس بث HLS أو DASH.</string>
+    <string name="pf_streams_refused_malformed">تعذّرت قراءة قائمة تشغيل البث.</string>
+    <string name="pf_streams_refused_auth">يحتاج هذا البث إلى تسجيل الدخول في الموقع أولاً.</string>
+    <string name="pf_streams_refused_expired">انتهت صلاحية الرابط. افتح الصفحة مرة أخرى للحصول على رابط جديد.</string>
+    <string name="pf_streams_refused_detected_only">تم التعرّف على صيغة البث هذه لكن لا يمكن تنزيلها في هذا الإصدار.</string>
+
+    <string name="pf_streams_class_unencrypted">غير مشفّر</string>
+    <string name="pf_streams_class_authorized_key">مشفّر بمفتاح مصرَّح بالوصول إليه</string>
+    <string name="pf_streams_class_drm">محمي بإدارة الحقوق الرقمية (DRM)</string>
+    <string name="pf_streams_class_license">يتطلب ترخيصاً</string>
+    <string name="pf_streams_class_auth">يتطلب تسجيل الدخول</string>
+    <string name="pf_streams_class_unsupported">تشفير غير مدعوم</string>
+    <string name="pf_streams_class_unknown">آلية حماية غير معروفة</string>
+
+    <string name="pf_streams_merge_channel">دمج الفيديو والصوت</string>
+    <string name="pf_streams_merge_title">تجهيز الملف</string>
+</resources>

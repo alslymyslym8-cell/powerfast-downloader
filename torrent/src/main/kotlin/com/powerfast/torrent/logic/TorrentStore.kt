@@ -15,6 +15,8 @@ data class TorrentRecord(
     val completedAtMillis: Long? = null,
     val savePath: String,
     val publishedUris: List<String> = emptyList(),
+    /** File indices already published, so a later TORRENT_FINISHED (new files selected) publishes only the rest. */
+    val publishedFiles: Set<Int> = emptySet(),
     val seeding: SeedingOverride? = null,
     val downloadLimit: Long? = null,
     val uploadLimit: Long? = null,
@@ -22,6 +24,10 @@ data class TorrentRecord(
     /** Set when a seeding rule stopped the torrent, so a restart does not resume it. */
     val stoppedBySeedRule: Boolean = false,
     val seedingSecondsBase: Long = 0,
+    /** Info-tab facts read from the .torrent at add time (ADM-0160, ADM-0165, ADM-0166). */
+    val comment: String? = null,
+    val createdBy: String? = null,
+    val creationDateSeconds: Long? = null,
 ) {
     fun encode(): String {
         val m = linkedMapOf(
@@ -31,6 +37,7 @@ data class TorrentRecord(
             "completed" to completedAtMillis?.toString(),
             "savePath" to savePath,
             "published" to publishedUris.joinToString("\n").ifEmpty { null },
+            "publishedFiles" to publishedFiles.sorted().joinToString(",").ifEmpty { null },
             "seed" to seeding?.seed?.toString(),
             "seedRatio" to seeding?.ratioLimit?.toString(),
             "seedTime" to seeding?.timeLimitMinutes?.toString(),
@@ -40,6 +47,9 @@ data class TorrentRecord(
             "userPaused" to userPaused.toString(),
             "seedStopped" to stoppedBySeedRule.toString(),
             "seedBase" to seedingSecondsBase.toString(),
+            "comment" to comment,
+            "createdBy" to createdBy,
+            "created" to creationDateSeconds?.toString(),
         )
         return m.entries.filter { it.value != null }.joinToString("\n") { "${it.key}=${enc(it.value!!)}" } + "\n"
     }
@@ -59,12 +69,16 @@ data class TorrentRecord(
                 completedAtMillis = m["completed"]?.toLongOrNull(),
                 savePath = m["savePath"].orEmpty(),
                 publishedUris = m["published"]?.split('\n')?.filter { it.isNotEmpty() }.orEmpty(),
+                publishedFiles = m["publishedFiles"]?.split(',')?.mapNotNull { it.toIntOrNull() }?.toSet().orEmpty(),
                 seeding = seed,
                 downloadLimit = m["down"]?.toLongOrNull(),
                 uploadLimit = m["up"]?.toLongOrNull(),
                 userPaused = m["userPaused"] == "true",
                 stoppedBySeedRule = m["seedStopped"] == "true",
                 seedingSecondsBase = m["seedBase"]?.toLongOrNull() ?: 0L,
+                comment = m["comment"],
+                createdBy = m["createdBy"],
+                creationDateSeconds = m["created"]?.toLongOrNull(),
             )
         }
 

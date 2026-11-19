@@ -47,6 +47,9 @@ enum class TorrentErrorKind {
 
 data class TorrentError(val kind: TorrentErrorKind, val detail: String? = null)
 
+/** Thrown by [TorrentApi] calls that cannot be done; [error] carries the reason shown to the user. */
+class TorrentException(val error: TorrentError) : Exception(error.detail ?: error.kind.name)
+
 data class TorrentFileInfo(
     val index: Int,
     /** Sanitised relative path inside the torrent folder (System_Architecture §9.5; TC-01148). */

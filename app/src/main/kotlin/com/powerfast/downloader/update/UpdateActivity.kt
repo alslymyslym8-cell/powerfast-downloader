@@ -94,6 +94,7 @@ class UpdateActivity : ComponentActivity() {
         }
         changeList = TextView(this)
         column.addView(changeList)
+        button(R.string.pf_install_guide) { startActivity(Intent(this, UpdateHelpActivity::class.java)) }
         button(R.string.pf_releases) {
             try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES))) }
             catch (_: RuntimeException) { feedback.text = RELEASES }
@@ -129,7 +130,7 @@ class UpdateActivity : ComponentActivity() {
         feedback.setText(R.string.pf_refused)
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel("update-help", getString(R.string.pf_updates), NotificationManager.IMPORTANCE_DEFAULT))
-        val help = PendingIntent.getActivity(this, 0, Intent(this, UpdateActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val help = PendingIntent.getActivity(this, 0, Intent(this, UpdateHelpActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val notice = NotificationCompat.Builder(this, "update-help").setSmallIcon(android.R.drawable.stat_notify_error)
             .setContentTitle(getString(R.string.pf_updates)).setContentText(getString(R.string.pf_refused))
             .setStyle(NotificationCompat.BigTextStyle().bigText(getString(R.string.pf_refused)))

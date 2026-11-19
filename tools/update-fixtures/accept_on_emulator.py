@@ -8,8 +8,8 @@ from pathlib import Path
 
 PACKAGE = "com.powerfast.downloader"
 
-def adb(*args, check=True, **options):
-    return subprocess.run(["adb", *args], check=check, timeout=20, **options)
+def adb(*args, check=True, timeout=20, **options):
+    return subprocess.run(["adb", *args], check=check, timeout=timeout, **options)
 
 def output(*args):
     return adb(*args, stdout=subprocess.PIPE, text=True).stdout
@@ -42,11 +42,16 @@ def main():
     adb("install", "-r", "-t", probe)
     adb("shell", "appops", "set", PACKAGE, "REQUEST_INSTALL_PACKAGES", "allow")
     with Path(candidate).open("rb") as stream:
-        adb("shell", "-T", f"run-as {PACKAGE} sh -c 'mkdir -p files && cat > files/candidate.apk'", stdin=stream)
+        adb("shell", "-T", f"run-as {PACKAGE} sh -c 'mkdir -p files && cat > files/candidate.apk'", stdin=stream, timeout=120)
     with Path("updater-instrumentation.log").open("w") as log:
         proc = subprocess.Popen(["adb", "shell", "am", "instrument", "-w", PACKAGE + ".test/com.powerfast.downloader.update.UpdateInstallerProbe"], stdout=log, stderr=log)
         try:
             tap_installer(False)
+            deadline = time.monotonic() + 90
+            while adb("shell", "run-as", PACKAGE, "test", "-f", "files/refusal-proven", check=False).returncode:
+                if time.monotonic() >= deadline:
+                    raise RuntimeError("no persisted refusal evidence after the platform cancellation")
+                time.sleep(1)
             tap_installer(True)
             end = time.monotonic() + 100
             while time.monotonic() < end:
@@ -57,6 +62,12 @@ def main():
                     return
                 time.sleep(1)
             raise RuntimeError("installed version did not advance")
+        except Exception:
+            # This runner contains only generated APKs and an isolated empty app profile.
+            print(output("shell", "dumpsys", "activity", "activities")[-12000:])
+            print(output("exec-out", "cat", "/sdcard/pf-update-ui.xml")[-12000:])
+            print(output("logcat", "-d", "-s", "AndroidRuntime:E", "ActivityTaskManager:W")[-12000:])
+            raise
         finally:
             proc.terminate()
             proc.wait(timeout=20)

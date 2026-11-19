@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تثبيت وتحديث PowerFast | PowerFast installation</title>
+<style>
+body{font:1.05rem/1.7 system-ui,sans-serif;color:#18251f;background:#fafbf8;max-width:46rem;margin:auto;padding:1.5rem}a{color:#145b45}h2{margin-top:2.25rem}code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}section{margin-bottom:2rem}
+</style>
+<main>
+<h1>تثبيت وتحديث PowerFast</h1>
+<a href="#english" lang="en">English instructions</a>
+<section>
+<h2>التثبيت الأول</h2>
+<ol>
+<li>اختر ملف APK الموقّع من مصدر الإصدار الرسمي. افتحه من «الملفات» أو المتصفح. عند ظهور طلب أندرويد، راجع إذن تثبيت التطبيقات لهذا المصدر وحده. يمكنك سحب الإذن بعد التثبيت.</li>
+<li>راجع نتيجة فحص Play Protect وأي تنبيه يظهر. إذا تعذّر التحقق من مصدر الملف أو ظهرت نتيجة تحذّر من ضرره، ألغِ التثبيت.</li>
+<li>إذا اشترط جهازك التحقّق من المطوّر، يشرح أندرويد خيارات التثبيت المتقدمة. وإذا اخترت مدة سبعة أيام، فقد يتعذّر تثبيت تحديث بعد انتهائها. راجع إعدادات الجهاز قبل محاولة التحديث مجددًا.</li>
+</ol>
+<h2>التحديث</h2>
+<p>افتح «الإعدادات» ثم «تحديث PowerFast». فعّل الفحص الاختياري واعرض التغييرات، ثم اختر تنزيل الإصدار. أو اختر <code>powerfast-update.json</code> وملف APK من الإصدار نفسه. يتحقق التطبيق من البصمة وهوية الموقّع ورقم الإصدار قبل عرض نافذة تأكيد أندرويد.</p>
+<p>عند الرفض يمكنك متابعة استخدام نسختك. وعلى حاسوب موثوق بإمكانك استخدام أدوات أندرويد لإجراء التحديث بأمر <code>adb install -r powerfast-VERSION-release.apk</code> بعد استبدال <code>VERSION</code> برقم الإصدار والموافقة على الحاسوب من الهاتف. إذا رفض أندرويد هوية الموقّع، احصل على التحديث المطابق من المصدر الأصلي.</p>
+</section>
+<section lang="en" dir="ltr" id="english">
+<h2>Install and update PowerFast</h2>
+<ol>
+<li>Download the signed APK from your official release source. Open it in Files or your browser. Review Android’s request to allow that source to install apps. You can revoke its permission afterwards.</li>
+<li>Review the Play Protect scan and any device warnings. Cancel if you cannot verify the file’s origin or the scan identifies it as harmful.</li>
+<li>If your device requires developer verification, review Android’s advanced installation options. A seven-day allowance expires and can prevent a later update until you review the setting.</li>
+</ol>
+<p>In PowerFast, open Settings and PowerFast updates. Enable checks, review the change list and select the download. Alternatively, select the official <code>powerfast-update.json</code> and the APK from the same release. PowerFast checks the file digest, signing identity and version before Android asks you to confirm.</p>
+<p>If installation is refused, continue using the installed version. For a trusted computer with Android platform tools, authorize the computer on your device and run <code>adb install -r powerfast-VERSION-release.apk</code>, replacing <code>VERSION</code> with the release code. If Android reports a signer mismatch, obtain the matching update from the original source.</p>
+</section>
+<p><a href="https://developer.android.com/developer-verification">Android developer verification</a> · <a href="https://developer.android.com/tools/adb">Android Debug Bridge</a> · <a href="https://github.com/alslymyslym8-cell/powerfast-downloader/releases">PowerFast releases</a></p>
+</main>
+</html>

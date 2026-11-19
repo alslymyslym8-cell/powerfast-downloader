@@ -83,6 +83,7 @@ jobs:
           mkdir -p dist
           cp "$APK" "dist/powerfast-${PF_VERSION_CODE}-release.apk"
           sha256sum dist/*.apk | tee dist/SHA256SUMS.txt
+          cp app/src/main/assets/update/install.html dist/install.html
 
       - name: Generate release update manifest
         env:

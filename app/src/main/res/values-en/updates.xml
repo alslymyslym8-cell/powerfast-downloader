@@ -16,4 +16,5 @@
   <string name="pf_feed_failed">Could not read release information or the selected file. Use the official manifest and its matching APK, or open Releases.</string>
   <string name="pf_wrong_apk">File refused. Its checksum and signer must match the release and the installed app, and it must be a newer PowerFast APK.</string>
   <string name="pf_download_apk">Download and install update</string>
+  <string name="pf_install_guide">Installation help</string>
 </resources>

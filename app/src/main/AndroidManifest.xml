@@ -235,5 +235,17 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <receiver android:name=".widget.DownloadWidget" android:exported="false" android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/download_widget" />
+        </receiver>
+
+        <activity android:name=".widget.WidgetSettingsActivity" android:exported="true" android:label="@string/widget_settings">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

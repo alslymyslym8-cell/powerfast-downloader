@@ -21,6 +21,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
@@ -108,6 +109,7 @@ fun DownloadsScreen(
     val items = itemsOrNull ?: emptyList()
     val query by vm.query.collectAsStateWithLifecycle()
     val selection by vm.selection.collectAsStateWithLifecycle()
+    var batchOpen by rememberSaveable { mutableStateOf(false) }
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(StatusFilter.ALL) }
     var deleteIds by remember { mutableStateOf<List<Long>?>(null) }
@@ -144,6 +146,9 @@ fun DownloadsScreen(
                 else -> TopAppBar(
                     title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
                     actions = {
+                        IconButton(onClick = { batchOpen = true }) {
+                            Icon(Icons.Filled.PlaylistAdd, contentDescription = stringResource(R.string.batch_title))
+                        }
                         IconButton(onClick = { searchOpen = true }) {
                             Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.action_search))
                         }
@@ -230,6 +235,8 @@ fun DownloadsScreen(
             StorageFooter(items.size)
         }
     }
+
+    if (batchOpen) com.powerfast.downloader.ui.add.BatchAddDialog(onDismiss = { batchOpen = false })
 
     deleteIds?.let { ids ->
         DeleteConfirmDialog(

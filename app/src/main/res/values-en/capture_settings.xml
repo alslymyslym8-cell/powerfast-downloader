@@ -2,4 +2,9 @@
 <resources>
     <string name="capture_links_setting">Show PowerFast in Open with for download links</string>
     <string name="capture_clipboard_offer">A download link is on the clipboard</string>
+    <string name="batch_title">Batch download</string>
+    <string name="batch_pattern">URL pattern</string>
+    <string name="batch_range">Range for *, such as 001-120 or a-f</string>
+    <string name="batch_invalid">Use a valid URL and an ascending range of up to 10,000 entries</string>
+    <string name="batch_count">%1$d links</string>
 </resources>

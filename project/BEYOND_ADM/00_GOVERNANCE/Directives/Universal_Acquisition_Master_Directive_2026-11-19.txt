@@ -1,0 +1,1596 @@
+MASTER PROJECT DIRECTIVE
+
+UNIVERSAL DOWNLOADER & MEDIA ACQUISITION PLATFORM
+
+Complete Architecture, Discovery, Extraction, Downloading, Streaming, Format Support, DRM Research, and Quality Assurance Specification
+
+---
+
+0. PRIMARY OBJECTIVE
+
+I want to transform the existing Android downloader application into a comprehensive, extensible, professional-grade Universal Downloader & Media Acquisition Platform.
+
+The objective is NOT to build a conventional download manager that supports a predefined collection of file extensions.
+
+The objective is to build an application capable of discovering, identifying, analyzing, retrieving, downloading, validating, processing, and organizing the widest technically feasible range of legitimate digital resources.
+
+This includes:
+
+- Every practical file format and extension.
+- Every relevant media container and codec.
+- Every practical file transfer protocol.
+- Every relevant video and audio streaming protocol.
+- Live and on-demand streaming.
+- Adaptive bitrate streaming.
+- Browser-based and embedded media.
+- Hidden and dynamically generated media sources.
+- Torrent and decentralized distribution.
+- Network-based resource acquisition.
+- Archives, disk images, documents, ebooks, and specialized files.
+- Authorized encryption and DRM research/testing.
+- Unknown, uncommon, legacy, proprietary, and emerging formats.
+
+The application must be designed to accommodate technologies that have not yet been discovered or implemented.
+
+Do not treat any list in this document as the final universe of supported technologies.
+
+The lists below establish the minimum research and implementation scope. Your responsibility is to discover additional technologies, evaluate them, and incorporate the relevant ones.
+
+---
+
+1. NON-NEGOTIABLE DEVELOPMENT RULES
+
+1. Inspect the existing codebase before making changes.
+2. Preserve all existing working functionality.
+3. Do not rewrite functioning modules without a demonstrated technical reason.
+4. Do not duplicate existing functionality.
+5. Do not remove features merely because they are difficult to integrate.
+6. Do not silently skip any requirement.
+7. Do not claim support without successful tests.
+8. Do not confuse detection, analysis, downloading, processing, and playback capabilities.
+9. Keep modules independent and replaceable.
+10. Use isolated branches and incremental integration.
+11. Maintain backward compatibility wherever possible.
+12. Document every unsupported capability and its reason.
+13. Do not introduce unnecessary dependencies.
+14. Evaluate Android compatibility before adopting desktop-oriented libraries.
+15. Preserve the application's existing design system and user experience.
+16. Never modify unrelated functionality.
+17. Never expose credentials, authentication tokens, cookies, or private user data in logs.
+18. Never silently downgrade security protections.
+19. Respect website permissions, copyright, authentication boundaries, DRM protections, and applicable laws.
+20. Use self-owned content and authorized test environments for protected-media testing.
+
+Do not declare a development task complete simply because its interface has been implemented.
+
+Every capability must have a corresponding functional implementation and verification evidence.
+
+---
+
+2. UNIVERSAL RESOURCE DISCOVERY ENGINE
+
+Build a centralized Universal Resource Discovery Engine.
+
+It must identify resources independently of their extensions, visible URLs, website identities, or delivery mechanisms.
+
+2.1 Detection methods
+
+Implement and evaluate:
+
+- File extension detection.
+- MIME type detection.
+- Magic bytes detection.
+- Binary file signature identification.
+- HTTP Content-Type analysis.
+- Content-Disposition parsing.
+- HTTP response header analysis.
+- URL and redirect inspection.
+- Manifest identification.
+- Container inspection.
+- Metadata-based identification.
+- Protocol identification.
+- Browser resource instrumentation.
+- Network request correlation.
+- Dynamic resource discovery.
+- CDN source identification.
+- Resource dependency analysis.
+
+2.2 Unknown resource identification
+
+When an unknown resource is encountered:
+
+1. Do not immediately reject it.
+2. Collect available metadata.
+3. Inspect its signature where possible.
+4. Determine whether it resembles a known format.
+5. Identify its delivery mechanism.
+6. Determine whether additional dependencies are required.
+7. Record the confidence level of identification.
+8. Classify the resource as Unknown when identification remains inconclusive.
+9. Generate a structured diagnostic report.
+10. Preserve enough information for future adapter development.
+
+Do not fabricate format identification.
+
+2.3 Universal URL Resolver
+
+Implement detection and resolution of:
+
+- Direct file URLs.
+- Redirected URLs.
+- Temporary URLs.
+- Signed URLs.
+- Expiring URLs.
+- CDN URLs.
+- Manifest URLs.
+- Embedded resource URLs.
+- Magnet URIs.
+- Protocol-specific resource identifiers.
+- Authentication-dependent resources.
+- Session-dependent resources.
+
+Support authorized authentication and session handling without bypassing access controls.
+
+---
+
+3. COMPLETE FILE FORMAT AND EXTENSION DISCOVERY
+
+Investigate and implement practical support for the following categories.
+
+The lists are minimum examples, not exhaustive inventories.
+
+3.1 Video Containers
+
+MP4, M4V, MKV, AVI, MOV, QT, WMV, ASF, FLV, F4V, WebM, MPEG, MPG, MPE, M1V, M2V, VOB, TS, MTS, M2TS, M2T, 3GP, 3G2, OGV, OGM, MXF, GXF, DV, MOD, TOD, NSV, WTV, DVR-MS, EVO, YUV, IVF.
+
+3.2 Audio Formats
+
+MP3, M4A, AAC, FLAC, WAV, WAVE, WMA, OGG, OPUS, OGA, AC3, EAC3, DTS, DTSHD, AIFF, AIF, ALAC, APE, WV, TTA, TAK, AMR, AU, SND, CAF, MID, MIDI, RA, RM, VOC, MPC, SPX, DSF, DFF.
+
+3.3 Video Codecs
+
+- H.264 / AVC.
+- H.265 / HEVC.
+- H.266 / VVC.
+- AV1.
+- VP8.
+- VP9.
+- MPEG-1.
+- MPEG-2.
+- MPEG-4 Part 2.
+- VC-1.
+- Theora.
+- ProRes.
+- DNxHD.
+- DNxHR.
+- MJPEG.
+- FFV1.
+- HuffYUV.
+- CineForm.
+- JPEG 2000.
+
+3.4 Audio Codecs
+
+AAC, HE-AAC, MP3, Opus, Vorbis, FLAC, ALAC, PCM, AC-3, E-AC-3, DTS, DTS-HD, TrueHD, AMR-NB, AMR-WB, WMA, ATRAC, aptX, LDAC.
+
+3.5 Streaming Playlists and Manifests
+
+M3U, M3U8, MPD, ISM, ISMC, ASX, PLS, XSPF, SMIL, RAM, RPM, WAX, WVX, QTL, F4M.
+
+3.6 Media Segments and Fragments
+
+M4S, M4F, M4V, M4A, CMFV, CMFA, MP4V, 264, H264, 265, H265, HEVC, IVF, OBU, VVC, TS, AAC, AC3.
+
+Investigate fragmented MP4, MPEG transport streams, initialization segments, CMAF fragments, byte-range segments, and other segment representations.
+
+3.7 Subtitles and Captions
+
+SRT, VTT, ASS, SSA, TTML, DFXP, SCC, STL, SUB, IDX, SBV, LRC, SMI, SAMI.
+
+Support:
+
+- Multiple subtitle tracks.
+- Language identification.
+- Forced subtitles.
+- Closed captions.
+- Subtitle synchronization.
+- Subtitle extraction from supported unprotected media.
+- Subtitle conversion where appropriate.
+
+3.8 Image Formats
+
+JPG, JPEG, PNG, GIF, WebP, AVIF, SVG, BMP, TIFF, TIF, HEIC, HEIF, ICO, ICNS, PSD, PSB, TGA, DDS, EXR, HDR, JP2, JXL, RAW.
+
+3.9 Camera RAW and Photography
+
+CR2, CR3, NEF, NRW, ARW, SRF, SR2, DNG, RAF, ORF, RW2, PEF, 3FR, FFF, IIQ, RWL, KDC, MOS.
+
+3.10 Documents and Office Files
+
+PDF, DOC, DOCX, DOT, DOTX, RTF, ODT, OTT, XLS, XLSX, XLSM, XLSB, ODS, CSV, TSV, PPT, PPTX, PPSX, ODP, TXT, MD, HTML, HTM, XML, JSON, YAML, YML.
+
+3.11 Ebooks and Digital Publications
+
+EPUB, MOBI, AZW, AZW3, AZW4, KFX, DJVU, DJV, FB2, FB3, LIT, LRF, PDB, PRC, CBZ, CBR, CBT, CB7, ACV.
+
+3.12 Archives and Compression
+
+ZIP, ZIPX, RAR, 7Z, TAR, GZ, TGZ, BZ2, TBZ2, XZ, TXZ, ZST, Z, LZ, LZMA, LZMA2, LZO, LZ4, CAB, ARJ, ACE, ARC, CPIO, AR, ISO, UDF, CHM.
+
+Include encrypted and password-protected archive handling when users possess the appropriate password.
+
+3.13 Installers and Application Packages
+
+Android:
+APK, AAB, APKS, XAPK, APKM.
+
+Apple:
+IPA, PKG, DMG.
+
+Windows:
+EXE, MSI, MSIX, APPX, APPXBUNDLE.
+
+Linux:
+DEB, RPM, AppImage, Flatpak, Snap packages.
+
+Java:
+JAR, WAR, EAR.
+
+Identify package types, validate integrity, and preserve metadata. Do not execute downloaded packages automatically.
+
+3.14 Disk Images and Virtualization
+
+ISO, IMG, BIN, CUE, NRG, MDF, MDS, VHD, VHDX, VMDK, QCOW, QCOW2, VDI, OVA, OVF.
+
+3.15 3D, CAD, and Design Files
+
+STL, OBJ, FBX, GLB, GLTF, BLEND, 3MF, STEP, STP, IGES, IGS, IFC, DWG, DXF, DAE, USD, USDZ, PLY, AMF, SKP, 3DS, MAX, MA, MB.
+
+3.16 Scientific and Research Formats
+
+HDF5, H5, NetCDF, NC, FITS, FTS, DICOM, DCM, NIfTI, NII, NRRD, NPY, NPZ, PARQUET, FEATHER, ARROW, MAT, SAV, SAS7BDAT, RDS.
+
+3.17 Game and Multimedia Assets
+
+PAK, PCK, VPK, WAD, BSA, BA2, UASSET, UPAK, BIG, DAT, RES, RESOURCE, ASSETBUNDLE.
+
+3.18 Other Specialized Files
+
+Investigate:
+
+- Database files.
+- Backup files.
+- Configuration files.
+- Log files.
+- Font files.
+- Firmware packages.
+- e-learning packages.
+- SCORM packages.
+- IMS Common Cartridge.
+- Geo-spatial data.
+- GIS formats.
+- CAD interchange formats.
+- Medical imaging formats.
+- Digital preservation formats.
+
+Do not automatically unpack, execute, or trust unknown files.
+
+---
+
+4. UNIVERSAL FILE TRANSFER PROTOCOL ENGINE
+
+Investigate, detect, and implement the following protocols where technically practical.
+
+4.1 Web Protocols
+
+- HTTP/1.1.
+- HTTP/2.
+- HTTP/3.
+- HTTPS.
+- QUIC.
+- WebDAV.
+- WebDAV over HTTPS.
+
+4.2 File Transfer
+
+- FTP.
+- FTPS.
+- SFTP.
+- SCP.
+- SMB/CIFS.
+- NFS.
+- TFTP.
+- Rsync.
+- AFP where relevant and feasible.
+
+4.3 Peer-to-Peer
+
+- BitTorrent.
+- Magnet URI.
+- DHT.
+- PEX.
+- Local Peer Discovery.
+- Web Seeds.
+- Trackerless torrents.
+- eD2k.
+- eMule.
+- IPFS.
+- IPNS.
+
+4.4 Other Distribution Systems
+
+- NNTP / Usenet.
+- NZB.
+- Metalink.
+- Multi-source HTTP.
+- Mirror-based downloading.
+- Distributed content delivery.
+
+4.5 Protocol Requirements
+
+For each protocol evaluate:
+
+- Resource identification.
+- Authentication.
+- Connection management.
+- Resume support.
+- Retry support.
+- Integrity verification.
+- Parallel transfer.
+- Progress reporting.
+- Android compatibility.
+- Security.
+- External dependencies.
+- Limitations.
+
+Do not misrepresent a real-time communication protocol as an ordinary file download protocol. Some protocols require a dedicated capture, recording, or media-processing workflow rather than direct file retrieval.
+
+---
+
+5. UNIVERSAL STREAMING TECHNOLOGY ENGINE
+
+This is a core component.
+
+The application must investigate and detect the different technologies used to deliver video and audio, not merely recognize M3U8 and MPD.
+
+5.1 Adaptive Streaming
+
+Implement detection and authorized retrieval/testing of:
+
+- HLS.
+- MPEG-DASH.
+- Microsoft Smooth Streaming.
+- Adobe HTTP Dynamic Streaming.
+- CMAF.
+- Low-Latency HLS.
+- Low-Latency DASH.
+- MPEG Transport Streams.
+- Fragmented MP4.
+
+5.2 Real-Time Streaming
+
+Investigate:
+
+- RTMP.
+- RTMPS.
+- RTSP.
+- RTP.
+- RTCP.
+- SRT.
+- RIST.
+- WebRTC.
+- Zixi.
+- Icecast.
+- SHOUTcast.
+- NDI.
+- SMPTE ST 2110.
+
+5.3 Streaming Manifest Analysis
+
+For every supported manifest type:
+
+- Parse the manifest.
+- Identify variants.
+- Identify bandwidth.
+- Identify resolutions.
+- Identify frame rates.
+- Identify codecs.
+- Identify audio representations.
+- Identify language tracks.
+- Identify subtitles.
+- Identify segment URLs.
+- Identify initialization segments.
+- Identify encryption metadata.
+- Identify live and VOD status.
+- Identify time-shift and DVR information.
+- Detect expired or invalid resources.
+- Validate manifest consistency.
+
+5.4 Adaptive Quality Selection
+
+Provide:
+
+- Automatic quality.
+- Highest available quality.
+- Lowest available quality.
+- User-selected resolution.
+- Bitrate selection.
+- Audio-track selection.
+- Subtitle selection.
+- Separate audio/video stream handling.
+- Track compatibility analysis.
+
+5.5 Segment Management
+
+Support, where authorized and technically applicable:
+
+- Parallel segment downloading.
+- Segment ordering.
+- Segment validation.
+- Segment retry.
+- Interrupted segment recovery.
+- Manifest refresh.
+- Live playlist updates.
+- Fragment merging.
+- Container remuxing.
+- Audio/video synchronization.
+- Final file integrity verification.
+
+Never assume that all streams can be merged into MP4. Select a suitable output container based on codec and container compatibility.
+
+---
+
+6. UNIVERSAL BROWSER MEDIA DISCOVERY ENGINE
+
+Build a powerful media discovery system inside the built-in browser.
+
+The browser must not depend exclusively on visible video links or HTML source inspection.
+
+6.1 Browser Media Detection
+
+Investigate and detect:
+
+- HTML5 video elements.
+- HTML5 audio elements.
+- Embedded video players.
+- Nested iframe players.
+- Multi-level iframe structures.
+- JavaScript-generated media sources.
+- Dynamic player configurations.
+- Blob URLs.
+- MediaSource Extensions.
+- Media Source Buffers.
+- Encrypted Media Extensions.
+- Fetch API media requests.
+- XMLHttpRequest media requests.
+- Network response metadata.
+- Service Worker mediated resources.
+- Lazy-loaded media.
+- Dynamic manifest loading.
+- Byte-range media requests.
+- CDN resources.
+- Temporary and signed media URLs.
+
+Use supported browser instrumentation and observable resource metadata.
+
+Respect origin isolation, browser security restrictions, and website access controls.
+
+6.2 Dynamic Media Discovery
+
+Investigate:
+
+- Media loaded only after clicking Play.
+- Media loaded after scrolling.
+- Media loaded after selecting a quality.
+- Media loaded after selecting an audio language.
+- Media generated through JavaScript.
+- Media loaded through embedded players.
+- Media with expiring URLs.
+- Media requiring an authorized session.
+- Media using cookies.
+- Media using redirect chains.
+- Media using multiple CDN endpoints.
+- Media with separate video and audio requests.
+
+6.3 Media Source Correlation
+
+Correlate network requests to determine:
+
+- Which requests belong to the same video.
+- Which segments belong to the same stream.
+- Which audio track belongs to which video.
+- Which requests are thumbnails or previews.
+- Which requests are subtitles.
+- Which requests are unrelated page resources.
+
+Avoid treating every binary network request as a downloadable video.
+
+6.4 Browser Features
+
+Implement:
+
+- Tabs.
+- Private browsing.
+- History.
+- Bookmarks.
+- Browser downloads.
+- Per-site cookie permission.
+- Site-specific settings.
+- Popup blocking.
+- Configurable ad blocking.
+- Download permission controls.
+- Media detection indicators.
+- Download source inspection.
+
+Browser downloads may use authorized site cookies only after explicit user permission.
+
+6.5 Media Discovery Interface
+
+Add a floating browser control:
+
+MEDIA FOUND / SCAN MEDIA SOURCES
+
+When activated, it should display a detailed media discovery panel.
+
+The panel must include:
+
+- Source name.
+- Source URL where available and permitted.
+- Media type.
+- Detection method.
+- Protocol.
+- Container.
+- Codec.
+- Resolution.
+- Bitrate.
+- Frame rate.
+- Audio tracks.
+- Audio languages.
+- Subtitle tracks.
+- Duration where available.
+- Live/VOD classification.
+- Encryption status.
+- DRM status.
+- Authentication requirements.
+- Download compatibility.
+- Unsupported features.
+- Diagnostic information.
+
+Group related resources together instead of displaying hundreds of unrelated network requests.
+
+Provide filters for video, audio, subtitles, images, manifests, and other resources.
+
+---
+
+7. DRM DETECTION, RESEARCH AND TESTING LABORATORY
+
+Create a dedicated and isolated DRM Research & Testing Module.
+
+Do not restrict DRM handling to a single generic rejection message.
+
+7.1 DRM Systems
+
+Investigate:
+
+- Google Widevine.
+- Microsoft PlayReady.
+- Apple FairPlay Streaming.
+- Marlin DRM.
+- Adobe Primetime.
+- Common Encryption.
+- Clear Key.
+
+7.2 Encryption Schemes
+
+Investigate:
+
+- AES-128.
+- AES-256.
+- CBC.
+- CTR.
+- GCM.
+- SAMPLE-AES.
+- CENC.
+- CENS.
+- CBC1.
+- CBCS.
+
+7.3 DRM Metadata Analysis
+
+Detect and inspect:
+
+- PSSH.
+- KID.
+- ContentProtection.
+- Initialization Data.
+- Encryption Scheme.
+- License Server Configuration.
+- License Request Metadata.
+- License Response Metadata.
+- Key Rotation Metadata.
+- DRM System Identifiers.
+- Encryption Signaling.
+
+Do not extract protected content keys or circumvent commercial DRM.
+
+7.4 Authorized DRM Testing Laboratory
+
+Implement:
+
+- Self-generated encrypted media.
+- Clear Key testing.
+- Test license server.
+- License server simulator.
+- Test key generation for owned content.
+- License acquisition simulation.
+- License renewal testing.
+- Expiration testing.
+- Playback compatibility testing.
+- Device compatibility testing.
+- Error diagnostics.
+- Encryption metadata validation.
+
+Test Widevine, PlayReady, and FairPlay through their legitimate developer and authorized testing environments.
+
+Do not implement unauthorized decryption or circumvention of Netflix or other commercial streaming services.
+
+7.5 DRM Classification
+
+Every discovered media source must be classified accurately:
+
+- Unencrypted.
+- Encrypted with authorized key access.
+- DRM protected.
+- Requires license.
+- Authentication required.
+- Unsupported encryption.
+- Unknown protection mechanism.
+
+Do not confuse ordinary encryption, access authentication, and commercial DRM.
+
+---
+
+8. TORRENT ENGINE
+
+Preserve and expand the existing torrent functionality.
+
+8.1 Torrent Formats
+
+- BitTorrent v1.
+- BitTorrent v2.
+- Hybrid torrents.
+- Magnet links.
+- .torrent files.
+- Multi-file torrents.
+
+8.2 Discovery and Connectivity
+
+- DHT.
+- PEX.
+- Local Peer Discovery.
+- Trackers.
+- UDP trackers.
+- HTTP/HTTPS trackers.
+- Web Seeds.
+- Trackerless discovery.
+
+8.3 Torrent Management
+
+- Selective file downloading.
+- File priorities.
+- Sequential downloading.
+- Download in priority order.
+- Download while playing when technically supported.
+- Per-torrent speed limits.
+- Global speed limits.
+- Seeding rules.
+- Peer inspection.
+- Tracker inspection.
+- Piece map.
+- Download verification.
+- Resume after interruption.
+- Queue management.
+- Storage management.
+
+8.4 Privacy and Network Security
+
+- Proxy configuration.
+- Proxy authentication.
+- DNS leak prevention.
+- IPv6 considerations.
+- Connection diagnostics.
+- Explicitly configured routing policies.
+- No silent direct-connection fallback when a required proxy is unavailable.
+
+Default seeding behavior must be conservative, especially on mobile data.
+
+---
+
+9. ADVANCED DOWNLOAD ENGINE
+
+Build a unified download manager supporting multiple independent acquisition engines.
+
+9.1 Core Capabilities
+
+- Multi-connection downloading.
+- HTTP Range Requests.
+- Resumable downloads.
+- Interrupted transfer recovery.
+- Automatic retries.
+- Exponential backoff.
+- Connection timeout handling.
+- Per-download speed limits.
+- Global bandwidth limits.
+- Download scheduling.
+- Queue management.
+- Priority management.
+- Batch downloads.
+- Clipboard URL detection.
+- Import/export of download lists.
+- Download history.
+- Background downloading.
+- Network-aware downloading.
+- Wi-Fi/mobile data policies.
+- Storage destination selection.
+
+9.2 Advanced Features
+
+- Multi-source downloading.
+- Mirror support.
+- Checksum verification.
+- MD5.
+- SHA-256.
+- SHA-512.
+- File integrity verification.
+- Duplicate detection.
+- Filename conflict handling.
+- Automatic categorization.
+- Metadata preservation.
+- Download diagnostics.
+- Failed download recovery.
+- Storage quota management.
+
+9.3 Network Behavior
+
+Support:
+
+- Connection interruption.
+- Network switching.
+- Wi-Fi to mobile transitions.
+- Android background restrictions.
+- Battery-aware scheduling.
+- Low-storage detection.
+- Server rate limits.
+- HTTP 403, 404, 416, 429, and 5xx errors.
+- Retry-After headers.
+- Expiring signed URLs.
+- Session expiration.
+
+Never claim that an expired URL can be resumed without a valid replacement URL and authorized access.
+
+---
+
+10. MEDIA PROCESSING ENGINE
+
+Build an independent media processing subsystem.
+
+Investigate FFmpeg, Media3, MediaCodec, MediaExtractor, GStreamer, and other appropriate Android-compatible technologies.
+
+Capabilities
+
+- Media inspection.
+- Container identification.
+- Codec identification.
+- Metadata extraction.
+- Duration extraction.
+- Resolution extraction.
+- Frame rate identification.
+- Bitrate identification.
+- Audio/video track inspection.
+- Subtitle inspection.
+- Thumbnail generation.
+- Audio/video remuxing.
+- Supported format conversion.
+- Audio extraction.
+- Video extraction.
+- Subtitle conversion.
+- Authorized unencrypted segment merging.
+- Media integrity validation.
+
+Preserve original quality by default.
+
+Do not perform unnecessary transcoding.
+
+Avoid transcoding whenever remuxing is sufficient.
+
+Never imply that unsupported codecs can be converted without an appropriate decoder.
+
+---
+
+11. ADDITIONAL RESOURCE CATEGORIES
+
+Investigate and add specialized acquisition adapters where justified.
+
+11.1 Photography and Graphics
+
+- RAW camera files.
+- Digital image formats.
+- Vector graphics.
+- Design files.
+- Image sequences.
+
+11.2 Scientific and Medical Data
+
+- DICOM.
+- NIfTI.
+- NRRD.
+- FITS.
+- HDF5.
+- NetCDF.
+- Scientific arrays and datasets.
+
+11.3 Game Assets
+
+- Game archives.
+- Asset bundles.
+- Package files.
+- Resource containers.
+
+11.4 Educational Content
+
+- SCORM.
+- IMS Common Cartridge.
+- EPUB publications.
+- Online course resources.
+- Authorized educational media.
+- Course attachments.
+- Captions and transcripts.
+
+11.5 Network Storage
+
+- WebDAV.
+- SMB.
+- SFTP.
+- NFS.
+- Cloud storage adapters where supported.
+
+11.6 Surveillance and Professional Video
+
+- ONVIF discovery.
+- RTSP camera feeds.
+- NVR exports.
+- DAV recordings.
+- Proprietary camera formats.
+- Professional broadcasting formats.
+
+Evaluate Android compatibility and licensing before implementing specialized adapters.
+
+---
+
+12. UNIVERSAL FORMAT REGISTRY AND PLUGIN ARCHITECTURE
+
+This is one of the most important architectural requirements.
+
+Do not hardcode every format into the central downloader.
+
+Create a centralized registry and modular adapter system.
+
+12.1 Required Registries
+
+Maintain separate registries for:
+
+1. File formats.
+2. File extensions.
+3. MIME types.
+4. File signatures.
+5. Media containers.
+6. Video codecs.
+7. Audio codecs.
+8. Streaming protocols.
+9. Network transfer protocols.
+10. Streaming manifests.
+11. Media segment formats.
+12. Browser resource types.
+13. Encryption schemes.
+14. DRM systems.
+15. Archive formats.
+16. Specialized file categories.
+17. Download engines.
+18. Processing engines.
+
+12.2 Adapter Interface
+
+Each adapter must define:
+
+- Adapter ID.
+- Name.
+- Version.
+- Category.
+- Supported identifiers.
+- Detection methods.
+- Required dependencies.
+- Android compatibility.
+- Detection capability.
+- Analysis capability.
+- Download capability.
+- Resume capability.
+- Processing capability.
+- Validation capability.
+- Security requirements.
+- Known limitations.
+- Test coverage.
+
+12.3 Plugin Architecture
+
+New formats and protocols should be addable without rewriting the entire application.
+
+Support:
+
+- Independent modules.
+- Versioned interfaces.
+- Dependency declarations.
+- Capability registration.
+- Compatibility checks.
+- Adapter isolation.
+- Graceful failure.
+- Plugin diagnostics.
+- Automated tests.
+
+Do not allow untrusted third-party plugins to execute with unrestricted privileges.
+
+---
+
+13. UNIVERSAL DISCOVERY WORKFLOW
+
+Every resource must pass through a structured pipeline.
+
+1. Resource discovery.
+2. Resource identification.
+3. Format identification.
+4. Protocol identification.
+5. Metadata extraction.
+6. Authentication assessment.
+7. Encryption and DRM assessment.
+8. Capability assessment.
+9. Engine selection.
+10. User permission verification.
+11. Download or authorized acquisition.
+12. Integrity verification.
+13. Optional processing.
+14. Storage.
+15. Metadata registration.
+16. Diagnostic logging.
+
+A resource may be detectable without being downloadable.
+
+A resource may be downloadable without being playable.
+
+A resource may be playable without being exportable.
+
+Keep these capabilities separate in the architecture and user interface.
+
+---
+
+14. UNIFIED USER INTERFACE
+
+Preserve the existing application identity and design system.
+
+Organize the application into coherent workspaces.
+
+14.1 Main Areas
+
+- Home / Discover.
+- Browser.
+- Media Discovery.
+- Downloads.
+- Torrent Manager.
+- Streaming Manager.
+- File Manager.
+- Media Processing.
+- DRM Testing Laboratory.
+- Download History.
+- Scheduler.
+- Settings.
+- Diagnostics.
+
+14.2 Media Discovery Interface
+
+Add a dedicated source discovery screen.
+
+It should show all detected media sources, grouped by their actual media identity.
+
+Provide:
+
+- Source filters.
+- Protocol filters.
+- Quality filters.
+- Audio language filters.
+- Subtitle filters.
+- Encryption filters.
+- Downloadability filters.
+- Source details.
+- Technical diagnostics.
+
+14.3 Download Details
+
+Every download should display:
+
+- File name.
+- Resource type.
+- Source.
+- Protocol.
+- File size.
+- Downloaded amount.
+- Progress.
+- Speed.
+- Remaining time when calculable.
+- Connection status.
+- Retry status.
+- Integrity status.
+- Storage location.
+- Errors and diagnostics.
+
+Do not show misleading progress or speed estimates.
+
+---
+
+15. ANDROID ENGINEERING REQUIREMENTS
+
+The application is primarily an Android application.
+
+Every dependency and implementation must be evaluated for:
+
+- Android API compatibility.
+- Minimum supported API level.
+- CPU architecture.
+- Native library compatibility.
+- Memory requirements.
+- Battery consumption.
+- Background execution restrictions.
+- Storage permissions.
+- Scoped Storage.
+- SAF integration.
+- Media permissions.
+- Network permissions.
+- Foreground service restrictions.
+- Notification behavior.
+- Doze mode.
+- App lifecycle.
+- Process termination recovery.
+- Network changes.
+- Large file handling.
+
+Use appropriate Android APIs and foreground services for legitimate background downloads.
+
+Do not assume desktop libraries can run directly on Android.
+
+Evaluate native integration, JNI, Kotlin/Java interoperability, Flutter integration if applicable, and maintenance costs.
+
+Do not introduce unnecessary native dependencies.
+
+---
+
+16. SECURITY, PRIVACY AND RELIABILITY
+
+Implement:
+
+- Secure TLS validation.
+- Certificate validation.
+- Safe redirect handling.
+- SSRF protection.
+- Path traversal protection.
+- Filename sanitization.
+- Archive extraction limits.
+- ZIP bomb protection.
+- Malicious file precautions.
+- Authentication token protection.
+- Secure cookie storage.
+- Sensitive log redaction.
+- Permission isolation.
+- Safe temporary file management.
+- Checksum validation.
+- Resource cleanup.
+- Network timeout policies.
+- Memory limits.
+- Storage limits.
+
+Never disable certificate validation to make a download work.
+
+Never execute downloaded files automatically.
+
+Never extract archives without path and resource-limit validation.
+
+Respect website access controls, copyright, user authorization, and DRM protections.
+
+---
+
+17. RESEARCH AND TECHNICAL DISCOVERY
+
+Do not rely exclusively on the lists in this specification.
+
+Perform systematic research using:
+
+Official Specifications and Registries
+
+- IANA Media Types.
+- RFC Editor.
+- MPEG specifications.
+- W3C specifications.
+- WHATWG specifications.
+- Apple media documentation.
+- Android developer documentation.
+- Google media documentation.
+- Microsoft media documentation.
+- Relevant protocol standards.
+
+Open-Source Research References
+
+Investigate relevant capabilities and technical approaches from:
+
+- FFmpeg.
+- yt-dlp.
+- aria2.
+- Streamlink.
+- libtorrent.
+- GStreamer.
+- MediaInfo.
+- Media3.
+- ExoPlayer.
+- Shaka Player.
+- Bento4.
+- GPAC / MP4Box.
+- MKVToolNix.
+- curl.
+- wget.
+- rclone.
+- Relevant archive and format parsers.
+
+These projects are research references.
+
+Do not blindly copy their functionality or integrate all dependencies.
+
+Evaluate:
+
+- License compatibility.
+- Android support.
+- Maintenance activity.
+- Security history.
+- Dependency size.
+- Performance.
+- Resource consumption.
+- API stability.
+- Build complexity.
+
+Document every external dependency and its license.
+
+---
+
+18. UNKNOWN AND EMERGING TECHNOLOGY DISCOVERY
+
+This requirement must never be omitted.
+
+The platform must remain extensible when it encounters a technology absent from all current registries.
+
+When an unfamiliar resource is detected:
+
+1. Record its observable characteristics.
+2. Analyze its headers and metadata.
+3. Inspect its file signature where possible.
+4. Identify possible container structures.
+5. Identify possible transport mechanisms.
+6. Check whether it resembles an existing protocol.
+7. Determine whether it requires a specialized decoder or adapter.
+8. Record confidence and evidence.
+9. Assign an appropriate classification.
+10. Produce a report for future research.
+
+Do not silently discard unfamiliar resources.
+
+Do not label unknown formats as unsupported without attempting reasonable identification.
+
+Future Compatibility
+
+Design registries and adapters to accommodate:
+
+- New codecs.
+- New containers.
+- New streaming manifests.
+- New transfer protocols.
+- New browser APIs.
+- New DRM systems.
+- New archive formats.
+- New media delivery methods.
+
+The system should be extensible without requiring architectural redesign.
+
+---
+
+19. REQUIRED TESTING INFRASTRUCTURE
+
+Create a dedicated automated testing environment.
+
+Use self-hosted resources and authorized test content.
+
+19.1 File Format Tests
+
+Test:
+
+- Known extensions.
+- Extensionless files.
+- Incorrect extensions.
+- Incorrect MIME types.
+- Unknown signatures.
+- Large files.
+- Corrupted files.
+- Truncated files.
+- Duplicate files.
+- Password-protected archives.
+- Multiple file versions.
+
+19.2 Protocol Tests
+
+Test:
+
+- HTTP/1.1.
+- HTTP/2.
+- HTTP/3 where supported.
+- FTP.
+- SFTP.
+- WebDAV.
+- BitTorrent.
+- IPFS.
+- Metalink.
+- Other implemented protocols.
+
+19.3 Streaming Tests
+
+Test:
+
+- HLS VOD.
+- HLS live.
+- DASH VOD.
+- DASH live.
+- Low-latency streams.
+- Separate audio/video.
+- Multiple resolutions.
+- Multiple audio languages.
+- Subtitles.
+- Fragmented MP4.
+- Byte-range delivery.
+- Manifest refresh.
+- Network interruption.
+- Segment failure.
+- Authorized encrypted test streams.
+
+19.4 Browser Tests
+
+Test:
+
+- Direct HTML5 video.
+- HTML5 audio.
+- Iframe players.
+- Nested iframes.
+- JavaScript-generated media.
+- Blob sources.
+- MSE.
+- Dynamic manifests.
+- Fetch/XHR resources.
+- Expiring URLs.
+- Cookie-dependent authorized resources.
+- Multiple CDN resources.
+
+19.5 Torrent Tests
+
+Test:
+
+- v1.
+- v2.
+- Hybrid.
+- Magnet links.
+- Multi-file torrents.
+- Selective file downloads.
+- DHT.
+- PEX.
+- Resume.
+- Piece verification.
+- Proxy routing.
+- Interrupted connections.
+
+19.6 DRM Tests
+
+Use authorized test content to verify:
+
+- DRM identification.
+- Encryption metadata parsing.
+- Clear Key workflows.
+- License simulator.
+- License expiration.
+- Compatibility diagnostics.
+- Protected-content classification.
+
+19.7 Stress and Regression Tests
+
+Test:
+
+- Large downloads.
+- Many concurrent downloads.
+- Long-running transfers.
+- Low-memory conditions.
+- Low-storage conditions.
+- Application termination.
+- Device restart.
+- Network switching.
+- Background execution.
+- Battery constraints.
+
+Every existing working feature must receive regression testing after integration.
+
+---
+
+20. REQUIRED DELIVERABLES
+
+Create and maintain the following machine-readable registries and reports.
+
+20.1 Master Registries
+
+1. MASTER_FORMAT_REGISTRY.csv
+2. MASTER_EXTENSION_REGISTRY.csv
+3. MASTER_MIME_TYPE_REGISTRY.csv
+4. MASTER_FILE_SIGNATURE_REGISTRY.csv
+5. MASTER_MEDIA_CONTAINER_REGISTRY.csv
+6. MASTER_VIDEO_CODEC_REGISTRY.csv
+7. MASTER_AUDIO_CODEC_REGISTRY.csv
+8. MASTER_PROTOCOL_REGISTRY.csv
+9. MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv
+10. MASTER_MANIFEST_REGISTRY.csv
+11. MASTER_MEDIA_SEGMENT_REGISTRY.csv
+12. MASTER_BROWSER_RESOURCE_REGISTRY.csv
+13. MASTER_ENCRYPTION_REGISTRY.csv
+14. MASTER_DRM_REGISTRY.csv
+15. MASTER_ARCHIVE_REGISTRY.csv
+16. MASTER_SPECIALIZED_FORMAT_REGISTRY.csv
+17. MASTER_ADAPTER_REGISTRY.csv
+
+20.2 Compatibility and Testing Reports
+
+18. MASTER_COMPATIBILITY_MATRIX.xlsx
+19. MASTER_FORMAT_SUPPORT_MATRIX.xlsx
+20. MASTER_PROTOCOL_SUPPORT_MATRIX.xlsx
+21. MASTER_STREAMING_SUPPORT_MATRIX.xlsx
+22. MASTER_BROWSER_DETECTION_TESTS.xlsx
+23. MASTER_UNKNOWN_FORMATS_REPORT.xlsx
+24. MASTER_DRM_TEST_REPORT.xlsx
+25. MASTER_ANDROID_COMPATIBILITY.xlsx
+26. MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx
+27. MASTER_REGRESSION_TEST_REPORT.xlsx
+
+20.3 Technical Documentation
+
+28. UNIVERSAL_ACQUISITION_ARCHITECTURE.md
+29. UNIVERSAL_MEDIA_DISCOVERY_ARCHITECTURE.md
+30. DOWNLOAD_ENGINE_ARCHITECTURE.md
+31. TORRENT_ENGINE_ARCHITECTURE.md
+32. BROWSER_MEDIA_INSTRUMENTATION.md
+33. STREAMING_ENGINE_ARCHITECTURE.md
+34. DRM_RESEARCH_ARCHITECTURE.md
+35. FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md
+36. UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md
+37. SECURITY_AND_PRIVACY_DESIGN.md
+38. ANDROID_COMPATIBILITY_GUIDE.md
+39. IMPLEMENTATION_STATUS_REPORT.md
+40. UNSUPPORTED_CAPABILITIES_REPORT.md
+
+Do not create empty placeholder files merely to satisfy the list.
+
+Each deliverable must contain real, validated information.
+
+---
+
+21. REGISTRY DATA STRUCTURE
+
+Every format, protocol, streaming technology, and adapter should have appropriate structured metadata.
+
+At minimum, use fields such as:
+
+- Unique ID.
+- Name.
+- Category.
+- Subcategory.
+- Extensions.
+- MIME types.
+- File signatures.
+- Technical specification.
+- Detection method.
+- Required dependencies.
+- Android compatibility.
+- Authentication requirements.
+- Encryption characteristics.
+- Detection support.
+- Analysis support.
+- Download support.
+- Resume support.
+- Processing support.
+- Validation support.
+- Test status.
+- Test evidence.
+- Known limitations.
+- Documentation references.
+- Implementation priority.
+- Last verification date.
+
+Do not force irrelevant fields into categories where they do not apply.
+
+---
+
+22. SUPPORT STATUS DEFINITIONS
+
+Use these exact distinctions:
+
+Fully Supported
+The capability is implemented and has passed its required functional tests.
+
+Partially Supported
+Some capabilities work, but important limitations remain.
+
+Detection Only
+The resource can be identified but not retrieved.
+
+Analysis Only
+Metadata or technical structures can be inspected, but downloading is not implemented.
+
+Requires External Dependency
+A suitable dependency is necessary and has not yet been integrated.
+
+Requires Authorized Authentication
+Valid user authorization is required.
+
+Requires Specialized Hardware
+The capability depends on hardware that is not available on all Android devices.
+
+Protected / Not Downloadable
+The resource is protected by access restrictions or DRM that the application does not legitimately support.
+
+Unsupported
+No implementation currently exists.
+
+Unknown
+The technology has not yet been reliably identified.
+
+Every status must be evidence-based.
+
+---
+
+23. IMPLEMENTATION PRIORITIZATION
+
+Do not attempt to implement everything simultaneously.
+
+Prioritize by:
+
+1. User value.
+2. Technical feasibility.
+3. Android compatibility.
+4. Security.
+5. Stability.
+6. Dependency complexity.
+7. Maintenance burden.
+8. Performance.
+9. Testability.
+
+Maintain a backlog of every discovered capability.
+
+A capability must never disappear from the backlog merely because it is difficult.
+
+If something cannot be implemented, document:
+
+- Why it cannot be implemented.
+- What prevents implementation.
+- Whether detection is still possible.
+- Whether another library could support it.
+- Whether an alternative workflow exists.
+- Whether future implementation is feasible.
+
+---
+
+24. FINAL ACCEPTANCE CRITERIA
+
+The project is not complete until all of the following are verified:
+
+1. The application has a centralized resource discovery architecture.
+2. File types can be identified independently of their extensions.
+3. The format registry is extensible.
+4. Network and transfer protocols are modular.
+5. Streaming technologies are independently detected.
+6. HLS and DASH parsing are properly tested.
+7. Browser media discovery handles dynamically generated resources.
+8. Embedded and nested media sources are investigated.
+9. Video, audio, subtitle, and quality tracks are identified.
+10. Live streaming is distinguished from VOD.
+11. Torrent functionality remains intact.
+12. Download interruption and recovery are tested.
+13. File integrity is validated.
+14. Media processing preserves original quality by default.
+15. DRM detection is separate from authorized DRM testing.
+16. Unknown resources produce diagnostic reports.
+17. Android restrictions are respected.
+18. Security tests pass.
+19. Regression tests pass.
+20. Documentation matches actual implementation.
+21. Every unsupported capability is documented.
+22. Every claimed supported capability has test evidence.
+23. The application can accept future format and protocol adapters without architectural redesign.
+
+Never report 100% support merely because all registry entries have been populated.
+
+Report actual tested coverage and distinguish it from the total discovered technology landscape.
+
+---
+
+25. EXECUTION AND COMMUNICATION REQUIREMENTS
+
+Work incrementally and preserve the existing application.
+
+Before each significant implementation:
+
+- Inspect the relevant modules.
+- Identify dependencies.
+- Identify integration points.
+- Identify potential regressions.
+- Define acceptance tests.
+- Isolate the implementation.
+- Run tests before integration.
+
+After each integration:
+
+- Run relevant unit tests.
+- Run integration tests.
+- Run regression tests.
+- Verify the Android build.
+- Update documentation.
+- Update registries.
+- Update implementation status.
+
+Maintain a single source of truth for project progress.
+
+Do not report a feature as completed while its tests are still running or failing.
+
+Do not hide failed tests.
+
+Do not replace real functionality with mock implementations and present them as production-ready.
+
+When a feature cannot be completed, report its exact status and remaining work.
+
+At the end of each development increment, provide:
+
+1. What was implemented.
+2. Which modules changed.
+3. Which tests passed.
+4. Which tests failed.
+5. What remains incomplete.
+6. New dependencies.
+7. Compatibility issues.
+8. Known limitations.
+9. Next recommended implementation steps.
+
+---
+
+FINAL DIRECTIVE
+
+Build the widest practical, technically legitimate, and maintainable Universal Downloader & Media Acquisition Platform possible.
+
+Do not think in terms of a conventional downloader.
+
+Think in terms of a modular system capable of discovering and understanding digital resources regardless of their file extension, container, codec, streaming protocol, browser delivery mechanism, or network transport.
+
+The system must be capable of identifying known technologies, analyzing unfamiliar resources, selecting the correct acquisition engine, retrieving authorized content, validating results, and accommodating new technologies through modular adapters.
+
+The lists in this specification are minimum requirements, not the boundary of the project.
+
+Discover beyond them.
+
+Do not silently omit anything.
+
+Do not claim what has not been implemented and tested.
+
+Preserve existing working functionality.
+
+Build a reliable, extensible platform rather than a collection of disconnected download features.

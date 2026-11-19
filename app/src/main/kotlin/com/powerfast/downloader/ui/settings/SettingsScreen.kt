@@ -189,6 +189,9 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
 
             SectionTitle(stringResource(R.string.settings_group_about))
             ValueRow(stringResource(R.string.settings_version), BuildConfig.VERSION_NAME, ltrValue = true, onClick = null)
+            ValueRow(stringResource(R.string.pf_updates), null) {
+                context.startActivity(android.content.Intent(context, com.powerfast.downloader.update.UpdateActivity::class.java))
+            }
             ValueRow(stringResource(R.string.settings_licences), null, onClick = onLicences)
         }
     }

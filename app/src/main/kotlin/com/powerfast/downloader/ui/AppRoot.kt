@@ -20,6 +20,10 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -155,7 +159,7 @@ fun AppRoot(
         fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
 
         fun openAdd(prefill: String?, shared: Boolean) {
-            val url = prefill ?: if (settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
+            val url = prefill ?: if (!shared && settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
             addVm.open(url, shared, settings)
             addOpen = true
         }
@@ -173,7 +177,11 @@ fun AppRoot(
             val c = capture ?: return@LaunchedEffect
             while (stack.size > 1) stack.removeAt(stack.lastIndex)
             homeTab = 0
-            openAdd(c.url, c.fromShare)
+            torrentAdd = null
+            streamPick = null
+            val links = c.sharedLinks
+            addVm.reviewSharedLinks(if (links.size > 1) links else emptyList())
+            if (links.size > 1) addOpen = false else openAdd(c.url, c.fromShare)
             onCaptureConsumed()
         }
 
@@ -285,6 +293,31 @@ fun AppRoot(
                 is Route.TorrentDetails -> TorrentDetailsRoute(route.id, onBack = { pop() })
                 Route.TorrentSettings -> TorrentSettingsRoute(onBack = { pop() })
             }
+        }
+
+        if (!addOpen && torrentAdd == null && streamPick == null && addVm.pendingSharedLinks.isNotEmpty()) {
+            AlertDialog(
+                onDismissRequest = { addVm.reviewSharedLinks(emptyList()) },
+                title = { Text(stringResource(R.string.action_add_download)) },
+                text = {
+                    LazyColumn {
+                        items(addVm.pendingSharedLinks, key = { it }) { link ->
+                            TextButton(
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = {
+                                    addVm.selectSharedLink(link)
+                                    openAdd(link, shared = true)
+                                },
+                            ) { Text(Fmt.isolate(link)) }
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { addVm.reviewSharedLinks(emptyList()) }) {
+                        Text(stringResource(R.string.action_cancel))
+                    }
+                },
+            )
         }
 
         if (addOpen) {

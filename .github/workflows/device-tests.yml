@@ -7,6 +7,10 @@
 name: Device tests (emulator)
 
 on:
+  # A push to powercut-emulator runs the full default set (the workspace cannot call workflow_dispatch).
+  push:
+    branches: [powercut-emulator]
+    paths: ['.github/workflows/device-tests.yml', 'tools/device-tests/**', 'spikes/**', 'core/**']
   workflow_dispatch:
     inputs:
       api_levels:
@@ -43,9 +47,9 @@ jobs:
     steps:
       - id: p
         env:
-          APIS: ${{ inputs.api_levels }}
-          CYCLES: ${{ inputs.cycles }}
-          KILLS: ${{ inputs.kills }}
+          APIS: ${{ inputs.api_levels || '30,34,35' }}
+          CYCLES: ${{ inputs.cycles || '50' }}
+          KILLS: ${{ inputs.kills || '300' }}
         run: |
           python3 - <<'EOF'
           import json, os, re
@@ -146,9 +150,9 @@ jobs:
       - name: Run the spikes (driver budget 258 min)
         timeout-minutes: 280
         env:
-          CYCLES: ${{ inputs.cycles }}
-          KILLS: ${{ inputs.kills }}
-          SPIKES: ${{ inputs.spikes }}
+          CYCLES: ${{ inputs.cycles || '50' }}
+          KILLS: ${{ inputs.kills || '300' }}
+          SPIKES: ${{ inputs.spikes || 'S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17' }}
         run: |
           python3 -u tools/device-tests/run_device_tests.py \
             --api "$API" --avd "$AVD" \

@@ -51,12 +51,23 @@ jobs:
 
       - name: Room schema history is committed (migration safety, Database_Design)
         run: |
-          git add -N downloads/schemas || true
-          if ! git diff --quiet -- downloads/schemas; then
-            echo "::error::downloads/schemas differs from the generated Room schema; commit the file below"
-            find downloads/schemas -name '*.json' -print -exec cat {} \;
-            exit 1
-          fi
+          # Compares the schema Room generated in this build with the committed one (as JSON, so
+          # whitespace does not matter). A new or changed version must be committed with its migration.
+          python3 - <<'PY'
+          import json, subprocess, sys, pathlib
+          bad = []
+          for f in sorted(pathlib.Path("downloads/schemas").rglob("*.json")):
+              try:
+                  committed = subprocess.run(["git", "show", f"HEAD:{f.as_posix()}"], capture_output=True, text=True, check=True).stdout
+              except subprocess.CalledProcessError:
+                  bad.append((f, "not committed")); continue
+              if json.loads(committed) != json.loads(f.read_text()):
+                  bad.append((f, "differs"))
+          for f, why in bad:
+              print(f"::error::{f} {why}; commit the generated file below")
+              print(f.read_text())
+          sys.exit(1 if bad else 0)
+          PY
           echo "Room schema OK"
 
       - name: Collect APKs

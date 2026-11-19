@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only: headless automation entry for the emulator device tests
+  (.github/workflows/device-tests.yml, tools/device-tests/run_device_tests.py).
+  Exported so that `adb shell am start` (shell uid) can reach it; it never ships in a release build.
+  Usage (string extras): am start -n com.powerfast.downloader.spikes/.automation.AutomationActivity
+  with extras spike=S2 mode=B action=start run=r1 (see AutomationActivity.kt for every spike/action).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".automation.AutomationActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.powerfast.downloader.spikes.automation"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    </application>
+</manifest>

@@ -1,0 +1,218 @@
+# Device tests on Android emulators — EMULATOR EVIDENCE, CLASS D (not a real device).
+# Runs the R0 device spikes headlessly (debug-only AutomationActivity of :spikes) on one emulator per
+# API level, in parallel jobs, and commits the small result files to the `device-results` branch
+# under results/<run-id>/<api>/ (artifact downloads are not available to the lead).
+# S2 Mode B "power cut" = SIGKILL of the emulator's qemu process + cold boot; the host page cache may
+# retain writes the guest did not flush, so it is weaker than a battery pull. See README.
+name: Device tests (emulator)
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_levels:
+        description: 'API levels, comma-separated (google_apis x86_64 images), e.g. 30,34,35'
+        type: string
+        default: '30,34,35'
+      cycles:
+        description: 'S2 Mode B power cuts per API level (request: >= 50)'
+        type: string
+        default: '50'
+      kills:
+        description: 'S2 Mode A process kills per API level (request: >= 300)'
+        type: string
+        default: '300'
+      spikes:
+        description: 'Spikes to run, in this order: S1,S19,S2A,S2B,S8,S6,S7,S16,S15'
+        type: string
+        default: 'S1,S19,S2A,S2B,S8,S6,S7,S16,S15'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Validate inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      apis: ${{ steps.p.outputs.apis }}
+    steps:
+      - id: p
+        env:
+          APIS: ${{ inputs.api_levels }}
+          CYCLES: ${{ inputs.cycles }}
+          KILLS: ${{ inputs.kills }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re
+          apis = sorted({int(x) for x in re.split(r"[,\s]+", os.environ["APIS"].strip()) if x})
+          assert apis and all(26 <= a <= 36 for a in apis), "API levels must be 26..36: %s" % apis
+          cycles, kills = int(os.environ["CYCLES"]), int(os.environ["KILLS"])
+          assert 1 <= cycles <= 200 and 1 <= kills <= 2000, "cycles 1..200, kills 1..2000"
+          if cycles < 50: print("::warning::cycles=%d < 50: S2 Mode B will be reported INCOMPLETE" % cycles)
+          if kills < 300: print("::warning::kills=%d < 300: S2 Mode A will be reported INCOMPLETE" % kills)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("apis=%s\n" % json.dumps(apis))
+          EOF
+
+  build:
+    name: Build spikes APKs (debug + S15 update)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Spikes debug APK (contains the debug-only AutomationActivity)
+        run: |
+          ./gradlew :spikes:assembleDebug --stacktrace
+          mkdir -p dist
+          cp spikes/build/outputs/apk/debug/spikes-debug.apk dist/powerfast-spikes-debug.apk
+      - name: S15 update APK (versionCode 2, same debug key, same job)
+        run: |
+          ./gradlew :spikes:assembleDebug -PspikesVersionCode=2 --stacktrace
+          cp spikes/build/outputs/apk/debug/spikes-debug.apk dist/powerfast-spikes-update-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: device-test-apks
+          path: dist/*.apk
+          retention-days: 7
+
+  device:
+    name: Emulator API ${{ matrix.api }}
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ${{ fromJSON(needs.plan.outputs.apis) }}
+    env:
+      API: ${{ matrix.api }}
+      AVD: pf${{ matrix.api }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space (the AVD data partition is 12 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true
+          df -h /
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools emulator'
+
+      - name: Install the system image and create the AVD
+        run: |
+          set -euo pipefail
+          IMG="system-images;android-${API};google_apis;x86_64"
+          SDKM=$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          AVDM="$(dirname "$SDKM")/avdmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platform-tools" "emulator" "$IMG"
+          echo no | "$AVDM" create avd --force -n "$AVD" -k "$IMG" --tag google_apis --abi x86_64
+          "$ANDROID_HOME/emulator/emulator" -version | head -1
+          "$ANDROID_HOME/emulator/mksdcard" -l PFSD 5G "$RUNNER_TEMP/sdcard-${API}.img"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: device-test-apks
+          path: apks
+
+      - name: Run the spikes (driver budget 250 min)
+        timeout-minutes: 275
+        env:
+          CYCLES: ${{ inputs.cycles }}
+          KILLS: ${{ inputs.kills }}
+          SPIKES: ${{ inputs.spikes }}
+        run: |
+          python3 -u tools/device-tests/run_device_tests.py \
+            --api "$API" --avd "$AVD" \
+            --apk apks/powerfast-spikes-debug.apk --update-apk apks/powerfast-spikes-update-debug.apk \
+            --sdcard "$RUNNER_TEMP/sdcard-${API}.img" \
+            --out "results/$API" --cycles "$CYCLES" --kills "$KILLS" --spikes "$SPIKES" \
+            --budget-min 250
+
+      - name: Upload results (incl. header-only S16 pcap)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-api-${{ matrix.api }}
+          path: results/${{ matrix.api }}
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish:
+    name: Commit results to the device-results branch
+    needs: [plan, device]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-api-*
+          path: incoming
+
+      - name: Commit results/<run-id>/<api>/ to device-results
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          INPUTS: ${{ toJSON(inputs) }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          DR="$RUNNER_TEMP/device-results"
+          if git ls-remote --exit-code --heads origin device-results > /dev/null; then
+            git fetch --no-tags --depth=1 origin +refs/heads/device-results:refs/remotes/origin/device-results
+            git worktree add -B device-results "$DR" origin/device-results
+          else
+            git worktree add --detach "$DR"
+            git -C "$DR" checkout --orphan device-results
+            git -C "$DR" rm -rf --quiet . || true
+            printf '# Device-test results (emulator evidence, class D)\n\nWritten by .github/workflows/device-tests.yml: results/<run-id>/<api>/.\n' > "$DR/README.md"
+          fi
+          python3 tools/device-tests/collect_results.py --incoming incoming --dest "$DR/results/$RUN_ID" \
+            --run-url "$RUN_URL" --sha "$GITHUB_SHA" --inputs "$INPUTS"
+          cd "$DR"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "device results: run $RUN_ID (emulator evidence, class D)" -m "$RUN_URL"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:device-results; then exit 0; fi
+            echo "push rejected; rebasing on the remote branch (attempt $i)"
+            git fetch --no-tags --depth=50 origin +refs/heads/device-results:refs/remotes/origin/device-results
+            git rebase origin/device-results
+            sleep $((i * 5))
+          done
+          echo "::error::could not push to device-results"
+          exit 1

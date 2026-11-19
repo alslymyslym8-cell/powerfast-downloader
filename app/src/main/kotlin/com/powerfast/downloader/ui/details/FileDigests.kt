@@ -1,5 +1,6 @@
 package com.powerfast.downloader.ui.details
 
+import android.content.ClipboardManager
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -32,11 +33,14 @@ internal fun FileDigests(id: Long, openTarget: suspend (Long) -> String?) {
     var failed by remember(id) { mutableStateOf(false) }
     var result by remember(id) { mutableStateOf("") }
 
+    var comparison by remember(id) { mutableStateOf<Int?>(null) }
+
     Column {
         OutlinedButton(enabled = !busy, onClick = {
             busy = true
             failed = false
             result = ""
+            comparison = null
             scope.launch {
                 try {
                     result = withContext(Dispatchers.IO) {
@@ -74,6 +78,23 @@ internal fun FileDigests(id: Long, openTarget: suspend (Long) -> String?) {
             Text(stringResource(if (busy) R.string.file_digests_busy else R.string.file_digests_action))
         }
         if (failed) Text(stringResource(R.string.file_digests_unavailable))
-        if (result.isNotEmpty()) SelectionContainer { Text(result) }
+        if (result.isNotEmpty()) {
+            SelectionContainer { Text(result) }
+            OutlinedButton(onClick = {
+                val clipboard = context.getSystemService(ClipboardManager::class.java)
+                val clip = clipboard?.primaryClip
+                val expected = if (clip != null && clip.itemCount > 0) {
+                    clip.getItemAt(0).text?.toString()?.trim()
+                } else null
+                comparison = when {
+                    expected == null || expected.length !in setOf(32, 40, 64) ||
+                        !expected.matches(Regex("[0-9a-fA-F]+")) -> R.string.file_digests_invalid
+                    result.lineSequence().any { it.substringAfterLast(' ').equals(expected, true) } ->
+                        R.string.file_digests_match
+                    else -> R.string.file_digests_mismatch
+                }
+            }) { Text(stringResource(R.string.file_digests_compare)) }
+            comparison?.let { Text(stringResource(it)) }
+        }
     }
 }

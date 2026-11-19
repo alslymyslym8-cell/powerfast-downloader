@@ -1,8 +1,8 @@
 {
  "verdicts": {
-  "COVERED": 514,
-  "PARTIAL": 632,
-  "NEW": 197
+  "COVERED": 535,
+  "PARTIAL": 634,
+  "NEW": 174
  },
  "items": 1343,
  "proposals": 64,
@@ -35,17 +35,17 @@
   ],
   [
    [
+    "RES",
+    "COVERED"
+   ],
+   164
+  ],
+  [
+   [
     "FEAT",
     "NEW"
    ],
    148
-  ],
-  [
-   [
-    "RES",
-    "COVERED"
-   ],
-   144
   ],
   [
    [
@@ -70,17 +70,10 @@
   ],
   [
    [
-    "RES",
-    "NEW"
-   ],
-   25
-  ],
-  [
-   [
     "TEST",
     "NEW"
    ],
-   16
+   15
   ],
   [
    [
@@ -105,6 +98,20 @@
   ],
   [
    [
+    "RES",
+    "NEW"
+   ],
+   3
+  ],
+  [
+   [
+    "RES",
+    "PARTIAL"
+   ],
+   3
+  ],
+  [
+   [
     "PROC",
     "PARTIAL"
    ],
@@ -112,8 +119,8 @@
   ],
   [
    [
-    "RES",
-    "PARTIAL"
+    "TEST",
+    "COVERED"
    ],
    1
   ]

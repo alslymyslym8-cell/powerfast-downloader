@@ -118,6 +118,8 @@ def deliverable_state(refs):
     if not files:
         return None
     have = [f for f in files if os.path.exists(DELIV_DIR + f) or f in ALLFILES]
+    if not have and all(os.path.exists('/home/claude/pf-r1a-discovery/docs/' + f) for f in files):
+        return 'PARTIAL', files, []
     return ('COVERED' if len(have) == len(files) else ('PARTIAL' if have else 'NEW')), have, [f for f in files if f not in have]
 
 def status_of(ids):
@@ -288,13 +290,15 @@ for it in ITEMS:
     elif typ == 'RES':
         ds = deliverable_state(refs)
         v = ds[0] if ds else ('COVERED' if refs else 'NEW')
+        if ds and ds[0] == 'PARTIAL' and not ds[2] and not any(os.path.exists(DELIV_DIR + f) for f in ds[1]):
+            note = 'exists in the code repository (branch r1a-discovery, docs/) written by the :discovery agent; not yet copied into the project records'
     elif typ == 'PROC':
         v = 'COVERED' if refs and not prop else ('PARTIAL' if refs else 'NEW')
         if prop:
             v = 'PARTIAL'
     elif typ == 'TEST':
         ex = sorted({c for tid in tcs for c in re.findall(r'TC-\d{5}', next(x['notes'] for x in tc_rows if x['test_case_id'] == tid))})
-        v = 'PARTIAL' if ex else 'NEW'
+        v = 'PARTIAL' if ex else ('COVERED' if (refs and not tcs) else 'NEW')
         refs = refs or ('related existing cases: ' + ', '.join(ex[:6]) if ex else 'no existing case found by keyword; proposed case(s) only')
     else:
         v = 'COVERED'

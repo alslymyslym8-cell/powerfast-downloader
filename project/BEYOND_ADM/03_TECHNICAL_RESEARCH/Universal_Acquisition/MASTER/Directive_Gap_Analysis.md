@@ -7,7 +7,7 @@
 | Date | 2026-11-19 |
 | Status | DRAFT — NOT INDEPENDENTLY VERIFIED; mapping by curated patterns, a reviewer should sample-check rows |
 
-**ملخص عربي.** رُقِّم كل متطلب في التوجيه الرئيسي والمتطلبات العشرة الإضافية (1343 بنداً) وقُورن بقاعدة الميزات (2,970 صفاً) والمتطلبات الوظيفية والاختبارات. النتيجة: مغطّى 514، مغطّى جزئياً 632، جديد 197. البنود الجديدة لها 64 صفاً مقترحاً (S-0108…S-0171) و82 حالة اختبار مقترحة (TC-01152…TC-01233)، ولم يُشغَّل خط الدمج (يقوم به القائد).
+**ملخص عربي.** رُقِّم كل متطلب في التوجيه الرئيسي والمتطلبات العشرة الإضافية (1343 بنداً) وقُورن بقاعدة الميزات (2,970 صفاً) والمتطلبات الوظيفية والاختبارات. النتيجة: مغطّى 535، مغطّى جزئياً 634، جديد 174. البنود الجديدة لها 64 صفاً مقترحاً (S-0108…S-0171) و82 حالة اختبار مقترحة (TC-01152…TC-01233)، ولم يُشغَّل خط الدمج (يقوم به القائد).
 
 ## 1. Verdict rules
 
@@ -21,9 +21,9 @@
 
 | Verdict | Items |
 |---|---|
-| COVERED | 514 |
-| PARTIAL | 632 |
-| NEW | 197 |
+| COVERED | 535 |
+| PARTIAL | 634 |
+| NEW | 174 |
 | **Total** | **1343** |
 
 | Requirement type | COVERED | PARTIAL | NEW |
@@ -31,9 +31,9 @@
 | FEAT | 225 | 202 | 148 |
 | LIST | 0 | 360 | 0 |
 | RULE | 53 | 14 | 8 |
-| RES | 144 | 1 | 25 |
+| RES | 164 | 3 | 3 |
 | PROC | 86 | 2 | 0 |
-| TEST | 0 | 53 | 16 |
+| TEST | 1 | 53 | 15 |
 | CTX | 6 | 0 | 0 |
 
 Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE constraint; RES research or registry deliverable; PROC process; TEST §19 test requirement; CTX context sentence.
@@ -43,7 +43,7 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | Section | Title | Items | COVERED | PARTIAL | NEW |
 |---|---|---|---|---|---|
 | 0 | PRIMARY OBJECTIVE | 19 | 14 | 5 | 0 |
-| 1 | NON-NEGOTIABLE DEVELOPMENT RULES | 22 | 20 | 2 | 0 |
+| 1 | NON-NEGOTIABLE DEVELOPMENT RULES | 22 | 21 | 1 | 0 |
 | 2 | UNIVERSAL RESOURCE DISCOVERY ENGINE | 2 | 0 | 2 | 0 |
 | 2.1 | Detection methods | 17 | 7 | 9 | 1 |
 | 2.2 | Unknown resource identification | 11 | 0 | 7 | 4 |
@@ -117,11 +117,11 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | 14.1 | Main Areas | 13 | 8 | 4 | 1 |
 | 14.2 | Media Discovery Interface | 11 | 0 | 6 | 5 |
 | 14.3 | Download Details | 15 | 10 | 0 | 5 |
-| 15 | ANDROID ENGINEERING REQUIREMENTS | 24 | 23 | 0 | 1 |
+| 15 | ANDROID ENGINEERING REQUIREMENTS | 24 | 24 | 0 | 0 |
 | 16 | SECURITY, PRIVACY AND RELIABILITY | 23 | 12 | 9 | 2 |
 | 17 | RESEARCH AND TECHNICAL DISCOVERY | 41 | 41 | 0 | 0 |
 | 18 | UNKNOWN AND EMERGING TECHNOLOGY DISCOVERY | 23 | 0 | 3 | 20 |
-| 19 | REQUIRED TESTING INFRASTRUCTURE | 2 | 1 | 0 | 1 |
+| 19 | REQUIRED TESTING INFRASTRUCTURE | 2 | 2 | 0 | 0 |
 | 19.1 | File Format Tests | 11 | 0 | 11 | 0 |
 | 19.2 | Protocol Tests | 10 | 2 | 5 | 3 |
 | 19.3 | Streaming Tests | 15 | 1 | 11 | 3 |
@@ -132,11 +132,11 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 | 20 | REQUIRED DELIVERABLES | 1 | 1 | 0 | 0 |
 | 20.1 | Master Registries | 17 | 17 | 0 | 0 |
 | 20.2 | Compatibility and Testing Reports | 10 | 7 | 0 | 3 |
-| 20.3 | Technical Documentation | 15 | 2 | 0 | 13 |
-| 21 | REGISTRY DATA STRUCTURE | 27 | 20 | 0 | 7 |
+| 20.3 | Technical Documentation | 15 | 12 | 3 | 0 |
+| 21 | REGISTRY DATA STRUCTURE | 27 | 27 | 0 | 0 |
 | 22 | SUPPORT STATUS DEFINITIONS | 11 | 11 | 0 | 0 |
 | 23 | IMPLEMENTATION PRIORITIZATION | 18 | 18 | 0 | 0 |
-| 24 | FINAL ACCEPTANCE CRITERIA | 26 | 24 | 1 | 1 |
+| 24 | FINAL ACCEPTANCE CRITERIA | 26 | 25 | 1 | 0 |
 | 25 | EXECUTION AND COMMUNICATION REQUIREMENTS | 29 | 28 | 0 | 1 |
 | F | FINAL DIRECTIVE | 10 | 10 | 0 | 0 |
 | AR | Additional Requirements (2026-11-19 07:30) | 11 | 2 | 8 | 1 |
@@ -259,4 +259,4 @@ Types: FEAT product capability; LIST an entry of a §3 format/codec list; RULE c
 
 ## 8. NEW items whose capability already has code on a branch
 
-90 items are NEW against the feature database but have JVM-tested code on a branch (column `code_state_on_branches`); accepting the proposed rows closes the database gap, the TCs close the test gap.
+84 items are NEW against the feature database but have JVM-tested code on a branch (column `code_state_on_branches`); accepting the proposed rows closes the database gap, the TCs close the test gap.

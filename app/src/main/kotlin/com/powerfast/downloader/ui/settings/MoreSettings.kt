@@ -1,6 +1,5 @@
 package com.powerfast.downloader.ui.settings
 
-import com.powerfast.model.MAX_DOWNLOAD_CONNECTIONS
 import android.app.AlarmManager
 import android.content.Intent
 import android.net.Uri
@@ -44,7 +43,6 @@ import com.powerfast.downloader.ui.common.Fmt
 import com.powerfast.downloader.ui.common.SectionTitle
 import com.powerfast.downloader.ui.common.TextInputDialog
 import com.powerfast.model.ConflictPolicy
-import com.powerfast.model.HostRule
 import com.powerfast.model.NamedProxy
 import com.powerfast.model.Settings
 
@@ -91,7 +89,7 @@ fun MoreSettingsSection(s: Settings, vm: SettingsViewModel) {
     Row2(
         stringResource(R.string.more_host_rules),
         if (s.hostRules.isEmpty()) stringResource(R.string.more_none) else s.hostRules.joinToString(", ") { "${it.pattern}: ${it.maxConnections}" },
-        stringResource(R.string.more_host_rules_note),
+        stringResource(R.string.host_profile_note),
     ) { dialog = MoreDialog.HOST_RULES }
     Row2(stringResource(R.string.more_low_space), stringResource(R.string.more_mb, Fmt.num(s.lowSpaceThresholdBytes shr 20)), stringResource(R.string.more_low_space_note)) {
         dialog = MoreDialog.LOW_SPACE
@@ -167,18 +165,7 @@ fun MoreSettingsSection(s: Settings, vm: SettingsViewModel) {
             onConfirm = { v -> parseProxies(v)?.let { list -> vm.update { it.copy(proxies = list) } } },
             onDismiss = { dialog = null },
         )
-        MoreDialog.HOST_RULES -> TextInputDialog(
-            title = stringResource(R.string.more_host_rules),
-            initial = s.hostRules.joinToString("\n") { "${it.pattern} = ${it.maxConnections}" },
-            label = stringResource(R.string.more_host_rules),
-            hint = "example.com = 2",
-            note = stringResource(R.string.more_host_rules_note),
-            ltr = true,
-            singleLine = false,
-            validate = { v -> if (parseHostRules(v) != null) null else context.getString(R.string.more_host_rules_invalid) },
-            onConfirm = { v -> parseHostRules(v)?.let { list -> vm.update { it.copy(hostRules = list) } } },
-            onDismiss = { dialog = null },
-        )
+        MoreDialog.HOST_RULES -> HostRulesDialog(s.hostRules, vm, onDismiss = { dialog = null })
         null -> Unit
     }
 }
@@ -196,19 +183,6 @@ internal fun parseProxies(text: String): List<NamedProxy>? {
         val spec = line.substringAfter('=', "").trim()
         if (name.isEmpty() || name.equals("direct", true) || !PROXY.matches(spec) || out.any { it.name.equals(name, true) }) return null
         out += NamedProxy(name, spec)
-    }
-    return out
-}
-
-internal fun parseHostRules(text: String): List<HostRule>? {
-    val out = ArrayList<HostRule>()
-    for (raw in text.lines()) {
-        val line = raw.trim()
-        if (line.isEmpty()) continue
-        val host = line.substringBefore('=', "").trim()
-        val n = line.substringAfter('=', "").trim().toIntOrNull()
-        if (host.isEmpty() || host.contains(' ') || n == null || n !in 1..MAX_DOWNLOAD_CONNECTIONS) return null
-        out += HostRule(host, n)
     }
     return out
 }

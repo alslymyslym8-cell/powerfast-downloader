@@ -106,7 +106,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         try {
             val route = ProxySpec.parse(s.proxy)
             val clean = cleanHeaders(headers)
-            val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT) + clean)
+            val transport = DecoratingTransport(OkHttpTransport(rt.http, route), rt.profileHeaders(u) + clean)
             val p = Probe(transport).probe(u)
             val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
             val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
@@ -316,6 +316,27 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         rt.kick()
     }
 
+    override suspend fun saveHostRule(rule: com.powerfast.model.HostRule, username: String?, password: String?, removeCredential: Boolean) {
+        val pattern = rule.pattern.trim().lowercase().trimEnd('.')
+        val host = pattern.removePrefix("*.")
+        val parsed = ("https://" + host).toHttpUrlOrNull()
+        require(parsed != null && parsed.host == host && (!pattern.startsWith("*.") || '.' in host)) { "invalid host" }
+        require(rule.userAgent == null || Mapping.validHeader("User-Agent", rule.userAgent.orEmpty())) { "invalid User-Agent" }
+        val encrypted = if (username != null) {
+            require(':' !in username && username.isNotEmpty()) { "invalid username" }
+            withContext(Dispatchers.IO) {
+                val value = okhttp3.Credentials.basic(username, password.orEmpty(), Charsets.UTF_8)
+                SecretBox.encrypt(value) ?: throw IllegalStateException("could not encrypt site credentials")
+            }
+        } else null
+        updateSettings { current ->
+            val previous = current.hostRules.firstOrNull { it.pattern == pattern }
+            val credential = if (removeCredential) null else encrypted ?: previous?.credentialCipher
+            current.copy(hostRules = current.hostRules.filterNot { it.pattern == pattern } +
+                rule.copy(pattern = pattern, credentialCipher = credential))
+        }
+    }
+
     override suspend fun updateSettings(transform: (Settings) -> Settings) = withContext(Dispatchers.IO) {
         val (old, next) = synchronized(rt.dbLock) {
             val cur = rt.loadSettings()
@@ -329,7 +350,10 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         // affected transfers through their pause path (journal commit, then resume from it).
         val proxyChanged = old.proxy != next.proxy
         rt.scheduler.stopAll(TaskRunner.Stop.SETTINGS) { r ->
-            proxyChanged || r.floorBytesPerSec != TaskRunner.floorFor(next.globalSpeedLimitBytesPerSecond, rt.dao.get(r.taskId)?.speedLimit)
+            val t = rt.dao.get(r.taskId)
+            val speed = listOfNotNull(t?.speedLimit, t?.let { rt.hostRule(it.url)?.speedBytesPerSecond }).minOrNull()
+            proxyChanged || old.hostRules != next.hostRules ||
+                r.floorBytesPerSec != TaskRunner.floorFor(next.globalSpeedLimitBytesPerSecond, speed)
         }
         rt.kick()
     }
@@ -354,7 +378,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val t = dao.get(id) ?: throw IllegalArgumentException("no such download")
         val clean = cleanHeaders(headers)
         val transport = try {
-            rt.transportFor(t.copy(url = url), url, clean)
+            rt.transportFor(t, url, clean)
         } catch (e: IllegalArgumentException) {
             throw IllegalStateException("proxy setting is invalid: ${e.message}")
         }
@@ -364,22 +388,35 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                 val plain = clean.filterKeys { !Mapping.isSecretHeader(it) }
                 synchronized(rt.dbLock) {
                     val cur = dao.get(id) ?: return@synchronized
-                    val progress = cur.journalSeq > 0 && cur.doneBytes > 0
-                    dao.update(
-                        cur.copy(
-                            url = url, finalUrl = r.finalUrl,
-                            validator = if (progress) r.validator else cur.validator,
-                            probed = progress || cur.dataComplete,
-                            headersJson = if (plain.isEmpty()) cur.headersJson else Mapping.toJson(Mapping.fromJson(cur.headersJson) + plain),
-                            secretHeaders = if (secret.isEmpty()) cur.secretHeaders else SecretBox.encrypt(Mapping.toJson(Mapping.fromJson(SecretBox.decrypt(cur.secretHeaders)) + secret)!!) ?: cur.secretHeaders,
-                            state = if (wasActive || cur.state == DownloadState.FAILED.name) DownloadState.QUEUED.name else cur.state,
-                            stateReason = null, errorDetail = null, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null,
-                            sizeRechecks = 0, waitReason = null,
-                        ),
-                    )
                     val primary = dao.sources(id).firstOrNull { it.mirrorRank == 0 }
-                    if (primary != null) dao.updateSource(primary.copy(url = url, validatorValue = r.validator, contentLength = r.total, failureCount = 0, lastStatus = 200))
-                    else dao.insertSource(SourceEntity(taskId = id, url = url, mirrorRank = 0, createdAt = System.currentTimeMillis()))
+                    check(cur.url == t.url && cur.journalSeq == t.journalSeq) { "download changed while checking replacement link" }
+                    val carry = UrlKey.sameOrigin(primary?.url ?: cur.url, url)
+                    val oldPlain = if (carry) Mapping.fromJson(cur.headersJson) else emptyMap()
+                    val oldSecrets = if (carry) Mapping.fromJson(SecretBox.decrypt(cur.secretHeaders)) + rt.memorySecrets[id].orEmpty() else emptyMap()
+                    val newSecrets = oldSecrets + secret
+                    val unchangedSecrets = carry && secret.isEmpty()
+                    val cipher = if (unchangedSecrets) cur.secretHeaders else Mapping.toJson(newSecrets)?.let(SecretBox::encrypt)
+                    val progress = cur.journalSeq > 0 && cur.doneBytes > 0
+                    rt.db.runInTransaction {
+                        dao.update(
+                            cur.copy(
+                                url = url, finalUrl = r.finalUrl,
+                                validator = if (progress) r.validator else cur.validator,
+                                probed = progress || cur.dataComplete,
+                                headersJson = Mapping.toJson(oldPlain + plain),
+                                secretHeaders = cipher,
+                                state = if (wasActive || cur.state == DownloadState.FAILED.name) DownloadState.QUEUED.name else cur.state,
+                                stateReason = null, errorDetail = null, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null,
+                                sizeRechecks = 0, waitReason = null,
+                            ),
+                        )
+                        if (primary != null) dao.updateSource(primary.copy(url = url, validatorValue = r.validator, contentLength = r.total, failureCount = 0, lastStatus = 200))
+                        else dao.insertSource(SourceEntity(taskId = id, url = url, mirrorRank = 0, createdAt = System.currentTimeMillis()))
+                    }
+                    if (!unchangedSecrets) {
+                        if (cipher == null && newSecrets.isNotEmpty()) rt.memorySecrets[id] = newSecrets
+                        else rt.memorySecrets.remove(id)
+                    }
                 }
                 rt.events.info(id, "LINK_REFRESHED", "verified segments ${r.verifiedSegments}")
                 rt.notifier.cancelAll(id)

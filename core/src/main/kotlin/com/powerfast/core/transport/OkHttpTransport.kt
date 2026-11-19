@@ -45,6 +45,15 @@ class OkHttpTransport(
 
     private val routedClient: OkHttpClient = applyRoute(
         baseClient.newBuilder()
+            .addNetworkInterceptor { chain ->
+                val current = chain.request()
+                val initial = chain.call().request().url
+                val destination = current.url
+                val sameOrigin = initial.scheme == destination.scheme && initial.host == destination.host && initial.port == destination.port
+                val outgoing = if (sameOrigin) current else current.newBuilder()
+                    .removeHeader("Cookie").removeHeader("Authorization").removeHeader("Referer").build()
+                chain.proceed(outgoing)
+            }
             .readTimeout(readTimeoutMs, TimeUnit.MILLISECONDS) // SR-4: every call has a body read timeout
             .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS),
         route,

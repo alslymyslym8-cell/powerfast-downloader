@@ -46,14 +46,17 @@ internal object Mapping {
             val o = m as? Map<*, *> ?: return@mapNotNull null
             val p = o["pattern"] as? String ?: return@mapNotNull null
             val n = (o["max"] as? Number)?.toInt() ?: return@mapNotNull null
-            HostRule(p, n)
+            HostRule(p, n, (o["speed"] as? Number)?.toLong(), o["ua"] as? String, o["credentialCipher"] as? String)
         }
     } catch (e: Json.ParseException) {
         emptyList()
     }
 
     fun hostRulesJson(rules: List<HostRule>): String? =
-        if (rules.isEmpty()) null else Json.stringify(rules.map { mapOf("pattern" to it.pattern, "max" to it.maxConnections) })
+        if (rules.isEmpty()) null else Json.stringify(rules.map { mapOf(
+            "pattern" to it.pattern, "max" to it.maxConnections, "speed" to it.speedBytesPerSecond,
+            "ua" to it.userAgent, "credentialCipher" to it.credentialCipher,
+        ) })
 
     fun proxiesFrom(json: String?): List<NamedProxy> = if (json == null) emptyList() else try {
         (Json.parse(json) as? List<*>).orEmpty().mapNotNull { m ->
@@ -93,7 +96,7 @@ internal object Mapping {
         wifiAboveBytes = s.wifiAboveBytes,
     )
 
-    /** Keeps settings inside safe bounds (S1: ≤ 8 writers on FUSE is the default; 16 is the ceiling). */
+    /** Keeps settings inside safe bounds (S1: ≤ 8 writers on FUSE is the default; 32 is the ceiling). */
     fun clamp(s: Settings): Settings = s.copy(
         defaultConnections = s.defaultConnections.coerceIn(1, MAX_CONNECTIONS),
         maxParallelDownloads = s.maxParallelDownloads.coerceIn(1, 10),
@@ -106,7 +109,9 @@ internal object Mapping {
         maxDownloadsPerHost = s.maxDownloadsPerHost.coerceIn(0, 10),
         lowSpaceThresholdBytes = s.lowSpaceThresholdBytes.coerceIn(0L, 64L shl 30),
         dailyWindow = s.dailyWindow?.let { DailyWindow.parse(it)?.format() },
-        hostRules = s.hostRules.map { HostRule(it.pattern.trim().lowercase(), it.maxConnections.coerceIn(1, MAX_CONNECTIONS)) }
+        hostRules = s.hostRules.map { it.copy(pattern = it.pattern.trim().lowercase(), maxConnections = it.maxConnections.coerceIn(1, MAX_CONNECTIONS),
+            speedBytesPerSecond = it.speedBytesPerSecond?.takeIf { cap -> cap > 0 },
+            userAgent = it.userAgent?.trim()?.takeIf { ua -> ua.isNotEmpty() && validHeader("User-Agent", ua) }) }
             .filter { it.pattern.isNotEmpty() }.distinctBy { it.pattern },
         proxies = s.proxies.map { NamedProxy(it.name.trim(), it.spec.trim()) }
             .filter { p ->

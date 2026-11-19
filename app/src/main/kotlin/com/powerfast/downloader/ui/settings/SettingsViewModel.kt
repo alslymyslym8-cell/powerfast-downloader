@@ -26,6 +26,9 @@ class SettingsViewModel : ViewModel() {
         viewModelScope.launch { runCatching { api.updateSettings(transform) } }
     }
 
+    suspend fun saveHostRule(rule: com.powerfast.model.HostRule, user: String?, pass: String?, clear: Boolean) =
+        api.saveHostRule(rule, user, pass, clear)
+
     enum class ExportKind { QUEUE_JSON, LINKS, DIAGNOSTICS }
 
     /** AR-08: imports a text/CSV list or a PowerFast export picked with the system file picker. */

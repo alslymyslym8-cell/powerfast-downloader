@@ -109,7 +109,7 @@ internal class TaskRunner(
         }
         val live = rt.live.begin(taskId, t.doneBytes, t.totalBytes)
         val taskLimiter = RateLimiter(t.speedLimit ?: 0)
-        val transport: Transport = DecoratingTransport(base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter)) {
+        val transport: Transport = DecoratingTransport(base, rt.headersFor(t, t.url), listOfNotNull(taskLimiter, rt.hostLimiter(t.url), rt.globalLimiter)) {
             live.session.addAndGet(it.toLong())
         }
         val committedBefore = t.doneBytes

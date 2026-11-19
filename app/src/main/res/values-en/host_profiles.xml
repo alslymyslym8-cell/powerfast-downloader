@@ -1,0 +1,10 @@
+<resources>
+    <string name="host_new">Add site rule</string>
+    <string name="host_domain">Host or wildcard, such as *.example.com</string>
+    <string name="host_speed">Speed limit in bytes per second (optional)</string>
+    <string name="host_username">Site username (HTTPS)</string>
+    <string name="host_password">Site password</string>
+    <string name="host_forget">Remove saved credentials</string>
+    <string name="host_save_error">Could not save the rule. Check the host and credentials.</string>
+    <string name="host_profile_note">Connection limit, speed, User-Agent and site credentials</string>
+</resources>

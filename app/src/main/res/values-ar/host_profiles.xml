@@ -1,0 +1,10 @@
+<resources>
+    <string name="host_new">إضافة قاعدة موقع</string>
+    <string name="host_domain">الموقع أو نطاق فرعي مثل ‎*.example.com</string>
+    <string name="host_speed">حد السرعة بالبايت في الثانية (اختياري)</string>
+    <string name="host_username">اسم المستخدم للموقع (HTTPS)</string>
+    <string name="host_password">كلمة المرور للموقع</string>
+    <string name="host_forget">حذف بيانات الدخول المحفوظة</string>
+    <string name="host_save_error">تعذّر حفظ القاعدة. تحقّق من الموقع وبيانات الدخول.</string>
+    <string name="host_profile_note">حد الاتصالات والسرعة وترويسة المتصفح وبيانات دخول الموقع</string>
+</resources>

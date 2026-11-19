@@ -31,7 +31,14 @@ enum class ConflictPolicy { ASK, RENAME, OVERWRITE, SKIP }
 data class NamedProxy(val name: String, val spec: String)
 
 /** Per-server connection exception (A-0026, C-0338): at most [maxConnections] per download from hosts matching [pattern]. */
-data class HostRule(val pattern: String, val maxConnections: Int)
+data class HostRule(
+    val pattern: String,
+    val maxConnections: Int,
+    val speedBytesPerSecond: Long? = null,
+    val userAgent: String? = null,
+    /** Android Keystore ciphertext. Never exported or used as a request header directly. */
+    val credentialCipher: String? = null,
+)
 
 /** Result of [DownloadsApi.importLinks]. */
 data class ImportResult(val added: Int, val duplicatesSkipped: Int, val rejectedLines: Int, val errors: List<String> = emptyList())
@@ -161,6 +168,10 @@ interface DownloadsApi {
     suspend fun move(id: Long, toPosition: Int)
     suspend fun pauseAll()
     suspend fun resumeAll()
+    /** Adds or updates a per-host profile. Keeping credentials never requires revealing the old password. */
+    suspend fun saveHostRule(rule: HostRule, username: String?, password: String?, removeCredential: Boolean): Unit =
+        throw UnsupportedOperationException("saveHostRule")
+
     suspend fun updateSettings(transform: (Settings) -> Settings)
     /** Content URI or file path the UI can open with ACTION_VIEW; null until completed. */
     suspend fun openTarget(id: Long): String?

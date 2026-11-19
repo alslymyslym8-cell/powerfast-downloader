@@ -184,7 +184,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 val marked = rt.mutate(id, { it.state == DownloadState.QUEUED.name || it.state == t.state }) {
                     it.copy(state = first.name, stateReason = null, nextRetryAt = null, waitReason = null)
                 } ?: continue
-                val r = TaskRunner(rt, id, settings, marked.speedLimit) { done -> onRunnerDone(done) }
+                val r = TaskRunner(rt, id, settings, listOfNotNull(marked.speedLimit, rt.hostRule(marked.url)?.speedBytesPerSecond).minOrNull()) { done -> onRunnerDone(done) }
                 synchronized(runners) { runners[id] = r }
                 r.start()
             }

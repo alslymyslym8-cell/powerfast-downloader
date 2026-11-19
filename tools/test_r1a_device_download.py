@@ -1,9 +1,12 @@
 """Exercise the share sheet and verify bytes published by the installed APK on a fresh emulator."""
 import hashlib
+import json
 import re
 import shlex
+import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -39,7 +42,7 @@ def tap_node(node):
 
 def check_multi_share():
     links = ["https://example.test/item-one", "https://example.test/item-two"]
-    shell("am", "start", "-W", "-n", PACKAGE + "/.MainActivity", "-a",
+    shell("am", "start", "-W", "-p", PACKAGE, "-a",
           "android.intent.action.SEND_MULTIPLE", "-t", "text/plain", "--esal",
           "android.intent.extra.TEXT", ",".join(links))
     deadline = time.monotonic() + 30
@@ -78,6 +81,26 @@ def confirm():
     raise AssertionError("Confirmation button missing from share sheet")
 
 
+def task_diagnostic():
+    # This isolated, fresh debug APK has only public test URLs. Keep explicitly selected state
+    # fields, and discard the temporary Room snapshot rather than uploading the database.
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("main.db", "main.db-wal"):
+            cmd = ["adb", "exec-out", "run-as", PACKAGE, "cat", "databases/" + name]
+            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=15)
+            if result.returncode == 0:
+                (Path(tmp) / name).write_bytes(result.stdout)
+        db = sqlite3.connect(Path(tmp) / "main.db")
+        try:
+            fields = "id, state, stateReason, waitReason, errorDetail, doneBytes, totalBytes"
+            rows = db.execute("SELECT " + fields + " FROM task ORDER BY id").fetchall()
+            print("Task states: " + json.dumps(rows, ensure_ascii=False), flush=True)
+        except sqlite3.Error as error:
+            print("Could not read task diagnostic: " + str(error))
+        finally:
+            db.close()
+
+
 def published():
     return set(shell("ls", "-1", DESTINATION, check=False).splitlines())
 
@@ -87,10 +110,14 @@ def digest(url):
         return hashlib.file_digest(response, "sha256").hexdigest()
 
 
-def check_share(url, expected):
+def check_download(url, expected, view=False):
     existing = published()
-    shell("am", "start", "-W", "-n", PACKAGE + "/.MainActivity", "-a",
-          "android.intent.action.SEND", "-t", "text/plain", "--es", "android.intent.extra.TEXT", url)
+    if view:
+        shell("am", "start", "-W", "-p", PACKAGE, "-a", "android.intent.action.VIEW",
+              "-t", "application/octet-stream", "-d", url)
+    else:
+        shell("am", "start", "-W", "-p", PACKAGE, "-a", "android.intent.action.SEND",
+              "-t", "text/plain", "--es", "android.intent.extra.TEXT", url)
     confirm()
     deadline = time.monotonic() + 240
     while time.monotonic() < deadline:
@@ -104,6 +131,7 @@ def check_share(url, expected):
                 return
         time.sleep(2)
     snapshot()
+    task_diagnostic()
     raise AssertionError(f"Missing published SHA-256 {expected}")
 
 
@@ -114,11 +142,11 @@ if __name__ == "__main__":
     if sys.argv[1] == "multi-share":
         check_multi_share()
     elif sys.argv[1] == "https":
-        check_share(https, digest(https))
+        check_download(https, digest(https))
     elif sys.argv[1] == "interrupted-http":
         endpoint = "http://127.0.0.1:18080/f/r1a/33554432"
         expected = digest(endpoint)
-        check_share(endpoint + "?dropOnceAt=25165824", expected)
+        check_download(endpoint + "?dropOnceAt=25165824", expected, view=True)
         with urllib.request.urlopen("http://127.0.0.1:18080/stats", timeout=10) as response:
             stats = response.read().decode()
         (EVIDENCE / "fault-server-stats.txt").write_text(stats)

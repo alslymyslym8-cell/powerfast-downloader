@@ -9,6 +9,10 @@ on:
       - '.github/workflows/r1a-device.yml'
   workflow_dispatch:
 
+concurrency:
+  group: r1a-device-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -25,6 +29,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Assemble tested APK
         run: bash gradlew :app:assembleDebug --stacktrace
+      - name: Assemble widget acceptance runner
+        if: hashFiles('app/src/androidTest/kotlin/com/powerfast/downloader/widget/WidgetAcceptance.kt') != ''
+        run: bash gradlew :app:assembleDebugAndroidTest --stacktrace
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -43,7 +50,8 @@ jobs:
             java -cp "$RUNNER_TEMP" com.powerfast.testserver.FaultServer port=18080 >r1a-evidence/server.log 2>&1 &
             adb reverse tcp:18080 tcp:18080
             adb install -g app/build/outputs/apk/debug/app-debug.apk
-            bash -c 'set -o pipefail; rc=0; for mode in https interrupted-http multi-share; do python3 tools/test_r1a_device_download.py "$mode" 2>&1 | tee "r1a-evidence/$mode.log" || rc=1; done; adb logcat -d -t 3000 >r1a-evidence/logcat.txt; exit "$rc"'
+            bash -c 'if [[ -f app/src/androidTest/kotlin/com/powerfast/downloader/widget/WidgetAcceptance.kt ]]; then adb install -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk && adb shell am instrument -w com.powerfast.downloader.test/com.powerfast.downloader.widget.WidgetAcceptance >r1a-evidence/widget.log && grep -Fq "widget_result=PASS" r1a-evidence/widget.log || touch r1a-evidence/widget.failed; fi'
+            bash -c 'set -o pipefail; rc=0; for mode in https interrupted-http multi-share; do python3 tools/test_r1a_device_download.py "$mode" 2>&1 | tee "r1a-evidence/$mode.log" || rc=1; done; adb logcat -d -t 3000 >r1a-evidence/logcat.txt; [[ ! -f r1a-evidence/widget.failed ]] || rc=1; exit "$rc"'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

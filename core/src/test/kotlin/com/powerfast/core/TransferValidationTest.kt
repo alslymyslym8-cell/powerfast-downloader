@@ -46,6 +46,11 @@ class TransferValidationTest {
         assertEquals(0L, r.bytesReceived)
     }
 
+    @Test fun unknownFinalLengthIsCheckedForExtraBytes() {
+        val r = runDownload({ response(200, mapOf("Content-Length" to "4")) }, { response(200, emptyMap(), 8) })
+        assertEquals(FailReason.RESOURCE_CHANGED, r.reason)
+    }
+
     @Test fun goneAfterSuccessfulProbeDoesNotSpendTheRetryBudget() {
         var attempts = 0
         val r = runDownload({ response(206, range) }, {

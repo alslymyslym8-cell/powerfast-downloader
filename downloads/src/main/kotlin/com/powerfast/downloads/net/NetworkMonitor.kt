@@ -23,7 +23,13 @@ internal class NetworkMonitor(private val context: Context, private val onChange
         val unmetered: Boolean,
         val validated: Boolean = connected,
         val captivePortal: Boolean = false,
-    )
+    ) {
+        fun allows(rule: NetworkRule): Boolean = connected && when (rule) {
+            NetworkRule.ANY -> true
+            NetworkRule.WIFI_ONLY -> wifi
+            NetworkRule.UNMETERED_ONLY -> unmetered
+        }
+    }
 
     /** Increases each time the default network becomes validated (a new network or a portal sign-in done). */
     @Volatile var validationEpoch: Long = 1
@@ -75,26 +81,21 @@ internal class NetworkMonitor(private val context: Context, private val onChange
     private fun readNow(): State = try {
         from(cm.activeNetwork?.let { cm.getNetworkCapabilities(it) })
     } catch (e: RuntimeException) {
-        State(true, false, false)
+        State(false, false, false)
     }
 
     private fun from(caps: NetworkCapabilities?): State {
         if (caps == null || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) return State(false, false, false)
         val unmetered = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) ||
             (Build.VERSION.SDK_INT >= 30 && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_TEMPORARILY_NOT_METERED))
-        val wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ||
-            (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && unmetered)
+        // An unmetered subscription or a VPN alone does not establish a Wi-Fi transport.
+        val wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
         val validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
         val portal = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)
         return State(true, wifi, unmetered, validated, portal)
     }
 
-    fun satisfies(rule: NetworkRule, s: State = state): Boolean = when (rule) {
-        NetworkRule.ANY -> s.connected
-        NetworkRule.WIFI_ONLY -> s.connected && s.wifi
-        NetworkRule.UNMETERED_ONLY -> s.connected && s.unmetered
-    }
+    fun satisfies(rule: NetworkRule, s: State = state): Boolean = s.allows(rule)
 
     fun waitState(s: State = state): DownloadState = if (!s.connected) DownloadState.WAITING_NETWORK else DownloadState.WAITING_WIFI
 }

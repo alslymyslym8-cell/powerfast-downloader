@@ -1,6 +1,8 @@
 package com.powerfast.streams.download
 
 import com.powerfast.core.engine.Probe
+import com.powerfast.core.transport.ProxyAuthException
+import com.powerfast.core.transport.ProxyUnsupportedException
 import com.powerfast.core.transport.Transport
 import com.powerfast.core.transport.TransportCall
 import com.powerfast.core.transport.TransportRequest
@@ -101,6 +103,7 @@ class StreamDownloader(
     private val bytes = AtomicLong()
     private val fetched = AtomicInteger()
     private val sleeper = Object()
+    private val keyLock = Object()
 
     fun pause() = halt(StreamStatus.PAUSED)
 
@@ -246,7 +249,14 @@ class StreamDownloader(
                     inFlight += pi
                     val ref = parts[pi]
                     val isInit = track.init != null && pi == 0
-                    pool.execute { queue.put(pi to fetchPart(ti, pi, ref, isInit && track.container == Container.FMP4)) }
+                    pool.execute {
+                        val r = try {
+                            fetchPart(ti, pi, ref, isInit && track.container == Container.FMP4)
+                        } catch (t: Throwable) {
+                            Fetch.Fail(StreamFailure.NETWORK, "part $pi of track $ti: ${t.javaClass.simpleName}: ${t.message}")
+                        }
+                        queue.put(pi to r)
+                    }
                 }
                 report(false)
                 val ev = queue.poll(200, TimeUnit.MILLISECONDS) ?: continue
@@ -334,6 +344,10 @@ class StreamDownloader(
                 } finally {
                     activeCalls -= call
                 }
+            } catch (e: ProxyUnsupportedException) {
+                return Fetch.Fail(StreamFailure.NETWORK, e.message ?: "proxy unsupported (fail-closed, ADR-019)")
+            } catch (e: ProxyAuthException) {
+                return Fetch.Fail(StreamFailure.NETWORK, e.message ?: "proxy refused the credentials")
             } catch (e: AuthException) {
                 return Fetch.Fail(StreamFailure.AUTHENTICATION_REQUIRED, e.message ?: "authorisation required")
             } catch (e: KeyException) {
@@ -413,7 +427,8 @@ class StreamDownloader(
     /** B-0357 clear-key AES-128: key fetched from the playlist's own key URI with the same session headers. */
     private fun cipherFor(k: AesKeyRef): Cipher {
         if (!policy.allowClearKeyAes128) throw KeyException("clear-key AES-128 is switched off by policy")
-        val key = keys[k.keyUri] ?: fetchKey(k.keyUri).also { keys[k.keyUri] = it }
+        // One fetch per key URI even when several workers need it at once.
+        val key = keys[k.keyUri] ?: synchronized(keyLock) { keys[k.keyUri] ?: fetchKey(k.keyUri).also { keys[k.keyUri] = it } }
         return Cipher.getInstance("AES/CBC/PKCS5Padding").apply {
             init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(k.iv))
         }

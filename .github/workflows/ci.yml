@@ -47,7 +47,7 @@ jobs:
         run: ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
 
       - name: R1b streams tests (HLS/DASH parsers, protection classes, segment journal resume)
-        run: ./gradlew :streams-core:test :streams:assembleDebug --stacktrace
+        run: ./gradlew :streams-core:test :streams:assembleDebug --continue --stacktrace
 
       - name: Collect APKs
         run: |

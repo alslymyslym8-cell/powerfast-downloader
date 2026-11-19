@@ -16,6 +16,9 @@ licenseReport = "2.9"          # com.github.jk1.dependency-license-report (NFR-C
 room = "2.8.3"                 # R1a :downloads persistence (Apache-2.0); TO VERIFY IN CI
 ksp = "2.2.20-2.0.4"           # must match kotlin = 2.2.20
 junit4 = "4.13.2"              # :downloads JVM unit tests only (test classpath)
+# R1a UI (:app) — all Apache-2.0
+lifecycle = "2.8.7"
+appcompat = "1.7.0"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -36,6 +39,11 @@ room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 junit4 = { module = "junit:junit", version.ref = "junit4" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+# R1a UI (:app)
+compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

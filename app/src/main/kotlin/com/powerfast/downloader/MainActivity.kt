@@ -1,48 +1,39 @@
 package com.powerfast.downloader
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import com.powerfast.core.PowerFastCore
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import com.powerfast.downloader.capture.Capture
+import com.powerfast.downloader.capture.CaptureRequest
+import com.powerfast.downloader.ui.AppRoot
+import kotlinx.coroutines.flow.MutableStateFlow
 
-/** R0 shell: shows that the app builds, links :core and renders RTL. No product features (D-095). */
-class MainActivity : ComponentActivity() {
+/**
+ * Single activity. AppCompatActivity so per-app language (AppCompatDelegate.setApplicationLocales)
+ * also works below Android 13. Shared and opened links arrive here (B-0001, B-0003) and open the add sheet.
+ */
+class MainActivity : AppCompatActivity() {
+
+    private val captured = MutableStateFlow<CaptureRequest?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) handle(intent)
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    ShellScreen()
-                }
-            }
+            AppRoot(captured = captured, onCaptureConsumed = { captured.value = null })
         }
     }
-}
 
-@Composable
-private fun ShellScreen() {
-    Column(
-        // targetSdk 36 draws edge to edge: keep content out of the status and navigation bars (IR-10 #23)
-        modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(stringResource(R.string.shell_title), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(R.string.shell_subtitle), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.shell_body), style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.shell_core_version, PowerFastCore.VERSION), style = MaterialTheme.typography.bodyMedium)
-        Text(stringResource(R.string.shell_app_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium)
-        Text(stringResource(R.string.shell_direction_check), style = MaterialTheme.typography.bodySmall)
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handle(intent)
+    }
+
+    private fun handle(intent: Intent?) {
+        Capture.fromIntent(intent)?.let { captured.value = it }
     }
 }

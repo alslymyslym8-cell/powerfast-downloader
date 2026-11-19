@@ -101,7 +101,7 @@ class TextSniffer : ContentDetector {
     }
 
     private fun markup(t: String, lower: String, add: (String, Double, String) -> Unit) {
-        if (lower.startsWith("<?quicktime") && lower.contains("quicktime-media-link")) { add("qtl", 0.95, "<?quicktime media-link?>"); return }
+        if (lower.take(256).contains("<?quicktime") && lower.contains("quicktime-media-link")) { add("qtl", 0.95, "<?quicktime media-link?>"); return }
         if (Regex("^<!doctype\\s+html").containsMatchIn(lower)) { add("html", 0.97, "<!DOCTYPE html>"); return }
         val root = rootElement(t)
         val name = root?.lowercase()?.substringAfter(':')
@@ -137,7 +137,7 @@ class TextSniffer : ContentDetector {
     }
 
     companion object {
-        val HLS_TAGS = listOf("#EXT-X-", "#EXTINF")
+        val HLS_TAGS = listOf("#EXT-X-")
         private val MAIL_HEADERS = listOf("received:", "return-path:", "message-id:", "mime-version:", "subject:", "from:", "to:", "date:")
 
         /**

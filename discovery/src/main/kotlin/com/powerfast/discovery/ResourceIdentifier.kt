@@ -74,7 +74,7 @@ class ResourceIdentifier(
         val ruleResults = if (head.isNotEmpty()) matcher.evaluate(input) else emptyList()
         val partial = ruleResults.filter { it.outcome == MatchOutcome.PARTIAL_PREFIX }
         val notEvaluable = ruleResults.filter { it.outcome == MatchOutcome.NEEDS_MORE_BYTES }
-        for (p in partial) findings += Finding(p.rule.formatId, 0.3, DetectionMethod.MAGIC_BYTES, "truncated input: ${p.detail}")
+        for (p in partial) findings += Finding(p.rule.formatId, 0.4, DetectionMethod.MAGIC_BYTES, "truncated input: ${p.detail}")
 
         // ---- candidates
         val ev = LinkedHashMap<String, MutableList<Evidence>>()
@@ -146,7 +146,12 @@ class ResourceIdentifier(
             if (!c.contentVerified && haveContent && enoughBytes && fe.contentDetectable && !starved) c.copy(confidence = c.confidence * 0.5) else c
         }
         candidates = candidates.sortedWith(compareByDescending<Candidate> { it.contentVerified && it.confidence >= 0.5 }
-            .thenByDescending { it.confidence }.thenByDescending { registries.depth(it.formatId) }.thenBy { it.formatId })
+            .thenByDescending { it.confidence }
+            // Equal confidence: a full match of a more specific child wins; for partial (truncated) evidence the general format wins.
+            .thenByDescending { c -> if (c.evidence.any { it.detail.startsWith("truncated input") }) -registries.depth(c.formatId) else registries.depth(c.formatId) }
+            .thenBy { it.formatId })
+
+        candidates = promoteRefinements(candidates)
 
         // ---- verdict
         val top = candidates.firstOrNull()
@@ -242,6 +247,34 @@ class ResourceIdentifier(
             verdict, best, candidates, conflicts, declared, url, protocol, manifest, prot,
             suggestFileName(best, verdict, cd, url?.fileName), head.size, e.tailBytes?.size ?: 0, needsMore, notes,
         )
+    }
+
+    /**
+     * A content-verified child (docx, cbz, apk, cr2, ...) is a refinement of its content-verified
+     * ancestor (zip, tiff): it is ranked directly before the ancestor even when its own confidence is
+     * lower. Confidences are left as they are, so a weak refinement still yields a weak verdict.
+     */
+    private fun promoteRefinements(list: List<Candidate>): List<Candidate> {
+        val out = list.toMutableList()
+        val refining = setOf(DetectionMethod.ZIP_ENTRIES, DetectionMethod.STRUCTURAL, DetectionMethod.PARENT_REFINEMENT, DetectionMethod.MAGIC_BYTES,
+            DetectionMethod.TEXT_SNIFF, DetectionMethod.ADAPTER)
+        repeat(out.size) {
+            var moved = false
+            for (i in out.indices) {
+                val p = out[i]
+                if (!p.contentVerified) continue
+                val j = (i + 1 until out.size).firstOrNull { k ->
+                    val c = out[k]
+                    c.contentVerified && c.confidence >= 0.5 && p.formatId in registries.ancestors(c.formatId) &&
+                        c.evidence.any { it.method in refining && it.weight >= 0.5 && !it.detail.startsWith("truncated input") }
+                } ?: continue
+                out.add(i, out.removeAt(j))
+                moved = true
+                break
+            }
+            if (!moved) return out
+        }
+        return out
     }
 
     private fun suggestFileName(best: Candidate?, verdict: Verdict, cd: ContentDisposition?, urlName: String?): String? {

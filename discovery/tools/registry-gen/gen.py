@@ -9,7 +9,7 @@ STRUCTURAL = set("""ooxml docx xlsx pptx xps vsix 3mf odf odt ods odp odg epub o
 jar war ear cbz npz usdz kmz scorm imscc ims-package pe pe-dll msdos-exe macho-fat java-class stl h264-es h265-es av1-obu""".split())
 TEXT = set("""html xml json yaml csv tsv text svg hls m3u dash-mpd smooth-client-manifest smooth-server-manifest hds-f4m pls xspf asx smil ram qtl
 srt webvtt ass ssa ttml scc microdvd vobsub-idx sbv lrc sami rss atom plist-xml fb2 kml gpx geojson gltf collada amf x3d ovf metalink nzb
-ics vcard eml mbox mhtml cue obj iges ipynb har intel-hex""".split())
+ics vcard eml mbox mhtml cue stl obj iges ipynb har intel-hex""".split())
 ENCRYPTION = {
  "pdf": "Optional: standard security handler (RC4/AES-128/AES-256 via /Encrypt)",
  "zip": "Optional: ZipCrypto or WinZip AES (general-purpose flag bit 0)",

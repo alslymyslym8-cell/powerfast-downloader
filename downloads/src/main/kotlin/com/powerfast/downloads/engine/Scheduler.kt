@@ -65,7 +65,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val zone = ZoneId.systemDefault()
         val window = DailyWindow.parse(settings.dailyWindow)
         val windowOpen = window == null || window.isOpen(now, zone)
-        fun allowed(task: TaskEntity) = net.allows(settings.networkRule) && net.allows(rule(task))
+        fun allowed(task: TaskEntity) = net.allowsDownload(settings.networkRule, rule(task), task.totalBytes, settings.wifiAboveBytes)
         fun needsUnmetered(task: TaskEntity) =
             settings.networkRule == NetworkRule.UNMETERED_ONLY || rule(task) == NetworkRule.UNMETERED_ONLY
         val tasks = rt.dao.inStates(WORK_STATES)

@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -93,8 +93,10 @@ jobs:
         run: |
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
           echo "Using build-tools $BT"
+          # Every APK must pass: a failure on the left of && would not stop a bash -e loop (IR-10 #18).
           for apk in dist/*.apk; do
-            "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null && echo "16 KB OK: $apk"
+            "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null || { echo "::error::$apk is not 16 KB aligned"; exit 1; }
+            echo "16 KB OK: $apk"
           done
 
   licence:
@@ -103,7 +105,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'

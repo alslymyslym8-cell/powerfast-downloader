@@ -136,7 +136,7 @@ class DrmClassificationTest {
     @Test
     fun manifestDrmPropagatesToTheCapturedItem() {
         val s = SnifferStore()
-        s.add("https://cdn.example/a.m3u8", null, "https://p.example/", "P", CaptureSource.REQUEST, 1)
+        s.add("https://cdn.example/a.m3u8", null, "https://p.example/", "P", DetectionMethod.NETWORK_REQUEST, 1)
         s.attachManifest("https://cdn.example/a.m3u8", ManifestInspector.inspectHls("#EXTM3U\n#EXT-X-KEY:METHOD=SAMPLE-AES,URI=\"skd://x\"\n#EXTINF:1,\na.ts\n")!!)
         assertEquals(Protection.DRM, s.snapshot().single().protection)
         assertEquals(0, s.offerableCount())

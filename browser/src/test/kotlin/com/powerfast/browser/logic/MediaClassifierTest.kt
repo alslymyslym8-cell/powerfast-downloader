@@ -54,14 +54,15 @@ class MediaClassifierTest {
     @Test
     fun snifferListsMediaOnceAndCountsSegments() {
         val s = SnifferStore()
-        assertTrue(s.add("https://cdn.example/master.m3u8", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 1))
-        assertFalse(s.add("https://cdn.example/master.m3u8", null, "https://site.example/p", "Page", CaptureSource.PAGE_SCRIPT, 2))
-        assertFalse(s.add("https://cdn.example/seg1.ts", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 3))
-        assertFalse(s.add("https://cdn.example/app.js", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 3))
-        assertTrue(s.add("https://cdn.example/file.mp4", "video/mp4", "https://site.example/p", "Page", CaptureSource.REQUEST, 4))
+        assertTrue(s.add("https://cdn.example/master.m3u8", null, "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 1))
+        assertFalse(s.add("https://cdn.example/master.m3u8", null, "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 2))
+        assertFalse(s.add("https://cdn.example/seg1.ts", null, "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 3))
+        assertFalse(s.add("https://cdn.example/app.js", null, "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 3))
+        assertTrue(s.add("https://cdn.example/file.mp4", "video/mp4", "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 4))
         assertEquals(2, s.size())
-        assertEquals(1, s.segmentCount)
-        assertEquals(2, s.offerableCount())
+        assertEquals(1, s.segmentTotal())
+        assertEquals(1, s.offerableCount()) // the manifest waits for inspection
+        assertEquals(2, s.badgeCount())
         s.clear()
         assertEquals(0, s.size())
     }
@@ -69,9 +70,9 @@ class MediaClassifierTest {
     @Test
     fun emeMarksEverythingOnThePageProtected() {
         val s = SnifferStore()
-        s.add("https://cdn.example/a.mpd", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 1)
+        s.add("https://cdn.example/a.mpd", null, "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 1)
         s.markEme("com.widevine.alpha")
-        s.add("https://cdn.example/b.mp4", null, "https://site.example/p", "Page", CaptureSource.REQUEST, 2)
+        s.add("https://cdn.example/b.mp4", null, "https://site.example/p", "Page", DetectionMethod.NETWORK_REQUEST, 2)
         val items = s.snapshot()
         assertTrue(items.all { it.protection == Protection.DRM && !it.downloadable })
         assertTrue(items.all { "Widevine" in it.drmSystems })

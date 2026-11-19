@@ -9,7 +9,7 @@
   var sent = {};
   function post(type, url, extra) {
     try {
-      var key = type + '|' + (url || '');
+      var key = type + '|' + (url || '') + '|' + (extra && extra.mime || '');
       if (sent[key] && type !== 'meta') return;
       sent[key] = 1;
       var m = { t: type, u: url || '' };
@@ -43,6 +43,14 @@
     };
   } catch (e) {}
 
+  // SourceBuffer MIME types carry the codecs an MSE player uses.
+  try {
+    if (window.MediaSource && MediaSource.prototype.addSourceBuffer) {
+      var asb = MediaSource.prototype.addSourceBuffer;
+      MediaSource.prototype.addSourceBuffer = function (mime) { post('sb', '', { mime: String(mime).slice(0, 200) }); return asb.apply(this, arguments); };
+    }
+  } catch (e) {}
+
   // fetch / XHR URLs that look like manifests or media files (service-worker requests may not reach WebView).
   try {
     var of = window.fetch;
@@ -59,7 +67,8 @@
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
         var src = el.currentSrc || el.src || el.getAttribute('src');
-        if (!src || /^(blob|data|mediasource):/i.test(src)) continue;
+        if (src && /^(blob|mediasource):/i.test(src)) { post('blob', '', null); continue; }
+        if (!src || /^data:/i.test(src)) continue;
         var a = abs(src);
         if (a && /^https?:/i.test(a)) post('el', a, { mime: el.type || el.getAttribute('type') || '' });
       }

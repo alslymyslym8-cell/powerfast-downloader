@@ -6,9 +6,27 @@ package com.powerfast.browser.logic
  * ContentProtection). ENCRYPTED: HLS AES-128 with an identity key; not offered in R1b either (ODM-0974 key
  * handling waits for legal review). Neither is ever offered for download; no circumvention of any kind.
  */
-enum class Protection { NONE, DRM, ENCRYPTED;
+enum class Protection { NONE, DRM, ENCRYPTED, UNKNOWN;
     val downloadable: Boolean get() = this == NONE
 }
+
+/**
+ * The seven classes of D-105 §7.5. Ordinary encryption, access authentication and commercial DRM are kept apart.
+ * Only UNENCRYPTED and AUTH_REQUIRED (with the user's cookie consent) are ever offered for download.
+ */
+enum class DrmClass {
+    UNENCRYPTED,
+    ENCRYPTED_AUTHORIZED_KEY,   // e.g. HLS AES-128 with a key served to the session; not offered in R1b (legal review, ODM-0974)
+    DRM_PROTECTED,              // CENC / SAMPLE-AES / ContentProtection in the manifest
+    REQUIRES_LICENSE,           // the page asked for an EME key system (licence exchange)
+    AUTH_REQUIRED,              // the server wants a signed-in session (401/403 on inspection)
+    UNSUPPORTED_ENCRYPTION,     // an encryption method we do not know
+    UNKNOWN;                    // not inspected yet or inspection failed for another reason
+
+    val offerable: Boolean get() = this == UNENCRYPTED || this == AUTH_REQUIRED
+}
+
+data class Track(val type: String, val language: String?, val name: String?, val uri: String?)
 
 data class Variant(
     val bandwidth: Long? = null,
@@ -17,6 +35,7 @@ data class Variant(
     val codecs: String? = null,
     val uri: String? = null,
     val audioOnly: Boolean = false,
+    val frameRate: Double? = null,
 ) {
     /** "1080p", "720p" or a bitrate label. */
     val label: String get() = when {
@@ -34,7 +53,12 @@ data class ManifestInfo(
     val isMaster: Boolean,
     val isLive: Boolean,
     val durationSeconds: Double?,
+    val audioTracks: List<Track> = emptyList(),
+    val subtitleTracks: List<Track> = emptyList(),
+    val unknownMethod: String? = null,
 ) {
+    val codecs: List<String> get() = variants.flatMap { v -> v.codecs?.split(',')?.map { it.trim() }.orEmpty() }.filter { it.isNotEmpty() }.distinct()
+    val bestFrameRate: Double? get() = variants.mapNotNull { it.frameRate }.maxOrNull()
     val bestHeight: Int? get() = variants.mapNotNull { it.height }.maxOrNull()
     /** Rough size of the best variant when duration and bitrate are known. */
     val estimatedBytes: Long? get() {
@@ -87,6 +111,9 @@ object ManifestInspector {
         var duration = 0.0
         var sawExtinf = false
         var ended = false
+        var unknown: String? = null
+        val audio = ArrayList<Track>()
+        val subs = ArrayList<Track>()
         var i = 0
         while (i < lines.size) {
             val line = lines[i]
@@ -94,7 +121,8 @@ object ManifestInspector {
                 line.startsWith("#EXT-X-KEY:") || line.startsWith("#EXT-X-SESSION-KEY:") -> {
                     val a = attrs(line.substringAfter(':'))
                     val p = classifyHlsKey(a["METHOD"], a["KEYFORMAT"], a["URI"])
-                    if (p != Protection.NONE) {
+                    if (p == Protection.UNKNOWN) { unknown = a["METHOD"]; if (protection == Protection.NONE || protection == Protection.ENCRYPTED) protection = p }
+                    else if (p != Protection.NONE) {
                         if (p == Protection.DRM || protection == Protection.NONE) protection = p
                         val fmt = a["KEYFORMAT"]?.lowercase()
                         val uri = a["URI"]?.lowercase()
@@ -111,7 +139,15 @@ object ManifestInspector {
                     val uri = lines.drop(i + 1).firstOrNull { !it.startsWith("#") }
                     val (w, h) = resolution(a["RESOLUTION"])
                     val codecs = a["CODECS"]
-                    variants.add(Variant(a["BANDWIDTH"]?.toLongOrNull(), w, h, codecs, uri, audioOnly = h == null && codecs != null && !codecs.contains("avc") && !codecs.contains("hvc") && !codecs.contains("hev") && !codecs.contains("vp0") && !codecs.contains("av01")))
+                    variants.add(Variant(a["BANDWIDTH"]?.toLongOrNull(), w, h, codecs, uri, audioOnly = h == null && codecs != null && !codecs.contains("avc") && !codecs.contains("hvc") && !codecs.contains("hev") && !codecs.contains("vp0") && !codecs.contains("av01"), frameRate = a["FRAME-RATE"]?.toDoubleOrNull()))
+                }
+                line.startsWith("#EXT-X-MEDIA:") -> {
+                    val a = attrs(line.substringAfter(':'))
+                    val t = Track(a["TYPE"].orEmpty(), a["LANGUAGE"], a["NAME"], a["URI"])
+                    when (a["TYPE"]?.uppercase()) {
+                        "AUDIO" -> audio.add(t)
+                        "SUBTITLES", "CLOSED-CAPTIONS" -> subs.add(t)
+                    }
                 }
                 line.startsWith("#EXTINF:") -> {
                     sawExtinf = true
@@ -129,6 +165,9 @@ object ManifestInspector {
             isMaster = master,
             isLive = !master && sawExtinf && !ended,
             durationSeconds = if (sawExtinf && ended) duration else null,
+            audioTracks = audio,
+            subtitleTracks = subs,
+            unknownMethod = unknown,
         )
     }
 
@@ -139,7 +178,7 @@ object ManifestInspector {
         if (m.startsWith("SAMPLE-AES")) return Protection.DRM
         if (fmt != null && fmt != "identity") return Protection.DRM
         if (uri != null && uri.trim().lowercase().startsWith("skd://")) return Protection.DRM
-        return if (m == "AES-128") Protection.ENCRYPTED else Protection.DRM // unknown methods: treat as protected
+        return if (m == "AES-128") Protection.ENCRYPTED else Protection.UNKNOWN // unknown method: never offered
     }
 
     /** Null when the text is not a DASH MPD. */
@@ -165,7 +204,18 @@ object ManifestInspector {
             val mime = (a["mimeType"] ?: parent["mimeType"] ?: parent["contentType"] ?: "").lowercase()
             val w = (a["width"] ?: parent["width"])?.toIntOrNull()
             val h = (a["height"] ?: parent["height"])?.toIntOrNull()
-            variants.add(Variant(a["bandwidth"]?.toLongOrNull(), w, h, a["codecs"] ?: parent["codecs"], a["id"], audioOnly = mime.startsWith("audio") || (h == null && mime.contains("audio"))))
+            if (mime.startsWith("text") || mime.contains("ttml") || mime.contains("vtt") || (parent["contentType"] ?: "") == "text") continue
+            variants.add(Variant(a["bandwidth"]?.toLongOrNull(), w, h, a["codecs"] ?: parent["codecs"], a["id"], audioOnly = mime.startsWith("audio") || (h == null && mime.contains("audio")), frameRate = frameRate(a["frameRate"] ?: parent["frameRate"])))
+        }
+        val audio = ArrayList<Track>()
+        val subs = ArrayList<Track>()
+        for ((_, a) in sets) {
+            val mime = (a["mimeType"] ?: "").lowercase()
+            val ct = (a["contentType"] ?: "").lowercase()
+            when {
+                ct == "audio" || mime.startsWith("audio") -> audio.add(Track("AUDIO", a["lang"], a["label"], null))
+                ct == "text" || mime.startsWith("text") || mime.contains("ttml") || mime.contains("vtt") -> subs.add(Track("SUBTITLES", a["lang"], a["label"], null))
+            }
         }
         val live = mpdAttrs["type"].equals("dynamic", ignoreCase = true)
         return ManifestInfo(
@@ -176,6 +226,8 @@ object ManifestInspector {
             isMaster = true,
             isLive = live,
             durationSeconds = if (live) null else isoDuration(mpdAttrs["mediaPresentationDuration"]),
+            audioTracks = audio,
+            subtitleTracks = subs,
         )
     }
 
@@ -190,6 +242,15 @@ object ManifestInspector {
     private fun resolution(v: String?): Pair<Int?, Int?> {
         val parts = v?.lowercase()?.split('x') ?: return null to null
         return parts.getOrNull(0)?.toIntOrNull() to parts.getOrNull(1)?.toIntOrNull()
+    }
+
+    /** "25", "30000/1001" -> fps. */
+    fun frameRate(v: String?): Double? {
+        if (v.isNullOrBlank()) return null
+        val parts = v.split('/')
+        val n = parts[0].toDoubleOrNull() ?: return null
+        val d = parts.getOrNull(1)?.toDoubleOrNull() ?: 1.0
+        return if (d > 0) n / d else null
     }
 
     /** ISO-8601 duration such as PT1H2M3.5S (days accepted). */

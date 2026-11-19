@@ -1,5 +1,6 @@
 package com.powerfast.core.engine
 
+import com.powerfast.core.journal.BlockHash
 import com.powerfast.core.journal.Journal
 import com.powerfast.core.journal.JournalState
 import com.powerfast.core.journal.SegmentRecord
@@ -39,6 +40,12 @@ data class DownloadConfig(
     val maxRetryAfterMs: Long = 30_000,
     val dynamicSplit: Boolean = true,
     val presize: Boolean = true,
+    /** Block ledger (N-004): block size in bytes; 0 = off. Used only if the journal stores blocks. */
+    val blockSize: Long = 0,
+    /** Ledger blocks of the last N ticks are re-read and compared on resume (Database_Design §4.4). */
+    val ledgerRecheckTicks: Int = 2,
+    /** At most this many blocks are hashed per checkpoint (bounds the read-back after an upgrade). */
+    val maxLedgerBlocksPerTick: Int = 64,
 )
 
 enum class DownloadStatus { COMPLETE, PAUSED, FAILED }
@@ -169,6 +176,12 @@ class SegmentedDownloader(
 
     @Volatile private var paused = false
 
+    private val ledgerOn = config.blockSize > 0 && journal.supportsBlocks
+    /** Block indices already in the ledger; used only under [checkpointLock] or before workers start. */
+    private val ledgered = HashSet<Long>()
+    @Volatile var ledgerMismatches = 0
+        private set
+
     /** Stops all transfers by closing their calls. Storage stays open (OT-6). */
     fun pause() {
         paused = true
@@ -199,6 +212,7 @@ class SegmentedDownloader(
                 synchronized(segLock) { segments.forEach { it.offset = it.start } }
             } else {
                 verifyCommittedTails(existing.segments)
+                if (ledgerOn) verifyLedger()
             }
             resumedFrom = synchronized(segLock) { segments.sumOf { it.offset - it.start } }
             listener.onEvent("resume: $resumedFrom of $totalSize bytes committed")
@@ -229,6 +243,7 @@ class SegmentedDownloader(
                 nextIndex.set(segments.size)
             }
             rangeMode = computeRangeMode()
+            if (ledgerOn) journal.clearBlocks()
             if (config.presize) storage.presize(totalSize)
             checkpoint(complete = false, CheckpointCause.START) // ADR-004 rule 9: the first journal write at task start
         }
@@ -310,9 +325,12 @@ class SegmentedDownloader(
             val synced = System.nanoTime()
             // The CRC covers only bytes below the copied offsets, which were written before the sync began.
             val records = if (rangeMode) copied.map { withTailCrc(it) } else copied
+            val blocks = if (ledgerOn && rangeMode && tailCheckSupported) newLedgerBlocks(records, seq + 1) else emptyList()
             val crcDone = System.nanoTime()
             seq += 1
-            journal.commit(JournalState(taskId, url, totalSize, validator, records, complete, seq))
+            val state = JournalState(taskId, url, totalSize, validator, records, complete, seq)
+            if (ledgerOn) journal.commit(state, blocks) else journal.commit(state)
+            blocks.forEach { ledgered += it.index }
             val ended = System.nanoTime()
             val micros = (ended - started) / 1_000
             val syncMicros = (synced - started) / 1_000
@@ -389,6 +407,73 @@ class SegmentedDownloader(
                 synchronized(segLock) { segments[i].offset = segments[i].start }
             }
         }
+    }
+
+    /** Blocks wholly inside committed bytes, in file order ([limit] at most, skipping [skip]). */
+    private fun coveredBlocks(records: List<SegmentRecord>, limit: Int, skip: Set<Long>): List<Long> {
+        val b = config.blockSize
+        val merged = ArrayList<LongArray>()
+        records.filter { it.committed > it.start }.sortedBy { it.start }.forEach { r ->
+            val last = merged.lastOrNull()
+            if (last != null && r.start <= last[1]) last[1] = maxOf(last[1], r.committed) else merged += longArrayOf(r.start, r.committed)
+        }
+        val out = ArrayList<Long>()
+        for (iv in merged) {
+            var i = (iv[0] + b - 1) / b
+            while (out.size < limit) {
+                val from = i * b
+                val to = minOf(from + b, totalSize)
+                if (from >= totalSize || to > iv[1]) break
+                if (i !in skip) out += i
+                i++
+            }
+            if (out.size >= limit) break
+        }
+        return out
+    }
+
+    private fun newLedgerBlocks(records: List<SegmentRecord>, tick: Long): List<BlockHash> = try {
+        coveredBlocks(records, config.maxLedgerBlocksPerTick, ledgered).map { i ->
+            val from = i * config.blockSize
+            BlockHash(i, crcOf(from, minOf(from + config.blockSize, totalSize)), tick)
+        }
+    } catch (_: UnsupportedOperationException) {
+        tailCheckSupported = false
+        emptyList()
+    }
+
+    /**
+     * Block-ledger resume check (N-004): blocks committed in the last [DownloadConfig.ledgerRecheckTicks] ticks are
+     * re-read and compared. A block whose bytes differ moves its segment back to the block start; ledger rows
+     * that no longer lie in committed bytes are dropped so they are hashed again.
+     */
+    private fun verifyLedger() {
+        val blocks = journal.loadBlocks()
+        if (blocks.isEmpty()) return
+        ledgered.addAll(blocks.map { it.index })
+        val maxSeq = blocks.maxOf { it.seq }
+        val recent = blocks.filter { it.seq > maxSeq - config.ledgerRecheckTicks.coerceAtLeast(1) }
+        for (blk in recent) {
+            val from = blk.index * config.blockSize
+            val to = minOf(from + config.blockSize, totalSize)
+            val ok = try {
+                to <= storage.length() && crcOf(from, to) == blk.crc
+            } catch (_: UnsupportedOperationException) {
+                return
+            } catch (e: IOException) {
+                false
+            }
+            if (!ok) {
+                ledgerMismatches++
+                listener.onEvent("block ${blk.index}: ledger check failed; re-downloading from offset $from")
+                synchronized(segLock) {
+                    segments.filter { it.start < to && it.offset > from }.forEach { it.offset = maxOf(it.start, from) }
+                }
+            }
+        }
+        val committedNow = synchronized(segLock) { segments.map { it.toRecord() } }
+        val stillCovered = coveredBlocks(committedNow, Int.MAX_VALUE, emptySet()).toHashSet()
+        ledgered.retainAll(stillCovered)
     }
 
     private sealed class ProbeOutcome {

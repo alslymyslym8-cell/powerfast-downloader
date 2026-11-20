@@ -511,7 +511,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     private val random = SecureRandom()
 
     companion object {
-        const val SCHEMA_VERSION = 2
+        const val SCHEMA_VERSION = 4
         const val DIAGNOSTIC_EVENTS = 500
     }
 }

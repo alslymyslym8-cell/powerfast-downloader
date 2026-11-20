@@ -128,6 +128,21 @@ internal class HostManager(private val context: Context, private val onAttached:
     /** A persisted wake-up for tasks that wait for a network or a start time (survives reboot). */
     fun scheduleWake(unmeteredOnly: Boolean, delayMs: Long?) = scheduleJob(JOB_WAKE, unmeteredOnly, delayMs)
 
+    /** Connectivity and battery waits may belong to different downloads; keep this wake independent. */
+    fun schedulePowerWake() {
+        runCatching {
+            val js = context.getSystemService(JobScheduler::class.java)
+            if (js.getPendingJob(JOB_POWER) == null) {
+                js.schedule(JobInfo.Builder(JOB_POWER, ComponentName(context, DownloadsJobService::class.java))
+                    .setRequiresCharging(true).setPersisted(true).build())
+            }
+        }
+    }
+
+    fun cancelPowerWake() {
+        runCatching { context.getSystemService(JobScheduler::class.java).cancel(JOB_POWER) }
+    }
+
     fun cancelWake() {
         runCatching { context.getSystemService(JobScheduler::class.java).cancel(JOB_WAKE) }
     }
@@ -169,5 +184,6 @@ internal class HostManager(private val context: Context, private val onAttached:
         const val JOB_RUN = 0x5046_0001
         const val JOB_WAKE = 0x5046_0002
         const val JOB_UIDT = 0x5046_0003
+        const val JOB_POWER = 0x5046_0004
     }
 }

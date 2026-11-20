@@ -22,6 +22,8 @@ enum class WaitReason {
     OUTSIDE_WINDOW,
     /** QUEUED: the per-host limit of simultaneous downloads is reached. */
     HOST_LIMIT,
+    LOW_BATTERY,
+    CHARGING_REQUIRED,
 }
 
 /** Duplicate-link and file-exists policy (A-0136, A-0148). */
@@ -147,6 +149,9 @@ data class Settings(
     val maxRetries: Int? = null,
     /** When set, require Wi-Fi for tasks larger than this many bytes. */
     val wifiAboveBytes: Long? = null,
+    val requireCharging: Boolean = false,
+    val lowBatteryPercent: Int = 0,
+    val mobileParallelLimit: Int? = null,
 )
 
 /** Everything the UI may ask of the download service. Implemented in :downloads. */

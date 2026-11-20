@@ -16,7 +16,7 @@ import java.io.File
  */
 @Database(
     entities = [TaskEntity::class, SegmentEntity::class, SettingsEntity::class, SourceEntity::class, BlockHashEntity::class, EventEntity::class],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class DownloadsDatabase : RoomDatabase() {
@@ -82,13 +82,21 @@ abstract class DownloadsDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE settings ADD COLUMN requireCharging INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE settings ADD COLUMN lowBatteryPercent INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE settings ADD COLUMN mobileParallelLimit INTEGER")
+            }
+        }
+
         fun builder(context: Context, name: String?): RoomDatabase.Builder<DownloadsDatabase> {
             val b = if (name == null) {
                 Room.inMemoryDatabaseBuilder(context.applicationContext, DownloadsDatabase::class.java)
             } else {
                 Room.databaseBuilder(context.applicationContext, DownloadsDatabase::class.java, name)
             }
-            return b.addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+            return b.addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(object : Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {

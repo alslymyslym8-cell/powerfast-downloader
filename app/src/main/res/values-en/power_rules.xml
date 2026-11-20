@@ -1,0 +1,6 @@
+<resources>
+    <string name="only_charging">Download only when charging</string>
+    <string name="low_battery">Pause below this battery level</string>
+    <string name="mobile_parallel">Maximum simultaneous downloads on mobile data</string>
+    <string name="battery_percent_value">%1$s%%</string>
+</resources>

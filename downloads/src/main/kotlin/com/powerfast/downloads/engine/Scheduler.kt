@@ -62,6 +62,8 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
     private fun evaluate() {
         val settings = rt.settingsNow()
         val net = rt.network.state
+        val parallel = net.parallelLimit(settings.maxParallelDownloads, settings.mobileParallelLimit)
+        val powerWait = rt.power.state.waitReason(settings)
         val now = System.currentTimeMillis()
         val zone = ZoneId.systemDefault()
         val window = DailyWindow.parse(settings.dailyWindow)
@@ -82,13 +84,14 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         for ((id, r) in running) {
             val t = byId[id] ?: continue
             when {
+                powerWait != null -> r.stop(TaskRunner.Stop.YIELD)
                 !allowed(t) -> r.stop(TaskRunner.Stop.NETWORK, rt.network.waitState(net))
                 !windowOpen -> r.stop(TaskRunner.Stop.WINDOW)
                 SpaceRule.shouldPause(free, threshold, null) -> r.stop(TaskRunner.Stop.LOW_SPACE)
             }
         }
         val runningCandidates = running.keys.mapNotNull { byId[it] }.map { QueueSelector.Candidate(it.id, it.queuePosition, true) }
-        QueueSelector.excess(runningCandidates, settings.maxParallelDownloads).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
+        QueueSelector.excess(runningCandidates, parallel).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
 
         // 1b. Tasks paused for low space resume when space returns (API §2.2).
         for (t in lowSpacePaused) {
@@ -105,6 +108,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         // 2. Waiting tasks: park (network, portal, window, schedule, back-off, space) or make candidates.
         val candidates = ArrayList<TaskEntity>()
         var nextWake: Long? = null
+        var waitingForPower = false
         var waitingForNetwork = false
         var unmeteredOnly = true
         fun wakeAt(at: Long) { nextWake = minOf(nextWake ?: at, at) }
@@ -141,6 +145,13 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 if (state != wait || t.waitReason != null) rt.mutate(t.id, { it.state == t.state }) { it.copy(state = wait.name, waitReason = null) }
                 continue
             }
+            if (powerWait != null) {
+                waitingForPower = true
+                if (state != DownloadState.QUEUED || t.waitReason != powerWait.name) {
+                    rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.QUEUED.name, waitReason = powerWait.name) }
+                }
+                continue
+            }
             if (!windowOpen) {
                 if (!outsideWindow) {
                     rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name) }
@@ -175,7 +186,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             // A-0513: at most N downloads per host at once (0 = no limit).
             val runningByHost = stillRunning.keys.mapNotNull { byId[it] ?: rt.dao.get(it) }
                 .mapNotNull { UrlKey.host(it.url) }.groupingBy { it }.eachCount()
-            val free0 = (settings.maxParallelDownloads.coerceAtLeast(1) - stillRunning.size).coerceAtLeast(0)
+            val free0 = (parallel.coerceAtLeast(1) - stillRunning.size).coerceAtLeast(0)
             val waiting = candidates.map { HostLimits.Waiting(it.id, it.queuePosition, UrlKey.host(it.url)) }
             val toStart = HostLimits.select(waiting, runningByHost, free0, settings.maxDownloadsPerHost)
             if (settings.maxDownloadsPerHost > 0 && toStart.size < free0) {
@@ -198,6 +209,9 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         if (!wantHost && synchronized(runners) { runners.isEmpty() }) {
             rt.hosts.releaseAll()
         }
+
+        if (waitingForPower) rt.hosts.schedulePowerWake()
+        if (tasks.isEmpty()) rt.hosts.cancelPowerWake()
 
         // System alarm for scheduled starts and daily-window changes (exact when allowed; B-0591).
         val scheduledStarts = tasks.filter { it.state == DownloadState.SCHEDULED.name && it.waitReason == null }.mapNotNull { it.scheduledAt }

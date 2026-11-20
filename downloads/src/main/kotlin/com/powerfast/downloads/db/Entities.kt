@@ -127,6 +127,9 @@ data class SettingsEntity(
     @ColumnInfo(defaultValue = "2") val checkpointSeconds: Int = 2,
     val maxRetries: Int? = null,
     val wifiAboveBytes: Long? = null,
+    @ColumnInfo(defaultValue = "0") val requireCharging: Boolean = false,
+    @ColumnInfo(defaultValue = "0") val lowBatteryPercent: Int = 0,
+    val mobileParallelLimit: Int? = null,
 )
 
 /** `source` (Database_Design §4.2): every URL of a task; rank 0 = primary. The task row's url is the active one. */

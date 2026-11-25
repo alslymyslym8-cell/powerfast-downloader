@@ -74,7 +74,7 @@ object HtmlLinks {
         return out.values.toList()
     }
 
-    internal fun attrs(s: String): Map<String, String> {
+    fun attrs(s: String): Map<String, String> {
         val out = HashMap<String, String>()
         for (m in attr.findAll(s)) out.putIfAbsent(m.groupValues[1].lowercase(), m.groupValues[2].ifEmpty { m.groupValues[3].ifEmpty { m.groupValues[4] } })
         return out

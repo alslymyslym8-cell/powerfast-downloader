@@ -92,7 +92,7 @@ object IntentSpec {
         str(EXTRA_USER_AGENT)?.let { if (validHeader("User-Agent", it)) headers["User-Agent"] = it }
 
         val connections = when (val v = values[EXTRA_CONNECTIONS]) { is Int -> v; is String -> v.toIntOrNull(); else -> null }?.coerceIn(1, 16)
-        val checksum = str(EXTRA_CHECKSUM)?.takeIf { Regex("^(md5|sha1|sha256|sha512):[0-9a-fA-F]{32,128}$").matches(it) }?.lowercase()
+        val checksum = str(EXTRA_CHECKSUM)?.lowercase()?.takeIf { Regex("^(md5|sha1|sha256|sha512):[0-9a-f]{32,128}$").matches(it) }
         return Request(entries, headers, checksum, connections, bool(EXTRA_WIFI_ONLY), bool(EXTRA_START_PAUSED), bool(EXTRA_BACKGROUND),
             bool(EXTRA_FORCE_EDITOR), bool(EXTRA_SECURE_URI), bool(EXTRA_HIDE_BROWSER_OPTION), rejected)
     }

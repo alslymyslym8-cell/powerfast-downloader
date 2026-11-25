@@ -11,7 +11,7 @@ data class FoundLink(val url: String, val kind: LinkKind)
  */
 object LinkExtractor {
     private val linkRegex = Regex("""(?i)\b(?:https?|ftps?|sftp)://[^\s<>"'«»]+|magnet:\?[^\s<>"'«»]+""")
-    private const val TRAILING = ".,;:)]}!?،»\"'"
+    private const val TRAILING = ".,;:)]}!?،؟؛»\"'"
 
     fun kindOf(url: String): LinkKind? {
         val u = url.trim().lowercase()
@@ -40,7 +40,7 @@ object LinkExtractor {
     fun first(text: CharSequence): FoundLink? = all(text, 1).firstOrNull()
 
     /** Strips sentence punctuation; a closing bracket is kept when the link has its opening one. */
-    internal fun clean(raw: String): String {
+    fun clean(raw: String): String {
         var s = raw
         while (s.isNotEmpty() && s.last() in TRAILING) {
             val c = s.last()
@@ -125,7 +125,7 @@ object SignedUrls {
     fun isExpired(info: Info, nowEpochSeconds: Long): Boolean = info.expiresAtEpochSeconds?.let { it <= nowEpochSeconds } ?: false
 
     /** 20261125T101500Z -> epoch seconds (UTC). */
-    internal fun amzDate(s: String): Long? {
+    fun amzDate(s: String): Long? {
         val m = Regex("""^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$""").find(s) ?: return null
         val (y, mo, d, h, mi, se) = m.destructured
         return runCatching {

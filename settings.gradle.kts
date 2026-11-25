@@ -30,3 +30,4 @@ include(":updater")      // Self-update (ADR-015): manifest, verification, Packa
 // R4 (D-105 placement): plug-ins and universal sources — pure JVM modules.
 include(":plugins")      // plug-in manifest, signed data-only packages, permissions, hooks, event rules, sandbox broker
 include(":extractors")   // generic + declarative extractors (JSON-LD, OpenGraph, HTML5, oEmbed, feeds, M3U), formats, playlists, subtitles, metadata
+include(":cloud")        // OAuth 2.0 + PKCE, Drive/Dropbox/OneDrive adapters, tus/S3/Google resumable uploads, relay, sync safety, encrypted backup

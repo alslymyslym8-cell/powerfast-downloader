@@ -84,3 +84,9 @@ No password, signing key, keystore or access token has been created or stored an
 - Emulator tests (branch powercut-emulator): run 1 failed libpulse0 (fixed), run 2 failed AVD path (fixed, rerunning). Results → branch device-results.
 - Next: merge integrate → main, send APK; merge r1a-inc2; merge discovery and wire probe; analyse device results, close R0; R1a increment 3; R1a exit review.
 - Open counsel point: plain AES-128 HLS (streams allows by policy flag, browser refuses) — align once counsel answers; default to refusing in the browser and allowing in streams is inconsistent → lead to decide (recommend: refuse both until counsel, D-106 pending).
+
+## Update 2026-11-25 06:05
+- Sponsor: all work on Claude Opus 5.5 (new agents spawned with model opus). Check all teams and the emulator run every 15 minutes. Sponsor asleep; full permissions (D-111).
+- main now has: R1a inc 1–2, R1b torrent/streams/browser, :discovery + discovery-fix, :updater (wired; needs a public update URL from the sponsor).
+- Running teams: R1a A (r1a-inc3, C1), R1a B (r1a-team-b, A*/B*/IN), R1a C (r1a-team-c, C2–C9), R1b (team-r1b-complete), protocols (feat-protocols), media (feat-media), R2a, R2b, R3, R4, R5 (team-*), emulator harness + real-app smoke (powercut-emulator). Brief: /home/claude/r1a/TEAM_BRIEF.md (copy on project-docs r1a/).
+- CI: artifact storage quota hit → APKs published from the build job; device tests hand over via the Actions cache.

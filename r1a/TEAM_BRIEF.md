@@ -21,7 +21,7 @@ You are one of several release teams building PowerFast Downloader (Android, Kot
 - Permissive licences only (LGPL only as a separately distributed dynamic module, never bundled without the lead). Record new dependencies in docs/DEPENDENCIES.md.
 - D-107: never call anything «Fully Supported» without an emulator/device test; JVM-tested = «Partially Supported».
 - No keys/passwords in commits. Commit messages end with exactly:
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FQPWVf8YFVPT75gpbPjWyB
 - Arabic + English UI, RTL-safe, TalkBack labels, 48 dp targets.
 
@@ -30,3 +30,8 @@ Coverage counts before/after (DONE/PARTIAL/NOT DONE/held), what was built, modul
 
 ## Update 2026-11-25 05:50 — CI artifact quota
 If CI fails only on `upload-artifact` ("Artifact storage quota has been hit"): `git merge main` — main's ci.yml now keeps artifacts 2 days and does not fail the build on upload errors. Do not otherwise edit the upload steps.
+
+## Update 2026-11-25 06:05 — model and attribution
+The sponsor asked that all work run on Claude Opus 5.5. Commit messages now end with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FQPWVf8YFVPT75gpbPjWyB

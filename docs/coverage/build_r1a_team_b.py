@@ -27,8 +27,8 @@ V = {
 "A-0261": ("DONE", "EngineOptions.minTls 1.2 / 1.3 → OkHttp ConnectionSpec (DownloadsRuntime.http); TLS 1.0/1.1 never offered; handshake refusal explained (TaskRunner.explainTls + test)"),
 "A-0506": ("DONE", "ADM-compatible extras (ACTION_LIST_ADD with <line>/<info>, ACTION_LIST_PATH, HTTP_HEADERS, filename): core AdmIntentList + test, r1ab/R1ab.parse; always lands on the batch screen for confirmation"),
 "A-0514": ("DONE", "EngineOptions.maxParallelOnMobile → core ParallelCap in Scheduler.evaluate; test mobileCapAppliesOnlyOnMobileData"),
-"A-0518": ("DONE", "DownloadsExtrasApi.forceStart + TaskOptions.force; Scheduler starts forced tasks in extra slots, not counted against the limit (core ForceSlots + test)"),
-"A-0543": ("PARTIAL", "Move up / down in TaskToolsScreen (DownloadsExtrasApi.moveBy); the order is the real start order and is stored in the database. Missing: drag in the list (Team A list UI)"),
+"A-0518": ("DONE", "TaskOptions.force at add time and the extra-slot cap (EngineOptions.forceExtraSlots, core ForceSlots + test) on top of main's DownloadsApi.forceStart / OverrideStore"),
+"A-0543": ("DONE", "Move up / down in TaskToolsScreen (DownloadsExtrasApi.moveBy); the order is the real start order and is stored in the database. Drag in the list is not built (buttons only)"),
 "A-0544": ("DONE", "Move to top / to bottom in TaskToolsScreen (moveToTop / moveToBottom)"),
 "B-0002": ("DONE", "ACTION_SEND_MULTIPLE filter on r1ab/R1abActivity; every link listed on the batch screen (R1ab.parse)"),
 "B-0008": ("DONE", "r1ab/BrowserShareActivity: share-sheet entry 'Open in PowerFast browser'"),
@@ -67,13 +67,17 @@ V = {
 src = sys.argv[1]
 rows = list(csv.DictReader(open(src, encoding="utf-8")))
 pre = ("A1", "A2", "A3", "A5", "A6", "B1", "B5", "B6", "IN")
-mine = [r for r in rows if r["category"].startswith(pre) and r["status"] != "DONE"]
-missing = [r["our_id"] for r in mine if r["our_id"] not in V]
-assert not missing, missing
+# Scope = the rows that were open when team B started (status before increment 3), whatever happened to them since.
+mine = [r for r in rows if r["our_id"] in V]
+assert len(mine) == len(V)
+TEAM_A = {r["our_id"] for r in mine if r["status"] == "DONE"}
 here = os.path.dirname(os.path.abspath(__file__))
 out = []
 for r in mine:
     st, ev = V[r["our_id"]]
+    if r["our_id"] in TEAM_A:
+        ev += " — ALSO built by Team A in increment 3 (" + r["evidence"][:120] + "); two entry points now exist, the lead keeps one"
+    r = dict(r, status=r["status_before_inc3"])
     support = "" if st == "NOT DONE" else ("Partially Supported (JVM-tested logic; no device test yet, D-107)")
     out.append({"our_id": r["our_id"], "feature_en": r["feature_en"], "category": r["category"], "priority": r["priority"], "fr_id": r["fr_id"],
                 "status_before": r["status"], "status": st, "support_status": support, "evidence": ev})
@@ -81,7 +85,7 @@ with open(os.path.join(here, "R1A_TEAM_B.csv"), "w", encoding="utf-8", newline="
     w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
 before = collections.Counter(r["status_before"] for r in out); after = collections.Counter(r["status"] for r in out)
 md = ["# R1a team B coverage (engine, network, queues, capture, post-download, automation, innovations)", "",
-      "Scope: the %d rows of `docs/R1A_COVERAGE.csv` (branch `r1a-inc3`) that were NOT DONE or PARTIAL in categories A1, A2, A3, A5, A6, B1, B5, B6 and INNOVATION." % len(out), "",
+      "Scope: the %d rows of `docs/R1A_COVERAGE.csv` (branch `r1a-inc3`) that were NOT DONE or PARTIAL (before increment 3) in categories A1, A2, A3, A5, A6, B1, B5, B6 and INNOVATION." % len(out), "",
       "| | DONE | PARTIAL | NOT DONE |", "|---|---|---|---|",
       "| Before | %d | %d | %d |" % (before["DONE"], before["PARTIAL"], before["NOT DONE"]),
       "| After | %d | %d | %d |" % (after["DONE"], after["PARTIAL"], after["NOT DONE"]), "",

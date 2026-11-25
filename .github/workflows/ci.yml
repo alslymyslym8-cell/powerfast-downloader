@@ -107,6 +107,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: debug-apks
           path: dist/*.apk
           if-no-files-found: warn
@@ -114,7 +115,9 @@ jobs:
       - name: Upload dependency lists
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # artifact storage quota must not fail the build
         with:
+          retention-days: 2
           name: dependency-lists
           path: dist/*.txt
           if-no-files-found: warn
@@ -122,7 +125,9 @@ jobs:
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # artifact storage quota must not fail the build
         with:
+          retention-days: 2
           name: core-test-reports
           path: |
             core/build/reports/tests/test/
@@ -142,7 +147,9 @@ jobs:
       - name: Upload Room schema (main.db; commit it to downloads/schemas when it changes)
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # artifact storage quota must not fail the build
         with:
+          retention-days: 2
           name: room-schema
           path: |
             downloads/schemas/
@@ -189,7 +196,9 @@ jobs:
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # artifact storage quota must not fail the build
         with:
+          retention-days: 2
           name: licence-reports
           path: |
             core/build/reports/dependency-license/

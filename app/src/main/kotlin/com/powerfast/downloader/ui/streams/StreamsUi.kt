@@ -131,6 +131,9 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
                 if (j.state == StreamJobState.DOWNLOADING && j.bytesPerSecond > 0) Fmt.isolate(speedText(j.bytesPerSecond)) else null,
             ).joinToString(" · ")
             Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (e.linkRefreshed && j.state != StreamJobState.COMPLETED) {
+                Text(stringResource(R.string.r1b_stream_link_refreshed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (failure != null && j.state == StreamJobState.FAILED) {
                 Text(failure, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }

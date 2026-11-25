@@ -23,7 +23,7 @@ import com.powerfast.torrent.TorrentErrorKind
 import com.powerfast.torrent.TorrentState
 import java.util.Locale
 
-/** Formatting shared by the torrent screens; digits follow the device locale (Arabic-Indic where the locale uses them). */
+/** Formatting shared by the torrent screens. Western digits and "." like the app's own formatter (Audit UI-12: rows mixed digit styles). */
 object Fmt {
     fun bytes(b: Long?): String {
         if (b == null || b < 0) return "—"
@@ -31,19 +31,20 @@ object Fmt {
         var v = b.toDouble()
         var u = 0
         while (v >= 1024 && u < units.size - 1) { v /= 1024; u++ }
-        return if (u == 0) "${b} B" else String.format(Locale.getDefault(), if (v >= 100) "%.0f %s" else "%.1f %s", v, units[u])
+        return if (u == 0) "${b} B" else String.format(Locale.US, if (v >= 100) "%.0f %s" else "%.1f %s", v, units[u])
     }
 
     fun rate(bps: Long): String = bytes(bps) + "/s"
 
-    fun percent(f: Float): String = String.format(Locale.getDefault(), "%.0f%%", (f * 100).coerceIn(0f, 100f))
+    fun percent(f: Float): String = String.format(Locale.US, "%.0f%%", if (f.isNaN()) 0f else (f * 100).coerceIn(0f, 100f))
 
-    fun ratio(r: Double): String = String.format(Locale.getDefault(), "%.2f", r)
+    fun ratio(r: Double): String = String.format(Locale.US, "%.2f", r)
 
     fun duration(seconds: Long): String {
-        val h = seconds / 3600
-        val m = (seconds % 3600) / 60
-        return String.format(Locale.getDefault(), "%d:%02d", h, m)
+        val s = seconds.coerceAtLeast(0)
+        val h = s / 3600
+        val m = (s % 3600) / 60
+        return String.format(Locale.US, "%d:%02d", h, m)
     }
 
     @StringRes fun state(s: TorrentState): Int = when (s) {

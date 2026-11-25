@@ -159,4 +159,7 @@
     <string name="pft_enc_require">Require</string>
     <string name="pft_enc_disable">Off</string>
     <string name="pft_set_ip_note">Peers can see your IP address while you download or seed.</string>
+    <!-- Audit UI-1: remove confirmation -->
+    <string name="pft_remove_confirm">Remove “%1$s” from the list? The downloaded files are kept.</string>
+    <string name="pft_remove_data_confirm">Remove “%1$s” and delete its downloaded files? This cannot be undone.</string>
 </resources>

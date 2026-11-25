@@ -120,7 +120,12 @@ private fun Section(title: Int) {
 
 @Composable
 private fun NumberField(label: Int, value: String, decimal: Boolean = false, onCommit: (String) -> Unit) {
-    var text by remember(value) { mutableStateOf(value) }
+    // Audit UI-6: remember(value) reset the field on every commit ("1." became "1.0", so typing 1.5 gave 1.05).
+    // Keep the typed text; take the stored value only when it means a different number.
+    var text by remember { mutableStateOf(value) }
+    androidx.compose.runtime.LaunchedEffect(value) {
+        if (text.toDoubleOrNull() != value.toDoubleOrNull()) text = value
+    }
     OutlinedTextField(
         value = text,
         onValueChange = { t ->

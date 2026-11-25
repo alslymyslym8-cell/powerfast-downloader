@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -116,8 +117,26 @@ private fun Actions(
         else OutlinedButton(onClick = onPause) { Text(stringResource(R.string.pft_pause)) }
         TextButton(onClick = onRecheck) { Text(stringResource(R.string.pft_recheck)) }
         TextButton(onClick = onAnnounce) { Text(stringResource(R.string.pft_announce)) }
-        TextButton(onClick = { onRemove(false) }) { Text(stringResource(R.string.pft_remove)) }
-        TextButton(onClick = { onRemove(true) }) { Text(stringResource(R.string.pft_remove_with_data), color = MaterialTheme.colorScheme.error) }
+        // Audit UI-1: removing (and above all deleting the downloaded files) asks first; one tap must not lose data.
+        var confirm by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.pft_remove)) }
+        TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.pft_remove_with_data), color = MaterialTheme.colorScheme.error) }
+        confirm?.let { withData ->
+            AlertDialog(
+                onDismissRequest = { confirm = null },
+                title = { Text(stringResource(if (withData) R.string.pft_remove_with_data else R.string.pft_remove)) },
+                text = { Text(stringResource(if (withData) R.string.pft_remove_data_confirm else R.string.pft_remove_confirm, item.name)) },
+                confirmButton = {
+                    TextButton(onClick = { confirm = null; onRemove(withData) }) {
+                        Text(
+                            stringResource(if (withData) R.string.pft_remove_with_data else R.string.pft_remove),
+                            color = if (withData) MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color.Unspecified,
+                        )
+                    }
+                },
+                dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.pft_cancel)) } },
+            )
+        }
     }
 }
 
@@ -197,7 +216,8 @@ private fun PeersTab(api: TorrentApi, id: String) {
         Text(stringResource(R.string.pft_peers_connected, peers.size), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(8.dp))
         if (peers.isEmpty()) Text(stringResource(R.string.pft_no_peers), Modifier.padding(8.dp))
         LazyColumn {
-            items(peers, key = { it.address }) { p ->
+            // Audit UI-8: no key; two peer entries can share an address and a duplicate key crashes LazyColumn.
+            items(peers) { p ->
                 val transport = when (p.transport) { PeerTransport.UTP -> "uTP"; PeerTransport.TCP -> "TCP"; PeerTransport.OTHER -> "" }
                 val cd = stringResource(R.string.pft_peer_cd, p.address, p.client, Fmt.rate(p.downloadRate), Fmt.percent(p.progress))
                 Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = cd }.padding(8.dp)) {

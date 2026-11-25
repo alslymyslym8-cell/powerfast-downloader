@@ -74,6 +74,7 @@ import com.powerfast.model.DownloadItem
 import com.powerfast.model.NetworkRule
 import com.powerfast.model.Settings
 import java.util.Calendar
+import kotlin.math.roundToInt
 
 /** AddSheet.dc.html (decision card) with the AddExpert.dc.html options folded in (S-04). */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -179,7 +180,7 @@ fun AddSheet(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)) {
                 OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 Button(
-                    onClick = { vm.submit(existing, onAdded = added, onError = onError) },
+                    onClick = { vm.submit(existing, onAdded = added, onError = onError, policy = settings.duplicatePolicy) },
                     enabled = vm.canSubmit,
                 ) { Text(stringResource(if (vm.startPaused) R.string.add_confirm_paused else R.string.add_confirm)) }
             }
@@ -299,7 +300,7 @@ private fun AdvancedOptions(vm: AddViewModel, onPickTime: () -> Unit) {
         SectionTitle(stringResource(R.string.add_connections, Fmt.num(vm.connections)))
         Slider(
             value = vm.connections.toFloat(),
-            onValueChange = { vm.connections = it.toInt().coerceIn(1, 16) },
+            onValueChange = { vm.connections = it.roundToInt().coerceIn(1, 16) },
             valueRange = 1f..16f,
             steps = 14,
             enabled = resumable,

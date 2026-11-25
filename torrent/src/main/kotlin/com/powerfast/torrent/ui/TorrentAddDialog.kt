@@ -84,6 +84,8 @@ fun TorrentAddDialog(
             meta = api.inspect(source)
         } catch (e: TorrentException) {
             error = e.error.kind
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
             error = TorrentErrorKind.INVALID_TORRENT
         }
@@ -118,6 +120,12 @@ fun TorrentAddDialog(
                                 onAdded(id)
                             } catch (e: TorrentException) {
                                 error = e.error.kind
+                            } catch (e: kotlinx.coroutines.CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                // Audit UI-2: an I/O or SecurityException (content URI permission gone, unreadable
+                                // file, libtorrent load failure) must show an error, not crash the app.
+                                error = TorrentErrorKind.ENGINE
                             } finally {
                                 busy = false
                             }

@@ -10,7 +10,7 @@ on:
   # A push to powercut-emulator runs the full default set (the workspace cannot call workflow_dispatch).
   push:
     branches: [powercut-emulator]
-    paths: ['.github/workflows/device-tests.yml', 'tools/device-tests/**', 'spikes/**', 'core/**']
+    paths: ['.github/workflows/device-tests.yml', 'tools/device-tests/**', 'spikes/**', 'core/**', 'app/**', 'downloads/**', 'model/**', 'streams/**', 'streams-core/**', 'browser/**', 'torrent/**', 'discovery/**']
   workflow_dispatch:
     inputs:
       api_levels:
@@ -26,9 +26,9 @@ on:
         type: string
         default: '300'
       spikes:
-        description: 'Spikes to run, in this order: S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17'
+        description: 'Spikes to run, in this order: S1,S19,S2A,S2B,S8,APP,S6,S7,S9,S16,S15,S17'
         type: string
-        default: 'S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17'
+        default: 'S1,S19,S2A,S2B,S8,APP,S6,S7,S9,S16,S15,S17'
 
 permissions:
   contents: read
@@ -66,7 +66,7 @@ jobs:
   build:
     name: Build spikes APKs (debug + S15 update)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -78,6 +78,18 @@ jobs:
           packages: 'platform-tools'
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
+      - name: Test CA for the local HTTPS server (S16) — generated per run, trusted only by the spikes debug APK for 10.0.2.2
+        run: |
+          set -euo pipefail
+          mkdir -p dist/tls && cd dist/tls
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.pem -days 3 -subj "/CN=PowerFast device-test CA run ${GITHUB_RUN_ID}" \
+            -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
+          openssl req -newkey rsa:2048 -nodes -keyout server.key -out server.csr -subj "/CN=10.0.2.2"
+          printf 'subjectAltName=IP:10.0.2.2,IP:127.0.0.1,DNS:localhost\nbasicConstraints=CA:FALSE\nkeyUsage=digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n' > ext.cnf
+          openssl x509 -req -in server.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out server.pem -days 3 -extfile ext.cnf
+          cat server.pem ca.pem > server-chain.pem
+          rm -f ca.key server.csr ext.cnf ca.srl
+          cp ca.pem "$GITHUB_WORKSPACE/spikes/src/debug/res/raw/pf_test_ca.pem"
       - name: Spikes debug APK (contains the debug-only AutomationActivity)
         run: |
           ./gradlew :spikes:assembleDebug --stacktrace
@@ -87,10 +99,17 @@ jobs:
         run: |
           ./gradlew :spikes:assembleDebug -PspikesVersionCode=2 --stacktrace
           cp spikes/build/outputs/apk/debug/spikes-debug.apk dist/powerfast-spikes-update-debug.apk
+      - name: App debug APK (real app smoke suite; contains the debug-only SmokeHook)
+        run: |
+          ./gradlew :app:assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk dist/powerfast-app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: device-test-apks
-          path: dist/*.apk
+          path: |
+            dist/*.apk
+            dist/tls/server-chain.pem
+            dist/tls/server.key
           retention-days: 7
 
   device:
@@ -115,6 +134,13 @@ jobs:
 
       - name: Emulator host libraries (libpulse etc.)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libpulse0 libgl1 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 libasound2t64 || sudo apt-get install -y -qq libpulse0 libgl1 libnss3 libasound2
+
+      - name: Host test servers and fixtures (nginx for S16 HTTPS/HTTP2, ffmpeg for the HLS fixtures)
+        run: |
+          sudo apt-get install -y -qq nginx ffmpeg || sudo apt-get install -y -qq nginx-light ffmpeg || true
+          sudo systemctl stop nginx 2>/dev/null || true
+          nginx -v 2>&1 || /usr/sbin/nginx -v 2>&1 || echo "::warning::nginx missing: S16 will be NOT PROVEN"
+          ffmpeg -version | head -1 || echo "::warning::ffmpeg missing: the HLS step will be N/A"
 
       - name: Enable KVM
         run: |
@@ -158,11 +184,12 @@ jobs:
         env:
           CYCLES: ${{ inputs.cycles || '50' }}
           KILLS: ${{ inputs.kills || '300' }}
-          SPIKES: ${{ inputs.spikes || 'S1,S19,S2A,S2B,S8,S6,S7,S9,S16,S15,S17' }}
+          SPIKES: ${{ inputs.spikes || 'S1,S19,S2A,S2B,S8,APP,S6,S7,S9,S16,S15,S17' }}
         run: |
           python3 -u tools/device-tests/run_device_tests.py \
             --api "$API" --avd "$AVD" \
             --apk apks/powerfast-spikes-debug.apk --update-apk apks/powerfast-spikes-update-debug.apk \
+            --app-apk apks/powerfast-app-debug.apk --tls-cert apks/tls/server-chain.pem --tls-key apks/tls/server.key \
             --sdcard "$RUNNER_TEMP/sdcard-${API}.img" \
             --out "results/$API" --cycles "$CYCLES" --kills "$KILLS" --spikes "$SPIKES" \
             --budget-min 258

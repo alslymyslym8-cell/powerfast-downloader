@@ -34,13 +34,15 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # app_smoke.py lives next to this file
+
 PKG = "com.powerfast.downloader.spikes"
 ACT = PKG + "/.automation.AutomationActivity"
 EVIDENCE = ("emulator, class D — not a real device; power cut = host kill of the emulator process, "
             "host page cache may retain writes the guest did not flush")
 HETZNER = "https://fsn1-speed.hetzner.com/1GB.bin"
 HOST_PORT = 18090
-ALL_SPIKES = ["S1", "S19", "S2A", "S2B", "S8", "S6", "S7", "S9", "S16", "S15", "S17"]
+ALL_SPIKES = ["S1", "S19", "S2A", "S2B", "S8", "APP", "S6", "S7", "S9", "S16", "S15", "S17"]  # APP = real app smoke suite
 CKPT_TIME, CKPT_TOB = "time", "time-or-bytes"
 # Questions an emulator cannot answer, recorded with every run (D-103: these results are the R0 device evidence).
 EMULATOR_LIMITS = {
@@ -55,10 +57,11 @@ EMULATOR_LIMITS = {
     "S15": "Play/OEM installer policies, developer-verification advanced flow (none on emulator images)",
     "S16": "real Wi-Fi/cellular paths and carrier middleboxes (emulator NAT on the CI host)",
     "S17": "Android 17 memory limiter: no API 37 image in this matrix and no browser/torrent/FFmpeg components in R0",
+    "APP": "OEM skins, real radios and real flash; the UI was driven by adb input, not by a person",
     "S19": "real SD/OTG media; exFAT (the emulator SD image is formatted FAT32/vfat)",
 }
 # Rough minutes per spike, used to skip spikes that no longer fit the job's time budget.
-ESTIMATE_MIN = {"S1": 20, "S19": 5, "S8": 13, "S6": 16, "S9": 4, "S16": 9, "S15": 5, "S17": 0}
+ESTIMATE_MIN = {"APP": 28, "S1": 20, "S19": 5, "S8": 13, "S6": 16, "S9": 4, "S16": 9, "S15": 5, "S17": 0}
 
 
 def utc():
@@ -808,6 +811,14 @@ class Runner:
         if self.a.host_server:
             start_host_server(HOST_PORT)
             self.host_url = "http://10.0.2.2:%d/blob/%d" % (HOST_PORT, 1 << 30)
+            self.host_base = "http://10.0.2.2:%d" % HOST_PORT
+            import tempfile
+            import app_smoke
+            static = self.a.hls_dir and os.path.dirname(os.path.abspath(self.a.hls_dir.rstrip("/"))) or tempfile.mkdtemp(prefix="pf-static-")
+            self.hls_ok = bool(self.a.hls_dir and os.path.exists(os.path.join(self.a.hls_dir, "master.m3u8"))) or \
+                bool(app_smoke.make_hls_fixtures(static))
+            BlobHandler.STATIC_ROOT = static
+            self.out.log("static root %s (HLS fixtures: %s)" % (static, self.hls_ok))
             self.out.log("host test server on 127.0.0.1:%d (guest: %s)" % (HOST_PORT, self.host_url))
 
     def prepare_sd(self):
@@ -1361,6 +1372,20 @@ class Runner:
                      str(s.get("q1_networkUpUnderFgsInDoze")),
                      deviceConfig=cfg, summary=s, windowQuestion="sliding vs fixed cannot be answered with a shortened "
                      "limit on an emulator; see README", resultFile=(j or {}).get("_file"))
+
+    # APP: real app smoke suite (D-108 C3) -------------------------------
+    def app(self):
+        import app_smoke
+        if not self.a.app_apk or not os.path.exists(self.a.app_apk):
+            self.verdict("APP", "SKIPPED", "no app APK given (--app-apk)")
+            return
+        res = app_smoke.AppSmoke(self, self.host_base, blob_sha256, getattr(self, "hls_ok", False)).run()
+        total = res["passed"] + res["failed"]
+        v = ("PASS (emulator): all %d checked steps passed" % total) if res["failed"] == 0 and total else \
+            "FAIL: %d of %d steps failed — %s" % (res["failed"], total, "; ".join(res["failedSteps"]))
+        self.verdict("APP", "DONE", v, steps=[{k: s[k] for k in ("step", "status", "detail", "screenshot")} for s in res["steps"]],
+                     report="app/APP_SMOKE.md")
+        self.d.sh("am force-stop com.powerfast.downloader")
 
     # S9 / S17 ---------------------------------------------------------
     def s9(self):

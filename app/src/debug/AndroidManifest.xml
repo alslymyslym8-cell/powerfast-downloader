@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only (never in a release APK): what the emulator smoke suite needs
+  (tools/device-tests/app_smoke.py, .github/workflows/device-tests.yml, condition C3 of D-108).
+  - cleartext HTTP to 10.0.2.2 (the emulator's alias for the CI host) so the app can download the
+    test files and HLS fixtures the driver serves; every other host keeps the platform default;
+  - SmokeHook: a receiver the driver calls with `adb shell am broadcast` to read the download list
+    (and, only when a UI tap could not be delivered, to add / pause / resume) through the same
+    DownloadsApi the UI uses. Exported so the shell uid can reach it.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/pf_debug_network_security">
+        <receiver
+            android:name=".smoke.SmokeHook"
+            android:exported="true" />
+    </application>
+</manifest>

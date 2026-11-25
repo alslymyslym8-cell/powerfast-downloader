@@ -69,7 +69,14 @@ class StreamMergeService : Service() {
             .setProgress(0, 0, true)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .build()
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, foregroundType())
+        try {
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, foregroundType())
+        } catch (e: RuntimeException) {
+            // STATIC-3: a refused promotion (ForegroundServiceStartNotAllowedException, a type/permission
+            // SecurityException) must not crash the app; the merge itself already runs inline in the caller.
+            Log.w(TAG, "startForeground refused; merging without a foreground service", e)
+            stopSelf()
+        }
         return START_NOT_STICKY
     }
 

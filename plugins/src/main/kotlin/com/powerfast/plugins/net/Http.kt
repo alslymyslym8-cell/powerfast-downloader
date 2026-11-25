@@ -61,7 +61,11 @@ object Urls {
         if (i < 0) decode(it) to "" else decode(it.substring(0, i)) to decode(it.substring(i + 1))
     }
     /** Resolves [ref] against [base]; null when either is not a valid URI. */
-    fun resolve(base: String, ref: String): String? = try { URI(base).resolve(ref.trim().replace(" ", "%20")).toString() } catch (e: Exception) { null }
+    fun resolve(base: String, ref: String): String? = try {
+        val r = ref.trim().replace(" ", "%20")
+        // java.net.URI drops the last path segment for a query-only reference; RFC 3986 keeps it.
+        if (r.startsWith("?")) { URI(base); base.substringBefore('#').substringBefore('?') + r } else URI(base).resolve(r).toString()
+    } catch (e: Exception) { null }
     fun host(url: String): String? = try { URI(url).host?.lowercase() } catch (e: Exception) { null }
     fun scheme(url: String): String? = try { URI(url).scheme?.lowercase() } catch (e: Exception) { null }
 }

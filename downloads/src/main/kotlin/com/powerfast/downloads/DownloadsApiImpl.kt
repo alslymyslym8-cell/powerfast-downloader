@@ -51,7 +51,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     private val dao get() = rt.dao
 
     // Built when collected (off the main thread): creating the Room flows opens main.db (audit ENGINE-13).
-    override val downloads: Flow<List<DownloadItem>> = kotlinx.coroutines.flow.flow { emitAll(
+    override val downloads: Flow<List<DownloadItem>> = kotlinx.coroutines.flow.flow<List<DownloadItem>> { emitAll(
         combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow, rt.overrides.version) { tasks, segs, sources, live, _ ->
             val byTask = segs.groupBy { it.taskId }
             val srcByTask = sources.groupBy { it.taskId }
@@ -59,7 +59,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         }) }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     override val settings: Flow<Settings> =
-        kotlinx.coroutines.flow.flow { emitAll(rt.settingsDao.observe()) }
+        kotlinx.coroutines.flow.flow<com.powerfast.downloads.db.SettingsEntity?> { emitAll(rt.settingsDao.observe()) }
             .map { e -> Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: rt.memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)

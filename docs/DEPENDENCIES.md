@@ -26,4 +26,8 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
+R4 modules `:plugins`, `:extractors`, `:cloud`, `:sources`, `:recording`, `:drmlab` add no dependency: Kotlin stdlib and
+JDK/Android platform classes at runtime (`:drmlab` also uses the JDK's `jdk.httpserver` and is never part of the APK),
+the JUnit BOM above for their tests.
+
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).

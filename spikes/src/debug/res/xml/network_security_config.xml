@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Debug-only override of src/main/res/xml/network_security_config.xml (keep the two in sync).
-  Adds 10.0.2.2 — the emulator's alias for the host — so S6 and S7 can download from the
-  throttled test server the device-test driver runs on the CI host (real guest network path,
-  so Doze network rules apply; adb reverse would go over loopback and bypass them).
+  Adds 10.0.2.2 — the emulator's alias for the CI host:
+  - cleartext, so S6 and S7 can download from the driver's throttled test server over the real guest
+    network path (Doze network rules apply; adb reverse would go over loopback and bypass them);
+  - the device-test CA (res/raw/pf_test_ca.pem) as a trust anchor for that one address only, so S16 can
+    count connections toward the host's local HTTPS + HTTP/2 server. The committed file is a placeholder
+    whose key was discarded; device-tests.yml replaces it with a CA generated in the same run.
 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">127.0.0.1</domain>
         <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+    <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">10.0.2.2</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/pf_test_ca" />
+        </trust-anchors>
     </domain-config>
 </network-security-config>

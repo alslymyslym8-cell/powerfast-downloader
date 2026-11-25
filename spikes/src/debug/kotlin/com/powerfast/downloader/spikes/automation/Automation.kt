@@ -54,6 +54,12 @@ internal object Automation {
     private val main = Handler(Looper.getMainLooper())
     private val busy = AtomicReference<String?>(null)
 
+    /** A "final" request that arrived while the Mode B supervisor of this boot is running: (run id, args). */
+    private val s2FinalRequest = AtomicReference<Pair<String, Args>?>(null)
+
+    /** Run id under which the current thread reports its end, when a later request took the run over. */
+    private val runOverride = AtomicReference<String?>(null)
+
     fun dir(c: Context) = File(c.filesDir, "automation").apply { mkdirs() }
     private fun statusDir(c: Context) = File(dir(c), "status").apply { mkdirs() }
 
@@ -92,6 +98,14 @@ internal object Automation {
         val run = a.str("run", "r" + System.currentTimeMillis())
         if (spike.isEmpty()) return
         val other = busy.get()
+        if (other != null && other.startsWith("S2/") && spike == "S2" && a.str("mode").uppercase() == "B" && a.str("action") == "final") {
+            // The supervisor started by action=auto never ends on its own (it ends with the power cut). The final
+            // request takes it over instead of being refused as "busy" (run 44463496358: no final result file).
+            s2FinalRequest.set(run to a)
+            writeStatus(c, run, "RUNNING", "final requested; taking over $other")
+            log(c, "run $run takes over $other as the final run")
+            return
+        }
         if (other != null && spike != "STATUS") {
             writeStatus(c, run, "ERROR", "busy: $other is still running")
             log(c, "run $run refused: busy with $other")
@@ -141,8 +155,9 @@ internal object Automation {
                 try { mirrorResults(c) } catch (e: Exception) { log(c, "mirror failed: ${e.message}") }
                 busy.set(null)
                 drain.run()
-                writeStatus(c, run, finalState, finalMsg)
-                log(c, "run $run $finalState: $finalMsg")
+                val reportAs = runOverride.getAndSet(null) ?: run
+                writeStatus(c, reportAs, finalState, finalMsg)
+                log(c, "run $reportAs $finalState: $finalMsg")
                 onFinish()
             }, 400)
         }, "auto-$spike").start()
@@ -249,9 +264,11 @@ internal object Automation {
      * verify every finished download by SHA-256 and start the next, until the process dies with the emulator.
      * action=final: resume, let the download finish without a cut, verify, save the S2 result and stop.
      */
-    private fun s2ModeB(c: Context, a: Args, console: SpikeConsole, run: String): String {
+    private fun s2ModeB(c: Context, a: Args, console: SpikeConsole, firstRun: String): String {
         val action = a.str("action", "auto")
-        val final = action == "final"
+        var final = action == "final"
+        var run = firstRun
+        s2FinalRequest.set(null)
         when (action) {
             "start" -> {
                 if (a.bool("reset", true)) S2Bridge.resetRows(c)
@@ -273,8 +290,16 @@ internal object Automation {
         }
         var verified = 0
         var failures = 0
-        val deadline = if (final) SystemClock.elapsedRealtime() + a.long("finishTimeoutS", 1200) * 1000 else Long.MAX_VALUE
+        var deadline = if (final) SystemClock.elapsedRealtime() + a.long("finishTimeoutS", 1200) * 1000 else Long.MAX_VALUE
         while (true) {
+            s2FinalRequest.getAndSet(null)?.let { (finalRun, fa) ->
+                writeStatus(c, run, "DONE", "superseded by the final run $finalRun")
+                run = finalRun
+                runOverride.set(finalRun)
+                final = true
+                deadline = SystemClock.elapsedRealtime() + fa.long("finishTimeoutS", 1200) * 1000
+                console.log("supervisor continues as the final run $finalRun (no more cuts expected)")
+            }
             val p = S2Bridge.current(c)
             if (p == null) {
                 if (final) break

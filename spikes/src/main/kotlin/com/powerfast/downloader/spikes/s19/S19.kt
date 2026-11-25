@@ -58,57 +58,76 @@ object S19 {
         val size = allocMiB * 1024 * 1024
         for ((label, dir) in dirs) {
             val free = try { StatFs(dir.absolutePath).availableBytes } catch (_: Exception) { -1L }
+            val f = File(dir, "s19.bin")
             fun row(test: String, result: String, ms: Long, extra: Map<String, Any?> = emptyMap()) {
                 val r = linkedMapOf<String, Any?>("volume" to label, "path" to dir.absolutePath, "freeBytes" to free, "test" to test, "result" to result, "ms" to ms) + extra
                 rows += r
                 console.log("$label · $test: $result (${ms} ms)")
             }
+            // A failing close()/delete() (seen on a vfat SD volume: "close failed: EIO") is one more row of the
+            // matrix, not the end of the spike: without this the run aborted before any result was written.
+            fun guarded(test: String, block: () -> Unit) {
+                try {
+                    block()
+                } catch (e: Throwable) {
+                    row("$test — close/cleanup", "ERROR ${e.javaClass.simpleName}: ${e.message}", 0)
+                }
+            }
             val uuid = try { sm.getUuidForPath(dir) } catch (e: Exception) { null }
             row("getAllocatableBytes", try { if (uuid != null) sm.getAllocatableBytes(uuid).toString() else "no uuid" } catch (e: Exception) { "ERROR ${e.message}" }, 0)
-            val f = File(dir, "s19.bin")
             // 1. StorageManager.allocateBytes on a file descriptor
-            f.delete()
-            RandomAccessFile(f, "rw").use { raf ->
-                val (r, ms) = timed { sm.allocateBytes(raf.fd, size); "ok" }
-                row("allocateBytes($allocMiB MiB)", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
-            }
-            f.delete()
-            // 2. posix_fallocate
-            RandomAccessFile(f, "rw").use { raf ->
-                val (r, ms) = timed { Os.posix_fallocate(raf.fd, 0, size); "ok" }
-                row("posix_fallocate($allocMiB MiB)", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
-            }
-            f.delete()
-            // 3. sparse setLength
-            RandomAccessFile(f, "rw").use { raf ->
-                val (r, ms) = timed { raf.setLength(size); "ok" }
-                row("sparse setLength($allocMiB MiB)", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
-            }
-            f.delete()
-            // 4. far positional write, then near write, then read back
-            RandomAccessFile(f, "rw").use { raf ->
-                val (r, ms) = timed {
-                    val ch = raf.channel
-                    ch.write(ByteBuffer.wrap(ByteArray(4096) { 7 }), size - 4096)
-                    ch.write(ByteBuffer.wrap(ByteArray(4096) { 9 }), 0)
-                    ch.force(false)
-                    val back = ByteBuffer.allocate(1)
-                    ch.read(back, size - 1)
-                    if (back.get(0).toInt() == 7) "ok" else "readback mismatch"
+            try { f.delete() } catch (_: Throwable) { }
+            guarded("allocateBytes") {
+                RandomAccessFile(f, "rw").use { raf ->
+                    val (r, ms) = timed { sm.allocateBytes(raf.fd, size); "ok" }
+                    row("allocateBytes($allocMiB MiB)", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
                 }
-                row("positional write at ${allocMiB} MiB then 0", r, ms, mapOf("allocatedBytes" to allocatedBytes(f)))
             }
-            f.delete()
+            try { f.delete() } catch (_: Throwable) { }
+            // 2. posix_fallocate
+            guarded("posix_fallocate") {
+                RandomAccessFile(f, "rw").use { raf ->
+                    val (r, ms) = timed { Os.posix_fallocate(raf.fd, 0, size); "ok" }
+                    row("posix_fallocate($allocMiB MiB)", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
+                }
+            }
+            try { f.delete() } catch (_: Throwable) { }
+            // 3. sparse setLength
+            guarded("sparse setLength") {
+                RandomAccessFile(f, "rw").use { raf ->
+                    val (r, ms) = timed { raf.setLength(size); "ok" }
+                    row("sparse setLength($allocMiB MiB)", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
+                }
+            }
+            try { f.delete() } catch (_: Throwable) { }
+            // 4. far positional write, then near write, then read back
+            guarded("positional write") {
+                RandomAccessFile(f, "rw").use { raf ->
+                    val (r, ms) = timed {
+                        val ch = raf.channel
+                        ch.write(ByteBuffer.wrap(ByteArray(4096) { 7 }), size - 4096)
+                        ch.write(ByteBuffer.wrap(ByteArray(4096) { 9 }), 0)
+                        ch.force(false)
+                        val back = ByteBuffer.allocate(1)
+                        ch.read(back, size - 1)
+                        if (back.get(0).toInt() == 7) "ok" else "readback mismatch"
+                    }
+                    row("positional write at ${allocMiB} MiB then 0", r, ms, mapOf("allocatedBytes" to allocatedBytes(f)))
+                }
+            }
+            try { f.delete() } catch (_: Throwable) { }
             // 5. beyond 4 GiB (must fail cleanly on FAT32)
             if (try4GiB) {
                 if (free in 0 until (4 * GIB + 256L * 1024 * 1024)) {
                     row(">4 GiB write", "skipped: free space ${free / 1_000_000} MB", 0)
                 } else {
-                    RandomAccessFile(f, "rw").use { raf ->
-                        val (r, ms) = timed { raf.channel.write(ByteBuffer.wrap(ByteArray(16)), 4 * GIB + 16); "ok (file > 4 GiB allowed)" }
-                        row(">4 GiB write", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
+                    guarded(">4 GiB write") {
+                        RandomAccessFile(f, "rw").use { raf ->
+                            val (r, ms) = timed { raf.channel.write(ByteBuffer.wrap(ByteArray(16)), 4 * GIB + 16); "ok (file > 4 GiB allowed)" }
+                            row(">4 GiB write", r, ms, mapOf("allocatedBytes" to allocatedBytes(f), "length" to f.length()))
+                        }
                     }
-                    f.delete()
+                    try { f.delete() } catch (_: Throwable) { }
                 }
             }
         }

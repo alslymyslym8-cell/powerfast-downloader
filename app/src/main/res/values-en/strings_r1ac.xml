@@ -392,9 +392,5 @@
     <string name="r1ac_i_browser_role_note">Android asks for your approval</string>
     <string name="r1ac_i_browser_remove">Remove it as the system browser</string>
     <string name="r1ac_i_browser_remove_note">Opens \"Default apps\" to choose another browser</string>
-    <string name="r1ac_u_check">Check for updates</string>
-    <string name="r1ac_u_check_note">Off by default. When on, the app contacts only the official update source</string>
-    <string name="r1ac_u_open">Updates</string>
-    <string name="r1ac_u_missing">The updater is not part of this build yet. Update by installing the newest APK from the official source over the current version.</string>
     <string name="r1ac_u_fallback">If the update source cannot be reached, get the file from the official website\'s mirror or from the project\'s self-hosted repository, and compare the signing fingerprint under \"Privacy and about\". The app is not published on Google Play.</string>
 </resources>

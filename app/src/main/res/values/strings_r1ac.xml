@@ -392,9 +392,5 @@
     <string name="r1ac_i_browser_role_note">يطلب أندرويد موافقتك</string>
     <string name="r1ac_i_browser_remove">إزالته من متصفح النظام</string>
     <string name="r1ac_i_browser_remove_note">يفتح «التطبيقات الافتراضية» لاختيار متصفح آخر</string>
-    <string name="r1ac_u_check">التحقق من التحديثات</string>
-    <string name="r1ac_u_check_note">متوقف افتراضياً. عند تشغيله يتصل التطبيق بمصدر التحديث الرسمي فقط</string>
-    <string name="r1ac_u_open">التحديثات</string>
-    <string name="r1ac_u_missing">وحدة التحديث ليست في هذه النسخة بعد. حدّث التطبيق بتثبيت ملف APK الأحدث من المصدر الرسمي فوق النسخة الحالية.</string>
     <string name="r1ac_u_fallback">إن تعذّر الوصول إلى مصدر التحديث، نزّل الملف من مرآة الموقع الرسمي أو من المستودع المستضاف لدى المشروع، وقارن بصمة التوقيع في «الخصوصية وحول التطبيق». التطبيق غير منشور في Google Play.</string>
 </resources>

@@ -319,6 +319,8 @@ fun AppRoot(
             )
         }
 
+        com.powerfast.downloader.ui.settings.UpdateSheetHost()
+
         streamPick?.let { pick ->
             StreamPickerHost(
                 pick = pick,

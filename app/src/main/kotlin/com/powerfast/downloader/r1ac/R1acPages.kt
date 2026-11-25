@@ -828,22 +828,14 @@ internal fun IntegrationPage(onBack: () -> Unit) {
     }
 }
 
-// ---------------------------------------------------------------- updates (C-0473, C-0475, C-0514): the :updater team plugs in
+// ---------------------------------------------------------------- updates (C-0473, C-0475 by the :updater team; C-0514 here)
 
 @Composable
 internal fun UpdatesPage(onBack: () -> Unit) {
-    val context = LocalContext.current
-    val entry = R1acUpdater.entry
     R1acPage(stringResource(R.string.r1ac_sec_updates), onBack) {
         NavRow(stringResource(R.string.settings_version), value = BuildConfig.VERSION_NAME, ltrValue = true, onClick = null)
-        PrefSwitch(K.UPDATE_CHECK, false, stringResource(R.string.r1ac_u_check), stringResource(R.string.r1ac_u_check_note), enabled = entry != null) { on ->
-            entry?.onCheckEnabled(context.applicationContext, on)
-        }
-        if (entry != null) {
-            NavRow(stringResource(R.string.r1ac_u_open), value = entry.summary(context)) { entry.open(context) }
-        } else {
-            BodyNote(stringResource(R.string.r1ac_u_missing))
-        }
+        // The updater's own rows: check now, automatic check, Wi-Fi only, update source.
+        com.powerfast.downloader.ui.settings.UpdaterSettingsSection()
         HorizontalDivider()
         BodyNote(stringResource(R.string.r1ac_u_fallback))
     }

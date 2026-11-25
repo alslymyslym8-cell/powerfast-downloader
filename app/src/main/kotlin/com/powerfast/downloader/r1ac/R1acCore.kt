@@ -63,7 +63,6 @@ object K {
     const val ADD_TOP = "u.addTop"
     const val CLEARTEXT = "u.cleartext"
     const val CONN_PROFILES = "u.connProfiles"
-    const val UPDATE_CHECK = "u.updateCheck"
     fun profile(type: String, field: String) = "u.prof.$type.$field"
 
     // widget and tiles (FR-222)
@@ -131,19 +130,6 @@ object R1acAddState {
     }
 
     fun disarm() { armed = false }
-}
-
-/** The self-update entry (C-0473, C-0475) belongs to the :updater team; it plugs in here. */
-interface UpdaterEntry {
-    /** Short state for the settings row, e.g. "Up to date" or "Version 0.4.0 is available". */
-    fun summary(context: Context): String
-    fun open(context: Context)
-    /** The user's switch "check for updates" changed (the updater checks only when it is on). */
-    fun onCheckEnabled(context: Context, enabled: Boolean) {}
-}
-
-object R1acUpdater {
-    @Volatile var entry: UpdaterEntry? = null
 }
 
 /** Team C start-up: the API decorator, exit, connection profiles, auto-open, crash notes and widgets. */

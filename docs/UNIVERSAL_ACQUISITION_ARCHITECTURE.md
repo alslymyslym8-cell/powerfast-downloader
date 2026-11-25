@@ -66,7 +66,10 @@ Evidence → findings → candidates → verdict.
   `signatures.csv`. A rule is a conjunction of clauses `OFFSET:HEX[/MASK]`; OFFSET is a fixed offset,
   a search window `a-b`, or `-n` from the end (needs tail bytes). `??` is a wildcard byte. Results
   are MATCH, NO_MATCH, NEEDS_MORE_BYTES (input too short to decide) or PARTIAL_PREFIX (truncated input
-  that matches so far). Truncated input is never a match.
+  that matches so far). Truncated input is never a match. Every rule records its source
+  (`verified`, `evidence_class`, `source`): 417 rules are verified against a primary specification,
+  Apache Tika or libmagic; 53 have no primary source (class F) and count only as weak evidence (see
+  Scoring).
 * **Container inspection** — `ZipInspector` reads entry names from local headers (head bytes) and the
   central directory (tail bytes), never decompressing. `ZipPackageDetector` distinguishes OOXML
   (`[Content_Types].xml` + `word/`/`xl/`/`ppt/`), ODF/EPUB/OpenRaster/Krita (stored `mimetype` first
@@ -101,16 +104,24 @@ Content-Disposition extension 0.35, URL extension 0.30 (0.20 when a Content-Disp
 exists); ambiguous mappings are multiplied by 0.8. A candidate's confidence is the noisy-OR of its
 evidence, capped at 0.99; candidates without content evidence are capped at 0.60.
 
+**Unverified signature rules** (evidence class F, review D105 H-1): a match contributes at most
+0.70 and is marked `verified = false`. A candidate supported only by such matches is capped at 0.79
+and flagged `weakEvidenceOnly`. An independent signal lifts the cap: a verified rule for the same
+format, a structural or text detector, or declared metadata (Content-Type, Content-Disposition, URL
+extension) that names the format. A `weakEvidenceOnly` candidate is not ranked above a verified
+parent format and does not raise an extension or MIME mismatch.
+
 **Parent refinement**: when content proves a container (TIFF, ZIP, RAR, OLE2 …) and a declared source
 names a more specific child (NEF, CBZ, CBR, DOC …), the child receives refinement evidence at 0.95 of
 the parent's confidence — unless the declared source also names the proven format itself, the
 child's own signature was checked and absent, or the complete ZIP entry list would have shown the
 child. A content-verified child is ranked directly before its proven ancestor.
 
-**Verdict** (`Verdict`): IDENTIFIED = content-verified and ≥ 0.8; PROBABLE = content-verified ≥ 0.5,
+**Verdict** (`Verdict`): IDENTIFIED = content-verified, ≥ 0.8 and not `weakEvidenceOnly`; PROBABLE = content-verified ≥ 0.5,
 or declared-only ≥ 0.2 when no bytes were inspected, the bytes were too few, the format has no
 content signature, or its rules could not be evaluated; otherwise UNKNOWN (`best` = null, candidates
-kept). A weak rule alone (confidence < 0.5, e.g. bare MP3 frame sync) never yields IDENTIFIED.
+kept). A weak rule alone (confidence < 0.5, e.g. bare MP3 frame sync) never yields IDENTIFIED, and
+neither does an unverified rule alone, whatever its confidence.
 
 ### Conflicts (`ConflictType`)
 
@@ -173,9 +184,9 @@ with `# registry=<name>; version=<n>; schema=<n>; updated=<date>; <note>`:
 
 | File | Rows | Content |
 |---|---|---|
-| `formats.csv` | 420 | §21 fields: id, name, category, subcategory, family, parent, extensions, MIME types, specification, detection methods, dependencies, Android compatibility, authentication, encryption, §22 status overall and per capability, test status/evidence, limitations, documentation, priority, last verification |
-| `signatures.csv` | 470 | magic-byte rules (offset, window, tail, mask, wildcard, multi-clause) |
-| `extensions.csv` | 622 | extension → format ids (generated from formats.csv) |
+| `formats.csv` | 420 | §21 fields: id, name, category, subcategory, family, parent, extensions, MIME types, specification, detection methods, dependencies, Android compatibility, authentication, encryption, §22 status overall and per capability, test status/evidence, detection basis and its evidence class, limitations, documentation, priority, last verification |
+| `signatures.csv` | 470 | magic-byte rules (offset, window, tail, mask, wildcard, multi-clause), each with `verified`, `evidence_class` (A, C or F) and `source` |
+| `extensions.csv` | 622 | extension → format ids (generated from formats.csv) and whether Apache Tika or mime-db lists the extension (431 do) |
 | `mime_types.csv` | 409 | MIME type → format ids, generic flag (generated) |
 | `protocols.csv` | 40 | URI schemes, category, detection/download/resume status, adapter, limitations |
 | `manifests.csv` | 16 | manifest technologies and their analysis status |
@@ -184,9 +195,22 @@ with `# registry=<name>; version=<n>; schema=<n>; updated=<date>; <note>`:
 | `encryption_schemes.csv` | 17 | encryption schemes, signalling, default class; decryption always Unsupported |
 
 The loader (`Registries.load`) validates everything: §22 labels, §7.5 labels, references between
-tables, parent chains, unique ids, signature syntax (mask vs pattern bits, offsets).
-`discovery/tools/registry-gen/` holds the generator used to build the files; editing the CSV directly
-is equally valid — `RegistryConsistencyTest` keeps them consistent with the code.
+tables, parent chains, unique ids, signature syntax (mask vs pattern bits, offsets), that a rule's
+`verified` flag agrees with its evidence class, and that no format claims detection without a
+sourced basis.
+`discovery/tools/registry-gen/` holds the generator that builds the files (`gen.py`), the sourcing
+record of the signature rules (`sig_sources.py`) and the scripts that check it against the Tika,
+libmagic and mime-db snapshots. `RegistryConsistencyTest` keeps the files consistent with the code.
+
+**Status rule (Decision D-107 (2)).** `Fully Supported` needs functional tests on an emulator or a
+device; JVM tests in CI cap a capability at `Partially Supported`. No registry row and no built-in
+adapter claims `Fully Supported` today. A status is claimed only where a test exercises the item:
+
+| Registry | What the statuses say today |
+|---|---|
+| `formats.csv` | 382 formats: detection `Partially Supported`, overall `Detection Only`. 38 formats: `Unsupported`, because their only signature rules are unverified or their extension is in neither Tika nor mime-db |
+| `protocols.csv` | detection `Partially Supported` for 25 protocols (a test names a scheme, or a tested content rule detects the file); `Unsupported` for 15: scp, nfs, tftp, rsync, afp, rtp, ws, zixi, ndi, gopher, s3, gs, http3, icecast (no test) and webrtc (no URI scheme). Download and resume `Partially Supported` for http and https only |
+| `encryption_schemes.csv` | detection `Partially Supported` for 8 schemes that ProtectionTest or ManifestInspectionTest exercises; `Unsupported` for the other 9, among them cens, cbc1 and zip-aes, which only the registry listed. Decryption `Unsupported` for all |
 
 ## 7. Adapters and plug-ins (Directive §12.2, §12.3)
 
@@ -198,7 +222,9 @@ play/export statuses, security requirements, known limitations, test coverage, t
 
 `AdapterRegistry`:
 * **versioned interface** — a different interface version is rejected;
-* **claim validation** — a working status (Fully/Partially Supported) without test coverage is rejected;
+* **claim validation** — a working status (Fully/Partially Supported) without test coverage is rejected.
+  JVM test coverage supports `Partially Supported` at most (D-107 (2)); the built-in `core.http-segmented`
+  adapter therefore reports download and resume as `Partially Supported`;
 * **compatibility checks** — unknown format/protocol ids, Android-incompatible adapters rejected; missing
   external dependencies downgrade working capabilities to "Requires External Dependency" (state DEGRADED);
 * **isolation** — THIRD_PARTY adapters may only detect/analyse and receive redacted evidence (no

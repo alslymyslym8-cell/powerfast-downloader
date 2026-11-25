@@ -100,7 +100,7 @@ private val SECTIONS = listOf(
     Section(Page.READINESS, R.string.r1ac_sec_readiness, R.string.r1ac_sec_readiness_note, Icons.Filled.VerifiedUser, false,
         listOf(R.string.r1ac_r_battery, R.string.r1ac_r_saver, R.string.r1ac_r_maker, R.string.r1ac_r_notifications, R.string.r1ac_r_alarms)),
     Section(Page.HELP, R.string.r1ac_sec_help, R.string.r1ac_sec_help_note, Icons.AutoMirrored.Filled.HelpOutline, false, emptyList()),
-    Section(Page.UPDATES, R.string.r1ac_sec_updates, R.string.r1ac_sec_updates_note, Icons.Filled.SystemUpdate, false, listOf(R.string.r1ac_u_check)),
+    Section(Page.UPDATES, R.string.r1ac_sec_updates, R.string.r1ac_sec_updates_note, Icons.Filled.SystemUpdate, false, listOf(R.string.updater_check, R.string.updater_source)),
     Section(Page.PRIVACY, R.string.r1ac_sec_privacy, R.string.r1ac_sec_privacy_note, Icons.Filled.PrivacyTip, false,
         listOf(R.string.r1ac_p_policy_title, R.string.r1ac_p_safety_title, R.string.r1ac_p_store_title, R.string.settings_licences)),
 )

@@ -235,6 +235,7 @@ fun AppRoot(
                             TAB_TORRENTS -> TorrentsScreen(
                                 onDetails = { push(Route.TorrentDetails(it)) },
                                 onAdd = { torrentAdd = it },
+                                onSettings = { push(Route.TorrentSettings) },
                             )
                             else -> SettingsScreen(
                                 settingsVm,

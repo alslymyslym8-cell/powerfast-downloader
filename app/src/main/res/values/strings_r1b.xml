@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team r1b strings. -->
+<resources>
+    <string name="r1b_torrent_quick_options">خيارات التورنت السريعة</string>
+    <string name="r1b_torrent_link_fetching">جارٍ جلب ملف التورنت…</string>
+    <string name="r1b_torrent_link_failed">تعذّر جلب ملف التورنت من الرابط.</string>
+    <string name="r1b_stream_finished">اكتمل</string>
+    <string name="r1b_stream_link_refreshed">انتهت صلاحية الرابط؛ جرى تحديث قائمة التشغيل والمتابعة.</string>
+    <string name="r1b_fg_torrents">تورنتات نشطة: %1$d</string>
+    <string name="r1b_fg_streams">بثّ قيد التنزيل: %1$d</string>
+</resources>

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -71,12 +72,17 @@ fun isMagnet(text: String): Boolean = text.trim().startsWith("magnet:?", ignoreC
 /** Torrents tab: the list of [TorrentItem]s, add a magnet link or open a .torrent file. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TorrentsScreen(onDetails: (String) -> Unit, onAdd: (TorrentSource) -> Unit) {
+fun TorrentsScreen(onDetails: (String) -> Unit, onAdd: (TorrentSource) -> Unit, onSettings: (() -> Unit)? = null) {
     val api = AppGraph.torrents
     val items by api.torrents.collectAsState(initial = emptyList())
     val status by api.status.collectAsState()
     val scope = rememberCoroutineScope()
     var magnetOpen by rememberSaveable { mutableStateOf(false) }
+    // r1b: A-0387 list filter and A-0389 quick options.
+    var filterName by rememberSaveable { mutableStateOf(com.powerfast.torrent.logic.TorrentFilter.ALL.name) }
+    val filter = com.powerfast.torrent.logic.TorrentFilters.byName(filterName)
+    val shown = androidx.compose.runtime.remember(items, filter) { com.powerfast.torrent.logic.TorrentFilters.apply(filter, items) }
+    var quickOpen by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) onAdd(TorrentSource.ContentUri(uri.toString()))
@@ -87,6 +93,9 @@ fun TorrentsScreen(onDetails: (String) -> Unit, onAdd: (TorrentSource) -> Unit) 
             TopAppBar(
                 title = { Text(stringResource(R.string.torrents_title), modifier = Modifier.semantics { heading() }) },
                 actions = {
+                    IconButton(onClick = { quickOpen = true }) {
+                        Icon(androidx.compose.material.icons.Icons.Filled.Tune, contentDescription = stringResource(R.string.r1b_torrent_quick_options))
+                    }
                     IconButton(onClick = { runCatching { pickFile.launch(arrayOf("application/x-bittorrent", "application/octet-stream")) } }) {
                         Icon(Icons.Filled.FolderOpen, contentDescription = stringResource(R.string.torrent_open_file))
                     }
@@ -113,8 +122,18 @@ fun TorrentsScreen(onDetails: (String) -> Unit, onAdd: (TorrentSource) -> Unit) 
                     Text(stringResource(R.string.torrents_empty_body), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else {
+                com.powerfast.torrent.ui.TorrentFilterChips(items, filter, onSelect = { filterName = it.name })
+                if (shown.isEmpty()) {
+                    Text(
+                        stringResource(com.powerfast.torrent.R.string.pft_filter_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(32.dp),
+                    )
+                }
                 LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
-                    items(items, key = { it.id }) { t ->
+                    items(shown, key = { it.id }) { t ->
                         TorrentRow(
                             t,
                             onClick = { onDetails(t.id) },
@@ -125,6 +144,12 @@ fun TorrentsScreen(onDetails: (String) -> Unit, onAdd: (TorrentSource) -> Unit) 
                     }
                 }
             }
+        }
+    }
+
+    if (quickOpen) {
+        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { quickOpen = false }) {
+            com.powerfast.torrent.ui.TorrentQuickOptions(api, onOpenSettings = onSettings, onDone = { quickOpen = false })
         }
     }
 

@@ -27,3 +27,6 @@ Claude-Session: https://claude.ai/code/session_01FQPWVf8YFVPT75gpbPjWyB
 
 ## Report (when green, or when you stop)
 Coverage counts before/after (DONE/PARTIAL/NOT DONE/held), what was built, modules/files, tests, new dependencies, CI run URL, remaining rows, wiring the lead must do.
+
+## Update 2026-11-25 05:50 — CI artifact quota
+If CI fails only on `upload-artifact` ("Artifact storage quota has been hit"): `git merge main` — main's ci.yml now keeps artifacts 2 days and does not fail the build on upload errors. Do not otherwise edit the upload steps.

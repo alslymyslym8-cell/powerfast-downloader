@@ -27,3 +27,9 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
+
+`:media-core` and `:media` (D-109, Directive §10) add no shipped dependency: `:media-core` uses the Kotlin stdlib and
+`:discovery`; `:media` uses androidx.media3 transformer + common 1.8.0 (Apache-2.0), already shipped through `:streams`,
+plus core-ktx, coroutines-android and the Compose BOM above. Test-only (androidTest classpath of `:media`, never in the
+APK): androidx.test:runner 1.6.2 and androidx.test.ext:junit 1.2.1 (Apache-2.0), junit 4.13.2 (EPL-1.0),
+androidx.test:core 1.6.1. FFmpeg is **not** a dependency (ADR-011: optional, separately signed LGPL module, not built).

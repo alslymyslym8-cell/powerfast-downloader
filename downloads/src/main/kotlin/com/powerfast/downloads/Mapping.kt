@@ -87,7 +87,9 @@ internal object Mapping {
     )
 
     /** Keeps settings inside safe bounds (S1: ≤ 8 writers on FUSE is the default; 16 is the ceiling). */
-    fun clamp(s: Settings): Settings = s.copy(
+    fun clamp(s0: Settings): Settings = ExtraCodec.clamp(s0).let { s -> clampCore(s) }
+
+    private fun clampCore(s: Settings): Settings = s.copy(
         defaultConnections = s.defaultConnections.coerceIn(1, MAX_CONNECTIONS),
         maxParallelDownloads = s.maxParallelDownloads.coerceIn(1, 10),
         globalSpeedLimitBytesPerSecond = s.globalSpeedLimitBytesPerSecond?.takeIf { it > 0 },

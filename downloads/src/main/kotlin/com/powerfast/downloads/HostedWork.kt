@@ -33,6 +33,17 @@ interface HostedWork {
 
     /** Settings.proxy at registration and on every change (ADR-019, fail-closed in the engine). */
     suspend fun onProxy(proxy: String?)
+
+    // ---- R1a increment 3 (defaults keep older adapters compiling) ----
+
+    /** Transfers this work is running now (shown in the service notification). */
+    fun activeCount(): Int = 0
+
+    /** Current download speed of this work in bytes per second. */
+    fun bytesPerSecond(): Long = 0
+
+    /** Bytes still to fetch, as far as known (user-initiated job estimate, R-0110). */
+    fun remainingBytes(): Long = 0
 }
 
 /** A file published to public Download/PowerFast by the same [com.powerfast.downloads.storage.Publisher] as HTTP downloads. */
@@ -57,7 +68,7 @@ internal class SettingsTransport(private val rt: DownloadsRuntime) : Transport {
             OkHttpTransport(rt.http, route),
             mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT),
             listOf(rt.globalLimiter),
-        )
+        ) { rt.wireBytes.addAndGet(it.toLong()) }
         cached = proxy to t
         return t
     }

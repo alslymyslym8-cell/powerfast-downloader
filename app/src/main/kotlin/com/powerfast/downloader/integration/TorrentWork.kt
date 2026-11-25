@@ -78,6 +78,23 @@ class TorrentWork(context: Context) : HostedWork {
         }
     }
 
+    /** Latest list for the service notification and the job estimate (R1a increment 3). */
+    @Volatile private var latest: List<com.powerfast.torrent.TorrentItem> = emptyList()
+
+    init {
+        scope.launch { engine.torrents.collect { latest = it } }
+    }
+
+    override fun activeCount(): Int = latest.count {
+        it.state == com.powerfast.torrent.TorrentState.DOWNLOADING || it.state == com.powerfast.torrent.TorrentState.FETCHING_METADATA
+    }
+
+    override fun bytesPerSecond(): Long = latest.sumOf { it.downloadRate }
+
+    override fun remainingBytes(): Long = latest
+        .filter { it.state == com.powerfast.torrent.TorrentState.DOWNLOADING || it.state == com.powerfast.torrent.TorrentState.QUEUED }
+        .sumOf { (it.totalWanted - it.doneBytes).coerceAtLeast(0) }
+
     override suspend fun onHostAttached() {
         hostAttached = true
         engine.start()

@@ -26,6 +26,10 @@ import com.powerfast.model.DownloadState
 internal class Notifier(private val context: Context) {
     private val nm = NotificationManagerCompat.from(context)
 
+    /** C-0151: switches for the finished / failed notifications (set by the runtime). */
+    @Volatile var showFinished: () -> Boolean = { true }
+    @Volatile var showFailed: () -> Boolean = { true }
+
     fun ensureChannels() {
         if (Build.VERSION.SDK_INT < 26) return
         val sys = context.getSystemService(NotificationManager::class.java)
@@ -140,6 +144,7 @@ internal class Notifier(private val context: Context) {
     fun completed(t: TaskEntity, uri: String?, mime: String?) {
         ensureChannels()
         cancelProgress(t.id)
+        if (!showFinished()) return
         val b = NotificationCompat.Builder(context, CH_FINISHED)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle(context.getString(R.string.pf_done_title))
@@ -159,6 +164,7 @@ internal class Notifier(private val context: Context) {
     fun failed(t: TaskEntity, detail: String?) {
         ensureChannels()
         cancelProgress(t.id)
+        if (!showFailed()) return
         val b = NotificationCompat.Builder(context, CH_FINISHED)
             .setSmallIcon(android.R.drawable.stat_notify_error)
             .setContentTitle(context.getString(R.string.pf_failed_title))

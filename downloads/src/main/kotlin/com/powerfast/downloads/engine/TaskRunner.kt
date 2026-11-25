@@ -53,11 +53,14 @@ internal class TaskRunner(
     taskSpeedLimit: Long?,
     private val onDone: (TaskRunner) -> Unit,
 ) {
-    enum class Stop(val rank: Int) { HOST_LOST(1), YIELD(1), SETTINGS(1), NETWORK(2), LOW_SPACE(2), WINDOW(2), USER_PAUSE(3), CANCEL(4), DELETE(5) }
+    enum class Stop(val rank: Int) { HOST_LOST(1), YIELD(1), SETTINGS(1), NETWORK(2), LOW_SPACE(2), WINDOW(2), BATTERY(2), USER_PAUSE(3), CANCEL(4), DELETE(5) }
 
     private val stop = AtomicReference<Stop?>(null)
     @Volatile private var pauseHook: (() -> Unit)? = null
     @Volatile var waitState: DownloadState = DownloadState.WAITING_NETWORK
+
+    /** Which battery rule stopped this runner (set by the scheduler before [Stop.BATTERY]). */
+    @Volatile var batteryWait: WaitReason = WaitReason.LOW_BATTERY
 
     /** Speed floor chosen at start; 0 when a speed limit is set (a throttled link must not look like a stall). */
     val floorBytesPerSec: Long = floorFor(settings.globalSpeedLimitBytesPerSecond, taskSpeedLimit)
@@ -109,6 +112,7 @@ internal class TaskRunner(
         val taskLimiter = RateLimiter(t.speedLimit ?: 0)
         val transport: Transport = DecoratingTransport(base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter)) {
             live.session.addAndGet(it.toLong())
+            rt.wireBytes.addAndGet(it.toLong())
         }
         val committedBefore = t.doneBytes
         val temp = rt.publisher.tempFile(t.publicId)
@@ -155,10 +159,12 @@ internal class TaskRunner(
                     return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file (${dv.conflicts.firstOrNull() ?: "HTML"}); sign in or open the link in a browser")
                 }
                 // Refused (e.g. DRM, expired signed URL) or NotAvailable (e.g. a streaming manifest until R1b): never overridden.
-                if (dv.blockReason != null) return fail(FailureKind.UNKNOWN, "not downloaded — ${dv.blockReason}")
+                if (dv.blockReason != null) return fail(Discovery.failureKind(dv), "not downloaded — ${dv.blockReason}")
             }
             val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
-            val name = if (t.nameFromUser) t.displayName else suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
+            val resolved = if (t.nameFromUser) t.displayName else suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
+            // B-0541: tidy names that came from the link (never a name the user typed).
+            val name = if (!t.nameFromUser && settings.beautifyNames) com.powerfast.core.util.FileNames.sanitize(com.powerfast.core.inc3.NameCleanup.beautify(resolved)) else resolved
             val size = p.totalSize.takeIf { it > 0 }
             t = rt.mutateRunning(taskId) {
                 it.copy(
@@ -257,8 +263,16 @@ internal class TaskRunner(
             rt.mutateRunning(taskId) { it.copy(dataComplete = false, probed = false, doneBytes = 0) }
             return transient("partial file missing; starting again", 0, committedBefore, 0)
         }
+        // C-0258: with cataloguing on, a download that uses the default folder goes to its category's sub-folder.
+        val destination = if (settings.catalogByType && t.destinationLabel == settings.destinationLabel) {
+            val custom = com.powerfast.core.inc3.Categories.parseCustom(settings.customCategories)
+            val cat = com.powerfast.core.inc3.Categories.of(t.displayName, t.mimeType, custom)
+            com.powerfast.core.inc3.Destinations.withSubfolder(t.destinationLabel, com.powerfast.core.inc3.Categories.folderOf(cat, custom))
+        } else {
+            t.destinationLabel
+        }
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy)
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, destination)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)
@@ -272,6 +286,7 @@ internal class TaskRunner(
                 stateReason = null,
                 errorDetail = null,
                 destinationRef = published.uri,
+                destinationLabel = destination,
                 displayName = published.name,
                 completedAt = System.currentTimeMillis(),
                 retryCount = 0,
@@ -422,6 +437,7 @@ internal class TaskRunner(
             Stop.LOW_SPACE -> rt.mutateRunning(taskId) {
                 it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = "free space below the threshold")
             }.also { rt.events.warn(taskId, "LOW_SPACE", "paused while running") }
+            Stop.BATTERY -> rt.mutateRunning(taskId) { it.copy(state = DownloadState.PAUSED.name, waitReason = batteryWait.name) }
             Stop.WINDOW -> rt.mutateRunning(taskId) { it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name) }
             Stop.HOST_LOST, Stop.YIELD, Stop.SETTINGS, null -> rt.mutateRunning(taskId) { it.copy(state = DownloadState.QUEUED.name) }
         }

@@ -50,6 +50,13 @@ internal class DownloadsRuntime(val context: Context) {
     val events = EventLog(db.events())
     val alarms = Alarms(context)
     val sources = SourceSwitcher(this)
+    val extras = ExtraSettings(context)
+    val overrides = OverrideStore(context)
+    val usage = UsageStore(context)
+    val power = PowerMonitor(context) { scheduler.kick() }
+
+    /** Bytes received since the last tick (HTTP downloads and streams), for the byte accounting. */
+    val wireBytes = java.util.concurrent.atomic.AtomicLong()
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val brain = Executors.newSingleThreadExecutor { r -> Thread(r, "pf-scheduler").apply { isDaemon = true } }.asCoroutineDispatcher()
@@ -115,6 +122,8 @@ internal class DownloadsRuntime(val context: Context) {
 
     fun start() {
         hosts.estimateBytes = { estimateRemainingBytes() }
+        notifier.showFinished = { cachedSettings?.notifyFinished != false }
+        notifier.showFailed = { cachedSettings?.notifyFailed != false }
         scope.launch(brain) {
             notifier.ensureChannels()
             if (openReport.corrupt) rebuildFromSnapshot()
@@ -123,6 +132,8 @@ internal class DownloadsRuntime(val context: Context) {
             events.info(null, "START", "sdk=${android.os.Build.VERSION.SDK_INT} tasks=${dao.count()}")
             startSnapshots()
             network.start()
+            power.start()
+            runCatching { clearOldFinished() }
             scheduler.start()
             scheduler.kick()
         }
@@ -131,6 +142,7 @@ internal class DownloadsRuntime(val context: Context) {
             while (true) {
                 delay(1_000)
                 runCatching { tickNotifications() }
+                runCatching { tickUsage(n) }
                 // Low-space watch (StatFs) and window/portal re-checks while there is work: a cheap periodic kick.
                 if (++n % SPACE_WATCH_SECONDS == 0 && (activeCount() > 0 || spaceWatch)) scheduler.kick()
             }
@@ -172,11 +184,37 @@ internal class DownloadsRuntime(val context: Context) {
         -1
     }
 
+    /** C-0307: finished entries older than the setting leave the list (their files stay). */
+    fun clearOldFinished(): Int {
+        val days = settingsNow().clearFinishedAfterDays
+        if (days <= 0) return 0
+        val before = System.currentTimeMillis() - days * 86_400_000L
+        var n = 0
+        synchronized(dbLock) {
+            for (t in dao.inStates(listOf(DownloadState.COMPLETED.name))) {
+                if ((t.completedAt ?: Long.MAX_VALUE) < before) {
+                    dao.deleteSegments(t.id)
+                    dao.delete(t.id)
+                    n++
+                }
+            }
+        }
+        if (n > 0) events.info(null, "AUTO_CLEARED", "finished entries removed: $n")
+        return n
+    }
+
+    private fun tickUsage(n: Int) {
+        val bytes = wireBytes.getAndSet(0)
+        if (bytes > 0) usage.add(bytes, metered = !network.state.unmetered)
+        if (n % SPACE_WATCH_SECONDS == 0) usage.flush()
+    }
+
+    /** HTTP queue plus hosted work (torrents, streams). */
     private fun estimateRemainingBytes(): Long = try {
         com.powerfast.core.engine.TransferEstimate.remainingBytes(
             dao.inStates(com.powerfast.downloads.engine.Scheduler.WORK_STATES).map { it.totalBytes to it.doneBytes },
             unknownGuess = 0,
-        )
+        ) + works.sumOf { w -> runCatching { w.remainingBytes() }.getOrDefault(0L).coerceAtLeast(0L) }
     } catch (e: Exception) {
         0
     }
@@ -235,7 +273,7 @@ internal class DownloadsRuntime(val context: Context) {
 
     fun loadSettings(): Settings {
         val e = settingsDao.get()
-        val s = Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: memoryProxies)
+        val s = extras.apply(Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: memoryProxies))
         cachedSettings = s
         return s
     }
@@ -253,6 +291,7 @@ internal class DownloadsRuntime(val context: Context) {
         memoryProxies = if (list != null && listCipher == null) list else null
         settingsDao.put(Mapping.entityFrom(s, cipher, listCipher))
         cachedSettings = s
+        extras.save(s)
     }
 
     /**
@@ -261,7 +300,7 @@ internal class DownloadsRuntime(val context: Context) {
      */
     fun headersFor(t: TaskEntity, url: String = t.url): Map<String, String> {
         val out = LinkedHashMap<String, String>()
-        out["User-Agent"] = DEFAULT_USER_AGENT
+        out["User-Agent"] = settingsNow().userAgent ?: DEFAULT_USER_AGENT
         out.putAll(Mapping.fromJson(t.headersJson))
         val primary = runCatching { dao.sources(t.id).firstOrNull { it.mirrorRank == 0 }?.url }.getOrNull() ?: t.url
         val sameHost = com.powerfast.core.util.UrlKey.host(primary) == com.powerfast.core.util.UrlKey.host(url)
@@ -297,8 +336,12 @@ internal class DownloadsRuntime(val context: Context) {
     private fun tickNotifications() {
         live.tick()
         val ids = live.activeIds()
-        if (hosts.hasForegroundService) notifier.updateForeground(ids.size, live.totalSpeed())
-        if (ids.isEmpty()) return
+        if (hosts.hasForegroundService) {
+            val hostedCount = works.sumOf { w -> runCatching { w.activeCount() }.getOrDefault(0) }
+            val hostedSpeed = works.sumOf { w -> runCatching { w.bytesPerSecond() }.getOrDefault(0L) }
+            notifier.updateForeground(ids.size + hostedCount, live.totalSpeed() + hostedSpeed)
+        }
+        if (ids.isEmpty() || cachedSettings?.notifyProgress == false) return
         for (id in ids) {
             val t = dao.get(id) ?: continue
             val e = live.get(id) ?: continue

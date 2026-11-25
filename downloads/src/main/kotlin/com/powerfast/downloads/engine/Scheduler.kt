@@ -13,6 +13,8 @@ import com.powerfast.downloads.db.TaskEntity
 import com.powerfast.model.DownloadState
 import com.powerfast.model.NetworkRule
 import com.powerfast.model.WaitReason
+import com.powerfast.core.inc3.BatteryRule
+import com.powerfast.core.inc3.MeteredRule
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -66,7 +68,23 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val window = DailyWindow.parse(settings.dailyWindow)
         val windowOpen = window == null || window.isOpen(now, zone)
         val tasks = rt.dao.inStates(WORK_STATES)
-        val lowSpacePaused = rt.dao.inStates(listOf(DownloadState.PAUSED.name)).filter { it.waitReason == WaitReason.LOW_SPACE.name }
+        val enginePaused = rt.dao.inStates(listOf(DownloadState.PAUSED.name))
+        val lowSpacePaused = enginePaused.filter { it.waitReason == WaitReason.LOW_SPACE.name }
+        val batteryPaused = enginePaused.filter { it.waitReason == WaitReason.LOW_BATTERY.name || it.waitReason == WaitReason.NOT_CHARGING.name }
+        // Battery rules (B-0620, B-0621) and the metered cap (A-0514).
+        val batteryWait: WaitReason? = if (settings.pauseBelowBatteryPercent > 0 || settings.chargingOnly) {
+            val p = rt.power.state()
+            when (BatteryRule.check(p.percent, p.charging, settings.pauseBelowBatteryPercent, settings.chargingOnly)) {
+                BatteryRule.Wait.LOW_BATTERY -> WaitReason.LOW_BATTERY
+                BatteryRule.Wait.NOT_CHARGING -> WaitReason.NOT_CHARGING
+                null -> null
+            }
+        } else {
+            null
+        }
+        val parallel = MeteredRule.parallelLimit(settings.maxParallelDownloads, settings.maxParallelOnMetered, net.unmetered)
+        // "Start now" overrides end when the task is no longer waiting or running.
+        rt.overrides.retain(tasks.mapTo(HashSet()) { it.id })
         rt.unfinishedWork = tasks.isNotEmpty()
         val byId = tasks.associateBy { it.id }
         val running = synchronized(runners) { runners.toMap() }
@@ -79,12 +97,18 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             val t = byId[id] ?: continue
             when {
                 !rt.network.satisfies(rule(t), net) -> r.stop(TaskRunner.Stop.NETWORK, rt.network.waitState(net))
-                !windowOpen -> r.stop(TaskRunner.Stop.WINDOW)
+                id !in rt.overrides && MeteredRule.mustWaitForUnmetered(t.totalBytes, settings.wifiAboveBytes, net.unmetered) ->
+                    r.stop(TaskRunner.Stop.NETWORK, DownloadState.WAITING_WIFI)
+                !windowOpen && id !in rt.overrides -> r.stop(TaskRunner.Stop.WINDOW)
+                batteryWait != null && id !in rt.overrides -> {
+                    r.batteryWait = batteryWait
+                    r.stop(TaskRunner.Stop.BATTERY)
+                }
                 SpaceRule.shouldPause(free, threshold, null) -> r.stop(TaskRunner.Stop.LOW_SPACE)
             }
         }
         val runningCandidates = running.keys.mapNotNull { byId[it] }.map { QueueSelector.Candidate(it.id, it.queuePosition, true) }
-        QueueSelector.excess(runningCandidates, settings.maxParallelDownloads).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
+        QueueSelector.excess(runningCandidates, parallel).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
 
         // 1b. Tasks paused for low space resume when space returns (API §2.2).
         for (t in lowSpacePaused) {
@@ -96,7 +120,16 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 rt.events.info(t.id, "SPACE_BACK", "free ${free shr 20} MiB")
             }
         }
-        rt.spaceWatch = lowSpacePaused.isNotEmpty()
+        // 1c. Tasks paused by a battery rule resume when the rule no longer holds.
+        if (batteryWait == null) {
+            for (t in batteryPaused) {
+                rt.mutate(t.id, { it.state == DownloadState.PAUSED.name && it.waitReason == t.waitReason }) {
+                    it.copy(state = DownloadState.QUEUED.name, waitReason = null, errorDetail = null)
+                }
+                rt.events.info(t.id, "POWER_BACK", "battery rule no longer holds")
+            }
+        }
+        rt.spaceWatch = lowSpacePaused.isNotEmpty() || (batteryWait != null && batteryPaused.isNotEmpty())
 
         // 2. Waiting tasks: park (network, portal, window, schedule, back-off, space) or make candidates.
         val candidates = ArrayList<TaskEntity>()
@@ -134,7 +167,21 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 if (state != wait || t.waitReason != null) rt.mutate(t.id, { it.state == t.state }) { it.copy(state = wait.name, waitReason = null) }
                 continue
             }
-            if (!windowOpen) {
+            val override = t.id in rt.overrides
+            if (!override && MeteredRule.mustWaitForUnmetered(t.totalBytes, settings.wifiAboveBytes, net.unmetered)) {
+                waitingForNetwork = true
+                if (state != DownloadState.WAITING_WIFI || t.waitReason != WaitReason.LARGE_ON_METERED.name) {
+                    rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.WAITING_WIFI.name, waitReason = WaitReason.LARGE_ON_METERED.name) }
+                }
+                continue
+            }
+            if (!override && batteryWait != null) {
+                rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.PAUSED.name, waitReason = batteryWait.name, nextRetryAt = null) }
+                rt.events.warn(t.id, batteryWait.name, "paused by a battery rule")
+                rt.spaceWatch = true
+                continue
+            }
+            if (!windowOpen && !override) {
                 if (!outsideWindow) {
                     rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name) }
                 }
@@ -168,7 +215,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             // A-0513: at most N downloads per host at once (0 = no limit).
             val runningByHost = stillRunning.keys.mapNotNull { byId[it] ?: rt.dao.get(it) }
                 .mapNotNull { UrlKey.host(it.url) }.groupingBy { it }.eachCount()
-            val free0 = (settings.maxParallelDownloads.coerceAtLeast(1) - stillRunning.size).coerceAtLeast(0)
+            val free0 = (parallel - stillRunning.size).coerceAtLeast(0)
             val waiting = candidates.map { HostLimits.Waiting(it.id, it.queuePosition, UrlKey.host(it.url)) }
             val toStart = HostLimits.select(waiting, runningByHost, free0, settings.maxDownloadsPerHost)
             if (settings.maxDownloadsPerHost > 0 && toStart.size < free0) {

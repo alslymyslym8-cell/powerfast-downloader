@@ -1,5 +1,12 @@
 package com.powerfast.downloads
 
+import com.powerfast.core.inc3.PasswordBox
+import com.powerfast.downloads.ops.SecretBundle
+import com.powerfast.downloads.storage.Publisher
+import com.powerfast.model.DataUsage
+import com.powerfast.model.EditRequest
+import com.powerfast.model.LogLine
+import com.powerfast.model.NamedProxy
 import com.powerfast.core.engine.Probe
 import com.powerfast.core.net.ProxySpec
 import com.powerfast.core.transport.DecoratingTransport
@@ -49,15 +56,15 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     private val dao = rt.dao
 
     override val downloads: Flow<List<DownloadItem>> =
-        combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow) { tasks, segs, sources, live ->
+        combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow, rt.overrides.version) { tasks, segs, sources, live, _ ->
             val byTask = segs.groupBy { it.taskId }
             val srcByTask = sources.groupBy { it.taskId }
             tasks.map { t -> toItem(t, byTask[t.id].orEmpty(), live[t.id], srcByTask[t.id].orEmpty().filter { it.url != t.url }.map { it.url }) }
         }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     override val settings: Flow<Settings> =
-        rt.settingsDao.observe()
-            .map { e -> Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: rt.memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
+        combine(rt.settingsDao.observe(), rt.extras.version) { e, _ -> e }
+            .map { e -> rt.extras.apply(Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: rt.memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies)) }
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
 
@@ -95,6 +102,10 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             waitReason = t.waitReason?.let { c -> WaitReason.entries.firstOrNull { it.name == c } },
             mirrors = mirrors,
             proxyName = t.proxyName,
+            speedLimitBytesPerSecond = t.speedLimit,
+            startedAtMillis = t.startedAt,
+            startNowOverride = t.id in rt.overrides,
+            headers = Mapping.fromJson(t.headersJson).filterKeys { !Mapping.isSecretHeader(it) },
         )
     }
 
@@ -106,11 +117,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         try {
             val route = ProxySpec.parse(s.proxy)
             val clean = cleanHeaders(headers)
-            val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT) + clean)
+            val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to (s.userAgent ?: DownloadsRuntime.DEFAULT_USER_AGENT)) + clean)
             val p = Probe(transport).probe(u)
             val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
             val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
-            val name = suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
+            val name0 = suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
+            val name = if (s.beautifyNames) FileNames.sanitize(com.powerfast.core.inc3.NameCleanup.beautify(name0)) else name0
             ProbeResult(
                 finalUrl = p.finalUrl ?: u,
                 fileName = name,
@@ -181,6 +193,8 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             scheduled != null -> DownloadState.SCHEDULED
             else -> DownloadState.QUEUED
         }
+        val destination = request.destinationLabel?.takeIf { it.isNotBlank() }?.let { ExtraCodec.canonicalDestination(it) } ?: s.destinationLabel
+        val toTop = request.addToTop ?: s.addToTop
         val id = synchronized(rt.dbLock) {
             dao.insertWithSources(
                 TaskEntity(
@@ -189,7 +203,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                     queuePosition = dao.maxPosition() + 1,
                     displayName = userName ?: FileNames.sanitize(FileNames.fromUrl(url)),
                     nameFromUser = userName != null,
-                    destinationLabel = s.destinationLabel,
+                    destinationLabel = destination,
                     url = url,
                     headersJson = Mapping.toJson(plain),
                     secretHeaders = secretCipher,
@@ -207,6 +221,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             )
         }
         if (secret.isNotEmpty() && secretCipher == null) rt.memorySecrets[id] = secret
+        if (toTop) {
+            synchronized(rt.dbLock) {
+                val ordered = dao.all().map { it.id }
+                dao.applyPositions(com.powerfast.core.engine.QueueSelector.move(ordered, id, 0))
+            }
+        }
         rt.events.info(id, "ADDED", "$url mirrors=${mirrors.size}")
         rt.kick()
         return id
@@ -219,8 +239,9 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
 
     private fun pauseInternal(id: Long) {
         val t = rt.mutate(id, { it.state in Scheduler.WORK_STATES }) {
-            it.copy(state = DownloadState.PAUSED.name, nextRetryAt = null)
+            it.copy(state = DownloadState.PAUSED.name, nextRetryAt = null, waitReason = null)
         }
+        rt.overrides.remove(id)
         if (t != null) rt.scheduler.runner(id)?.stop(TaskRunner.Stop.USER_PAUSE)
         rt.notifier.cancelProgress(id)
     }
@@ -284,7 +305,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val r = rt.scheduler.runner(id)
         r?.stop(TaskRunner.Stop.DELETE)
         if (r == null) rt.publisher.tempFile(t.publicId).delete()
-        if (deleteFile && t.state == DownloadState.COMPLETED.name) rt.publisher.deletePublished(t.destinationRef, t.displayName)
+        if (deleteFile && t.state == DownloadState.COMPLETED.name) {
+            val target = com.powerfast.core.inc3.Destinations.parse(t.destinationLabel)
+            val sub = (target as? com.powerfast.core.inc3.Destinations.Target.Public)?.subPath ?: Publisher.SUBDIR
+            rt.publisher.deletePublished(t.destinationRef, t.displayName, sub)
+        }
+        rt.overrides.remove(id)
         synchronized(rt.dbLock) {
             dao.deleteSegments(id)
             dao.delete(id)
@@ -332,6 +358,180 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             proxyChanged || r.floorBytesPerSec != TaskRunner.floorFor(next.globalSpeedLimitBytesPerSecond, rt.dao.get(r.taskId)?.speedLimit)
         }
         rt.kick()
+    }
+
+    // ---- R1a increment 3 ----
+
+    override suspend fun startNow(id: Long) = withContext(Dispatchers.IO) {
+        rt.overrides.add(id)
+        val t = rt.mutate(
+            id,
+            {
+                it.state == DownloadState.PAUSED.name || it.state == DownloadState.RETRYING.name || it.state == DownloadState.SCHEDULED.name ||
+                    it.state == DownloadState.WAITING_WIFI.name || it.state == DownloadState.WAITING_NETWORK.name || it.state == DownloadState.QUEUED.name
+            },
+        ) {
+            it.copy(state = DownloadState.QUEUED.name, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null, scheduledAt = null, waitReason = null, portalRecheckAt = null)
+        }
+        if (t == null) rt.overrides.remove(id) else rt.events.info(id, "START_NOW", "window and battery rules ignored for this task")
+        rt.kick()
+    }
+
+    /** Stops a running transfer through the pause path and waits for it. Returns true if the task was active. */
+    private suspend fun stopForChange(id: Long): Boolean {
+        val wasActive = (dao.get(id)?.state ?: "") in Scheduler.WORK_STATES
+        if (rt.scheduler.runner(id) != null) {
+            pauseInternal(id)
+            val until = System.currentTimeMillis() + 10_000
+            while (rt.scheduler.runner(id) != null && System.currentTimeMillis() < until) kotlinx.coroutines.delay(50)
+            if (rt.scheduler.runner(id) != null) throw IllegalStateException("the download did not stop in time; try again")
+        }
+        return wasActive
+    }
+
+    override suspend fun edit(id: Long, change: EditRequest) = withContext(Dispatchers.IO) {
+        val first = dao.get(id) ?: throw IllegalArgumentException("no such download")
+        if (first.state == DownloadState.COMPLETED.name) throw IllegalStateException("a finished download cannot be edited")
+        val checksum = change.checksum?.takeIf { it.isNotBlank() }?.let {
+            Checksums.parse(it) ?: throw IllegalArgumentException("checksum must be <algo>:<hex> with algo sha256, sha512, sha1 or md5")
+        }
+        val s = rt.settingsNow()
+        val proxyName = change.proxyName?.trim()
+        if (!proxyName.isNullOrEmpty() && !proxyName.equals(ProxyChooser.DIRECT, ignoreCase = true) && s.proxies.none { it.name.equals(proxyName, ignoreCase = true) }) {
+            throw IllegalArgumentException("proxy \"$proxyName\" is not in the proxy list")
+        }
+        val newName = change.fileName?.takeIf { it.isNotBlank() }?.let { FileNames.sanitize(it) }
+        val headers = change.headers?.let { cleanHeaders(it) }
+        val wasActive = stopForChange(id)
+        val wasPausedByUs = wasActive && dao.get(id)?.state == DownloadState.PAUSED.name
+        var memorySecret: Map<String, String>? = null
+        synchronized(rt.dbLock) {
+            val cur = dao.get(id) ?: return@synchronized
+            var next = cur
+            if (newName != null && newName != cur.displayName) next = next.copy(displayName = newName, nameFromUser = true)
+            change.connections?.let { next = next.copy(maxConnections = it.coerceIn(1, Mapping.MAX_CONNECTIONS)) }
+            change.speedLimitBytesPerSecond?.let { next = next.copy(speedLimit = it.takeIf { v -> v > 0 }) }
+            change.networkRule?.let { next = next.copy(networkPolicy = it.name) }
+            if (change.checksum != null) {
+                next = next.copy(expectedHash = checksum?.toString(), hashState = if (checksum != null) "PENDING" else "NONE")
+            }
+            if (headers != null) {
+                val secret = headers.filterKeys { Mapping.isSecretHeader(it) }
+                val plain = headers.filterKeys { !Mapping.isSecretHeader(it) }
+                next = next.copy(headersJson = Mapping.toJson(plain))
+                if (secret.isNotEmpty()) {
+                    val cipher = SecretBox.encrypt(Mapping.toJson(secret)!!)
+                    next = next.copy(secretHeaders = cipher)
+                    if (cipher == null) memorySecret = secret
+                }
+            }
+            change.destinationLabel?.takeIf { it.isNotBlank() }?.let { next = next.copy(destinationLabel = ExtraCodec.canonicalDestination(it)) }
+            if (proxyName != null) next = next.copy(proxyName = proxyName.takeIf { it.isNotEmpty() })
+            if (wasPausedByUs) next = next.copy(state = DownloadState.QUEUED.name)
+            dao.update(next)
+        }
+        memorySecret?.let { rt.memorySecrets[id] = it }
+        rt.events.info(id, "EDITED", "name=${newName != null} headers=${headers != null} folder=${change.destinationLabel != null}")
+        rt.kick()
+    }
+
+    override suspend fun redownload(id: Long) = withContext(Dispatchers.IO) {
+        stopForChange(id)
+        val t = dao.get(id) ?: return@withContext
+        rt.publisher.tempFile(t.publicId).delete()
+        synchronized(rt.dbLock) {
+            dao.clearJournal(id)
+            dao.deleteSegments(id)
+            val cur = dao.get(id) ?: return@synchronized
+            dao.update(
+                cur.copy(
+                    state = DownloadState.QUEUED.name, stateReason = null, errorDetail = null,
+                    retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null, scheduledAt = null,
+                    probed = false, dataComplete = false, doneBytes = 0, journalSeq = 0, journalComplete = false, validator = null,
+                    completedAt = null, startedAt = null, destinationRef = null,
+                    hashState = if (cur.expectedHash != null) "PENDING" else "NONE",
+                    sizeRechecks = 0, portalAttempts = 0, waitReason = null,
+                ),
+            )
+        }
+        rt.notifier.cancelAll(id)
+        rt.events.info(id, "REDOWNLOAD", t.url)
+        rt.kick()
+    }
+
+    override suspend fun clearFinished(): Int = withContext(Dispatchers.IO) {
+        var n = 0
+        synchronized(rt.dbLock) {
+            for (t in dao.inStates(listOf(DownloadState.COMPLETED.name))) {
+                dao.deleteSegments(t.id)
+                dao.delete(t.id)
+                n++
+            }
+        }
+        rt.events.info(null, "CLEARED_FINISHED", "entries=$n (files kept)")
+        n
+    }
+
+    override val dataUsage: Flow<DataUsage> get() = rt.usage.flow
+
+    override suspend fun resetDataUsage() = withContext(Dispatchers.IO) { rt.usage.reset() }
+
+    override suspend fun recentLog(limit: Int): List<LogLine> = withContext(Dispatchers.IO) {
+        rt.events.recent(limit.coerceIn(1, 1000)).map { LogLine(it.time, it.level, it.taskId, it.code, it.message.take(600)) }
+    }
+
+    override suspend fun fileExists(id: Long): Boolean? = withContext(Dispatchers.IO) {
+        val t = dao.get(id)?.takeIf { it.state == DownloadState.COMPLETED.name } ?: return@withContext null
+        rt.publisher.exists(t.destinationRef)
+    }
+
+    /**
+     * CR-1: the plain export plus the secrets (default proxy, proxy list, per-download Cookie / Authorization),
+     * encrypted with the user's password. The password is never stored or logged.
+     */
+    override suspend fun exportEncrypted(password: CharArray): String = withContext(Dispatchers.IO) {
+        val s = rt.loadSettings()
+        val tasks = dao.all()
+        val plain = Reports.exportJson(System.currentTimeMillis(), appVersion(), SCHEMA_VERSION, s, tasks, dao.allSources())
+        val taskSecrets = tasks.mapNotNull { t ->
+            val h = Mapping.fromJson(SecretBox.decrypt(t.secretHeaders)) + rt.memorySecrets[t.id].orEmpty()
+            if (h.isEmpty()) null else linkedMapOf<String, Any?>("url" to t.url, "headers" to h)
+        }
+        val bundle = SecretBundle.encode(plain, s.proxy, s.proxies.map { it.name to it.spec }, taskSecrets, ExtraCodec.toMap(s))
+        val out = PasswordBox.encrypt(bundle, password)
+        rt.events.info(null, "EXPORT_ENCRYPTED", "tasks=${tasks.size}")
+        out
+    }
+
+    override suspend fun importEncrypted(text: String, password: CharArray): ImportResult = withContext(Dispatchers.IO) {
+        val bundle = try {
+            SecretBundle.decode(PasswordBox.decrypt(text, password))
+        } catch (e: PasswordBox.WrongPasswordException) {
+            throw com.powerfast.model.WrongPasswordException()
+        }
+        val result = importLinks(bundle.export)
+        // Proxies and the increment-3 settings come back; engine limits keep their current values.
+        updateSettings { cur ->
+            ExtraCodec.fromMap(cur, bundle.extraSettings).copy(
+                proxy = bundle.proxy ?: cur.proxy,
+                proxies = (cur.proxies + bundle.proxies.map { NamedProxy(it.first, it.second) }).distinctBy { it.name.lowercase() },
+                destinationLabel = cur.destinationLabel,
+                recentFolders = cur.recentFolders,
+            )
+        }
+        var restored = 0
+        synchronized(rt.dbLock) {
+            for ((url, headers) in bundle.taskSecrets) {
+                val t = dao.all().firstOrNull { it.url == url && it.secretHeaders == null && it.state != DownloadState.COMPLETED.name } ?: continue
+                val clean = cleanHeaders(headers).filterKeys { Mapping.isSecretHeader(it) }
+                if (clean.isEmpty()) continue
+                val cipher = SecretBox.encrypt(Mapping.toJson(clean)!!)
+                if (cipher != null) dao.update(t.copy(secretHeaders = cipher)) else rt.memorySecrets[t.id] = clean
+                restored++
+            }
+        }
+        rt.events.info(null, "IMPORT_ENCRYPTED", "added=${result.added} logins=$restored")
+        result
     }
 
     override suspend fun openTarget(id: Long): String? = withContext(Dispatchers.IO) {

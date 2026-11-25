@@ -14,7 +14,10 @@ class BootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         rt.scope.launch {
             try {
-                rt.onBoot(fromBoot = intent.action == Intent.ACTION_BOOT_COMPLETED)
+                val boot = intent.action == Intent.ACTION_BOOT_COMPLETED
+                // C-0322: with "continue after restart" off, unfinished downloads wait paused for the user.
+                if (boot && !rt.loadSettings().resumeOnBoot) rt.api.pauseAll()
+                rt.onBoot(fromBoot = boot)
             } finally {
                 pending.finish()
             }

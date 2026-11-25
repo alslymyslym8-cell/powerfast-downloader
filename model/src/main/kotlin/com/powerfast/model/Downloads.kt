@@ -8,7 +8,11 @@ enum class DownloadState { QUEUED, PROBING, RUNNING, PAUSED, WAITING_NETWORK, WA
 /** Why a task stopped; shown by the error explainer (ErrorExplainer artboard). */
 enum class FailureKind { NETWORK, HTTP, LINK_EXPIRED, NO_SPACE, STORAGE_DENIED, CHECKSUM_MISMATCH, SIZE_CHANGED, PROXY_FAILED_CLOSED, CANCELLED_BY_USER, UNKNOWN,
     /** A login/portal web page came back instead of the file (API §2.1a). Added in R1a increment 1. */
-    CAPTIVE_PORTAL }
+    CAPTIVE_PORTAL,
+    /** Discovery (D-105) found a resource this build has no engine for. Added in R1a increment 3. */
+    UNSUPPORTED_RESOURCE,
+    /** Discovery found DRM or another protection; the app does not circumvent it. Added in R1a increment 3. */
+    PROTECTED }
 
 enum class NetworkRule { ANY, WIFI_ONLY, UNMETERED_ONLY }
 
@@ -22,6 +26,13 @@ enum class WaitReason {
     OUTSIDE_WINDOW,
     /** QUEUED: the per-host limit of simultaneous downloads is reached. */
     HOST_LIMIT,
+    // ---- R1a increment 3 (additive) ----
+    /** PAUSED by the engine: battery under the user's limit and not charging (B-0620). */
+    LOW_BATTERY,
+    /** PAUSED by the engine: "only while charging" is on and the device is not charging (B-0621). */
+    NOT_CHARGING,
+    /** WAITING_WIFI: the file is larger than the "wait for Wi-Fi above" size (A-0223). */
+    LARGE_ON_METERED,
 }
 
 /** Duplicate-link and file-exists policy (A-0136, A-0148). */
@@ -74,7 +85,43 @@ data class DownloadItem(
     val mirrors: List<String> = emptyList(),
     /** Proxy-manager entry chosen for this task; null = default proxy setting, "direct" = no proxy. */
     val proxyName: String? = null,
+    // ---- R1a increment 3 (defaulted, keep new fields last) ----
+    val speedLimitBytesPerSecond: Long? = null,
+    /** First time the transfer started (ADM-0162). */
+    val startedAtMillis: Long? = null,
+    /** The user chose "start now": the daily window and battery rules are ignored for this task until it stops. */
+    val startNowOverride: Boolean = false,
+    /** Non-secret request headers of the task (User-Agent, Referer, …). Cookies and Authorization are never listed. */
+    val headers: Map<String, String> = emptyMap(),
 )
+
+/** Changes to an existing download (C-0088 edit, C-0297 rename, C-0299 folder). Null = leave as it is. */
+data class EditRequest(
+    val fileName: String? = null,
+    val connections: Int? = null,
+    /** 0 = remove the limit. */
+    val speedLimitBytesPerSecond: Long? = null,
+    val networkRule: NetworkRule? = null,
+    /** "<algo>:<hex>"; "" = remove. */
+    val checksum: String? = null,
+    /** Replaces the non-secret headers; secret headers (Cookie, Authorization) given here replace the stored ones. */
+    val headers: Map<String, String>? = null,
+    /** Destination label, see [Settings.destinationLabel]. Not for completed downloads. */
+    val destinationLabel: String? = null,
+    /** "" = default route. */
+    val proxyName: String? = null,
+)
+
+/** Bytes received (OD-1 byte accounting), split by network cost. */
+data class DataUsage(
+    val todayMetered: Long = 0,
+    val todayUnmetered: Long = 0,
+    val monthMetered: Long = 0,
+    val monthUnmetered: Long = 0,
+)
+
+/** One line of the event log (LogViewer). Already redacted by the engine. */
+data class LogLine(val atMillis: Long, val level: String, val taskId: Long?, val code: String, val message: String?)
 
 data class ProbeResult(
     val finalUrl: String,
@@ -108,6 +155,10 @@ data class AddRequest(
     val proxyName: String? = null,
     /** Duplicate-link policy for this add; null = the setting (an interactive ASK has already asked). */
     val onDuplicate: ConflictPolicy? = null,
+    /** Added in R1a increment 3. Destination label for this download; null = the setting (and cataloguing by type). */
+    val destinationLabel: String? = null,
+    /** Put the download first in the queue (null = the setting [Settings.addToTop]). */
+    val addToTop: Boolean? = null,
 )
 
 data class Settings(
@@ -137,6 +188,46 @@ data class Settings(
     val exactAlarms: Boolean = true,
     /** Daily download window "HH:MM-HH:MM" (B-0596); null = always. */
     val dailyWindow: String? = null,
+    // ---- Added in R1a increment 3 (defaulted; stored outside the Room settings row) ----
+    /** C-0148: per-download progress notifications. The service notification is always shown. */
+    val notifyProgress: Boolean = true,
+    /** C-0151 */
+    val notifyFinished: Boolean = true,
+    val notifyFailed: Boolean = true,
+    /** A-0223: files larger than this wait for an unmetered network; null = no such rule. */
+    val wifiAboveBytes: Long? = null,
+    /** A-0514: parallel downloads on metered networks; 0 = same as [maxParallelDownloads]. */
+    val maxParallelOnMetered: Int = 0,
+    /** Add sheet asks before starting a file larger than this on a metered network; 0 = never ask. */
+    val meteredPromptBytes: Long = 100L shl 20,
+    /** B-0620: pause when the battery is under this percent and not charging; 0 = off. */
+    val pauseBelowBatteryPercent: Int = 0,
+    /** B-0621 */
+    val chargingOnly: Boolean = false,
+    /** A-0268: User-Agent for downloads that do not set their own; null = the app default. */
+    val userAgent: String? = null,
+    /** C-0258 / B-0551: put each file in a sub-folder named after its category. */
+    val catalogByType: Boolean = false,
+    /** C-0260: custom categories, "Name=ext1,ext2" one per line. */
+    val customCategories: String = "",
+    /** C-0364 */
+    val addToTop: Boolean = false,
+    /** C-0363: false = new downloads are added paused. */
+    val autoStart: Boolean = true,
+    /** C-0307: remove finished entries (not the files) from the list after this many days; 0 = keep. */
+    val clearFinishedAfterDays: Int = 0,
+    /** C-0238: "western" (123) or "arabic" (١٢٣). */
+    val numerals: String = "western",
+    /** N-086: false = simple settings, true = expert settings. */
+    val expertMode: Boolean = false,
+    /** C-0250: recently used destination labels, newest first. */
+    val recentFolders: List<String> = emptyList(),
+    /** B-0541: tidy file names taken from links ("my_file" → "my file"). */
+    val beautifyNames: Boolean = false,
+    /** C-0333 */
+    val keepScreenOn: Boolean = false,
+    /** C-0322: continue unfinished downloads after the device restarts. */
+    val resumeOnBoot: Boolean = true,
 )
 
 /** Everything the UI may ask of the download service. Implemented in :downloads. */
@@ -182,4 +273,37 @@ interface DownloadsApi {
 
     /** Diagnostic report (AR-09): recent redacted events + device info, JSON, no secrets. */
     suspend fun diagnosticReport(): String = throw UnsupportedOperationException("diagnosticReport")
+
+    // ---- R1a increment 3 (default implementations keep other implementations compiling) ----
+
+    /** "Start now" (B-0596 override): starts a waiting task and ignores the daily window and battery rules for it. */
+    suspend fun startNow(id: Long): Unit = resume(id)
+
+    /** Edits a download that is not running (a running one is paused first and continues afterwards). */
+    suspend fun edit(id: Long, change: EditRequest): Unit = throw UnsupportedOperationException("edit")
+
+    /** Downloads the file again from zero (C-0085). A finished file on disk is kept; the new copy follows the file-exists policy. */
+    suspend fun redownload(id: Long): Unit = retry(id)
+
+    /** Removes finished entries from the list, never their files (C-0060). Returns how many were removed. */
+    suspend fun clearFinished(): Int = throw UnsupportedOperationException("clearFinished")
+
+    /** OD-1 byte accounting. */
+    val dataUsage: Flow<DataUsage> get() = kotlinx.coroutines.flow.flowOf(DataUsage())
+
+    suspend fun resetDataUsage(): Unit = Unit
+
+    /** Queue + settings + secrets, encrypted with [password] (CR-1). Without a password secrets never leave the device. */
+    suspend fun exportEncrypted(password: CharArray): String = throw UnsupportedOperationException("exportEncrypted")
+
+    /** Imports a file made by [exportEncrypted]. Throws [WrongPasswordException] for a wrong password or a damaged file. */
+    suspend fun importEncrypted(text: String, password: CharArray): ImportResult = throw UnsupportedOperationException("importEncrypted")
+
+    /** Recent event-log lines, newest first (LogViewer). */
+    suspend fun recentLog(limit: Int = 200): List<LogLine> = emptyList()
+
+    /** False while the finished file is no longer where it was published (C-0122, C-0302). Null = not finished / unknown. */
+    suspend fun fileExists(id: Long): Boolean? = null
 }
+
+class WrongPasswordException : IllegalArgumentException("wrong password or damaged file")

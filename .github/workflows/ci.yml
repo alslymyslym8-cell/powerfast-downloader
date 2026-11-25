@@ -183,8 +183,24 @@ jobs:
         run: ./gradlew -q :protocols-core:dependencies --configuration runtimeClasspath > dependencies-protocols-core.txt
       - name: Licence report and allow-list check
         run: ./gradlew :protocols-core:generateLicenseReport :protocols-core:checkLicense --stacktrace
+      - name: Test results in the job summary (readable without downloading an artifact)
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, xml.etree.ElementTree as ET
+          print("### :protocols-core tests\n\n| Suite | Tests | Failed | Errors | Skipped |\n|---|---|---|---|---|")
+          t = [0, 0, 0, 0]
+          for f in sorted(glob.glob("protocols-core/build/test-results/test/*.xml")):
+              r = ET.parse(f).getroot()
+              v = [int(r.get(k, 0)) for k in ("tests", "failures", "errors", "skipped")]
+              t = [a + b for a, b in zip(t, v)]
+              print(f"| {r.get('name')} | {v[0]} | {v[1]} | {v[2]} | {v[3]} |")
+          print(f"| **Total** | **{t[0]}** | **{t[1]}** | **{t[2]}** | **{t[3]}** |")
+          PY
       - name: Upload test and licence reports
         if: always()
+        # The account's artifact storage quota can be full; the reports are a convenience, the steps above are the verdict.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: protocols-core-reports

@@ -158,20 +158,30 @@ internal class TaskRunner(
                 else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
             // Universal Resource Discovery (D-105, architecture §8): identify the resource and let the engine selection decide.
-            val dv = Discovery.run(transport, t.url, p) { c ->
+            val inspection = Discovery.inspect(transport, t.url, p) { c ->
                 pauseHook = { c.cancel() }
                 if (stopped) c.cancel()
             }
             if (stopped) return endStopped(null)
+            val dv = inspection.verdict
+            // The identification is kept for the details screen (cache + durable event-log record), also without a verdict.
+            Discovery.cache[taskId] = inspection.identification
+            rt.events.log(taskId, EventLog.Level.INFO, Discovery.EVENT_CODE, Discovery.encode(inspection.identification), maxLength = 4096)
+            if (dv == null) rt.events.warn(taskId, "DISCOVERY_FAILED", inspection.error)
             if (dv != null) {
                 rt.events.log(taskId, EventLog.Level.INFO, "DISCOVERY", dv.reportJson, maxLength = EventLog.MAX_REPORT)
+                dv.warning?.let { rt.events.warn(taskId, "DISCOVERY_WARNING", it) }
                 if (dv.htmlInsteadOfFile) {
                     val net = rt.network.state
                     if (net.captivePortal || !net.validated || t.probed) return portalWait("discovery: HTML instead of the file")
                     return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file (${dv.conflicts.firstOrNull() ?: "HTML"}); sign in or open the link in a browser")
                 }
-                // Refused (e.g. DRM, expired signed URL) or NotAvailable (e.g. a streaming manifest until R1b): never overridden.
+                // Refused only (DRM / protection, authorization, expired signed URL): never overridden, never circumvented.
                 if (dv.blockReason != null) return fail(Discovery.failureKind(dv), "not downloaded — ${dv.blockReason}")
+                // HLS / DASH: the stream engine downloads it after the user picks a quality; the details screen offers the picker.
+                // (The add sheet routes manifests to the picker before a task exists; this covers imports and other adds.)
+                if (dv.streamManifest) return fail(FailureKind.UNSUPPORTED_RESOURCE, Discovery.STREAM_DETAIL)
+                // Everything else — Unknown types and resources without a dedicated adapter included — is a plain file.
             }
             val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = if (t.nameFromUser) t.displayName else suggested?.let { rt.pretty(it) } ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)

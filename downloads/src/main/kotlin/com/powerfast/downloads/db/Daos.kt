@@ -145,6 +145,10 @@ abstract class EventDao {
     @Query("SELECT * FROM event_log ORDER BY time DESC, id DESC LIMIT :limit")
     abstract fun recent(limit: Int): List<EventEntity>
 
+    /** Newest event of [code] for one task (the details screen reads the recorded identification). */
+    @Query("SELECT * FROM event_log WHERE taskId = :taskId AND code = :code ORDER BY id DESC LIMIT 1")
+    abstract fun latest(taskId: Long, code: String): EventEntity?
+
     @Query("SELECT COUNT(*) FROM event_log")
     abstract fun count(): Int
 

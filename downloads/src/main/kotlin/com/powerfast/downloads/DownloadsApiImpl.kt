@@ -113,7 +113,20 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             val clean = cleanHeaders(headers)
             val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to com.powerfast.core.r1ab.UserAgents.resolve(rt.hostProfile(u)?.userAgent ?: rt.extras.now().userAgent, DownloadsRuntime.DEFAULT_USER_AGENT)) + clean)
             val p = Probe(transport).probe(u)
-            val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
+            val inspection = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.inspect(transport, u, p) else null
+            val dv = inspection?.verdict
+            val ident = inspection?.identification
+            // Debug seam (emulator team, e2e-media): one logcat line per probe; no URL, no header, no byte.
+            inspection?.let { ins ->
+                // Never silent: a failed discovery is logged (EventLog redacts secrets) and shown as the warning.
+                ins.error?.let { rt.events.warn(null, "DISCOVERY_FAILED", it) }
+                val x = ins.identification
+                runCatching {
+                    android.util.Log.i("PF-DISCOVERY", "format=${x.formatId} verdict=${x.verdict} confidence=${x.confidencePercent} " +
+                        "stream=${x.streamManifest} html=${x.htmlInsteadOfFile} blocked=${x.blockedReason != null} head=${ins.headBytesRead} " +
+                        "rangeFallback=${ins.rangeFallback} error=${ins.error != null}")
+                }
+            }
             val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
             ProbeResult(
@@ -127,6 +140,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                 supportStatus = dv?.supportStatus,
                 conflicts = dv?.conflicts.orEmpty(),
                 blockedReason = dv?.blockReason,
+                identification = ident,
             )
         } catch (e: ProxySpec.InvalidProxyException) {
             err("proxy setting is invalid (downloads are blocked until it is fixed): ${e.message}")
@@ -431,6 +445,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         }
         rt.events.info(null, "CLEARED_FINISHED", "entries=$n (files kept)")
         n
+    }
+
+    override suspend fun identification(id: Long): com.powerfast.model.Identification? = withContext(Dispatchers.IO) {
+        com.powerfast.downloads.engine.Discovery.cache[id] ?: run {
+            rt.events.sync()
+            com.powerfast.downloads.engine.Discovery.decode(rt.db.events().latest(id, com.powerfast.downloads.engine.Discovery.EVENT_CODE)?.message)
+                ?.also { com.powerfast.downloads.engine.Discovery.cache[id] = it }
+        }
     }
 
     override suspend fun fileExists(id: Long): Boolean? = withContext(Dispatchers.IO) {

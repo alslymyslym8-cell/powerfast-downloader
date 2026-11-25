@@ -194,6 +194,8 @@ fun DetailsScreen(
             SectionTitle(stringResource(R.string.details_overview))
             Properties(item)
             ExtraProperties(item)
+            // bug-discovery 0.3.0: the recorded content identification (and "Choose quality" for a stream manifest).
+            com.powerfast.downloader.ui.discovery.DetailsIdentification(item)
         }
     }
 

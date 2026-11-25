@@ -119,7 +119,9 @@ class AddViewModel : ViewModel() {
             return v.isEmpty() || (v.length == checksumAlgo.hexLength && v.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' })
         }
 
-    val canSubmit: Boolean get() = urlValid && checksumValid && extraHeadersValid && !busy && probe !is ProbeUi.Loading
+    val canSubmit: Boolean get() = urlValid && checksumValid && extraHeadersValid && !busy && probe !is ProbeUi.Loading &&
+        // Only DRM / protected / authorization-required resources are refused; everything else stays downloadable.
+        !com.powerfast.downloader.ui.discovery.IdentificationLogic.blocks((probe as? ProbeUi.Done)?.result?.identification)
 
     fun onUrlChange(value: String) {
         url = value
@@ -161,18 +163,24 @@ class AddViewModel : ViewModel() {
             onFailure = { e -> ProbeUi.Failed(e.message ?: e.javaClass.simpleName) },
         )
         val done = probe as? ProbeUi.Done
-        if (done != null && StreamHandoff.isManifest(done.result.finalUrl, done.result.mimeType)) {
+        if (done != null && (StreamHandoff.isManifest(done.result.finalUrl, done.result.mimeType) || done.result.identification?.streamManifest == true)) {
             // Content-Type says HLS / DASH (application/vnd.apple.mpegurl, application/x-mpegURL, application/dash+xml).
             route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
             return
         }
-        if (done != null && com.powerfast.torrent.logic.TorrentLinkRules.looksLikeTorrentLink(done.result.finalUrl, done.result.mimeType)) {
-            // Content-Type application/x-bittorrent, or a redirect that ends in .torrent.
+        if (done != null && (com.powerfast.torrent.logic.TorrentLinkRules.looksLikeTorrentLink(done.result.finalUrl, done.result.mimeType) ||
+                isTorrentContent(done.result.identification))) {
+            // Content-Type application/x-bittorrent, a redirect that ends in .torrent, or (integration R1, bug-discovery
+            // open point) the bytes identify a BitTorrent metainfo file: the torrent sheet, not a plain file download.
             route = AddRoute.TorrentLink(url.trim(), headers())
             return
         }
         if (done != null && name.isBlank()) name = done.result.fileName
     }
+
+    /** The discovery engine identified a BitTorrent metainfo file (registry format id "torrent"). */
+    private fun isTorrentContent(id: com.powerfast.model.Identification?): Boolean =
+        id != null && id.blockedReason == null && id.formatId.equals("torrent", ignoreCase = true)
 
     fun onNameChange(value: String) { name = value }
 
@@ -201,8 +209,14 @@ class AddViewModel : ViewModel() {
         if (!canSubmit) return
         val cleanUrl = url.trim()
         val finalName = name.trim()
-        if (StreamHandoff.isManifest(cleanUrl, (probe as? ProbeUi.Done)?.result?.mimeType)) {
+        val probed = (probe as? ProbeUi.Done)?.result
+        if (StreamHandoff.isManifest(cleanUrl, probed?.mimeType) || probed?.identification?.streamManifest == true) {
             route = AddRoute.Stream(cleanUrl, headers(), finalName.ifBlank { null })
+            return
+        }
+        if (isTorrentContent(probed?.identification)) {
+            // Integration R1: a .torrent reached over HTTP goes to the torrent add dialog (AddRoute.TorrentLink).
+            route = AddRoute.TorrentLink(cleanUrl, headers())
             return
         }
         if (!force) {

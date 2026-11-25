@@ -297,6 +297,8 @@ private fun BeforeItStarts(vm: AddViewModel, free: Long?) {
                             Text(stringResource(R.string.add_resume_warning), style = MaterialTheme.typography.bodyMedium, color = extra.onWarningContainer)
                         }
                     }
+                    // bug-discovery 0.3.0: what the content is (Detected: <type> (<confidence>)), conflicts, warnings, refusal.
+                    com.powerfast.downloader.ui.discovery.IdentificationLines(p.result.identification, p.result.detectedType)
                 }
             }
             if (free != null) {

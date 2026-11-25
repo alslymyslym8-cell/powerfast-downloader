@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Content identification (bug-discovery 0.3.0, D-105). -->
+<resources>
+    <string name="discovery_detected">Detected: %1$s (%2$s)</string>
+    <string name="discovery_detected_unknown">Detected: unknown type</string>
+    <string name="discovery_conf_identified">verified from content, %1$d%%</string>
+    <string name="discovery_conf_probable">probable, %1$d%%</string>
+    <string name="discovery_conf_unknown">not verified</string>
+    <string name="discovery_kind_video">Video</string>
+    <string name="discovery_kind_audio">Audio</string>
+    <string name="discovery_kind_image">Photo</string>
+    <string name="discovery_kind_document">Document</string>
+    <string name="discovery_kind_archive">Archive</string>
+    <string name="discovery_kind_app">App</string>
+    <string name="discovery_kind_stream">Stream (HLS/DASH)</string>
+    <string name="discovery_kind_other">File</string>
+    <string name="discovery_status">Support status: %1$s</string>
+    <string name="discovery_conflicts">Conflicts:</string>
+    <string name="discovery_html_instead">A web page came back instead of the file (sign-in page, network portal or download page). Open the link in a browser or sign in.</string>
+    <string name="discovery_unknown_warning">The file type could not be identified from its content. It will be downloaded as a plain file without format validation.</string>
+    <string name="discovery_warning">Note: %1$s</string>
+    <string name="discovery_blocked">Will not be downloaded: %1$s</string>
+    <string name="discovery_stream">This is a stream link (HLS/DASH): the quality picker opens to choose a resolution.</string>
+    <string name="discovery_choose_quality">Choose quality</string>
+    <string name="discovery_section">Content identification</string>
+</resources>

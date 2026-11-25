@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team R4 strings (plug-ins, extractors, cloud, recording, TV). Default resources are Arabic. -->
+<resources>
+    <string name="r4_plugins_title">الإضافات</string>
+    <string name="r4_plugins_empty">لا توجد إضافات مثبّتة</string>
+    <string name="r4_plugin_permissions_title">ما الذي تطلبه هذه الإضافة</string>
+    <string name="r4_plugin_no_network">لا تتصل بالشبكة</string>
+    <string name="r4_plugin_sites">المواقع: %1$s</string>
+    <string name="r4_plugin_install">تثبيت</string>
+    <string name="r4_plugin_update">تحديث</string>
+    <string name="r4_plugin_rollback">العودة إلى الإصدار السابق</string>
+    <string name="r4_plugin_pin">تثبيت هذا الإصدار</string>
+    <string name="r4_plugin_enable">تفعيل</string>
+    <string name="r4_plugin_disable">إيقاف</string>
+    <string name="r4_plugin_state_broken">متوقفة بسبب أعطال متكررة</string>
+    <string name="r4_plugin_state_blocked">محظورة</string>
+    <string name="r4_plugin_unsigned">الحزم غير الموقَّعة تحتاج وضع المطوِّر</string>
+    <string name="r4_plugin_bad_signature">توقيع الحزمة غير صحيح</string>
+    <string name="r4_plugin_no_sandbox">الإضافات التي تحتوي على برمجيات غير مدعومة في هذا الإصدار</string>
+    <string name="r4_plugin_developer_mode">وضع مطوِّر الإضافات</string>
+    <string name="r4_plugin_developer_mode_note">يسمح بتثبيت حزم غير موقَّعة للاختبار. لا تفعّله إلا إذا كنت تطوّر إضافة.</string>
+    <string name="r4_extract_refused_auth">الموقع يطلب تسجيل الدخول</string>
+    <string name="r4_extract_refused_forbidden">الموقع رفض الوصول إلى هذه الصفحة</string>
+    <string name="r4_extract_refused_not_free">هذا المحتوى غير متاح مجانًا في الموقع</string>
+    <string name="r4_extract_no_media">لم يُعثر على وسائط في هذه الصفحة</string>
+    <string name="r4_cloud_title">التخزين السحابي</string>
+    <string name="r4_cloud_sign_in">تسجيل الدخول</string>
+    <string name="r4_cloud_sign_out">تسجيل الخروج</string>
+    <string name="r4_cloud_not_configured">هذه الخدمة غير مهيأة في هذه النسخة</string>
+    <string name="r4_cloud_sign_in_required">سجّل الدخول من جديد</string>
+    <string name="r4_cloud_download_quota">تجاوز الملف حصة التنزيل لدى مالكه. حاول لاحقًا.</string>
+    <string name="r4_cloud_abuse_flag">حذّرت Google من أن هذا الملف قد يكون ضارًا. هل تريد تنزيله على مسؤوليتك؟</string>
+    <string name="r4_cloud_export_as">تصدير بصيغة</string>
+    <string name="r4_record_title">تسجيل بث مباشر</string>
+    <string name="r4_record_note">البث المباشر يُسجَّل لمدة تحددها، ولا يُنزَّل كملف.</string>
+    <string name="r4_record_duration">مدة التسجيل</string>
+    <string name="r4_record_split_by_title">ملف جديد لكل مقطع</string>
+    <string name="r4_record_refused_encrypted">هذا البث مشفَّر ومحمي ولا يمكن تسجيله</string>
+    <string name="r4_record_detection_only">تم التعرف على نوع البث، لكن تسجيله غير مدعوم في هذا الإصدار</string>
+    <string name="r4_status_partially_supported">مدعوم جزئيًا</string>
+    <string name="r4_status_detection_only">تعرّف فقط</string>
+    <string name="r4_status_analysis_only">تحليل فقط</string>
+    <string name="r4_tv_launcher">PowerFast على التلفاز</string>
+</resources>

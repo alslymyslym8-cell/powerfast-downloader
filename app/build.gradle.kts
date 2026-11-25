@@ -96,6 +96,12 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)
+    // R4 (D-105): plug-ins and universal sources, pure JVM. :drmlab is a test laboratory and must never be added here.
+    implementation(project(":plugins"))
+    implementation(project(":extractors"))
+    implementation(project(":cloud"))
+    implementation(project(":sources"))
+    implementation(project(":recording"))
 }
 
 licenseReport {

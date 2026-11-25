@@ -8,6 +8,14 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
 
+    <!-- R4 / C-0463 Android TV (leanback): the app installs on TV devices; neither feature is required on phones. -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
     <application
         android:name=".PowerFastApp"
         android:allowBackup="false"
@@ -204,5 +212,19 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- R4 / C-0463: Android TV launcher entry (banner on the TV home screen). An alias, so the phone launcher
+             entry and MainActivity stay untouched. -->
+        <activity-alias
+            android:name=".TvLauncher"
+            android:banner="@drawable/tv_banner"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

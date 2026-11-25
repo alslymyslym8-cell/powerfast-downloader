@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team R4 strings (plug-ins, extractors, cloud, recording, TV). English. -->
+<resources>
+    <string name="r4_plugins_title">Plug-ins</string>
+    <string name="r4_plugins_empty">No plug-ins installed</string>
+    <string name="r4_plugin_permissions_title">What this plug-in asks for</string>
+    <string name="r4_plugin_no_network">No network access</string>
+    <string name="r4_plugin_sites">Sites: %1$s</string>
+    <string name="r4_plugin_install">Install</string>
+    <string name="r4_plugin_update">Update</string>
+    <string name="r4_plugin_rollback">Go back to the previous version</string>
+    <string name="r4_plugin_pin">Keep this version</string>
+    <string name="r4_plugin_enable">Turn on</string>
+    <string name="r4_plugin_disable">Turn off</string>
+    <string name="r4_plugin_state_broken">Stopped after repeated failures</string>
+    <string name="r4_plugin_state_blocked">Blocked</string>
+    <string name="r4_plugin_unsigned">Unsigned packages need developer mode</string>
+    <string name="r4_plugin_bad_signature">The package signature is not valid</string>
+    <string name="r4_plugin_no_sandbox">Plug-ins that contain code are not supported in this version</string>
+    <string name="r4_plugin_developer_mode">Plug-in developer mode</string>
+    <string name="r4_plugin_developer_mode_note">Allows unsigned packages for testing. Turn it on only if you are developing a plug-in.</string>
+    <string name="r4_extract_refused_auth">The site asks you to sign in</string>
+    <string name="r4_extract_refused_forbidden">The site refused access to this page</string>
+    <string name="r4_extract_refused_not_free">This content is not free to access on the site</string>
+    <string name="r4_extract_no_media">No media was found on this page</string>
+    <string name="r4_cloud_title">Cloud storage</string>
+    <string name="r4_cloud_sign_in">Sign in</string>
+    <string name="r4_cloud_sign_out">Sign out</string>
+    <string name="r4_cloud_not_configured">This service is not set up in this build</string>
+    <string name="r4_cloud_sign_in_required">Sign in again</string>
+    <string name="r4_cloud_download_quota">The owner\'s download quota for this file is used up. Try again later.</string>
+    <string name="r4_cloud_abuse_flag">Google warns that this file may be harmful. Download it at your own risk?</string>
+    <string name="r4_cloud_export_as">Export as</string>
+    <string name="r4_record_title">Record a live stream</string>
+    <string name="r4_record_note">A live stream is recorded for the time you choose; it is not downloaded as a file.</string>
+    <string name="r4_record_duration">Recording time</string>
+    <string name="r4_record_split_by_title">New file for each track</string>
+    <string name="r4_record_refused_encrypted">This stream is encrypted and protected and cannot be recorded</string>
+    <string name="r4_record_detection_only">The stream type was recognised, but recording it is not supported in this version</string>
+    <string name="r4_status_partially_supported">Partially supported</string>
+    <string name="r4_status_detection_only">Detection only</string>
+    <string name="r4_status_analysis_only">Analysis only</string>
+    <string name="r4_tv_launcher">PowerFast on TV</string>
+</resources>

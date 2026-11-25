@@ -589,16 +589,16 @@ internal object BmffInspector {
         val fi = bits.int(4)
         val rate = if (fi == 15) bits.int(24) else AAC_RATES.getOrNull(fi)
         val ch = bits.int(4)
-        var outRate = rate
-        if (aot == 5 || aot == 29) {
-            val efi = bits.int(4)
-            outRate = if (efi == 15) bits.int(24) else AAC_RATES.getOrNull(efi)
-        }
         t.codecString = "mp4a.40.$aot"
         t.profile = when (aot) { 1 -> "AAC Main"; 2 -> "AAC-LC"; 3 -> "AAC SSR"; 4 -> "AAC LTP"; 5 -> "HE-AAC"; 29 -> "HE-AAC v2"; 23 -> "AAC-LD"; 39 -> "AAC-ELD"; 42 -> "xHE-AAC"; else -> "AAC object type $aot" }
-        outRate?.let { t.sampleRate = it }
+        rate?.let { t.sampleRate = it }
         if (ch in 1..7) t.channels = if (ch == 7) 8 else ch
         if (aot == 29) t.channels = 2
+        if (aot == 5 || aot == 29) {
+            // SBR: the output rate is the extension rate
+            val efi = bits.int(4)
+            (if (efi == 15) bits.int(24) else AAC_RATES.getOrNull(efi))?.let { t.sampleRate = it }
+        }
     }
 
     /** STREAMINFO bytes 10..17: sample rate (20 bits), channels-1 (3), bits-1 (5), total samples (36). */

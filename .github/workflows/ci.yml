@@ -164,6 +164,33 @@ jobs:
           echo "### Torrent native libraries (16 KB)" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' torrent-16k.txt >> "$GITHUB_STEP_SUMMARY"
 
+  media:
+    name: Media processing (:media-core, :media — Directive §10, D-109)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Media core tests (container inspectors, subtitles, encodings, container policy)
+        run: ./gradlew :media-core:test --stacktrace
+      - name: Upload media test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-test-reports
+          path: |
+            media-core/build/reports/tests/test/
+            media-core/build/test-results/test/
+          if-no-files-found: warn
+
   licence:
     name: Licence scan (NFR-COMP-08)
     runs-on: ubuntu-latest

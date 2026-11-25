@@ -7,6 +7,9 @@ import okhttp3.Authenticator
 import okhttp3.Call
 import okhttp3.ConnectionPool
 import okhttp3.Credentials
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
@@ -46,7 +49,8 @@ class OkHttpTransport(
     private val routedClient: OkHttpClient = applyRoute(
         baseClient.newBuilder()
             .readTimeout(readTimeoutMs, TimeUnit.MILLISECONDS) // SR-4: every call has a body read timeout
-            .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS),
+            .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS)
+            .addNetworkInterceptor(CrossOriginHeaderGuard),
         route,
     ).build()
 
@@ -74,7 +78,11 @@ class OkHttpTransport(
             builder.header("Range", "bytes=${request.rangeStart}-$end")
         }
         request.ifRange?.let { builder.header("If-Range", it) }
+        // Audit ENGINE-5: raw bytes only. Without this OkHttp asks for gzip on plain GETs and unpacks it, so a file
+        // served with Content-Encoding would be saved unpacked (and its length would not match the probe).
+        if (request.headers.keys.none { it.equals("Accept-Encoding", ignoreCase = true) }) builder.header("Accept-Encoding", "identity")
         request.headers.forEach { (k, v) -> builder.header(k, v) }
+        builder.tag(Origin::class.java, Origin(request.url.toHttpUrl(), request.headers.keys))
         val call = clientFor(request).newCall(builder.build())
         return OkHttpTransportCall(call)
     }
@@ -95,6 +103,58 @@ class OkHttpTransport(
         }
 
         override fun cancel() = call.cancel()
+    }
+
+    /** The first URL of a call and the names of the caller's own headers (to strip them after a cross-site redirect). */
+    internal class Origin(val url: HttpUrl, val callerHeaders: Set<String>)
+
+    /**
+     * Audit ENGINE-5 (P0): OkHttp follows redirects itself and drops only Authorization when the host changes; a
+     * Cookie (or any other header the user gave for the site) went on to whatever host the redirect named, and over
+     * plain http after an https → http redirect. On every hop that is not the first, this network interceptor removes:
+     *  - all caller headers except harmless ones ([SAFE]) when the scheme went from https to http;
+     *  - Authorization and Proxy-Authorization when the host, port or scheme changed (as curl does);
+     *  - Cookie and every other non-[SAFE] caller header when the new host is not on the same site.
+     */
+    internal object CrossOriginHeaderGuard : Interceptor {
+        private val SAFE = setOf("user-agent", "referer", "accept", "accept-language", "accept-encoding", "range", "if-range")
+
+        override fun intercept(chain: Interceptor.Chain): okhttp3.Response {
+            val req = chain.request()
+            val origin = req.tag(Origin::class.java) ?: return chain.proceed(req)
+            val now = req.url
+            val first = origin.url
+            if (now.host == first.host && now.port == first.port && now.scheme == first.scheme) return chain.proceed(req)
+            val b = req.newBuilder()
+            b.removeHeader("Authorization")
+            b.removeHeader("Proxy-Authorization")
+            val downgrade = first.isHttps && !now.isHttps
+            if (downgrade || !sameSite(first.host, now.host)) {
+                for (name in origin.callerHeaders) if (name.lowercase() !in SAFE) b.removeHeader(name)
+                b.removeHeader("Cookie")
+            }
+            return chain.proceed(b.build())
+        }
+
+        private val SECOND_LEVEL = setOf("co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go")
+
+        /** Same registrable domain, roughly: the last two labels (three under a country "co.uk"-style suffix); IPs must match exactly. */
+        fun sameSite(a: String, b: String): Boolean {
+            val x = a.lowercase().trimEnd('.')
+            val y = b.lowercase().trimEnd('.')
+            if (x == y) return true
+            if (isIp(x) || isIp(y)) return false
+            return site(x) == site(y)
+        }
+
+        private fun isIp(h: String): Boolean = h.contains(':') || h.all { it.isDigit() || it == '.' }
+
+        private fun site(h: String): String {
+            val l = h.split('.')
+            if (l.size <= 2) return h
+            val n = if (l.last().length == 2 && l[l.size - 2] in SECOND_LEVEL) 3 else 2
+            return l.takeLast(n).joinToString(".")
+        }
     }
 
     companion object {

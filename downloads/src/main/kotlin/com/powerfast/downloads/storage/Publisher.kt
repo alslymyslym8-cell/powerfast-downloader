@@ -68,18 +68,22 @@ internal class Publisher(private val context: Context) {
      * since nobody can be asked in the background) writes "name (1).ext"; OVERWRITE replaces the old file when
      * this app may delete it (else renames); SKIP keeps the existing file and discards the new copy.
      */
-    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, sub: String = ""): Published {
+    /**
+     * [keepSource]: the caller deletes [src] itself after it has recorded the result (audit ENGINE-6: a kill between
+     * "source deleted" and "task completed" must not make the task download the whole file again).
+     */
+    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, sub: String = "", keepSource: Boolean = false): Published {
         val name = FileNames.sanitize(wantedName)
         val existing = findExisting(name, sub)
         when (ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)) {
             ConflictRules.FileDecision.KEEP_EXISTING -> {
-                src.delete()
+                if (!keepSource) src.delete()
                 return Published(existing!!, name, keptExisting = true)
             }
             ConflictRules.FileDecision.OVERWRITE -> deletePublished(existing, name, sub)
             ConflictRules.FileDecision.WRITE_NEW_NAME -> Unit
         }
-        return if (Build.VERSION.SDK_INT >= 29) publishMediaStore(src, name, mimeFor(name, serverMime), sub) else publishLegacy(src, name, sub)
+        return if (Build.VERSION.SDK_INT >= 29) publishMediaStore(src, name, mimeFor(name, serverMime), sub, keepSource) else publishLegacy(src, name, sub)
     }
 
     /** "PowerFast" or "PowerFast/<sub>" (B-0069); [sub] is cleaned again here so it can never leave the folder. */
@@ -108,7 +112,7 @@ internal class Publisher(private val context: Context) {
     }
 
     @RequiresApi(29)
-    private fun publishMediaStore(src: File, name: String, mime: String, sub: String = ""): Published {
+    private fun publishMediaStore(src: File, name: String, mime: String, sub: String = "", keepSource: Boolean = false): Published {
         val resolver = context.contentResolver
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val values = ContentValues().apply {
@@ -144,7 +148,7 @@ internal class Publisher(private val context: Context) {
         val finalName = resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0) else null
         } ?: name
-        src.delete()
+        if (!keepSource) src.delete()
         return Published(uri.toString(), finalName)
     }
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- R1a Team C (C-0404, NFR-SAF-02): plain http:// is possible only for links the user chose (the switch
+     "Allow http:// links" in Settings refuses them when off). Only system certificate authorities are
+     trusted; certificates the user installed are not. TLS validation is never disabled. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

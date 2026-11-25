@@ -163,6 +163,8 @@ fun AddSheet(
             }
 
             SwitchRow(stringResource(R.string.add_start_paused), vm.startPaused) { vm.startPaused = it }
+            // R1a Team C: save location and per-download cataloguing (FolderPicker.dc.html).
+            com.powerfast.downloader.r1ac.R1acAddExtras()
 
             // Advanced (AddExpert.dc.html)
             TextButton(onClick = { vm.advancedOpen = !vm.advancedOpen }) {

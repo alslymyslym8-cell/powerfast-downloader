@@ -43,6 +43,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun handle(intent: Intent?) {
+        // R1a Team C: notification commands, the tile, the add API with extras, several shared links.
+        if (com.powerfast.downloader.r1ac.R1acIntents.handle(this, intent)) return
         val r1b = IncomingCapture.fromIntent(intent)
         if (r1b != null) {
             incoming.value = r1b

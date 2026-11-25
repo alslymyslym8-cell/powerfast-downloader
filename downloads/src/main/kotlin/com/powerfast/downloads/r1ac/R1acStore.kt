@@ -144,9 +144,9 @@ object R1acStore {
     fun autostartOnBoot(context: Context): Boolean = prefs(context).getBoolean(K_BOOT, true)
 
     fun siteProfiles(context: Context): List<SiteProfile> = try {
-        @Suppress("UNCHECKED_CAST")
-        (Json.parse(prefs(context).getString(K_SITES, null) ?: "[]") as? List<Any?>).orEmpty()
-            .mapNotNull { (it as? Map<String, Any?>)?.let { m -> SiteProfiles.fromMap(m) } }
+        (Json.parse(prefs(context).getString(K_SITES, null) ?: "[]") as? List<*>).orEmpty().mapNotNull { e ->
+            (e as? Map<*, *>)?.let { m -> SiteProfiles.fromMap(m.entries.associate { it.key.toString() to it.value }) }
+        }
     } catch (e: Exception) {
         emptyList()
     }

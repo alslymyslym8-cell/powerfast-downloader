@@ -48,7 +48,8 @@ class PowerFastApp : Application(), BrowserHost {
             return
         }
         // Real download service (:downloads). The in-memory demo stays available for UI work only.
-        AppGraph.api = Downloads.api(this)
+        // R1a Team C: the service behind a decorator for the add-time rules (site profiles, folders, list position).
+        AppGraph.api = com.powerfast.downloader.r1ac.R1acApp.init(this, Downloads.api(this))
         AppGraph.torrentWork = TorrentWork(this).also { Downloads.register(this, it) }
         AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
         BrowserDeps.host = this

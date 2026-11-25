@@ -14,6 +14,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/r1ac_network_security"
         android:supportsRtl="true"
         android:theme="@style/Theme.PowerFast">
 
@@ -21,6 +22,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -184,10 +186,79 @@
                 <data android:pathPattern=".*\\..*\\..*\\.torrent" />
             </intent-filter>
 
+            <!-- R1a Team C (C-0447): several links shared at once; the user confirms the list before it is added. -->
+            <intent-filter android:label="@string/action_add_download">
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+
+            <!-- R1a Team C (FR-293, docs/INTENT_API.md): the add API for other apps; the add sheet asks before anything starts. -->
+            <intent-filter android:label="@string/action_add_download">
+                <action android:name="com.powerfast.downloader.action.ADD" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- R1a Team C (C-0171): a long press on the Quick Settings tile opens the settings. -->
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- R1a Team C (C-0170, C-0199): home-screen widget and its configuration screen. -->
+        <receiver
+            android:name=".r1ac.widget.DownloadsWidget"
+            android:exported="true"
+            android:label="@string/r1ac_w_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/r1ac_widget_info" />
+        </receiver>
+
+        <activity
+            android:name=".r1ac.widget.WidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/r1ac_w_group_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- R1a Team C (C-0171, C-0200): two Quick Settings tiles; each performs the action chosen in Settings. -->
+        <service
+            android:name=".r1ac.widget.PfTile1"
+            android:exported="true"
+            android:icon="@drawable/ic_r1ac_tile"
+            android:label="@string/r1ac_tile1_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
+        <service
+            android:name=".r1ac.widget.PfTile2"
+            android:exported="true"
+            android:icon="@drawable/ic_r1ac_tile"
+            android:label="@string/r1ac_tile2_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
 
         <!-- R1b: the browser (process ":browser") hands downloads to the main process through this bound service.
              Not exported: only this app's uid can bind; each message is also checked against our own uid. -->

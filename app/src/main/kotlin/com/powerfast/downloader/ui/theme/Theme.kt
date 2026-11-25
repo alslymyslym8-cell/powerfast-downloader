@@ -103,7 +103,8 @@ fun PowerFastTheme(theme: String, dynamicColor: Boolean, content: @Composable ()
         else -> LightColors
     }
     CompositionLocalProvider(LocalExtraColors provides if (dark) DarkExtra else LightExtra) {
-        MaterialTheme(colorScheme = scheme, content = content)
+        // R1a Team C (FR-233): the user's accent and background colours over the scheme.
+        MaterialTheme(colorScheme = com.powerfast.downloader.r1ac.R1acAppearance.apply(scheme), content = content)
     }
 }
 

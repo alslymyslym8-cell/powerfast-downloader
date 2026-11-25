@@ -25,6 +25,11 @@ object Fmt {
 
     fun bytes(value: Long): String {
         val b = value.coerceAtLeast(0)
+        // R1a Team C (C-0238): digits in the numeral style the user chose.
+        return com.powerfast.downloader.r1ac.R1acLive.digits(bytesWestern(b))
+    }
+
+    private fun bytesWestern(b: Long): String {
         return when {
             b < KB -> "$b B"
             b < MB -> "${b / KB} KB"
@@ -36,8 +41,8 @@ object Fmt {
         }
     }
 
-    fun num(n: Long): String = n.toString()
-    fun num(n: Int): String = n.toString()
+    fun num(n: Long): String = com.powerfast.downloader.r1ac.R1acLive.digits(n.toString())
+    fun num(n: Int): String = com.powerfast.downloader.r1ac.R1acLive.digits(n.toString())
 
     fun percent(item: DownloadItem): Int? {
         val total = item.totalBytes ?: return null

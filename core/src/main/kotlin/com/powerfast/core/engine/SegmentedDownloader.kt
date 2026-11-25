@@ -192,7 +192,11 @@ class SegmentedDownloader(
         val t0 = System.nanoTime()
         var resumedFrom = 0L
         val existing = journal.load()
-        if (existing != null && existing.url == url && existing.taskId == taskId) {
+        // Audit ENGINE-11: a journal whose segments do not end at its total size (the size row changed after a re-probe)
+        // cannot be resumed: it would complete a file of the wrong length. Such a journal starts the task afresh.
+        val usable = existing != null && existing.url == url && existing.taskId == taskId &&
+            (existing.complete || (existing.totalSize > 0 && existing.segments.isNotEmpty() && existing.segments.maxOf { it.end } == existing.totalSize))
+        if (existing != null && usable) {
             if (existing.complete) {
                 return result(DownloadStatus.COMPLETE, FailReason.NONE, t0, existing.totalSize, existing.totalSize, null)
             }
@@ -244,6 +248,8 @@ class SegmentedDownloader(
             }
             rangeMode = computeRangeMode()
             if (ledgerOn) journal.clearBlocks()
+            // Audit ENGINE-10: a partial file left from an earlier, longer attempt would keep trailing bytes; cut it first.
+            if (storage.length() > totalSize) storage.truncate(totalSize)
             if (config.presize) storage.presize(totalSize)
             checkpoint(complete = false, CheckpointCause.START) // ADR-004 rule 9: the first journal write at task start
         }
@@ -559,6 +565,12 @@ class SegmentedDownloader(
             val seg = claimSegment() ?: return
             try {
                 transferSegment(seg, buffer, watchdog, rangeMode)
+            } catch (t: Throwable) {
+                // Audit ENGINE-4: an uncaught exception on any thread kills the whole app process on Android.
+                // Anything that is not an IOException (a library bug, a bad proxy credential length) ends the task instead.
+                if (!paused) failure.compareAndSet(null, FailReason.HTTP_ERROR to "unexpected ${t.javaClass.simpleName}: ${t.message}")
+                pause()
+                return
             } finally {
                 synchronized(segLock) { seg.assigned = false }
             }
@@ -602,7 +614,14 @@ class SegmentedDownloader(
                             failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "200 to a ranged request with If-Range")
                             return
                         }
-                        !rangeMode && r.code == 200 -> Unit
+                        !rangeMode && r.code == 200 -> {
+                            // Audit ENGINE-3: the single stream must carry exactly the probed length, else the file changed.
+                            val len = r.header("Content-Length")?.trim()?.toLongOrNull()
+                            if (len != null && len != totalSize) {
+                                failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "Content-Length $len != $totalSize")
+                                return
+                            }
+                        }
                         r.code == 416 -> {
                             failure.compareAndSet(null, FailReason.RANGE_NOT_SATISFIABLE to "416")
                             return
@@ -610,6 +629,11 @@ class SegmentedDownloader(
                         r.code == 429 || r.code == 503 -> {
                             retryAfterMs = Probe.retryAfterMs(r.header("Retry-After"))
                             throw IOException("HTTP ${r.code}")
+                        }
+                        r.code in 400..499 && r.code !in RETRYABLE_CODES -> {
+                            // Audit ENGINE-7: 401/403/404/410 mid-transfer (an expired link) is not a network fault: no retries.
+                            failure.compareAndSet(null, FailReason.HTTP_ERROR to "segment ${seg.index}: HTTP ${r.code}")
+                            return
                         }
                         else -> throw IOException("HTTP ${r.code}")
                     }
@@ -632,6 +656,11 @@ class SegmentedDownloader(
                         bytesReceived.addAndGet(n.toLong())
                         trigger.onBytesWritten(n.toLong())
                     }
+                    if (!rangeMode && !paused && seg.done && body.read() >= 0) {
+                        // Audit ENGINE-3: more bytes than the probed length: never publish a cut copy of a changed file.
+                        failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "the response is longer than $totalSize bytes")
+                        return
+                    }
                     if (!paused && !seg.done && seg.offset >= responseEnd) {
                         listener.onEvent("segment ${seg.index}: short 206 ended at ${seg.offset}; requesting the rest")
                     }
@@ -639,7 +668,8 @@ class SegmentedDownloader(
                 attempts = 0 // the response was read to its end: not a failure
             } catch (e: IOException) {
                 if (paused) return
-                if (seg.offset - offsetBefore >= config.retryResetProgressBytes) attempts = 0
+                // Audit ENGINE-2: without ranges every attempt starts again from zero, so its bytes are not progress.
+                if (rangeMode && seg.offset - offsetBefore >= config.retryResetProgressBytes) attempts = 0
                 attempts++
                 retries.incrementAndGet()
                 listener.onEvent("segment ${seg.index} attempt $attempts failed: ${e.message}")

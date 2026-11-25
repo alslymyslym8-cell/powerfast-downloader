@@ -27,3 +27,6 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
+
+Team r1b (R1b completion) adds no new library: `:torrent` now also uses androidx.room 2.8.3 (runtime, compiler
+via KSP; Apache-2.0, already used by `:downloads` and `:browser`) for `torrent.db`.

@@ -60,3 +60,29 @@ class AdListJobRulesTest {
         assertTrue(AdListJobRules.wanted(adblockEnabled = true, autoUpdate = true))
     }
 }
+
+class OverlayExtrasTest {
+    @Test fun streamTotalIsScaledFromFinishedParts() {
+        assertEquals(1000L, OverlayExtras.estimateStreamTotal(250, 1, 4))
+        assertEquals(400L, OverlayExtras.estimateStreamTotal(400, 4, 4))
+        assertEquals(null, OverlayExtras.estimateStreamTotal(0, 0, 4))
+        assertEquals(null, OverlayExtras.estimateStreamTotal(10, 5, 4))
+        assertEquals(null, OverlayExtras.estimateStreamTotal(10, 1, 0))
+    }
+
+    @Test fun extraRowsShowInTheWindowWithHttpDownloads() {
+        val torrent = OverlayExtras.row(0, "linux.iso", 1000, 500, 100)
+        val stream = OverlayExtras.row(1, "film", OverlayExtras.estimateStreamTotal(100, 1, 10), 100, 50)
+        assertTrue(torrent.id < 0 && stream.id < 0 && torrent.id != stream.id)
+        val c = OverlayFormat.content(listOf(torrent, stream), OverlayPrefs(enabled = true))
+        assertTrue(c.visible)
+        assertEquals(0.3f, c.fraction!!, 0.001f)
+        assertEquals(2, c.lines.size)
+    }
+
+    @Test fun unknownTotalGivesNoPercentage() {
+        val c = OverlayFormat.content(listOf(OverlayExtras.row(0, "magnet", null, 0, 0)), OverlayPrefs(enabled = true))
+        assertTrue(c.visible)
+        assertEquals(null, c.fraction)
+    }
+}

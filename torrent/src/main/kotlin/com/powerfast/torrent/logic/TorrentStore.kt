@@ -154,8 +154,9 @@ class TorrentStore(private val dir: File, private val table: TorrentRecordTable?
     fun readResume(id: String): ByteArray? = resumeFile(id).takeIf { it.isFile }?.readBytes()
 
     fun readRecord(id: String): TorrentRecord? {
-        if (table != null) {
-            val row = runCatching { table.get(id) }.getOrNull()
+        val t = table
+        if (t != null) {
+            val row = runCatching { t.get(id) }.getOrNull()
             if (row != null) return row
         }
         return metaFile(id).takeIf { it.isFile }?.let { runCatching { TorrentRecord.decode(it.readText()) }.getOrNull() }

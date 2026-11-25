@@ -47,7 +47,11 @@ class EngineDownload(
     private val expectedChecksum: String? = null,
     private val useRemoteChecksum: Boolean = false,
 ) {
-    private val downloader = SegmentedDownloader(taskId, target.redactedUrl, EngineTransport(engine, target, credentials), storage, journal, config, listener)
+    private val transport = EngineTransport(engine, target, credentials)
+    private val downloader = SegmentedDownloader(taskId, target.redactedUrl, transport, storage, journal, config, listener)
+
+    /** Why the server or the engine finally refused (wrong login, not found, untrusted certificate or host key), if it did. */
+    val refusal: java.io.IOException? get() = transport.lastRefusal
 
     @Volatile private var stop = false
 

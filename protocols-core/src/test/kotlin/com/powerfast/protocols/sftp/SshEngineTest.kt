@@ -69,9 +69,13 @@ class SshEngineTest {
         assertFalse(e.changed)
         assertTrue(e.message!!.contains("SHA256:"))
         assertEquals(0, s.passwordAttempts.get(), "no credential may be sent to an unverified host")
-        val r = TestSupport.download(engine(accept = false), target.redactedUrl, TestSupport.tempDir(), credentials = creds)
+        val asked = Collections.synchronizedList(ArrayList<String>())
+        var task: com.powerfast.protocols.EngineDownload? = null
+        val r = TestSupport.download(engine(accept = false, asked = asked), target.redactedUrl, TestSupport.tempDir(), credentials = creds) { task = it }
         assertEquals(DownloadStatus.FAILED, r.download.status)
         assertEquals(0, s.passwordAttempts.get())
+        assertEquals(1, asked.size, "a refused host is final: the user is asked once, not once per retry")
+        assertTrue(task!!.refusal is HostKeyRejectedException)
     }
 
     @Test fun changedHostKeyIsAlwaysRefusedAndThePromptIsNotAsked() {

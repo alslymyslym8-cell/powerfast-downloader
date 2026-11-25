@@ -210,9 +210,13 @@ class FtpEngineTest {
         assertThrows(TlsValidationException::class.java) { FtpEngine().probe(RemoteTarget.parse("ftpes://localhost:${s.port}/pub/file.bin"), creds) }
         assertFalse(s.sawCommand("USER"))
         assertTrue(s.passwordsSeen.isEmpty())
-        val r = TestSupport.download(FtpEngine(), "ftpes://localhost:${s.port}/pub/file.bin", TestSupport.tempDir(), credentials = creds)
+        val before = s.controlConnections.get()
+        var task: com.powerfast.protocols.EngineDownload? = null
+        val r = TestSupport.download(FtpEngine(), "ftpes://localhost:${s.port}/pub/file.bin", TestSupport.tempDir(), credentials = creds) { task = it }
         assertEquals(DownloadStatus.FAILED, r.download.status)
         assertTrue(s.passwordsSeen.isEmpty())
+        assertEquals(1, s.controlConnections.get() - before, "an untrusted server is not contacted again and again")
+        assertTrue(task!!.refusal is TlsValidationException)
     }
 
     @Test fun certificateForAnotherHostNameIsRefused() {

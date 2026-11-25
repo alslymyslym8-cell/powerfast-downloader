@@ -179,3 +179,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 06:24 r1a-team-c done (65/24/2 of 91; green on 55b29b9; head 1fdd5b9 uncompiled). Integration team (Opus) started on integrate-r1: merging team-r1b-complete, r1a-team-c, audit-android, audit-modules, audit-ui → 0.9.0-rc1 ready for first CI after the billing block.
 - 2026-11-25 06:24 team-r2b 180876b: 459 rows → DONE 98 / PARTIAL 186 / NOT DONE 167 / HELD 8; new :parity module (37 local tests); :app never compiled green in CI (one error fixed after last run). Held for R2 merge after 1.0.
 - 2026-11-25 06:24 audit-static f86d18e: static-analysis workflow (detekt, Lint on 7 modules, R8 release audit → branch audit-reports) ready, not run (billing); 7 findings, STATIC-4 → engine, STATIC-6 → bug-browser.
+- 2026-11-25 06:25 feat-media ffbadaf: + MicroDVD/SAMI subtitles (52 local tests). Held until CI (licence + full build never ran).

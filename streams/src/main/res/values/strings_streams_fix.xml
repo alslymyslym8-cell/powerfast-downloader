@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- bug-streams (0.3.0): network refusal reason, technical detail line and retry in the quality picker. -->
 <resources>
-    <string name="pf_streams_refused_network">The stream could not be reached. Check the connection and try again.</string>
-    <string name="pf_streams_refusal_detail">Details: %1$s</string>
-    <string name="pf_streams_retry">Try again</string>
+    <string name="pf_streams_refused_network">تعذّر الوصول إلى البث. تحقّق من الاتصال وحاول مرة أخرى.</string>
+    <string name="pf_streams_refusal_detail">التفاصيل: %1$s</string>
+    <string name="pf_streams_retry">إعادة المحاولة</string>
 </resources>

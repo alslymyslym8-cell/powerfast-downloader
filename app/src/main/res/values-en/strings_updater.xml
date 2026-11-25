@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Self-update wiring strings (:updater has its own). Default resources are Arabic. -->
+<resources>
+    <string name="updater_check">Check for updates</string>
+    <string name="updater_check_note">Shows the new version and its changes before anything downloads.</string>
+    <string name="updater_source">Update source URL</string>
+    <string name="updater_source_unset">Not set — no update checks</string>
+    <string name="updater_source_note">An https address of the update file (update-manifest.json), or a GitHub-compatible releases API address. Leave empty to turn updates off.</string>
+    <string name="updater_source_hint">https://example.org/update-manifest.json</string>
+    <string name="updater_source_invalid">The address must start with https://</string>
+</resources>

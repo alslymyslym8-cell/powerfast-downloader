@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- :updater (ADR-015). Merged into the app manifest. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- ADR-015 item 7: self-update only; the user grants "Install unknown apps" in context. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- API 31+: lets the system skip its own dialog for an update of this same app when its conditions
+         hold (the app is the installer of record, same signer, recent target SDK). The user has already
+         pressed "Install" in the app; when the conditions do not hold the system dialog is shown.
+         The app can remove it with tools:node="remove" and UpdaterConfig(unattendedWhenAllowed = false). -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
+    <application>
+        <!-- PackageInstaller session results. Not exported: only the system (through our PendingIntent) reaches it. -->
+        <receiver
+            android:name="com.powerfast.updater.android.InstallStatusReceiver"
+            android:exported="false" />
+
+        <!-- Periodic check (only when the user enabled it; unmetered network by default). -->
+        <service
+            android:name="com.powerfast.updater.android.UpdateCheckJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>

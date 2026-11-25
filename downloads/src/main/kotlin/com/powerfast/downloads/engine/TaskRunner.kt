@@ -334,7 +334,8 @@ internal class TaskRunner(
             rt.extras.task(taskId).folder, opts.defaultFolder, opts.catalogByType, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
         )
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub)
+            // Integration R1: team B's folder (B-0069 / B-0551) when it is set, else Team C's router (FR-242…FR-244).
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub, taskId)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)

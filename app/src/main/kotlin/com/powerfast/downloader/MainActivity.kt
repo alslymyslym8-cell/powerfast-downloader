@@ -45,6 +45,18 @@ class MainActivity : AppCompatActivity() {
     private fun handle(intent: Intent?) {
         // Tapped update notification: open the update sheet.
         if (com.powerfast.downloader.integration.AppUpdater.consumeShowRequest(intent)) return
+        // Integration R1 (B-0002 / C-0447, audit S-13): the one SEND_MULTIPLE filter is here; team B's batch screen
+        // (links and shared link-list files, sort, de-duplicate, confirm) shows it. R1abActivity is not exported.
+        if (intent?.action == Intent.ACTION_SEND_MULTIPLE) {
+            val forward = Intent(intent).setClass(this, com.powerfast.downloader.r1ab.R1abActivity::class.java)
+                .putExtra(com.powerfast.downloader.r1ab.R1ab.EXTRA_ROUTE, com.powerfast.downloader.r1ab.R1ab.ROUTE_BATCH)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            forward.setPackage(null)
+            runCatching { startActivity(forward) }
+            return
+        }
+        // R1a Team C: notification commands, the tile, the add API with extras, several shared links.
+        if (com.powerfast.downloader.r1ac.R1acIntents.handle(this, intent)) return
         val r1b = IncomingCapture.fromIntent(intent)
         if (r1b != null) {
             incoming.value = r1b

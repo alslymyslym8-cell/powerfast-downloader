@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- R1a Team C (r1ac): notification channels, command buttons and events (FR-217…FR-220). -->
+<resources>
+    <string name="pf_channel_service">خدمة التنزيل</string>
+    <string name="pf_channel_service_desc">الإشعار الدائم أثناء عمل التنزيلات</string>
+    <string name="pf_channel_failed">التنزيلات الفاشلة</string>
+    <string name="pf_channel_failed_desc">فشل تنزيل</string>
+    <string name="pf_channel_queued">التنزيلات المنتظرة</string>
+    <string name="pf_channel_queued_desc">أُضيف تنزيل إلى قائمة الانتظار</string>
+    <string name="pf_channel_all_done">اكتمال كل التنزيلات</string>
+    <string name="pf_channel_all_done_desc">اكتملت قائمة الانتظار كلها</string>
+    <string name="pf_channel_intercept">الروابط الملتقطة</string>
+    <string name="pf_channel_intercept_desc">التُقط رابط من تطبيق آخر</string>
+    <string name="pf_channel_notice">تنبيهات</string>
+    <string name="pf_channel_notice_desc">رسائل تحتاج إلى انتباهك</string>
+    <string name="pf_cmd_start_all">بدء الكل</string>
+    <string name="pf_cmd_stop_all">إيقاف الكل</string>
+    <string name="pf_cmd_add">إضافة</string>
+    <string name="pf_cmd_scheduler">الجدولة</string>
+    <string name="pf_cmd_settings">الإعدادات</string>
+    <string name="pf_cmd_browser">المتصفح</string>
+    <string name="pf_cmd_exit">خروج</string>
+    <string name="pf_queued_title">أُضيف إلى قائمة الانتظار</string>
+    <string name="pf_all_done_title">اكتملت كل التنزيلات</string>
+    <string name="pf_all_done_text">اكتمل %1$d</string>
+    <string name="pf_intercept_title">التُقط رابط</string>
+</resources>

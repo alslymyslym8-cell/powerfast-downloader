@@ -76,7 +76,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
     val language = SettingsViewModel.currentLanguage()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
+        topBar = { TopAppBar(colors = com.powerfast.downloader.r1ac.r1acTopBarColors(), title = { Text(stringResource(R.string.settings_title), modifier = Modifier.semantics { heading() }) }) },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { padding ->
         Column(

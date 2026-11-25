@@ -42,3 +42,7 @@ licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076
 R1a team B (branch `r1a-team-b`, D-110) adds no dependency: the new code uses the Kotlin standard library, OkHttp (already in `:core`), AndroidX core and Compose Material 3 (already in `:app`).
 Team r1b (R1b completion) adds no new library: `:torrent` now also uses androidx.room 2.8.3 (runtime, compiler
 via KSP; Apache-2.0, already used by `:downloads` and `:browser`) for `torrent.db`.
+## R1a Team C (r1ac)
+
+No new dependency. The widget, tiles, SAF folders, notifications and settings pages use the Android framework and the
+libraries already listed (AndroidX Core, Activity, Lifecycle, Compose Material 3, Material Icons).

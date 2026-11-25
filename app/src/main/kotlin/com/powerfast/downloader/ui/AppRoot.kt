@@ -162,6 +162,7 @@ fun AppRoot(
         fun openAdd(prefill: String?, shared: Boolean) {
             val url = prefill ?: if (settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
             addVm.open(url, shared, settings)
+            com.powerfast.downloader.r1ac.R1acIntents.applyTo(addVm, context) // R1a Team C: extras, folder, defaults
             addOpen = true
         }
 
@@ -230,6 +231,19 @@ fun AppRoot(
             }
         }
 
+        // R1a Team C: keep screen on, spoken progress, first-launch notice, exit, shared lists, command intents.
+        com.powerfast.downloader.r1ac.R1acRootEffects(
+            items = items ?: emptyList(),
+            onOpenSettings = {
+                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                homeTab = TAB_MORE
+            },
+            onOpenAdd = { url ->
+                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                homeTab = TAB_DOWNLOADS
+                openAdd(url, shared = true)
+            },
+        )
         NotificationPermissionGate(context)
         LegacyStoragePermissionGate(context)
 
@@ -237,67 +251,48 @@ fun AppRoot(
         BackHandler(enabled = stack.size == 1 && homeTab != TAB_DOWNLOADS) { homeTab = TAB_DOWNLOADS }
 
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-            // Tablet.dc.html (C-0239): from 840 dp the list stays visible beside the details.
+            // Integration R1: one tablet layout. Team A's two panes (Tablet.dc.html, C-0239, PaneLogic ≥ 840 dp) hold
+            // Team C's adaptive home (bottom bar on phones, permanent side menu C-0246, "Show in menu" ADM-0347).
+            // R1acTwoPane is not used here so that the list is never shown twice.
             val widthDp = LocalConfiguration.current.screenWidthDp
             val twoPane = PaneLogic.twoPane(widthDp)
-            val homeContent: @Composable (Modifier) -> Unit = { paneModifier ->
-                Column(paneModifier) {
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        when (homeTab) {
-                            TAB_DOWNLOADS -> DownloadsScreen(
-                                vm = downloadsVm,
-                                snackbarHostState = snackbar,
-                                onDetails = { id ->
-                                    // Two panes: choosing another row replaces the open details instead of stacking them.
-                                    if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
-                                },
-                                onAdd = { openAdd(null, shared = false) },
-                                onOpen = openItem,
-                                header = { StreamsSection() },
-                            )
-                            TAB_TORRENTS -> TorrentsScreen(
-                                onDetails = { push(Route.TorrentDetails(it)) },
-                                onAdd = { torrentAdd = it },
-                                onSettings = { push(Route.TorrentSettings) },
-                            )
-                            else -> SettingsScreen(
-                                settingsVm,
-                                onLicences = { push(Route.About) },
-                                onTorrentSettings = { push(Route.TorrentSettings) },
-                            )
-                        }
-                    }
-                    NavigationBar {
-                        NavigationBarItem(
-                            selected = homeTab == TAB_DOWNLOADS,
-                            onClick = { homeTab = TAB_DOWNLOADS },
-                            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_downloads)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_TORRENTS,
-                            onClick = { homeTab = TAB_TORRENTS },
-                            icon = { Icon(Icons.Filled.Hub, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_torrents)) },
-                        )
-                        NavigationBarItem(
-                            selected = false,
-                            onClick = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
-                            icon = { Icon(Icons.Filled.Public, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_browser)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_MORE,
-                            onClick = { homeTab = TAB_MORE },
-                            icon = { Icon(Icons.Filled.MoreHoriz, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_more)) },
-                        )
-                    }
-                
+            val tabContent: @Composable () -> Unit = {
+                when (homeTab) {
+                    TAB_DOWNLOADS -> DownloadsScreen(
+                        vm = downloadsVm,
+                        snackbarHostState = snackbar,
+                        onDetails = { id ->
+                            // Two panes: choosing another row replaces the open details instead of stacking them.
+                            if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
+                        },
+                        onAdd = { openAdd(null, shared = false) },
+                        onOpen = openItem,
+                        header = { StreamsSection() },
+                    )
+                    TAB_TORRENTS -> TorrentsScreen(
+                        onDetails = { push(Route.TorrentDetails(it)) },
+                        onAdd = { torrentAdd = it },
+                        onSettings = { push(Route.TorrentSettings) },
+                    )
+                    else -> com.powerfast.downloader.r1ac.R1acMoreHost(
+                        settingsVm,
+                        dark = dark,
+                        onLicences = { push(Route.About) },
+                        onTorrentSettings = { push(Route.TorrentSettings) },
+                    )
                 }
             }
+            val adaptiveHome: @Composable (@Composable () -> Unit) -> Unit = { body ->
+                com.powerfast.downloader.r1ac.R1acAdaptiveHome(
+                    selected = homeTab,
+                    dark = dark,
+                    onSelect = { homeTab = it },
+                    onBrowser = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
+                    content = body,
+                )
+            }
             when (val route = stack.last()) {
-                Route.Home -> homeContent(Modifier.fillMaxSize())
+                Route.Home -> adaptiveHome { tabContent() }
                 is Route.Details -> {
                     val detailsPane: @Composable () -> Unit = {
                         DetailsScreen(
@@ -313,11 +308,13 @@ fun AppRoot(
                         )
                     }
                     if (twoPane) {
-                        Row(Modifier.fillMaxSize()) {
-                            val listWeight = PaneLogic.listWeight(widthDp)
-                            homeContent(Modifier.weight(listWeight).fillMaxHeight())
-                            VerticalDivider()
-                            Box(Modifier.weight(1f - listWeight).fillMaxHeight()) { detailsPane() }
+                        adaptiveHome {
+                            Row(Modifier.fillMaxSize()) {
+                                val listWeight = PaneLogic.listWeight(widthDp)
+                                Box(Modifier.weight(listWeight).fillMaxHeight()) { tabContent() }
+                                VerticalDivider()
+                                Box(Modifier.weight(1f - listWeight).fillMaxHeight()) { detailsPane() }
+                            }
                         }
                     } else {
                         detailsPane()

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- R1a Team C: home-screen widget (C-0170) with a configuration screen (C-0199). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.powerfast.downloader.r1ac.widget.WidgetConfigActivity"
+    android:description="@string/r1ac_w_widget_note"
+    android:initialLayout="@layout/r1ac_widget"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

@@ -169,6 +169,7 @@ fun DownloadsScreen(
                 )
                 searchOpen -> SearchBar(query = query, onQuery = vm::setQuery, onClose = { searchOpen = false; vm.setQuery("") })
                 else -> TopAppBar(
+                    colors = com.powerfast.downloader.r1ac.r1acTopBarColors(), // R1a Team C: toolbar colour (C-0219)
                     title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
                     actions = {
                         if (!prefs.showFab) {

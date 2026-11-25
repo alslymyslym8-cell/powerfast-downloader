@@ -68,7 +68,12 @@ internal class Publisher(private val context: Context) {
      * since nobody can be asked in the background) writes "name (1).ext"; OVERWRITE replaces the old file when
      * this app may delete it (else renames); SKIP keeps the existing file and discards the new copy.
      */
-    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, sub: String = ""): Published {
+    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, sub: String = "", taskId: Long? = null): Published {
+        // Integration R1: a team-B sub-folder of Download/PowerFast (B-0069 / B-0551) wins; without one, R1a Team C
+        // (FR-242…FR-244) may route to another default folder, a per-task folder, a category folder or an SD card.
+        if (com.powerfast.core.r1ab.FolderNames.clean(sub).isEmpty()) {
+            com.powerfast.downloads.r1ac.StorageRouter.publish(context, this, src, wantedName, serverMime, policy, taskId)?.let { return it }
+        }
         val name = FileNames.sanitize(wantedName)
         val existing = findExisting(name, sub)
         when (ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)) {
@@ -198,11 +203,19 @@ internal class Publisher(private val context: Context) {
     fun deletePublished(uri: String?, name: String, sub: String = "") {
         if (uri == null) return
         try {
+            val u = Uri.parse(uri)
+            if (android.provider.DocumentsContract.isDocumentUri(context, u)) {
+                // A folder picked with the system picker (SD card, R1a Team C).
+                android.provider.DocumentsContract.deleteDocument(context.contentResolver, u)
+                return
+            }
             if (Build.VERSION.SDK_INT >= 29) {
-                context.contentResolver.delete(Uri.parse(uri), null, null)
+                context.contentResolver.delete(u, null, null)
             } else {
                 val f = File(publicDirLegacy(sub), FileNames.sanitize(name))
                 if (f.canonicalFile.parentFile == publicDirLegacy(sub).canonicalFile) f.delete()
+                // Another folder under Download (R1a Team C): the FileProvider deletes its own file.
+                runCatching { context.contentResolver.delete(u, null, null) }
             }
         } catch (e: Exception) {
             // already gone or no longer ours: nothing to do

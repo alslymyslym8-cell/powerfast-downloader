@@ -22,6 +22,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -99,6 +100,37 @@
                 <data android:scheme="http" />
                 <data android:scheme="https" />
                 <data android:mimeType="application/x-bittorrent" />
+            </intent-filter>
+
+
+            <!-- R1a Team C (C-0447): several links shared at once (also B-0002); integration R1: the one
+                 SEND_MULTIPLE filter of the app; MainActivity forwards it to team B's batch screen, where the user confirms. -->
+            <intent-filter android:label="@string/action_add_download">
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+
+            <!-- R1a Team C (FR-293, docs/INTENT_API.md): the add API for other apps (also A-0506 ADM extras);
+                 integration R1: the one ADD filter of the app. The add sheet or the batch screen asks before anything starts. -->
+            <intent-filter android:label="@string/action_add_download">
+                <action android:name="com.powerfast.downloader.action.ADD" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- R1a Team C (C-0171): a long press on the Quick Settings tile opens the settings. -->
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+
+            <!-- R1a team B (A-0208): link-list files (content:// / file://); MainActivity forwards them to the batch screen. -->
+            <intent-filter android:label="@string/r1ab_batch_share_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/csv" />
             </intent-filter>
 
             <meta-data
@@ -241,29 +273,17 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Batch add / import, download tools, advanced settings, help. Exported for the capture intents only:
-             B-0002 multi-item shares, A-0208 link-list files (content:// / file://, no storage permission),
-             A-0506 intent API. Nothing is added before the user confirms on the screen. -->
+        <!-- Batch add / import, download tools, advanced settings, help. Integration R1 (audit S-13): NOT exported.
+             The capture intents (B-0002 multi-item shares, A-0208 link-list files, A-0506 intent API) arrive at
+             MainActivity, which forwards them here with an explicit intent (R1ab.intercept / forwardBatch), so no
+             other app can open the settings, tools or survival-report screens. The BATCH filter only serves the
+             app's own static shortcut. Nothing is added before the user confirms on the screen. -->
         <activity
             android:name=".r1ab.R1abActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/r1ab_batch_title"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter android:label="@string/r1ab_batch_share_label">
-                <action android:name="android.intent.action.SEND_MULTIPLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/*" />
-            </intent-filter>
-            <intent-filter android:label="@string/r1ab_batch_share_label">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="text/plain" />
-                <data android:mimeType="text/csv" />
-            </intent-filter>
             <intent-filter>
-                <action android:name="com.powerfast.downloader.action.ADD" />
                 <action android:name="com.powerfast.downloader.action.BATCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -283,6 +303,57 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!-- R1a Team C (C-0170, C-0199): home-screen widget and its configuration screen. -->
+        <receiver
+            android:name=".r1ac.widget.DownloadsWidget"
+            android:exported="true"
+            android:label="@string/r1ac_w_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/r1ac_widget_info" />
+        </receiver>
+
+        <activity
+            android:name=".r1ac.widget.WidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/r1ac_w_group_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- R1a Team C (C-0171, C-0200): two Quick Settings tiles; each performs the action chosen in Settings. -->
+        <service
+            android:name=".r1ac.widget.PfTile1"
+            android:exported="true"
+            android:icon="@drawable/ic_r1ac_tile"
+            android:label="@string/r1ac_tile1_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
+        <service
+            android:name=".r1ac.widget.PfTile2"
+            android:exported="true"
+            android:icon="@drawable/ic_r1ac_tile"
+            android:label="@string/r1ac_tile2_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
 
         <!-- B-0167: Quick Settings tile "Add download". -->
         <service

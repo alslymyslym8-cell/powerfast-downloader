@@ -1,0 +1,15 @@
+# Privacy policy and data-safety statement (C-0389)
+
+The same text is in the app: More → Privacy and about (Arabic and English, `r1ac_p_policy_body`, `r1ac_p_safety_body`,
+`r1ac_p_store_body`), and a short form is shown at first launch.
+
+- **On the device only:** download list, settings, event log, sign-in data (AES-GCM under an Android Keystore key).
+- **Connections:** only the servers of links the user adds, the user's proxy, torrent trackers/peers of torrents the user
+  adds, and the update source the user configured — only when the update check is on.
+- **Never:** ads, trackers, analytics, accounts, personal-data collection, automatic crash upload.
+- **Data collected:** none. **Data shared:** none. **In transit:** https with certificate validation always;
+  http only for links the user chose, and it can be switched off.
+- **Backups:** Android system backup is off (CR-1); exports never contain credentials.
+- **Deleting:** "Clear all app data" or uninstalling.
+- **Distribution:** outside the Play Store; DRM-protected content, access-control bypass and key extraction are refused
+  on every channel (Circumvention_Exclusions.md).

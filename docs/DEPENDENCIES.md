@@ -28,10 +28,8 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
 
-<<<<<<< HEAD
 Team r1b (R1b completion) adds no new library: `:torrent` now also uses androidx.room 2.8.3 (runtime, compiler
 via KSP; Apache-2.0, already used by `:downloads` and `:browser`) for `torrent.db`.
-=======
 `:protocols-core` (D-109, Directive §4.2) adds one shipped library and one test-only library; details and
 the choice of library in `docs/PROTOCOLS_STATUS.md` §5:
 
@@ -44,4 +42,3 @@ FTP/FTPS, WebDAV and Metalink add no library (own code on JDK sockets/JSSE, OkHt
 `:protocols-core` is checked against `protocols-core/allowed-licenses.json`: the project allow-list plus the
 licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076).
 R1a team B (branch `r1a-team-b`, D-110) adds no dependency: the new code uses the Kotlin standard library, OkHttp (already in `:core`), AndroidX core and Compose Material 3 (already in `:app`).
->>>>>>> main

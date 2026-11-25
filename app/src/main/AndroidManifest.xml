@@ -245,7 +245,6 @@
                 <action android:name="com.powerfast.downloader.action.BATCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-<<<<<<< HEAD
 
             <!-- r1b (A-0293): http(s) links to a .torrent file; fetched and shown in the torrent add dialog. -->
             <intent-filter android:label="@string/action_add_torrent">
@@ -268,12 +267,6 @@
                 <data android:scheme="https" />
                 <data android:mimeType="application/x-bittorrent" />
             </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-=======
->>>>>>> main
         </activity>
 
         <!-- B-0008: "Open in PowerFast browser" in the share sheet for a shared page link. No UI of its own. -->

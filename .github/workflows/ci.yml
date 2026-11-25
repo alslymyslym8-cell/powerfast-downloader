@@ -193,7 +193,6 @@ jobs:
           echo "### Torrent native libraries (16 KB)" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' torrent-16k.txt >> "$GITHUB_STEP_SUMMARY"
 
-<<<<<<< HEAD
       - name: Room schema history of the R1b modules is committed (browser.db, torrent.db; team r1b)
         if: always()
         run: |
@@ -221,7 +220,6 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
           echo "R1b Room schemas OK"
-=======
   protocols:
     name: Protocol engines (:protocols-core — FTP/FTPS, SFTP/SCP, WebDAV, Metalink; D-109)
     runs-on: ubuntu-latest
@@ -267,7 +265,6 @@ jobs:
             protocols-core/build/test-results/test/
             dependencies-protocols-core.txt
           if-no-files-found: warn
->>>>>>> main
 
   licence:
     name: Licence scan (NFR-COMP-08)

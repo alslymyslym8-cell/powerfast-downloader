@@ -54,6 +54,8 @@ class PowerFastApp : Application(), BrowserHost {
         BrowserDeps.host = this
         // FR-221 floating window: start or stop the overlay service according to its saved setting.
         runCatching { OverlayControl.sync(this) }
+        // R1a team B: completion actions, link-handler switch, clipboard offer, digit style.
+        runCatching { com.powerfast.downloader.r1ab.R1ab.init(this) }
     }
 
     /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */

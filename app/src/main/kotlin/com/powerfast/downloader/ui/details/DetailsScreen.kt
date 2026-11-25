@@ -195,6 +195,10 @@ private fun ActionButtons(item: DownloadItem, vm: DownloadsViewModel, onOpen: (D
             Spacer(Modifier.size(6.dp))
             Text(stringResource(R.string.action_share_link))
         }
+        // R1a team B: queue order, force start, link refresh, per-download options, hash, install.
+        OutlinedButton(onClick = { com.powerfast.downloader.r1ab.R1ab.open(context, com.powerfast.downloader.r1ab.R1ab.toolsIntent(context, item.id)) }) {
+            Text(stringResource(R.string.r1ab_entry_tools))
+        }
     }
 }
 

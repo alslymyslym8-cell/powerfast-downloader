@@ -23,7 +23,14 @@ object Fmt {
     private const val MB = KB * 1024
     private const val GB = MB * 1024
 
-    fun bytes(value: Long): String {
+    /** R1a team B, N-084: digit style chosen in Advanced settings ("١٢٣" instead of "123"); numbers only. */
+    @Volatile var arabicDigits: Boolean = false
+
+    private fun digits(text: String): String = com.powerfast.core.r1ab.Numerals.localize(text, arabicDigits)
+
+    fun bytes(value: Long): String = digits(bytesLatin(value))
+
+    private fun bytesLatin(value: Long): String {
         val b = value.coerceAtLeast(0)
         return when {
             b < KB -> "$b B"
@@ -36,8 +43,8 @@ object Fmt {
         }
     }
 
-    fun num(n: Long): String = n.toString()
-    fun num(n: Int): String = n.toString()
+    fun num(n: Long): String = digits(n.toString())
+    fun num(n: Int): String = digits(n.toString())
 
     fun percent(item: DownloadItem): Int? {
         val total = item.totalBytes ?: return null

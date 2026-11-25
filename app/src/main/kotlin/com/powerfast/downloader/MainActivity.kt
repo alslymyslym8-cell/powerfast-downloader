@@ -48,6 +48,8 @@ class MainActivity : AppCompatActivity() {
             incoming.value = r1b
             return
         }
+        // R1a team B: rich requests (several links, intent API, link-list files) and quick auto-add.
+        if (com.powerfast.downloader.r1ab.R1ab.intercept(this, intent)) return
         Capture.fromIntent(intent)?.let { captured.value = it }
     }
 

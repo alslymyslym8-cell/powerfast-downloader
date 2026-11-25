@@ -210,14 +210,17 @@ fun R1acRootEffects(items: List<DownloadItem>, onOpenSettings: () -> Unit, onOpe
     }
 
     // First launch: what the app does with data, before anything else (FR-270).
-    var firstLaunch by remember { mutableStateOf(!prefs.getBoolean(K.FIRST_LAUNCH_SEEN, false)) }
-    if (firstLaunch) {
+    // Integration R1: shared state (R1acNav.firstLaunchPending) so AppRoot's permission dialogs wait for this one.
+    if (R1acNav.firstLaunchPending && prefs.getBoolean(K.FIRST_LAUNCH_SEEN, false)) {
+        LaunchedEffect(Unit) { R1acNav.firstLaunchPending = false }
+    }
+    if (R1acNav.firstLaunchPending) {
         AlertDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.r1ac_first_title), modifier = Modifier.semantics { heading() }) },
             text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(stringResource(R.string.r1ac_first_body)) } },
             confirmButton = {
-                TextButton(onClick = { prefs.edit().putBoolean(K.FIRST_LAUNCH_SEEN, true).apply(); firstLaunch = false }) { Text(stringResource(R.string.action_continue)) }
+                TextButton(onClick = { prefs.edit().putBoolean(K.FIRST_LAUNCH_SEEN, true).apply(); R1acNav.firstLaunchPending = false }) { Text(stringResource(R.string.action_continue)) }
             },
         )
         return

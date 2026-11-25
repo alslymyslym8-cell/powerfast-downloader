@@ -90,6 +90,7 @@ object R1acLive {
     fun start(context: Context) {
         val p = R1acStore.prefs(context)
         numerals = p.getString(K.NUMERALS, Numerals.WESTERN) ?: Numerals.WESTERN
+        R1acNav.firstLaunchPending = !p.getBoolean(K.FIRST_LAUNCH_SEEN, false)
         val l = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
             Handler(Looper.getMainLooper()).post {
                 tick++
@@ -110,6 +111,12 @@ object R1acNav {
     var exitRequested by mutableStateOf(false)
     var pendingAdd by mutableStateOf<PendingAdd?>(null)
     var batch by mutableStateOf<List<String>?>(null)
+    /**
+     * Integration R1: the first-launch notice (FR-270) is still to be shown or open. The notification rationale and
+     * the Android 8–9 storage request wait until it is closed, so the first-run dialogs come one after the other.
+     * Set from the preferences in [R1acLive.start] (no state write during composition).
+     */
+    var firstLaunchPending by mutableStateOf(false)
 }
 
 /** An add request from another app (FR-293): shown in the add sheet, where the user confirms (NFR-SAF-04). */

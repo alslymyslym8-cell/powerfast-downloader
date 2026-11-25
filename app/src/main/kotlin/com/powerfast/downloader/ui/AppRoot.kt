@@ -248,8 +248,11 @@ fun AppRoot(
                 openAdd(url, shared = true)
             },
         )
-        NotificationPermissionGate(context)
-        LegacyStoragePermissionGate(context)
+        // Integration R1: first-launch notice (Team C), then the notification rationale, then (Android 8–9) the
+        // storage request — one after the other, never stacked.
+        val firstLaunchOpen = com.powerfast.downloader.r1ac.R1acNav.firstLaunchPending
+        NotificationPermissionGate(context, waiting = firstLaunchOpen)
+        LegacyStoragePermissionGate(context, waiting = firstLaunchOpen)
 
         BackHandler(enabled = stack.size > 1) { pop() }
         BackHandler(enabled = stack.size == 1 && homeTab != TAB_DOWNLOADS) { homeTab = TAB_DOWNLOADS }
@@ -390,8 +393,9 @@ fun AppRoot(
 
 /** Android 8–9 (API 26–28): publishing to Download/PowerFast needs WRITE_EXTERNAL_STORAGE (maxSdkVersion 28). Asked once. */
 @Composable
-private fun LegacyStoragePermissionGate(context: Context) {
+private fun LegacyStoragePermissionGate(context: Context, waiting: Boolean = false) {
     if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) return
+    if (waiting) return
     val prefs = remember { context.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     LaunchedEffect(Unit) {
@@ -405,8 +409,9 @@ private fun LegacyStoragePermissionGate(context: Context) {
 
 /** Permissions.dc.html: explain once, then ask for POST_NOTIFICATIONS (Android 13+). */
 @Composable
-private fun NotificationPermissionGate(context: Context) {
+private fun NotificationPermissionGate(context: Context, waiting: Boolean = false) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (waiting) return
     val prefs = remember { context.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE) }
     var show by remember {
         mutableStateOf(

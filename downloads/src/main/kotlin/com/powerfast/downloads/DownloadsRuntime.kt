@@ -297,7 +297,8 @@ internal class DownloadsRuntime(val context: Context) {
     private fun tickNotifications() {
         live.tick()
         val ids = live.activeIds()
-        if (hosts.hasForegroundService) notifier.updateForeground(ids.size, live.totalSpeed())
+        runCatching { com.powerfast.downloads.r1ac.R1acRuntimeHooks.tick(this, ids) }
+        if (hosts.hasForegroundService) notifier.updateForeground(ids.size, live.totalSpeed(), com.powerfast.downloads.r1ac.R1acRuntimeHooks.stats(this, ids))
         if (ids.isEmpty()) return
         for (id in ids) {
             val t = dao.get(id) ?: continue

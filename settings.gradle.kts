@@ -29,3 +29,4 @@ include(":streams")      // R1b: Android — StreamsApi, Media3 merge, quality p
 // Team R3 (desktop parity): pure-JVM feature packages, Kotlin stdlib only.
 include(":r3-common")
 include(":archive")
+include(":links")

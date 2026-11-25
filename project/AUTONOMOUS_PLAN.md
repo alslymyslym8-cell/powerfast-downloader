@@ -167,3 +167,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 06:04 Quota still blocks artifacts → CI publishes from build job (main green 45536868886); device-tests hand-over via cache, re-pushed. discovery-fix merged to main (1197 tests; 53 rules unverified/weak; no Fully Supported). Check-in interval now 15 min (sponsor).
 - 2026-11-25 06:08 D-112: sponsor reports 3 features broken in 0.3.0 → 4 Opus teams (bug-browser, bug-discovery, bug-streams, e2e-media).
 - 2026-11-25 06:08 r1a-inc3 merged (R1a 192/52/99; C1 86/5/5). D-113 cleartext http allowed (was blocked at targetSdk 36).
+- 2026-11-25 06:13 D-114: six audit teams (android, engine, ui, security, modules, static) on Opus.

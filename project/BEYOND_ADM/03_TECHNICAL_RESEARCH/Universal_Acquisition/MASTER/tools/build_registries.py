@@ -5,6 +5,7 @@ import json, re, sys, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import data_formats, data_media, data_net, data_adapters, evidence as EV, align_apply
+import align as AL0
 
 S = M + 'tools/src_snapshots/'
 TIKA = json.load(open(S + 'tika.json'))
@@ -49,6 +50,7 @@ for l in LIBS:
     if (l['key'] + '.txt') in _SUMS and l['licence_file']:
         l['local_copy'] = '; '.join(['MASTER/tools/src_snapshots/licences/%s.txt' % l['key']] + ['MASTER/tools/src_snapshots/licences/' + f for f in extra])
         l['licence_sha256'] = '; '.join([_SUMS[l['key'] + '.txt']] + [_SUMS[f] for f in extra])
+        l['licence_sha_short'] = '; '.join(h[:16] + '…' for h in l['licence_sha256'].split('; '))
     else:
         l['local_copy'] = 'none (not read)'; l['licence_sha256'] = ''
 LIBSRC = {l['key']: l['src'] for l in LIBS}
@@ -244,8 +246,13 @@ for i, f in enumerate(data_formats.parse(), 1):
     # statuses
     det = UNS; test_st = 'Not run'; test_ev = ''
     in_browser = [e for e in f['exts'] if e in BROWSER_EXT]
-    if in_browser and EV.green('r1b-browser'):
-        det = 'Partially Supported'; test_st = EV.test_status('browser_classifier'); test_ev = EV.test_evidence('browser_classifier')
+    in_tested = [e for e in in_browser if e in AL0.BROWSER_EXT_TESTED]   # review 2 R2-M2: only extensions MediaClassifierTest names
+    if in_tested and EV.green('r1b-browser'):
+        det = 'Partially Supported'; test_st = EV.test_status('browser_classifier'); test_ev = EV.test_evidence('browser_classifier') + ' | MediaClassifierTest names .' + ', .'.join(in_tested)
+        if len(in_tested) < len(in_browser):
+            test_ev += '; in the code list but in no test: .' + ', .'.join(e for e in in_browser if e not in in_tested)
+    elif in_browser and EV.green('r1b-browser'):
+        test_ev = 'Extension(s) .%s are in the r1b-browser MediaClassifier code list but no test names them — not counted (review 2 R2-M2)' % ', .'.join(in_browser)
     elif in_browser:
         test_ev = 'Extension(s) %s are in the R1b browser MediaClassifier (pf-r1b-browser, %s); not counted: %s' % (', '.join(in_browser), EV.CI['r1b-browser'][1], EV.ci_ref('r1b-browser'))
     rel = 'R1a' if (sigs or f['cat'] in ('MAN',)) and f['cat'] not in ('NVR',) else 'R2a'
@@ -308,7 +315,7 @@ for i, e in enumerate(sorted(ext_src), 1):
     names = [fmt_rows[int(x[4:]) - 1]['name'] for x in fids]
     ms = sorted(ext_mimes.get(e, set()) | {m for x in fids for m in fmt_rows[int(x[4:]) - 1]['mime_types'].split(', ') if m})
     coll = len(set(fids)) > 1 or len({m.split('/')[0] for m in ms}) > 1
-    det = 'Partially Supported' if (e in BROWSER_EXT and EV.green('r1b-browser')) else UNS
+    det = 'Partially Supported' if (e in AL0.BROWSER_EXT_TESTED and EV.green('r1b-browser')) else UNS   # review 2 R2-M2
     srcs = []
     if 'Tika' in ext_src[e]: srcs.append(SRC['tika'])
     if any(s.startswith('mime-db') for s in ext_src[e]): srcs.append(SRC['mdb'])
@@ -768,13 +775,13 @@ src_rows = [
  ('SRC-01011', '/home/claude/pf-r1a-engine core/src/test and core/src/main (read 2026-11-19)', 'R1a engine test sources (test names and scope)', 'Own source code', 'Project', TODAY, 'C (own code)'),
  ('SRC-01012', '/home/claude/pf-r1b-browser browser/src (MediaClassifier.kt, tests) read 2026-11-19', 'R1b browser logic sources', 'Own source code', 'Project', TODAY, 'C (own code)'),
  ('SRC-01013', 'branch r1a-discovery @92ad0de discovery/src/main/resources/com/powerfast/discovery/registry/*.csv and src/test (read-only snapshot in MASTER/tools/src_snapshots/discovery_92ad0de)', ':discovery module registries and tests (other agent)', 'Own source code', 'Project', TODAY, 'C (own code)'),
- ('SRC-01076', 'https://github.com/file/file @bbffb78dc8d764a707aa20f5c7a3b74c40c2b27c magic/Magdir/* (shallow clone, read verbatim 2026-11-19)', 'libmagic magic rule data (file/file)', 'Data files (verbatim)', 'file/file project', '', 'C; per-rule check in DISCOVERY_SIGNATURE_SOURCING_D105.csv'),
+ ('SRC-01076', 'https://github.com/file/file @bbffb78dc8d764a707aa20f5c7a3b74c40c2b27c magic/Magdir/* (shallow clone, read verbatim 2026-11-19; copy of the 362 Magdir files and COPYING in MASTER/tools/src_snapshots/libmagic_bbffb78 with SHA256SUMS, whose own SHA-256 is cc1c9ba0ba7828dd…)', 'libmagic magic rule data (file/file)', 'Data files (verbatim)', 'file/file project', '', 'C; per-rule check in DISCOVERY_SIGNATURE_SOURCING_D105.csv'),
  ('SRC-01077', 'GitHub Actions run 44467087826, branch main, commit 7151a198a072508ee9f1864c4448799e19b2a82d, 2026-11-19T05:43Z, success; job log via gh api actions/jobs/135367377034/logs (SHA-256 in tools/src_snapshots/ci_44467087826/job_log.sha256)', 'Integrated main CI after the R1b merge (0.2.0-r1b.1)', 'Own CI results', 'Project', TODAY, 'test evidence (JVM); per-test lines in tools/src_snapshots/ci_44467087826/test_lines.txt'),
  ('SRC-01014', 'branches r1b-streams @a92a856, r1b-torrent @a1aa6aa, r1b-browser @131d009 test sources (read 2026-11-19)', 'R1b module test sources', 'Own source code', 'Project', TODAY, 'C (own code)'),
 ]
 for l in LIBS:
     src_rows.append((l['src'], 'https://raw.githubusercontent.com/%s/%s/%s' % (l['repo'], l['commit'], l['licence_file']) if l['licence_file'] else 'https://github.com/%s (licence file not found on GitHub raw)' % l['repo'],
-                     'LICENSE of %s (%s)' % (l['key'], l['repo']), 'Licence file (verbatim raw read; full text at %s, SHA-256 %s)' % (l['local_copy'], l['licence_sha256'][:16] + '…') if l['licence_file'] else 'not read', l['repo'].split('/')[0], (l['last_commit'] or '')[:10], 'C' if l['licence_file'] else 'F'))
+                     'LICENSE of %s (%s)' % (l['key'], l['repo']), 'Licence file (verbatim raw read; full text at %s, SHA-256 %s)' % (l['local_copy'], l['licence_sha_short']) if l['licence_file'] else 'not read', l['repo'].split('/')[0], (l['last_commit'] or '')[:10], 'C' if l['licence_file'] else 'F'))
 SRC_COLS = ['source_id', 'url_or_path', 'title', 'source_type', 'publisher', 'publication_date', 'access_date', 'app_ids', 'app_version_covered', 'reliability_tier', 'accessed_by', 'notes']
 out('SOURCE_REGISTRY_staging_D105.csv', [dict(zip(SRC_COLS, [s[0], s[1], s[2], s[3], s[4], s[5], TODAY, '', '', s[6], 'UA research lead (D-105)', 'D-105 staging; block SRC-01001…SRC-01999 reserved for D-105 to avoid collisions with concurrent intake'])) for s in src_rows], SRC_COLS)
 
@@ -797,6 +804,14 @@ for reg, iid, nm, was, now, why in align_apply.H1_DOWN:
     if reg in ('MASTER_FORMAT_REGISTRY', 'MASTER_DRM_REGISTRY'):
         rec.append({'registry': reg, 'item': '%s %s' % (iid, nm), 'capability': 'overall_status', 'discovery_self_reported': 'Detection Only (detection Partially Supported)', 'd105_registry': now,
                     'reason': ('review D105 H-1: ' if reg == 'MASTER_FORMAT_REGISTRY' else 'review D105 ') + why})
+for r in fmt_rows:
+    if 'not counted (review 2 R2-M2)' in r.get('test_evidence', ''):
+        rec.append({'registry': 'MASTER_FORMAT_REGISTRY', 'item': '%s %s' % (r['format_id'], r['name']), 'capability': 'overall_status', 'discovery_self_reported': 'Partially Supported (D-105 fix 1, on r1b-browser MediaClassifierTest)', 'd105_registry': r['overall_status'],
+                    'reason': 'review 2 R2-M2: the extension is in the MediaClassifier code list but no test names it (the test names .m3u8, .mpd, .mp4, .webm, .mp3, .opus, .ts, .m4s only)'})
+_nb = [r['extension'] for r in ext_rows if r['extension'].lstrip('.') in BROWSER_EXT and r['extension'].lstrip('.') not in AL0.BROWSER_EXT_TESTED and r['overall_status'] == UNS]
+if _nb:
+    rec.append({'registry': 'MASTER_EXTENSION_REGISTRY', 'item': '%d extensions of the browser code list without a test and without source-backed :discovery evidence: %s' % (len(_nb), ' '.join(_nb)), 'capability': 'detection_support',
+                'discovery_self_reported': 'n/a (browser code list)', 'd105_registry': 'Unsupported', 'reason': 'review 2 R2-M2: self-report (code list) not evidenced by a test'})
 _nx = sum(1 for x in align_apply.H1_DOWN if x[0] == 'MASTER_EXTENSION_REGISTRY')
 if _nx:
     rec.append({'registry': 'MASTER_EXTENSION_REGISTRY', 'item': '%d extensions (see rows with evidence_class F)' % _nx, 'capability': 'detection_support', 'discovery_self_reported': 'Partially Supported (via :discovery extensions.csv)', 'd105_registry': 'Unsupported',

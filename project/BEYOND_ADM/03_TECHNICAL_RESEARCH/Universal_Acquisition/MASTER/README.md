@@ -6,7 +6,7 @@
 | Directive | `00_GOVERNANCE/Directives/Universal_Acquisition_Master_Directive_2026-11-19.txt` (§20 deliverables) and `Universal_Acquisition_Additional_Requirements_2026-11-19.md` (AR-01…AR-10) |
 | Owner | UA research lead (D-105 (c)); code modules belong to the R1a/R1b agents and were only read |
 | Date | 2026-11-19 |
-| Status | DRAFT — independent review `PROJECT_CONTROL/BATCH_REPORTS/D105_Independent_Review.md` ACCEPTED WITH CONDITIONS; all High and Medium findings and all ten Low findings fixed (`D105_Fix_Log.md`); the fixes await re-check by a reviewer other than the corrector (§15). Merge into the feature database is **not** run here: the lead runs it after a Board ruling |
+| Status | DRAFT — independent review `PROJECT_CONTROL/BATCH_REPORTS/D105_Independent_Review.md` ACCEPTED WITH CONDITIONS; all findings fixed; second review `D105_Independent_Review_2.md` ACCEPTED WITH CONDITIONS, its 3 Medium and 6 Low findings fixed too (`D105_Fix_Log.md`, part 2); the rows corrected after review 2 await a check by someone other than the corrector (§15). Merge into the feature database is **not** run here: the lead runs it after a Board ruling |
 | Rebuild | `cd tools && python3 -I sig_sourcing.py && python3 -I build_registries.py && python3 -I build_gap.py && python3 -I build_backlog.py && python3 -I build_xlsx.py && python3 -I build_unsupported_md.py && python3 -I build_gap_md.py && python3 -I build_test_reports.py && python3 -I build_readme.py` |
 
 ## ملخص عربي
@@ -50,15 +50,15 @@ Everything §20 asks for that can hold real, validated content today is here. **
 | `proposed_test_cases_D105.csv` | 82 |
 | `proposed_release_changes_D105.csv` | 16 |
 | `Implementation_Backlog_D105.csv` | 1061 |
-| `STATUS_RECONCILIATION_D105.csv` | 141 |
+| `STATUS_RECONCILIATION_D105.csv` | 154 |
 | `SOURCE_REGISTRY_staging_D105.csv` | 72 |
 | `MASTER_ANDROID_COMPATIBILITY.xlsx` | sheets: Legend, Platform constraints, §15 checklist, Libraries on Android, Platform codecs |
 | `MASTER_COMPATIBILITY_MATRIX.xlsx` | sheets: Legend, Summary, All capabilities, By release |
 | `MASTER_DEPENDENCY_AND_LICENSE_REPORT.xlsx` | sheets: Legend, Libraries, By licence, Governance (AR-06) |
-| `MASTER_DRM_TEST_REPORT.xlsx` | sheets:  |
+| `MASTER_DRM_TEST_REPORT.xlsx` | sheets: Legend, Results, Summary |
 | `MASTER_FORMAT_SUPPORT_MATRIX.xlsx` | sheets: Legend, Formats, By category, Extension collisions, Archives, Containers, Codecs |
 | `MASTER_PROTOCOL_SUPPORT_MATRIX.xlsx` | sheets: Legend, Protocols §4.5, Status, Counts |
-| `MASTER_REGRESSION_TEST_REPORT.xlsx` | sheets:  |
+| `MASTER_REGRESSION_TEST_REPORT.xlsx` | sheets: Legend, Results, Summary |
 | `MASTER_STREAMING_SUPPORT_MATRIX.xlsx` | sheets: Legend, Technologies, Manifests §5.3, Segments §5.5, Quality selection §5.4 |
 | `MASTER_UNKNOWN_FORMATS_REPORT.xlsx` | sheets: Legend, Procedure, Report fields, Not yet reliable - class F, Not identifiable by signature, Ambiguous extensions |
 | `ANDROID_COMPATIBILITY_GUIDE.md` | document |
@@ -95,7 +95,7 @@ MASTER_DRM_TEST_REPORT.xlsx (JVM-ONLY) and MASTER_REGRESSION_TEST_REPORT.xlsx (P
 
 - Statuses use the exact §22 names; `tools/evidence.py` and `tools/align.py` are the only way a status rises above Unsupported (CI run IDs and test classes cited per row).
 - `:discovery` self-reports "Fully Supported" for 38 capabilities on JVM tests; these registries cap them at Partially Supported — every difference is in `STATUS_RECONCILIATION_D105.csv` for a Board ruling.
-- Identification evidence (review H-1): a shipped `:discovery` signature rule backs a status only when its bytes are found verbatim in Tika (SRC-01001) or libmagic `file/file` (SRC-01076); 335 of 470 are; the other 135 are class F, Unsupported, and listed for the `:discovery` owner in `DISCOVERY_SIGNATURE_SOURCING_D105.csv`. A test that synthesises bytes from the rule proves the matcher, not the rule. Curated [K] signature text is class F and never backs a status.
+- Identification evidence (review H-1): a shipped `:discovery` signature rule backs a status only when its bytes are found verbatim in Tika (SRC-01001) or libmagic `file/file` (SRC-01076); 327 of 470 are, each with every clause in one Tika type or one libmagic file (review 2 R2-M1); the other 143 are class F, Unsupported, and listed for the `:discovery` owner in `DISCOVERY_SIGNATURE_SOURCING_D105.csv`. A test that synthesises bytes from the rule proves the matcher, not the rule. Curated [K] signature text is class F and never backs a status.
 - Only tests that exercise the item are cited (review H-2); self-reports without such a test are listed in `STATUS_RECONCILIATION_D105.csv` as self-report not evidenced.
 - Source IDs: block SRC-01001…SRC-01999 reserved for D-105 staging (`SOURCE_REGISTRY_staging_D105.csv`, 72 rows); licence files read verbatim from raw GitHub at the listed commit (class C), full texts and SHA-256 kept in `tools/src_snapshots/licences/` (review M-3); three web pages read through a summarising fetch are class D Low (D-090); IANA, RFC and Android pages could not be fetched by curl (proxy 403) and were not read verbatim.
 - Circumvention_Exclusions.md is binding: DRM rows are detection and refusal only; the DRM lab uses self-generated Clear Key content and vendor developer programmes only.

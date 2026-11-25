@@ -9,7 +9,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/okhttp.txt",
-   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "licence_sha_short": "cfc7749b96f63bd3\u2026"
   },
   {
    "key": "media3",
@@ -20,7 +21,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/media3.txt",
-   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "licence_sha_short": "cfc7749b96f63bd3\u2026"
   },
   {
    "key": "libtorrent",
@@ -31,7 +33,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Copyright (c) 2003-2020, Arvid Norberg All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provi",
    "local_copy": "MASTER/tools/src_snapshots/licences/libtorrent.txt",
-   "licence_sha256": "77d319baf9b855d3f41e7a8a05ce90d407be1396b16a362bea2351bff7e3ce46"
+   "licence_sha256": "77d319baf9b855d3f41e7a8a05ce90d407be1396b16a362bea2351bff7e3ce46",
+   "licence_sha_short": "77d319baf9b855d3\u2026"
   },
   {
    "key": "jlibtorrent",
@@ -42,7 +45,8 @@
    "licence_file": "LICENSE.md",
    "licence_head": "The MIT License =============== Copyright (C) 2016 FrostWire, LLC. Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
    "local_copy": "MASTER/tools/src_snapshots/licences/jlibtorrent.txt",
-   "licence_sha256": "174d408f18e7c736eb8073a203e06e51080b62ca5915bcad6ec9e938407988f8"
+   "licence_sha256": "174d408f18e7c736eb8073a203e06e51080b62ca5915bcad6ec9e938407988f8",
+   "licence_sha_short": "174d408f18e7c736\u2026"
   },
   {
    "key": "libtorrent4j",
@@ -53,7 +57,8 @@
    "licence_file": "LICENSE.md",
    "licence_head": "Copyright (c) 2018-2025 Alden Torres Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation",
    "local_copy": "MASTER/tools/src_snapshots/licences/libtorrent4j.txt",
-   "licence_sha256": "2e9e1fc1ea3cb3fb2431c5250b653c29e2977545fa7e77ae6f741a0611767f04"
+   "licence_sha256": "2e9e1fc1ea3cb3fb2431c5250b653c29e2977545fa7e77ae6f741a0611767f04",
+   "licence_sha_short": "2e9e1fc1ea3cb3fb\u2026"
   },
   {
    "key": "ffmpeg",
@@ -64,7 +69,8 @@
    "licence_file": "LICENSE.md",
    "licence_head": "# License Most files in FFmpeg are under the GNU Lesser General Public License version 2.1 or later (LGPL v2.1+). Read the file `COPYING.LGPLv2.1` for details.",
    "local_copy": "MASTER/tools/src_snapshots/licences/ffmpeg.txt",
-   "licence_sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+   "licence_sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
+   "licence_sha_short": "e6dc72d5665a1ebd\u2026"
   },
   {
    "key": "commons-net",
@@ -75,7 +81,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/commons-net.txt",
-   "licence_sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7"
+   "licence_sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7",
+   "licence_sha_short": "b1d2870f1a00e4d7\u2026"
   },
   {
    "key": "sshj",
@@ -86,7 +93,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/sshj.txt",
-   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "licence_sha_short": "cfc7749b96f63bd3\u2026"
   },
   {
    "key": "smbj",
@@ -97,7 +105,8 @@
    "licence_file": "LICENSE_HEADER",
    "licence_head": "404: Not Found",
    "local_copy": "MASTER/tools/src_snapshots/licences/smbj.txt",
-   "licence_sha256": "179ea5ae4d9d23b56335341e5a5d6effcfdf0125e9f108a8a21b8cec4ade85fc"
+   "licence_sha256": "179ea5ae4d9d23b56335341e5a5d6effcfdf0125e9f108a8a21b8cec4ade85fc",
+   "licence_sha_short": "179ea5ae4d9d23b5\u2026"
   },
   {
    "key": "jcifs-ng",
@@ -108,7 +117,8 @@
    "licence_file": "LICENSE",
    "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin Street, Fifth Floor, Boston, M",
    "local_copy": "MASTER/tools/src_snapshots/licences/jcifs-ng.txt",
-   "licence_sha256": "9b872a8a070b8ad329c4bd380fb1bf0000f564c75023ec8e1e6803f15364b9e9"
+   "licence_sha256": "9b872a8a070b8ad329c4bd380fb1bf0000f564c75023ec8e1e6803f15364b9e9",
+   "licence_sha_short": "9b872a8a070b8ad3\u2026"
   },
   {
    "key": "sardine-android",
@@ -119,7 +129,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/sardine-android.txt",
-   "licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   "licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "licence_sha_short": "c71d239df91726fc\u2026"
   },
   {
    "key": "adblock-rust",
@@ -130,7 +141,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha",
    "local_copy": "MASTER/tools/src_snapshots/licences/adblock-rust.txt",
-   "licence_sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+   "licence_sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+   "licence_sha_short": "3f3d9e0024b1921b\u2026"
   },
   {
    "key": "appauth",
@@ -141,7 +153,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/appauth.txt",
-   "licence_sha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b"
+   "licence_sha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+   "licence_sha_short": "59899c6091b54058\u2026"
   },
   {
    "key": "zxing",
@@ -152,7 +165,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/zxing.txt",
-   "licence_sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f"
+   "licence_sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f",
+   "licence_sha_short": "3f62881f0566227a\u2026"
   },
   {
    "key": "conscrypt",
@@ -163,7 +177,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/conscrypt.txt",
-   "licence_sha256": "eebc1e08d5edeea3b0866243385c0ec20bda335a1e4adaed3874525ede3d6e0c"
+   "licence_sha256": "eebc1e08d5edeea3b0866243385c0ec20bda335a1e4adaed3874525ede3d6e0c",
+   "licence_sha_short": "eebc1e08d5edeea3\u2026"
   },
   {
    "key": "tus-java-client",
@@ -174,7 +189,8 @@
    "licence_file": "LICENSE",
    "licence_head": "The MIT License (MIT) Copyright (c) 2015 tus - Resumable File Uploads Permission is hereby granted, free of charge, to any person obtaining a copy of this softw",
    "local_copy": "MASTER/tools/src_snapshots/licences/tus-java-client.txt",
-   "licence_sha256": "2ec372e137fa65938a6551e9abaa3d3ea21f5ebd398fca00a13354ea881e6539"
+   "licence_sha256": "2ec372e137fa65938a6551e9abaa3d3ea21f5ebd398fca00a13354ea881e6539",
+   "licence_sha_short": "2ec372e137fa6593\u2026"
   },
   {
    "key": "commons-compress",
@@ -185,7 +201,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/commons-compress.txt",
-   "licence_sha256": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1"
+   "licence_sha256": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1",
+   "licence_sha_short": "51b88fd3e9e24edc\u2026"
   },
   {
    "key": "xz-java",
@@ -196,7 +213,8 @@
    "licence_file": "COPYING",
    "licence_head": "Copyright (C) The XZ for Java authors and contributors Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is h",
    "local_copy": "MASTER/tools/src_snapshots/licences/xz-java.txt",
-   "licence_sha256": "1e77ef26cee5216d6531e49cbf2f6111a0270dc7b322fc65477063c5aff88766"
+   "licence_sha256": "1e77ef26cee5216d6531e49cbf2f6111a0270dc7b322fc65477063c5aff88766",
+   "licence_sha_short": "1e77ef26cee5216d\u2026"
   },
   {
    "key": "zstd-jni",
@@ -207,7 +225,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Copyright (c) 2015-present, Luben Karavelov/ All rights reserved. BSD-2-Clause License https://opensource.org/license/bsd-2-clause Redistribution and use in sou",
    "local_copy": "MASTER/tools/src_snapshots/licences/zstd-jni.txt",
-   "licence_sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1"
+   "licence_sha256": "289a6adada5726047b9e68bf607cc44fbbac953bbb4fd29f53ffe75b5cb3e7b1",
+   "licence_sha_short": "289a6adada572604\u2026"
   },
   {
    "key": "junrar",
@@ -218,7 +237,8 @@
    "licence_file": "LICENSE",
    "licence_head": " ****** ***** ****** UnRAR - free utility for RAR archives ** ** ** ** ** ** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ****** ******* ****** License for use and dis",
    "local_copy": "MASTER/tools/src_snapshots/licences/junrar.txt",
-   "licence_sha256": "9d90c3649d4eb064ce2fff366a7421107fbbc3c65d8eede45df5dec95e4e016c"
+   "licence_sha256": "9d90c3649d4eb064ce2fff366a7421107fbbc3c65d8eede45df5dec95e4e016c",
+   "licence_sha_short": "9d90c3649d4eb064\u2026"
   },
   {
    "key": "7zipjbinding",
@@ -229,7 +249,8 @@
    "licence_file": "COPYING",
    "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021",
    "local_copy": "MASTER/tools/src_snapshots/licences/7zipjbinding.txt; MASTER/tools/src_snapshots/licences/7zipjbinding_License.txt",
-   "licence_sha256": "ea20d713b1fad2f86f1051a90611858f9dc2642f873e18e467578afe943fc05d; dac8389b6bc39339537bc351772106afe7951cb242cdf03e855b67c3a683deb1"
+   "licence_sha256": "ea20d713b1fad2f86f1051a90611858f9dc2642f873e18e467578afe943fc05d; dac8389b6bc39339537bc351772106afe7951cb242cdf03e855b67c3a683deb1",
+   "licence_sha_short": "ea20d713b1fad2f8\u2026; dac8389b6bc39339\u2026"
   },
   {
    "key": "libarchive",
@@ -240,7 +261,8 @@
    "licence_file": "COPYING",
    "licence_head": "The libarchive distribution as a whole is Copyright by Tim Kientzle and is subject to the copyright notice reproduced at the bottom of this file. Each individua",
    "local_copy": "MASTER/tools/src_snapshots/licences/libarchive.txt",
-   "licence_sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229"
+   "licence_sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229",
+   "licence_sha_short": "30e556b3959e3985\u2026"
   },
   {
    "key": "tika",
@@ -251,7 +273,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/tika.txt",
-   "licence_sha256": "53672d3e4a85de2182e789a8691dca9e77e1aac8df69981796a0ec642be5c150"
+   "licence_sha256": "53672d3e4a85de2182e789a8691dca9e77e1aac8df69981796a0ec642be5c150",
+   "licence_sha_short": "53672d3e4a85de21\u2026"
   },
   {
    "key": "mime-db",
@@ -262,7 +285,8 @@
    "licence_file": "LICENSE",
    "licence_head": "(The MIT License) Copyright (c) 2014 Jonathan Ong <me@jongleberry.com> Copyright (c) 2015-2022 Douglas Christopher Wilson <doug@somethingdoug.com> Permission is",
    "local_copy": "MASTER/tools/src_snapshots/licences/mime-db.txt",
-   "licence_sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
+   "licence_sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b",
+   "licence_sha_short": "cc1dfd4dafa27271\u2026"
   },
   {
    "key": "file",
@@ -273,7 +297,8 @@
    "licence_file": "COPYING",
    "licence_head": "$File: COPYING,v 1.2 2018/09/09 20:33:28 christos Exp $ Copyright (c) Ian F. Darwin 1986, 1987, 1989, 1990, 1991, 1992, 1994, 1995. Software written by Ian F. D",
    "local_copy": "MASTER/tools/src_snapshots/licences/file.txt",
-   "licence_sha256": "0bfa856a9930bddadbef95d1be1cf4e163c0be618e76ea3275caaf255283e274"
+   "licence_sha256": "0bfa856a9930bddadbef95d1be1cf4e163c0be618e76ea3275caaf255283e274",
+   "licence_sha_short": "0bfa856a9930bdda\u2026"
   },
   {
    "key": "metadata-extractor",
@@ -284,7 +309,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/metadata-extractor.txt",
-   "licence_sha256": "9a6c6767a14b31b20689a7e17328f1ba11c27d59e85256264b185bae44dc2c4a"
+   "licence_sha256": "9a6c6767a14b31b20689a7e17328f1ba11c27d59e85256264b185bae44dc2c4a",
+   "licence_sha_short": "9a6c6767a14b31b2\u2026"
   },
   {
    "key": "juniversalchardet",
@@ -295,7 +321,8 @@
    "licence_file": "LICENSE",
    "licence_head": "SPDX-License-Identifier: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later The library is subject to the Mozilla Public License Version 1.1. Alternatively, the l",
    "local_copy": "MASTER/tools/src_snapshots/licences/juniversalchardet.txt",
-   "licence_sha256": "db41acb90df2b33ac288cfceafb36eeb28675b8c87d22e456008fa8727c8ce56"
+   "licence_sha256": "db41acb90df2b33ac288cfceafb36eeb28675b8c87d22e456008fa8727c8ce56",
+   "licence_sha_short": "db41acb90df2b33a\u2026"
   },
   {
    "key": "jsoup",
@@ -306,7 +333,8 @@
    "licence_file": "LICENSE",
    "licence_head": "The MIT License Copyright (c) 2009-2026 Jonathan Hedley <https://jsoup.org/> Permission is hereby granted, free of charge, to any person obtaining a copy of thi",
    "local_copy": "MASTER/tools/src_snapshots/licences/jsoup.txt",
-   "licence_sha256": "f5d724c5818010c61bff2e177f5b6452434bc054807522bf241940bca8b1d6b1"
+   "licence_sha256": "f5d724c5818010c61bff2e177f5b6452434bc054807522bf241940bca8b1d6b1",
+   "licence_sha_short": "f5d724c5818010c6\u2026"
   },
   {
    "key": "yt-dlp",
@@ -317,7 +345,8 @@
    "licence_file": "LICENSE",
    "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software",
    "local_copy": "MASTER/tools/src_snapshots/licences/yt-dlp.txt",
-   "licence_sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+   "licence_sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+   "licence_sha_short": "7e12e5df4bae12cb\u2026"
   },
   {
    "key": "streamlink",
@@ -328,7 +357,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Copyright (c) 2011-2016, Christopher Rosell Copyright (c) 2016-2026, Streamlink Team All rights reserved. Redistribution and use in source and binary forms, wit",
    "local_copy": "MASTER/tools/src_snapshots/licences/streamlink.txt",
-   "licence_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052"
+   "licence_sha256": "61f889e15470e2203207fd674ef28b460a5c7ee437ed8d65c791ea522792c052",
+   "licence_sha_short": "61f889e15470e220\u2026"
   },
   {
    "key": "aria2",
@@ -339,7 +369,8 @@
    "licence_file": "COPYING",
    "licence_head": " GNU GENERAL PUBLIC LICENSE Version 2, June 1991 Copyright (C) 1989, 1991 Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301",
    "local_copy": "MASTER/tools/src_snapshots/licences/aria2.txt; MASTER/tools/src_snapshots/licences/aria2_LICENSE.OpenSSL.txt",
-   "licence_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643; 8bf8790acc763bbae4e03f90fd28ee25acdf6daadd3b2adc90101365a403ed07"
+   "licence_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643; 8bf8790acc763bbae4e03f90fd28ee25acdf6daadd3b2adc90101365a403ed07",
+   "licence_sha_short": "8177f97513213526\u2026; 8bf8790acc763bba\u2026"
   },
   {
    "key": "bento4",
@@ -350,7 +381,8 @@
    "licence_file": "Documents/LICENSE.txt",
    "licence_head": "404: Not Found",
    "local_copy": "MASTER/tools/src_snapshots/licences/bento4.txt",
-   "licence_sha256": "7daae92c8628ada28def8d096fe2fde298b72ec3e2d64a3c408afce38edb361b"
+   "licence_sha256": "7daae92c8628ada28def8d096fe2fde298b72ec3e2d64a3c408afce38edb361b",
+   "licence_sha_short": "7daae92c8628ada2\u2026"
   },
   {
    "key": "gpac",
@@ -361,7 +393,8 @@
    "licence_file": "COPYING",
    "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 59 Temple Place, Suite 330, Boston, MA 021",
    "local_copy": "MASTER/tools/src_snapshots/licences/gpac.txt",
-   "licence_sha256": "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779"
+   "licence_sha256": "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779",
+   "licence_sha_short": "512d2d21b6b3384b\u2026"
   },
   {
    "key": "mkvtoolnix",
@@ -383,7 +416,8 @@
    "licence_file": "LICENSE",
    "licence_head": "BSD 2-Clause License Copyright (c) 2002-2025, MediaArea.net SARL All rights reserved. Redistribution and use in source and binary forms, with or without modific",
    "local_copy": "MASTER/tools/src_snapshots/licences/mediainfolib.txt",
-   "licence_sha256": "a8f0db97f62dbcff8e30edd5cac0f48a4b702bfa55f52b71214f9639133358af"
+   "licence_sha256": "a8f0db97f62dbcff8e30edd5cac0f48a4b702bfa55f52b71214f9639133358af",
+   "licence_sha_short": "a8f0db97f62dbcff\u2026"
   },
   {
    "key": "gstreamer",
@@ -394,7 +428,8 @@
    "licence_file": "LICENSE",
    "licence_head": " GNU LESSER GENERAL PUBLIC LICENSE Version 2.1, February 1999 Copyright (C) 1991, 1999 Free Software Foundation, Inc. 51 Franklin St, Fifth Floor, Boston, MA 02",
    "local_copy": "MASTER/tools/src_snapshots/licences/gstreamer.txt",
-   "licence_sha256": "ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db"
+   "licence_sha256": "ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db",
+   "licence_sha_short": "ad2eec519ebd4b5d\u2026"
   },
   {
    "key": "curl",
@@ -405,7 +440,8 @@
    "licence_file": "COPYING",
    "licence_head": "COPYRIGHT AND PERMISSION NOTICE Copyright (c) 1996 - 2026, Daniel Stenberg, <daniel@haxx.se>, and many contributors, see the THANKS file. All rights reserved. P",
    "local_copy": "MASTER/tools/src_snapshots/licences/curl.txt",
-   "licence_sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+   "licence_sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+   "licence_sha_short": "82f2f4427d6545ee\u2026"
   },
   {
    "key": "rclone",
@@ -416,7 +452,8 @@
    "licence_file": "COPYING",
    "licence_head": "Copyright (C) 2012 by Nick Craig-Wood http://www.craig-wood.com/nick/ Permission is hereby granted, free of charge, to any person obtaining a copy of this softw",
    "local_copy": "MASTER/tools/src_snapshots/licences/rclone.txt",
-   "licence_sha256": "8cd2e9e750b90a04b7d82dbbca3930c696ae0309d7c10464f90a44f45754cd04"
+   "licence_sha256": "8cd2e9e750b90a04b7d82dbbca3930c696ae0309d7c10464f90a44f45754cd04",
+   "licence_sha_short": "8cd2e9e750b90a04\u2026"
   },
   {
    "key": "shaka-player",
@@ -427,7 +464,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/shaka-player.txt",
-   "licence_sha256": "20ce2eba547fd0a8c4023511c003eabe510982a335cccd4e270f1f55ffbd2250"
+   "licence_sha256": "20ce2eba547fd0a8c4023511c003eabe510982a335cccd4e270f1f55ffbd2250",
+   "licence_sha_short": "20ce2eba547fd0a8\u2026"
   },
   {
    "key": "shaka-packager",
@@ -438,7 +476,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Copyright 2014, Google LLC. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that th",
    "local_copy": "MASTER/tools/src_snapshots/licences/shaka-packager.txt",
-   "licence_sha256": "0eea5a66a8505f758fdc8710637c5b4f5f1b18b29d0f248d6e95a3cdfc8fb599"
+   "licence_sha256": "0eea5a66a8505f758fdc8710637c5b4f5f1b18b29d0f248d6e95a3cdfc8fb599",
+   "licence_sha_short": "0eea5a66a8505f75\u2026"
   },
   {
    "key": "libsrt",
@@ -449,7 +488,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Mozilla Public License Version 2.0 ================================== 1. Definitions -------------- 1.1. \"Contributor\" means each individual or legal entity tha",
    "local_copy": "MASTER/tools/src_snapshots/licences/libsrt.txt",
-   "licence_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+   "licence_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+   "licence_sha_short": "fab3dd6bdab226f1\u2026"
   },
   {
    "key": "librist",
@@ -471,7 +511,8 @@
    "licence_file": "LICENSE",
    "licence_head": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/mp4parser.txt",
-   "licence_sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+   "licence_sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+   "licence_sha_short": "73ba74dfaa520b49\u2026"
   },
   {
    "key": "jvm-libp2p",
@@ -482,7 +523,8 @@
    "licence_file": "LICENSE-MIT",
    "licence_head": "The MIT License (MIT) Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Sof",
    "local_copy": "MASTER/tools/src_snapshots/licences/jvm-libp2p.txt",
-   "licence_sha256": "8f71659370c5268d9a1dc962a46232540e8fca63462586d8efaa95aab492a208"
+   "licence_sha256": "8f71659370c5268d9a1dc962a46232540e8fca63462586d8efaa95aab492a208",
+   "licence_sha_short": "8f71659370c5268d\u2026"
   },
   {
    "key": "dcm4che",
@@ -493,7 +535,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " MOZILLA PUBLIC LICENSE Version 1.1 --------------- 1. Definitions. 1.0.1. \"Commercial Use\" means distribution or otherwise making the Covered Code available to",
    "local_copy": "MASTER/tools/src_snapshots/licences/dcm4che.txt",
-   "licence_sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
+   "licence_sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f",
+   "licence_sha_short": "53692a2ed6c6a2c6\u2026"
   },
   {
    "key": "commons-imaging",
@@ -504,7 +547,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/commons-imaging.txt",
-   "licence_sha256": "574d1adce929c73b9f25a514c14754cf0600db7387bc310186508347f61bf440"
+   "licence_sha256": "574d1adce929c73b9f25a514c14754cf0600db7387bc310186508347f61bf440",
+   "licence_sha_short": "574d1adce929c73b\u2026"
   },
   {
    "key": "pdfbox",
@@ -515,7 +559,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/pdfbox.txt",
-   "licence_sha256": "1301d8415a4868d82aeeec594849cf7679f1ead4636a9603dc46875f5713157e"
+   "licence_sha256": "1301d8415a4868d82aeeec594849cf7679f1ead4636a9603dc46875f5713157e",
+   "licence_sha_short": "1301d8415a4868d8\u2026"
   },
   {
    "key": "quickjs-ng",
@@ -526,7 +571,8 @@
    "licence_file": "LICENSE",
    "licence_head": "The MIT License (MIT) Copyright (c) 2017-2026 Fabrice Bellard Copyright (c) 2017-2024 Charlie Gordon Copyright (c) 2023-2026 Ben Noordhuis Copyright (c) 2023-20",
    "local_copy": "MASTER/tools/src_snapshots/licences/quickjs-ng.txt",
-   "licence_sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171"
+   "licence_sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171",
+   "licence_sha_short": "96f73f9d2a16c21a\u2026"
   },
   {
    "key": "chaquopy",
@@ -537,7 +583,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": "Copyright (c) 2017-2025 Chaquo Ltd and contributors Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated",
    "local_copy": "MASTER/tools/src_snapshots/licences/chaquopy.txt",
-   "licence_sha256": "345a9fdfeed355d37b18569ef277ba56eb0ab7c0b17a08a90163ce8d33d2b862"
+   "licence_sha256": "345a9fdfeed355d37b18569ef277ba56eb0ab7c0b17a08a90163ce8d33d2b862",
+   "licence_sha_short": "345a9fdfeed355d3\u2026"
   },
   {
    "key": "nanohttpd",
@@ -548,7 +595,8 @@
    "licence_file": "LICENSE.md",
    "licence_head": "Copyright (c) 2012-2013 by Paul S. Hawke, 2001,2005-2013 by Jarno Elonen, 2010 by Konstantinos Togias All rights reserved. Redistribution and use in source and",
    "local_copy": "MASTER/tools/src_snapshots/licences/nanohttpd.txt",
-   "licence_sha256": "a0ada3797d7ff576a77f892c7cd5e7910e0fffb56efa9cf2a295cbf596706185"
+   "licence_sha256": "a0ada3797d7ff576a77f892c7cd5e7910e0fffb56efa9cf2a295cbf596706185",
+   "licence_sha_short": "a0ada3797d7ff576\u2026"
   },
   {
    "key": "mockwebserver",
@@ -559,7 +607,8 @@
    "licence_file": "LICENSE.txt",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/mockwebserver.txt",
-   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "licence_sha_short": "cfc7749b96f63bd3\u2026"
   },
   {
    "key": "jhdf",
@@ -570,7 +619,8 @@
    "licence_file": "LICENSE",
    "licence_head": "MIT License Copyright (c) 2018-2023 James Mudd Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated docu",
    "local_copy": "MASTER/tools/src_snapshots/licences/jhdf.txt",
-   "licence_sha256": "09bfdde35d6819cfbb2437d7128dcd6fcffdbc9947b7d8528b6b677234f88ba5"
+   "licence_sha256": "09bfdde35d6819cfbb2437d7128dcd6fcffdbc9947b7d8528b6b677234f88ba5",
+   "licence_sha_short": "09bfdde35d6819cf\u2026"
   },
   {
    "key": "netcdf-java",
@@ -581,7 +631,8 @@
    "licence_file": "LICENSE",
    "licence_head": "BSD 3-Clause License Copyright (c) 1998-2025, University Corporation for Atmospheric Research/Unidata All rights reserved. Redistribution and use in source and",
    "local_copy": "MASTER/tools/src_snapshots/licences/netcdf-java.txt",
-   "licence_sha256": "d85f2d15d343b1ced7b65b6b837d2e2dc9671a13588acc76fa5fd6ee527a8163"
+   "licence_sha256": "d85f2d15d343b1ced7b65b6b837d2e2dc9671a13588acc76fa5fd6ee527a8163",
+   "licence_sha_short": "d85f2d15d343b1ce\u2026"
   },
   {
    "key": "nom-tam-fits",
@@ -592,7 +643,8 @@
    "licence_file": "LICENSE",
    "licence_head": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software",
    "local_copy": "MASTER/tools/src_snapshots/licences/nom-tam-fits.txt",
-   "licence_sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+   "licence_sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+   "licence_sha_short": "6b0382b16279f26f\u2026"
   },
   {
    "key": "webrtc-android",
@@ -603,7 +655,8 @@
    "licence_file": "LICENSE",
    "licence_head": " Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\"",
    "local_copy": "MASTER/tools/src_snapshots/licences/webrtc-android.txt",
-   "licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   "licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+   "licence_sha_short": "c71d239df91726fc\u2026"
   },
   {
    "key": "icu4j",
@@ -614,7 +667,8 @@
    "licence_file": "LICENSE",
    "licence_head": "UNICODE LICENSE V3 COPYRIGHT AND PERMISSION NOTICE Copyright \u00a9 1991-2026 Unicode, Inc. NOTICE TO USER: Carefully read the following legal agreement. BY DOWNLOA",
    "local_copy": "MASTER/tools/src_snapshots/licences/icu4j.txt",
-   "licence_sha256": "e09827667e0bb3c808b2a463548ba814a5e6249b67353234d70c8dfc2bcc417d"
+   "licence_sha256": "e09827667e0bb3c808b2a463548ba814a5e6249b67353234d70c8dfc2bcc417d",
+   "licence_sha_short": "e09827667e0bb3c8\u2026"
   }
  ],
  "written": {
@@ -636,7 +690,7 @@
   "MASTER_SPECIALIZED_FORMAT_REGISTRY.csv": 23,
   "MASTER_ADAPTER_REGISTRY.csv": 50,
   "SOURCE_REGISTRY_staging_D105.csv": 72,
-  "STATUS_RECONCILIATION_D105.csv": 141
+  "STATUS_RECONCILIATION_D105.csv": 154
  },
  "aligned": {
   "MASTER_FORMAT_REGISTRY.csv": 386,
@@ -647,11 +701,11 @@
   "MASTER_VIDEO_CODEC_REGISTRY.csv": 2,
   "MASTER_AUDIO_CODEC_REGISTRY.csv": 4,
   "MASTER_PROTOCOL_REGISTRY.csv": 16,
-  "MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv": 15,
+  "MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv": 14,
   "MASTER_MANIFEST_REGISTRY.csv": 12,
   "MASTER_MEDIA_SEGMENT_REGISTRY.csv": 11,
-  "MASTER_BROWSER_RESOURCE_REGISTRY.csv": 14,
-  "MASTER_ENCRYPTION_REGISTRY.csv": 10,
+  "MASTER_BROWSER_RESOURCE_REGISTRY.csv": 15,
+  "MASTER_ENCRYPTION_REGISTRY.csv": 9,
   "MASTER_DRM_REGISTRY.csv": 27,
   "MASTER_ARCHIVE_REGISTRY.csv": 0,
   "MASTER_SPECIALIZED_FORMAT_REGISTRY.csv": 0,
@@ -857,6 +911,30 @@
   ],
   [
    "MASTER_FORMAT_REGISTRY",
+   "FMT-0133",
+   "EBU STL subtitles",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for ebu-stl are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0134",
+   "Spruce STL subtitles",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for ebu-stl are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0152",
+   "BMP",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for bmp are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
    "FMT-0160",
    "Truevision TGA",
    "Unsupported",
@@ -934,6 +1012,22 @@
    "Unsupported",
    "Unsupported",
    ":discovery signature rule(s) for gzip are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0257",
+   "BZIP2",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for bzip2 are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0258",
+   "TAR+BZIP2",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for bzip2 are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
   ],
   [
    "MASTER_FORMAT_REGISTRY",
@@ -1022,6 +1116,14 @@
    "Unsupported",
    "Unsupported",
    ":discovery signature rule(s) for vdi are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
+   "FMT-0331",
+   "STL (stereolithography)",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for ebu-stl are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
   ],
   [
    "MASTER_FORMAT_REGISTRY",
@@ -1145,6 +1247,14 @@
   ],
   [
    "MASTER_FORMAT_REGISTRY",
+   "FMT-0394",
+   "dBase",
+   "Unsupported",
+   "Unsupported",
+   ":discovery signature rule(s) for dbase are PARTLY SOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
+  ],
+  [
+   "MASTER_FORMAT_REGISTRY",
    "FMT-0396",
    "Android backup",
    "Unsupported",
@@ -1174,62 +1284,6 @@
    "Unsupported",
    "Unsupported",
    ":discovery signature rule(s) for cineon are UNSOURCED against Tika/libmagic \u2014 no primary source; listed for the :discovery owner in DISCOVERY_SIGNATURE_SOURCING_D105.csv"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-00110",
-   ".ass",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-00267",
-   ".cmfa",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-00270",
-   ".cmfv",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-00348",
-   ".dfxp",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-00902",
-   ".m4f",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-01402",
-   ".sbv",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
-  ],
-  [
-   "MASTER_EXTENSION_REGISTRY",
-   "EXT-01523",
-   ".ssa",
-   "Partially Supported",
-   "Unsupported",
-   "mapping without primary source"
   ],
   [
    "MASTER_EXTENSION_REGISTRY",
@@ -1560,6 +1614,30 @@
    ":discovery ws self-report (D-105 previously Detection Only on UrlResolverTest)",
    "Unsupported",
    "scheme ws not exercised by any test"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-005",
+   "CMAF (Common Media Application Format)",
+   "Analysis Only (D-105 fix 1, on ProtectionTest.detectorSmoothHdsLowLatency)",
+   "Unsupported",
+   "review 2 R2-M2: no test at a92a856 or 92ad0de names CMAF or the cmfc/cmf2 brands"
+  ],
+  [
+   "MASTER_STREAMING_TECHNOLOGY_REGISTRY",
+   "STR-007",
+   "Low-Latency DASH (chunked CMAF)",
+   "Analysis Only on ProtectionTest.detectorSmoothHdsLowLatency (wrong test)",
+   "Analysis Only",
+   "review 2 R2-M2: citation replaced by the test that exercises it, :discovery ManifestInspectionTest.dashDynamicAndLowLatency (manifest-level signal only)"
+  ],
+  [
+   "MASTER_ENCRYPTION_REGISTRY",
+   "ENC-017",
+   "WinZip AES (AE-1/AE-2)",
+   ":discovery zip-aes detection Fully Supported (D-105 fix 1: Detection Only on ProtectionTest)",
+   "Unsupported",
+   "review 2 R2-M2: ProtectionTest flips ZIP general-purpose bit 0 (ZipCrypto) only; nothing tests the AES extra field 0x9901 and zip-aes is not in the RegistryConsistencyTest list"
   ]
  ]
 }

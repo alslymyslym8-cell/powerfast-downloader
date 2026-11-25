@@ -155,6 +155,12 @@ for r in list(rows):
         r['priority'] = NOT_SCHED_LEGAL; r['release'] = NOT_SCHED_LEGAL
         r['implementable'] = 'Not scheduled (class (c): legal review required before scheduling, D-082 (2) / D-091)'
         r['blockers'] = 'counsel review of each debrid service\'s terms and of the hoster-side effect; Board scheduling decision'
+# review 2 R2-L4: every backlog row that carries a class (a) ID of Circumvention_Exclusions §3 uses the EXCLUDED pattern (B-0429 RTMPE: DRM circumvention)
+for r in rows:
+    if 'RTMPE' in r['capability'] and r['source_id'].startswith('STR-'):
+        r['capability'] = 'Detect and refuse (EXCLUDED, never retrieved): RTMPE (encrypted RTMP)'
+        r['priority'] = 'EXCLUDED (DRM circumvention)'; r['release'] = 'Not scheduled'; r['implementable'] = 'No (see §23 answers)'
+        r['blockers'] = 'excluded by Board ruling (Circumvention_Exclusions §3 l.59, B-0429)'
 # image sequences (review D105 M-7, §11.1-05)
 _img = next((x for x in rows if x['capability'].endswith('Image sequence (numbered frames)')), None)
 if _img:

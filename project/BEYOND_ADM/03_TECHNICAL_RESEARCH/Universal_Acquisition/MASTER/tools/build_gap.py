@@ -196,7 +196,7 @@ def reg_lookup(sec, text):
         if a in r['name'].lower():
             return r, idc
     return None
-CODE = {'P_DISCOVERY_ENGINE': ':discovery (r1a-discovery 92ad0de, CI green): IdentificationPipelineTest', 'P_RULEPACK_CORE': ':discovery signatures.csv 470 rules, SignatureCoverageTest (synthetic bytes; 335 rules source-checked against Tika/libmagic, DISCOVERY_SIGNATURE_SOURCING_D105.csv)',
+CODE = {'P_DISCOVERY_ENGINE': ':discovery (r1a-discovery 92ad0de, CI green): IdentificationPipelineTest', 'P_RULEPACK_CORE': ':discovery signatures.csv 470 rules, SignatureCoverageTest (synthetic bytes; 327 rules source-checked against Tika/libmagic, DISCOVERY_SIGNATURE_SOURCING_D105.csv)',
         'P_UNKNOWN_REPORT': ':discovery DiagnosticReportTest', 'P_CONFIDENCE': ':discovery IdentificationPipelineTest (scoring, conflicts)', 'P_CAP_SEPARATION': ':discovery capabilityAssessmentKeepsCapabilitiesSeparate',
         'P_ADAPTER_INTERFACE': ':discovery AdapterRegistryTest', 'P_PROTOCOL_IDENT': ':discovery UrlResolverTest.realTimeAndOtherSchemes', 'P_PIPELINE': ':discovery IdentificationPipelineTest (engine selection)',
         'P_LOG_REDACTION': ':discovery RedactionTest; r1b-browser CorrelationTest.redaction; r1a-engine downloads/DownloadsLogicTest.secretHeadersAreRecognised', 'P_CDN_IDENT': ':discovery UrlResolverTest.cdnRecognition',

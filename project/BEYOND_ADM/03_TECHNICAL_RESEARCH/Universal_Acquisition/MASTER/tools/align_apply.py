@@ -74,7 +74,7 @@ def apply(name, rows):
                 d = A.DFMT.get(A.DEXT[e]); fok = fmt_backing(d, [e])[0] if d else False
                 if e in EXT_BACKED and fok:
                     r['detection_support'] = P_; r['overall_status'] = P_; r['test_status'] = EV.test_status('discovery')
-                    r['test_evidence'] = te('discovery', ':discovery extensions.csv default reading %s; extension present in Tika globs or mime-db' % A.DEXT[e])
+                    r['test_evidence'] = te('discovery', ':discovery extensions.csv default reading %s; extension present in Tika globs or mime-db. Basis: table presence in a source plus RegistryConsistencyTest (registry loads, every extension maps to a format) — not a per-extension test' % A.DEXT[e])
                 else:
                     if r['overall_status'] != 'Unsupported':
                         H1_DOWN.append(('MASTER_EXTENSION_REGISTRY', r['extension_id'], r['extension'], r['overall_status'], 'Unsupported', 'mapping without primary source'))
@@ -148,11 +148,12 @@ def apply(name, rows):
                 for c in ('detection_support', 'analysis_support', 'download_support', 'resume_support'):
                     up(r, c, P_)
                 r['overall_status'] = P_; r['test_status'] = EV.test_status('streams_download'); r['test_evidence'] = te('streams_parsers') + ' || ' + te('streams_download') + ' || ' + te('discovery'); n += 1
-            elif nm in A.STREAMS_DETECT and EV.green('r1b-streams'):
+            elif nm in A.STREAMS_DETECT and EV.green(EV.CAP[A.STREAMS_DETECT[nm][0]][0]):
+                cap, cite, dcite = A.STREAMS_DETECT[nm]
                 up(r, 'detection_support', P_); up(r, 'analysis_support', P_)
                 if r['overall_status'] == 'Unsupported':
                     r['overall_status'] = 'Analysis Only'
-                r['test_status'] = EV.test_status('streams_parsers'); r['test_evidence'] = te('streams_parsers', 'ProtectionTest.detectorSmoothHdsLowLatency; smoothStreamingProbeIsDetectionOnly') + ' || ' + te('discovery', 'ManifestInspectionTest'); n += 1
+                r['test_status'] = EV.test_status(cap); r['test_evidence'] = te(cap, cite) + ((' || ' + te('discovery', dcite[11:])) if dcite else ''); n += 1
             elif nm in A.STR_MAP and A.STR_MAP[nm] not in TESTED_SCHEMES:
                 H2_DOWN.append(('MASTER_STREAMING_TECHNOLOGY_REGISTRY', r['streaming_id'], nm, ':discovery %s self-report (D-105 previously Detection Only on UrlResolverTest)' % A.STR_MAP[nm], 'Unsupported' if r['overall_status'] in ('Detection Only', 'Analysis Only') else r['overall_status'], 'scheme %s not exercised by any test' % A.STR_MAP[nm]))
                 if r['overall_status'] in ('Detection Only', 'Analysis Only'):
@@ -209,7 +210,7 @@ def apply(name, rows):
             did = A.ENC_MAP.get(r['name'])
             if did and did in A.DENC:
                 up(r, 'detection_support', A.dstat(A.DENC[did]['detection_support']))
-                r['test_status'] = EV.test_status('discovery'); n += 1
+                r['test_status'] = EV.test_status('discovery') + (' (registry-presence assertion only)' if did in ('cens', 'cbc1') else ''); n += 1
                 if r['name'].startswith('AES-128') and EV.green('r1b-streams'):
                     up(r, 'processing_support', P_); r['overall_status'] = P_
                     r['test_status'] = EV.test_status('streams_download') + '; decryption referred to counsel (FR-149)'
@@ -233,7 +234,10 @@ def apply(name, rows):
                     r['test_status'] = 'Not tested (identifier not exercised by any test; review D105 H-2)'
             if rid in TESTED_CODEC_ROWS and EV.green('r1b-streams'):
                 up(r, 'detection_support', P_); r['overall_status'] = 'Detection Only'
-                r['test_status'] = EV.test_status('streams_parsers'); r['known_limitations'] = (r.get('known_limitations') or '') + ' identification from CODECS strings only (SelectionAndJournalTest.outputContainerFollowsCodecs exercises this identifier, %s)' % EV.ci_ref('r1b-streams'); n += 1
+                TOKEN = {'VCD-001': 'avc1', 'VCD-006': 'vp9', 'ACD-001': 'mp4a.40.2', 'ACD-008': 'opus', 'ACD-009': 'vorbis', 'ACD-014': 'ac-3'}[rid]
+                r['test_status'] = EV.test_status('streams_parsers')
+                r['test_evidence'] = te('streams_parsers', 'SelectionAndJournalTest.outputContainerFollowsCodecs names the CODECS token "%s"; no other identifier listed in this row is tested%s' % (TOKEN, ' (avc3 is not)' if rid == 'VCD-001' else ''))
+                r['known_limitations'] = (r.get('known_limitations') or '') + ' identification from CODECS strings only; only the token "%s" is exercised by a test' % TOKEN; n += 1
     elif name == 'MASTER_ADAPTER_REGISTRY.csv':
         for r in rows:
             nm = r['name']
@@ -272,6 +276,20 @@ def post(name, rows):
                 r['release'] = 'Not scheduled'
                 r['overall_status'] = 'Unsupported'
                 r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'review D105 H-3: split in Implementation_Backlog_D105 into an EXCLUDED row (class (a), never product functionality, D-082 (2)) and a legal-review row (class (c)); no debrid adapter is planned'
+    if name == 'MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv':
+        for r in rows:
+            if r['detection_support'].startswith('Detection Only (planned'):
+                r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'plan: detect and refuse (no code or test yet); was written in detection_support as "%s" (review 2 R2-L1)' % r['detection_support']
+                r['detection_support'] = 'Unsupported'
+            if r['name'] == 'CMAF (Common Media Application Format)':
+                H2_DOWN.append((name[:-4], r['streaming_id'], r['name'], 'Analysis Only (D-105 fix 1, on ProtectionTest.detectorSmoothHdsLowLatency)', r['overall_status'], 'review 2 R2-M2: no test at a92a856 or 92ad0de names CMAF or the cmfc/cmf2 brands'))
+            if r['name'] == 'Low-Latency DASH (chunked CMAF)':
+                H2_DOWN.append((name[:-4], r['streaming_id'], r['name'], 'Analysis Only on ProtectionTest.detectorSmoothHdsLowLatency (wrong test)', r['overall_status'], 'review 2 R2-M2: citation replaced by the test that exercises it, :discovery ManifestInspectionTest.dashDynamicAndLowLatency (manifest-level signal only)'))
+    if name == 'MASTER_FORMAT_REGISTRY.csv':
+        for r in rows:
+            if r['overall_status'] == P_ and not r['evidence_class'].startswith('detection:'):
+                tested = [e for e in r['extensions'].split() if e in A.BROWSER_EXT_TESTED]
+                r['evidence_class'] = 'detection: test evidence (r1b-browser MediaClassifierTest names .%s; URL-extension classification only, no content check); ' % ', .'.join(tested) + r['evidence_class']
     if name == 'MASTER_ARCHIVE_REGISTRY.csv':
         for r in rows:
             if r['detection_support'] == P_:
@@ -301,7 +319,7 @@ def post(name, rows):
                 if r['mime_type'].lower() in BRMIME and EV.green('r1b-browser'):
                     ev.append(te('browser_classifier', 'MediaClassifierTest (MIME classification of observed requests)'))
                 if r['overall_status'] == P_ or r['mime_type'].lower() in {m.lower() for m in DM_LIST}:
-                    ev.append(te('discovery', 'RegistryConsistencyTest (mime_types.csv loads; every MIME maps to a format)'))
+                    ev.append(te('discovery', 'RegistryConsistencyTest (mime_types.csv loads; every MIME maps to a format). Basis: table presence in Tika or mime-db plus the registry-load test — not a per-type test'))
                 r['test_status'] = EV.test_status('discovery') if r['overall_status'] == P_ else EV.test_status('browser_classifier')
                 r['test_evidence'] = ' || '.join(ev) or te('discovery')
     if name == 'MASTER_FILE_SIGNATURE_REGISTRY.csv':
@@ -316,11 +334,14 @@ def post(name, rows):
                 r['test_evidence'] = '%s — %s' % (EV.ci_ref(br), t)
     if name == 'MASTER_ENCRYPTION_REGISTRY.csv':
         for r in rows:
+            if r['name'].startswith('WinZip AES'):
+                H2_DOWN.append((name[:-4], r['encryption_id'], r['name'], ':discovery zip-aes detection Fully Supported (D-105 fix 1: Detection Only on ProtectionTest)', r['overall_status'], 'review 2 R2-M2: ProtectionTest flips ZIP general-purpose bit 0 (ZipCrypto) only; nothing tests the AES extra field 0x9901 and zip-aes is not in the RegistryConsistencyTest list'))
+                r['test_status'] = 'Not tested (no test exercises the WinZip AES extra field; review 2 R2-M2)'
             if r['name'].startswith('TLS') and r['overall_status'] == P_:
                 r['test_evidence'] = te('http2_policy', 'OT1ConnectionsPerSegmentTest.a_http11ForcedTowardHttp2CapableServer runs the engine over HTTPS (MockWebServer with a HeldCertificate trusted by the client); certificate-rejection rules not tested')
             did = A.ENC_MAP.get(r['name'])
             if did and did in A.DENC:
-                r['test_evidence'] = te('discovery', 'RegistryConsistencyTest.encryptionSchemesNeverClaimDecryption; ProtectionTest (:discovery id %s)' % did)
+                r['test_evidence'] = te('discovery', '%s (:discovery id %s)' % (A.ENC_EVID.get(did, 'RegistryConsistencyTest.encryptionSchemesNeverClaimDecryption'), did))
                 if r['name'].startswith('AES-128'):
                     r['test_evidence'] += ' || ' + EV.ci_ref('r1b-streams') + ' — StreamDownloaderTest.clearKeyAes128DecryptsWithKeyFromPlaylistKeyUri; ProtectionTest.clearKeyPolicySwitch'
                     r['release'] = 'R1b'

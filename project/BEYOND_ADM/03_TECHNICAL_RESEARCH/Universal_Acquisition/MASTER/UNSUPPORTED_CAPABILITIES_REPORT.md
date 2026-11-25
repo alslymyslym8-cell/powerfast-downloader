@@ -227,18 +227,18 @@ Items: BL-01061 Debrid APIs (Real-Debrid, AllDebrid, Premiumize, TorBox) — cla
 | capability type | R1a | R1b | R2a | R2b | R3 | R4 | R5 | Unscheduled |
 |---|---|---|---|---|---|---|---|---|
 | adapter_registry | 1 | 0 | 6 | 1 | 9 | 14 | 0 | 3 |
-| archive_registry | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 1 |
+| archive_registry | 0 | 0 | 1 | 0 | 4 | 0 | 0 | 1 |
 | audio_codec_registry | 0 | 2 | 15 | 0 | 0 | 0 | 0 | 0 |
 | browser_resource_registry | 0 | 7 | 1 | 5 | 0 | 0 | 0 | 3 |
-| encryption_registry | 1 | 1 | 1 | 0 | 7 | 1 | 0 | 1 |
-| format_registry | 36 | 0 | 67 | 0 | 0 | 0 | 0 | 0 |
+| encryption_registry | 1 | 1 | 1 | 0 | 8 | 1 | 0 | 1 |
+| format_registry | 43 | 0 | 69 | 0 | 0 | 0 | 0 | 0 |
 | manifest_registry | 0 | 0 | 1 | 0 | 3 | 2 | 0 | 0 |
 | media_container_registry | 0 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
 | media_segment_registry | 0 | 5 | 2 | 0 | 6 | 0 | 0 | 1 |
 | new capability (proposed row) | 14 | 13 | 18 | 0 | 11 | 6 | 0 | 1 |
 | protocol_registry | 1 | 6 | 7 | 0 | 29 | 15 | 0 | 15 |
 | specialized_format_registry | 0 | 0 | 1 | 0 | 19 | 2 | 0 | 0 |
-| streaming_technology_registry | 1 | 1 | 2 | 0 | 6 | 2 | 0 | 5 |
+| streaming_technology_registry | 1 | 1 | 3 | 0 | 6 | 2 | 0 | 5 |
 | video_codec_registry | 0 | 3 | 5 | 0 | 0 | 0 | 0 | 0 |
 
 Every row (status Unsupported, implementable) is in `Implementation_Backlog_D105.csv` with release, dependencies and blockers. The largest groups are format identification without a shipped rule (class F fallback signatures awaiting verification), protocol adapters scheduled R2a–R4, and the proposed rows S-0108…S-0171.

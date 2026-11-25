@@ -8,14 +8,14 @@
 | Code-level documents (other agent, branch `r1a-discovery`) | `docs/UNIVERSAL_ACQUISITION_ARCHITECTURE.md` (module `:discovery`: detection pipeline, scoring, conflicts, URL resolver, manifest first look, protection, registries, adapters), `docs/FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md`, `docs/UNKNOWN_RESOURCE_ANALYSIS_GUIDE.md`, `docs/IMPLEMENTATION_STATUS_REPORT.md` — Directive §20.3 items 28, 35, 36 are owned there and not duplicated here |
 | Date / status | 2026-11-19 — DRAFT, NOT INDEPENDENTLY VERIFIED |
 
-**ملخص عربي.** هذه الوثيقة تربط ثلاث طبقات: (1) **السجلات البحثية** السبعة عشر في هذا المجلد (المشهد الكامل: 435 صيغة، 1,958 امتداداً، 3,327 نوع MIME، 1,757 توقيعاً، 100 بروتوكول، 38 تقنية بث، 33 نظام DRM…)، (2) **سجلات الكود** التي تشحنها وحدة :discovery (420 صيغة و470 قاعدة توقيع مختبرة باختبارات اصطناعية، منها 335 لها مصدر أولي)، (3) **مسار الاكتشاف** من 16 خطوة الذي يمر به كل مورد. وتحدد عملية تحديث سجل التقنيات (AR-05) من الاكتشاف إلى المراجعة إلى حزمة بيانات موقّعة، وحوكمة الاعتماديات الخارجية (AR-06).
+**ملخص عربي.** هذه الوثيقة تربط ثلاث طبقات: (1) **السجلات البحثية** السبعة عشر في هذا المجلد (المشهد الكامل: 435 صيغة، 1,958 امتداداً، 3,327 نوع MIME، 1,757 توقيعاً، 100 بروتوكول، 38 تقنية بث، 33 نظام DRM…)، (2) **سجلات الكود** التي تشحنها وحدة :discovery (420 صيغة و470 قاعدة توقيع مختبرة باختبارات اصطناعية، منها 327 لها مصدر أولي)، (3) **مسار الاكتشاف** من 16 خطوة الذي يمر به كل مورد. وتحدد عملية تحديث سجل التقنيات (AR-05) من الاكتشاف إلى المراجعة إلى حزمة بيانات موقّعة، وحوكمة الاعتماديات الخارجية (AR-06).
 
 ## 1. Layers
 
 | Layer | What | Where | Role |
 |---|---|---|---|
 | L0 Research registries (landscape) | 17 CSV registries with §21 fields, evidence class and source IDs per row | this folder (`MASTER_*.csv`) | source of truth for *what exists* and its honest status; feeds gap analysis, backlog, matrices |
-| L1 Shipped registries (implementation) | `formats.csv` (420), `signatures.csv` (470 rules; 335 source-checked, DISCOVERY_SIGNATURE_SOURCING_D105.csv), `extensions.csv`, `mime_types.csv`, `protocols.csv` (41), `drm_systems.csv` (29), `encryption_schemes.csv` (17), `manifests.csv` (16), `containers.csv` (20) — versioned, loaded and validated at start (`RegistryConsistencyTest`) | `:discovery` resources (branch `r1a-discovery`, 92ad0de) | what the app actually identifies |
+| L1 Shipped registries (implementation) | `formats.csv` (420), `signatures.csv` (470 rules; 327 source-checked, DISCOVERY_SIGNATURE_SOURCING_D105.csv), `extensions.csv`, `mime_types.csv`, `protocols.csv` (41), `drm_systems.csv` (29), `encryption_schemes.csv` (17), `manifests.csv` (16), `containers.csv` (20) — versioned, loaded and validated at start (`RegistryConsistencyTest`) | `:discovery` resources (branch `r1a-discovery`, 92ad0de) | what the app actually identifies |
 | L2 Detectors and pipeline | signature matcher, ZIP/OPC/ODF inspector, structural and text detectors, URL resolver, manifest inspector, protection assessor, scoring/conflicts, capability assessment, engine selection, diagnostic report | `:discovery` `DiscoveryEngine` | runs the §13 steps 2–9 and 16 |
 | L3 Engines and adapters | HTTP, streams, torrent, browser sniffer, later protocols and cloud | other modules (`MASTER_ADAPTER_REGISTRY.csv`) | §13 steps 11–15 |
 

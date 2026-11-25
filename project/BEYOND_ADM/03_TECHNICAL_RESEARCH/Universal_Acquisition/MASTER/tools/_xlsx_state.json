@@ -47,5 +47,15 @@
   "Not yet reliable - class F",
   "Not identifiable by signature",
   "Ambiguous extensions"
+ ],
+ "MASTER_DRM_TEST_REPORT.xlsx": [
+  "Legend",
+  "Results",
+  "Summary"
+ ],
+ "MASTER_REGRESSION_TEST_REPORT.xlsx": [
+  "Legend",
+  "Results",
+  "Summary"
  ]
 }

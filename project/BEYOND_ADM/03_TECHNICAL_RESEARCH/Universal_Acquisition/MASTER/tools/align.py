@@ -34,14 +34,19 @@ STR_MAP = {'RTMP': 'rtmp', 'RTMPS': 'rtmps', 'RTSP': 'rtsp', 'RTP': 'rtp', 'SRT 
            'MPEG Transport Stream delivery': 'udp-mpegts'}
 ENC_MAP = {'AES-128 (HLS whole-segment, CBC)': 'aes-128-hls', 'SAMPLE-AES (HLS)': 'sample-aes-hls', 'SAMPLE-AES-CTR / SAMPLE-AES-CENC (HLS)': 'sample-aes-ctr-hls',
            "CENC 'cenc' (ISO/IEC 23001-7, AES-CTR full sample)": 'cenc', 'CENS (AES-CTR pattern)': 'cens', 'CBC1 (AES-CBC full sample)': 'cbc1', 'CBCS (AES-CBC pattern, 1:9)': 'cbcs',
-           'ZipCrypto (PKWARE traditional)': 'zip-traditional', 'WinZip AES (AE-1/AE-2)': 'zip-aes', 'PDF standard security handler (RC4/AES)': 'pdf-standard'}
+           'ZipCrypto (PKWARE traditional)': 'zip-traditional', 'PDF standard security handler (RC4/AES)': 'pdf-standard'}
 def dstat(v):
     """discovery self-reported value -> D-105 cap"""
     return 'Partially Supported' if v in ('Fully Supported', 'Partially Supported') else 'Unsupported'
 
 # streams / browser / torrent tested capability sets (test class read on the branch commit with green CI)
 STREAMS_DOWNLOAD = {'HLS (HTTP Live Streaming)', 'MPEG-DASH'}
-STREAMS_DETECT = {'Microsoft Smooth Streaming', 'Adobe HTTP Dynamic Streaming (HDS)', 'Low-Latency HLS (Apple)', 'Low-Latency DASH (chunked CMAF)', 'CMAF (Common Media Application Format)', 'Fragmented MP4 delivery'}
+# review 2 R2-M2: one real test per row; CMAF has no test (no test names CMAF, cmfc/cmf2 brands) and is no longer listed
+STREAMS_DETECT = {'Microsoft Smooth Streaming': ('streams_parsers', 'ProtectionTest.detectorSmoothHdsLowLatency; smoothStreamingProbeIsDetectionOnly', ':discovery ManifestInspectionTest.smoothStreaming'),
+                  'Adobe HTTP Dynamic Streaming (HDS)': ('streams_parsers', 'ProtectionTest.detectorSmoothHdsLowLatency', ':discovery ManifestInspectionTest.hdsF4m'),
+                  'Low-Latency HLS (Apple)': ('streams_parsers', 'ProtectionTest.detectorSmoothHdsLowLatency (LL-HLS tags)', ':discovery ManifestInspectionTest.llHlsAndByteRanges'),
+                  'Low-Latency DASH (chunked CMAF)': ('discovery', 'ManifestInspectionTest.dashDynamicAndLowLatency (MPD type=dynamic with ServiceDescription/Latency and availabilityTimeOffset is reported as ll-dash; manifest-level signal only, chunked transfer not tested)', ''),
+                  'Fragmented MP4 delivery': ('streams_download', 'DashParserTest.segmentListAndSegmentBase; StreamDownloaderTest.dashSeparateVideoAudioAndSegmentBaseSidx (fMP4 init + media segments fetched and joined)', '')}
 SEG_TESTED = {'Initialization segment (ftyp+moov)': 'StreamDownloaderTest.drmInInitSegmentStopsTheJob; ProtectionTest.initSegmentProtectionBoxes',
               'fMP4 media segment (styp/moof/mdat)': 'DashParserTest; StreamDownloaderTest.dashSeparateVideoAudioAndSegmentBaseSidx',
               'MPEG-TS segment': 'StreamDownloaderTest.hlsTsSegmentsJoinedInOrderAndKeptAsTsWithoutAMuxer',
@@ -53,6 +58,7 @@ SEG_TESTED = {'Initialization segment (ftyp+moov)': 'StreamDownloaderTest.drmInI
               'LL-HLS partial segment (EXT-X-PART)': ':discovery ManifestInspectionTest.llHlsAndByteRanges (detection only)'}
 BROWSER_TESTED = {'Dynamic manifest loading': 'CorrelationTest.variantsSegmentsAndRenditionsGroupUnderTheMaster; DrmClassificationTest.clearHlsMasterListsVariants',
                   'Byte-range media requests': 'CorrelationTest.byteRangeRequestsCollapseIntoOneFile',
+                  'Thumbnails / previews / sprites': 'CorrelationTest.variantsSegmentsAndRenditionsGroupUnderTheMaster (sprite-1.jpg gets MediaRole.PREVIEW)',
                   'Unrelated page resources (scripts, styles, beacons, ads)': 'CorrelationTest.binaryRequestsThatAreNotMediaAreIgnored; MediaClassifierTest',
                   'Encrypted Media Extensions (EME)': 'CorrelationTest.sevenClasses; CorrelationTest.encryptedChildMakesMasterProtected',
                   'Media Source Buffers (SourceBuffer appends)': 'CorrelationTest.sourceBufferCodecsAndFilters',
@@ -63,3 +69,12 @@ BROWSER_TESTED = {'Dynamic manifest loading': 'CorrelationTest.variantsSegmentsA
                   'CDN resources': ':discovery UrlResolverTest.cdnRecognition', 'Blob URLs': ':discovery UrlResolverTest.dataAndBlob (recognition only)',
                   'Redirect chains': ':discovery UrlResolverTest.redirectsAndDowngrade', '<a download> and data: URIs': ':discovery UrlResolverTest.dataAndBlob'}
 TORRENT_TESTED = 'TorrentLogicTest (magnet v1/v2/hybrid parsing, priorities, seeding rules incl. metered stop by default, hostile paths contained, proxy fail-closed, UDP trackers dropped behind a proxy, resume record round trip, piece map)'
+
+# review 2 R2-M2: per-id evidence level of the :discovery encryption rows
+ENC_EVID = {'aes-128-hls': 'ProtectionTest (EXT-X-KEY METHOD=AES-128 fixture)', 'sample-aes-hls': 'ProtectionTest (SAMPLE-AES fixture)', 'sample-aes-ctr-hls': 'ProtectionTest (SAMPLE-AES-CTR fixture)',
+            'cenc': 'ProtectionTest; ManifestInspectionTest (cenc ContentProtection fixtures)', 'cbcs': 'ProtectionTest (cbcs fixture)',
+            'cens': 'RegistryConsistencyTest.encryptionSchemesNeverClaimDecryption l.157 — registry-presence assertion only; no fixture carries schm=cens',
+            'cbc1': 'RegistryConsistencyTest.encryptionSchemesNeverClaimDecryption l.157 — registry-presence assertion only; no fixture carries schm=cbc1',
+            'zip-traditional': 'ProtectionTest (ZIP general-purpose bit 0 fixture)', 'pdf-standard': 'ProtectionTest (/Encrypt dictionary fixture)'}
+# extensions that r1b-browser MediaClassifierTest names at 131d009 (the code list BROWSER_EXT is longer; only these are evidence)
+BROWSER_EXT_TESTED = {'m3u8', 'mpd', 'mp4', 'webm', 'mp3', 'opus', 'ts', 'm4s'}

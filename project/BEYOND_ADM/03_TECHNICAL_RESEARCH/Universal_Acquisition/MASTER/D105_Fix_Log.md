@@ -73,3 +73,69 @@ No row of any file holds "Fully Supported" as a status (D-107 (2)). No row with 
 1. `DISCOVERY_SIGNATURE_SOURCING_D105.csv` lists 135 rules (87 UNSOURCED, 48 PARTLY SOURCED). Each needs a primary source, or a mark of unverified in `signatures.csv`, before the R1a exit (review H-1 (3)).
 2. `protocols.csv` self-reports "Fully Supported" detection for schemes that no test exercises (scp, nfs, rsync, tftp, afp, gopher, s3, gs, …). Either add cases to UrlResolverTest or lower the self-report.
 3. `docs/FORMAT_ADAPTER_DEVELOPMENT_GUIDE.md` l.36–38 conflicts with D-107 (2) (M-4).
+
+---
+
+# Part 2: response to the second review (2026-11-25)
+
+| Field | Value |
+|---|---|
+| Review | `PROJECT_CONTROL/BATCH_REPORTS/D105_Independent_Review_2.md`, ACCEPTED WITH CONDITIONS (0 Critical, 0 High, 3 Medium, 6 Low) |
+| Corrector | UA research lead (D-105 (c)), the author of the deliverables and of the first set of fixes |
+| Date | 2026-11-25 |
+| Scope | All 3 Medium and all 6 Low findings. Changes are in `MASTER/` and `MASTER/tools/` only. Code repositories were read with `git show` / `git grep`; none was modified. The merge pipeline was not run. |
+| Check still needed | Research_Standards §15: the rows listed under "Rows to check" must be checked by someone other than the corrector before they are cited. |
+
+## Status counts before and after part 2
+
+| Registry (overall_status) | After part 1 | After part 2 | Cause |
+|---|---|---|---|
+| Shipped signature rules, Partially Supported | 335 | 327 | R2-M1: 8 rules whose clauses match only different source entries are now PARTLY SOURCED, class F |
+| Formats, Partially Supported | 326 | 317 | R2-M1 (7 formats) and R2-M2 (2 formats) |
+| Extensions, Partially Supported | 393 | 383 | R2-M1 (8 extensions) and R2-M2 (2 extensions) |
+| Archives, Detection Only | 33 | 31 | R2-M1: BZIP2 and TAR+BZIP2 |
+| Streaming, Analysis Only | 6 | 5 | R2-M2: CMAF |
+| Encryption, Detection Only | 7 | 6 | R2-M2: WinZip AES |
+
+## MEDIUM
+
+| Finding | Change | Files |
+|---|---|---|
+| **R2-M1** The sourcing check credited byte matches from unrelated formats | `tools/sig_sourcing.py` now collects every source entry that carries each clause. A rule is SOURCED only when one entry (the same Tika type or the same libmagic Magdir file) carries all its clauses. A rule whose clauses match only different entries is PARTLY SOURCED, class "F (clauses match only rules of different, unrelated source entries — coincidence of bytes, not a source)". Re-run: SOURCED 327, PARTLY SOURCED 56, UNSOURCED 87. The 8 rules that changed are exactly the 8 the review names: `cur`, `dbase3`, `bmp`, `bzip2`, `ebu-stl`, `pbm-bin`, `pgm-bin`, `ppm-bin`. They are in the list for the `:discovery` owner with the action text. Formats with no other SOURCED rule and no structural or text detector went to Unsupported, class F: FMT-0394 dBase, FMT-0152 BMP, FMT-0257 BZIP2, FMT-0258 TAR+BZIP2, FMT-0133 EBU STL, and FMT-0134 Spruce STL and FMT-0331 STL (stereolithography), which share the `.stl` extension that `:discovery` reads as ebu-stl. Their extension rows (.bmp, .dib, .bz2, .tbz, .tbz2, .cur, .dbf, .stl) and archive rows ARC-008 and ARC-009 followed. The Netpbm format (FMT-0169) and ICO (FMT-0156, which also lists `.cur`) keep their status through other SOURCED rules; the `.cur` extension row itself is Unsupported. Each format downgrade is in `STATUS_RECONCILIATION_D105.csv` | `tools/sig_sourcing.py`, `DISCOVERY_SIGNATURE_SOURCING_D105.csv`, format, extension, signature and archive registries, xlsx |
+| **R2-M2** Four more statuses cited a test that does not exercise the item | **STR-005 CMAF**: Unsupported (no test names CMAF or its brands). **STR-007 LL-DASH**: kept at Analysis Only, with the citation replaced by a test that does exercise it: `:discovery` `ManifestInspectionTest.dashDynamicAndLowLatency` at 92ad0de (an MPD with `type="dynamic"`, `ServiceDescription/Latency` and `availabilityTimeOffset` is reported as `ll-dash`). The row states the limit: manifest-level signal only, chunked transfer not tested. The second review said no test names an LL-DASH signal; this one does (l.131–137), so it needs the checker's eye. **ENC-017 WinZip AES**: Unsupported, "Not tested". **FMT-0004 Matroska audio**: Unsupported. The cause was general, so the fix is general: the browser basis now counts only the eight extensions `MediaClassifierTest` names at 131d009 (.m3u8, .mpd, .mp4, .webm, .mp3, .opus, .ts, .m4s), not the longer code list. That also set **FMT-0079** to Unsupported: its extension is `.weba`, not `.opus`, and no test names `.weba`, so there is no detection basis to give it. Extension rows .mka and .weba followed. Other changes of the same kind: each streaming row in the detect set now cites its own test (Smooth, HDS, LL-HLS, fMP4); each encryption row cites the fixture that exercises it; ENC-009 `cens` and ENC-010 `cbc1` state "registry-presence assertion only" in test_status and test_evidence; BRR-027 cites the CorrelationTest sprite assertion. Every format row that keeps a browser basis has a "detection: test evidence …" part in its class. STR-005, STR-007, ENC-017, FMT-0004 and FMT-0079 are in the reconciliation file | `tools/align.py` (STREAMS_DETECT, ENC_EVID, BROWSER_EXT_TESTED), `tools/align_apply.py`, `tools/build_registries.py` |
+| **R2-M3** DRT-024 named a test that does not exist at the cited commit | The browser rows of the DRM report are now read from the test sources at main 7151a19 (`/home/claude/pf-integrate`, read-only), the commit of the run they cite. DRT-024 is `DrmClassificationTest.aes128IdentityIsEncryptedAndFollowsTheSharedPolicy`. Its "what it shows" text describes the post-D-106 behaviour: the playlist is classified ENCRYPTED and its downloadable flag equals `StreamPolicy.CLEAR_KEY_AES128`. The branch-run reference was removed from these rows. Counts are unchanged (33 JVM-ONLY, 5 NOT RUN) | `tools/build_test_reports.py`, `MASTER_DRM_TEST_REPORT.xlsx` |
+
+## LOW
+
+| Finding | Change |
+|---|---|
+| **R2-L1** Run citation in the wrong column | VCD-001, VCD-006, ACD-001, ACD-008, ACD-009 and ACD-014 carry run and test in `test_evidence`, with the token the test names. STR-013 RTMPE has `detection_support` Unsupported, with the plan (detect and refuse) in notes. The check "claimed status needs `run 44…` in test_evidence or test_coverage" now finds 0 rows in all 17 registries |
+| **R2-L2** libmagic evidence outside the project record | The 362 Magdir files and COPYING of `file/file` @bbffb78 are in `tools/src_snapshots/libmagic_bbffb78/` with `SHA256SUMS` (SHA-256 of that file: cc1c9ba0ba7828dd…). `sig_sourcing.py` reads this copy. SRC-01076 names it |
+| **R2-L3** Class label differed between two files | The sourcing list now labels every PARTLY SOURCED rule class F, as the signature registry does |
+| **R2-L4** BL-00769 RTMPE | Title "Detect and refuse (EXCLUDED, never retrieved): RTMPE (encrypted RTMP)", priority "EXCLUDED (DRM circumvention)", release "Not scheduled", as Circumvention_Exclusions §3 sets for B-0429. The §23 answers are unchanged |
+| **R2-L5** False negatives; basis of extension and MIME statuses | Not changed: the check still needs the whole clause inside one source pattern, which errs on the safe side (gzip, qcow2 and 27 ISOBMFF brand rules stay unsourced until the `:discovery` owner cites a source). Every Partially Supported extension and MIME row now says in `test_evidence` that its basis is table presence in Tika or mime-db plus the registry-load test, not a per-item test |
+| **R2-L6** Labelling | The two test workbooks say they were generated by `tools/build_test_reports.py`. Every legend now gives the data date and the rebuild date. README lists their sheets (Legend, Results, Summary). RG-001 has the result "FROM-CACHE (not executed in this run)". SRC-01040 and SRC-01050 give both hashes. The six kept codec rows say that only the named token is tested (VCD-001: "avc3 is not") |
+
+## Rows to check (for a checker other than the corrector)
+
+| File | Rows | Expected |
+|---|---|---|
+| `DISCOVERY_SIGNATURE_SOURCING_D105.csv` | cur, dbase3, bmp, bzip2, ebu-stl, pbm-bin, pgm-bin, ppm-bin | PARTLY SOURCED, class F (cross-entry) |
+| `MASTER_FILE_SIGNATURE_REGISTRY.csv` | SIG-01481 (bmp), SIG-01487 (cur), SIG-01517, SIG-01518, SIG-01519 (pbm/pgm/ppm-bin), SIG-01559 (bzip2), SIG-01719 (dbase3), SIG-01757 (ebu-stl) | Unsupported, class F |
+| `MASTER_FORMAT_REGISTRY.csv` | FMT-0394, FMT-0152, FMT-0257, FMT-0258, FMT-0133, FMT-0134, FMT-0331 (R2-M1); FMT-0004, FMT-0079 (R2-M2) | Unsupported |
+| `MASTER_EXTENSION_REGISTRY.csv` | EXT-00171 .bmp, EXT-00192 .bz2, EXT-00305 .cur, EXT-00327 .dbf, EXT-00352 .dib, EXT-01536 .stl, EXT-01583 .tbz, EXT-01584 .tbz2 (R2-M1); EXT-00965 .mka, EXT-01771 .weba (R2-M2) | Unsupported |
+| `MASTER_ARCHIVE_REGISTRY.csv` | ARC-008, ARC-009 | Unsupported |
+| `MASTER_STREAMING_TECHNOLOGY_REGISTRY.csv` | STR-005 | Unsupported |
+| | STR-007 | Analysis Only on `ManifestInspectionTest.dashDynamicAndLowLatency` (92ad0de) |
+| | STR-013 | detection Unsupported, overall Protected / Not Downloadable |
+| | STR-003, STR-004, STR-006, STR-009 | status unchanged, new per-row citations |
+| `MASTER_ENCRYPTION_REGISTRY.csv` | ENC-017 | Unsupported |
+| | ENC-009, ENC-010 | Detection Only, limit stated |
+| `MASTER_VIDEO_CODEC_REGISTRY.csv`, `MASTER_AUDIO_CODEC_REGISTRY.csv` | VCD-001, VCD-006, ACD-001, ACD-008, ACD-009, ACD-014 | Detection Only, citation in test_evidence |
+| `MASTER_BROWSER_RESOURCE_REGISTRY.csv` | BRR-027 | Partially Supported, cites the sprite assertion |
+| `MASTER_DRM_TEST_REPORT.xlsx` | DRT-024, and DRT-021…DRT-033 (method names now read at 7151a19) | names exist at 7151a19 |
+| `MASTER_REGRESSION_TEST_REPORT.xlsx` | RG-001 | FROM-CACHE (not executed in this run) |
+| `Implementation_Backlog_D105.csv` | BL-00769 | EXCLUDED (DRM circumvention), Not scheduled |
+| `STATUS_RECONCILIATION_D105.csv` | 154 rows; the new ones name "review 2" or the 7 R2-M1 formats | present |
+| `SOURCE_REGISTRY_staging_D105.csv` | SRC-01076, SRC-01040, SRC-01050 | snapshot path; two hashes each |
+| `tools/src_snapshots/libmagic_bbffb78/` | `sha256sum -c SHA256SUMS` | 363 files OK (362 Magdir files + COPYING) |

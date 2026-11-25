@@ -20,11 +20,13 @@ S22 = [('Fully Supported', 'The capability is implemented and has passed its req
        ('Protected / Not Downloadable', 'The resource is protected by access restrictions or DRM that the application does not legitimately support.'),
        ('Unsupported', 'No implementation currently exists.'), ('Unknown', 'The technology has not yet been reliably identified.')]
 
+GEN_TOOL = 'tools/build_xlsx.py from the MASTER_*.csv registries'
 def legend(wb, title, purpose, sources, limits):
+    tool = GEN_TOOL
     ws = wb.create_sheet('Legend', 0)
     ws['A1'] = title; ws['A1'].font = ART
     r = 3
-    for k, v in [('Purpose', purpose), ('Generated', '%s by tools/build_xlsx.py from the MASTER_*.csv registries (D-105 (c)); re-run to refresh' % TODAY), ('Sources', sources), ('Limits', limits),
+    for k, v in [('Purpose', purpose), ('Generated', 'data date %s; workbook rebuilt %s by %s (D-105 (c)); re-run to refresh' % (TODAY, __import__('datetime').date.today().isoformat(), tool)), ('Sources', sources), ('Limits', limits),
                  ('Status rule', 'Statuses use the exact names of Directive §22. "Partially Supported" is the highest status today: it means code on a project branch passed JVM tests in GitHub Actions (run IDs in test_evidence); no functional/device test of the Test_Case_Inventory has run and nothing is in a released APK. "N/A" marks a capability that does not apply (§21: irrelevant fields are not forced).'),
                  ('Evidence classes', 'Research_Standards §2 (D-079, D-090): A official and read verbatim; B observed in testing; C source/data read verbatim; D credible independent or summarising fetch (Low); E advertised; F unconfirmed / model knowledge [K]. Class F values are never used for shipped identification.'),
                  ('Font', 'Arial throughout')]:

@@ -10,7 +10,9 @@ import os, sys, re, subprocess, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import evidence as EV
+import build_xlsx
 from build_xlsx import legend, sheet, save, Workbook
+build_xlsx.GEN_TOOL = 'tools/build_test_reports.py from the test sources at the cited commits and tools/src_snapshots/ci_44467087826/test_lines.txt'   # review 2 R2-L6
 
 T = M + 'tools/src_snapshots/ci_44467087826/'
 MAIN = ('44467087826', 'main', '7151a198a072508ee9f1864c4448799e19b2a82d', '2026-11-19T05:43Z', 'success')
@@ -41,7 +43,8 @@ def tests_of(repo, commit, path):
     return out
 
 DISC = ('/home/claude/pf-r1a-discovery', '92ad0de', 'discovery/src/test/kotlin/com/powerfast/discovery/')
-BROW = ('/home/claude/pf-r1b-browser', '131d009', 'browser/src/test/kotlin/com/powerfast/browser/logic/')
+# review 2 R2-M3: the browser rows are results of the MAIN run, so the test list is read at the main commit (7151a19), not at the branch commit 131d009
+BROW = ('/home/claude/pf-integrate', '7151a19', 'browser/src/test/kotlin/com/powerfast/browser/logic/')
 STRM = ('/home/claude/pf-r1b-streams', 'a92a856', None)
 
 def find(repo, commit, name):
@@ -76,8 +79,12 @@ for cls in ('DrmClassificationTest', 'CorrelationTest'):
     for m in tests_of(BROW[0], BROW[1], f):
         if cls == 'CorrelationTest' and m not in ('sevenClasses', 'encryptedChildMakesMasterProtected'):
             continue
-        drow('Browser-side classification of observed manifests (EME / protected streams)', ':browser (merged; main @7151a19)', cls, m, MAIN_REF + ' (task :browser:testDebugUnitTest succeeded; the log prints no per-test line); branch ' + EV.ci_ref('r1b-browser'),
-             'Passed (task succeeded; no per-test line)', 'manifest/request classification logic on fixtures', 'TC-01218')
+        drow('Browser-side classification of observed manifests (EME / protected streams)', ':browser (merged; main @7151a19; method names read at 7151a19)', cls, m, MAIN_REF + ' (task :browser:testDebugUnitTest succeeded; the log prints no per-test line)',
+             'Passed (task succeeded; no per-test line)',
+             {'aes128IdentityIsEncryptedAndFollowsTheSharedPolicy': 'an HLS media playlist with EXT-X-KEY METHOD=AES-128 is classified ENCRYPTED and its downloadable flag equals the shared policy StreamPolicy.CLEAR_KEY_AES128 (D-106: same answer as :streams; the pre-D-106 name at 131d009 was aes128IdentityIsEncryptedAndNotOffered)',
+              'sampleAesIsDrm': 'SAMPLE-AES playlist classified as DRM', 'sampleAesCtrAndWidevineKeyFormatAreDrm': 'SAMPLE-AES-CTR and a Widevine KEYFORMAT classified as DRM',
+              'contentProtectionIsDrm': 'MPD ContentProtection classified as DRM', 'manifestDrmPropagatesToTheCapturedItem': 'DRM found in a manifest marks the captured item',
+              'sevenClasses': 'the seven protection classes are distinguished', 'encryptedChildMakesMasterProtected': 'an encrypted child playlist marks its master protected'}.get(m, 'manifest/request classification logic on fixtures'), 'TC-01218')
 for area, why in [('Clear Key workflow (authorized lab)', 'R4 DRM lab not built (P_DRM_LAB); project-made Clear Key content only'),
                   ('Licence server simulator', 'R4; vendor programmes not joined'), ('Licence expiry / renewal behaviour', 'R4 lab item'),
                   ('DRM compatibility across devices (Widevine L1/L3, PlayReady)', 'needs E4 Device lab and vendor terms; R4'),
@@ -102,7 +109,7 @@ MODS = [(':core:test', 'core (engine, OT-1…OT-6)', 'FROM-CACHE: Gradle reused 
         (':model:test', 'model', 'NO-SOURCE (no tests in the module)')]
 for t, mod, how in MODS:
     st = TASKS.get(t, 'not in log')
-    R.append({'row': 'RG-%03d' % (len(R) + 1), 'level': 'module task', 'module': mod, 'task_or_test': t, 'gradle_state': st, 'result': 'Passed (task succeeded)' if st in ('executed', 'FROM-CACHE') else st,
+    R.append({'row': 'RG-%03d' % (len(R) + 1), 'level': 'module task', 'module': mod, 'task_or_test': t, 'gradle_state': st, 'result': 'Passed (task succeeded)' if st == 'executed' else ('FROM-CACHE (not executed in this run)' if st == 'FROM-CACHE' else st),
               'ci_run': MAIN_REF, 'note': how})
 cls_mod = {'MagnetLinkTest': 'torrent', 'PriorityAndTreeTest': 'torrent', 'ProxyAndSessionTest': 'torrent', 'SeedingRulesTest': 'torrent', 'StoreAndCodecTest': 'torrent', 'TorrentNamesTest': 'torrent'}
 for (cls, m), res in sorted(PASSED.items()):
@@ -120,4 +127,8 @@ legend(wb, 'MASTER REGRESSION TEST REPORT — PARTIAL (review D105 M-5)', 'Direc
 sheet(wb, 'Results', list(R[0].keys()), R, {'ci_run': 60, 'note': 60, 'task_or_test': 60})
 sheet(wb, 'Summary', ['result', 'rows'], [{'result': k, 'rows': v} for k, v in collections.Counter(r['result'] for r in R).items()])
 save(wb, 'MASTER_REGRESSION_TEST_REPORT.xlsx')
+import json as _json
+_xs = _json.load(open(M + 'tools/_xlsx_state.json'))
+_xs['MASTER_DRM_TEST_REPORT.xlsx'] = ['Legend', 'Results', 'Summary']; _xs['MASTER_REGRESSION_TEST_REPORT.xlsx'] = ['Legend', 'Results', 'Summary']
+_json.dump(_xs, open(M + 'tools/_xlsx_state.json', 'w'), indent=1)
 print(len(D), collections.Counter(r['label'] for r in D), len(R), npass, nfail, TASKS)

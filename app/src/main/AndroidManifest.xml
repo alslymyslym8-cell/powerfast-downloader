@@ -36,6 +36,81 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
+            <!-- B-0015: the http(s) "open with" filters live on the alias .LinkHandler below, so they can be switched off. -->
+
+            <!-- R1b torrent (FR-046, A-0293): magnet links. -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="magnet" />
+            </intent-filter>
+
+            <!-- R1b torrent (A-0294): .torrent files by type (file managers, downloads, share sheet). -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/x-bittorrent" />
+            </intent-filter>
+
+            <!-- .torrent files whose provider reports a generic type: matched by the file extension. -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\..*\\.torrent" />
+            </intent-filter>
+
+            <!-- Untyped file:// links to a .torrent (Android 8–9 file managers). -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\.torrent" />
+                <data android:pathPattern=".*\\..*\\..*\\.torrent" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- R1b: the browser (process ":browser") hands downloads to the main process through this bound service.
+             Not exported: only this app's uid can bind; each message is also checked against our own uid. -->
+        <service
+            android:name=".integration.BrowserBridgeService"
+            android:exported="false" />
+
+        <!-- Per-app language storage for Android 12 and below (AppCompat). -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
+        <!-- ===== R1a team B (r1ab) ===== -->
+
+        <!-- B-0015 "Disable link handler": the app is offered for http(s) file links through this alias;
+             Advanced settings disables or enables the component. Same activity, same filters as before. -->
+        <activity-alias
+            android:name=".LinkHandler"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:label="@string/action_add_download">
             <!-- B-0003 / C-0436: "open with" for http(s) links whose type is a downloadable file.
                  Plain web pages (text/html) are NOT claimed: the app is not a browser here. -->
             <intent-filter android:label="@string/action_add_download">
@@ -143,68 +218,63 @@
                 <data android:pathPattern=".*\\..*\\.epub" />
                 <data android:pathPattern=".*\\..*\\..*\\.epub" />
             </intent-filter>
+        </activity-alias>
 
-            <!-- R1b torrent (FR-046, A-0293): magnet links. -->
-            <intent-filter android:label="@string/action_add_torrent">
-                <action android:name="android.intent.action.VIEW" />
+        <!-- Batch add / import, download tools, advanced settings, help. Exported for the capture intents only:
+             B-0002 multi-item shares, A-0208 link-list files (content:// / file://, no storage permission),
+             A-0506 intent API. Nothing is added before the user confirms on the screen. -->
+        <activity
+            android:name=".r1ab.R1abActivity"
+            android:exported="true"
+            android:label="@string/r1ab_batch_title"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter android:label="@string/r1ab_batch_share_label">
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="magnet" />
+                <data android:mimeType="text/*" />
             </intent-filter>
-
-            <!-- R1b torrent (A-0294): .torrent files by type (file managers, downloads, share sheet). -->
-            <intent-filter android:label="@string/action_add_torrent">
-                <action android:name="android.intent.action.VIEW" />
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="application/x-bittorrent" />
-            </intent-filter>
-
-            <!-- .torrent files whose provider reports a generic type: matched by the file extension. -->
-            <intent-filter android:label="@string/action_add_torrent">
+            <intent-filter android:label="@string/r1ab_batch_share_label">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
-                <data android:host="*" />
-                <data android:mimeType="application/octet-stream" />
-                <data android:pathPattern=".*\\.torrent" />
-                <data android:pathPattern=".*\\..*\\.torrent" />
-                <data android:pathPattern=".*\\..*\\..*\\.torrent" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/csv" />
             </intent-filter>
-
-            <!-- Untyped file:// links to a .torrent (Android 8–9 file managers). -->
-            <intent-filter android:label="@string/action_add_torrent">
-                <action android:name="android.intent.action.VIEW" />
+            <intent-filter>
+                <action android:name="com.powerfast.downloader.action.ADD" />
+                <action android:name="com.powerfast.downloader.action.BATCH" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="file" />
-                <data android:host="*" />
-                <data android:pathPattern=".*\\.torrent" />
-                <data android:pathPattern=".*\\..*\\.torrent" />
-                <data android:pathPattern=".*\\..*\\..*\\.torrent" />
             </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- R1b: the browser (process ":browser") hands downloads to the main process through this bound service.
-             Not exported: only this app's uid can bind; each message is also checked against our own uid. -->
-        <service
-            android:name=".integration.BrowserBridgeService"
-            android:exported="false" />
+        <!-- B-0008: "Open in PowerFast browser" in the share sheet for a shared page link. No UI of its own. -->
+        <activity
+            android:name=".r1ab.BrowserShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/r1ab_share_browser_label"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:label="@string/r1ab_share_browser_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
 
-        <!-- Per-app language storage for Android 12 and below (AppCompat). -->
+        <!-- B-0167: Quick Settings tile "Add download". -->
         <service
-            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
-            android:enabled="false"
-            android:exported="false">
-            <meta-data
-                android:name="autoStoreLocales"
-                android:value="true" />
+            android:name=".r1ab.CaptureTile"
+            android:exported="true"
+            android:icon="@drawable/ic_shortcut_add"
+            android:label="@string/r1ab_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
         </service>
     </application>
+
+    <!-- R1a team B, B-0587: "Install" uses REQUEST_INSTALL_PACKAGES, declared by :updater (merged manifest). -->
 </manifest>

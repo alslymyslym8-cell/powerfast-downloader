@@ -111,7 +111,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         try {
             val route = ProxySpec.parse(s.proxy)
             val clean = cleanHeaders(headers)
-            val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT) + clean)
+            val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to com.powerfast.core.r1ab.UserAgents.resolve(rt.hostProfile(u)?.userAgent ?: rt.extras.now().userAgent, DownloadsRuntime.DEFAULT_USER_AGENT)) + clean)
             val p = Probe(transport).probe(u)
             val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
             val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
@@ -295,7 +295,10 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val r = rt.scheduler.runner(id)
         r?.stop(TaskRunner.Stop.DELETE)
         if (r == null) rt.publisher.tempFile(t.publicId).delete()
-        if (deleteFile && t.state == DownloadState.COMPLETED.name) rt.publisher.deletePublished(t.destinationRef, t.displayName)
+        if (deleteFile && t.state == DownloadState.COMPLETED.name) {
+            rt.publisher.deletePublished(t.destinationRef, t.displayName, com.powerfast.downloads.storage.Publisher.subOf(t.destinationLabel))
+        }
+        rt.extras.removeTask(id)
         synchronized(rt.dbLock) {
             dao.deleteSegments(id)
             dao.delete(id)
@@ -341,7 +344,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         // affected transfers through their pause path (journal commit, then resume from it).
         val proxyChanged = old.proxy != next.proxy
         rt.scheduler.stopAll(TaskRunner.Stop.SETTINGS) { r ->
-            proxyChanged || r.floorBytesPerSec != TaskRunner.floorFor(next.globalSpeedLimitBytesPerSecond, rt.dao.get(r.taskId)?.speedLimit)
+            proxyChanged || r.floorBytesPerSec != r.expectedFloor(next.globalSpeedLimitBytesPerSecond, rt.effectiveTaskLimit(rt.dao.get(r.taskId)))
         }
         rt.kick()
     }

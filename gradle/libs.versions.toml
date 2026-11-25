@@ -24,6 +24,8 @@ appcompat = "1.7.0"
 libtorrent4j = "2.1.0-38"      # R1b :torrent (ADR-007, S3): libtorrent 2.1.0.0, MIT; 2.1.0-39 needs API 28 > minSdk 26
 media3 = "1.8.0"               # R1b :streams — ADR-011 Media3 first (Apache-2.0); TO VERIFY IN CI
 webkit = "1.14.0"              # R1b :browser (androidx.webkit, Apache-2.0): profiles, proxy override, document-start scripts
+jsch = "0.2.16"                # :protocols-core SFTP/SCP: com.github.mwiede:jsch (maintained JSch fork, BSD-3-Clause), one jar, no required dependencies
+sshd = "2.12.1"                # :protocols-core tests only: Apache MINA SSHD as the in-process SFTP test server (Apache-2.0)
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -59,6 +61,8 @@ media3-transformer = { module = "androidx.media3:media3-transformer", version.re
 media3-common = { module = "androidx.media3:media3-common", version.ref = "media3" }
 androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
 compose-material-icons-core = { module = "androidx.compose.material:material-icons-core" }
+jsch = { module = "com.github.mwiede:jsch", version.ref = "jsch" }
+sshd-sftp = { module = "org.apache.sshd:sshd-sftp", version.ref = "sshd" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

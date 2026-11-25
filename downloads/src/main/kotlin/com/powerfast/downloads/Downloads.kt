@@ -12,6 +12,9 @@ object Downloads {
 
     fun api(context: Context): DownloadsApi = runtime(context).api
 
+    /** R1a team B: engine/network/queue/capture options and the calls behind them (same runtime as [api]). */
+    fun extras(context: Context): com.powerfast.model.DownloadsExtrasApi = runtime(context).extrasApi
+
     /** Journal tick for hosted work (ADR-004: checkpoint every 2 s). */
     const val CHECKPOINT_MS = 2_000L
 

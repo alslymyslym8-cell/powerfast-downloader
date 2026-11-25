@@ -236,6 +236,48 @@ jobs:
             grep -B2 -A6 -E "\[(NewApi|MissingPermission|ForegroundServiceType|ForegroundServicePermission|UnspecifiedRegisterReceiverFlag|MissingClass|Instantiatable|ProtectedPermissions|MutableImplicitPendingIntent|UnsafeImplicitIntentLaunch|InlinedApi)\]" "$R" | head -600 || true
           fi
 
+  media:
+    name: Media processing (:media-core, :media — Directive §10, D-109)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Media core tests (container inspectors, subtitles, encodings, container policy)
+        run: ./gradlew :media-core:test --stacktrace
+      - name: Media Android module (MediaApi, Compose sheets) and its instrumented-test APK (compiled here, run by the emulator workflow)
+        run: ./gradlew :media:assembleDebug :media:assembleDebugAndroidTest :media:lintDebug --stacktrace
+      - name: Collect the media instrumented-test APK
+        run: |
+          mkdir -p dist-media
+          cp media/build/outputs/apk/androidTest/debug/*.apk dist-media/powerfast-media-androidTest.apk
+      - name: Upload the media instrumented-test APK
+        if: always()
+        continue-on-error: true   # artifact storage quota must not turn a green build red
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-androidtest-apk
+          path: dist-media/*.apk
+          if-no-files-found: warn
+      - name: Upload media test reports
+        if: always()
+        continue-on-error: true   # artifact storage quota must not turn a green test run red
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-test-reports
+          path: |
+            media-core/build/reports/tests/test/
+            media-core/build/test-results/test/
+          if-no-files-found: warn
+
   protocols:
     name: Protocol engines (:protocols-core — FTP/FTPS, SFTP/SCP, WebDAV, Metalink; D-109)
     runs-on: ubuntu-latest
@@ -298,7 +340,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport :updater:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport :updater:generateLicenseReport :media-core:generateLicenseReport :media:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -315,9 +357,11 @@ jobs:
             streams/build/reports/dependency-license/
             browser/build/reports/dependency-license/
             updater/build/reports/dependency-license/
+            media-core/build/reports/dependency-license/
+            media/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :updater:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :updater:checkLicense :media-core:checkLicense :media:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

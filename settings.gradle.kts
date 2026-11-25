@@ -26,3 +26,4 @@ include(":spikes")
 include(":torrent")
 include(":streams-core") // R1b: pure-JVM HLS/DASH parsing, DRM refusal, segment downloader
 include(":streams")      // R1b: Android — StreamsApi, Media3 merge, quality picker
+include(":innovations")  // Team R5: signature innovations (N-001…N-112), pure JVM

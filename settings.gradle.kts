@@ -30,3 +30,4 @@ include(":streams")      // R1b: Android — StreamsApi, Media3 merge, quality p
 include(":r3-common")
 include(":archive")
 include(":links")
+include(":grabber")

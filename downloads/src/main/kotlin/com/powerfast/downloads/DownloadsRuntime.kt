@@ -50,6 +50,7 @@ internal class DownloadsRuntime(val context: Context) {
     val events = EventLog(db.events())
     val alarms = Alarms(context)
     val sources = SourceSwitcher(this)
+    val overrides = OverrideStore(context)
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val brain = Executors.newSingleThreadExecutor { r -> Thread(r, "pf-scheduler").apply { isDaemon = true } }.asCoroutineDispatcher()

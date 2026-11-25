@@ -49,8 +49,8 @@ class DiagnosticReport private constructor(val content: Map<String, Any?>) {
             m["candidates"] = id.candidates.take(8).map { c ->
                 mapOf(
                     "format" to c.formatId, "name" to c.name, "category" to c.category, "confidence" to round(c.confidence),
-                    "contentVerified" to c.contentVerified,
-                    "evidence" to c.evidence.take(6).map { mapOf("method" to it.method.name, "detail" to Redactor.freeText(it.detail), "weight" to round(it.weight)) },
+                    "contentVerified" to c.contentVerified, "weakEvidenceOnly" to c.weakEvidenceOnly,
+                    "evidence" to c.evidence.take(6).map { mapOf("method" to it.method.name, "detail" to Redactor.freeText(it.detail), "weight" to round(it.weight), "verified" to it.verified) },
                 )
             }
             m["conflicts"] = id.conflicts.map { mapOf("type" to it.type.name, "message" to Redactor.freeText(it.message)) }

@@ -19,9 +19,12 @@ Everything below refers to code that exists in `discovery/`.
 
 ## 2. Registry rules
 
-* Every file starts with `# registry=<name>; version=<n>; schema=1; updated=<YYYY-MM-DD>; <note>`.
+* Every file starts with `# registry=<name>; version=<n>; schema=<n>; updated=<YYYY-MM-DD>; <note>`.
   Bump `version` whenever rows change; bump `schema` only when columns change (and update
-  `Registries.load`).
+  `Registries.load`). `signatures.csv`, `formats.csv` and `extensions.csv` are schema 2.
+* The CSV files are generated: edit `discovery/tools/registry-gen/` (`formats_def.py`, `sigs_def.py`,
+  `sig_sources.py`, `gen.py`) and run `python3 gen.py <registry dir>`. A direct edit of a CSV is
+  lost at the next run.
 * Lists inside a field are separated by `|`.
 * Statuses use the exact Directive §22 labels (`Fully Supported`, `Partially Supported`,
   `Detection Only`, `Analysis Only`, `Requires External Dependency`, `Requires Authorized
@@ -33,17 +36,59 @@ Everything below refers to code that exists in `discovery/`.
 * `family` groups interchangeable readings of the same bytes (e.g. all ISOBMFF brands). Broad
   families (`text`, `xml`, `zip`, `cfb`, `tiff`, `riff`, …, see `Registries.BROAD_FAMILIES`) never make
   two formats compatible — add a family there if its members must still conflict with each other.
-* **No claim without tests** (Directive §1 rule 7, §22): a capability may be `Fully Supported` or
-  `Partially Supported` only with passing tests in this repository; otherwise `Detection Only`,
-  `Analysis Only` or `Unsupported`. `RegistryConsistencyTest.everyFormatIsHonestAboutSupport` enforces
-  that no format claims download/resume/process/validate/play/export today.
+* **No claim without tests** (Directive §1 rule 7, §22; Decision D-107 (2)):
+  * `Fully Supported` needs the capability's functional tests to pass on an **emulator or a device**.
+    No such run exists for this module, so nothing may claim it today.
+    `RegistryConsistencyTest.nothingClaimsFullySupportedWithoutADeviceRun` fails the build if a registry
+    row or a built-in adapter does.
+  * JVM unit tests in CI cap a capability at `Partially Supported`. The test must exercise the item
+    itself: a protocol's scheme must be named by a test
+    (`protocolDetectionClaimsAreBackedByATest`), not only listed in `protocols.csv`.
+  * Without such a test the status is `Detection Only`, `Analysis Only` or `Unsupported`.
+  * `RegistryConsistencyTest.everyFormatIsHonestAboutSupport` enforces that no format claims
+    download/resume/process/validate/play/export today.
+* **No detection claim without a source** (review D105 H-1). A format's `detection_support` is
+  `Partially Supported` only when `detection_basis` names something sourced that a test exercises:
+  `signature` (at least one verified rule, see §3), `structural`, `text-sniff`, or, for a format with
+  no content method, `extension:tika` / `extension:mime-db` (Apache Tika or mime-db lists the
+  extension). With no basis the row is `Unsupported` with `evidence_class` F, and the loader refuses a
+  higher claim. `formatDetectionStatusFollowsItsSourcedBasis` checks every row.
 * `detection_methods` must match the code: `magic-bytes` iff the format has a signature rule,
   `structural` iff a structural detector emits it, `text-sniff` iff `TextSniffer` emits it.
   `RegistryConsistencyTest.detectionMethodsMatchTheDetectorsInCode` checks both directions.
 
 ## 3. Writing a signature rule
 
-`signatures.csv` columns: `id, format_id, clauses, confidence, note`.
+`signatures.csv` columns: `id, format_id, clauses, confidence, verified, evidence_class, source, note`.
+
+**Every rule needs a source.** A magic number written from memory is not evidence, and the generated
+test of a rule proves the matcher, not the rule. Record where the bytes were read in
+`tools/registry-gen/sig_sources.py`:
+
+| `evidence_class` | Meaning | `verified` |
+|---|---|---|
+| A | primary specification or official registry, read verbatim (for example the MP4RA brand list, RFC 1952) | true |
+| C | Apache Tika `tika-mimetypes.xml`, libmagic `magic/Magdir`, or the format owner's own source code, read verbatim | true |
+| F | no primary source found | false |
+
+* `source` names the place: `libmagic:<Magdir file>:<lines>`, `tika:<mime type>`, `mp4ra:<file>:<line>`,
+  `rfc1952:<section>`, `spec:<repository>:<file>:<line>`, `src:<repository>:<file>:<line>`. The pinned
+  commits are listed at the top of `sig_sources.py`. A class F rule says `none: <reason>`.
+* One source entry must carry **every** clause of the rule at the same offsets. Bytes found in two
+  unrelated entries are a coincidence, not a source.
+* `narrows <ref>` is allowed when the rule adds bytes to a sourced rule for the same format: it can
+  then match only a subset of what the source matches.
+* A summary of a web page is not a verbatim read (D-090). Read the raw file.
+* `python3 check_sources.py <Magdir> <tika.json> <signatures.csv>` re-runs the automatic part of the
+  check against the snapshots.
+
+**An unverified rule still ships, but as weak evidence.** Its weight is capped at 0.70. A candidate
+supported only by unverified rules is capped at 0.79 and flagged `weakEvidenceOnly`: it can be
+Probable, never Identified, until an independent signal confirms it (a verified rule, a structural
+or text detector, or declared metadata that names the format). It is not ranked above a verified
+parent format and raises no extension or MIME conflict. A format whose only rules are unverified has
+detection `Unsupported`. `RegistryConsistencyTest.classFSignatureRulesAreNeverStrong` and
+`UnverifiedRuleTest` enforce this.
 
 ```
 OFFSET:HEX[/MASK] & OFFSET:HEX[/MASK] & ...
@@ -109,7 +154,7 @@ class SmbClientAdapter : Adapter {
         capabilities = mapOf(Capability.DOWNLOAD to SupportStatus.PARTIALLY_SUPPORTED),
         securityRequirements = listOf("credentials from the user's vault only"),
         knownLimitations = listOf("SMB1 not supported"),
-        testCoverage = listOf("SmbAdapterTest"),            // required for a working status
+        testCoverage = listOf("SmbAdapterTest"),            // required for a working status; JVM tests cap it at Partially Supported (D-107 (2))
         trust = AdapterTrust.FIRST_PARTY,
     )
 }
@@ -132,7 +177,9 @@ Authentication required, or whose signed URL has expired; it never chooses an ad
 ## 6. Checklist for a pull request
 
 1. Registry rows added with honest statuses and `last_verified` set; registry `version` bumped.
-2. Signature rules have notes explaining shared magics.
+   No `Fully Supported` without an emulator or device run (D-107 (2)).
+2. Signature rules have notes explaining shared magics, and each has a source in `sig_sources.py`
+   (class A or C) or is marked class F.
 3. Tests: at least one realistic fixture per new detector path, plus look-alike negatives.
 4. `./gradlew :discovery:test` green in CI (the step "Discovery engine tests" prints the totals).
 5. `docs/IMPLEMENTATION_STATUS_REPORT.md` updated if a capability status changed.

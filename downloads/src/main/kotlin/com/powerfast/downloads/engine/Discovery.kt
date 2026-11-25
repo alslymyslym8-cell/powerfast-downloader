@@ -61,6 +61,22 @@ internal object Discovery {
         null
     }
 
+    /**
+     * Why a blocked resource is not downloaded: PROTECTED for DRM / protection refusals (never circumvented),
+     * UNSUPPORTED_RESOURCE for everything this build has no engine for.
+     */
+    fun failureKind(v: Verdict): com.powerfast.model.FailureKind = failureKind(v.result.download)
+
+    fun failureKind(d: EngineSelection): com.powerfast.model.FailureKind {
+        val status = when (d) {
+            is EngineSelection.Refused -> d.status
+            is EngineSelection.NotAvailable -> d.status
+            is EngineSelection.Selected -> d.status
+        }
+        return if (status == com.powerfast.discovery.SupportStatus.PROTECTED_NOT_DOWNLOADABLE) com.powerfast.model.FailureKind.PROTECTED
+        else com.powerfast.model.FailureKind.UNSUPPORTED_RESOURCE
+    }
+
     fun verdictOf(r: DiscoveryResult): Verdict {
         val block = when (val d = r.download) {
             is EngineSelection.Selected -> if (d.adapterId == HTTP_ADAPTER) null else "${d.status.label}: needs ${d.adapterId}, not in this build"

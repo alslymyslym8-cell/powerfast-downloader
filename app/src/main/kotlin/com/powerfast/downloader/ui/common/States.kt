@@ -110,6 +110,9 @@ fun FailureKind?.info(): FailureInfo = when (this) {
     FailureKind.PROXY_FAILED_CLOSED -> FailureInfo(R.string.err_proxy_title, R.string.err_proxy_body, listOf(ErrorAction.APP_SETTINGS, ErrorAction.RETRY))
     FailureKind.CANCELLED_BY_USER -> FailureInfo(R.string.err_cancelled_title, R.string.err_cancelled_body, listOf(ErrorAction.REDOWNLOAD))
     FailureKind.CAPTIVE_PORTAL -> FailureInfo(R.string.err_portal_title, R.string.err_portal_body, listOf(ErrorAction.OPEN_PAGE, ErrorAction.RETRY))
+    // R1a increment 3: discovery verdicts. Nothing to retry: the app has no engine for it, or it is protected.
+    FailureKind.UNSUPPORTED_RESOURCE -> FailureInfo(R.string.r1a_err_unsupported_title, R.string.r1a_err_unsupported_body, listOf(ErrorAction.OPEN_PAGE, ErrorAction.DELETE))
+    FailureKind.PROTECTED -> FailureInfo(R.string.r1a_err_protected_title, R.string.r1a_err_protected_body, listOf(ErrorAction.OPEN_PAGE, ErrorAction.DELETE))
     FailureKind.UNKNOWN, null -> FailureInfo(R.string.err_unknown_title, R.string.err_unknown_body, listOf(ErrorAction.RETRY))
 }
 

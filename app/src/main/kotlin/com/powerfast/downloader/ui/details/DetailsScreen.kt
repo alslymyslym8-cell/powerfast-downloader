@@ -1,5 +1,16 @@
 package com.powerfast.downloader.ui.details
 
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import com.powerfast.downloader.ui.inc3.ExtraProperties
+import com.powerfast.downloader.ui.inc3.ListDialog
+import com.powerfast.downloader.ui.inc3.ListDialogHost
+import com.powerfast.downloader.ui.inc3.MenuAction
+import com.powerfast.downloader.ui.inc3.RowMenuLogic
+import com.powerfast.downloader.ui.inc3.RowMenuSheet
+import com.powerfast.downloader.ui.inc3.WhyCardInc3
+import com.powerfast.downloader.ui.inc3.performMenuAction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -91,6 +102,11 @@ fun DetailsScreen(
     val item = items?.firstOrNull { it.id == id }
     val context = LocalContext.current
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    // R1a increment 3: the row menu and its dialogs are available here too.
+    var menuOpen by remember { mutableStateOf(false) }
+    var dialog by remember { mutableStateOf<ListDialog?>(null) }
+    val missing by vm.missing.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
 
     Scaffold(
         topBar = {
@@ -102,6 +118,7 @@ fun DetailsScreen(
                 actions = {
                     if (item != null) {
                         IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete)) }
+                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.r1a_row_menu)) }
                     }
                 },
             )
@@ -145,8 +162,23 @@ fun DetailsScreen(
                         }
                     },
                 )
-            } else if (item.state in States.WAITING) {
-                WhyCard(item, onStartNow = { vm.resume(item.id) })
+            } else if (item.state in States.WAITING || item.waitReason != null) {
+                WhyCardInc3(
+                    item = item,
+                    onStartNow = { if (item.state == DownloadState.SCHEDULED) vm.startNow(item.id) else vm.retry(item.id) },
+                    onForceStart = { vm.forceStart(item.id) },
+                    onResume = { vm.resume(item.id) },
+                    onEdit = { dialog = ListDialog.Edit(item.id) },
+                    onStorage = { Platform.openStorageSettings(context) },
+                    onOpenPage = { Platform.openUrl(context, item.url) },
+                )
+            }
+            if (item.id in missing) {
+                Text(stringResource(R.string.r1a_row_missing), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            }
+            if (item.failure == com.powerfast.model.FailureKind.LINK_EXPIRED && item.state == DownloadState.FAILED) {
+                // ExpiredLink.dc.html: the saved part stays; a fresh link for the same file continues it.
+                OutlinedButton(onClick = { dialog = ListDialog.RefreshLink(item.id) }) { Text(stringResource(R.string.r1a_menu_refresh_link)) }
             }
 
             ActionButtons(item, vm, onOpen)
@@ -160,8 +192,34 @@ fun DetailsScreen(
 
             SectionTitle(stringResource(R.string.details_overview))
             Properties(item)
+            ExtraProperties(item)
         }
     }
+
+    if (menuOpen && item != null) {
+        RowMenuSheet(
+            item = item,
+            actions = RowMenuLogic.actionsFor(item, vm.queueIds(), fileMissing = item.id in missing) - MenuAction.PROPERTIES - MenuAction.SELECT,
+            onDismiss = { menuOpen = false },
+            onAction = { a ->
+                performMenuAction(
+                    a, item, vm, context, scope,
+                    onOpenWith = onOpen,
+                    onDialog = { dialog = it },
+                    onProperties = {},
+                    onDelete = { confirmDelete = true },
+                )
+            },
+        )
+    }
+    ListDialogHost(
+        dialog = dialog,
+        items = listOfNotNull(item),
+        vm = vm,
+        onOpen = onOpen,
+        onDeleteAll = {},
+        onDismiss = { dialog = null },
+    )
 
     if (confirmDelete && item != null) {
         DeleteConfirmDialog(

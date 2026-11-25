@@ -55,9 +55,10 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
                 folder = folder,
                 onComplete = options.onComplete?.name,
                 pageUrl = options.pageUrl?.trim()?.takeIf { u -> LinkLines.validHttp(u) },
-                forced = options.force,
             )
         }
+        // A-0518: one force-start mechanism for the whole app (DownloadsApi.forceStart, OverrideStore).
+        if (options.force && !request.startPaused) rt.api.forceStart(id)
         if (!folder.isNullOrEmpty()) store.update { it.copy(recentFolders = FolderNames.remember(it.recentFolders, folder)) }
         rt.kick()
         id
@@ -131,7 +132,7 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
             folder = r.folder,
             onComplete = r.onComplete?.let { c -> CompletionAction.entries.firstOrNull { it.name == c } },
             pageUrl = r.pageUrl,
-            forced = r.forced,
+            forced = rt.overrides.isForced(id),
             hashes = r.hashes,
             speedLimitBytesPerSecond = t.speedLimit,
             headers = Mapping.fromJson(t.headersJson) + secretNames.associateWith { HIDDEN },
@@ -141,15 +142,9 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
 
     override suspend fun forceStart(id: Long) = withContext(Dispatchers.IO) {
         val t = dao.get(id) ?: return@withContext
-        when (t.state) {
-            DownloadState.COMPLETED.name -> return@withContext
-            DownloadState.PAUSED.name -> rt.api.resume(id)
-            DownloadState.FAILED.name, DownloadState.CANCELLED.name -> rt.api.retry(id)
-            else -> Unit
-        }
-        store.putTask(id) { it.copy(forced = true) }
-        rt.events.info(id, "FORCED", null)
-        rt.kick()
+        if (t.state == DownloadState.COMPLETED.name) return@withContext
+        if (t.state == DownloadState.FAILED.name || t.state == DownloadState.CANCELLED.name) rt.api.retry(id)
+        rt.api.forceStart(id)
     }
 
     override suspend fun moveBy(id: Long, delta: Int) = withContext(Dispatchers.IO) {

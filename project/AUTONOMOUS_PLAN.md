@@ -172,3 +172,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 06:17 D-115: GitHub Actions blocked by billing since 03:12Z; teams told to keep coding without CI loops.
 - 2026-11-25 06:18 feat-protocols merged to main (5365909; 55 tests, CI green before block). feat-media built (48 tests) — held until full build + licence check can run (billing block).
 - 2026-11-25 06:18 e2e-media workflow ready (c2f26df): 15 UI-level steps (browser A1–A3, Add-sheet type B1–B8, streams C1–C3, crash L1) × API 34/35, results to e2e-results; blocked by billing. One push to e2e-media re-runs all targets when CI returns.
+- 2026-11-25 06:19 team-r1b-complete f924f55: main merged (single redacted finished-streams store, cleans old token records), browser proxy fail-closed. Not compiled (billing) → held; merge after CI green.

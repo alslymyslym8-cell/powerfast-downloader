@@ -400,8 +400,9 @@ internal class TaskRunner(
     }
 
     /** A transient failure: back-off within the retry budget (API §2.1c); no network = wait, budget untouched. */
-    private fun transient(detail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
+    private fun transient(rawDetail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
         if (stopped) return endStopped(null)
+        val detail = explainTls(rawDetail)
         if (!rt.network.state.connected) {
             rt.mutateRunning(taskId) { it.copy(state = DownloadState.WAITING_NETWORK.name, errorDetail = detail) }
             return
@@ -587,6 +588,13 @@ internal class TaskRunner(
             if (probedMime != null && probedMime.contains('/')) return !isHtml(probedMime)
             val ext = name.substringAfterLast('.', "").lowercase()
             return ext.isNotEmpty() && ext != name.lowercase() && ext !in HTML_EXTENSIONS
+        }
+
+        /** A-0261: a failed TLS handshake gets a plain explanation (old servers that offer only TLS 1.0/1.1 are refused). */
+        fun explainTls(detail: String): String {
+            val d = detail.lowercase()
+            val tls = d.contains("handshake") || d.contains("protocol_version") || d.contains("sslprotocolexception") || d.contains("unsupported protocol")
+            return if (tls && !d.contains("tls 1.2")) "$detail — the secure connection was refused: this app needs TLS 1.2 or newer (see Advanced settings > Minimum TLS version)" else detail
         }
 
         fun floorFor(globalLimit: Long?, taskLimit: Long?, floor: Long = SPEED_FLOOR): Long =

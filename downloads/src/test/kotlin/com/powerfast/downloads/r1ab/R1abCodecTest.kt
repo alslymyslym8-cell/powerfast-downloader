@@ -78,6 +78,14 @@ class R1abCodecTest {
     }
 
     @Test
+    fun tlsHandshakeFailuresAreExplained() {
+        assertTrue(TaskRunner.explainTls("javax.net.ssl.SSLHandshakeException: protocol_version").contains("TLS 1.2 or newer"))
+        assertEquals("HTTP 503", TaskRunner.explainTls("HTTP 503"))
+        val once = TaskRunner.explainTls("Handshake failed")
+        assertEquals(once, TaskRunner.explainTls(once))
+    }
+
+    @Test
     fun userSpeedFloorIsUsedUnlessALimitIsSet() {
         assertEquals(8192L, TaskRunner.floorFor(null, null, 8192))
         assertEquals(0L, TaskRunner.floorFor(null, null, 0))

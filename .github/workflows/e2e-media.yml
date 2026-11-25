@@ -1,0 +1,224 @@
+# Media E2E on Android emulators — EMULATOR EVIDENCE, CLASS D (not a real device).
+# Reproduces the sponsor-reported flows on the REAL app at UI level (adb + uiautomator + taps):
+#   A built-in browser media detection, list, download (SHA), long-press image -> "Download image" (SHA),
+#     JS-fetched HLS found -> quality picker -> playable output;
+#   B Add sheet: detected-type line per fixture link (identification by contents);
+#   C HLS (TS), HLS (fMP4), DASH links -> quality picker -> choose -> output playable (ffprobe on the host).
+# One job per (ref, API): build :app debug from the ref, serve self-made fixtures on 10.0.2.2, test, and commit the
+# results to branch `e2e-results` under results/<run-id>/<api>/<label>/ (no artifacts: the storage quota is exhausted).
+# Runner script: tools/e2e-media/e2e_media.py (always taken from this workflow's own commit).
+name: E2E media (emulator)
+
+on:
+  push:
+    branches: [e2e-media, bug-browser, bug-discovery, bug-streams, main]
+    paths: ['.github/workflows/e2e-media.yml', 'tools/e2e-media/**', 'app/**', 'browser/**', 'streams/**',
+            'streams-core/**', 'discovery/**', 'downloads/**', 'model/**', 'core/**']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or commit to build and test (empty: the targets in tools/e2e-media/targets.json)'
+        type: string
+        default: ''
+      shim:
+        description: 'Debug-only cleartext-to-10.0.2.2 shim: auto (only if the app does not allow http), on, off'
+        type: choice
+        options: [auto, on, off]
+        default: auto
+      apis:
+        description: 'API levels (google_apis x86_64)'
+        type: string
+        default: '34,35'
+      parts:
+        description: 'Areas: A (browser), B (Add sheet), C (streams)'
+        type: string
+        default: 'A,B,C'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-media-${{ github.ref }}-${{ inputs.ref || 'targets' }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
+          IN_REF: ${{ inputs.ref }}
+          IN_SHIM: ${{ inputs.shim || 'auto' }}
+          IN_APIS: ${{ inputs.apis || '34,35' }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re
+          ev, branch = os.environ["EVENT"], os.environ["BRANCH"]
+          apis = sorted({int(x) for x in re.split(r"[,\s]+", os.environ["IN_APIS"]) if x})
+          assert apis and all(26 <= a <= 36 for a in apis)
+          if ev == "workflow_dispatch" and os.environ["IN_REF"].strip():
+              ref = os.environ["IN_REF"].strip()
+              targets = [{"ref": ref, "label": re.sub(r"[^A-Za-z0-9_.-]+", "-", ref)[:40], "shim": os.environ["IN_SHIM"]}]
+          elif ev == "push" and branch != "e2e-media":
+              targets = [{"ref": os.environ.get("GITHUB_SHA"), "label": branch, "shim": "auto"}]
+          else:
+              targets = json.load(open("tools/e2e-media/targets.json"))
+          inc = [dict(t, api=a) for t in targets for a in apis]
+          print(json.dumps(inc, indent=1))
+          open(os.environ["GITHUB_OUTPUT"], "a").write("matrix=%s\n" % json.dumps({"include": inc}))
+          EOF
+
+  e2e:
+    name: ${{ matrix.label }} · API ${{ matrix.api }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      API: ${{ matrix.api }}
+      AVD: pf${{ matrix.api }}
+      LABEL: ${{ matrix.label }}
+      OUT: ${{ github.workspace }}/out/${{ matrix.api }}/${{ matrix.label }}
+    steps:
+      - name: Harness (this workflow's commit)
+        uses: actions/checkout@v4
+        with:
+          path: harness
+      - name: App under test (${{ matrix.ref }})
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: target
+          fetch-depth: 0
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true
+          df -h /
+
+      - name: Host tools (ffmpeg/ffprobe, emulator libraries)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libpulse0 libgl1 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 libasound2t64 \
+            || sudo apt-get install -y -qq ffmpeg libpulse0 libgl1 libnss3 libasound2
+          ffmpeg -version | head -1
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools emulator'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: target
+
+      - name: Cleartext shim (${{ matrix.shim }}) and debug APK
+        id: build
+        working-directory: target
+        run: |
+          set -euo pipefail
+          SHIM=$(python3 ../harness/tools/e2e-media/cleartext_shim.py --target . --mode "${{ matrix.shim }}")
+          echo "$SHIM"; echo "shim=${SHIM#shim=}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --stacktrace -q
+          ls -la app/build/outputs/apk/debug/
+
+      - name: Fixtures (ffmpeg-made media, documents, HLS TS/fMP4, DASH, pages)
+        run: python3 harness/tools/e2e-media/make_fixtures.py --root "$RUNNER_TEMP/fx"
+
+      - name: System image and AVD
+        run: |
+          set -euo pipefail
+          IMG="system-images;android-${API};google_apis;x86_64"
+          SDKM=$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          AVDM="$(dirname "$SDKM")/avdmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platform-tools" "emulator" "$IMG" > /dev/null
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo no | "$AVDM" create avd --force -n "$AVD" -k "$IMG" --tag google_apis --abi x86_64 -p "$ANDROID_AVD_HOME/$AVD.avd"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Run the media E2E steps
+        timeout-minutes: 75
+        env:
+          META: >-
+            {"ref": "${{ matrix.ref }}", "sha": "${{ steps.build.outputs.sha }}", "label": "${{ matrix.label }}",
+             "shim": "${{ steps.build.outputs.shim }}",
+             "run_url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+             "harness": "${{ github.sha }}"}
+        run: |
+          python3 -u harness/tools/e2e-media/e2e_media.py --api "$API" --avd "$AVD" \
+            --apk target/app/build/outputs/apk/debug/app-debug.apk --fixtures "$RUNNER_TEMP/fx" --repo target \
+            --out "$OUT" --parts "${{ inputs.parts || 'A,B,C' }}" --meta "$META"
+          cat "$OUT/RESULTS.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results to e2e-results (results/<run-id>/<api>/<label>/)
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          [ -d "$OUT" ] || { echo "no results"; exit 0; }
+          cd harness
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          R="$RUNNER_TEMP/e2e-results"
+          if git ls-remote --exit-code --heads origin e2e-results > /dev/null; then
+            git fetch --no-tags --depth=1 origin +refs/heads/e2e-results:refs/remotes/origin/e2e-results
+            git worktree add -B e2e-results "$R" origin/e2e-results
+          else
+            git worktree add --detach "$R"
+            git -C "$R" checkout --orphan e2e-results
+            git -C "$R" rm -rf --quiet . || true
+            printf '# Media E2E results (emulator evidence, class D)\n\nWritten by .github/workflows/e2e-media.yml: results/<run-id>/<api>/<label>/RESULTS.md\n' > "$R/README.md"
+          fi
+          D="$R/results/$RUN_ID/$API/$LABEL"
+          mkdir -p "$D"
+          # small files only: screenshots are 360 px, pulled stream outputs <= 3 MiB, logs capped
+          find "$OUT" -type f -size +3M -delete
+          cp -r "$OUT"/. "$D"/
+          cd "$R"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "e2e media: run $RUN_ID API $API $LABEL" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/$RUN_ID"
+          for i in 1 2 3 4 5 6; do
+            if git push origin HEAD:e2e-results; then exit 0; fi
+            git fetch --no-tags --depth=50 origin +refs/heads/e2e-results:refs/remotes/origin/e2e-results
+            git rebase origin/e2e-results || { git rebase --abort; git reset --soft origin/e2e-results; git commit -q -m "e2e media: run $RUN_ID API $API $LABEL"; }
+            sleep $((i * 7))
+          done
+          echo "::error::could not push to e2e-results"; exit 1
+
+      - name: Verdict (red when any step FAILED)
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys
+          p = os.path.join(os.environ["OUT"], "results.json")
+          if not os.path.exists(p):
+              print("::error::no results.json"); sys.exit(1)
+          c = json.load(open(p))["counts"]
+          print("PASS %(PASS)d FAIL %(FAIL)d N/A %(N/A)d" % c)
+          sys.exit(1 if c["FAIL"] else 0)
+          EOF

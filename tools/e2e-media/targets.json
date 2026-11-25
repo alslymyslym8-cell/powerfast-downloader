@@ -1,0 +1,5 @@
+[
+  {"ref": "1d96cdd0a7cd6b17330f8e848514508411512fbf", "label": "baseline-1d96cdd-as-shipped", "shim": "off"},
+  {"ref": "1d96cdd0a7cd6b17330f8e848514508411512fbf", "label": "baseline-1d96cdd-cleartext-shim", "shim": "on"},
+  {"ref": "7be4d76dc6cbff3a6f7499170aa3da21cbd14e71", "label": "main-7be4d76", "shim": "auto"}
+]

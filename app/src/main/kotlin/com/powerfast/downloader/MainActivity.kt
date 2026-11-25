@@ -25,7 +25,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) handle(intent)
+        // Reopened from Recents: the system replays the intent that first created the task (a share, a magnet, a
+        // stream hand-off). It was handled then; handling it again would reopen an old sheet (audit ANDROID-5).
+        if (savedInstanceState == null && !launchedFromHistory(intent)) handle(intent)
         setContent {
             AppRoot(
                 captured = captured,
@@ -54,6 +56,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        fun launchedFromHistory(intent: Intent?): Boolean =
+            intent != null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+
         /** From the browser bridge (main process): open the quality picker for a handed-over HLS/DASH link. */
         const val ACTION_PICK_STREAM = "com.powerfast.downloader.action.PICK_STREAM"
         const val EXTRA_STREAM_TOKEN = "stream_token"

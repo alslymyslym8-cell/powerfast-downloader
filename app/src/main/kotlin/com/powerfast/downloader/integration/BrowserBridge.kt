@@ -186,6 +186,15 @@ class BrowserBridgeClient private constructor(context: Context) : DownloadsApi {
             pending.values.forEach { it.completeExceptionally(IllegalStateException("download service disconnected")) }
             pending.clear()
         }
+
+        /** API 28+: the binding will never reconnect by itself (e.g. the app was updated): unbind so the next call binds again. */
+        override fun onBindingDied(name: ComponentName?) {
+            onServiceDisconnected(name)
+            synchronized(this@BrowserBridgeClient) {
+                runCatching { app.unbindService(this) }
+                bound = false
+            }
+        }
     }
 
     private fun ensureBound() {

@@ -91,6 +91,14 @@ object StreamHandoff {
         return path.endsWith(".m3u8") || path.endsWith(".mpd")
     }
 
+    /**
+     * Browser hand-off (BUG-BROWSER-0.3.0 #6): a manifest found by its Content-Type can live at an URL without
+     * an extension; the browser then names it "….m3u8" / "….mpd", so the file name decides too. Otherwise the
+     * playlist text was downloaded as a plain file instead of opening the quality picker.
+     */
+    fun isManifestHandOff(url: String, fileName: String?): Boolean =
+        isManifest(url, null) || (fileName != null && fileName.lowercase().let { it.endsWith(".m3u8") || it.endsWith(".mpd") })
+
     private val MANIFEST_MIMES = setOf(
         "application/vnd.apple.mpegurl", "application/x-mpegurl", "audio/mpegurl", "audio/x-mpegurl", "application/dash+xml",
     )
@@ -142,7 +150,7 @@ class BrowserBridgeService : Service() {
                 val url = b.getString(BridgeProtocol.K_URL).orEmpty()
                 val name = b.getString(BridgeProtocol.K_NAME)
                 val headers = BridgeProtocol.headers(b)
-                if (StreamHandoff.isManifest(url, null)) {
+                if (StreamHandoff.isManifestHandOff(url, name)) {
                     // HLS/DASH: the user picks the quality in the main app (QualityPickerSheet); no silent start.
                     val token = StreamHandoff.put(StreamHandoff.Pending(url, headers, name))
                     startActivity(

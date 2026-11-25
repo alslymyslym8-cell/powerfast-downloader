@@ -31,3 +31,4 @@ include(":updater")      // Self-update (ADR-015): manifest, verification, Packa
 include(":plugins")      // plug-in manifest, signed data-only packages, permissions, hooks, event rules, sandbox broker
 include(":extractors")   // generic + declarative extractors (JSON-LD, OpenGraph, HTML5, oEmbed, feeds, M3U), formats, playlists, subtitles, metadata
 include(":cloud")        // OAuth 2.0 + PKCE, Drive/Dropbox/OneDrive adapters, tus/S3/Google resumable uploads, relay, sync safety, encrypted backup
+include(":sources")      // research/open-data sources via official APIs; thunder, ed2k, IPFS, Gopher, Gemini text, NZB, yEnc parsers

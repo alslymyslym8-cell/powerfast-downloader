@@ -25,7 +25,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
-        versionName = "0.3.0-r1a.2"
+        versionName = "0.4.0-r1a.3"
     }
 
     signingConfigs {

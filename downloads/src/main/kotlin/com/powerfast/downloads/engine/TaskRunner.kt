@@ -155,7 +155,7 @@ internal class TaskRunner(
                     return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file (${dv.conflicts.firstOrNull() ?: "HTML"}); sign in or open the link in a browser")
                 }
                 // Refused (e.g. DRM, expired signed URL) or NotAvailable (e.g. a streaming manifest until R1b): never overridden.
-                if (dv.blockReason != null) return fail(FailureKind.UNKNOWN, "not downloaded — ${dv.blockReason}")
+                if (dv.blockReason != null) return fail(Discovery.failureKind(dv), "not downloaded — ${dv.blockReason}")
             }
             val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = if (t.nameFromUser) t.displayName else suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)

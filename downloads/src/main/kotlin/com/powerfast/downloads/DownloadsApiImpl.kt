@@ -21,6 +21,7 @@ import com.powerfast.core.util.ConflictRules
 import com.powerfast.core.util.UrlKey
 import com.powerfast.model.ConflictPolicy
 import com.powerfast.model.DuplicateLinkException
+import com.powerfast.model.EditRequest
 import com.powerfast.model.ImportResult
 import com.powerfast.model.LinkMismatchException
 import com.powerfast.model.WaitReason
@@ -49,7 +50,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     private val dao = rt.dao
 
     override val downloads: Flow<List<DownloadItem>> =
-        combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow) { tasks, segs, sources, live ->
+        combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow, rt.overrides.version) { tasks, segs, sources, live, _ ->
             val byTask = segs.groupBy { it.taskId }
             val srcByTask = sources.groupBy { it.taskId }
             tasks.map { t -> toItem(t, byTask[t.id].orEmpty(), live[t.id], srcByTask[t.id].orEmpty().filter { it.url != t.url }.map { it.url }) }
@@ -95,6 +96,10 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             waitReason = t.waitReason?.let { c -> WaitReason.entries.firstOrNull { it.name == c } },
             mirrors = mirrors,
             proxyName = t.proxyName,
+            speedLimitBytesPerSecond = t.speedLimit,
+            startedAtMillis = t.startedAt,
+            startNowOverride = t.id in rt.overrides,
+            headers = Mapping.fromJson(t.headersJson).filterKeys { !Mapping.isSecretHeader(it) },
         )
     }
 
@@ -221,6 +226,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val t = rt.mutate(id, { it.state in Scheduler.WORK_STATES }) {
             it.copy(state = DownloadState.PAUSED.name, nextRetryAt = null)
         }
+        rt.overrides.remove(id)
         if (t != null) rt.scheduler.runner(id)?.stop(TaskRunner.Stop.USER_PAUSE)
         rt.notifier.cancelProgress(id)
     }
@@ -290,6 +296,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             dao.delete(id)
         }
         rt.memorySecrets.remove(id)
+        rt.overrides.remove(id)
         rt.notifier.cancelAll(id)
         rt.kick()
     }
@@ -332,6 +339,95 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             proxyChanged || r.floorBytesPerSec != TaskRunner.floorFor(next.globalSpeedLimitBytesPerSecond, rt.dao.get(r.taskId)?.speedLimit)
         }
         rt.kick()
+    }
+
+    // ---- R1a increment 3 (list and details lane) ----
+
+    override suspend fun startNow(id: Long) = withContext(Dispatchers.IO) { startOverride(id, force = false) }
+
+    override suspend fun forceStart(id: Long) = withContext(Dispatchers.IO) { startOverride(id, force = true) }
+
+    private fun startOverride(id: Long, force: Boolean) {
+        rt.overrides.add(id, force)
+        val t = rt.mutate(id, { it.state in START_NOW_STATES }) {
+            it.copy(state = DownloadState.QUEUED.name, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null, scheduledAt = null, waitReason = null)
+        }
+        if (t == null) rt.overrides.remove(id) else rt.events.info(id, if (force) "FORCE_START" else "START_NOW", "daily window ignored for this task")
+        rt.kick()
+    }
+
+    /** Stops a running transfer through the pause path and waits for it. Returns true if this call paused it. */
+    private suspend fun stopForChange(id: Long): Boolean {
+        if (rt.scheduler.runner(id) == null) return false
+        pauseInternal(id)
+        val until = System.currentTimeMillis() + 10_000
+        while (rt.scheduler.runner(id) != null && System.currentTimeMillis() < until) kotlinx.coroutines.delay(50)
+        if (rt.scheduler.runner(id) != null) throw IllegalStateException("the download did not stop in time; try again")
+        return dao.get(id)?.state == DownloadState.PAUSED.name
+    }
+
+    override suspend fun edit(id: Long, change: EditRequest) = withContext(Dispatchers.IO) {
+        val first = dao.get(id) ?: throw IllegalArgumentException("no such download")
+        if (first.state == DownloadState.COMPLETED.name) throw IllegalStateException("a finished download cannot be edited")
+        val checksum = change.checksum?.takeIf { it.isNotBlank() }?.let {
+            Checksums.parse(it) ?: throw IllegalArgumentException("checksum must be <algo>:<hex> with algo sha256, sha512, sha1 or md5")
+        }
+        val newName = change.fileName?.takeIf { it.isNotBlank() }?.let { FileNames.sanitize(it) }
+        val headers = change.headers?.let { cleanHeaders(it) }
+        val pausedByUs = stopForChange(id)
+        var memorySecret: Map<String, String>? = null
+        synchronized(rt.dbLock) {
+            val cur = dao.get(id)
+            if (cur != null) {
+                val secret = headers?.filterKeys { Mapping.isSecretHeader(it) }.orEmpty()
+                val cipher = if (secret.isEmpty()) null else SecretBox.encrypt(Mapping.toJson(secret)!!)
+                if (secret.isNotEmpty() && cipher == null) memorySecret = secret
+                dao.update(
+                    EditRules.apply(
+                        cur, change, newName, checksum?.toString(),
+                        plainHeadersJson = headers?.let { h -> Mapping.toJson(h.filterKeys { !Mapping.isSecretHeader(it) }) },
+                        replaceHeaders = headers != null,
+                        secretCipher = cipher,
+                        resume = pausedByUs,
+                    ),
+                )
+            }
+        }
+        memorySecret?.let { rt.memorySecrets[id] = it }
+        rt.events.info(id, "EDITED", "name=${newName != null} headers=${headers != null}")
+        rt.kick()
+    }
+
+    override suspend fun redownload(id: Long) = withContext(Dispatchers.IO) {
+        stopForChange(id)
+        val t = dao.get(id) ?: return@withContext
+        rt.publisher.tempFile(t.publicId).delete()
+        synchronized(rt.dbLock) {
+            dao.clearJournal(id)
+            dao.deleteSegments(id)
+            dao.get(id)?.let { dao.update(EditRules.restarted(it)) }
+        }
+        rt.notifier.cancelAll(id)
+        rt.events.info(id, "REDOWNLOAD", t.url)
+        rt.kick()
+    }
+
+    override suspend fun clearFinished(): Int = withContext(Dispatchers.IO) {
+        var n = 0
+        synchronized(rt.dbLock) {
+            for (t in dao.inStates(listOf(DownloadState.COMPLETED.name))) {
+                dao.deleteSegments(t.id)
+                dao.delete(t.id)
+                n++
+            }
+        }
+        rt.events.info(null, "CLEARED_FINISHED", "entries=$n (files kept)")
+        n
+    }
+
+    override suspend fun fileExists(id: Long): Boolean? = withContext(Dispatchers.IO) {
+        val t = dao.get(id)?.takeIf { it.state == DownloadState.COMPLETED.name } ?: return@withContext null
+        rt.publisher.exists(t.destinationRef)
     }
 
     override suspend fun openTarget(id: Long): String? = withContext(Dispatchers.IO) {
@@ -497,6 +593,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
 
     companion object {
         const val SCHEMA_VERSION = 2
+
+        /** States "start now" may pull a task out of. */
+        val START_NOW_STATES = setOf(
+            DownloadState.PAUSED, DownloadState.RETRYING, DownloadState.SCHEDULED, DownloadState.WAITING_WIFI,
+            DownloadState.WAITING_NETWORK, DownloadState.QUEUED,
+        ).map { it.name }.toSet()
         const val DIAGNOSTIC_EVENTS = 500
     }
 }

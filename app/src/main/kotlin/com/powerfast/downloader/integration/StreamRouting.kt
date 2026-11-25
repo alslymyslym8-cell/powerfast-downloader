@@ -96,4 +96,25 @@ object StreamRouting {
         kindOfBody(head) ?: kindOfMime(mime) ?: kindOfDetectedType(detectedType) ?: kindOfUrl(url) ?: finalUrl?.let { kindOfUrl(it) }
 
     fun isStream(url: String, mime: String? = null, fileName: String? = null): Boolean = kindBeforeProbe(url, mime, fileName) != null
+
+    /** Extensions that are certainly not a manifest: their hand-off is not read again just to look at it. */
+    private val FILE_EXTENSIONS = setOf(
+        "mp4", "m4v", "m4a", "m4s", "mkv", "webm", "mov", "avi", "mp3", "aac", "flac", "ogg", "opus", "wav", "ts",
+        "zip", "rar", "7z", "gz", "tgz", "xz", "tar", "iso", "img", "apk", "exe", "msi", "dmg", "bin", "pdf", "epub",
+        "jpg", "jpeg", "png", "gif", "webp", "avif", "svg", "torrent", "doc", "docx", "xls", "xlsx", "ppt", "pptx",
+    )
+
+    private fun extOf(s: String?): String? =
+        s?.substringBefore('#')?.substringBefore('?')?.substringAfterLast('/')?.substringAfterLast('.', "")?.lowercase()?.takeIf { it.isNotEmpty() }
+
+    /**
+     * True when neither the type, the URL nor the name decides and the hand-off may be a manifest: the type is
+     * generic or absent and neither the name nor the URL path has a known file extension.
+     */
+    fun worthSniffing(url: String, fileName: String?, mime: String?): Boolean {
+        if (!isGenericMime(mime)) return false
+        if (extOf(fileName) in FILE_EXTENSIONS) return false
+        if (extOf(url) in FILE_EXTENSIONS) return false
+        return true
+    }
 }

@@ -134,8 +134,13 @@ class BrowserBridgeService : Service() {
                 val url = b.getString(BridgeProtocol.K_URL).orEmpty()
                 val name = b.getString(BridgeProtocol.K_NAME)
                 val headers = BridgeProtocol.headers(b)
-                // The browser names sniffed manifests *.m3u8 / *.mpd even when the URL has no extension (bug-streams 0.3.0).
-                if (StreamHandoff.isManifest(url, null, name)) {
+                // bug-streams 0.3.0: tokenised CDN manifests have no extension. Decide by the MIME type the browser saw
+                // (K_MIME, sent by MIME-aware clients), the suggested name (*.m3u8 / *.mpd), and — when nothing tells —
+                // the first bytes of the body (#EXTM3U, <MPD).
+                val mime = b.getString(BridgeProtocol.K_MIME)
+                val isStream = StreamHandoff.isManifest(url, mime, name) ||
+                    (StreamRouting.worthSniffing(url, name, mime) && AppGraph.streams.sniff(url, headers) != null)
+                if (isStream) {
                     // HLS/DASH: the user picks the quality in the main app (QualityPickerSheet); no silent start.
                     val token = StreamHandoff.put(StreamHandoff.Pending(url, headers, name))
                     startActivity(

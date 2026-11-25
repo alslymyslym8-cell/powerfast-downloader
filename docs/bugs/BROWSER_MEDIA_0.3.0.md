@@ -69,7 +69,7 @@ served as `application/vnd.apple.mpegurl` (#2/#6), a page with a service worker 
 
 ## Verification
 - Local (CI blocked): `browser` logic + tests compiled with kotlin-compiler 2.0.21 against `:model` and
-  `StreamModels.kt`; JUnit 4: **65 tests OK** (all `browser/src/test`, incl. 14 new in `BrowserMedia030BugTest`, 3 in `ScriptAuthTest`): **71 tests OK** after the merge;
+  `StreamModels.kt`; JUnit 4 over all `browser/src/test`: **71 tests OK** (incl. 14 new in `BrowserMedia030BugTest` and 3 in `ScriptAuthTest`, after the merge);
   `StreamHandOffTest` OK. Android-dependent files (engine, controller, UI, debug receiver) reviewed only — CI must
   compile them (`:browser:assembleDebug :browser:testDebugUnitTest`, `:app:testDebugUnitTest`).
 - `pf_sniffer.js` executed in a node stub harness: element (`tag`), fetch and XHR manifest reports emitted as expected.

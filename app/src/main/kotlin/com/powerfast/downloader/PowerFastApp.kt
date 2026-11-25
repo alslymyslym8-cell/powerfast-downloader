@@ -56,6 +56,8 @@ class PowerFastApp : Application(), BrowserHost {
         BrowserDeps.extraTransfers = com.powerfast.downloader.integration.OverlayTransfers.flow(AppGraph.torrentWork.engine.torrents, AppGraph.streams.entries)
         // FR-221 floating window: start or stop the overlay service according to its saved setting.
         runCatching { OverlayControl.sync(this) }
+        // R1a team B: completion actions, link-handler switch, clipboard offer, digit style.
+        runCatching { com.powerfast.downloader.r1ab.R1ab.init(this) }
         // Self-update (ADR-015). No source is built in: the user sets the address in Settings.
         runCatching { com.powerfast.downloader.integration.AppUpdater.init(this) }
     }

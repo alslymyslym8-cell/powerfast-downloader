@@ -39,3 +39,4 @@ the choice of library in `docs/PROTOCOLS_STATUS.md` §5:
 FTP/FTPS, WebDAV and Metalink add no library (own code on JDK sockets/JSSE, OkHttp from `:core`, platform XML parser).
 `:protocols-core` is checked against `protocols-core/allowed-licenses.json`: the project allow-list plus the
 licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076).
+R1a team B (branch `r1a-team-b`, D-110) adds no dependency: the new code uses the Kotlin standard library, OkHttp (already in `:core`), AndroidX core and Compose Material 3 (already in `:app`).

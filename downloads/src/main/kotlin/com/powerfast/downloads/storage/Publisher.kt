@@ -68,33 +68,39 @@ internal class Publisher(private val context: Context) {
      * since nobody can be asked in the background) writes "name (1).ext"; OVERWRITE replaces the old file when
      * this app may delete it (else renames); SKIP keeps the existing file and discards the new copy.
      */
-    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME): Published {
+    fun publish(src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy = ConflictPolicy.RENAME, sub: String = ""): Published {
         val name = FileNames.sanitize(wantedName)
-        val existing = findExisting(name)
+        val existing = findExisting(name, sub)
         when (ConflictRules.onExistingFile(Conflict.valueOf(policy.name), existing != null)) {
             ConflictRules.FileDecision.KEEP_EXISTING -> {
                 src.delete()
                 return Published(existing!!, name, keptExisting = true)
             }
-            ConflictRules.FileDecision.OVERWRITE -> deletePublished(existing, name)
+            ConflictRules.FileDecision.OVERWRITE -> deletePublished(existing, name, sub)
             ConflictRules.FileDecision.WRITE_NEW_NAME -> Unit
         }
-        return if (Build.VERSION.SDK_INT >= 29) publishMediaStore(src, name, mimeFor(name, serverMime)) else publishLegacy(src, name)
+        return if (Build.VERSION.SDK_INT >= 29) publishMediaStore(src, name, mimeFor(name, serverMime), sub) else publishLegacy(src, name, sub)
+    }
+
+    /** "PowerFast" or "PowerFast/<sub>" (B-0069); [sub] is cleaned again here so it can never leave the folder. */
+    private fun subPath(sub: String): String {
+        val clean = com.powerfast.core.r1ab.FolderNames.clean(sub)
+        return if (clean.isEmpty()) SUBDIR else "$SUBDIR/$clean"
     }
 
     /** URI of a file named [name] in Download/PowerFast that this app can see, or null. */
-    fun findExisting(name: String): String? = try {
+    fun findExisting(name: String, sub: String = ""): String? = try {
         if (Build.VERSION.SDK_INT >= 29) {
             val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
             context.contentResolver.query(
                 collection,
                 arrayOf(MediaStore.MediaColumns._ID),
                 "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} = ?",
-                arrayOf(name, "${Environment.DIRECTORY_DOWNLOADS}/$SUBDIR/"),
+                arrayOf(name, "${Environment.DIRECTORY_DOWNLOADS}/${subPath(sub)}/"),
                 null,
             )?.use { c -> if (c.moveToFirst()) android.content.ContentUris.withAppendedId(collection, c.getLong(0)).toString() else null }
         } else {
-            val f = File(publicDirLegacy(), name)
+            val f = File(publicDirLegacy(sub), name)
             if (f.isFile) FileProvider.getUriForFile(context, authority, f).toString() else null
         }
     } catch (e: Exception) {
@@ -102,13 +108,13 @@ internal class Publisher(private val context: Context) {
     }
 
     @RequiresApi(29)
-    private fun publishMediaStore(src: File, name: String, mime: String): Published {
+    private fun publishMediaStore(src: File, name: String, mime: String, sub: String = ""): Published {
         val resolver = context.contentResolver
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/$SUBDIR")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/${subPath(sub)}")
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         val uri = try {
@@ -143,13 +149,15 @@ internal class Publisher(private val context: Context) {
     }
 
     @Suppress("DEPRECATION")
-    private fun publicDirLegacy(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), SUBDIR)
+    private fun publicDirLegacy(sub: String = ""): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), subPath(sub))
 
-    private fun publishLegacy(src: File, name: String): Published {
+    private fun publishLegacy(src: File, name: String, sub: String = ""): Published {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             throw PublishException(FailureKind.STORAGE_DENIED, "storage permission not granted (needed on Android 8–9)")
         }
-        val dir = publicDirLegacy()
+        val dir = publicDirLegacy(sub)
+        // §24 containment: the folder itself must stay inside Download/PowerFast.
+        if (!dir.canonicalPath.startsWith(publicDirLegacy().canonicalPath)) throw PublishException(FailureKind.STORAGE_DENIED, "folder escapes Download/PowerFast")
         if (!dir.isDirectory && !dir.mkdirs()) throw PublishException(FailureKind.STORAGE_DENIED, "cannot create $dir")
         val finalName = FileNames.deduplicate(name) { File(dir, it).exists() }
         val dest = File(dir, finalName)
@@ -187,14 +195,14 @@ internal class Publisher(private val context: Context) {
     }
 
     /** Removes a published file (delete with "also delete the file"). */
-    fun deletePublished(uri: String?, name: String) {
+    fun deletePublished(uri: String?, name: String, sub: String = "") {
         if (uri == null) return
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 context.contentResolver.delete(Uri.parse(uri), null, null)
             } else {
-                val f = File(publicDirLegacy(), FileNames.sanitize(name))
-                if (f.canonicalFile.parentFile == publicDirLegacy().canonicalFile) f.delete()
+                val f = File(publicDirLegacy(sub), FileNames.sanitize(name))
+                if (f.canonicalFile.parentFile == publicDirLegacy(sub).canonicalFile) f.delete()
             }
         } catch (e: Exception) {
             // already gone or no longer ours: nothing to do
@@ -210,6 +218,17 @@ internal class Publisher(private val context: Context) {
 
     companion object {
         const val SUBDIR = "PowerFast"
+        const val BASE_LABEL = "Download/PowerFast"
+
+        /** Human label of the folder a file was published to. */
+        fun labelFor(sub: String): String {
+            val clean = com.powerfast.core.r1ab.FolderNames.clean(sub)
+            return if (clean.isEmpty()) BASE_LABEL else "$BASE_LABEL/$clean"
+        }
+
+        /** The sub-folder inside Download/PowerFast named by a destination label ("" for the base folder). */
+        fun subOf(label: String?): String =
+            if (label != null && label.startsWith("$BASE_LABEL/")) com.powerfast.core.r1ab.FolderNames.clean(label.removePrefix("$BASE_LABEL/")) else ""
 
         fun isNoSpace(message: String?): Boolean =
             message != null && (message.contains("ENOSPC") || message.contains("No space", ignoreCase = true))

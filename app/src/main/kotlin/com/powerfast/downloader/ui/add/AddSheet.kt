@@ -177,6 +177,19 @@ fun AddSheet(
                 SwitchRow(stringResource(R.string.r1a_add_remember), vm.rememberSettings, supporting = stringResource(R.string.r1a_add_remember_note)) { vm.rememberSettings = it }
             }
 
+            // R1a team B. B-0022: a link that answers with a web page opens in the built-in browser instead of being saved.
+            if (probed != null && (probed.conflicts.any { it.startsWith("HTML_INSTEAD_OF_FILE") } || probed.mimeType.equals("text/html", ignoreCase = true))) {
+                Text(stringResource(R.string.r1ab_html_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                OutlinedButton(onClick = { com.powerfast.downloader.r1ab.R1ab.openInBrowser(context, vm.url.trim()); onDismiss() }) {
+                    Text(stringResource(R.string.r1ab_open_in_browser))
+                }
+            }
+            // B-0063 / B-0069 / B-0093: several links, folder and category, proxy, headers, action after completion.
+            TextButton(onClick = {
+                com.powerfast.downloader.r1ab.R1ab.open(context, com.powerfast.downloader.r1ab.R1ab.batchIntent(context, vm.url.trim().ifEmpty { null }, vm.referer.trim().ifEmpty { null }))
+                onDismiss()
+            }) { Text(stringResource(R.string.r1ab_entry_more_links)) }
+
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)) {
                 OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 Button(

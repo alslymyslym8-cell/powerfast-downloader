@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG BUILDS ONLY (BUG-BROWSER-0.3.0 test seam for the emulator test, branch e2e-media).
+     Guarded by android.permission.DUMP: adb shell holds it, ordinary apps cannot. Not in release builds. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="com.powerfast.browser.debug.BrowserDebugReceiver"
+            android:process=":browser"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.powerfast.browser.debug.DUMP_MEDIA" />
+                <action android:name="com.powerfast.browser.debug.OPEN_URL" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

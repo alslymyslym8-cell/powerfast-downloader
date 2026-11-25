@@ -6,6 +6,10 @@
   try { if (window.__pfSniffer) return; window.__pfSniffer = true; } catch (e) { return; }
   var bridge = window.pfBridge;
   if (!bridge || !bridge.postMessage) return;
+  // Per-tab token (replaced by the app before injection): the app drops every message without it, so other
+  // scripts of the page or of ad frames cannot fake reports. Own references, so page scripts cannot wrap them.
+  var TOKEN = '__PF_TOKEN__';
+  var send = bridge.postMessage, stringify = JSON.stringify;
   var sent = {};
   function post(type, url, extra) {
     try {
@@ -13,8 +17,9 @@
       if (sent[key] && type !== 'meta') return;
       sent[key] = 1;
       var m = { t: type, u: url || '' };
-      if (extra) for (var k in extra) m[k] = extra[k];
-      bridge.postMessage(JSON.stringify(m));
+      if (extra) for (var k in extra) if (k !== 'k') m[k] = extra[k];
+      m.k = TOKEN;
+      send.call(bridge, stringify(m));
     } catch (e) {}
   }
   function abs(u) { try { return new URL(String(u), location.href).href; } catch (e) { return null; } }
@@ -51,14 +56,41 @@
     }
   } catch (e) {}
 
+  // Manifests served from URLs without an extension (".../playlist?id=1", signed API URLs) are only
+  // recognisable by their response Content-Type; segments are never reported this way (MSE players fetch
+  // hundreds of them). Observation only: the page receives the very same Response / XHR object.
+  var MANIFEST_MIME = /(mpegurl|dash\+xml)/i;
+  function maybeType(u, ct) {
+    try {
+      if (!u || !ct || !MANIFEST_MIME.test(ct)) return;
+      var a = abs(u);
+      if (a && /^https?:/i.test(a)) post('net', a, { mime: String(ct).slice(0, 100) });
+    } catch (e) {}
+  }
+
   // fetch / XHR URLs that look like manifests or media files (service-worker requests may not reach WebView).
   try {
     var of = window.fetch;
-    if (of) window.fetch = function (i) { try { maybe(typeof i === 'string' ? i : (i && i.url)); } catch (e) {} return of.apply(this, arguments); };
+    if (of) window.fetch = function (i) {
+      var u = null;
+      try { u = typeof i === 'string' ? i : (i && i.url); if (u && typeof u !== 'string') u = String(u); maybe(u); } catch (e) {}
+      var p = of.apply(this, arguments);
+      try {
+        if (u && p && p.then) p.then(function (r) { try { maybeType(r.url || u, r.headers && r.headers.get('content-type')); } catch (e) {} }, function () {});
+      } catch (e) {}
+      return p;
+    };
   } catch (e) {}
   try {
     var oo = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function (m, u) { try { maybe(u); } catch (e) {} return oo.apply(this, arguments); };
+    XMLHttpRequest.prototype.open = function (m, u) {
+      try {
+        maybe(u);
+        var x = this, uu = u;
+        x.addEventListener('load', function () { try { maybeType(x.responseURL || uu, x.getResponseHeader('content-type')); } catch (e) {} });
+      } catch (e) {}
+      return oo.apply(this, arguments);
+    };
   } catch (e) {}
 
   function scan() {
@@ -70,7 +102,10 @@
         if (src && /^(blob|mediasource):/i.test(src)) { post('blob', '', null); continue; }
         if (!src || /^data:/i.test(src)) continue;
         var a = abs(src);
-        if (a && /^https?:/i.test(a)) post('el', a, { mime: el.type || el.getAttribute('type') || '' });
+        // tag: the element says what the resource is even when its URL has no extension (".../stream?id=1").
+        var media = el.tagName === 'SOURCE' ? el.parentElement : el;
+        var tag = media && media.tagName ? media.tagName.toLowerCase() : '';
+        if (a && /^https?:/i.test(a)) post('el', a, { mime: el.type || el.getAttribute('type') || '', tag: tag });
       }
     } catch (e) {}
   }
@@ -80,8 +115,9 @@
       if (!el || (el.tagName !== 'VIDEO' && el.tagName !== 'AUDIO')) return;
       scan();
       var src = el.currentSrc;
-      if (src && /^https?:/i.test(src)) post('meta', abs(src), { w: el.videoWidth || 0, h: el.videoHeight || 0, d: isFinite(el.duration) ? el.duration : 0 });
+      if (src && /^https?:/i.test(src)) post('meta', abs(src), { w: el.videoWidth || 0, h: el.videoHeight || 0, d: isFinite(el.duration) ? el.duration : 0, tag: el.tagName.toLowerCase() });
     }, true);
+    document.addEventListener('loadstart', scan, true);
     document.addEventListener('play', scan, true);
     document.addEventListener('DOMContentLoaded', scan);
     setTimeout(scan, 1500);

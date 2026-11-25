@@ -118,9 +118,30 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
     @Synchronized fun segmentTotal(): Int = orphanSegments + items.values.sumOf { it.segmentCount }
     @Synchronized fun codecsSeen(): Set<String> = pageCodecs.toSet()
 
+    /** When EME was last seen (millis); kept by [resetForNavigation] if it belongs to the new page. */
+    private var emeAtMillis: Long = 0
+
     @Synchronized
     fun clear() {
-        items.clear(); childOf.clear(); orphanSegments = 0; pageUsesEme = false; emeSystems = emptySet(); mseSeen = false; blobMediaSeen = false; pageCodecs.clear()
+        items.clear(); childOf.clear(); orphanSegments = 0; pageUsesEme = false; emeSystems = emptySet(); emeAtMillis = 0; mseSeen = false; blobMediaSeen = false; pageCodecs.clear()
+    }
+
+    /**
+     * A new main-frame page started (BUG-BROWSER-0.3.0 #3). WebView reports `onPageStarted` on the main thread
+     * after the new document already began loading, so its first media requests and script reports can arrive
+     * before it. Clearing everything there dropped them. Instead, everything first seen at or after
+     * [navigationStartMillis] (the moment the main-frame request was observed) is kept, and older entries go.
+     * EME seen on the new page is kept as well, so its media stays refused (NFR-LEG-01).
+     */
+    @Synchronized
+    fun resetForNavigation(navigationStartMillis: Long) {
+        val keep = items.filterValues { it.firstSeenMillis >= navigationStartMillis }
+        val emeKept = pageUsesEme && emeAtMillis >= navigationStartMillis
+        val systems = emeSystems
+        clear()
+        items.putAll(keep)
+        for (v in keep.values) if (v.parentUrl != null) childOf[v.url] = v.parentUrl to v.role
+        if (emeKept) { pageUsesEme = true; emeSystems = systems; emeAtMillis = navigationStartMillis }
     }
 
     /** Collapses byte-range variants of one file ("…?range=0-1000", "…&bytes=…") into one key. */
@@ -260,7 +281,8 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
 
     /** EME observed on this page: every media item (now and later) is protected and needs a licence. */
     @Synchronized
-    fun markEme(keySystem: String?): Boolean {
+    fun markEme(keySystem: String?, nowMillis: Long = System.currentTimeMillis()): Boolean {
+        emeAtMillis = maxOf(emeAtMillis, nowMillis)
         val name = keySystem?.takeIf { it.isNotBlank() && it != "setMediaKeys" && it != "encrypted" }?.let { ManifestInspector.systemName(it) }
         val changed = !pageUsesEme || (name != null && name !in emeSystems)
         pageUsesEme = true
@@ -286,7 +308,27 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
 }
 
 /** One message from the injected page script (assets/pf_sniffer.js). */
-data class ScriptReport(val type: String, val url: String, val keySystem: String?, val mime: String?, val width: Int?, val height: Int?, val duration: Double?)
+data class ScriptReport(
+    val type: String, val url: String, val keySystem: String?, val mime: String?, val width: Int?, val height: Int?, val duration: Double?,
+    /** "video" / "audio" when the report comes from a media element (BUG-BROWSER-0.3.0 #2). */
+    val tag: String? = null,
+) {
+    /**
+     * Kind of the reported resource. A `<video>`/`<audio>` element's own source is a whole playable resource,
+     * so an URL without a media extension (".../stream?id=1", signed CDN links) is still video or audio; before
+     * 0.3.1 such URLs classified as NONE and were silently dropped. Manifests and images keep their own kind.
+     */
+    fun kind(): MediaKind {
+        val k = MediaClassifier.classify(url, mime)
+        if (type != "el" && type != "meta") return k
+        if (k.isManifest || k == MediaKind.VIDEO || k == MediaKind.AUDIO || k == MediaKind.SUBTITLE) return k
+        return when (tag) {
+            "video" -> MediaKind.VIDEO
+            "audio" -> MediaKind.AUDIO
+            else -> k
+        }
+    }
+}
 
 object ScriptReports {
     private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb")
@@ -304,7 +346,8 @@ object ScriptReports {
             val l = url.lowercase()
             if (!(l.startsWith("http://") || l.startsWith("https://")) || url.length > 4096) return null
         }
-        return ScriptReport(type, url, map["ks"]?.take(100), map["mime"]?.take(200), map["w"]?.toDoubleOrNull()?.toInt(), map["h"]?.toDoubleOrNull()?.toInt(), map["d"]?.toDoubleOrNull())
+        val tag = map["tag"]?.lowercase()?.takeIf { it == "video" || it == "audio" }
+        return ScriptReport(type, url, map["ks"]?.take(100), map["mime"]?.take(200), map["w"]?.toDoubleOrNull()?.toInt(), map["h"]?.toDoubleOrNull()?.toInt(), map["d"]?.toDoubleOrNull(), tag)
     }
 
     private fun unescape(s: String): String {

@@ -355,6 +355,13 @@ internal fun LongPressSheet(c: BrowserController, hit: HitInfo) {
                 add(Action(stringResource(R.string.copy_image_link)) { c.copy(img) })
             } else if (img.startsWith("data:")) add(Action(stringResource(R.string.download_data_unsupported)) {})
         }
+        // BUG-BROWSER-0.3.0 #5: long press on a <video>/<audio> (found by the script hit test).
+        hit.mediaUrl?.let { media ->
+            if (Urls.isHttp(media)) {
+                add(Action(stringResource(R.string.bb_download_media)) { t?.let { c.offerMediaUrl(it, media) } })
+                add(Action(stringResource(R.string.bb_copy_media_link)) { c.copy(media) })
+            } else add(Action(stringResource(R.string.bb_media_stream_use_list)) { c.mediaSheet = true; t?.let { c.probeSizes(it) } })
+        }
     }
     ModalBottomSheet(onDismissRequest = dismiss) {
         Text(Redact.url(hit.linkUrl ?: hit.imageUrl ?: ""), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)

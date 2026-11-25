@@ -30,6 +30,12 @@ interface BrowserEngine {
     fun clearIncognitoData(onDone: () -> Unit)
 
     val defaultUserAgent: String?
+
+    /**
+     * Requests made by service workers never reach a tab's WebViewClient (BUG-BROWSER-0.3.0 #4). They are
+     * reported to this listener (the selected tab's) for ad blocking, fail-closed proxy and the sniffer.
+     */
+    fun setServiceWorkerListener(listener: EngineTabListener?) {}
 }
 
 data class EngineCapabilities(
@@ -74,7 +80,8 @@ interface EngineTab {
     fun destroy()
 }
 
-data class HitInfo(val linkUrl: String?, val imageUrl: String?, val pageUrl: String?)
+/** What a long press hit. [mediaUrl]: a `<video>`/`<audio>` source found by the script hit test (http(s) or blob:). */
+data class HitInfo(val linkUrl: String?, val imageUrl: String?, val pageUrl: String?, val mediaUrl: String? = null)
 
 data class DownloadInfo(
     val url: String,

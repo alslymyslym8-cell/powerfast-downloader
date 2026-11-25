@@ -43,6 +43,7 @@ import com.powerfast.browser.logic.FileNames
 import com.powerfast.browser.logic.ManifestInspector
 import com.powerfast.browser.logic.MediaClassifier
 import com.powerfast.browser.logic.MediaKind
+import com.powerfast.browser.logic.NavigationStart
 import com.powerfast.browser.logic.NetEntry
 import com.powerfast.browser.logic.PopupDecision
 import com.powerfast.browser.logic.PopupPolicy
@@ -209,6 +210,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         current = index
         val t = tabs[index]
         ensureEngine(t)
+        engine.setServiceWorkerListener(t.engineListener)
         t.engineTab?.onResume()
         findOpen = false
         saveTabs()
@@ -217,7 +219,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     fun ensureEngine(t: TabState) {
         if (t.engineTab != null) return
         try {
-            t.engineTab = engine.createTab(t.id, t.incognito, configFor(t), Listener(t))
+            val l = Listener(t)
+            t.engineListener = l
+            t.engineTab = engine.createTab(t.id, t.incognito, configFor(t), l)
+            if (tabs.getOrNull(current) === t) engine.setServiceWorkerListener(l)
             engineUnavailable = null
             val u = t.pendingUrl
             t.pendingUrl = null
@@ -457,9 +462,34 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         }
     }
 
+    /**
+     * Long press on a `<video>`/`<audio>` with an http(s) source. Goes through the sniffer so the same
+     * protection rules apply as in the media list: EME on the page or a protected manifest is never offered,
+     * and a manifest is inspected first (the media list opens and shows "checking").
+     */
+    fun offerMediaUrl(t: TabState, url: String) {
+        if (!Urls.isHttp(url)) return
+        val classified = MediaClassifier.classify(url, null)
+        val kind = if (classified.isManifest || classified == MediaKind.AUDIO) classified else MediaKind.VIDEO
+        if (t.sniffer.add(url, null, t.url, t.title, DetectionMethod.MEDIA_ELEMENT, System.currentTimeMillis(), forceKind = kind)) {
+            t.snifferVersion++
+            if (kind.isManifest) inspect(t, url, kind)
+        }
+        val key = if (kind.isManifest) url.substringBefore('#') else t.sniffer.keyOf(url)
+        val item = t.sniffer.snapshot().firstOrNull { it.url == key }
+        when {
+            item == null -> say(R.string.media_protected_short)
+            item.downloadable -> offerDownload(candidateFor(item, t))
+            item.drmClass == com.powerfast.browser.logic.DrmClass.UNKNOWN -> { mediaSheet = true }
+            else -> say(R.string.media_protected_short)
+        }
+    }
+
     fun candidateFor(item: CapturedItem, t: TabState): DownloadCandidate {
         val name = FileNames.guess(item.url, null, item.mimeType).let { n ->
-            if (item.kind.isManifest && !n.contains('.')) n + if (item.kind == MediaKind.HLS) ".m3u8" else ".mpd" else n
+            // Always the manifest's own extension: the main process opens the quality picker by it (BUG-BROWSER-0.3.0 #6).
+            val ext = if (item.kind == MediaKind.HLS) ".m3u8" else ".mpd"
+            if (item.kind.isManifest && !n.lowercase().endsWith(ext)) n.substringBeforeLast('.', n).ifBlank { "stream" } + ext else n
         }
         return DownloadCandidate(item.url, name, item.mimeType, item.displaySize, t.url, userAgentFor(t), item.protection.takeIf { item.downloadable } ?: if (item.protection == Protection.NONE) Protection.UNKNOWN else item.protection)
     }
@@ -509,7 +539,18 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             val s = site(url)
             t.siteAdblock = s?.adblock ?: true
             t.capture = settings.current.captureMedia
-            t.sniffer.clear(); t.net.clear(); t.blockedCounter.set(0); t.blockedOnPage = 0
+            // BUG-BROWSER-0.3.0 #3: keep what the new page already reported before this (late) callback.
+            t.sniffer.resetForNavigation(NavigationStart.resetPoint(t.mainFrameRequest, url, System.currentTimeMillis()))
+            t.mainFrameRequest = null
+            t.net.clear(); t.blockedCounter.set(0); t.blockedOnPage = 0
+            // A media URL opened as the page itself (WebView plays it in a media document): list it too.
+            if (t.capture) {
+                val k = MediaClassifier.classify(url, null)
+                if (k.isMedia) {
+                    t.sniffer.add(url, null, url, t.title, DetectionMethod.NETWORK_REQUEST, System.currentTimeMillis())
+                    if (k.isManifest) inspect(t, url, k)
+                }
+            }
             bump()
             if (newSite) {
                 s?.desktopMode?.let { t.desktop = it }
@@ -554,7 +595,9 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         }
 
         override fun onRequestObserved(url: String, isMainFrame: Boolean, method: String?, headers: Map<String, String>?, blocked: Boolean) {
-            t.net.request(System.currentTimeMillis(), method, url, isMainFrame, blocked, headers)
+            val now = System.currentTimeMillis()
+            if (isMainFrame && !blocked) t.mainFrameRequest = NavigationStart(url, now)
+            t.net.request(now, method, url, isMainFrame, blocked, headers)
             if (blocked || isMainFrame || !t.capture) return
             val ranged = headers?.keys?.any { it.equals("Range", true) } == true
             val kind = MediaClassifier.classify(url, null)
@@ -570,16 +613,24 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
                 if (!t.capture) return@ui
                 val now = System.currentTimeMillis()
                 when (r.type) {
-                    "eme" -> t.sniffer.markEme(r.keySystem)
+                    "eme" -> t.sniffer.markEme(r.keySystem, now)
                     "mse" -> t.sniffer.markMse()
                     "blob" -> t.sniffer.markBlobMedia()
                     "sb" -> t.sniffer.addSourceBufferType(r.mime)
                     "net", "el" -> {
                         val method = if (r.type == "net") DetectionMethod.FETCH_XHR else DetectionMethod.MEDIA_ELEMENT
-                        val kind = MediaClassifier.classify(r.url, r.mime)
-                        if (t.sniffer.add(r.url, r.mime?.takeIf { it.isNotBlank() }, t.url, t.title, method, now, inFrame = !isMainFrame) && kind.isManifest) inspect(t, r.url, kind)
+                        // BUG-BROWSER-0.3.0 #2: element sources without a media extension are video/audio by their tag.
+                        val kind = r.kind()
+                        if (kind != MediaKind.NONE && t.sniffer.add(r.url, r.mime?.takeIf { it.isNotBlank() }, t.url, t.title, method, now, inFrame = !isMainFrame, forceKind = kind) && kind.isManifest) inspect(t, r.url, kind)
                     }
-                    "meta" -> t.sniffer.attachMediaInfo(r.url, r.width, r.height, r.duration)
+                    "meta" -> {
+                        if (!t.sniffer.attachMediaInfo(r.url, r.width, r.height, r.duration)) {
+                            val kind = r.kind()
+                            if (kind != MediaKind.NONE && t.sniffer.add(r.url, null, t.url, t.title, DetectionMethod.MEDIA_ELEMENT, now, inFrame = !isMainFrame, forceKind = kind)) {
+                                if (kind.isManifest) inspect(t, r.url, kind) else t.sniffer.attachMediaInfo(r.url, r.width, r.height, r.duration)
+                            }
+                        }
+                    }
                 }
                 bump()
             }

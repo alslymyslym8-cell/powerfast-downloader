@@ -164,6 +164,36 @@ jobs:
           echo "### Torrent native libraries (16 KB)" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' torrent-16k.txt >> "$GITHUB_STEP_SUMMARY"
 
+  protocols:
+    name: Protocol engines (:protocols-core — FTP/FTPS, SFTP/SCP, WebDAV, Metalink; D-109)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Protocol engine tests against in-process servers
+        run: ./gradlew :protocols-core:test --stacktrace
+      - name: Dependency list
+        if: always()
+        run: ./gradlew -q :protocols-core:dependencies --configuration runtimeClasspath > dependencies-protocols-core.txt
+      - name: Licence report and allow-list check
+        run: ./gradlew :protocols-core:generateLicenseReport :protocols-core:checkLicense --stacktrace
+      - name: Upload test and licence reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protocols-core-reports
+          path: |
+            protocols-core/build/reports/
+            protocols-core/build/test-results/test/
+            dependencies-protocols-core.txt
+          if-no-files-found: warn
+
   licence:
     name: Licence scan (NFR-COMP-08)
     runs-on: ubuntu-latest

@@ -93,3 +93,9 @@ No password, signing key, keystore or access token has been created or stored an
 
 ## Rule (sponsor, 2026-11-25 06:08): limit fallback
 If any agent stops because the Fable 5.2 (or any) model limit is reached, do NOT redo or reset its branch. Start a NEW agent with model `opus` (Opus 5.5) on the SAME worktree/branch, telling it to read `git log`, its coverage file and docs/ first and continue from the last pushed commit. Never delete a branch or force-push.
+
+## Update 2026-11-25 06:45 (Aden)
+- GitHub Actions blocked by billing since 03:12Z (D-115) — sponsor must fix Settings → Billing. Nothing compiled since.
+- `integrate-r1` (head f0f7b12, versionName 0.9.0-rc1) = everything for release 1.0: main + team-r1b-complete + r1a-team-c + 6 audits (android, modules, ui, security, engine, static) + bug-discovery + bug-browser + bug-streams + feat-media modules + e2e-media workflow. Conflict log and first-compile risks: docs/INTEGRATION_R1.md on that branch.
+- When CI returns: run CI on integrate-r1, fix compile errors, push e2e-media/integrate-r1 to run tools/e2e-media (browser A1–A3, identification B1–B8, streams C1–C3), then fast-forward main, send APK, run device-tests (powercut-emulator) and static-analysis.yml.
+- Post-1.0 branches (not merged): team-r2a, team-r2b, team-r3 (still running), team-r4, team-r5, r1a-inc3-engine-extras (parked).

@@ -24,8 +24,10 @@ class RegistryConsistencyTest {
             assertNotNull(info, n)
             assertEquals(n, info!!.name)
             assertTrue(info.version >= 1, n)
-            assertEquals(1, info.schema, n)
-            assertEquals("2026-11-19", info.updated, n)
+            // Schema 2: signatures.csv carries verified / evidence_class / source, formats.csv detection_basis / evidence_class,
+            // extensions.csv source (review D105 H-1).
+            assertEquals(if (n in setOf("signatures", "formats", "extensions")) 2 else 1, info.schema, n)
+            assertTrue(Regex("\\d{4}-\\d{2}-\\d{2}").matches(info.updated) && info.updated >= "2026-11-19", "$n updated=${info.updated}")
         }
     }
 
@@ -69,14 +71,17 @@ class RegistryConsistencyTest {
     @Test
     fun everyFormatIsHonestAboutSupport() {
         for (f in reg.formats.values) {
-            // Nothing format-specific is acquired, processed or validated by this module yet.
-            assertEquals(SupportStatus.DETECTION_ONLY, f.supportStatus, f.id)
+            // Nothing format-specific is acquired, processed or validated by this module yet. A format is
+            // Detection Only when a sourced basis backs its detection and Unsupported when none does.
+            val detect = f.capabilities.getValue(Capability.DETECT)
+            assertTrue(detect == SupportStatus.PARTIALLY_SUPPORTED || detect == SupportStatus.UNSUPPORTED, "${f.id} detection $detect")
+            assertEquals(if (detect.isWorking) SupportStatus.DETECTION_ONLY else SupportStatus.UNSUPPORTED, f.supportStatus, f.id)
             for (c in listOf(Capability.DOWNLOAD, Capability.RESUME, Capability.PROCESS, Capability.VALIDATE, Capability.PLAY, Capability.EXPORT)) {
                 assertEquals(SupportStatus.UNSUPPORTED, f.capabilities[c], "${f.id} $c")
             }
             assertFalse(f.capabilities.values.any { it == SupportStatus.FULLY_SUPPORTED }, "${f.id} claims Fully Supported")
             assertTrue(f.testEvidence.isNotEmpty(), f.id)
-            assertEquals("2026-11-19", f.lastVerified, f.id)
+            assertTrue(Regex("\\d{4}-\\d{2}-\\d{2}").matches(f.lastVerified) && f.lastVerified >= "2026-11-19", "${f.id} last_verified=${f.lastVerified}")
             assertTrue(f.priority in setOf("P1", "P2", "P3"), f.id)
         }
     }
@@ -90,10 +95,102 @@ class RegistryConsistencyTest {
             assertEquals(f.id in sigFormats, "magic-bytes" in f.detectionMethods, "${f.id} magic-bytes")
             assertEquals(f.id in structural, "structural" in f.detectionMethods, "${f.id} structural")
             assertEquals(f.id in text, "text-sniff" in f.detectionMethods, "${f.id} text-sniff")
-            if (f.contentDetectable) assertEquals("Passed (synthetic fixtures)", f.testStatus, f.id)
-            else assertTrue(f.knownLimitations.contains("No content signature"), f.id)
+            if (!f.contentDetectable) assertTrue(f.knownLimitations.contains("No content signature"), f.id)
+            // A passed test status needs a sourced basis; a matcher test of an unverified rule is not evidence.
+            if (f.detectionBasis.isEmpty()) assertTrue(f.testStatus.startsWith("Not evidenced"), "${f.id}: ${f.testStatus}")
+            else assertEquals(if (f.contentDetectable) "Passed (synthetic fixtures)" else "Passed (extension/MIME lookup only)", f.testStatus, f.id)
         }
         for (id in structural + text + sigFormats) assertNotNull(reg.format(id), "detector emits unknown format '$id'")
+    }
+
+    @Test
+    fun formatDetectionStatusFollowsItsSourcedBasis() {
+        val verifiedSig = reg.signatures.filter { it.verified }.map { it.formatId }.toSet()
+        val anySig = reg.signatures.map { it.formatId }.toSet()
+        val structural = ZipPackageDetector().producedFormatIds + BinaryStructureDetector().producedFormatIds
+        val text = TextSniffer().producedFormatIds
+        var lowered = 0
+        for (f in reg.formats.values) {
+            val expected = ArrayList<String>()
+            if (f.id in verifiedSig) expected += "signature"
+            if (f.id in structural) expected += "structural"
+            if (f.id in text) expected += "text-sniff"
+            if (!f.contentDetectable) {
+                val sources = f.extensions.flatMap { (reg.extensionSources[it] ?: "none").split('+') }.filter { it != "none" }.toSortedSet()
+                expected += sources.map { "extension:$it" }
+            }
+            assertEquals(expected, f.detectionBasis, "${f.id} detection_basis")
+            assertEquals(if (expected.isEmpty()) "F" else "C", f.evidenceClass, f.id)
+            // D-107 (2): JVM tests cap detection at Partially Supported; without a sourced basis it is Unsupported.
+            assertEquals(if (expected.isEmpty()) SupportStatus.UNSUPPORTED else SupportStatus.PARTIALLY_SUPPORTED, f.capabilities[Capability.DETECT], f.id)
+            if (expected.isEmpty()) {
+                lowered++
+                assertTrue(f.knownLimitations.contains("detection status lowered"), f.id)
+                if (f.id in anySig) assertTrue(f.knownLimitations.contains("evidence class F"), f.id)
+            }
+        }
+        assertTrue(lowered in 1..60, "formats without a sourced detection basis: $lowered")
+        for ((e, src) in reg.extensionSources) assertTrue(src in setOf("tika", "mime-db", "tika+mime-db", "none"), ".$e source '$src'")
+        assertEquals(reg.extensions.keys, reg.extensionSources.keys)
+        // A format whose only rule is unverified is not claimed; one with a sourced rule is.
+        assertEquals(SupportStatus.UNSUPPORTED, reg.requireFormat("dts").supportStatus)
+        assertEquals(SupportStatus.DETECTION_ONLY, reg.requireFormat("gzip").supportStatus)
+        assertEquals(listOf("signature"), reg.requireFormat("png").detectionBasis)
+        // The loader refuses a detection claim without a basis.
+        val base = Registries.NAMES.associateWith { n ->
+            Registries::class.java.getResourceAsStream("${Registries.RESOURCE_DIR}$n.csv")!!.use { String(it.readBytes()) }
+        }
+        val dts = base.getValue("formats").lines().first { it.startsWith("dts,") }
+        val claimed = base.toMutableMap()
+        claimed["formats"] = base.getValue("formats").replace(dts, dts.replace("Unsupported,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported", "Detection Only,Partially Supported,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported"))
+        assertTrue(claimed["formats"] != base["formats"])
+        assertThrows(RegistryFormatException::class.java) { Registries.load { claimed[it] } }
+    }
+
+    @Test
+    fun nothingClaimsFullySupportedWithoutADeviceRun() {
+        // Decision D-107 (2): 'Fully Supported' needs functional tests on an emulator or a device. None exist yet.
+        for (f in reg.formats.values) {
+            assertFalse(f.supportStatus == SupportStatus.FULLY_SUPPORTED, f.id)
+            assertFalse(f.capabilities.values.any { it == SupportStatus.FULLY_SUPPORTED }, f.id)
+        }
+        for (p in reg.protocols) for (s in listOf(p.detectionSupport, p.downloadSupport, p.resumeSupport, p.supportStatus)) assertFalse(s == SupportStatus.FULLY_SUPPORTED, p.id)
+        for (m in reg.manifests) assertFalse(m.analysisSupport == SupportStatus.FULLY_SUPPORTED, m.id)
+        for (d in reg.drmSystems) for (s in listOf(d.detectionSupport, d.supportStatus)) assertFalse(s == SupportStatus.FULLY_SUPPORTED, d.id)
+        for (e in reg.encryptionSchemes) for (s in listOf(e.detectionSupport, e.decryptionSupport)) assertFalse(s == SupportStatus.FULLY_SUPPORTED, e.id)
+        for (a in com.powerfast.discovery.adapter.BuiltInAdapters.all()) {
+            assertFalse(a.descriptor.capabilities.values.any { it == SupportStatus.FULLY_SUPPORTED }, a.descriptor.id)
+        }
+        // No status cell of a shipped registry file carries the label.
+        for (n in Registries.NAMES) {
+            val text = Registries::class.java.getResourceAsStream("${Registries.RESOURCE_DIR}$n.csv")!!.use { String(it.readBytes()) }
+            val table = Csv.parse(n, text)
+            for (row in table.rows) for ((col, v) in row) assertFalse(v.trim() == "Fully Supported", "$n.csv ${row.values.first()} $col")
+        }
+    }
+
+    @Test
+    fun protocolDetectionClaimsAreBackedByATest() {
+        // The schemes that a test of this module names (UrlResolverTest, the list in protocolRegistryCoversTheBriefAndStaysHonest,
+        // pipeline tests). Keep in step with TESTED_SCHEMES in tools/registry-gen/gen.py.
+        val tested = setOf("http", "https", "ftp", "ftps", "sftp", "smb", "dav", "davs", "magnet", "ed2k", "ipfs", "ipns", "rtmp", "rtmps", "rtsp", "srt",
+            "data", "blob", "rist", "mms", "news", "file", "content", "udp")
+        val nonScheme = setOf("bittorrent", "metalink") // .torrent signature rules and the Metalink text sniff have their own tests
+        for (p in reg.protocols) {
+            val backed = p.schemes.any { it in tested } || p.id in nonScheme
+            if (p.detectionSupport.isWorking) assertTrue(backed, "${p.id} claims detection but no test names a scheme of ${p.schemes}")
+            if (!backed) {
+                assertEquals(SupportStatus.UNSUPPORTED, p.detectionSupport, p.id)
+                assertFalse(p.supportStatus.isWorking || p.supportStatus == SupportStatus.DETECTION_ONLY || p.supportStatus == SupportStatus.ANALYSIS_ONLY, "${p.id} status ${p.supportStatus}")
+            }
+        }
+        for (id in listOf("scp", "nfs", "rsync", "tftp", "afp", "gopher", "s3", "gs")) assertEquals(SupportStatus.UNSUPPORTED, reg.protocol(id)!!.detectionSupport, id)
+        for (s in tested) assertTrue(reg.protocolForScheme(s)!!.detectionSupport == SupportStatus.PARTIALLY_SUPPORTED, s)
+        // Encryption signalling: detection is claimed only where ProtectionTest or ManifestInspectionTest exercises the signal.
+        for (id in listOf("cens", "cbc1", "zip-aes")) assertEquals(SupportStatus.UNSUPPORTED, reg.encryptionScheme(id)!!.detectionSupport, id)
+        for (id in listOf("aes-128-hls", "sample-aes-hls", "sample-aes-ctr-hls", "cenc", "cbcs", "zip-traditional", "luks", "pdf-standard")) {
+            assertEquals(SupportStatus.PARTIALLY_SUPPORTED, reg.encryptionScheme(id)!!.detectionSupport, id)
+        }
     }
 
     @Test
@@ -208,13 +305,71 @@ class RegistryConsistencyTest {
             Registries::class.java.getResourceAsStream("${Registries.RESOURCE_DIR}$n.csv")!!.use { String(it.readBytes()) }
         }
         val broken = base.toMutableMap()
-        broken["signatures"] = base.getValue("signatures") + "bad-ref,no-such-format,0:00,0.50,\n"
+        broken["signatures"] = base.getValue("signatures") + "bad-ref,no-such-format,0:00,0.50,true,C,libmagic:x:1,\n"
         assertThrows(RegistryFormatException::class.java) { Registries.load { broken[it] } }
         assertThrows(RegistryFormatException::class.java) { Registries.load { if (it == "drm_systems") null else base[it] } }
         val badStatus = base.toMutableMap()
         badStatus["formats"] = base.getValue("formats").replaceFirst("Detection Only", "Mostly Works")
         assertThrows(RegistryFormatException::class.java) { Registries.load { badStatus[it] } }
         assertEquals(reg.formats.size, Registries.load { base[it] }.formats.size)
+    }
+
+    @Test
+    fun everySignatureRuleRecordsItsSource() {
+        for (r in reg.signatures) {
+            assertTrue(r.evidenceClass in SignatureRule.EVIDENCE_CLASSES, "${r.id}: class ${r.evidenceClass}")
+            assertEquals(r.evidenceClass != "F", r.verified, "${r.id}: verified must be false exactly for class F")
+            assertTrue(r.sourceReference.isNotBlank(), "${r.id}: no source")
+            assertEquals(r.evidenceClass == "F", r.sourceReference.startsWith("none:"), "${r.id}: source '${r.sourceReference}'")
+            if (r.verified) {
+                assertTrue(SOURCE_KEYS.any { r.sourceReference.removePrefix("narrows ").startsWith(it) }, "${r.id}: unknown source key in '${r.sourceReference}'")
+            }
+        }
+        // The unverified list may only shrink: a new rule needs a source before it ships.
+        val unverified = reg.signatures.filter { !it.verified }
+        assertTrue(unverified.size <= 53, "unverified rules: ${unverified.size} ${unverified.map { it.id }}")
+        assertTrue(reg.signatures.count { it.verified } >= 417)
+    }
+
+    @Test
+    fun classFSignatureRulesAreNeverStrong() {
+        assertTrue(SignatureRule.UNVERIFIED_MAX_WEIGHT < SignatureRule.STRONG_CONFIDENCE)
+        assertTrue(ResourceIdentifier.UNVERIFIED_ONLY_MAX_CONFIDENCE < SignatureRule.STRONG_CONFIDENCE)
+        val classF = reg.signatures.filter { it.evidenceClass == "F" }
+        assertTrue(classF.isNotEmpty())
+        for (r in classF) {
+            assertFalse(r.verified, r.id)
+            assertFalse(r.isStrong, "${r.id} is class F and strong")
+            assertTrue(r.weight <= SignatureRule.UNVERIFIED_MAX_WEIGHT, "${r.id} weight ${r.weight}")
+            // The rule's own bytes, with nothing else: never Identified on this rule alone.
+            val (head, tail) = Fixtures.synthesize(r)
+            val id = Fixtures.identifier.identify(ResourceEvidence(headBytes = head, tailBytes = tail))
+            val cand = id.candidates.first { it.formatId == r.formatId }
+            val own = cand.evidence.filter { it.method == DetectionMethod.MAGIC_BYTES && it.detail.startsWith("rule ${r.id} ") }
+            assertTrue(own.isNotEmpty(), "${r.id}: no evidence from the rule")
+            for (e in own) {
+                assertFalse(e.verified, "${r.id}: evidence marked verified")
+                assertTrue(e.weight <= SignatureRule.UNVERIFIED_MAX_WEIGHT, "${r.id}: evidence weight ${e.weight}")
+            }
+            if (cand.evidence.none { it.verified }) {
+                assertTrue(cand.weakEvidenceOnly, r.id)
+                assertTrue(cand.confidence <= ResourceIdentifier.UNVERIFIED_ONLY_MAX_CONFIDENCE, "${r.id}: confidence ${cand.confidence}")
+                assertFalse(id.verdict == Verdict.IDENTIFIED && id.best?.formatId == r.formatId, "${r.id} identified its format alone")
+            }
+        }
+        // Loader: the class and the verified flag cannot disagree, and schema-1 files are refused.
+        val base = Registries.NAMES.associateWith { n ->
+            Registries::class.java.getResourceAsStream("${Registries.RESOURCE_DIR}$n.csv")!!.use { String(it.readBytes()) }
+        }
+        for (bad in listOf("x1,png,0:00,0.90,true,F,none: nothing,\n", "x2,png,0:00,0.90,false,C,libmagic:x:1,\n", "x3,png,0:00,0.90,true,C,,\n",
+            "x4,png,0:00,0.90,true,B,libmagic:x:1,\n", "x5,png,0:00,0.90,maybe,C,libmagic:x:1,\n")) {
+            val m = base.toMutableMap()
+            m["signatures"] = base.getValue("signatures") + bad
+            assertThrows(RegistryFormatException::class.java, { Registries.load { m[it] } }, bad)
+        }
+        val old = base.toMutableMap()
+        old["signatures"] = "# registry=signatures; version=1; schema=1; updated=2026-11-19\nid,format_id,clauses,confidence,note\npng,png,0:89504E47,0.90,\n"
+        assertThrows(RegistryFormatException::class.java) { Registries.load { old[it] } }
     }
 
     @Test
@@ -231,5 +386,10 @@ class RegistryConsistencyTest {
         )
         for (s in SupportStatus.entries) assertEquals(s, SupportStatus.fromLabel(s.label))
         assertThrows(IllegalArgumentException::class.java) { SupportStatus.fromLabel("Supported") }
+    }
+
+    private companion object {
+        /** Source keys of signatures.csv (explained in tools/registry-gen/sig_sources.py). */
+        val SOURCE_KEYS = listOf("libmagic:", "tika:", "mp4ra:", "rfc1952:", "spec:", "src:")
     }
 }

@@ -58,7 +58,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
 
     override val settings: Flow<Settings> =
         rt.settingsDao.observe()
-            .map { e -> Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: rt.memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
+            .map { e -> Mapping.settingsFrom(e, ProxySecret.plain(e?.proxyCipher, rt.memoryProxy) { SecretBox.decrypt(it) }, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
 

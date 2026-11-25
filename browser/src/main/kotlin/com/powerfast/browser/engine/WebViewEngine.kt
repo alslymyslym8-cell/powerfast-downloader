@@ -98,6 +98,8 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             return
         }
         failClosed = true
+        // Integration R1 (audit MODULES-06): the stored proxy cannot be read ("unreadable://…"): stay blocked.
+        if (rule.trim().startsWith("unreadable://", ignoreCase = true)) { onResult(false); return }
         if (!capabilities.proxyOverride || rule.contains('@')) { onResult(false); return } // no WebView proxy API / no proxy auth in WebView
         try {
             val cfg = ProxyConfig.Builder().addProxyRule(rule.trim()).build()

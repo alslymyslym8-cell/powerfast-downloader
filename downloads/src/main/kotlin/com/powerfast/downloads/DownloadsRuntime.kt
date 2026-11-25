@@ -112,28 +112,30 @@ internal class DownloadsRuntime(val context: Context) {
     /** Other engines hosted by the service (torrent; R1b). */
     val works = CopyOnWriteArrayList<HostedWork>()
 
+    /** Hosted-work callbacks in the order they happened (attach / release / proxy; MODULES-03). */
+    private val workCalls by lazy { SerialRunner(scope) }
+
     fun registerWork(work: HostedWork) {
         if (!works.addIfAbsent(work)) return
-        scope.launch {
-            runCatching { work.onProxy(settingsNow().proxy) }
-            if (hosts.ready) runCatching { work.onHostAttached() }
-        }
+        // The proxy is delivered first, so a hosted engine never starts before it knows the route (ADR-019).
+        workCalls.submit { work.onProxy(settingsNow().proxy) }
+        workCalls.submit { if (hosts.ready) work.onHostAttached() }
         scope.launch { work.needsHost.collect { scheduler.kick() } }
     }
 
     fun worksNeedHost(): Boolean = works.any { it.needsHost.value }
 
     private fun worksAttached() {
-        for (w in works) scope.launch { runCatching { w.onHostAttached() } }
+        for (w in works) workCalls.submit { w.onHostAttached() }
     }
 
     private fun worksReleased() {
-        for (w in works) scope.launch { runCatching { w.onHostReleased() } }
+        for (w in works) workCalls.submit { w.onHostReleased() }
     }
 
     /** Settings changed: proxy to hosted work (ADR-019); the budget follows on the next tick. */
     fun onSettingsChanged(old: Settings, next: Settings) {
-        if (old.proxy != next.proxy) for (w in works) scope.launch { runCatching { w.onProxy(next.proxy) } }
+        if (old.proxy != next.proxy) for (w in works) workCalls.submit { w.onProxy(next.proxy) }
     }
 
     /**
@@ -275,7 +277,7 @@ internal class DownloadsRuntime(val context: Context) {
 
     fun loadSettings(): Settings {
         val e = settingsDao.get()
-        val s = Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: memoryProxies)
+        val s = Mapping.settingsFrom(e, ProxySecret.plain(e?.proxyCipher, memoryProxy) { SecretBox.decrypt(it) }, SecretBox.decrypt(e?.proxiesCipher) ?: memoryProxies)
         cachedSettings = s
         return s
     }
@@ -291,7 +293,7 @@ internal class DownloadsRuntime(val context: Context) {
         val list = Mapping.proxiesJson(s.proxies)
         val listCipher = list?.let { SecretBox.encrypt(it) }
         memoryProxies = if (list != null && listCipher == null) list else null
-        settingsDao.put(Mapping.entityFrom(s, cipher, listCipher))
+        settingsDao.put(Mapping.entityFrom(s, ProxySecret.stored(s.proxy, cipher), listCipher))
         cachedSettings = s
     }
 

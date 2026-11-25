@@ -59,7 +59,8 @@ class MainActivity : AppCompatActivity() {
         }
         // R1a Team C: notification commands, the tile, the add API with extras, several shared links.
         if (com.powerfast.downloader.r1ac.R1acIntents.handle(this, intent)) return
-        val r1b = IncomingCapture.fromIntent(intent)
+        val debuggable = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val r1b = IncomingCapture.fromIntent(intent, debuggable)
         if (r1b != null) {
             incoming.value = r1b
             return

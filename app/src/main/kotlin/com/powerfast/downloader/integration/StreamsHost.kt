@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -83,13 +82,33 @@ class StreamsHost(context: Context) {
     private val entriesState = MutableStateFlow<List<StreamEntry>>(emptyList())
     val entries: StateFlow<List<StreamEntry>> = entriesState.asStateFlow()
 
-    /** Keeps the downloads host (foreground service) while a stream job runs. */
+    /** Jobs paused because the downloads host went away (Android 15 dataSync limit, stopped job); resumed on the next attach. */
+    private val hostPaused = MutableStateFlow<Set<Long>>(emptySet())
+
+    /**
+     * Keeps the downloads host (foreground service) while a stream job runs. When the host is lost, downloading
+     * jobs are paused at their segment journal (no unprotected background work) and still ask for a host, so the
+     * scheduler brings one back when Android allows it; they resume on that attach. A running merge is not
+     * paused: it has its own mediaProcessing service ([com.powerfast.streams.android.service.StreamMergeService]).
+     */
     val hostedWork: HostedWork = object : HostedWork {
-        override val needsHost: StateFlow<Boolean> = engine.jobs
-            .map { list -> list.any { it.state in ACTIVE } }
-            .stateIn(scope, SharingStarted.Eagerly, false)
-        override suspend fun onHostAttached() {}
-        override suspend fun onHostReleased() {}
+        override val needsHost: StateFlow<Boolean> = kotlinx.coroutines.flow.combine(engine.jobs, hostPaused) { list, paused ->
+            HostLossPolicy.needsHost(list, paused)
+        }.stateIn(scope, SharingStarted.Eagerly, false)
+
+        override suspend fun onHostAttached() {
+            val ids = hostPaused.value
+            if (ids.isEmpty()) return
+            hostPaused.value = emptySet()
+            for (id in ids) runCatching { engine.resume(id) }
+        }
+
+        override suspend fun onHostReleased() {
+            val ids = HostLossPolicy.toPause(engine.jobs.value)
+            if (ids.isEmpty()) return
+            hostPaused.update { it + ids }
+            for (id in ids) scope.launch { runCatching { engine.pause(id) } } // in parallel: a queued job's pause waits for its slot
+        }
         override suspend fun checkpoint() {} // the segment journal commits itself
         override fun applyRateBudget(downloadBytesPerSecond: Long?) {} // the shared transport uses the global limiter
         override suspend fun onProxy(proxy: String?) {} // the shared transport follows Settings.proxy
@@ -124,12 +143,39 @@ class StreamsHost(context: Context) {
         scope.launch { restore() }
     }
 
+    private val transport = DownloadsShared.transport(app)
+
     suspend fun probe(url: String, headers: Map<String, String>): StreamProbe =
         try {
             engine.probe(url, headers)
         } catch (e: Exception) {
             StreamProbe(null, Refusal(RefusalReason.MALFORMED, e.message ?: e.javaClass.simpleName))
         }
+
+    /**
+     * Reads the first 4 KiB of [url] (Range 0-4095; a server that ignores ranges is read up to that size and
+     * closed) and says whether it is an HLS playlist or a DASH MPD by its signature. Null on any error.
+     * Used when the Content-Type says nothing (text/plain, octet-stream) — bug-streams 0.3.0.
+     */
+    suspend fun sniff(url: String, headers: Map<String, String>): StreamRouting.Kind? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val call = transport.newCall(com.powerfast.core.transport.TransportRequest(url, 0, SNIFF_BYTES - 1L, headers = headers))
+        try {
+            call.execute().use { r ->
+                if (r.code !in 200..299) return@withContext null
+                val out = java.io.ByteArrayOutputStream(SNIFF_BYTES)
+                val buf = ByteArray(4096)
+                while (out.size() < SNIFF_BYTES) {
+                    val n = r.body.read(buf, 0, minOf(buf.size, SNIFF_BYTES - out.size()))
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                }
+                call.cancel()
+                StreamRouting.kindOfBody(out.toByteArray())
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
 
     /** Starts the chosen streams and persists the request. Returns the job id. */
     suspend fun start(
@@ -146,7 +192,11 @@ class StreamsHost(context: Context) {
         return id
     }
 
-    suspend fun pause(id: Long) { engine.pause(id); store.update(id) { it.copy(paused = true) } }
+    suspend fun pause(id: Long) {
+        hostPaused.update { it - id } // the user's pause wins over an automatic resume
+        engine.pause(id)
+        store.update(id) { it.copy(paused = true) }
+    }
 
     suspend fun resume(id: Long) {
         val orphan = orphans.value.firstOrNull { it.id == id }
@@ -165,6 +215,7 @@ class StreamsHost(context: Context) {
     }
 
     suspend fun cancel(id: Long) {
+        hostPaused.update { it - id }
         orphans.update { l -> l.filterNot { it.id == id } }
         runCatching { engine.cancel(id) }
         File(app.filesDir, "streams/work/stream-$id").deleteRecursively()
@@ -267,6 +318,8 @@ class StreamsHost(context: Context) {
     }
 
     companion object {
+        private const val SNIFF_BYTES = 4096
+
         val ACTIVE = setOf(StreamJobState.QUEUED, StreamJobState.RESOLVING, StreamJobState.DOWNLOADING, StreamJobState.MERGING)
 
         fun defaultName(url: String): String {

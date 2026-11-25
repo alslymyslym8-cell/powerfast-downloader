@@ -145,6 +145,8 @@ data class StreamManifest(
     val warnings: List<String> = emptyList(),
     /** Why this manifest is analysed but not downloaded (D-105 §13: detectable ≠ downloadable); null = downloadable. */
     val refusal: Refusal? = null,
+    /** HLS: the master playlist's EXT-X-DEFINE variables, for IMPORT in its media playlists. */
+    val hlsDefines: Map<String, String> = emptyMap(),
 ) {
     val downloadable: Boolean get() = refusal == null
 
@@ -188,6 +190,9 @@ enum class RefusalReason {
 
     /** The playlist or MPD could not be parsed. */
     MALFORMED,
+
+    /** The manifest could not be fetched: no connection, DNS, TLS, timeout, proxy refused (message has the cause). */
+    NETWORK,
 }
 
 data class Refusal(val reason: RefusalReason, val message: String, val protection: Protection? = null) {
@@ -233,6 +238,7 @@ object RefusalMessages {
         RefusalReason.UNSUPPORTED -> "This stream's format cannot be saved as one file in this version."
         RefusalReason.NOT_A_STREAM -> "This link is not an HLS or DASH stream."
         RefusalReason.MALFORMED -> "The stream's playlist could not be read."
+        RefusalReason.NETWORK -> "The stream could not be reached. Check the connection and try again."
     }
 
     fun arabic(reason: RefusalReason): String = when (reason) {
@@ -245,5 +251,6 @@ object RefusalMessages {
         RefusalReason.UNSUPPORTED -> "لا يمكن حفظ صيغة هذا البث كملف واحد في هذا الإصدار."
         RefusalReason.NOT_A_STREAM -> "هذا الرابط ليس بث HLS أو DASH."
         RefusalReason.MALFORMED -> "تعذّرت قراءة قائمة تشغيل البث."
+        RefusalReason.NETWORK -> "تعذّر الوصول إلى البث. تحقّق من الاتصال وحاول مرة أخرى."
     }
 }

@@ -487,7 +487,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
 
     fun candidateFor(item: CapturedItem, t: TabState): DownloadCandidate {
         val name = FileNames.guess(item.url, null, item.mimeType).let { n ->
-            // Always the manifest's own extension: the main process opens the quality picker by it (BUG-BROWSER-0.3.0 #6).
+            // Always the manifest's own extension: the main process opens the quality picker by it (BUG-BROWSER-0.3.0 #6, bug-streams 0.3.0; one rule: "index.php" becomes "index.m3u8", not "index.php.m3u8").
             val ext = if (item.kind == MediaKind.HLS) ".m3u8" else ".mpd"
             if (item.kind.isManifest && !n.lowercase().endsWith(ext)) n.substringBeforeLast('.', n).ifBlank { "stream" } + ext else n
         }

@@ -108,7 +108,10 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
     val j = e.job
     val state = stateText(e)
     val parts = if (j.partsTotal > 0) stringResource(R.string.stream_parts, Fmt.num(j.partsDone), Fmt.num(j.partsTotal)) else null
-    val failure = j.failureCode?.let { code -> runCatching { RefusalReason.valueOf(code) }.getOrNull() }?.let { refusalText(it) }
+    // Engine failure codes are RefusalReason names or StreamFailure names (NETWORK, HTTP, KEY, STORAGE …);
+    // an unmapped code still shows the engine's message, never a bare "Failed" (bug-streams 0.3.0).
+    val reason = j.failureCode?.let { code -> runCatching { RefusalReason.valueOf(code) }.getOrNull() }
+    val failure = reason?.let { refusalText(it) } ?: j.failure?.takeIf { it.isNotBlank() }?.let { Fmt.isolate(it.take(200)) }
     val description = listOfNotNull(j.fileName, j.qualityLabel, state, parts).joinToString(", ")
     Row(
         Modifier
@@ -162,11 +165,13 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
 @Composable
 fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String) -> Unit) {
     var probe by remember(pick) { mutableStateOf<StreamProbe?>(null) }
+    var attempt by remember(pick) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    LaunchedEffect(pick) {
+    LaunchedEffect(pick, attempt) {
+        probe = null
         probe = runCatching { AppGraph.streams.probe(pick.url, pick.headers) }
-            .getOrElse { StreamProbe(null, Refusal(RefusalReason.MALFORMED, it.message ?: "")) }
+            .getOrElse { StreamProbe(null, Refusal(RefusalReason.MALFORMED, it.message ?: it.javaClass.simpleName)) }
     }
     val p = probe
     if (p == null) {
@@ -191,5 +196,6 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
             }
         },
         onDismiss = onDismiss,
+        onRetry = { attempt++ },
     )
 }

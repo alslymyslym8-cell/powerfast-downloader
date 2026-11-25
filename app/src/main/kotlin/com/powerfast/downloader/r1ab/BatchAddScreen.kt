@@ -350,10 +350,22 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
                         var skipped = 0
                         var failed = 0
                         progress = 0 to todo.size
+                        var pickerOpened = false
                         for ((i, line) in todo.withIndex()) {
                             if (!isActive) break
                             val url = line.url ?: continue
                             try {
+                                // Integration R1 (bug-streams open point): an HLS/DASH link never skips the quality picker.
+                                // The first one opens the picker; later ones are queued and end as "Choose quality" in
+                                // Details (bug-discovery STREAM_DETAIL), never as a plain playlist file.
+                                if (line.kind != LinkLines.Kind.MAGNET && !pickerOpened &&
+                                    com.powerfast.downloader.integration.StreamHandoff.isManifest(url, null, line.fileName)) {
+                                    com.powerfast.downloader.integration.StreamHandoff.openPicker(context, com.powerfast.downloader.integration.StreamHandoff.Pending(url, request(url).headers, line.fileName))
+                                    pickerOpened = true
+                                    added++
+                                    progress = (i + 1) to todo.size
+                                    continue
+                                }
                                 if (line.kind == LinkLines.Kind.MAGNET) AppGraph.torrents.add(TorrentSource.Magnet(url)) else api.add(request(url), options)
                                 added++
                             } catch (e: DuplicateLinkException) {

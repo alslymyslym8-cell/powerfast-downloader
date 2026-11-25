@@ -92,15 +92,26 @@ object StreamHandoff {
 
     fun take(token: Long): Pending? = pending.remove(token)
 
-    fun isManifest(url: String, mime: String?): Boolean = com.powerfast.browser.logic.BridgeListRules.isManifest(url, mime)
+    /** Opens the quality picker in MainActivity for [p] (the link stays in memory; only the token is in the intent). */
+    fun openPicker(context: android.content.Context, p: Pending) {
+        val token = put(p)
+        context.startActivity(
+            Intent(context, MainActivity::class.java)
+                .setAction(MainActivity.ACTION_PICK_STREAM)
+                .putExtra(MainActivity.EXTRA_STREAM_TOKEN, token)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
 
     /**
-     * Browser hand-off (BUG-BROWSER-0.3.0 #6): a manifest found by its Content-Type can live at an URL without
-     * an extension; the browser then names it "….m3u8" / "….mpd", so the file name decides too. Otherwise the
-     * playlist text was downloaded as a plain file instead of opening the quality picker.
+     * Integration R1: the ONE manifest decision of the app is [StreamRouting] (bug-streams: type, URL, suggested
+     * name; a superset of team r1b's BridgeListRules.isManifest). Every entry point (browser hand-off, add sheet,
+     * quick add, batch, intents) calls this or StreamRouting directly.
      */
-    fun isManifestHandOff(url: String, fileName: String?, mime: String? = null): Boolean =
-        isManifest(url, mime) || (fileName != null && fileName.lowercase().let { it.endsWith(".m3u8") || it.endsWith(".mpd") })
+    fun isManifest(url: String, mime: String?, fileName: String? = null): Boolean = StreamRouting.isStream(url, mime, fileName)
+
+    /** Browser hand-off (BUG-BROWSER-0.3.0 #6): kept as a name for bug-browser's test; same decision as [isManifest]. */
+    fun isManifestHandOff(url: String, fileName: String?, mime: String? = null): Boolean = isManifest(url, mime, fileName)
 }
 
 /** Main process side. */
@@ -149,15 +160,15 @@ class BrowserBridgeService : Service() {
                 val url = b.getString(BridgeProtocol.K_URL).orEmpty()
                 val name = b.getString(BridgeProtocol.K_NAME)
                 val headers = BridgeProtocol.headers(b)
-                if (StreamHandoff.isManifestHandOff(url, name, b.getString(BridgeProtocol.K_MIME))) {
+                // bug-streams 0.3.0: tokenised CDN manifests have no extension. Decide by the MIME type the browser saw
+                // (K_MIME, sent by MIME-aware clients), the suggested name (*.m3u8 / *.mpd), and — when nothing tells —
+                // the first bytes of the body (#EXTM3U, <MPD).
+                val mime = b.getString(BridgeProtocol.K_MIME)
+                val isStream = StreamHandoff.isManifest(url, mime, name) ||
+                    (StreamRouting.worthSniffing(url, name, mime) && AppGraph.streams.sniff(url, headers) != null)
+                if (isStream) {
                     // HLS/DASH: the user picks the quality in the main app (QualityPickerSheet); no silent start.
-                    val token = StreamHandoff.put(StreamHandoff.Pending(url, headers, name))
-                    startActivity(
-                        Intent(this, MainActivity::class.java)
-                            .setAction(MainActivity.ACTION_PICK_STREAM)
-                            .putExtra(MainActivity.EXTRA_STREAM_TOKEN, token)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                    )
+                    StreamHandoff.openPicker(this, StreamHandoff.Pending(url, headers, name))
                     out.putLong(BridgeProtocol.K_ID, 0)
                 } else {
                     out.putLong(BridgeProtocol.K_ID, api.add(AddRequest(url = url, fileName = name, headers = headers)))

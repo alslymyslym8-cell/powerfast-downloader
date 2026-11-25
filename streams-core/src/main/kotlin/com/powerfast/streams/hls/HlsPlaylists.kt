@@ -81,6 +81,8 @@ data class HlsMasterPlaylist(
     val media: List<HlsMedia>,
     val sessionKeys: List<HlsKey>,
     val iFrameVariantCount: Int,
+    /** EXT-X-DEFINE variables of the master; media playlists may IMPORT them (RFC 8216bis §4.4.2.3). */
+    val defines: Map<String, String> = emptyMap(),
 ) : HlsPlaylist()
 
 data class HlsMediaPlaylist(
@@ -105,13 +107,13 @@ data class HlsMediaPlaylist(
 /**
  * HLS playlist parser (RFC 8216 / draft-pantos-hls-rfc8216bis): master and media playlists, alternate
  * renditions (EXT-X-MEDIA), init sections (EXT-X-MAP), byte ranges, discontinuities, keys, gaps,
- * EXT-X-ENDLIST vs live. Unknown tags are ignored (§4.1). Variable substitution (EXT-X-DEFINE NAME/VALUE)
- * is applied; IMPORT and QUERYPARAM defines are left unresolved.
+ * EXT-X-ENDLIST vs live. Unknown tags are ignored (§4.1). Variable substitution (EXT-X-DEFINE) is applied for
+ * NAME/VALUE, QUERYPARAM (from the playlist URL's query) and IMPORT (from the master's variables, [parse] imports).
  */
 object HlsParser {
     private const val MAX_LINES = 2_000_000
 
-    fun parse(text: String, baseUrl: String): HlsPlaylist {
+    fun parse(text: String, baseUrl: String, imports: Map<String, String> = emptyMap()): HlsPlaylist {
         val lines = text.removePrefix("﻿").lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
         if (lines.isEmpty() || lines.first() != "#EXTM3U") {
             throw StreamRefusedException(RefusalReason.NOT_A_STREAM, "not an HLS playlist (no #EXTM3U)")
@@ -119,7 +121,7 @@ object HlsParser {
         if (lines.size > MAX_LINES) throw StreamRefusedException(RefusalReason.MALFORMED, "playlist too large")
         val defines = HashMap<String, String>()
         val isMaster = lines.any { it.startsWith("#EXT-X-STREAM-INF") }
-        return if (isMaster) parseMaster(lines, baseUrl, defines) else parseMedia(lines, baseUrl, defines)
+        return if (isMaster) parseMaster(lines, baseUrl, defines, imports) else parseMedia(lines, baseUrl, defines, imports)
     }
 
     private fun substitute(s: String, defines: Map<String, String>): String {
@@ -127,14 +129,24 @@ object HlsParser {
         return Regex("\\{\\$([A-Za-z0-9_-]+)}").replace(s) { m -> defines[m.groupValues[1]] ?: m.value }
     }
 
-    private fun define(line: String, defines: MutableMap<String, String>) {
+    private fun define(line: String, base: String, defines: MutableMap<String, String>, imports: Map<String, String>) {
         val a = AttributeList.parse(line.substringAfter(':'))
-        val name = a["NAME"] ?: return
-        val value = a["VALUE"] ?: return
-        defines[name] = value
+        a["NAME"]?.let { name -> a["VALUE"]?.let { defines[name] = it }; return }
+        a["QUERYPARAM"]?.let { q -> queryParam(base, q)?.let { defines[q] = it }; return }
+        a["IMPORT"]?.let { i -> imports[i]?.let { defines[i] = it } }
     }
 
-    private fun parseMaster(lines: List<String>, base: String, defines: MutableMap<String, String>): HlsMasterPlaylist {
+    /** Value of query parameter [name] of [url] (decoded), or null. */
+    internal fun queryParam(url: String, name: String): String? {
+        val q = url.substringBefore('#').substringAfter('?', "")
+        if (q.isEmpty()) return null
+        return q.split('&').firstNotNullOfOrNull { p ->
+            val k = p.substringBefore('=')
+            if (k == name) runCatching { java.net.URLDecoder.decode(p.substringAfter('=', ""), "UTF-8") }.getOrNull() else null
+        }
+    }
+
+    private fun parseMaster(lines: List<String>, base: String, defines: MutableMap<String, String>, imports: Map<String, String>): HlsMasterPlaylist {
         val variants = ArrayList<HlsVariantStream>()
         val media = ArrayList<HlsMedia>()
         val sessionKeys = ArrayList<HlsKey>()
@@ -143,7 +155,7 @@ object HlsParser {
         for (raw in lines) {
             val line = substitute(raw, defines)
             when {
-                line.startsWith("#EXT-X-DEFINE:") -> define(raw, defines)
+                line.startsWith("#EXT-X-DEFINE:") -> define(raw, base, defines, imports)
                 line.startsWith("#EXT-X-STREAM-INF:") -> pending = AttributeList.parse(line.substringAfter(':'))
                 line.startsWith("#EXT-X-I-FRAME-STREAM-INF") -> iFrames++
                 line.startsWith("#EXT-X-MEDIA:") -> {
@@ -185,7 +197,7 @@ object HlsParser {
                 }
             }
         }
-        return HlsMasterPlaylist(base, variants, media, sessionKeys, iFrames)
+        return HlsMasterPlaylist(base, variants, media, sessionKeys, iFrames, defines.toMap())
     }
 
     internal fun parseKey(line: String, base: String): HlsKey {
@@ -210,17 +222,20 @@ object HlsParser {
         return ByteArray(16) { i -> padded.substring(i * 2, i * 2 + 2).toInt(16).toByte() }
     }
 
-    /** `n[@o]`; without `@o` the range starts where the previous range of the same resource ended. */
+    /**
+     * `n[@o]`; without `@o` the range starts where the previous range of the same resource ended, or at 0 for
+     * the first range of a resource (as players do; RFC 8216 leaves that case undefined).
+     */
     private fun parseByteRange(spec: String, previousEnd: Long?): ByteRange {
         val len = spec.substringBefore('@').trim().toLongOrNull()
-        val off = if (spec.contains('@')) spec.substringAfter('@').trim().toLongOrNull() else previousEnd
+        val off = if (spec.contains('@')) spec.substringAfter('@').trim().toLongOrNull() else (previousEnd ?: 0L)
         if (len == null || len <= 0 || off == null || off < 0) {
             throw StreamRefusedException(RefusalReason.MALFORMED, "bad EXT-X-BYTERANGE '$spec'")
         }
         return ByteRange(off, len)
     }
 
-    private fun parseMedia(lines: List<String>, base: String, defines: MutableMap<String, String>): HlsMediaPlaylist {
+    private fun parseMedia(lines: List<String>, base: String, defines: MutableMap<String, String>, imports: Map<String, String>): HlsMediaPlaylist {
         var target: Double? = null
         var mediaSeq = 0L
         var discSeq = 0L
@@ -244,7 +259,7 @@ object HlsParser {
         for (raw in lines) {
             val line = substitute(raw, defines)
             when {
-                line.startsWith("#EXT-X-DEFINE:") -> define(raw, defines)
+                line.startsWith("#EXT-X-DEFINE:") -> define(raw, base, defines, imports)
                 line.startsWith("#EXT-X-TARGETDURATION:") -> target = line.substringAfter(':').trim().toDoubleOrNull()
                 line.startsWith("#EXT-X-MEDIA-SEQUENCE:") -> mediaSeq = line.substringAfter(':').trim().toLongOrNull() ?: 0
                 line.startsWith("#EXT-X-DISCONTINUITY-SEQUENCE:") -> discSeq = line.substringAfter(':').trim().toLongOrNull() ?: 0

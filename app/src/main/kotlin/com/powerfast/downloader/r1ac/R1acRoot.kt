@@ -277,7 +277,13 @@ fun R1acRootEffects(items: List<DownloadItem>, onOpenSettings: () -> Unit, onOpe
                 },
                 confirmButton = {
                     TextButton(onClick = {
-                        val text = links.joinToString("\n")
+                        // Integration R1 (bug-streams open point): the first HLS/DASH link opens the quality picker;
+                        // the rest are imported (a manifest task ends as "Choose quality" in Details, STREAM_DETAIL).
+                        val firstStream = links.firstOrNull { com.powerfast.downloader.integration.StreamHandoff.isManifest(it, null) }
+                        if (firstStream != null) {
+                            runCatching { com.powerfast.downloader.integration.StreamHandoff.openPicker(context, com.powerfast.downloader.integration.StreamHandoff.Pending(firstStream, emptyMap(), null)) }
+                        }
+                        val text = links.filter { it != firstStream }.joinToString("\n")
                         R1acNav.batch = null
                         scope.launch {
                             runCatching { AppGraph.api.importLinks(text) }

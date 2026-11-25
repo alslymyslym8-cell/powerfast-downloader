@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -67,10 +68,20 @@ fun QualityPickerSheet(
     onDismiss: () -> Unit,
     showSubtitles: Boolean = true,
     preferredLanguages: List<String> = listOf(Locale.getDefault().language),
+    /** Shown as "Try again" on a refusal that may pass on a second read (network, expired link, unreadable playlist). */
+    onRetry: (() -> Unit)? = null,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        QualityPickerContent(manifest, refusal, onDownload, onDismiss, showSubtitles, preferredLanguages)
+        QualityPickerContent(manifest, refusal, onDownload, onDismiss, showSubtitles, preferredLanguages, onRetry)
     }
+}
+
+/** Test tags for the emulator end-to-end tests (branch e2e-media). */
+object QualityPickerTags {
+    const val PICKER = "pf_quality_picker"
+    const val REFUSAL = "pf_stream_refusal"
+    const val REFUSAL_DETAIL = "pf_stream_refusal_detail"
+    const val DOWNLOAD = "pf_stream_download"
 }
 
 /** Unicode isolate so codec and size strings keep their order inside Arabic text (RTL). */
@@ -88,6 +99,7 @@ fun refusalText(reason: RefusalReason): String = stringResource(
         RefusalReason.AUTHENTICATION_REQUIRED -> R.string.pf_streams_refused_auth
         RefusalReason.LINK_EXPIRED -> R.string.pf_streams_refused_expired
         RefusalReason.DETECTED_ONLY -> R.string.pf_streams_refused_detected_only
+        RefusalReason.NETWORK -> R.string.pf_streams_refused_network
     },
 )
 
@@ -118,10 +130,11 @@ fun QualityPickerContent(
     onDismiss: () -> Unit,
     showSubtitles: Boolean = true,
     preferredLanguages: List<String> = listOf(Locale.getDefault().language),
+    onRetry: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().testTag(QualityPickerTags.PICKER).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // Audit UI-9: a manifest without variants would crash on variants.first(); show it as malformed instead.
@@ -129,9 +142,23 @@ fun QualityPickerContent(
             ?: if (manifest != null && manifest.variants.isEmpty()) Refusal(RefusalReason.MALFORMED, "no variants") else null
         if (manifest == null || blocked != null) {
             Text(stringResource(R.string.pf_streams_refused_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
-            if (blocked != null) Text(refusalText(blocked.reason), style = MaterialTheme.typography.bodyLarge)
+            if (blocked != null) Text(refusalText(blocked.reason), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag(QualityPickerTags.REFUSAL))
+            // The technical cause (HTTP status, DNS / TLS / proxy error, parser finding): never a bare "could not be read".
+            val detail = blocked?.let { r -> r.message.takeIf { it.isNotBlank() && it != r.reason.name } }
+            detail?.let { msg ->
+                Text(
+                    stringResource(R.string.pf_streams_refusal_detail, ltr(msg.take(300))),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag(QualityPickerTags.REFUSAL_DETAIL),
+                )
+            }
             (blocked?.protection ?: manifest?.protection)?.takeIf { it.cls != ProtectionClass.UNENCRYPTED }?.let {
                 Text(protectionClassText(it.cls) + (it.system?.let { s -> " · " + ltr(s) } ?: ""), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            val retryable = blocked == null || blocked.reason in RETRYABLE
+            if (onRetry != null && retryable) {
+                Button(onClick = onRetry, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.pf_streams_retry)) }
             }
             OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.pf_streams_close)) }
             return@Column
@@ -219,13 +246,15 @@ fun QualityPickerContent(
         val size = sizeOf(selected)
         Button(
             onClick = { onDownload(QualityChoice(selected, audio, subs.toList())) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(QualityPickerTags.DOWNLOAD),
         ) {
             Text(if (size != null) stringResource(R.string.pf_streams_download_size, ltr(size)) else stringResource(R.string.pf_streams_download))
         }
         OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.pf_streams_cancel)) }
     }
 }
+
+private val RETRYABLE = setOf(RefusalReason.NETWORK, RefusalReason.LINK_EXPIRED, RefusalReason.MALFORMED, RefusalReason.AUTHENTICATION_REQUIRED)
 
 /** Audio renditions that are separate playlists (HLS) or representations (DASH) for [v]. */
 private fun QualitySelectorAudioOptions(m: StreamManifest, v: StreamVariant): List<StreamRendition> =

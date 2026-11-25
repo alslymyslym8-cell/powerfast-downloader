@@ -72,9 +72,10 @@ class StreamMergeService : Service() {
         try {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, foregroundType())
         } catch (e: Exception) {
-            // E.g. Android 15 mediaProcessing budget used up (ForegroundServiceStartNotAllowedException) or a type the
-            // system refuses: the merge already runs inline in the caller; do not crash the process (audit ANDROID-4).
-            Log.w(TAG, "startForeground refused; merging without the service", e)
+            // Android 14/15 can refuse here (mediaProcessing budget used up, type not allowed, background start):
+            // never crash the app; the merge runs inline in the engine and goes on without the service
+            // (audit ANDROID-4 and bug-streams 0.3.0: one guard).
+            Log.w(TAG, "startForeground refused (${e.javaClass.simpleName}); merging without the merge service")
             stopSelf()
         }
         return START_NOT_STICKY

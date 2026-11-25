@@ -8,6 +8,8 @@ data class Finding(
     val confidence: Double,
     val method: DetectionMethod,
     val detail: String,
+    /** False when the finding comes from an unverified (evidence class F) signature rule. */
+    val verified: Boolean = true,
 )
 
 /** Inputs every content detector sees. [head] may be shorter than requested (truncated input). */

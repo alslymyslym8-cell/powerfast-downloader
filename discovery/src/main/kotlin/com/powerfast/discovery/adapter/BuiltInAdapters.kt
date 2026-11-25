@@ -34,8 +34,9 @@ object BuiltInAdapters {
             requiredDependencies = listOf(AdapterDependency("okhttp", "5.1.0", "Apache-2.0", bundled = false)),
             androidCompatibility = AndroidCompatibility.COMPATIBLE,
             capabilities = caps(
-                Capability.DOWNLOAD to SupportStatus.FULLY_SUPPORTED,
-                Capability.RESUME to SupportStatus.FULLY_SUPPORTED,
+                // D-107 (2): the :core evidence is JVM tests in CI; 'Fully Supported' needs an emulator or device run.
+                Capability.DOWNLOAD to SupportStatus.PARTIALLY_SUPPORTED,
+                Capability.RESUME to SupportStatus.PARTIALLY_SUPPORTED,
             ),
             securityRequirements = listOf(
                 "TLS certificate validation always on (never disabled)",

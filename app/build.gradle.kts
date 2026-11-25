@@ -83,6 +83,8 @@ dependencies {
     implementation(project(":torrent"))
     implementation(project(":streams"))
     implementation(project(":browser"))
+    // Self-update (ADR-015): manifest check, verification, PackageInstaller session, update sheet.
+    implementation(project(":updater"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

@@ -151,13 +151,20 @@
                 <data android:scheme="magnet" />
             </intent-filter>
 
-            <!-- R1b torrent (A-0294): .torrent files by type (file managers, downloads, share sheet). -->
+            <!-- R1b torrent (A-0294): .torrent files by type (file managers, downloads). -->
             <intent-filter android:label="@string/action_add_torrent">
                 <action android:name="android.intent.action.VIEW" />
-                <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
+                <data android:mimeType="application/x-bittorrent" />
+            </intent-filter>
+
+            <!-- Share sheet: ACTION_SEND carries the file in EXTRA_STREAM and has no data URI, so a filter that
+                 names schemes never matches it (audit MODULES-07). Type only. -->
+            <intent-filter android:label="@string/action_add_torrent">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/x-bittorrent" />
             </intent-filter>
 

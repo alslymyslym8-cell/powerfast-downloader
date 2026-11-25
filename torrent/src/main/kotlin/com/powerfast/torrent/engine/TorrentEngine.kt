@@ -59,6 +59,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.libtorrent4j.AddTorrentParams
 import org.libtorrent4j.AlertListener
@@ -547,8 +549,22 @@ class TorrentEngine(
         return Array(v.size) { i -> if (fs.padFileAt(i)) Priority.IGNORE else Priority.fromSwig(v[i]) }
     }
 
+    /** One publish pass at a time (audit MODULES-05): see [publishFinished]. */
+    private val publishLock = Mutex()
+
     /** Publishes newly completed files to Download/PowerFast (MediaStore on 29+). */
     private suspend fun onFinished(id: String) {
+        publishLock.withLock { publishFinished(id) }
+    }
+
+    /**
+     * Runs under [publishLock]: TORRENT_FINISHED arrives again on every session start (files checked) and after a
+     * recheck, and remove-keeping-data publishes too; two passes at once both saw the same unpublished files and
+     * published them twice ("name (2)"). The record is updated on the [lt] thread from the latest copy, so a
+     * pause or limit change made during a long copy is not overwritten; each file is recorded as soon as it is
+     * published, so a failure later in the list does not make the earlier files publish again.
+     */
+    private suspend fun publishFinished(id: String) {
         val items = withContext(lt) {
             val th = handles[id]?.takeIf { it.isValid } ?: return@withContext null
             val rec = records[id] ?: return@withContext null
@@ -562,21 +578,33 @@ class TorrentEngine(
             }.map { i -> i to TorrentPublisher.Item(File(th.savePath(), fs.filePath(i)), fs.filePath(i)) }
         } ?: return
         if (items.isEmpty()) return
-        try {
-            val uris = publisher.publish(items.map { it.second })
-            val rec = records[id] ?: return
-            val updated = rec.copy(
-                completedAtMillis = rec.completedAtMillis ?: System.currentTimeMillis(),
-                publishedUris = rec.publishedUris + uris,
-                publishedFiles = rec.publishedFiles + items.map { it.first },
-            )
-            records[id] = updated
-            store.writeRecord(updated)
-            errors.remove(id)
-        } catch (t: Throwable) {
-            Log.e(TAG, "publish $id failed", t)
-            errors[id] = TorrentError(TorrentErrorKind.STORAGE, t.message)
+        var failure: Throwable? = null
+        for ((index, item) in items) {
+            val uri = try {
+                withContext(Dispatchers.IO) { publisher.publish(listOf(item)) }.single()
+            } catch (t: Throwable) {
+                Log.e(TAG, "publish $id failed", t)
+                failure = t
+                continue
+            }
+            val kept = withContext(lt) {
+                val rec = records[id] ?: return@withContext false
+                val updated = rec.copy(
+                    completedAtMillis = rec.completedAtMillis ?: System.currentTimeMillis(),
+                    publishedUris = rec.publishedUris + uri,
+                    publishedFiles = rec.publishedFiles + index,
+                )
+                records[id] = updated
+                store.writeRecord(updated)
+                true
+            }
+            if (!kept) {
+                // Removed (with its data) while the copy ran: do not leave an untracked copy behind.
+                withContext(Dispatchers.IO) { publisher.unpublish(listOf(uri)) }
+                return
+            }
         }
+        if (failure == null) errors.remove(id) else errors[id] = TorrentError(TorrentErrorKind.STORAGE, failure.message)
     }
 
     // ---------------------------------------------------------------- poll loop (lt thread)

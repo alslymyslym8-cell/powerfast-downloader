@@ -81,6 +81,9 @@ jobs:
       - name: R1b browser module (:browser, ADR-008/ADR-018)
         run: ./gradlew :browser:assembleDebug :browser:testDebugUnitTest --stacktrace
 
+      - name: Team R3 desktop-parity modules (pure JVM)
+        run: ./gradlew :r3-common:test --stacktrace
+
       - name: Collect APKs
         run: |
           mkdir -p dist
@@ -180,7 +183,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport :r3-common:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -196,7 +199,7 @@ jobs:
             browser/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :r3-common:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

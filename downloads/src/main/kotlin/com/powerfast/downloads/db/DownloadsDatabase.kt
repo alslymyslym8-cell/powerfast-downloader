@@ -15,8 +15,14 @@ import java.io.File
  * v2 (R1a increment 2): `source` (mirrors), `block_hash` (N-004), `event_log` (AR-09), new task/settings columns.
  */
 @Database(
-    entities = [TaskEntity::class, SegmentEntity::class, SettingsEntity::class, SourceEntity::class, BlockHashEntity::class, EventEntity::class],
-    version = 2,
+    entities = [
+        TaskEntity::class, SegmentEntity::class, SettingsEntity::class, SourceEntity::class, BlockHashEntity::class, EventEntity::class,
+        // v3 (team r2a): queues, per-task R2 options, dependencies, server profile, small state.
+        com.powerfast.downloads.r2a.QueueEntity::class, com.powerfast.downloads.r2a.TaskOptionEntity::class,
+        com.powerfast.downloads.r2a.TaskDepEntity::class, com.powerfast.downloads.r2a.ServerStatEntity::class,
+        com.powerfast.downloads.r2a.KvEntity::class,
+    ],
+    version = 3,
     exportSchema = true,
 )
 abstract class DownloadsDatabase : RoomDatabase() {
@@ -25,6 +31,9 @@ abstract class DownloadsDatabase : RoomDatabase() {
     abstract fun settings(): SettingsDao
 
     abstract fun events(): EventDao
+
+    /** v3 (team r2a). */
+    abstract fun r2a(): com.powerfast.downloads.r2a.R2aDao
 
     /** What [openWithRecovery] found at start-up (AR-10). */
     data class OpenReport(val corrupt: Boolean, val movedTo: String?, val reason: String?)
@@ -80,7 +89,7 @@ abstract class DownloadsDatabase : RoomDatabase() {
             } else {
                 Room.databaseBuilder(context.applicationContext, DownloadsDatabase::class.java, name)
             }
-            return b.addMigrations(MIGRATION_1_2)
+            return b.addMigrations(MIGRATION_1_2, com.powerfast.downloads.r2a.R2aMigration.MIGRATION_2_3)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(object : Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {

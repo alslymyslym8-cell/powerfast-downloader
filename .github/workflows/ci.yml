@@ -87,7 +87,7 @@ jobs:
         run: ./gradlew :updater:testDebugUnitTest :updater:assembleDebug --stacktrace
 
       - name: R4 modules (plug-ins, extractors, cloud, sources, recording, DRM lab) — JVM tests
-        run: ./gradlew :plugins:test :extractors:test :cloud:test :sources:test --stacktrace
+        run: ./gradlew :plugins:test :extractors:test :cloud:test :sources:test :recording:test --stacktrace
 
       - name: Collect APKs
         run: |

@@ -32,3 +32,4 @@ include(":plugins")      // plug-in manifest, signed data-only packages, permiss
 include(":extractors")   // generic + declarative extractors (JSON-LD, OpenGraph, HTML5, oEmbed, feeds, M3U), formats, playlists, subtitles, metadata
 include(":cloud")        // OAuth 2.0 + PKCE, Drive/Dropbox/OneDrive adapters, tus/S3/Google resumable uploads, relay, sync safety, encrypted backup
 include(":sources")      // research/open-data sources via official APIs; thunder, ed2k, IPFS, Gopher, Gemini text, NZB, yEnc parsers
+include(":recording")    // live stream detection and RECORD workflows (Icecast recorder, RTSP/SDP analysis, RTMP detection)

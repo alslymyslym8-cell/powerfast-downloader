@@ -1,0 +1,41 @@
+[
+ {
+  "ref": "1d96cdd0a7cd6b17330f8e848514508411512fbf",
+  "label": "baseline-1d96cdd-as-shipped",
+  "shim": "off"
+ },
+ {
+  "ref": "1d96cdd0a7cd6b17330f8e848514508411512fbf",
+  "label": "baseline-1d96cdd-cleartext-shim",
+  "shim": "on"
+ },
+ {
+  "ref": "7be4d76dc6cbff3a6f7499170aa3da21cbd14e71",
+  "label": "main-7be4d76",
+  "shim": "auto"
+ },
+ {
+  "ref": "bug-browser",
+  "label": "bug-browser",
+  "shim": "auto",
+  "optional": true
+ },
+ {
+  "ref": "bug-discovery",
+  "label": "bug-discovery",
+  "shim": "auto",
+  "optional": true
+ },
+ {
+  "ref": "bug-streams",
+  "label": "bug-streams",
+  "shim": "auto",
+  "optional": true
+ },
+ {
+  "ref": "integrate-r1",
+  "label": "integrate-r1",
+  "shim": "auto",
+  "optional": true
+ }
+]

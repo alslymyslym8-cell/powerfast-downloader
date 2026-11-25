@@ -60,6 +60,9 @@ android {
 
     lint {
         abortOnError = false
+        // Audit (ANDROID): lint the merged manifest and every library module (NewApi below minSdk 26, exported components).
+        checkDependencies = true
+        textReport = true
     }
 
     packaging {

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Audit ANDROID-2. allowBackup="false" covers Android 6–11. On Android 12+ some devices still copy app data in a
+     device-to-device transfer unless these rules exclude it. main.db holds secrets sealed with a Keystore key that never
+     leaves the device (Database_Design §4.6, CR-1): on a new phone they cannot be decrypted, so a copied proxy setting
+     would read as "no proxy" (fail-open, ADR-019) and copied logins would silently fail. Browser cookies (WebView data)
+     and the browser database must not move either. Nothing is backed up or transferred. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

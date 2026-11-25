@@ -221,6 +221,18 @@ jobs:
           PY
           echo "R1b Room schemas OK"
 
+
+      - name: Release build (minify off) and merged-manifest lint (ANDROID audit)
+        run: |
+          ./gradlew :app:assembleRelease --stacktrace
+          ./gradlew :app:lintDebug --continue --stacktrace || true
+          R=$(ls app/build/reports/lint-results-debug.txt 2>/dev/null || true)
+          if [ -n "$R" ]; then
+            grep -E "Error|Warning" "$R" | grep -E "NewApi|InlinedApi|Exported|Manifest|Permission|ForegroundService|Intent|Missing|Protected|Notification|Wrong|Unsafe|Scoped|Schedule|DataExtraction|AllowBackup" | sort | uniq -c | sort -rn | head -200 || true
+            echo "----- NewApi / errors (full) -----"
+            grep -B2 -A6 -E "\[(NewApi|MissingPermission|ForegroundServiceType|ForegroundServicePermission|UnspecifiedRegisterReceiverFlag|MissingClass|Instantiatable|ProtectedPermissions|MutableImplicitPendingIntent|UnsafeImplicitIntentLaunch|InlinedApi)\]" "$R" | head -600 || true
+          fi
+
   protocols:
     name: Protocol engines (:protocols-core — FTP/FTPS, SFTP/SCP, WebDAV, Metalink; D-109)
     runs-on: ubuntu-latest

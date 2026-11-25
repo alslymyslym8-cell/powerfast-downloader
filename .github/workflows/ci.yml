@@ -54,6 +54,9 @@ jobs:
       - name: R1a download service module (:downloads, D-101)
         run: ./gradlew :model:build :downloads:assembleDebug :downloads:testDebugUnitTest --stacktrace
 
+      - name: R1a list logic tests (:app JVM unit tests)
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
       - name: Room schema history is committed (migration safety, Database_Design)
         run: |
           # Compares the schema Room generated in this build with the committed one (as JSON, so
@@ -82,6 +85,9 @@ jobs:
 
       - name: R1b browser module (:browser, ADR-008/ADR-018)
         run: ./gradlew :browser:assembleDebug :browser:testDebugUnitTest --stacktrace
+
+      - name: Self-updater module (:updater, ADR-015) — JVM tests and AAR
+        run: ./gradlew :updater:testDebugUnitTest :updater:assembleDebug --stacktrace
 
       - name: Collect APKs
         run: |
@@ -151,6 +157,8 @@ jobs:
             streams-core/build/reports/tests/test/
             streams-core/build/test-results/test/
             browser/build/reports/tests/
+            updater/build/reports/tests/
+            updater/build/test-results/
           if-no-files-found: warn
 
       - name: Upload Room schema (main.db; commit it to downloads/schemas when it changes)
@@ -229,7 +237,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport :updater:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -245,9 +253,10 @@ jobs:
             streams-core/build/reports/dependency-license/
             streams/build/reports/dependency-license/
             browser/build/reports/dependency-license/
+            updater/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :updater:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

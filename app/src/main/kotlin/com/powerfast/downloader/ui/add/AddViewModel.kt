@@ -64,6 +64,11 @@ class AddViewModel : ViewModel() {
     var checksumValue by mutableStateOf("")
     var scheduledAtMillis by mutableStateOf<Long?>(null)
     var advancedOpen by mutableStateOf(false)
+    /** C-0105: free request headers, one "Name: value" per line. */
+    var extraHeaders by mutableStateOf("")
+    /** C-0133: keep the connections and network rule of this add as the defaults. */
+    var rememberSettings by mutableStateOf(false)
+    val extraHeadersValid: Boolean get() = com.powerfast.downloader.ui.inc3.ListLogic.parseHeaderLines(extraHeaders).second.isEmpty()
     var duplicate by mutableStateOf<DownloadItem?>(null)
         private set
     var busy by mutableStateOf(false)
@@ -94,6 +99,8 @@ class AddViewModel : ViewModel() {
         checksumValue = ""
         scheduledAtMillis = null
         advancedOpen = false
+        extraHeaders = ""
+        rememberSettings = false
         duplicate = null
         busy = false
         route = null
@@ -108,7 +115,7 @@ class AddViewModel : ViewModel() {
             return v.isEmpty() || (v.length == checksumAlgo.hexLength && v.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' })
         }
 
-    val canSubmit: Boolean get() = urlValid && checksumValid && !busy && probe !is ProbeUi.Loading
+    val canSubmit: Boolean get() = urlValid && checksumValid && extraHeadersValid && !busy && probe !is ProbeUi.Loading
 
     fun onUrlChange(value: String) {
         url = value
@@ -170,6 +177,7 @@ class AddViewModel : ViewModel() {
     }
 
     fun headers(): Map<String, String> = buildMap {
+        putAll(com.powerfast.downloader.ui.inc3.ListLogic.parseHeaderLines(extraHeaders).first)
         if (referer.isNotBlank()) put("Referer", referer.trim())
         if (cookie.isNotBlank()) put("Cookie", cookie.trim())
         if (userAgent.isNotBlank()) put("User-Agent", userAgent.trim())
@@ -208,7 +216,14 @@ class AddViewModel : ViewModel() {
         )
         viewModelScope.launch {
             runCatching { api.add(request) }
-                .onSuccess { onAdded(request.fileName ?: cleanUrl) }
+                .onSuccess {
+                    if (rememberSettings) {
+                        val c = connections
+                        val rule = networkRule
+                        runCatching { api.updateSettings { it.copy(defaultConnections = c, networkRule = rule) } }
+                    }
+                    onAdded(request.fileName ?: cleanUrl)
+                }
                 .onFailure { onError(it.message ?: it.javaClass.simpleName) }
             busy = false
         }

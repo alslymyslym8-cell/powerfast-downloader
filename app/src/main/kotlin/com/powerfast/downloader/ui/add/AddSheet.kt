@@ -172,6 +172,8 @@ fun AddSheet(
             }
             if (vm.advancedOpen) {
                 AdvancedOptions(vm, onPickTime = { showTimePicker = true })
+                // C-0133
+                SwitchRow(stringResource(R.string.r1a_add_remember), vm.rememberSettings, supporting = stringResource(R.string.r1a_add_remember_note)) { vm.rememberSettings = it }
             }
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)) {
@@ -319,6 +321,18 @@ private fun AdvancedOptions(vm: AddViewModel, onPickTime: () -> Unit) {
         LtrField(vm.referer, { vm.referer = it }, stringResource(R.string.add_referer))
         LtrField(vm.cookie, { vm.cookie = it }, stringResource(R.string.add_cookie))
         LtrField(vm.userAgent, { vm.userAgent = it }, stringResource(R.string.add_user_agent), placeholder = stringResource(R.string.add_user_agent_hint))
+        // C-0105: any other request header.
+        OutlinedTextField(
+            value = vm.extraHeaders,
+            onValueChange = { vm.extraHeaders = it },
+            label = { Text(stringResource(R.string.r1a_edit_headers)) },
+            minLines = 2,
+            maxLines = 5,
+            isError = !vm.extraHeadersValid,
+            supportingText = { Text(stringResource(R.string.r1a_edit_headers_note)) },
+            textStyle = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         SectionTitle(stringResource(R.string.add_checksum))
         Text(stringResource(R.string.add_checksum_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

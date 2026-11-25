@@ -2,7 +2,11 @@ package com.powerfast.downloader.ui.list
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -81,6 +85,18 @@ import com.powerfast.downloader.ui.common.Platform
 import com.powerfast.downloader.ui.common.States
 import com.powerfast.downloader.ui.common.DeleteConfirmDialog
 import com.powerfast.downloader.ui.common.speedText
+import com.powerfast.downloader.ui.inc3.FilterSortSheet
+import com.powerfast.downloader.ui.inc3.ListDialog
+import com.powerfast.downloader.ui.inc3.ListDialogHost
+import com.powerfast.downloader.ui.inc3.ListLogic
+import com.powerfast.downloader.ui.inc3.ListPrefs
+import com.powerfast.downloader.ui.inc3.ListPrefsStore
+import com.powerfast.downloader.ui.inc3.QuickOptionsSheet
+import com.powerfast.downloader.ui.inc3.RowMenuLogic
+import com.powerfast.downloader.ui.inc3.RowMenuSheet
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadState
 import kotlinx.coroutines.launch
@@ -104,6 +120,7 @@ fun DownloadsScreen(
     /** R1b: the Streams section (HLS / DASH jobs) above the tabs. */
     header: @Composable () -> Unit = {},
 ) {
+    val context0 = LocalContext.current
     val itemsOrNull by vm.items.collectAsStateWithLifecycle()
     val items = itemsOrNull ?: emptyList()
     val query by vm.query.collectAsStateWithLifecycle()
@@ -111,6 +128,15 @@ fun DownloadsScreen(
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(StatusFilter.ALL) }
     var deleteIds by remember { mutableStateOf<List<Long>?>(null) }
+    // R1a increment 3: list preferences, row menu, filter/sort, quick options, dialogs.
+    LaunchedEffect(Unit) { ListPrefsStore.load(context0) }
+    val prefs by ListPrefsStore.prefs.collectAsStateWithLifecycle()
+    val missing by vm.missing.collectAsStateWithLifecycle()
+    var menuFor by remember { mutableStateOf<Long?>(null) }
+    var dialog by remember { mutableStateOf<ListDialog?>(null) }
+    var filterOpen by rememberSaveable { mutableStateOf(false) }
+    var quickOpen by rememberSaveable { mutableStateOf(false) }
+    var mainMenu by remember { mutableStateOf(false) }
     val tabs = ListTab.entries
     val pager = rememberPagerState(initialPage = 0) { tabs.size }
     val scope = rememberCoroutineScope()
@@ -120,7 +146,8 @@ fun DownloadsScreen(
     val searched = if (key.isBlank()) items else items.filter { Fmt.searchKey(it.fileName).contains(key) || it.url.lowercase().contains(key) }
     fun visibleFor(tab: ListTab): List<DownloadItem> {
         val inTab = searched.filter { DownloadsViewModel.inTab(it, tab) }
-        return if (tab == ListTab.FINISHED) inTab else inTab.filter { matches(it, filter) }
+        val byStatus = if (tab == ListTab.FINISHED) inTab else inTab.filter { matches(it, filter) }
+        return ListLogic.apply(byStatus, prefs.query, System.currentTimeMillis(), java.time.ZoneId.systemDefault())
     }
     val currentVisible = visibleFor(tabs[pager.currentPage])
     val selectionMode = selection.isNotEmpty()
@@ -128,8 +155,7 @@ fun DownloadsScreen(
     BackHandler(enabled = selectionMode) { vm.clearSelection() }
     BackHandler(enabled = searchOpen && !selectionMode) { searchOpen = false; vm.setQuery("") }
 
-    Scaffold(
-        topBar = {
+    val bar: @Composable () -> Unit = {
             when {
                 selectionMode -> SelectionBar(
                     count = selection.size,
@@ -139,20 +165,43 @@ fun DownloadsScreen(
                     onPause = vm::pauseSelected,
                     onResume = vm::resumeSelected,
                     onDelete = { deleteIds = selection.toList() },
+                    onChangeAll = { dialog = ListDialog.ChangeAll(selection.toList()) },
                 )
                 searchOpen -> SearchBar(query = query, onQuery = vm::setQuery, onClose = { searchOpen = false; vm.setQuery("") })
                 else -> TopAppBar(
                     title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
                     actions = {
+                        if (!prefs.showFab) {
+                            IconButton(onClick = onAdd) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.action_add_download)) }
+                        }
                         IconButton(onClick = { searchOpen = true }) {
                             Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.action_search))
+                        }
+                        val filterLabel = stringResource(R.string.r1a_filter_title)
+                        IconButton(onClick = { filterOpen = true }) {
+                            BadgedBox(badge = { if (!prefs.query.isDefault) Badge { Text(Fmt.num(prefs.query.filterCount.coerceAtLeast(1))) } }) {
+                                Icon(Icons.Filled.FilterList, contentDescription = filterLabel)
+                            }
+                        }
+                        IconButton(onClick = { mainMenu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.action_more)) }
+                        DropdownMenu(expanded = mainMenu, onDismissRequest = { mainMenu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.action_start_all)) }, onClick = { mainMenu = false; vm.resumeAll() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.action_stop_all)) }, onClick = { mainMenu = false; vm.pauseAll() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.r1a_clear_finished_title)) }, onClick = { mainMenu = false; dialog = ListDialog.ClearFinished })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.r1a_delete_all_title)) }, onClick = { mainMenu = false; dialog = ListDialog.DeleteAll })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.r1a_quick_title)) }, onClick = { mainMenu = false; quickOpen = true })
                         }
                     },
                 )
             }
-        },
+    }
+
+    Scaffold(
+        topBar = { if (!prefs.barAtBottom) bar() },
+        // C-0126: the bar at the bottom must not reserve the status-bar inset.
+        bottomBar = { if (prefs.barAtBottom) Box(Modifier.consumeWindowInsets(WindowInsets.statusBars)) { bar() } },
         floatingActionButton = {
-            if (!selectionMode) {
+            if (!selectionMode && prefs.showFab) {
                 FloatingActionButton(onClick = onAdd) {
                     Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.action_add_download))
                 }
@@ -164,10 +213,11 @@ fun DownloadsScreen(
         Column(
             Modifier
                 .padding(padding)
+                .then(if (prefs.barAtBottom) Modifier.statusBarsPadding() else Modifier)
                 .fillMaxSize(),
         ) {
             if (AppGraph.isDemo) DemoBanner()
-            SummaryHeader(items, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll)
+            SummaryHeader(items, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll, showButtons = prefs.showHeaderButtons)
             header()
             PrimaryTabRow(selectedTabIndex = pager.currentPage) {
                 tabs.forEachIndexed { index, tab ->
@@ -209,15 +259,24 @@ fun DownloadsScreen(
                                     selected = item.id in selection,
                                     selectionMode = selectionMode,
                                     onClick = { if (selectionMode) vm.toggleSelection(item.id) else onDetails(item.id) },
-                                    onLongClick = { vm.toggleSelection(item.id) },
+                                    onLongClick = { if (prefs.longPressMenu && !selectionMode) menuFor = item.id else vm.toggleSelection(item.id) },
                                     onAction = { action ->
                                         when (action) {
-                                            RowAction.PAUSE -> { vm.pause(item.id); Platform.toast(context, context.getString(R.string.announce_paused)) }
+                                            // C-0124: a queued download asks "stop or start now?".
+                                            RowAction.PAUSE -> if (item.state == DownloadState.QUEUED) {
+                                                dialog = ListDialog.StopOrForce(item.id)
+                                            } else {
+                                                vm.pause(item.id); Platform.toast(context, context.getString(R.string.announce_paused))
+                                            }
                                             RowAction.RESUME -> vm.resume(item.id)
                                             RowAction.RETRY -> vm.retry(item.id)
-                                            RowAction.OPEN -> onOpen(item)
+                                            // C-0123: a finished download whose file is gone asks "open or download again?".
+                                            RowAction.OPEN -> if (item.id in missing) dialog = ListDialog.OpenOrAgain(item.id) else onOpen(item)
                                         }
                                     },
+                                    prefs = prefs,
+                                    fileMissing = item.id in missing,
+                                    onMenu = { menuFor = item.id },
                                     onWhy = { onDetails(item.id) },
                                     onDelete = { deleteIds = listOf(item.id) },
                                     modifier = Modifier.animateItem(),
@@ -230,6 +289,54 @@ fun DownloadsScreen(
             StorageFooter(items.size)
         }
     }
+
+    menuFor?.let { id ->
+        val item = items.firstOrNull { it.id == id }
+        if (item == null) {
+            LaunchedEffect(id) { menuFor = null }
+        } else {
+            RowMenuSheet(
+                item = item,
+                actions = RowMenuLogic.actionsFor(item, vm.queueIds(), fileMissing = id in missing),
+                onDismiss = { menuFor = null },
+                onAction = { a ->
+                    com.powerfast.downloader.ui.inc3.performMenuAction(
+                        a, item, vm, context, scope,
+                        onOpenWith = onOpen,
+                        onDialog = { dialog = it },
+                        onProperties = onDetails,
+                        onDelete = { deleteIds = listOf(it) },
+                    )
+                },
+            )
+        }
+    }
+
+    if (filterOpen) {
+        FilterSortSheet(
+            query = prefs.query,
+            onChange = { q -> ListPrefsStore.update(context, { it.copy(query = q) }) },
+            onApplyToQueue = {
+                val q = prefs.query
+                vm.applySortToQueue(q) {
+                    ListPrefsStore.update(context, { it.copy(query = q.copy(sort = com.powerfast.downloader.ui.inc3.SortKey.QUEUE, descending = false)) })
+                    Platform.toast(context, context.getString(R.string.r1a_sort_applied))
+                }
+            },
+            onDismiss = { filterOpen = false },
+        )
+    }
+
+    if (quickOpen) QuickOptionsSheet(vm, prefs, onDismiss = { quickOpen = false })
+
+    ListDialogHost(
+        dialog = dialog,
+        items = items,
+        vm = vm,
+        onOpen = onOpen,
+        onDeleteAll = { ids -> deleteIds = ids },
+        onDismiss = { dialog = null },
+    )
 
     deleteIds?.let { ids ->
         DeleteConfirmDialog(
@@ -250,7 +357,7 @@ private fun DemoBanner() {
 /** Header from Main.dc.html: total speed, active count, Start all / Stop all (C-0069, ADM places). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SummaryHeader(items: List<DownloadItem>, onStartAll: () -> Unit, onStopAll: () -> Unit) {
+private fun SummaryHeader(items: List<DownloadItem>, onStartAll: () -> Unit, onStopAll: () -> Unit, showButtons: Boolean = true) {
     val running = items.filter { it.state == DownloadState.RUNNING }
     val speed = running.sumOf { it.bytesPerSecond }
     FlowRow(
@@ -272,7 +379,7 @@ private fun SummaryHeader(items: List<DownloadItem>, onStartAll: () -> Unit, onS
                 style = MaterialTheme.typography.titleMedium,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (showButtons) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalButton(onClick = onStartAll) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(4.dp))
@@ -370,6 +477,7 @@ private fun SelectionBar(
     onPause: () -> Unit,
     onResume: () -> Unit,
     onDelete: () -> Unit,
+    onChangeAll: () -> Unit = {},
 ) {
     var menu by remember { mutableStateOf(false) }
     TopAppBar(
@@ -386,6 +494,7 @@ private fun SelectionBar(
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.action_select_all)) }, onClick = { menu = false; onSelectAll() })
                 DropdownMenuItem(text = { Text(stringResource(R.string.action_invert_selection)) }, onClick = { menu = false; onInvert() })
+                DropdownMenuItem(text = { Text(stringResource(R.string.r1a_change_all)) }, onClick = { menu = false; onChangeAll() })
             }
         },
     )

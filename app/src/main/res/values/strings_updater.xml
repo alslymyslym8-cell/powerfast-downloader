@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Self-update wiring strings (:updater has its own). Default resources are Arabic. -->
+<resources>
+    <string name="updater_check">البحث عن تحديث</string>
+    <string name="updater_check_note">يعرض الإصدار الجديد وما تغيّر فيه قبل أي تنزيل.</string>
+    <string name="updater_source">عنوان مصدر التحديث</string>
+    <string name="updater_source_unset">غير محدَّد — لن يُبحث عن تحديثات</string>
+    <string name="updater_source_note">عنوان https لملف التحديث (update-manifest.json)، أو عنوان واجهة إصدارات متوافقة مع GitHub. اتركه فارغًا لإيقاف التحديث.</string>
+    <string name="updater_source_hint">https://example.org/update-manifest.json</string>
+    <string name="updater_source_invalid">يجب أن يبدأ العنوان بـ https://</string>
+</resources>

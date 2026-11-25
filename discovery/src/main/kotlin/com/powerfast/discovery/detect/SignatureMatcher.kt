@@ -78,6 +78,11 @@ class SignatureMatcher(private val rules: List<SignatureRule>) {
         override val id = "signatures"
         override val producedFormatIds = rules.map { it.formatId }.toSet()
         override fun detect(input: ContentInput): List<Finding> = evaluate(input).filter { it.outcome == MatchOutcome.MATCH }
-            .map { Finding(it.rule.formatId, it.rule.confidence, DetectionMethod.MAGIC_BYTES, it.detail + if (it.rule.note.isNotEmpty()) ": ${it.rule.note}" else "") }
+            .map {
+                // An unverified rule is weak evidence: its weight is capped and the finding is marked.
+                val mark = if (it.rule.verified) "" else " (unverified rule, evidence class F)"
+                Finding(it.rule.formatId, it.rule.weight, DetectionMethod.MAGIC_BYTES,
+                    it.detail + mark + if (it.rule.note.isNotEmpty()) ": ${it.rule.note}" else "", it.rule.verified)
+            }
     }
 }

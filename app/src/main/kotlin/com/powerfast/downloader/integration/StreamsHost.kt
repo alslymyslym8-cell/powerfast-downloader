@@ -56,6 +56,8 @@ class StreamsHost(context: Context) {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val store = StreamRequestStore(app)
+    private val finishedStore = FinishedStreamStore(app)
+    private val finished = MutableStateFlow(finishedStore.all())
     private val publishLock = Mutex()
 
     val engine = StreamsEngine(
@@ -73,9 +75,7 @@ class StreamsHost(context: Context) {
     private val orphans = MutableStateFlow<List<StreamRequest>>(emptyList())
     private val handled = ConcurrentHashMap.newKeySet<Long>()
 
-    // r1b: finished jobs survive a restart; expired signed links are refreshed from the manifest.
-    private val history = StreamHistoryStore(app)
-    private val finished = MutableStateFlow(history.all())
+    // r1b: expired signed links are refreshed from the manifest (finished jobs: finishedStore above).
     private val refreshed = MutableStateFlow<Set<Long>>(emptySet())
     private val refreshCounts = ConcurrentHashMap<Long, Pair<Int, Int>>()
     private val refreshing = ConcurrentHashMap.newKeySet<Long>()
@@ -100,18 +100,24 @@ class StreamsHost(context: Context) {
 
     init {
         scope.launch {
-            val liveAndDead = kotlinx.coroutines.flow.combine(engine.jobs, published, publishFailed, orphans) { jobs, pub, failed, orph ->
+            val listed = kotlinx.coroutines.flow.combine(engine.jobs, published, publishFailed, orphans, finished) { jobs, pub, failed, orph, fin ->
                 val live = jobs.map { StreamEntry(it, pub[it.id].orEmpty(), it.id in failed) }
+                // Finished jobs of earlier runs (kept after a restart).
+                val old = fin.filter { f -> jobs.none { it.id == f.id } }.map { f ->
+                    StreamEntry(
+                        StreamJob(f.id, f.url, f.fileName, f.qualityLabel, StreamJobState.COMPLETED, bytes = f.bytes),
+                        publishedUris = f.uris,
+                        publishFailed = f.publishFailed,
+                    )
+                }
                 val dead = orph.filter { o -> jobs.none { it.id == o.id } }.map { o ->
                     StreamEntry(StreamJob(o.id, o.url, o.fileName, o.qualityLabel, StreamJobState.FAILED, failureCode = "RESTORE"), restoreFailed = true)
                 }
-                live + dead
+                (live + dead + old).sortedByDescending { it.job.id }
             }
-            kotlinx.coroutines.flow.combine(liveAndDead, finished, refreshed) { now, fin, refr ->
-                val old = fin.filter { f -> now.none { it.job.id == f.id } }.map { f ->
-                    StreamEntry(StreamJob(f.id, f.url, f.fileName, f.qualityLabel, StreamJobState.COMPLETED), f.uris, f.publishFailed)
-                }
-                (now.map { if (it.job.id in refr) it.copy(linkRefreshed = true) else it } + old).sortedByDescending { it.job.id }
+            // r1b: mark jobs whose playlist was refreshed after their links expired.
+            kotlinx.coroutines.flow.combine(listed, refreshed) { list, refr ->
+                if (refr.isEmpty()) list else list.map { if (it.job.id in refr) it.copy(linkRefreshed = true) else it }
             }.collect { entriesState.value = it }
         }
         scope.launch { engine.jobs.collect { onJobs(it) } }
@@ -169,7 +175,7 @@ class StreamsHost(context: Context) {
     fun dismiss(id: Long) {
         orphans.update { l -> l.filterNot { it.id == id } }
         published.update { it - id }
-        history.remove(id)
+        finishedStore.remove(id)
         finished.update { l -> l.filterNot { it.id == id } }
         entriesState.update { l -> l.filterNot { it.job.id == id } }
         store.remove(id)
@@ -200,12 +206,12 @@ class StreamsHost(context: Context) {
         }
         published.update { it + (j.id to uris) }
         if (failed) publishFailed.update { it + j.id }
-        runCatching {
-            history.put(FinishedStream(j.id, StreamRefreshRules.redactUrl(j.manifestUrl), j.fileName, j.qualityLabel, uris, failed, System.currentTimeMillis()))
-            finished.value = history.all()
-        }
         refreshCounts.remove(j.id)
         store.remove(j.id)
+        // The stored address has no query string or user-info (signed tokens are never kept, FinishedStreamCodec).
+        val record = FinishedStream(j.id, StreamRefreshRules.redactUrl(j.manifestUrl), j.fileName, j.qualityLabel, uris, failed, j.bytes, System.currentTimeMillis())
+        finishedStore.put(record)
+        finished.update { l -> FinishedStreamCodec.trim(l.filterNot { it.id == j.id } + record) }
     }
 
     /** Automatic refresh of expired signed links ([StreamRefreshRules]); bounded, and never for a paused job. */

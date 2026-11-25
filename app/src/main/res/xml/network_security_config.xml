@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D-113: plain http:// links and pages are allowed because users download from http servers and browse http
+     sites (every download manager allows this). TLS validation is never weakened: only the system trust store,
+     no user-added CAs, no pinning bypass. The UI marks http downloads as "not secure". -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -196,6 +196,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     fun close(t: TabState) {
         val i = tabs.indexOf(t)
         if (i < 0) return
+        R2bBrowser.onTabClosed(t) // Team R2b: reopen closed tab
         t.engineTab?.destroy(); t.engineTab = null
         tabs.removeAt(i)
         if (t.incognito && tabs.none { it.incognito }) engine.clearIncognitoData { }
@@ -226,6 +227,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     fun finishActivity() { onActivityFinishing(); activity.finish() }
 
     fun onActivityFinishing() {
+        R2bBrowser.onExit(this) // Team R2b: clear on exit
         if (tabs.any { it.incognito }) engine.clearIncognitoData { }
         saveTabs()
     }

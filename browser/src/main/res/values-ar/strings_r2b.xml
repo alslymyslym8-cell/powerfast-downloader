@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team R2b browser additions. -->
+<resources>
+    <string name="r2b_paste_and_go">لصق وانتقال</string>
+    <string name="r2b_clone_tab">تكرار هذا التبويب</string>
+    <string name="r2b_reopen_tab">إعادة فتح التبويب المغلق</string>
+    <string name="r2b_clear_on_exit">مسح بيانات التصفح عند الخروج</string>
+    <string name="r2b_clear_on_exit_sub">يُحذف السجل والكوكيز والذاكرة المؤقتة عند مغادرة المتصفح</string>
+</resources>

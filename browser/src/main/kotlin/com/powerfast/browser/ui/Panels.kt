@@ -165,6 +165,7 @@ internal fun OptionsPanel(c: BrowserController) {
             MenuRow(stringResource(R.string.network_log)) { c.screen = Screen.NETWORK; close() }
             HorizontalDivider()
         }
+        R2bMenuRows(c) { close() } // Team R2b
         MenuRow(stringResource(R.string.new_tab)) { c.newTab(null, false, false); close() }
         MenuRow(stringResource(R.string.new_incognito_tab)) { c.newTab(null, true, false); close() }
         MenuRow(stringResource(R.string.bookmarks)) { c.screen = Screen.BOOKMARKS; close() }

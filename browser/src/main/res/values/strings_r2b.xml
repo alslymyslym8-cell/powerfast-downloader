@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team R2b browser additions. -->
+<resources>
+    <string name="r2b_paste_and_go">Paste and go</string>
+    <string name="r2b_clone_tab">Duplicate this tab</string>
+    <string name="r2b_reopen_tab">Reopen closed tab</string>
+    <string name="r2b_clear_on_exit">Clear browsing data on exit</string>
+    <string name="r2b_clear_on_exit_sub">History, cookies and cache are deleted when you leave the browser</string>
+</resources>

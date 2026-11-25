@@ -76,7 +76,7 @@ class DiagnosticReportTest {
         assertTrue((top["evidence"] as List<*>).isNotEmpty())
         assertEquals("Unencrypted", (j["protection"] as Map<*, *>)["class"])
         val caps = j["capabilities"] as Map<*, *>
-        assertEquals("Fully Supported", (caps["DOWNLOAD"] as Map<*, *>)["status"])
+        assertEquals("Partially Supported", (caps["DOWNLOAD"] as Map<*, *>)["status"])
         assertEquals("core.http-segmented", (caps["DOWNLOAD"] as Map<*, *>)["adapter"])
         assertEquals("Detection Only", (caps["PLAY"] as Map<*, *>)["status"])
     }

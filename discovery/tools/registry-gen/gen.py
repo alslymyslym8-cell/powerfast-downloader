@@ -3,6 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from formats_def import FORMATS
 from sigs_def import SIGS
 from sig_sources import SIG_SOURCES
+from ext_sources import EXT_SOURCES
 
 OUT = sys.argv[1]
 DATE = "2026-11-19"      # day the detection tests first passed (last_verified of unchanged rows)
@@ -52,7 +53,20 @@ def w(name, header, rows, version=1, note="", schema=1, updated=DATE):
     print(name, len(rows))
 
 # ---------------- formats ----------------
+# Detection status rule (Decision D-107 (2), review D105 H-1, fix log part 1 H-1 (3)):
+#   'Partially Supported' needs a basis that a JVM test exercises AND a source for what is matched:
+#     signature    at least one signature rule of the format is verified (evidence class A or C)
+#     structural   a structural detector in code (StructuralDetectionTest)
+#     text-sniff   the text sniffer (TextSniffTest)
+#     extension:<tika|mime-db>  no content method, but Apache Tika or mime-db lists an extension of the format
+#   Without one the row is 'Unsupported' (evidence class F): the engine may still offer the format as a
+#   Probable candidate, but nothing in this repository proves that the identification is right.
+#   Nothing is 'Fully Supported': that needs functional tests on an emulator or device, and none exist yet.
+verified_by_fmt = {}
+for s_ in SIGS:
+    verified_by_fmt.setdefault(s_["format_id"], []).append(SIG_SOURCES[s_["id"]][0] != "F")
 rows = []
+lowered = []
 for f in FORMATS:
     m = []
     if f["id"] in sig_by_fmt: m.append("magic-bytes")
@@ -62,6 +76,13 @@ for f in FORMATS:
     if f["extensions"]: m.append("extension")
     if f["mime_types"]: m.append("mime-type")
     if f["parent"]: m.append("parent-refinement")
+    basis = []
+    if any(verified_by_fmt.get(f["id"], [])): basis.append("signature")
+    if f["id"] in STRUCTURAL: basis.append("structural")
+    if f["id"] in TEXT: basis.append("text-sniff")
+    if not content:
+        srcs = sorted({p for e in f["extensions"] for p in EXT_SOURCES[e.lower()].split("+") if p != "none"})
+        basis += ["extension:" + p for p in srcs]
     ev = []
     if f["id"] in sig_by_fmt: ev.append("SignatureCoverageTest")
     if f["id"] in STRUCTURAL: ev.append("StructuralDetectionTest")
@@ -72,18 +93,33 @@ for f in FORMATS:
         lim = (lim + "; " if lim else "") + "No content signature: identified from extension/MIME only, confidence capped below 'Identified'"
     else:
         lim = (lim + "; " if lim else "") + "Verified with synthetic byte fixtures only (no real-world sample corpus yet)"
+    unverified_ids = [x for x in sig_by_fmt.get(f["id"], []) if SIG_SOURCES[x][0] == "F"]
+    if unverified_ids:
+        lim += "; unverified signature rule(s), evidence class F: " + " ".join(unverified_ids) + " (weak evidence: Probable at most unless corroborated)"
+    if basis:
+        det, status = "Partially Supported", "Detection Only"
+        tstatus = "Passed (synthetic fixtures)" if content else "Passed (extension/MIME lookup only)"
+        lim += "; JVM tests only: no emulator or device run (D-107 (2))"
+    else:
+        det, status = "Unsupported", "Unsupported"
+        tstatus = "Not evidenced (unverified signature rule: the test proves the matcher, not the rule)" if content else "Not evidenced (extension/MIME not in Tika or mime-db)"
+        lim += "; detection status lowered: no sourced basis (D-107 (2), review D105 H-1)"
+        lowered.append(f["id"])
     analysis = "Partially Supported" if f["id"] in ("hls", "dash-mpd", "smooth-client-manifest", "hds-f4m", "zip") else "Unsupported"
     rows.append([f["id"], f["name"], f["category"], f["subcategory"], f["family"], f["parent"] or "",
                  "|".join(f["extensions"]), "|".join(f["mime_types"]), f["specification"], "|".join(m),
                  "none", "Compatible (pure JVM detection; no native code)", "", ENCRYPTION.get(f["id"], ""),
-                 "Detection Only", "Partially Supported", analysis, "Unsupported", "Unsupported", "Unsupported", "Unsupported",
-                 "Passed (synthetic fixtures)" if content else "Passed (extension/MIME lookup only)",
-                 "|".join(ev), lim, "docs/UNIVERSAL_ACQUISITION_ARCHITECTURE.md", "P1" if f["category"] in P1 else "P2", DATE])
+                 status, det, analysis, "Unsupported", "Unsupported", "Unsupported", "Unsupported",
+                 tstatus, "|".join(ev), "|".join(basis) if basis else "none", "C" if basis else "F",
+                 lim, "docs/UNIVERSAL_ACQUISITION_ARCHITECTURE.md", "P1" if f["category"] in P1 else "P2", DATE if basis else UPDATED])
+print("formats lowered to Unsupported:", len(lowered), " ".join(lowered))
 w("formats", ["id","name","category","subcategory","family","parent","extensions","mime_types","specification","detection_methods",
               "required_dependencies","android_compatibility","authentication","encryption","support_status","detection_support",
               "analysis_support","download_support","resume_support","processing_support","validation_support","test_status",
-              "test_evidence","known_limitations","documentation","priority","last_verified"], rows,
-  note="download_support is format-specific acquisition; generic byte transfer is a protocol capability (protocols.csv)")
+              "test_evidence","detection_basis","evidence_class","known_limitations","documentation","priority","last_verified"], rows, version=2, schema=2, updated=UPDATED,
+  note="download_support is format-specific acquisition; generic byte transfer is a protocol capability (protocols.csv); "
+       "statuses follow D-107 (2): JVM tests cap a capability at Partially Supported; detection_basis = signature (a verified rule) | structural | text-sniff | "
+       "extension:tika | extension:mime-db | none (evidence class F: status Unsupported)")
 
 # ---------------- extensions / mime ----------------
 ext = {}
@@ -93,8 +129,9 @@ for f in FORMATS:
         ext.setdefault(e.lower(), []).append(f["id"])
     for mt in f["mime_types"]:
         mime.setdefault(mt.lower(), []).append(f["id"])
-w("extensions", ["extension", "format_ids", "ambiguous"], [[e, "|".join(v), "true" if len(v) > 1 else "false"] for e, v in sorted(ext.items())],
-  note="generated from formats.csv; first format id is the default reading")
+w("extensions", ["extension", "format_ids", "ambiguous", "source"], [[e, "|".join(v), "true" if len(v) > 1 else "false", EXT_SOURCES[e]] for e, v in sorted(ext.items())],
+  version=2, schema=2, updated=UPDATED,
+  note="generated from formats.csv; first format id is the default reading; source = tika | mime-db | tika+mime-db | none (Apache Tika globs @6ef8f50, mime-db @ba120a7; none = model knowledge, class F)")
 w("mime_types", ["mime_type", "format_ids", "generic"], [[m, "|".join(v), "true" if m in ("application/octet-stream", "application/zip", "text/plain", "application/json", "application/xml", "text/xml") else "false"] for m, v in sorted(mime.items())],
   note="generated from formats.csv; generic types carry little evidence")
 
@@ -124,13 +161,28 @@ w("signatures", ["id", "format_id", "clauses", "confidence", "verified", "eviden
 
 # ---------------- protocols ----------------
 P = []
+# Schemes that a JVM test names (UrlResolverTest, RegistryConsistencyTest.protocolRegistryCoversTheBriefAndStaysHonest and the
+# pipeline tests). A protocol none of whose schemes is in this set gets detection 'Unsupported' (review D105 H-2, fix log
+# "For the :discovery owner" item 2). RegistryConsistencyTest.protocolDetectionClaimsAreBackedByATest keeps the same list.
+TESTED_SCHEMES = set("http https ftp ftps sftp smb dav davs magnet ed2k ipfs ipns rtmp rtmps rtsp srt data blob rist mms news file content udp".split())
+# Detection that does not go through a scheme but is exercised by a test.
+NON_SCHEME_DETECTION = {"bittorrent": "SignatureCoverageTest (.torrent rules, sourced)", "metalink": "TextSniffTest (Metalink XML)"}
+NOT_TESTED = "Scheme recognition is not exercised by any test: self-reported status lowered (D-107 (2), review D105 H-2)"
 def PR(id, name, schemes, cat, port, spec, det, dl, res, adapter, android, auth, lim, status):
-    P.append([id, name, schemes, cat, port, spec, det, "Detection Only" if False else dl, res, adapter, android, auth, lim, status, DATE])
+    cap = lambda x: "Partially Supported" if x == "Fully Supported" else x   # D-107 (2): JVM tests cap a capability at Partially Supported
+    det, dl, res = cap(det), cap(dl), cap(res)
+    tested = any(x in TESTED_SCHEMES for x in schemes.split("|") if x) or id in NON_SCHEME_DETECTION
+    if det != "Unsupported" and not tested:
+        det = "Unsupported"
+        lim = lim + "; " + NOT_TESTED
+        if status not in ("Requires External Dependency",) or id == "http3":
+            status = "Unsupported"
+    P.append([id, name, schemes, cat, port, spec, det, dl, res, adapter, android, auth, lim, status, DATE if tested else UPDATED])
 CORE_EV = ":core EngineTest, KillResumeTest, OT-1..OT-6 (CI run 44448173078, commit 7e7eb48)"
 PR("http", "HTTP/1.1 and HTTP/2", "http", "web", "80", "RFC 9110 / 9112 / 9113", "Fully Supported", "Fully Supported", "Fully Supported", "core.http-segmented",
-   "Compatible (OkHttp)", "Optional (cookies/Authorization: R1a wiring pending)", "Resume needs Range support + strong validator; HTTP/3/QUIC not available. Evidence: " + CORE_EV, "Partially Supported")
+   "Compatible (OkHttp)", "Optional (cookies/Authorization: R1a wiring pending)", "Resume needs Range support + strong validator; HTTP/3/QUIC not available. JVM tests only (D-107 (2)): no emulator or device run. Evidence: " + CORE_EV, "Partially Supported")
 PR("https", "HTTP over TLS", "https", "web", "443", "RFC 9110 / RFC 8446", "Fully Supported", "Fully Supported", "Fully Supported", "core.http-segmented",
-   "Compatible (OkHttp, platform TLS)", "Optional", "As http; certificate validation is never disabled. Evidence: " + CORE_EV, "Partially Supported")
+   "Compatible (OkHttp, platform TLS)", "Optional", "As http; certificate validation is never disabled. Resume is exercised over plain http (KillResumeTest); over TLS only the download path is (OT-1). JVM tests only (D-107 (2)). Evidence: " + CORE_EV, "Partially Supported")
 PR("http3", "HTTP/3 over QUIC", "", "web", "443", "RFC 9114 / RFC 9000", "Partially Supported", "Unsupported", "Unsupported", "", "Requires Cronet or similar (not integrated)", "Optional",
    "Detected only from Alt-Svc/protocol evidence supplied by the caller", "Requires External Dependency")
 PR("webdav", "WebDAV", "dav|davs|webdav|webdavs", "web", "80/443", "RFC 4918", "Fully Supported", "Unsupported", "Unsupported", "", "Pure JVM possible", "Usually required", "Plain GET of a WebDAV resource works over http(s); PROPFIND browsing not implemented", "Detection Only")
@@ -165,14 +217,16 @@ PR("data", "data: URI", "data", "inline", "", "RFC 2397", "Fully Supported", "Un
 PR("blob", "blob: URL", "blob", "browser", "", "W3C File API §8", "Fully Supported", "Unsupported", "Unsupported", "", "Browser-internal", "Origin-bound", "Only resolvable inside the page that created it (browser module, R1b)", "Detection Only")
 PR("nntp", "NNTP / Usenet", "news|nntp|snews|nntps", "distribution", "119/563", "RFC 3977", "Fully Supported", "Unsupported", "Unsupported", "", "Pure JVM possible", "Usually required", "NZB detected by text sniff; client scheduled R3+", "Detection Only")
 PR("metalink", "Metalink", "", "distribution", "", "RFC 5854", "Partially Supported", "Unsupported", "Unsupported", "", "Pure JVM", "None", "Metalink XML detected by text sniff; multi-source engine R2+", "Detection Only")
-PR("zixi", "Zixi", "zixi", "streaming-realtime", "2088", "Zixi (proprietary)", "Fully Supported", "Unsupported", "Unsupported", "", "Proprietary SDK", "Required", "Proprietary", "Detection Only")
-PR("ndi", "NDI", "ndi", "streaming-realtime", "", "NDI SDK (proprietary)", "Fully Supported", "Unsupported", "Unsupported", "", "Proprietary SDK", "None", "LAN video; proprietary", "Detection Only")
+PR("zixi", "Zixi", "zixi", "streaming-realtime", "2088", "Zixi (proprietary)", "Fully Supported", "Unsupported", "Unsupported", "", "Proprietary SDK", "Required", "Proprietary", "Requires External Dependency")
+PR("ndi", "NDI", "ndi", "streaming-realtime", "", "NDI SDK (proprietary)", "Fully Supported", "Unsupported", "Unsupported", "", "Proprietary SDK", "None", "LAN video; proprietary", "Requires External Dependency")
 PR("gopher", "Gopher", "gopher", "legacy", "70", "RFC 1436", "Fully Supported", "Unsupported", "Unsupported", "", "Pure JVM possible", "None", "Legacy", "Detection Only")
 PR("s3", "Amazon S3 URI", "s3", "cloud", "", "AWS CLI s3:// convention", "Fully Supported", "Unsupported", "Unsupported", "", "Official SDK too large; presigned https works", "Required", "Presigned https URLs are handled by http(s); s3:// needs credentials (R3 cloud adapters)", "Requires Authorized Authentication")
 PR("gs", "Google Cloud Storage URI", "gs", "cloud", "", "gsutil gs:// convention", "Fully Supported", "Unsupported", "Unsupported", "", "Official API over https", "Required", "Signed https URLs handled by http(s)", "Requires Authorized Authentication")
 w("protocols", ["id","name","schemes","category","default_port","specification","detection_support","download_support","resume_support",
                 "adapter_id","android_compatibility","authentication","known_limitations","support_status","last_verified"], P,
-  note="detection_support = URI/scheme recognition by :discovery (UrlResolverTest)")
+  version=2, updated=UPDATED,
+  note="detection_support = URI/scheme recognition by :discovery, claimed only for schemes a JVM test names (UrlResolverTest, RegistryConsistencyTest); "
+       "statuses follow D-107 (2): JVM tests cap a capability at Partially Supported, Fully Supported needs an emulator or device run")
 
 # ---------------- manifests ----------------
 M = [
@@ -266,23 +320,25 @@ w("drm_systems", ["id","name","system_id","hls_keyformats","commercial","drm_cla
 
 # ---------------- encryption ----------------
 E = [
- ["aes-128-hls", "HLS AES-128 (full segment, CBC)", "#EXT-X-KEY:METHOD=AES-128", "RFC 8216 §4.3.2.4", "AES-128-CBC", "Encrypted with authorized key access", "Fully Supported", "Unsupported", "Key fetched from the playlist's key URI with the user's own session; decryption not implemented"],
- ["sample-aes-hls", "HLS SAMPLE-AES", "#EXT-X-KEY:METHOD=SAMPLE-AES", "Apple HLS Sample Encryption", "AES-128-CBC (sample)", "Encrypted with authorized key access", "Fully Supported", "Unsupported", "With KEYFORMAT of a DRM system it is DRM protected"],
- ["sample-aes-ctr-hls", "HLS SAMPLE-AES-CTR", "#EXT-X-KEY:METHOD=SAMPLE-AES-CTR", "draft-pantos-hls-rfc8216bis", "AES-128-CTR (sample)", "DRM protected", "Fully Supported", "Unsupported", "Used with Widevine/PlayReady KEYFORMATs"],
- ["cenc", "Common Encryption 'cenc'", "schm=cenc / value=\"cenc\"", "ISO/IEC 23001-7", "AES-128-CTR full sample", "Unknown protection mechanism", "Fully Supported", "Unsupported", "Class depends on the DRM system signalled with it"],
- ["cens", "Common Encryption 'cens'", "schm=cens", "ISO/IEC 23001-7", "AES-128-CTR pattern", "Unknown protection mechanism", "Fully Supported", "Unsupported", ""],
- ["cbc1", "Common Encryption 'cbc1'", "schm=cbc1", "ISO/IEC 23001-7", "AES-128-CBC full sample", "Unknown protection mechanism", "Fully Supported", "Unsupported", ""],
- ["cbcs", "Common Encryption 'cbcs'", "schm=cbcs", "ISO/IEC 23001-7", "AES-128-CBC pattern", "Unknown protection mechanism", "Fully Supported", "Unsupported", "Also used by FairPlay"],
+ ["aes-128-hls", "HLS AES-128 (full segment, CBC)", "#EXT-X-KEY:METHOD=AES-128", "RFC 8216 §4.3.2.4", "AES-128-CBC", "Encrypted with authorized key access", "Partially Supported", "Unsupported", "Key fetched from the playlist's key URI with the user's own session; decryption not implemented"],
+ ["sample-aes-hls", "HLS SAMPLE-AES", "#EXT-X-KEY:METHOD=SAMPLE-AES", "Apple HLS Sample Encryption", "AES-128-CBC (sample)", "Encrypted with authorized key access", "Partially Supported", "Unsupported", "With KEYFORMAT of a DRM system it is DRM protected"],
+ ["sample-aes-ctr-hls", "HLS SAMPLE-AES-CTR", "#EXT-X-KEY:METHOD=SAMPLE-AES-CTR", "draft-pantos-hls-rfc8216bis", "AES-128-CTR (sample)", "DRM protected", "Partially Supported", "Unsupported", "Used with Widevine/PlayReady KEYFORMATs"],
+ ["cenc", "Common Encryption 'cenc'", "schm=cenc / value=\"cenc\"", "ISO/IEC 23001-7", "AES-128-CTR full sample", "Unknown protection mechanism", "Partially Supported", "Unsupported", "Class depends on the DRM system signalled with it"],
+ ["cens", "Common Encryption 'cens'", "schm=cens", "ISO/IEC 23001-7", "AES-128-CTR pattern", "Unknown protection mechanism", "Unsupported", "Unsupported", "No test exercises it (registry presence only): detection lowered (D-107 (2))"],
+ ["cbc1", "Common Encryption 'cbc1'", "schm=cbc1", "ISO/IEC 23001-7", "AES-128-CBC full sample", "Unknown protection mechanism", "Unsupported", "Unsupported", "No test exercises it (registry presence only): detection lowered (D-107 (2))"],
+ ["cbcs", "Common Encryption 'cbcs'", "schm=cbcs", "ISO/IEC 23001-7", "AES-128-CBC pattern", "Unknown protection mechanism", "Partially Supported", "Unsupported", "Also used by FairPlay"],
  ["piff", "PIFF sample encryption", "uuid box A2394F52-5A9B-4F14-A244-6C427C648DF4", "Microsoft PIFF 1.1", "AES-128-CTR", "DRM protected", "Unsupported", "Unsupported", "PlayReady pre-CENC; uuid box not scanned yet"],
  ["webm-encryption", "WebM encryption", "ContentEncryption (EBML 0x5035)", "WebM encryption spec", "AES-128-CTR", "Unknown protection mechanism", "Unsupported", "Unsupported", "EBML element scan not implemented"],
- ["zip-traditional", "ZipCrypto", "general purpose flag bit 0", "APPNOTE 6.3.10 §6.1", "PKWARE stream cipher", "Encrypted with authorized key access", "Fully Supported", "Unsupported", "Password held by the user; weak cipher"],
- ["zip-aes", "WinZip AES", "compression method 99 + extra field 0x9901", "WinZip AE-1/AE-2", "AES-128/192/256-CTR", "Encrypted with authorized key access", "Fully Supported", "Unsupported", ""],
+ ["zip-traditional", "ZipCrypto", "general purpose flag bit 0", "APPNOTE 6.3.10 §6.1", "PKWARE stream cipher", "Encrypted with authorized key access", "Partially Supported", "Unsupported", "Password held by the user; weak cipher"],
+ ["zip-aes", "WinZip AES", "compression method 99 + extra field 0x9901", "WinZip AE-1/AE-2", "AES-128/192/256-CTR", "Encrypted with authorized key access", "Unsupported", "Unsupported", "No test exercises it: detection lowered (D-107 (2))"],
  ["pdf-standard", "PDF standard security handler", "/Encrypt in the trailer", "ISO 32000-2 §7.6", "RC4 / AES-128 / AES-256", "Encrypted with authorized key access", "Partially Supported", "Unsupported", "Seen only if /Encrypt lies inside the inspected bytes"],
  ["7z-aes", "7z AES-256", "coder 06F10701", "7-Zip", "AES-256-CBC", "Encrypted with authorized key access", "Unsupported", "Unsupported", "Header parsing not implemented"],
  ["rar-aes", "RAR AES", "RAR5 encryption header", "RARLAB", "AES-256", "Encrypted with authorized key access", "Unsupported", "Unsupported", "Header parsing not implemented"],
  ["aes-256-generic", "AES-256 (generic)", "container-specific", "FIPS 197", "AES-256", "Encrypted with authorized key access", "Unsupported", "Unsupported", "Registry entry for research; no generic detection possible"],
  ["aes-gcm", "AES-GCM", "container-specific", "NIST SP 800-38D", "AES-GCM", "Unknown protection mechanism", "Unsupported", "Unsupported", "Mostly transport-level (TLS); not a file signal"],
- ["luks", "LUKS volume encryption", "LUKS header", "LUKS2 spec", "aes-xts (typical)", "Encrypted with authorized key access", "Fully Supported", "Unsupported", "Detected via signature"],
+ ["luks", "LUKS volume encryption", "LUKS header", "LUKS2 spec", "aes-xts (typical)", "Encrypted with authorized key access", "Partially Supported", "Unsupported", "Detected via signature"],
 ]
 w("encryption_schemes", ["id","name","signalling","specification","cipher","default_class","detection_support","decryption_support","notes"], E,
-  note="decryption_support stays Unsupported: no decryption in :discovery; no DRM circumvention (Directive §7.3)")
+  version=2, updated=UPDATED,
+  note="decryption_support stays Unsupported: no decryption in :discovery; no DRM circumvention (Directive §7.3); detection_support follows D-107 (2): "
+       "Partially Supported where a JVM test exercises the signal (ProtectionTest, ManifestInspectionTest), Unsupported where none does")

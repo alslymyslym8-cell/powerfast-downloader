@@ -28,6 +28,13 @@ data class FormatEntry(
     val documentation: String,
     val priority: String,
     val lastVerified: String,
+    /**
+     * What backs the detection status (D-107 (2), review D105 H-1): `signature` (a verified rule),
+     * `structural`, `text-sniff`, `extension:tika`, `extension:mime-db`. Empty when nothing sourced
+     * backs it; the detection status is then Unsupported and [evidenceClass] is `F`.
+     */
+    val detectionBasis: List<String> = emptyList(),
+    val evidenceClass: String = "F",
 ) {
     /** True when the format can be recognised from its content, not only from declared metadata. */
     val contentDetectable: Boolean get() = detectionMethods.any { it in CONTENT_METHODS }
@@ -273,6 +280,8 @@ class Registries(
     val drmSystems: List<DrmSystemEntry>,
     val encryptionSchemes: List<EncryptionSchemeEntry>,
     val info: Map<String, RegistryInfo>,
+    /** Where each extension mapping was read: `tika`, `mime-db`, `tika+mime-db` or `none` (model knowledge). */
+    val extensionSources: Map<String, String> = emptyMap(),
 ) {
     private val protocolByScheme: Map<String, ProtocolEntry> =
         protocols.flatMap { p -> p.schemes.map { it to p } }.toMap()
@@ -354,6 +363,9 @@ class Registries(
         fun load(read: (String) -> String?): Registries {
             val tables = NAMES.associateWith { n -> Csv.parse(n, read(n) ?: throw RegistryFormatException("registry file '$n.csv' not found")) }
             val f = tables.getValue("formats")
+            for (col in listOf("detection_basis", "evidence_class")) {
+                if (col !in f.header) throw RegistryFormatException("formats: column '$col' is missing (schema 2)")
+            }
             val formats = LinkedHashMap<String, FormatEntry>()
             for (r in f.rows) {
                 val id = r.getValue("id")
@@ -380,7 +392,14 @@ class Registries(
                     testStatus = r.getValue("test_status"), testEvidence = list(r["test_evidence"]),
                     knownLimitations = r.getValue("known_limitations"), documentation = r.getValue("documentation"),
                     priority = r.getValue("priority"), lastVerified = r.getValue("last_verified"),
+                    detectionBasis = list(r.getValue("detection_basis")).filter { it != "none" }, evidenceClass = r.getValue("evidence_class").trim(),
                 )
+                val fe = formats.getValue(id)
+                if (fe.evidenceClass !in setOf("C", "F")) throw RegistryFormatException("formats: '$id': evidence_class must be C or F")
+                if ((fe.evidenceClass == "F") != fe.detectionBasis.isEmpty()) throw RegistryFormatException("formats: '$id': evidence_class F means no detection basis, and only then")
+                if (fe.capabilities.getValue(Capability.DETECT).isWorking && fe.detectionBasis.isEmpty()) {
+                    throw RegistryFormatException("formats: '$id' claims detection '${fe.capabilities[Capability.DETECT]?.label}' without a sourced basis")
+                }
             }
             for (fe in formats.values) {
                 if (fe.parent != null && fe.parent !in formats) throw RegistryFormatException("formats: '${fe.id}' has unknown parent '${fe.parent}'")
@@ -405,6 +424,7 @@ class Registries(
                     r.getValue("note"), verified, r.getValue("evidence_class").trim(), src)
             }
             if (sigs.map { it.id }.toSet().size != sigs.size) throw RegistryFormatException("signatures: duplicate id")
+            val extSources = tables.getValue("extensions").rows.associate { r -> r.getValue("extension").lowercase() to (r["source"] ?: "none") }
             val exts = tables.getValue("extensions").rows.associate { r ->
                 val ids = list(r["format_ids"])
                 ids.forEach { if (it !in formats) throw RegistryFormatException("extensions: '${r["extension"]}' names unknown format '$it'") }
@@ -451,7 +471,7 @@ class Registries(
                     ProtectionClass.fromLabel(r.getValue("default_class")), status("encryption_schemes", r, "detection_support"),
                     status("encryption_schemes", r, "decryption_support"), r.getValue("notes"))
             }
-            return Registries(formats, sigs, exts, mimes, protocols, manifests, containers, drm, enc, tables.mapValues { it.value.info })
+            return Registries(formats, sigs, exts, mimes, protocols, manifests, containers, drm, enc, tables.mapValues { it.value.info }, extSources)
         }
     }
 }

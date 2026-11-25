@@ -26,3 +26,5 @@ include(":spikes")
 include(":torrent")
 include(":streams-core") // R1b: pure-JVM HLS/DASH parsing, DRM refusal, segment downloader
 include(":streams")      // R1b: Android — StreamsApi, Media3 merge, quality picker
+// R4 (D-105 placement): plug-ins and universal sources — pure JVM modules.
+include(":plugins")      // plug-in manifest, signed data-only packages, permissions, hooks, event rules, sandbox broker

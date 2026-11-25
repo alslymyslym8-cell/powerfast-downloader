@@ -726,13 +726,40 @@ class TorrentEngine(
 
     private fun readSource(source: TorrentSource): ByteArray = when (source) {
         is TorrentSource.TorrentBytes -> source.bytes
-        is TorrentSource.ContentUri -> app.contentResolver.openInputStream(Uri.parse(source.uri)).use { input ->
-            requireNotNull(input) { "cannot open ${source.uri}" }
-            val bytes = input.readBytes()
-            if (bytes.size > MAX_TORRENT_BYTES) throw TorrentException(TorrentError(TorrentErrorKind.INVALID_TORRENT, "file too large"))
-            bytes
+        is TorrentSource.ContentUri -> {
+            val uri = Uri.parse(source.uri)
+            // The URI may come from another app (VIEW / SEND): it must not make us read our own private files.
+            if (isOwnPrivate(uri)) throw TorrentException(TorrentError(TorrentErrorKind.INVALID_TORRENT, "not a shared file"))
+            app.contentResolver.openInputStream(uri).use { input ->
+                requireNotNull(input) { "cannot open the file" }
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    if (out.size() > MAX_TORRENT_BYTES) throw TorrentException(TorrentError(TorrentErrorKind.INVALID_TORRENT, "file too large"))
+                }
+                out.toByteArray()
+            }
         }
         is TorrentSource.Magnet -> error("magnet has no bytes")
+    }
+
+    /** file:// inside this app's data folders (another app pointing us at our own private files). */
+    private fun isOwnPrivate(uri: Uri): Boolean {
+        return when (uri.scheme?.lowercase()) {
+            "file" -> {
+                val path = uri.path ?: return true
+                val canonical = try { File(path).canonicalPath } catch (e: java.io.IOException) { return true }
+                val roots = listOfNotNull(app.applicationInfo.dataDir, app.filesDir.parent, app.applicationInfo.deviceProtectedDataDir)
+                    .mapNotNull { r -> try { File(r).canonicalPath } catch (e: java.io.IOException) { null } }
+                roots.any { canonical == it || canonical.startsWith(it + File.separator) }
+            }
+            // Our only provider (downloads) serves public Download/PowerFast files; opening one of those is fine.
+            "content" -> uri.authority.isNullOrEmpty()
+            else -> true
+        }
     }
 
     /** Parses .torrent bytes through libtorrent (load_torrent_file keeps comment / created by / creation date). */

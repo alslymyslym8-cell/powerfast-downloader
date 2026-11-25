@@ -1,6 +1,7 @@
 package com.powerfast.streams.android
 
 import android.content.Context
+import com.powerfast.core.net.CredentialScope
 import com.powerfast.core.transport.Transport
 import com.powerfast.streams.android.media.Media3Processor
 import com.powerfast.streams.android.service.ForegroundMergeHost
@@ -91,8 +92,11 @@ class StreamsEngine(
 
     override suspend fun probe(url: String, headers: Map<String, String>): StreamProbe = withContext(Dispatchers.IO) {
         try {
-            val m = resolver.probe(url, headers)
-            probed[url] = m to headers
+            // Cookie/Authorization go only to the manifest's own site (playlists may list segments, keys and
+            // variants on any host): bound here, applied by the transport for every request (CredentialScope).
+            val bound = CredentialScope.bind(url, headers)
+            val m = resolver.probe(url, bound)
+            probed[url] = m to bound
             StreamProbe(m, m.refusal)
         } catch (e: StreamRefusedException) {
             StreamProbe(null, e.toRefusal())

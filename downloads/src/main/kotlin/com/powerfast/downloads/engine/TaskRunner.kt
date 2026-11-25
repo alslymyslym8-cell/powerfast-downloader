@@ -305,8 +305,10 @@ internal class TaskRunner(
     }
 
     /** A transient failure: back-off within the retry budget (API §2.1c); no network = wait, budget untouched. */
-    private fun transient(detail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
+    private fun transient(rawDetail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
         if (stopped) return endStopped(null)
+        // Exception texts can quote a URL with its token: the row, the UI and notifications get the redacted form.
+        val detail = com.powerfast.core.util.Redactor.redact(rawDetail)
         if (!rt.network.state.connected) {
             rt.mutateRunning(taskId) { it.copy(state = DownloadState.WAITING_NETWORK.name, errorDetail = detail) }
             return
@@ -337,8 +339,9 @@ internal class TaskRunner(
         }
     }
 
-    private fun fail(kind: FailureKind, detail: String?) {
+    private fun fail(kind: FailureKind, rawDetail: String?) {
         if (stopped) return endStopped(null)
+        val detail = rawDetail?.let { com.powerfast.core.util.Redactor.redact(it) }
         val t = rt.mutateRunning(taskId) {
             it.copy(state = DownloadState.FAILED.name, stateReason = kind.name, errorDetail = detail, nextRetryAt = null, waitReason = null)
         }

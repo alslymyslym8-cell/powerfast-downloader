@@ -19,6 +19,8 @@ jobs:
   build:
     name: Build, test, package
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # publishes the test pre-release on main
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -100,9 +102,21 @@ jobs:
           ./gradlew -q :downloads:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-downloads.txt
           ./gradlew -q :torrent:dependencies --configuration releaseRuntimeClasspath > dist/dependencies-torrent.txt
 
+      - name: Publish test APKs to the 'r0-test-latest' pre-release (main only; no artifact storage needed)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          NOTES="Test build — commit ${GITHUB_SHA::7}, run ${GITHUB_RUN_NUMBER}. Debug-signed test APKs, not the release app."
+          gh release delete r0-test-latest --repo "$REPO" --yes --cleanup-tag || true
+          gh release create r0-test-latest dist/*.apk --repo "$REPO" --prerelease --target "$GITHUB_SHA" --title "Test APKs (latest)" --notes "$NOTES"
+
       - name: Upload debug APKs
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # artifact storage quota must not fail the build
         with:
           retention-days: 2
           name: debug-apks
@@ -212,19 +226,5 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: debug-apks
-          path: dist
-      - name: Update the 'r0-test-latest' pre-release with this run's APKs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -e
-          NOTES="R0 test build — commit ${GITHUB_SHA::7}, run ${GITHUB_RUN_NUMBER}. Debug-signed test APKs, not the release app. Install powerfast-spikes-debug.apk on the Samsung devices (D-096) and follow the steps on each screen. / نسخة اختبار R0 — ثبّت powerfast-spikes-debug.apk على أجهزة Samsung واتبع الخطوات في كل شاشة."
-          gh release delete r0-test-latest --repo "$REPO" --yes --cleanup-tag || true
-          gh release create r0-test-latest dist/*.apk --repo "$REPO" --prerelease --target "$GITHUB_SHA" --title "R0 test APKs (latest)" --notes "$NOTES"
+      - run: echo "Published by the build job (release r0-test-latest); kept as a job so earlier checks of this name still resolve."

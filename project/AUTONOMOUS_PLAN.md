@@ -170,3 +170,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 06:13 D-114: six audit teams (android, engine, ui, security, modules, static) on Opus.
 - 2026-11-25 06:15 Team R1b green (45537731298): 98/2/0 of 100 rows. Merge into main conflicts (duplicate finished-streams persistence with r1a-inc3; main's copy stores manifest URL unredacted) → R1b team merging main + browser proxy fail-closed fix.
 - 2026-11-25 06:17 D-115: GitHub Actions blocked by billing since 03:12Z; teams told to keep coding without CI loops.
+- 2026-11-25 06:18 feat-protocols merged to main (5365909; 55 tests, CI green before block). feat-media built (48 tests) — held until full build + licence check can run (billing block).

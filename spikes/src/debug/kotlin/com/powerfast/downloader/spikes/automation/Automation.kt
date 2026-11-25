@@ -266,7 +266,7 @@ internal object Automation {
      */
     private fun s2ModeB(c: Context, a: Args, console: SpikeConsole, firstRun: String): String {
         val action = a.str("action", "auto")
-        var final = action == "final"
+        var isFinal = action == "final"
         var run = firstRun
         s2FinalRequest.set(null)
         when (action) {
@@ -290,19 +290,19 @@ internal object Automation {
         }
         var verified = 0
         var failures = 0
-        var deadline = if (final) SystemClock.elapsedRealtime() + a.long("finishTimeoutS", 1200) * 1000 else Long.MAX_VALUE
+        var deadline = if (isFinal) SystemClock.elapsedRealtime() + a.long("finishTimeoutS", 1200) * 1000 else Long.MAX_VALUE
         while (true) {
             s2FinalRequest.getAndSet(null)?.let { (finalRun, fa) ->
                 writeStatus(c, run, "DONE", "superseded by the final run $finalRun")
                 run = finalRun
                 runOverride.set(finalRun)
-                final = true
+                isFinal = true
                 deadline = SystemClock.elapsedRealtime() + fa.long("finishTimeoutS", 1200) * 1000
                 console.log("supervisor continues as the final run $finalRun (no more cuts expected)")
             }
             val p = S2Bridge.current(c)
             if (p == null) {
-                if (final) break
+                if (isFinal) break
                 val n = S2Bridge.prepare(c, a, "powercut")
                 S2Bridge.startWorker(c, n)
                 console.log("next power-cut download ${n["task"]} started")

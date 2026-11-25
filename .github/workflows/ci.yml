@@ -87,7 +87,7 @@ jobs:
         run: ./gradlew :browser:assembleDebug :browser:testDebugUnitTest --stacktrace
 
       - name: Team R3 desktop-parity modules (pure JVM)
-        run: ./gradlew :r3-common:test :accounts:test :stats:test :rpc:test :rules:test :grabber:test :links:test :archive:test --stacktrace
+        run: ./gradlew :r3-common:test :feeds:test :accounts:test :stats:test :rpc:test :rules:test :grabber:test :links:test :archive:test --stacktrace
 
       - name: Self-updater module (:updater, ADR-015) — JVM tests and AAR
         run: ./gradlew :updater:testDebugUnitTest :updater:assembleDebug --stacktrace
@@ -234,7 +234,7 @@ jobs:
         run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :updater:checkLicense --stacktrace
 
       - name: Team R3 modules — licence report and allow-list check
-        run: ./gradlew :r3-common:generateLicenseReport :accounts:generateLicenseReport :stats:generateLicenseReport :rpc:generateLicenseReport :rules:generateLicenseReport :grabber:generateLicenseReport :links:generateLicenseReport :archive:generateLicenseReport :r3-common:checkLicense :accounts:checkLicense :stats:checkLicense :rpc:checkLicense :rules:checkLicense :grabber:checkLicense :links:checkLicense :archive:checkLicense --stacktrace
+        run: ./gradlew :r3-common:generateLicenseReport :feeds:generateLicenseReport :accounts:generateLicenseReport :stats:generateLicenseReport :rpc:generateLicenseReport :rules:generateLicenseReport :grabber:generateLicenseReport :links:generateLicenseReport :archive:generateLicenseReport :r3-common:checkLicense :feeds:checkLicense :accounts:checkLicense :stats:checkLicense :rpc:checkLicense :rules:checkLicense :grabber:checkLicense :links:checkLicense :archive:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

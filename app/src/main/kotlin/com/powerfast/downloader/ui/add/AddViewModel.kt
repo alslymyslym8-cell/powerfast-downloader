@@ -76,6 +76,10 @@ class AddViewModel : ViewModel() {
 
     fun consumeRoute() { route = null }
 
+    /** Torrent add dialog and stream quality picker opened over any screen (memory only, survive rotation). */
+    var torrentAdd by mutableStateOf<com.powerfast.torrent.TorrentSource?>(null)
+    var streamPick by mutableStateOf<com.powerfast.downloader.ui.streams.StreamPick?>(null)
+
     private var probeJob: Job? = null
 
     /** Called each time the sheet opens. [prefill] comes from a share/VIEW intent or the clipboard. */

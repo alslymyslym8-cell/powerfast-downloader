@@ -80,7 +80,7 @@ private fun SectionTitle(text: String) {
 
 @Composable
 internal fun BookmarksScreen(c: BrowserController) {
-    val all by c.db.bookmarks().all().collectAsState(initial = emptyList())
+    val all by androidx.compose.runtime.remember { c.db.bookmarks().all() }.collectAsState(initial = emptyList())
     var folder by remember { mutableStateOf<Long?>(null) }
     var editing by remember { mutableStateOf<BookmarkEntity?>(null) }
     var newFolder by remember { mutableStateOf(false) }
@@ -199,7 +199,7 @@ private suspend fun swap(dao: com.powerfast.browser.data.BookmarkDao, list: List
 
 @Composable
 internal fun HistoryScreen(c: BrowserController) {
-    val list by c.db.history().recent(2000).collectAsState(initial = emptyList())
+    val list by androidx.compose.runtime.remember { c.db.history().recent(2000) }.collectAsState(initial = emptyList())
     val prefs by c.settings.flow.collectAsState()
     val scope = rememberCoroutineScope()
     var confirm by remember { mutableStateOf(false) }
@@ -230,7 +230,7 @@ internal fun HistoryScreen(c: BrowserController) {
 @Composable
 internal fun AdblockScreen(c: BrowserController) {
     val prefs by c.settings.flow.collectAsState()
-    val sources by c.db.adblockSources().all().collectAsState(initial = emptyList())
+    val sources by androidx.compose.runtime.remember { c.db.adblockSources().all() }.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var adding by remember { mutableStateOf(false) }
     val df = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }

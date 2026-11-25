@@ -251,7 +251,7 @@ private fun FindBar(c: BrowserController) {
 
 @Composable
 private fun StartPage(c: BrowserController) {
-    val bookmarks by c.db.bookmarks().all().collectAsState(initial = emptyList())
+    val bookmarks by androidx.compose.runtime.remember { c.db.bookmarks().all() }.collectAsState(initial = emptyList())
     val prefs by c.settings.flow.collectAsState()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(if (c.tab?.incognito == true) R.string.start_incognito_title else R.string.start_title), style = MaterialTheme.typography.headlineSmall)

@@ -370,8 +370,9 @@ private fun SummaryHeader(items: List<DownloadItem>, onStartAll: () -> Unit, onS
         Column(
             Modifier
                 .weight(1f)
-                .align(Alignment.CenterVertically)
-                .semantics { liveRegion = LiveRegionMode.Polite },
+                // Audit UI-7: no live region here; the total speed changes every second and TalkBack read it out
+                // continuously over whatever the user was doing.
+                .align(Alignment.CenterVertically),
         ) {
             Text(stringResource(R.string.list_total_speed), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(

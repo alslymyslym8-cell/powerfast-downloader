@@ -176,6 +176,16 @@ internal class Publisher(private val context: Context) {
         return Published(uri.toString(), finalName)
     }
 
+    /** True while a published file can still be opened (C-0122). */
+    fun exists(uri: String?): Boolean {
+        if (uri == null) return false
+        return try {
+            context.contentResolver.openAssetFileDescriptor(Uri.parse(uri), "r")?.use { true } ?: false
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     /** Removes a published file (delete with "also delete the file"). */
     fun deletePublished(uri: String?, name: String) {
         if (uri == null) return

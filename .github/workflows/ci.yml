@@ -54,6 +54,9 @@ jobs:
       - name: R1a download service module (:downloads, D-101)
         run: ./gradlew :model:build :downloads:assembleDebug :downloads:testDebugUnitTest --stacktrace
 
+      - name: R1a list logic tests (:app JVM unit tests)
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
       - name: Room schema history is committed (migration safety, Database_Design)
         run: |
           # Compares the schema Room generated in this build with the committed one (as JSON, so

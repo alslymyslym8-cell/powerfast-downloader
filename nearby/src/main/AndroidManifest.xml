@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Offline share (N-028): a local HTTP server on the Wi-Fi / Wi-Fi Direct link. No internet traffic. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Wi-Fi Direct group: asked only when the user taps "direct link" (FR-321). Never used for location. -->
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+
+    <application>
+        <activity
+            android:name="com.powerfast.nearby.R5HubActivity"
+            android:exported="false"
+            android:label="@string/r5_hub_title"
+            android:theme="@style/Theme.PowerFast.R5"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

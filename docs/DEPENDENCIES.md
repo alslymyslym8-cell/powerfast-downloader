@@ -27,3 +27,7 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
+
+## Team R5 (:innovations, :nearby)
+
+No new third-party dependency. `:innovations` uses the Kotlin standard library and the JDK only (JUnit 5 on the test classpath, already listed). `:nearby` uses Android platform APIs only (android.net.wifi.p2p, PackageManager, TextToSpeech); no androidx, no Google Play Services. The QR encoder, the JSON reader and the HTTP share server are written in the project.

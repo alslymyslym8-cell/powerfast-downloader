@@ -86,6 +86,9 @@ jobs:
       - name: R5 innovations (:innovations, pure JVM logic of N-001…N-112)
         run: ./gradlew :innovations:test --stacktrace
 
+      - name: R5 Android side (:nearby, platform APIs only)
+        run: ./gradlew :nearby:assembleDebug --stacktrace
+
       - name: Self-updater module (:updater, ADR-015) — JVM tests and AAR
         run: ./gradlew :updater:testDebugUnitTest :updater:assembleDebug --stacktrace
 

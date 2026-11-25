@@ -174,6 +174,8 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             ValueRow(stringResource(R.string.settings_version), BuildConfig.VERSION_NAME, ltrValue = true, onClick = null)
             ValueRow(stringResource(R.string.settings_licences), null, onClick = onLicences)
             UpdaterSettingsSection()
+            HorizontalDivider()
+            R5SettingsEntry()
         }
     }
 

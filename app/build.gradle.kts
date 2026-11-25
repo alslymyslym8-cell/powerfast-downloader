@@ -85,6 +85,8 @@ dependencies {
     implementation(project(":browser"))
     // Self-update (ADR-015): manifest check, verification, PackageInstaller session, update sheet.
     implementation(project(":updater"))
+    // Team R5: offline share, phone-to-phone update check, paste tools (platform APIs only; pulls :innovations).
+    implementation(project(":nearby"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

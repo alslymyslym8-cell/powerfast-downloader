@@ -1,0 +1,61 @@
+# Codemagic build for PowerFast Downloader (D-120: GitHub Actions blocked by billing).
+# Builds automatically on every push to integrate-r1 or main.
+# Results (APK, build log, test log) are uploaded to a GitHub pre-release "cm-<build number>"
+# so the lead can read them; this needs the environment group `github_results` with the
+# secure variable GH_RESULTS_TOKEN (a GitHub fine-grained token: this repository, Contents read/write).
+workflows:
+  powerfast-android:
+    name: PowerFast Android (debug APK + tests)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      java: 17
+      groups:
+        - github_results
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: integrate-r1
+          include: true
+        - pattern: main
+          include: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Build, test, report
+        script: |
+          set +e
+          REPO="alslymyslym8-cell/powerfast-downloader"
+          SHA="$(git rev-parse HEAD)"
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          yes | sdkmanager --licenses > /dev/null 2>&1
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" > sdk.log 2>&1
+          mkdir -p out
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug > out/build.log 2>&1
+          BUILD=$?
+          TEST=skipped
+          if [ $BUILD -eq 0 ]; then
+            cp app/build/outputs/apk/debug/*.apk out/PowerFast-debug.apk
+            ./gradlew --no-daemon --continue testDebugUnitTest test > out/test.log 2>&1
+            TEST=$?
+          fi
+          grep -E "^e: |error:|FAILED|What went wrong" -A6 out/build.log | head -400 > out/build-errors.txt
+          grep -E "tests completed|FAILED|> Task .*test" out/test.log 2>/dev/null | head -400 > out/test-summary.txt
+          printf 'commit=%s\nbuild_exit=%s\ntest_exit=%s\n' "$SHA" "$BUILD" "$TEST" > out/STATUS.txt
+          if [ -n "$GH_RESULTS_TOKEN" ]; then
+            TAG="cm-${BUILD_NUMBER:-0}"
+            API="https://api.github.com/repos/$REPO/releases"
+            ID=$(curl -sS -X POST -H "Authorization: Bearer $GH_RESULTS_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$API" -d "{\"tag_name\":\"$TAG\",\"target_commitish\":\"$SHA\",\"name\":\"Codemagic $TAG\",\"prerelease\":true,\"body\":\"build_exit=$BUILD test_exit=$TEST\"}" \
+              | python3 -c 'import sys,json; print(json.load(sys.stdin).get("id",""))')
+            for f in out/*; do
+              [ -s "$f" ] || continue
+              curl -sS -X POST -H "Authorization: Bearer $GH_RESULTS_TOKEN" -H "Content-Type: application/octet-stream" \
+                --data-binary @"$f" "https://uploads.github.com/repos/$REPO/releases/$ID/assets?name=$(basename "$f")" > /dev/null
+            done
+          fi
+          exit $BUILD
+    artifacts:
+      - out/*.apk
+      - out/*.txt
+      - out/*.log

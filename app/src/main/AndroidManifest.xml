@@ -204,5 +204,65 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <!-- ===== Team R2b (R2 Android-market parity) ===== -->
+        <activity
+            android:name=".r2b.ToolsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Links that arrive as selected text, ftp/sftp links, powerfast:// deep links and the named-extras intent API.
+             The user always sees the list before anything is added (unless they allowed silent adds in Automation). -->
+        <activity
+            android:name=".r2b.LinkIntakeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize">
+            <!-- B-0009: text-selection action. -->
+            <intent-filter android:label="@string/r2b_label_process_text">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- B-0004 / B-0005: ftp and sftp links; C-0443: powerfast://add?url=… -->
+            <intent-filter android:label="@string/action_add_download">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ftp" />
+                <data android:scheme="ftps" />
+                <data android:scheme="sftp" />
+                <data android:scheme="powerfast" />
+            </intent-filter>
+            <!-- B-0159 / C-0455: named extras (url, urls, name, referer, cookies, user_agent, headers…). -->
+            <intent-filter>
+                <action android:name="com.powerfast.downloader.action.ADD_DOWNLOAD" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- B-0012 extra share entry "Download now"; B-0010 a shared text file of links. -->
+        <activity-alias
+            android:name=".r2b.DownloadNowAlias"
+            android:exported="true"
+            android:label="@string/r2b_label_download_now"
+            android:targetActivity=".r2b.LinkIntakeActivity">
+            <intent-filter android:label="@string/r2b_label_download_now">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- B-0594 weekly schedule: our own alarm, and re-arming after a reboot or a clock change. -->
+        <receiver
+            android:name=".r2b.ScheduleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

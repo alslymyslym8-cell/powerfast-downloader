@@ -168,6 +168,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             HorizontalDivider()
 
             MoreSettingsSection(s, vm)
+            com.powerfast.downloader.r2b.R2bSettingsEntry() // Team R2b: More tools
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_about))

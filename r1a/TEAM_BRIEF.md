@@ -35,3 +35,6 @@ If CI fails only on `upload-artifact` ("Artifact storage quota has been hit"): `
 The sponsor asked that all work run on Claude Opus 5.5. Commit messages now end with:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FQPWVf8YFVPT75gpbPjWyB
+
+## Update 2026-11-25 06:20 — GitHub Actions blocked (billing)
+Since ~03:12Z GitHub starts no jobs: "recent account payments have failed or your spending limit needs to be increased". Only the sponsor can fix it. Until then: keep coding and committing/pushing small, careful steps; do NOT loop waiting on CI. Self-check what you can locally (python, the Kotlin compiler inside ~/.gradle with stubs for pure-JVM code, as earlier agents did). Mark your report "CI not run (billing block)". When CI returns, the lead re-runs every branch.

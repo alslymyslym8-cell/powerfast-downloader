@@ -165,3 +165,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 05:36 Server restart stopped all 12 agents → all resumed. R1a split into 3 teams (A: C1 on r1a-inc3; B: A*/B*/IN on r1a-team-b; C: C2–C9 on r1a-team-c). Audit: R1a 139 DONE / 70 PARTIAL / 134 NOT DONE.
 - 2026-11-25 05:53 Artifact quota hit → 575 artifacts deleted, ci.yml hardened on main. Emulator branch pushed by lead (run 45536015783: harness fixes + real-app smoke). Updater built (54 tests) → merging main + wiring. D-111.
 - 2026-11-25 06:04 Quota still blocks artifacts → CI publishes from build job (main green 45536868886); device-tests hand-over via cache, re-pushed. discovery-fix merged to main (1197 tests; 53 rules unverified/weak; no Fully Supported). Check-in interval now 15 min (sponsor).
+- 2026-11-25 06:08 D-112: sponsor reports 3 features broken in 0.3.0 → 4 Opus teams (bug-browser, bug-discovery, bug-streams, e2e-media).

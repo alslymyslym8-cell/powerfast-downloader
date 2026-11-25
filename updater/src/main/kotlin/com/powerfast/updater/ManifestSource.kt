@@ -8,6 +8,27 @@ fun interface ManifestSource {
     fun fetch(): UpdateManifest
 }
 
+/** Tries each source in order; the first that answers with a valid manifest wins. */
+class FallbackManifestSource(private val sources: List<ManifestSource>) : ManifestSource {
+    init {
+        require(sources.isNotEmpty()) { "at least one source" }
+    }
+
+    override fun fetch(): UpdateManifest {
+        var last: Exception? = null
+        for (s in sources) {
+            try {
+                return s.fetch()
+            } catch (e: IOException) {
+                last = e
+            } catch (e: ManifestException) {
+                last = e
+            }
+        }
+        throw last!!
+    }
+}
+
 /**
  * Supplies extra request headers at call time (for example a token the user typed in Settings for a
  * private mirror). Nothing is hard-coded in this module and no value is ever logged.

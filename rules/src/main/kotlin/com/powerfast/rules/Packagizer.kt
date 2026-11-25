@@ -137,7 +137,8 @@ object Templates {
             }
             safeSegment(v).let { if (v.isEmpty()) "" else it }
         }
-        return if (asPath) safePath(out) else safeSegment(out)
+        // Only the template's own text can make a path absolute; an empty variable at the start cannot.
+        return if (asPath) (if (template.startsWith("/")) "/" else "") + safePath(out.trimStart('/', '\\')) else safeSegment(out)
     }
 
     /** A relative folder path: separators kept, every segment made safe, no empty or parent segments. */

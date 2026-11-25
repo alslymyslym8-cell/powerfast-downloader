@@ -45,6 +45,7 @@ class BrowserActivity : ComponentActivity() {
         }
         super.onCreate(savedInstanceState)
         controller = BrowserController(this, scope)
+        BrowserDebugHooks.attach(controller)
         controller.start(urlFrom(intent))
         setContent { BrowserApp(controller) }
     }
@@ -89,6 +90,7 @@ class BrowserActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        BrowserDebugHooks.detach(controller)
         if (isFinishing) controller.onActivityFinishing()
         controller.tabs.forEach { it.engineTab?.destroy(); it.engineTab = null }
         scope.cancel()

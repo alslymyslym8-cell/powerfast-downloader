@@ -26,7 +26,8 @@ class TabState(val id: String, val incognito: Boolean, initialUrl: String, initi
     var snifferVersion by mutableIntStateOf(0)
     var blockedOnPage by mutableIntStateOf(0)
 
-    var engineTab: EngineTab? = null
+    /** Compose state: the browser screen re-attaches the view whenever the engine tab is (re)created. */
+    var engineTab by mutableStateOf<EngineTab?>(null)
     /** URL to load when the tab's engine is first created (restored tabs load lazily). */
     var pendingUrl: String? = initialUrl.takeIf { it.isNotBlank() && it != "about:blank" }
 
@@ -39,6 +40,10 @@ class TabState(val id: String, val incognito: Boolean, initialUrl: String, initi
     @Volatile var pageHost: String? = null
     @Volatile var siteAdblock: Boolean = true
     @Volatile var capture: Boolean = true
+    /** The engine listener of this tab (service-worker requests of the selected tab go to it). */
+    var engineListener: com.powerfast.browser.engine.EngineTabListener? = null
+    /** Main-frame request of the navigation in progress (request thread → main thread). */
+    @Volatile var mainFrameRequest: com.powerfast.browser.logic.NavigationStart? = null
 
     val isBlank: Boolean get() = url.isBlank() || url == "about:blank"
 }

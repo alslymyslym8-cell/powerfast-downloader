@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.view.ContextThemeWrapper
+import android.view.MotionEvent
 import android.view.View
 import android.webkit.CookieManager
 import android.webkit.GeolocationPermissions
@@ -31,9 +32,12 @@ import androidx.webkit.ProfileStore
 import androidx.webkit.ProxyConfig
 import androidx.webkit.ProxyController
 import androidx.webkit.ScriptHandler
+import androidx.webkit.ServiceWorkerClientCompat
+import androidx.webkit.ServiceWorkerControllerCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import com.powerfast.browser.logic.LongPressScript
 import java.io.ByteArrayInputStream
 import java.util.concurrent.Executor
 
@@ -78,7 +82,38 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             ProfileStore.getInstance().getOrCreateProfile(INCOGNITO_PROFILE)
             WebViewCompat.setProfile(wv, INCOGNITO_PROFILE)
         }
+        installServiceWorkerClient()
         return WebViewTab(id, wv, incognito, config, listener)
+    }
+
+    @Volatile private var swListener: EngineTabListener? = null
+    private var swInstalled = false
+
+    override fun setServiceWorkerListener(listener: EngineTabListener?) { swListener = listener }
+
+    /**
+     * BUG-BROWSER-0.3.0 #4: on pages controlled by a service worker every subresource fetch is made by the worker,
+     * and those requests never reach the tab's WebViewClient — the sniffer saw nothing and, worse, the
+     * fail-closed proxy rule (ADR-019) and ad blocking did not apply to them. They are observed here.
+     */
+    private fun installServiceWorkerClient() {
+        if (swInstalled) return
+        swInstalled = true
+        fun f(name: String) = try { WebViewFeature.isFeatureSupported(name) } catch (e: Throwable) { false }
+        if (!f(WebViewFeature.SERVICE_WORKER_BASIC_USAGE) || !f(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST)) return
+        try {
+            ServiceWorkerControllerCompat.getInstance().setServiceWorkerClient(object : ServiceWorkerClientCompat() {
+                override fun shouldInterceptRequest(request: WebResourceRequest): WebResourceResponse? {
+                    if (failClosed) return emptyResponse()
+                    val l = swListener ?: return null
+                    val url = request.url
+                    val blocked = try { l.shouldBlockRequest(url, false) } catch (e: Throwable) { false }
+                    try { l.onRequestObserved(url.toString(), false, request.method, request.requestHeaders, blocked) } catch (e: Throwable) { }
+                    return if (blocked) emptyResponse() else null
+                }
+            })
+        } catch (e: Throwable) {
+        }
     }
 
     override fun setProxy(rule: String?, onResult: (Boolean) -> Unit) {
@@ -156,6 +191,8 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         override val view: View get() = wv
         private var scriptHandler: ScriptHandler? = null
         private var destroyed = false
+        private var touchX = Float.NaN
+        private var touchY = Float.NaN
 
         init {
             wv.settings.apply {
@@ -190,7 +227,10 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             wv.webChromeClient = Chrome()
             wv.setDownloadListener { url, ua, cd, mime, len -> listener.onDownloadRequested(DownloadInfo(url, ua, cd, mime, len, wv.url)) }
             wv.setFindListener { active, count, done -> if (done) listener.onFindResult(active, count) }
+            // Last touch-down point, for the script hit test of long presses WebView cannot type.
+            wv.setOnTouchListener { _, e -> if (e.actionMasked == MotionEvent.ACTION_DOWN) { touchX = e.x; touchY = e.y }; false }
             wv.setOnLongClickListener { onLongClick() }
+            wv.isLongClickable = true
         }
 
         private fun updateScript() {
@@ -220,9 +260,22 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
                     }.obtainMessage()
                     wv.requestFocusNodeHref(msg)
                 }
-                else -> return false
+                WebView.HitTestResult.EDIT_TEXT_TYPE -> return false
+                else -> { scriptHitTest(); return false } // text selection etc. stay WebView's
             }
             return true
+        }
+
+        /** BUG-BROWSER-0.3.0 #5: image under an overlay, CSS background image, or a `<video>`/`<audio>`. */
+        private fun scriptHitTest() {
+            if (destroyed || !config.javascript || touchX.isNaN()) return
+            val page = wv.url
+            try {
+                wv.evaluateJavascript(LongPressScript.script(touchX, touchY)) { raw ->
+                    if (!destroyed) LongPressScript.parse(raw, page)?.let { listener.onLongPress(it) }
+                }
+            } catch (e: Throwable) {
+            }
         }
 
         override fun load(url: String) { if (!destroyed) wv.loadUrl(url) }
@@ -258,6 +311,7 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         override fun destroy() {
             if (destroyed) return
             destroyed = true
+            if (swListener === listener) swListener = null
             scriptHandler?.remove(); scriptHandler = null
             (wv.parent as? android.view.ViewGroup)?.removeView(wv)
             wv.stopLoading()

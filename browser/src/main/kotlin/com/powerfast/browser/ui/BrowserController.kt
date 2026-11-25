@@ -129,6 +129,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             ensureEngine(tabs[current])
             adBlocker.updateIfDue(BrowserDeps.listFetcher, proxySpec)
             refreshAdblockBanner()
+            com.powerfast.browser.adblock.AdListUpdateJob.sync(activity.applicationContext) // r1b: daily background update
         }
         scope.launch { db.sites().all().collect { list -> sitePerms = list.associateBy { it.site } } }
     }

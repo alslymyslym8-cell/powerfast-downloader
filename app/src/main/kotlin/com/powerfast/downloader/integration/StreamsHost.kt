@@ -93,6 +93,9 @@ class StreamsHost(context: Context) {
         override suspend fun checkpoint() {} // the segment journal commits itself
         override fun applyRateBudget(downloadBytesPerSecond: Long?) {} // the shared transport uses the global limiter
         override suspend fun onProxy(proxy: String?) {} // the shared transport follows Settings.proxy
+        // r1b: stream jobs show in the foreground notification.
+        override fun activeCount(): Int = engine.jobs.value.count { it.state in ACTIVE }
+        override fun bytesPerSecond(): Long = engine.jobs.value.sumOf { if (it.state == StreamJobState.DOWNLOADING) it.bytesPerSecond else 0L }
     }
 
     init {

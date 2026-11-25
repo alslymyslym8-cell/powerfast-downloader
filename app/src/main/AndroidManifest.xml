@@ -395,17 +395,7 @@
                 android:value="true" />
         </service>
 
-        <!-- B-0167: Quick Settings tile "Add download". -->
-        <service
-            android:name=".r1ab.CaptureTile"
-            android:exported="true"
-            android:icon="@drawable/ic_shortcut_add"
-            android:label="@string/r1ab_tile_label"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
+        <!-- D-118: team B's tile (B-0167) removed; Team C's two tiles above are the app's Quick Settings tiles. -->
     </application>
 
     <!-- R1a team B, B-0587: "Install" uses REQUEST_INSTALL_PACKAGES, declared by :updater (merged manifest). -->

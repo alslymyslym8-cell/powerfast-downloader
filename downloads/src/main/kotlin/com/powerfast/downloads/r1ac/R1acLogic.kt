@@ -220,12 +220,12 @@ data class Category(val id: String, val name: String, val folder: String, val ex
 object Categories {
     /** Built-in list of FR-243: Archives, Programs, Video, Music, Images, Documents; "Others" catches the rest. */
     val builtIn: List<Category> = listOf(
-        Category("archives", "Archives", "Archives", setOf("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "zst", "iso", "cab"), true),
-        Category("programs", "Programs", "Programs", setOf("apk", "apks", "xapk", "exe", "msi", "dmg", "deb", "rpm", "appimage", "jar", "bin", "img"), true),
-        Category("video", "Video", "Video", setOf("mp4", "mkv", "webm", "avi", "mov", "flv", "wmv", "m4v", "3gp", "ts", "mpg", "mpeg"), true),
-        Category("music", "Music", "Music", setOf("mp3", "m4a", "aac", "flac", "ogg", "opus", "wav", "wma", "mid", "amr"), true),
-        Category("images", "Images", "Images", setOf("jpg", "jpeg", "png", "gif", "webp", "bmp", "svg", "heic", "tif", "tiff", "ico"), true),
-        Category("documents", "Documents", "Documents", setOf("pdf", "epub", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "csv", "odt", "ods", "odp", "rtf", "mobi", "djvu"), true),
+        Category("archives", "Archives", "Archives", setOf("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "zst", "iso", "cab", "lz", "lzma"), true),
+        Category("programs", "Programs", "Programs", setOf("apk", "apks", "xapk", "exe", "msi", "dmg", "deb", "rpm", "appimage", "jar", "bin", "img", "apkm", "pkg"), true),
+        Category("video", "Video", "Video", setOf("mp4", "mkv", "webm", "avi", "mov", "flv", "wmv", "m4v", "3gp", "ts", "mpg", "mpeg", "m2ts", "vob"), true),
+        Category("music", "Music", "Music", setOf("mp3", "m4a", "aac", "flac", "ogg", "opus", "wav", "wma", "mid", "amr", "mka", "aiff"), true),
+        Category("images", "Images", "Images", setOf("jpg", "jpeg", "png", "gif", "webp", "bmp", "svg", "heic", "tif", "tiff", "ico", "avif", "heif"), true),
+        Category("documents", "Documents", "Documents", setOf("pdf", "epub", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "csv", "odt", "ods", "odp", "rtf", "mobi", "djvu", "azw3", "md", "srt", "ass", "vtt"), true),
     )
     val others = Category("others", "Others", "Others", emptySet(), true)
 
@@ -237,11 +237,32 @@ object Categories {
     fun parseExtensions(text: String): Set<String> =
         text.split(',', ' ', ';', '\n').map { it.trim().trimStart('.', '*').lowercase(Locale.ROOT) }.filter { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() } }.toSet()
 
-    /** Custom categories win over the built-in list (C-0260); a file without a known extension is "Others". */
-    fun categoryFor(fileName: String, custom: List<Category>): Category {
+    /**
+     * Custom categories win over the built-in list (C-0260). D-118: the one category system of the app; team B's
+     * auto-category rules (B-0551, core r1ab.Categories) are fed in: their extra extensions are in [builtIn] and
+     * their MIME-type fallback ([byMime]) applies when the extension is unknown or missing. Else "Others".
+     */
+    fun categoryFor(fileName: String, custom: List<Category>, mimeType: String? = null): Category {
         val ext = extensionOf(fileName)
-        if (ext.isEmpty()) return others
-        return custom.firstOrNull { ext in it.extensions } ?: builtIn.firstOrNull { ext in it.extensions } ?: others
+        if (ext.isNotEmpty()) {
+            (custom.firstOrNull { ext in it.extensions } ?: builtIn.firstOrNull { ext in it.extensions })?.let { return it }
+        }
+        return byMime(mimeType) ?: others
+    }
+
+    /** Team B's MIME rules (B-0551), mapped onto the built-in categories. */
+    fun byMime(mimeType: String?): Category? {
+        val m = mimeType?.substringBefore(';')?.trim()?.lowercase(Locale.ROOT) ?: return null
+        val id = when {
+            m.startsWith("video/") -> "video"
+            m.startsWith("audio/") -> "music"
+            m.startsWith("image/") -> "images"
+            m.startsWith("text/") || m == "application/pdf" -> "documents"
+            m == "application/vnd.android.package-archive" -> "programs"
+            m.contains("zip") || m.contains("compressed") || m.contains("tar") -> "archives"
+            else -> return null
+        }
+        return builtIn.firstOrNull { it.id == id }
     }
 
     private const val F = "\u001F"
@@ -266,11 +287,12 @@ object Routing {
         taskCataloguing: Boolean?,
         fileName: String,
         custom: List<Category>,
+        mimeType: String? = null,
     ): FolderRef? {
         val base = taskFolder ?: defaultFolder
         val useCategories = taskCataloguing ?: cataloguing
         if (!useCategories) return base
-        val cat = Categories.categoryFor(fileName, custom)
+        val cat = Categories.categoryFor(fileName, custom, mimeType)
         return (base ?: FolderRef.DEFAULT).child(cat.folder)
     }
 }

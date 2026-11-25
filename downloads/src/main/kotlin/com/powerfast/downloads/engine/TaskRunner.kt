@@ -344,7 +344,8 @@ internal class TaskRunner(
         }
         // B-0069 / B-0551: the download's own folder, else the type folder, else the default folder.
         val publishSub = com.powerfast.core.r1ab.FolderNames.resolve(
-            rt.extras.task(taskId).folder, opts.defaultFolder, opts.catalogByType, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
+            // D-118: cataloguing by type is Team C's (StorageRouter); team B's catalogByType is migrated into it.
+            rt.extras.task(taskId).folder, opts.defaultFolder, false, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
         )
         val published = try {
             // Integration R1: team B's folder (B-0069 / B-0551) when it is set, else Team C's router (FR-242…FR-244);

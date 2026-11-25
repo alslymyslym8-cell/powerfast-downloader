@@ -23,17 +23,8 @@ object Fmt {
     private const val MB = KB * 1024
     private const val GB = MB * 1024
 
-    /** R1a team B, N-084: digit style chosen in Advanced settings ("١٢٣" instead of "123"); numbers only. */
-    @Volatile var arabicDigits: Boolean = false
-
-    /**
-     * Integration (R1): one digit conversion. Team C's numeral style (C-0238: Western / Arabic-Indic / Persian)
-     * wins when it is not Western; otherwise team B's "١٢٣" switch (N-084) applies. Never both.
-     */
-    private fun digits(text: String): String {
-        val c = com.powerfast.downloader.r1ac.R1acLive.digits(text)
-        return if (c != text) c else com.powerfast.core.r1ab.Numerals.localize(text, arabicDigits)
-    }
+    /** D-118: one digit style, Team C's Appearance setting (C-0238 Western / Arabic-Indic / Persian; covers N-084). */
+    private fun digits(text: String): String = com.powerfast.downloader.r1ac.R1acLive.digits(text)
 
     /** C-0020 / C-0021 (set by ListPrefsStore): "binary" (KB = 1024), "iec" (KiB) or "decimal" (kB = 1000); speed in bits. */
     @Volatile var sizeUnits: String = "binary"

@@ -8,34 +8,8 @@ import android.service.quicksettings.TileService
 import com.powerfast.downloader.MainActivity
 import com.powerfast.downloader.capture.Capture
 
-/**
- * B-0167: Quick Settings tile "Add download". It opens the add sheet; the sheet pre-fills the copied link once
- * the app is in front (Android does not let a tile read the clipboard in the background).
- */
-class CaptureTile : TileService() {
-    override fun onStartListening() {
-        super.onStartListening()
-        qsTile?.let { t ->
-            t.state = Tile.STATE_INACTIVE
-            t.updateTile()
-        }
-    }
-
-    override fun onClick() {
-        super.onClick()
-        val open = Intent(this, MainActivity::class.java).setAction(Capture.ACTION_ADD).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try {
-            if (Build.VERSION.SDK_INT >= 34) {
-                startActivityAndCollapse(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
-            } else {
-                @Suppress("DEPRECATION", "StartActivityAndCollapseDeprecated")
-                startActivityAndCollapse(open)
-            }
-        } catch (e: RuntimeException) {
-            // the tile could not open the app (locked device policy): nothing else to do
-        }
-    }
-}
+// D-118: team B's Quick Settings tile (B-0167) was removed; Team C's two configurable tiles (PfTile1 / PfTile2,
+// r1ac/widget) are the app's tiles, and tile 2 defaults to "Add download".
 
 /** B-0008: share-sheet entry "Open in PowerFast browser" — opens the shared page in the built-in browser. */
 class BrowserShareActivity : android.app.Activity() {

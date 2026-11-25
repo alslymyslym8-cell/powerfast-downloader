@@ -47,6 +47,7 @@ internal object StorageRouter {
             taskCataloguing = R1acStore.taskCataloguing(context, taskId),
             fileName = name,
             custom = R1acStore.customCategories(context),
+            mimeType = serverMime,
         ) ?: return null
         if (!dest.isTree && dest.value == Publisher.SUBDIR) return null
         val mime = publisher.mimeFor(name, serverMime)

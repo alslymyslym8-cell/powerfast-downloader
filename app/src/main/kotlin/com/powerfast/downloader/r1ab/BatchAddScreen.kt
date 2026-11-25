@@ -103,8 +103,7 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
     val api = remember { R1ab.extras(context) }
     val o by api.options.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val arabic = o.numerals == "arabic"
-    fun n(v: Int): String = Numerals.localize(v.toString(), arabic)
+    fun n(v: Int): String = com.powerfast.downloader.ui.common.Fmt.num(v) // D-118: Team C's digit style
 
     var text by rememberSaveable { mutableStateOf("") }
     var names by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
@@ -235,7 +234,8 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
         Text(
             "Download/PowerFast" + when {
                 effectiveFolder != null && effectiveFolder.isNotEmpty() -> "/$effectiveFolder"
-                effectiveFolder == null && o.catalogByType -> "/" + stringResource(R.string.r1ab_folder_by_type)
+                // D-118: Team C's cataloguing decides the type folder.
+                effectiveFolder == null && com.powerfast.downloads.r1ac.R1acStore.cataloguing(context) -> "/" + stringResource(R.string.r1ab_folder_by_type)
                 effectiveFolder == null && o.defaultFolder.isNotEmpty() -> "/${o.defaultFolder}"
                 else -> ""
             },
@@ -251,8 +251,10 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = folder == null, onClick = { folder = null }, label = { Text(stringResource(R.string.r1ab_folder_default)) })
-            Categories.Category.entries.forEach { c ->
-                FilterChip(selected = folder == c.folder, onClick = { folder = c.folder }, label = { Text(categoryLabel(c)) })
+            // D-118: the chips are Team C's categories (custom ones first, then the built-in list and "Others").
+            val cats = remember { com.powerfast.downloads.r1ac.R1acStore.customCategories(context) + com.powerfast.downloads.r1ac.Categories.builtIn + com.powerfast.downloads.r1ac.Categories.others }
+            cats.forEach { c ->
+                FilterChip(selected = folder == c.folder, onClick = { folder = c.folder }, label = { Text(com.powerfast.downloader.r1ac.categoryName(context, c)) })
             }
         }
         if (o.recentFolders.isNotEmpty()) {

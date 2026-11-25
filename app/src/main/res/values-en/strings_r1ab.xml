@@ -15,7 +15,6 @@
     <string name="r1ab_entry_more_links">Several links and more options</string>
     <string name="r1ab_open_in_browser">Open the page in the built-in browser</string>
     <string name="r1ab_html_note">This link shows a web page, not a file. Open the page to get the direct link.</string>
-    <string name="r1ab_tile_label">Add download</string>
     <string name="r1ab_share_browser_label">Open in PowerFast browser</string>
     <string name="r1ab_batch_share_label">Download links with PowerFast</string>
     <string name="r1ab_shortcut_batch_short">Several links</string>

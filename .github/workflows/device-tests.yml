@@ -103,14 +103,11 @@ jobs:
         run: |
           ./gradlew :app:assembleDebug --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk dist/powerfast-app-debug.apk
-      - uses: actions/upload-artifact@v4
+      # Hand-over through the Actions cache (the artifact storage quota was hit; D-111).
+      - uses: actions/cache/save@v4
         with:
-          name: device-test-apks
-          path: |
-            dist/*.apk
-            dist/tls/server-chain.pem
-            dist/tls/server.key
-          retention-days: 2
+          path: dist
+          key: device-test-apks-${{ github.run_id }}-${{ github.run_attempt }}
 
   device:
     name: Emulator API ${{ matrix.api }}
@@ -174,10 +171,12 @@ jobs:
           "$ANDROID_HOME/emulator/mksdcard" -l PFSD 5G "$RUNNER_TEMP/sdcard-${API}.img"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         with:
-          name: device-test-apks
-          path: apks
+          path: dist
+          key: device-test-apks-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - run: rm -rf apks && cp -r dist apks && ls -la apks
 
       - name: Run the spikes (driver budget 258 min)
         timeout-minutes: 280
@@ -196,12 +195,10 @@ jobs:
 
       - name: Upload results (incl. header-only S16 pcap)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/cache/save@v4
         with:
-          name: results-api-${{ matrix.api }}
           path: results/${{ matrix.api }}
-          if-no-files-found: warn
-          retention-days: 2
+          key: device-results-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.api }}
 
   publish:
     name: Commit results to the device-results branch
@@ -214,10 +211,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         with:
-          pattern: results-api-*
-          path: incoming
+          path: results/30
+          key: device-results-${{ github.run_id }}-${{ github.run_attempt }}-30
+      - uses: actions/cache/restore@v4
+        with:
+          path: results/34
+          key: device-results-${{ github.run_id }}-${{ github.run_attempt }}-34
+      - uses: actions/cache/restore@v4
+        with:
+          path: results/35
+          key: device-results-${{ github.run_id }}-${{ github.run_attempt }}-35
+      - run: |
+          mkdir -p incoming
+          for a in 30 34 35; do [ -d "results/$a" ] && mv "results/$a" "incoming/results-api-$a" || true; done
+          rmdir results 2>/dev/null || true; ls -la incoming
 
       - name: Commit results/<run-id>/<api>/ to device-results
         env:

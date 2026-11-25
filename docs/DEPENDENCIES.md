@@ -27,3 +27,15 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
+
+`:protocols-core` (D-109, Directive §4.2) adds one shipped library and one test-only library; details and
+the choice of library in `docs/PROTOCOLS_STATUS.md` §5:
+
+| Dependency | Version | Used by | Licence | Shipped in APK |
+|---|---|---|---|---|
+| com.github.mwiede:jsch (maintained JSch fork; bundles JZlib and jBCrypt code) | 0.2.16 | :protocols-core (SFTP, SCP) | BSD-3-Clause ("Revised BSD"), ISC for jBCrypt | yes, once :app depends on the module (≈ 545 KB jar) |
+| org.apache.sshd:sshd-sftp (+ sshd-core, sshd-common, slf4j-api) | 2.12.1 | :protocols-core tests (in-process SFTP server) | Apache-2.0 (slf4j-api MIT) | no (test only) |
+
+FTP/FTPS, WebDAV and Metalink add no library (own code on JDK sockets/JSSE, OkHttp from `:core`, platform XML parser).
+`:protocols-core` is checked against `protocols-core/allowed-licenses.json`: the project allow-list plus the
+licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076).

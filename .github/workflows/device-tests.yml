@@ -110,7 +110,7 @@ jobs:
             dist/*.apk
             dist/tls/server-chain.pem
             dist/tls/server.key
-          retention-days: 7
+          retention-days: 2
 
   device:
     name: Emulator API ${{ matrix.api }}
@@ -201,7 +201,7 @@ jobs:
           name: results-api-${{ matrix.api }}
           path: results/${{ matrix.api }}
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 2
 
   publish:
     name: Commit results to the device-results branch

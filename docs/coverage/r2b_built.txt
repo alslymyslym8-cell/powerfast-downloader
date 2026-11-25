@@ -1,0 +1,168 @@
+# id|status now|evidence (Team R2b)
+B-0004|P|app r2b/LinkIntakeActivity takes ftp/ftps/sftp links (manifest VIEW filter, parity LinkExtractor); downloading waits for the protocols engine
+B-0005|P|app r2b/LinkIntakeActivity takes ftp/ftps/sftp links (manifest VIEW filter, parity LinkExtractor); downloading waits for the protocols engine
+B-0009|D|app r2b/LinkIntakeActivity PROCESS_TEXT: every link in the selected text, confirm list; parity LinkExtractor + CaptureTest
+B-0047|D|app r2b/LinkIntakeActivity PROCESS_TEXT: every link in the selected text, confirm list; parity LinkExtractor + CaptureTest
+B-0010|D|app r2b/DownloadNowAlias reads a shared text file (EXTRA_STREAM, text only, 1 MiB cap) as a link list
+B-0012|D|app r2b/DownloadNowAlias: second share entry "Download now" (one link is added at once, several show the list)
+B-0026|P|app r2b/AddScreens.CaptureRulesScreen stores file types, regex rules and the site opt-out list; parity CaptureRules/SiteOptOut tested; the browser does not read them yet
+B-0024|P|app r2b/AddScreens.CaptureRulesScreen stores file types, regex rules and the site opt-out list; parity CaptureRules/SiteOptOut tested; the browser does not read them yet
+S-0075|P|app r2b/AddScreens.CaptureRulesScreen stores file types, regex rules and the site opt-out list; parity CaptureRules/SiteOptOut tested; the browser does not read them yet
+B-0028|D|app r2b/AddScreens.SavedLinksScreen + parity SavedLinks
+B-0032|D|app r2b/AddScreens.PasteLinksScreen: all links from clipboard/text, torrent hashes recognised locally (parity ShareCodes)
+S-0009|D|app r2b/AddScreens.PasteLinksScreen: all links from clipboard/text, torrent hashes recognised locally (parity ShareCodes)
+B-0048|D|app r2b/AddScreens.GrabberScreen (type chips, regex filter, images, frames, limit/error notices); parity grabber/Grabber.kt + CaptureTest
+B-0131|D|app r2b/AddScreens.GrabberScreen (type chips, regex filter, images, frames, limit/error notices); parity grabber/Grabber.kt + CaptureTest
+B-0152|D|app r2b/AddScreens.GrabberScreen (type chips, regex filter, images, frames, limit/error notices); parity grabber/Grabber.kt + CaptureTest
+TDM-0201|D|app r2b/AddScreens.GrabberScreen (type chips, regex filter, images, frames, limit/error notices); parity grabber/Grabber.kt + CaptureTest
+TDM-0205|D|app r2b/AddScreens.GrabberScreen (type chips, regex filter, images, frames, limit/error notices); parity grabber/Grabber.kt + CaptureTest
+B-0132|P|app r2b/GrabberScreen: several start pages, depth 0-2, same-site switch; thread count is fixed at 4
+B-0138|P|app r2b/GrabberScreen: several start pages, depth 0-2, same-site switch; thread count is fixed at 4
+B-0133|P|app r2b/GrabberScreen regex filter and share/export of links; the size filter exists in parity GrabFilter but sizes are not probed
+B-0136|P|app r2b/GrabberScreen lists magnet links of a page; adding them goes through the Torrents tab
+B-0150|P|app r2b/"Add as one group": common name prefix (the engine has one folder); parity BatchPlan/GrabExport.packageFolder
+B-0115|P|app r2b/"Add as one group": common name prefix (the engine has one folder); parity BatchPlan/GrabExport.packageFolder
+B-0112|D|app r2b/AddScreens.PatternScreen with BigInteger ranges, preview and cap; parity batch/BatchPattern + tests
+B-0113|D|app r2b/AddScreens.PatternScreen with BigInteger ranges, preview and cap; parity batch/BatchPattern + tests
+FDM-0097|D|app r2b/LinkIntakeActivity / GrabberScreen: 100-link selection cap, "Load more", added/duplicate/failed/rejected summary (parity BatchPlan)
+FDM-0098|D|app r2b/LinkIntakeActivity / GrabberScreen: 100-link selection cap, "Load more", added/duplicate/failed/rejected summary (parity BatchPlan)
+FDM-0099|D|app r2b/LinkIntakeActivity / GrabberScreen: 100-link selection cap, "Load more", added/duplicate/failed/rejected summary (parity BatchPlan)
+B-0153|P|parity (JVM-tested rule, not wired to a screen yet): browser/QrContent (what a scanned code holds); no camera scanner
+B-0159|D|app r2b/LinkIntakeActivity: action ADD_DOWNLOAD with named extras, urls[]/names[], powerfast://add deep link; parity IntentSpec + tests (header allow-rules, name sanitising)
+C-0455|D|app r2b/LinkIntakeActivity: action ADD_DOWNLOAD with named extras, urls[]/names[], powerfast://add deep link; parity IntentSpec + tests (header allow-rules, name sanitising)
+C-0456|D|app r2b/LinkIntakeActivity: action ADD_DOWNLOAD with named extras, urls[]/names[], powerfast://add deep link; parity IntentSpec + tests (header allow-rules, name sanitising)
+C-0443|D|app r2b/LinkIntakeActivity: action ADD_DOWNLOAD with named extras, urls[]/names[], powerfast://add deep link; parity IntentSpec + tests (header allow-rules, name sanitising)
+B-0161|P|secure_uri and force_editor work (IntentSpec.displayUrl); hide_browser_option is parsed only
+C-0457|P|secure_uri and force_editor work (IntentSpec.displayUrl); hide_browser_option is parsed only
+C-0461|P|background flag adds without UI only after the user allows it (r2b AutomationScreen); no task-type extra
+TDM-0155|P|parity (JVM-tested rule, not wired to a screen yet): capture/UrlValidation problem codes and https suggestion; the add sheet still shows one message
+R-0054|P|parity (JVM-tested rule, not wired to a screen yet): capture/SignedUrls (S3, GCS, Azure, generic expiry)
+S-0067|D|app r2b/CaptureRulesScreen pattern tester; parity RegexTester
+S-0068|P|parity (JVM-tested rule, not wired to a screen yet): capture/Templates (copy templates, argument template without a shell)
+S-0069|P|parity (JVM-tested rule, not wired to a screen yet): capture/Templates (copy templates, argument template without a shell)
+S-0072|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+S-0073|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0199|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0200|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0201|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0202|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0203|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0204|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules CapturedFilter, CapturedList (time groups, auto-clear, share text), CustomSnifferTypes; RulesTest
+B-0503|D|app r2b/FileScreens.ChecksumScreen: several files, MD5/SHA-1/SHA-256/SHA-512 in one pass, pasted hash or checksum list; parity ChecksumTool + known vectors
+FDM-0155|D|app r2b/FileScreens.ChecksumScreen: several files, MD5/SHA-1/SHA-256/SHA-512 in one pass, pasted hash or checksum list; parity ChecksumTool + known vectors
+B-0544|P|app r2b/ControlScreens.NamingScreen: template with live preview and ASCII-only option, applied to downloads added from More tools; parity NameTemplate/NameSanitizer tested
+B-0545|P|app r2b/ControlScreens.NamingScreen: template with live preview and ASCII-only option, applied to downloads added from More tools; parity NameTemplate/NameSanitizer tested
+C-0284|P|app r2b/ControlScreens.NamingScreen: template with live preview and ASCII-only option, applied to downloads added from More tools; parity NameTemplate/NameSanitizer tested
+C-0253|P|parity (JVM-tested rule, not wired to a screen yet): naming/NameTemplate.folder (placeholders, per-site/type/playlist sub-folders, no path escape); the engine has one folder
+FDM-0228|P|parity (JVM-tested rule, not wired to a screen yet): naming/NameTemplate.folder (placeholders, per-site/type/playlist sub-folders, no path escape); the engine has one folder
+C-0254|P|parity (JVM-tested rule, not wired to a screen yet): naming/NameTemplate.folder (placeholders, per-site/type/playlist sub-folders, no path escape); the engine has one folder
+C-0255|P|parity (JVM-tested rule, not wired to a screen yet): naming/NameTemplate.folder (placeholders, per-site/type/playlist sub-folders, no path escape); the engine has one folder
+B-0549|P|parity (JVM-tested rule, not wired to a screen yet): naming/NameTemplate.folder (placeholders, per-site/type/playlist sub-folders, no path escape); the engine has one folder
+S-0004|P|parity (JVM-tested rule, not wired to a screen yet): naming/MimeNames (extension from MIME, mislabelled-file fix)
+B-0540|P|parity (JVM-tested rule, not wired to a screen yet): naming/MimeNames (extension from MIME, mislabelled-file fix)
+C-0285|P|parity (JVM-tested rule, not wired to a screen yet): naming/MimeNames (extension from MIME, mislabelled-file fix)
+B-0292|P|parity (JVM-tested rule, not wired to a screen yet): NameTemplate {title} and {element} placeholders
+S-0074|P|parity (JVM-tested rule, not wired to a screen yet): NameTemplate {title} and {element} placeholders
+B-0553|P|parity (JVM-tested rule, not wired to a screen yet): category/CategoryRules (extension, site, URL regex, order, reset, category folder); FilesTest
+B-0554|P|parity (JVM-tested rule, not wired to a screen yet): category/CategoryRules (extension, site, URL regex, order, reset, category folder); FilesTest
+C-0264|P|parity (JVM-tested rule, not wired to a screen yet): category/CategoryRules (extension, site, URL regex, order, reset, category folder); FilesTest
+C-0265|P|parity (JVM-tested rule, not wired to a screen yet): category/CategoryRules (extension, site, URL regex, order, reset, category folder); FilesTest
+C-0266|P|parity (JVM-tested rule, not wired to a screen yet): category/CategoryRules (extension, site, URL regex, order, reset, category folder); FilesTest
+C-0286|P|parity (JVM-tested rule, not wired to a screen yet): category/CategoryRules (extension, site, URL regex, order, reset, category folder); FilesTest
+B-0588|P|parity (JVM-tested rule, not wired to a screen yet): category ApkFamily / FileTypeIcons
+TDM-0183|P|parity (JVM-tested rule, not wired to a screen yet): category ApkFamily / FileTypeIcons
+B-0644|D|app r2b/AutomationScreen "Remove finished downloads from the list" (never / at once / 1 h / 1 day); R2b watcher + parity HistoryCleanup.autoRemove
+C-0309|D|app r2b/AutomationScreen "Remove finished downloads from the list" (never / at once / 1 h / 1 day); R2b watcher + parity HistoryCleanup.autoRemove
+B-0561|P|parity (JVM-tested rule, not wired to a screen yet): listing/HistoryCleanup (duplicates, missing files)
+C-0408|P|parity (JVM-tested rule, not wired to a screen yet): listing/HistoryCleanup (duplicates, missing files)
+C-0027|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0029|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+TTL-0083|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0040|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+FDM-0004|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+FDM-0010|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0051|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0044|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0045|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0022|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0014|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+TTL-0049|P|parity (JVM-tested rule, not wired to a screen yet): listing/Listing.kt (sort keys, natural order, filters, select menu, selection total, grouping by type/time, relative time, progress parts); FilesTest
+C-0310|P|app r2b/FileScreens.FilesScreen: browse, search, sort, open, rename, delete inside the app folders (Download/PowerFast and app storage); on Android 10 the public folder may not be listable
+FLD-0013|D|app r2b/FilesScreen "Show hidden files" and "Hide this folder" (.nomedia); parity FileBrowser/HiddenFolder tests
+C-0311|D|app r2b/FilesScreen "Show hidden files" and "Hide this folder" (.nomedia); parity FileBrowser/HiddenFolder tests
+FDM-0047|P|parity FileBrowser.delete with Try again / Ignore / Ignore all / Abort; FilesScreen reports failures in a message, no dialog
+FDM-0048|P|parity (JVM-tested rule, not wired to a screen yet): storage/Storage.kt (extraneous files, writable roots, volume diff, move, server time)
+C-0249|P|parity (JVM-tested rule, not wired to a screen yet): storage/Storage.kt (extraneous files, writable roots, volume diff, move, server time)
+FDM-0234|P|parity (JVM-tested rule, not wired to a screen yet): storage/Storage.kt (extraneous files, writable roots, volume diff, move, server time)
+C-0298|P|parity (JVM-tested rule, not wired to a screen yet): storage/Storage.kt (extraneous files, writable roots, volume diff, move, server time)
+B-0539|P|parity (JVM-tested rule, not wired to a screen yet): storage/Storage.kt (extraneous files, writable roots, volume diff, move, server time)
+C-0303|P|parity (JVM-tested rule, not wired to a screen yet): storage/Storage.kt (extraneous files, writable roots, volume diff, move, server time)
+C-0277|D|app r2b/FileScreens.StorageScreen: volumes with free space and level, downloads by type, temporary files with safe clear
+C-0293|D|app r2b/FileScreens.StorageScreen: volumes with free space and level, downloads by type, temporary files with safe clear
+C-0294|P|StorageScreen shows count and total of part files; no per-file list
+C-0346|D|app r2b/FileScreens.BackupScreen: choose sections, optional password (PBKDF2 + AES-256-GCM), selective restore, copy/paste as text; parity backup/Backup.kt tests incl. tamper and wrong password
+C-0348|D|app r2b/FileScreens.BackupScreen: choose sections, optional password (PBKDF2 + AES-256-GCM), selective restore, copy/paste as text; parity backup/Backup.kt tests incl. tamper and wrong password
+C-0349|D|app r2b/FileScreens.BackupScreen: choose sections, optional password (PBKDF2 + AES-256-GCM), selective restore, copy/paste as text; parity backup/Backup.kt tests incl. tamper and wrong password
+C-0352|D|app r2b/FileScreens.BackupScreen: choose sections, optional password (PBKDF2 + AES-256-GCM), selective restore, copy/paste as text; parity backup/Backup.kt tests incl. tamper and wrong password
+C-0350|P|parity (JVM-tested rule, not wired to a screen yet): backup/BackupSchedule (due check, Wi-Fi rule, retention)
+C-0351|P|parity (JVM-tested rule, not wired to a screen yet): backup/BackupSchedule (due check, Wi-Fi rule, retention)
+C-0380|P|encrypted export / import is done (BackupScreen); no CSV import and no vault
+C-0378|D|app r2b/ControlScreens.PasswordScreen; parity PasswordGenerator (SecureRandom)
+C-0342|D|app r2b/ControlScreens.SpeedScreen: low / medium / full modes, limiter switch, validated values, applied to the engine limit; parity SpeedModes/TrafficValidation
+C-0344|D|app r2b/ControlScreens.SpeedScreen: low / medium / full modes, limiter switch, validated values, applied to the engine limit; parity SpeedModes/TrafficValidation
+FDM-0183|D|app r2b/ControlScreens.SpeedScreen: low / medium / full modes, limiter switch, validated values, applied to the engine limit; parity SpeedModes/TrafficValidation
+FDM-0238|P|slow mode is one tap in SpeedScreen (SpeedModes.toggleSnail); no notification action
+B-0594|D|app r2b/ControlScreens.ScheduleScreen + R2b.ScheduleAlarm/ScheduleReceiver: weekday rules that start or stop all downloads, Wi-Fi-only rule, master switch; parity schedule/Schedules.kt tests
+B-0606|D|app r2b/ControlScreens.ScheduleScreen + R2b.ScheduleAlarm/ScheduleReceiver: weekday rules that start or stop all downloads, Wi-Fi-only rule, master switch; parity schedule/Schedules.kt tests
+B-0597|D|app r2b/ControlScreens.ScheduleScreen + R2b.ScheduleAlarm/ScheduleReceiver: weekday rules that start or stop all downloads, Wi-Fi-only rule, master switch; parity schedule/Schedules.kt tests
+B-0600|D|app r2b/ControlScreens.ScheduleScreen + R2b.ScheduleAlarm/ScheduleReceiver: weekday rules that start or stop all downloads, Wi-Fi-only rule, master switch; parity schedule/Schedules.kt tests
+B-0603|P|the schedule alarm is RTC_WAKEUP while-idle; no wake-lock option
+C-0413|D|app r2b/ControlScreens.StatsScreen (7 / 30 days / all, per-day bars) fed by R2b watcher; parity stats/TransferStats
+N-022|P|metered share is counted (StatsScreen); waste counter exists in parity only
+ODM-1351|D|app r2b/R2b state broadcasts (opt-in, id/state/progress only), AutomationScreen switch
+C-0149|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0150|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0152|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0153|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0154|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0156|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0163|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0167|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0168|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0183|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0187|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+TDM-0058|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+S-0003|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+C-0158|P|parity (JVM-tested rule, not wired to a screen yet): notify/NotifyRules (event set, style, sounds, interval, screen-off, badge, tap action, post-download failures); the Notifier in :downloads does not read it yet
+B-0631|P|parity (JVM-tested rule, not wired to a screen yet): notify/LargeFileAlert
+R-0108|P|parity (JVM-tested rule, not wired to a screen yet): notify/LargeFileAlert
+B-0613|P|parity (JVM-tested rule, not wired to a screen yet): schedule AfterCompletion / ExitRules
+C-0329|P|parity (JVM-tested rule, not wired to a screen yet): schedule AfterCompletion / ExitRules
+C-0185|P|parity (JVM-tested rule, not wired to a screen yet): schedule AfterCompletion / ExitRules
+C-0331|P|parity (JVM-tested rule, not wired to a screen yet): schedule AfterCompletion / ExitRules
+TDM-0064|P|parity (JVM-tested rule, not wired to a screen yet): schedule AfterCompletion / ExitRules
+FDM-0028|P|parity (JVM-tested rule, not wired to a screen yet): schedule AfterCompletion / ExitRules
+N-013|P|parity (JVM-tested rule, not wired to a screen yet): stats CommitCard / ThermalBackoff
+N-101|P|parity (JVM-tested rule, not wired to a screen yet): stats CommitCard / ThermalBackoff
+B-0172|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0173|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0174|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0175|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0176|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0185|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0179|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0214|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0215|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0231|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0232|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0189|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+S-0102|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+C-0392|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0248|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0480|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0249|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0219|P|parity (JVM-tested rule, not wired to a screen yet): browser/BrowserRules.kt (tab list, paste-and-go, DNT/Save-Data headers, userscript header and match rules, bookmarklets, per-site certificate fingerprint exceptions, reader text, external-link decision); RulesTest; not wired into :browser yet
+B-0225|P|parity (JVM-tested rule, not wired to a screen yet): adblock/Filters.kt: ADR-018 R2 filter engine (network + element-hiding filters, exceptions, options, subscribe links, block/hide filter builders); RulesTest; :browser still uses hosts lists
+B-0228|P|parity (JVM-tested rule, not wired to a screen yet): adblock/Filters.kt: ADR-018 R2 filter engine (network + element-hiding filters, exceptions, options, subscribe links, block/hide filter builders); RulesTest; :browser still uses hosts lists
+B-0229|P|parity (JVM-tested rule, not wired to a screen yet): adblock/Filters.kt: ADR-018 R2 filter engine (network + element-hiding filters, exceptions, options, subscribe links, block/hide filter builders); RulesTest; :browser still uses hosts lists
+TDM-0220|P|parity (JVM-tested rule, not wired to a screen yet): adblock/Filters.kt: ADR-018 R2 filter engine (network + element-hiding filters, exceptions, options, subscribe links, block/hide filter builders); RulesTest; :browser still uses hosts lists

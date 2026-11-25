@@ -73,8 +73,12 @@ object Harvester {
         val urls = links(text); val groups = LinkedHashMap<String, MutableList<Pair<Int, String>>>()
         val num = Regex("(\\d{1,4})(?=\\D*$)")
         for (u in urls) { if (u.startsWith("magnet:", true)) continue
-            val path = u.substringBefore('?').substringBefore('#'); val name = path.substringAfterLast('/'); val m = num.find(name) ?: continue
-            val key = path.substringBeforeLast('/') + "/" + name.replaceRange(m.range, "#".repeat(1))
+            val path = u.substringBefore('?').substringBefore('#'); val name = path.substringAfterLast('/')
+            // The number is searched in the extension only when the extension is the volume number (.007, .r07, .z01).
+            val ext = name.substringAfterLast('.', ""); val numericExt = ext.matches(Regex("(?i)\\d{2,4}|[rz]\\d{2}"))
+            val scope = if (numericExt || ext.isEmpty()) name else name.dropLast(ext.length + 1)
+            val m = num.find(scope) ?: continue
+            val key = path.substringBeforeLast('/') + "/" + name.replaceRange(m.range, "#")
             groups.getOrPut(key) { ArrayList() } += m.value.toInt() to u }
         val series = ArrayList<Series>(); val inSeries = HashSet<String>()
         for ((k, v) in groups) { if (v.size < 2) continue

@@ -1,5 +1,6 @@
 package com.powerfast.core.transport
 
+import com.powerfast.core.net.CredentialScope
 import com.powerfast.core.net.ProxyRoute
 import com.powerfast.core.net.RemoteResolutionDns
 import com.powerfast.core.net.Socks5SocketFactory
@@ -46,7 +47,9 @@ class OkHttpTransport(
     private val routedClient: OkHttpClient = applyRoute(
         baseClient.newBuilder()
             .readTimeout(readTimeoutMs, TimeUnit.MILLISECONDS) // SR-4: every call has a body read timeout
-            .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS),
+            .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS)
+            // Cookie/Authorization never follow a redirect to another site or from https to http (Directive §16).
+            .apply { if (CredentialScope.RedirectGuard !in baseClient.networkInterceptors) addNetworkInterceptor(CredentialScope.RedirectGuard) },
         route,
     ).build()
 
@@ -74,7 +77,8 @@ class OkHttpTransport(
             builder.header("Range", "bytes=${request.rangeStart}-$end")
         }
         request.ifRange?.let { builder.header("If-Range", it) }
-        request.headers.forEach { (k, v) -> builder.header(k, v) }
+        // Engines that fan out to URLs read from a document bind their credentials to an origin (CredentialScope).
+        CredentialScope.scoped(request.url, request.headers).forEach { (k, v) -> builder.header(k, v) }
         val call = clientFor(request).newCall(builder.build())
         return OkHttpTransportCall(call)
     }

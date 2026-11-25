@@ -146,13 +146,18 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
      * replaces the old entry (and deletes its finished file).
      */
     private suspend fun addInternal(request: AddRequest, interactive: Boolean): Long {
-        val url = request.url.trim()
-        require(isHttpUrl(url)) { "only http:// and https:// links are supported" }
+        val typed = request.url.trim()
+        require(isHttpUrl(typed)) { "only http:// and https:// links are supported" }
+        // user:password@ in a link: moved into an encrypted Authorization header, never kept in the stored URL,
+        // the export or the event log (Directive §16; OkHttp does not send URL credentials by itself either).
+        val (url, urlAuth) = splitUserInfo(typed)
         val checksum = request.checksum?.takeIf { it.isNotBlank() }?.let {
             Checksums.parse(it) ?: throw IllegalArgumentException("checksum must be <algo>:<hex> with algo sha256, sha512, sha1 or md5")
         }
         val s = rt.settingsNow()
-        val headers = cleanHeaders(request.headers)
+        val headers = cleanHeaders(request.headers).let { h ->
+            if (urlAuth != null && h.keys.none { it.equals("Authorization", ignoreCase = true) }) h + ("Authorization" to urlAuth) else h
+        }
         val secret = headers.filterKeys { Mapping.isSecretHeader(it) }
         val plain = headers.filterKeys { !Mapping.isSecretHeader(it) }
         val secretCipher = if (secret.isEmpty()) null else SecretBox.encrypt(Mapping.toJson(secret)!!)
@@ -580,6 +585,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             .map { it.key.trim() to it.value.trim() }
             .filter { (k, v) -> Mapping.validHeader(k, v) && !com.powerfast.core.transport.DecoratingTransport.isReserved(k) }
             .toMap()
+
+    /** The URL without user info, and a Basic credential for it (null when the URL has none). */
+    private fun splitUserInfo(u: String): Pair<String, String?> {
+        val parsed = u.toHttpUrlOrNull() ?: return u to null
+        if (parsed.username.isEmpty() && parsed.password.isEmpty()) return u to null
+        val bare = parsed.newBuilder().username("").password("").build().toString()
+        return bare to okhttp3.Credentials.basic(parsed.username, parsed.password)
+    }
 
     private fun isHttpUrl(u: String): Boolean {
         val lower = u.lowercase()

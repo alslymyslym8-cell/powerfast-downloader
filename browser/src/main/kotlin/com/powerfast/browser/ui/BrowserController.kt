@@ -389,6 +389,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             if (uri.startsWith("intent:", true)) Intent.parseUri(uri, Intent.URI_INTENT_SCHEME).apply {
                 // Never let a page start a non-exported or arbitrary component of ours or others (NFR-SAF-04).
                 component = null; selector = null; addCategory(Intent.CATEGORY_BROWSABLE)
+                // launchFlags from the page must not grant our URI permissions to the target app.
+                flags = flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                    Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION).inv()
+                clipData = null
             } else Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addCategory(Intent.CATEGORY_BROWSABLE)
         } catch (e: Exception) { null } ?: return
         try { activity.startActivity(i) } catch (e: Exception) {

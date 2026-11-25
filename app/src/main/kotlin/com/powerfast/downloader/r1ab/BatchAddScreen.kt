@@ -72,6 +72,12 @@ private const val MAX_FILE_BYTES = 2 * 1024 * 1024
 
 /** Reads a link-list file through the content resolver (A-0208: no storage permission), at most 2 MiB. */
 internal fun readLinkFile(context: Context, uri: Uri): String? = runCatching {
+    // SECURITY: a file:// URI from another app must not make us read our own private files.
+    if (uri.scheme.equals("file", ignoreCase = true)) {
+        val path = java.io.File(uri.path ?: return@runCatching null).canonicalPath
+        val own = java.io.File(context.applicationInfo.dataDir).canonicalPath
+        if (path == own || path.startsWith(own + java.io.File.separator)) return@runCatching null
+    }
     context.contentResolver.openInputStream(uri)?.use { input ->
         val out = java.io.ByteArrayOutputStream()
         val buf = ByteArray(16 * 1024)

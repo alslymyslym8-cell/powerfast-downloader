@@ -28,6 +28,8 @@ object InspectFetcher {
     fun fetch(url: String, referer: String?, userAgent: String?, cookie: String?, proxy: String?): InspectResult {
         val start = System.currentTimeMillis()
         var current = url
+        // The cookies were read for [url]'s origin: a redirect to another site never receives them.
+        var cookieForHop = cookie
         var redirects = 0
         try {
             val p: Proxy = if (proxy.isNullOrBlank()) Proxy.NO_PROXY else HttpListFetcher.toProxy(proxy)
@@ -39,13 +41,14 @@ object InspectFetcher {
                     conn.readTimeout = 20_000
                     referer?.let { conn.setRequestProperty("Referer", it) }
                     userAgent?.let { conn.setRequestProperty("User-Agent", it) }
-                    cookie?.let { conn.setRequestProperty("Cookie", it) }
+                    cookieForHop?.let { conn.setRequestProperty("Cookie", it) }
                     val code = conn.responseCode
                     if (code in 300..399 && redirects < 5) {
                         val loc = conn.getHeaderField("Location") ?: return InspectResult(null, code, null, null, redirects, current, System.currentTimeMillis() - start, "Redirect without Location")
                         val next = URL(URL(current), loc).toString()
                         // https -> http downgrade is refused (NFR-SAF-02: no silent downgrade).
                         if (current.startsWith("https:", true) && next.startsWith("http:", true)) return InspectResult(null, code, null, null, redirects, current, System.currentTimeMillis() - start, "Refused https to http redirect")
+                        if (cookieForHop != null && !com.powerfast.core.net.CredentialScope.allowed(url, next)) cookieForHop = null
                         current = next; redirects++; continue
                     }
                     val type = conn.contentType

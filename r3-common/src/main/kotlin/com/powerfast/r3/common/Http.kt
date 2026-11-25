@@ -106,10 +106,38 @@ class JdkHttpClient(
                     continue
                 }
             }
-            val stream = (if (code >= 400) c.errorStream else c.inputStream) ?: InputStream.nullInputStream()
+            val stream = (if (code >= 400) c.errorStream else c.inputStream) ?: java.io.ByteArrayInputStream(ByteArray(0)) // nullInputStream() needs Android API 33
             val map = LinkedHashMap<String, List<String>>()
             for ((k, v) in c.headerFields) if (k != null) map[k] = v
             return HttpResponse(code, map, stream, url, Closeable { c.disconnect() })
+        }
+    }
+}
+
+/**
+ * Follows redirects on top of a client that does not (the app's OkHttp client is built with redirects off so
+ * the same rules hold everywhere): at most [maxRedirects], never from https to http, and Authorization /
+ * Cookie headers are dropped when the host changes (R-0016).
+ */
+class RedirectingClient(private val inner: HttpClient, private val maxRedirects: Int = 10) : HttpClient {
+    override fun execute(request: HttpRequest): HttpResponse {
+        var req = request
+        var hops = 0
+        while (true) {
+            val r = inner.execute(req)
+            val loc = if (r.code in setOf(301, 302, 303, 307, 308)) r.header("Location") else null
+            if (loc == null) return HttpResponse(r.code, r.allHeaders(), r.body, req.url, r)
+            r.close()
+            if (++hops > maxRedirects) throw IOException("too many redirects")
+            val from = URI(req.url)
+            val next = from.resolve(loc.trim().replace(" ", "%20"))
+            val scheme = next.scheme?.lowercase()
+            if (scheme != "http" && scheme != "https") throw IOException("redirect to an unsupported address refused")
+            if (from.scheme.equals("https", true) && scheme != "https") throw IOException("redirect from https to http refused")
+            var headers = req.headers
+            if (!next.host.orEmpty().equals(from.host.orEmpty(), ignoreCase = true)) headers = headers.filterKeys { !it.equals("Authorization", true) && !it.equals("Cookie", true) }
+            val toGet = r.code == 303 || ((r.code == 301 || r.code == 302) && req.method.equals("POST", true))
+            req = HttpRequest(next.toString(), if (toGet) "GET" else req.method, if (toGet) headers.filterKeys { !it.equals("Content-Type", true) } else headers, if (toGet) null else req.body)
         }
     }
 }

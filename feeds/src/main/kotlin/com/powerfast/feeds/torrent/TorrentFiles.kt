@@ -85,6 +85,12 @@ object Bencode {
         }
     }
 
+    /** Unsigned lexicographic order (Arrays.compareUnsigned needs Android API 33). */
+    private fun compareBytes(a: ByteArray, b: ByteArray): Int {
+        for (i in 0 until minOf(a.size, b.size)) { val d = (a[i].toInt() and 0xff) - (b[i].toInt() and 0xff); if (d != 0) return d }
+        return a.size - b.size
+    }
+
     fun encode(v: Any): ByteArray = ByteArrayOutputStream().also { write(it, v) }.toByteArray()
 
     private fun write(out: ByteArrayOutputStream, v: Any) {
@@ -97,7 +103,7 @@ object Bencode {
             is Map<*, *> -> {
                 out.write('d'.code)
                 // Keys sorted as raw byte strings, as the specification requires.
-                val entries = v.entries.map { (it.key as String).toByteArray(Charsets.UTF_8) to it.value!! }.sortedWith { a, b -> java.util.Arrays.compareUnsigned(a.first, b.first) }
+                val entries = v.entries.map { (it.key as String).toByteArray(Charsets.UTF_8) to it.value!! }.sortedWith { a, b -> compareBytes(a.first, b.first) }
                 for ((k, x) in entries) { write(out, k); write(out, x) }
                 out.write('e'.code)
             }

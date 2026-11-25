@@ -104,4 +104,18 @@ class CommonTest {
         val r = HttpResponse(200, emptyMap(), ByteArray(100).inputStream(), "http://h/")
         try { r.bytes(10); fail() } catch (_: java.io.IOException) { }
     }
+
+    @Test fun redirectingClientRules() {
+        val seen = ArrayList<HttpRequest>()
+        val routes = mapOf("https://a.test/start" to (302 to "https://b.test/next"), "https://b.test/next" to (307 to "/final"), "https://b.test/final" to (200 to ""),
+            "https://a.test/down" to (301 to "http://a.test/plain"), "https://a.test/loop" to (302 to "https://a.test/loop"), "https://a.test/js" to (302 to "javascript:alert(1)"), "https://a.test/post" to (303 to "https://a.test/done"), "https://a.test/done" to (200 to ""))
+        val inner = HttpClient { req -> seen += req; val (code, loc) = routes.getValue(req.url); HttpResponse(code, if (loc.isEmpty()) emptyMap() else mapOf("location" to listOf(loc)), "body".toByteArray().inputStream(), req.url) }
+        val c = RedirectingClient(inner, maxRedirects = 5)
+        c.execute(HttpRequest("https://a.test/start", headers = mapOf("Authorization" to "Bearer x", "Cookie" to "s=1", "User-Agent" to "UA"))).use { r -> assertEquals(200, r.code); assertEquals("https://b.test/final", r.finalUrl); assertEquals("body", r.text()) }
+        assertEquals(listOf<String?>("Bearer x", null, null), seen.map { it.headers["Authorization"] }); assertEquals(listOf<String?>("UA", "UA", "UA"), seen.map { it.headers["User-Agent"] }); assertNull(seen[2].headers["Cookie"])
+        for (bad in listOf("https://a.test/down", "https://a.test/loop", "https://a.test/js")) { try { c.execute(HttpRequest(bad)); fail(bad) } catch (_: java.io.IOException) { } }
+        seen.clear()
+        c.execute(HttpRequest("https://a.test/post", "POST", mapOf("Content-Type" to "application/json"), "{}".toByteArray())).close()
+        assertEquals("GET", seen[1].method); assertNull(seen[1].body); assertNull(seen[1].headers["Content-Type"])
+    }
 }

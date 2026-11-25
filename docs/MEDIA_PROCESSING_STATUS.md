@@ -24,13 +24,17 @@ Rules built into the code, not only written here:
 ## Test evidence
 
 CI job "Media processing (:media-core, :media — Directive §10, D-109)":
-`./gradlew :media-core:test` — **48 tests** (JUnit 5), all fixtures are synthetic bytes built in code.
+`./gradlew :media-core:test` — **52 tests** (JUnit 5), all fixtures are synthetic bytes built in code.
+Last CI evidence: 48/48 on run 45537531244 (commit `ebe7b63`). The 4 MicroDVD/SAMI tests were added while GitHub
+Actions started no jobs (billing block, 2026-11-25 from ~03:12Z); they passed in a local run (Kotlin 2.0.21 compiler, JUnit shim)
+and are **CI not run** until the lead re-runs the branch.
 
 | Test class | Tests | What it proves |
 |---|---|---|
 | BmffInspectorTest | 11 | MP4/MOV/fMP4: brands, tracks, avc1/hvc1/hev1/av01/vp09/mp4a (AAC-LC, HE-AAC)/ac-3/ec-3/Opus/fLaC/wvtt, RFC 6381 codec strings, profile and level, dimensions, frame rate from `stts` and `trex`, bitrate from `esds`/`btrt`/`stsz`, language, duration from `mvhd`/`mehd`/last fragment, iTunes tags, `sinf`/`schm`/`tenc`/`pssh` reporting, moov at end, moov missing, truncation, duration mismatch, media segment without init segment, 64-bit box sizes |
 | ContainerInspectorsTest | 17 | Matroska/WebM (tracks, codecs, languages, default/forced, chapters and tags through SeekHead, encryption, missing duration, truncation), MPEG-TS (PAT/PMT, stream types and descriptors, PMT across packets, PCR duration, 192-byte packets, scrambling, CA descriptor, truncation), Ogg (Opus, Vorbis, Theora, comments, packet across pages, missing end page), WAV (PCM, extensible, INFO, truncation), AVI (streams, frame rate, missing index, truncation), FLAC (STREAMINFO, comments, ID3 prefix), MP3 (frame header, Xing/Info/VBRI, ID3v2, CBR estimate, truncation), ADTS, unknown input, file source = memory source, and 9,000+ truncated or corrupted inputs that must not throw |
 | SubtitlesTest | 12 | SRT ↔ WebVTT, ASS and SSA → SRT, TTML (clock, offset, frame and tick times; nested `div` offsets; no entity resolution) → SRT/WebVTT, LRC and SBV both ways, shift and rescale, tolerant SRT, format detection, BOMs, UTF-8/UTF-16 without BOM, Windows-1256/1251/1253/1255/1252/1254/1250, Windows-1256 Arabic SRT → UTF-8 WebVTT end to end |
+| FrameAndSamiTest | 4 | MicroDVD (stated, given and assumed frame rate; line and style codes; open end), SAMI (SYNC timing, clearing `&nbsp;`, language classes, entities, line breaks), detection — CI not run (billing block) |
 | MediaPlannerTest | 8 | container by codec (never MP4 by default), API-level differences, audio/video extraction, merge, trim ranges, transcode only on request and only with device codecs, refusal of protected and unreadable input for every operation, adapter registration and statuses |
 
 `:media` has **no executed tests yet**. `MediaApiInstrumentedTest` (7 tests: inspect, remux and
@@ -53,7 +57,8 @@ the emulator workflow (D-103).
 | Protection status reporting | Partially Supported | `:media-core` | reported, never removed |
 | Media integrity validation | Partially Supported | `:media-core` | structural: truncation, missing `moov`, duration disagreement, missing index or end marker; sample data is not verified |
 | Subtitle conversion: SRT ↔ WebVTT, ASS/SSA → SRT/WebVTT, TTML → SRT/WebVTT, LRC, SBV; timing shift; encoding detection | Partially Supported | `:media-core` | SubtitlesTest; ASS/SSA/TTML are read-only; styling beyond italic/bold/underline is dropped and reported; East Asian multi-byte code pages are not detected |
-| Subtitle formats SCC, EBU STL, MicroDVD, SAMI, VobSub, PGS | Unsupported | — | text formats are future work; bitmap formats need OCR |
+| Subtitle conversion from MicroDVD (.sub) and SAMI (.smi) → SRT/WebVTT/LRC/SBV | Partially Supported (CI not run, billing block) | `:media-core` | FrameAndSamiTest, local run only; read-only formats |
+| Subtitle formats SCC, EBU STL, VobSub, PGS | Unsupported | — | SCC/STL are binary-coded caption formats (future work); bitmap formats need OCR |
 | Subtitle extraction from containers | Unsupported | — | needs a sample reader per container, or FFmpeg |
 | Operation planning (which container, what is dropped, why refused) | Partially Supported | `:media-core` `MediaPlanner` | MediaPlannerTest |
 | Thumbnail generation | Unsupported — implemented, not device-verified | `:media` | MediaMetadataRetriever frame or embedded cover |

@@ -11,6 +11,9 @@ enum class SubtitleFormat(val extension: String, val mime: String, val writable:
     TTML("ttml", "application/ttml+xml", false),
     LRC("lrc", "application/x-lrc", true),
     SBV("sbv", "text/x-sbv", true),
+    /** MicroDVD: frame-based `{start}{end}text`; needs a frame rate (from the file's `{1}{1}fps` line or the caller). */
+    MICRODVD("sub", "text/x-microdvd", false),
+    SAMI("smi", "application/x-sami", false),
 }
 
 /**
@@ -44,8 +47,8 @@ data class ConversionResult(
 
 /**
  * Subtitle conversion (Directive §3.7, §10): SRT ↔ WebVTT, ASS/SSA → SRT/WebVTT, TTML → SRT/WebVTT,
- * LRC and SBV both ways, with timing shift. Writers exist for SRT, WebVTT, LRC and SBV; ASS, SSA and
- * TTML are read-only (their styling cannot be produced from plain cues).
+ * LRC and SBV both ways, MicroDVD and SAMI → any writer, with timing shift. Writers exist for SRT,
+ * WebVTT, LRC and SBV; ASS, SSA, TTML, MicroDVD and SAMI are read-only.
  */
 object Subtitles {
     fun detect(text: String): SubtitleFormat? {
@@ -60,11 +63,14 @@ object Subtitles {
             Regex("(?m)^\\d{1,2}:\\d{2}:\\d{2}\\.\\d{3},\\d{1,2}:\\d{2}:\\d{2}\\.\\d{3}\\s*$").containsMatchIn(head) -> SubtitleFormat.SBV
             Regex("(?m)^\\[\\d{1,3}:\\d{2}([.:]\\d{1,3})?\\]").containsMatchIn(head) -> SubtitleFormat.LRC
             Regex("(?m)^\\d{2}:\\d{2}[.,]\\d{3}\\s*-->").containsMatchIn(head) -> SubtitleFormat.WEBVTT
+            Regex("<sami[\\s>]", RegexOption.IGNORE_CASE).containsMatchIn(head) -> SubtitleFormat.SAMI
+            Regex("(?m)^\\{\\d+\\}\\{\\d*\\}").containsMatchIn(head) -> SubtitleFormat.MICRODVD
             else -> null
         }
     }
 
-    fun parse(text: String, format: SubtitleFormat? = null): SubtitleDocument {
+    /** [frameRate] is used only for MicroDVD files that do not state their own. */
+    fun parse(text: String, format: SubtitleFormat? = null, frameRate: Double? = null): SubtitleDocument {
         val clean = text.removePrefix("\uFEFF").replace("\r\n", "\n").replace('\r', '\n')
         val f = format ?: detect(clean) ?: throw SubtitleException("subtitle format not recognised")
         return when (f) {
@@ -74,6 +80,8 @@ object Subtitles {
             SubtitleFormat.TTML -> Ttml.parse(clean)
             SubtitleFormat.LRC -> LrcSbv.parseLrc(clean)
             SubtitleFormat.SBV -> LrcSbv.parseSbv(clean)
+            SubtitleFormat.MICRODVD -> FrameAndSami.parseMicroDvd(clean, frameRate)
+            SubtitleFormat.SAMI -> FrameAndSami.parseSami(clean)
         }
     }
 
@@ -109,9 +117,9 @@ object Subtitles {
      * Bytes in, text out: detects the encoding (unless [charset] is given) and the source format,
      * applies [shiftMs], writes [target] as UTF-8.
      */
-    fun convert(input: ByteArray, target: SubtitleFormat, charset: Charset? = null, shiftMs: Long = 0, sourceFormat: SubtitleFormat? = null, languageHint: String? = null): ConversionResult {
+    fun convert(input: ByteArray, target: SubtitleFormat, charset: Charset? = null, shiftMs: Long = 0, sourceFormat: SubtitleFormat? = null, languageHint: String? = null, frameRate: Double? = null): ConversionResult {
         val (text, detection) = CharsetDetector.decode(input, charset, languageHint)
-        var doc = parse(text, sourceFormat)
+        var doc = parse(text, sourceFormat, frameRate)
         doc = shift(doc, shiftMs)
         val notes = ArrayList(doc.notes)
         if (detection.confidence < 0.6) notes += "encoding guessed as ${detection.charset.name()} with low confidence (${detection.reason}); check the text"

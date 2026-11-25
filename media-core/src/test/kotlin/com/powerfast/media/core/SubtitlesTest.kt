@@ -229,3 +229,60 @@ class SubtitlesTest {
         assertTrue(utf16.text.startsWith("0:00:01.000,0:00:03.000\nمرحبا"))
     }
 }
+
+class FrameAndSamiTest {
+    @Test
+    fun microDvdWithStatedFrameRateStylesAndLines() {
+        val sub = "{1}{1}25.000\n{25}{75}Hello|{y:i}world\n{100}{150}/Italic line|plain\n{200}{}{c:\$0000FF}Open end\n{300}{350}Last\nnot a line\n"
+        val doc = Subtitles.parse(sub)
+        eq(SubtitleFormat.MICRODVD, doc.format); eq("25.0", doc.metadata["frameRate"])
+        eq(listOf(Cue(1000, 3000, "Hello\n<i>world</i>"), Cue(4000, 6000, "<i>Italic line</i>\nplain"), Cue(8000, 12_000, "Open end"), Cue(12_000, 14_000, "Last")), doc.cues)
+        assertTrue(doc.notes.any { it.contains("colour") }); assertTrue(doc.notes.any { it.contains("1 line(s)") })
+        assertTrue(Subtitles.write(doc, SubtitleFormat.SRT).startsWith("1\n00:00:01,000 --> 00:00:03,000\nHello\n<i>world</i>\n"))
+    }
+
+    @Test
+    fun microDvdWithoutFrameRateSaysTheTimingIsAssumed() {
+        val doc = Subtitles.parse("{0}{24}One\n")
+        eq(listOf(Cue(0, 1001, "One")), doc.cues); assertTrue(doc.notes.any { it.contains("23.976") })
+        val given = Subtitles.parse("{0}{30}One\n", frameRate = 30.0)
+        eq(1000L, given.cues.single().endMs); assertFalse(given.notes.any { it.contains("assumed") })
+        val r = Subtitles.convert("{0}{50}x\n".toByteArray(), SubtitleFormat.WEBVTT, frameRate = 25.0)
+        eq("WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nx\n\n", r.text)
+    }
+
+    @Test
+    fun samiCuesClearingSyncLanguagesAndEntities() {
+        val smi = """
+            <SAMI><HEAD><TITLE>Demo</TITLE>
+            <STYLE TYPE="text/css"><!--
+            P { margin-left: 8pt; }
+            .ARCC { Name: Arabic; lang: ar-SA; }
+            .ENCC { Name: English; lang: en-US; }
+            --></STYLE></HEAD>
+            <BODY>
+            <SYNC Start=1000><P Class=ARCC>مرحبا<br>بكم
+            <P Class=ENCC>Hello<br>there
+            <SYNC Start=3000><P Class=ARCC>&nbsp;
+            <SYNC Start=4000><P Class=ARCC><i>ثانٍ</i> &amp; <font color="red">أخير</font>
+            <SYNC Start=6000><P Class=ARCC>&nbsp;
+            </BODY></SAMI>
+        """.trimIndent()
+        val doc = Subtitles.parse(smi)
+        eq(SubtitleFormat.SAMI, doc.format); eq("Demo", doc.metadata["title"]); eq("ar-SA", doc.metadata["language"])
+        eq(listOf(Cue(1000, 3000, "مرحبا\nبكم"), Cue(4000, 6000, "<i>ثانٍ</i> & أخير")), doc.cues)
+        assertTrue(doc.notes.any { it.contains("arcc") && it.contains("encc") })
+        eq("WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nمرحبا\nبكم\n\n00:00:04.000 --> 00:00:06.000\n<i>ثانٍ</i> &amp; أخير\n\n", Subtitles.write(doc, SubtitleFormat.WEBVTT))
+        var refused = false
+        try { Subtitles.write(doc, SubtitleFormat.SAMI) } catch (e: SubtitleException) { refused = true }
+        assertTrue(refused)
+    }
+
+    @Test
+    fun detectionOfTheNewFormats() {
+        eq(SubtitleFormat.MICRODVD, Subtitles.detect("{1}{1}25\n{10}{20}x"))
+        eq(SubtitleFormat.SAMI, Subtitles.detect("<SAMI>\n<BODY><SYNC Start=0>x"))
+        // ASS override blocks inside SRT are not mistaken for MicroDVD
+        eq(SubtitleFormat.SRT, Subtitles.detect("1\n00:00:01,000 --> 00:00:02,000\n{\\an8}x\n"))
+    }
+}

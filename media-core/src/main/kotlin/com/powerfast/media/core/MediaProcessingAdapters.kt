@@ -22,7 +22,7 @@ object MediaProcessingAdapters {
     private class Static(override val descriptor: AdapterDescriptor) : Adapter
 
     val CONTAINER_FORMATS = setOf("mp4", "m4a", "mov", "3gp", "3g2", "mpeg-dash-segment", "mkv", "webm", "mpeg-ts", "m2ts", "ogg", "opus", "vorbis", "ogv", "wav", "rf64", "flac", "mp3", "aac", "avi")
-    val SUBTITLE_FORMATS = setOf("srt", "webvtt", "ass", "ssa", "ttml", "lrc", "sbv")
+    val SUBTITLE_FORMATS = setOf("srt", "webvtt", "ass", "ssa", "ttml", "lrc", "sbv", "microdvd", "sami")
 
     /** Structural inspection and integrity validation (:media-core, pure JVM). */
     val inspector: Adapter = Static(
@@ -71,12 +71,14 @@ object MediaProcessingAdapters {
             capabilities = caps(Capability.ANALYSE to SupportStatus.PARTIALLY_SUPPORTED, Capability.PROCESS to SupportStatus.PARTIALLY_SUPPORTED),
             securityRequirements = listOf("TTML is read with a tokenizer that resolves no DTD and no external entity", "output is always UTF-8"),
             knownLimitations = listOf(
-                "writers: SRT, WebVTT, LRC, SBV; ASS, SSA and TTML are read-only",
+                "writers: SRT, WebVTT, LRC, SBV; ASS, SSA, TTML, MicroDVD and SAMI are read-only",
+                "MicroDVD timing needs a frame rate: from the file, the caller, or an assumed 23.976 fps (reported)",
+                "SAMI with several language classes keeps the first one (reported)",
                 "styling other than italic, bold and underline is dropped, and the result says so",
                 "legacy encodings are guessed from letter statistics; East Asian multi-byte code pages are not detected",
                 "bitmap subtitles (PGS, VobSub, DVB) and subtitles inside containers are not converted",
             ),
-            testCoverage = listOf(":media-core SubtitlesTest"),
+            testCoverage = listOf(":media-core SubtitlesTest", ":media-core FrameAndSamiTest"),
             trust = AdapterTrust.BUILT_IN,
         ),
     )

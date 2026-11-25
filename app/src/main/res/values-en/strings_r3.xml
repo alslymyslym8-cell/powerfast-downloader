@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team R3 (desktop tools), English. -->
+<resources>
+    <string name="r3_title">Desktop tools</string>
+    <string name="r3_entry_note">Batch links, import from other managers, archive extraction, remote control, statistics.</string>
+    <string name="r3_failed">The operation could not be completed.</string>
+    <string name="r3_working">Working…</string>
+    <string name="r3_batch_title">Batch links</string>
+    <string name="r3_batch_note">Type a pattern such as https://example.com/file[01-20].zip or {a,b,c} to make several links. At most 500 links.</string>
+    <string name="r3_batch_label">Link pattern</string>
+    <string name="r3_batch_preview">Preview</string>
+    <string name="r3_batch_check">Check links</string>
+    <string name="r3_batch_add">Add all</string>
+    <string name="r3_batch_bad">The pattern is not valid: %1$s</string>
+    <string name="r3_batch_count">Links: %1$d</string>
+    <string name="r3_check_done">Online: %1$d · offline: %2$d · unknown: %3$d · size: %4$s (at most the first 100 links are checked)</string>
+    <string name="r3_added_paused">Added %1$d downloads as paused; %2$d were left out (duplicate or not accepted).</string>
+    <string name="r3_import_title">Import from another manager</string>
+    <string name="r3_import_note">Reads aria2, IDM (.ef2) and JDownloader (.crawljob) lists, HTML pages, playlists, bookmarks and CSV. Downloads are added paused; encrypted containers are not opened.</string>
+    <string name="r3_import_pick">Choose a list file</string>
+    <string name="r3_import_done">Format: %1$s · added: %2$d · left out: %3$d</string>
+    <string name="r3_extract_title">Extract an archive</string>
+    <string name="r3_extract_note">Unpacks ZIP (including password-protected), TAR and GZIP with safety limits against hostile archives. No unpacked file is opened or run.</string>
+    <string name="r3_extract_password">Password (optional)</string>
+    <string name="r3_extract_pick">Choose an archive</string>
+    <string name="r3_extract_done">Unpacked %1$d files (%2$s) to: %3$s</string>
+    <string name="r3_extract_need_password">The archive is protected. Type the password and choose it again.</string>
+    <string name="r3_extract_wrong_password">The password is not correct.</string>
+    <string name="r3_extract_unsupported">This kind of archive cannot be unpacked in this version (for example RAR and 7z).</string>
+    <string name="r3_extract_unsafe">The archive was refused because it is not safe: %1$s</string>
+    <string name="r3_extract_failed">The archive could not be unpacked: %1$s</string>
+    <string name="r3_remote_title">Remote control</string>
+    <string name="r3_remote_note">An aria2-compatible interface (JSON-RPC) on this device only (127.0.0.1), protected by a secret. It runs while the app is running.</string>
+    <string name="r3_remote_switch">Run the local interface</string>
+    <string name="r3_remote_failed">Could not start: %1$s</string>
+    <string name="r3_remote_secret">Secret: %1$s</string>
+    <string name="r3_remote_show">Show</string>
+    <string name="r3_remote_hide">Hide</string>
+    <string name="r3_remote_copy">Copy</string>
+    <string name="r3_remote_new">New secret</string>
+    <string name="r3_stats_title">Statistics</string>
+    <string name="r3_stats_line">Finished: %1$d · size: %2$s · failed: %3$d</string>
+    <string name="r3_stats_speed">Average speed: %1$s per second</string>
+    <string name="r3_stats_note">Counted from the downloads that are in the list now.</string>
+</resources>

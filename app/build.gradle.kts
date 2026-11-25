@@ -98,6 +98,13 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
     // R1a increment 3: JVM tests of the list logic (test classpath only).
     testImplementation(libs.junit4)
+    // Team R3 (desktop parity): pure-JVM feature packages; the app holds only thin glue (com.powerfast.downloader.r3).
+    implementation(project(":r3-common"))
+    implementation(project(":archive"))
+    implementation(project(":links"))
+    implementation(project(":rpc"))
+    implementation(project(":stats"))
+    implementation(project(":accounts"))
 }
 
 licenseReport {

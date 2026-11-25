@@ -205,5 +205,11 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Team R3: "Desktop tools" screen. Not exported: opened only from Settings. -->
+        <activity
+            android:name=".r3.R3ToolsActivity"
+            android:exported="false"
+            android:label="@string/r3_title" />
     </application>
 </manifest>

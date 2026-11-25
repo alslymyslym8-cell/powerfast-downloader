@@ -27,3 +27,7 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
+
+Team R3 modules (`:r3-common`, `:archive`, `:links`, `:grabber`, `:rules`, `:rpc`, `:stats`, `:accounts`, `:feeds`) add no runtime dependency:
+Kotlin stdlib and JDK classes only (java.util.zip, javax.crypto, javax.xml). Their tests use `junit:junit` 4.13.2 (EPL-1.0, test classpath only, already listed).
+RAR and 7z are recognised but not unpacked: no decoder is bundled (junrar's UnRAR licence is not on the allow-list; 7z would need Commons Compress + XZ, left for a lead decision).

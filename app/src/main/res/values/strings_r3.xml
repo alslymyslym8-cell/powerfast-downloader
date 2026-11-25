@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team R3 (desktop tools). Default resources are Arabic. -->
+<resources>
+    <string name="r3_title">أدوات سطح المكتب</string>
+    <string name="r3_entry_note">روابط دفعة واحدة، استيراد من برامج أخرى، فك الأرشيفات، التحكم عن بُعد، الإحصاءات.</string>
+    <string name="r3_failed">تعذّر تنفيذ العملية.</string>
+    <string name="r3_working">جارٍ العمل…</string>
+    <string name="r3_batch_title">روابط دفعة واحدة</string>
+    <string name="r3_batch_note">اكتب نمطًا مثل ‎https://example.com/file[01-20].zip‎ أو ‎{a,b,c}‎ لإنشاء عدة روابط. الحد الأقصى 500 رابط.</string>
+    <string name="r3_batch_label">نمط الروابط</string>
+    <string name="r3_batch_preview">معاينة</string>
+    <string name="r3_batch_check">فحص الروابط</string>
+    <string name="r3_batch_add">إضافة الكل</string>
+    <string name="r3_batch_bad">النمط غير صحيح: %1$s</string>
+    <string name="r3_batch_count">عدد الروابط: %1$d</string>
+    <string name="r3_check_done">يعمل: %1$d · لا يعمل: %2$d · غير معروف: %3$d · الحجم: %4$s (فُحص أول 100 رابط على الأكثر)</string>
+    <string name="r3_added_paused">أُضيف %1$d تنزيلًا متوقفًا مؤقتًا، وتُرك %2$d (مكرر أو غير مقبول).</string>
+    <string name="r3_import_title">استيراد من برنامج آخر</string>
+    <string name="r3_import_note">يقرأ قوائم aria2 و IDM ‏(‎.ef2‎) و JDownloader ‏(‎.crawljob‎) وصفحات HTML وقوائم التشغيل والعلامات المرجعية و CSV. تُضاف التنزيلات متوقفة مؤقتًا، ولا يُفتح أي حاوٍ مشفَّر.</string>
+    <string name="r3_import_pick">اختيار ملف القائمة</string>
+    <string name="r3_import_done">النوع: %1$s · أُضيف: %2$d · تُرك: %3$d</string>
+    <string name="r3_extract_title">فك أرشيف</string>
+    <string name="r3_extract_note">يفك ZIP (ومنها المحمية بكلمة سر) و TAR و GZIP مع حدود أمان ضد الأرشيفات الخبيثة. لا يُفتح ولا يُشغَّل أي ملف بعد فكه.</string>
+    <string name="r3_extract_password">كلمة السر (اختياري)</string>
+    <string name="r3_extract_pick">اختيار أرشيف</string>
+    <string name="r3_extract_done">فُكّ %1$d ملفًا (%2$s) في: %3$s</string>
+    <string name="r3_extract_need_password">الأرشيف محمي. اكتب كلمة السر ثم اختره مرة أخرى.</string>
+    <string name="r3_extract_wrong_password">كلمة السر غير صحيحة.</string>
+    <string name="r3_extract_unsupported">هذا النوع من الأرشيفات لا يُفك في هذا الإصدار (مثل RAR و 7z).</string>
+    <string name="r3_extract_unsafe">رُفض الأرشيف لأنه غير آمن: %1$s</string>
+    <string name="r3_extract_failed">تعذّر فك الأرشيف: %1$s</string>
+    <string name="r3_remote_title">التحكم عن بُعد</string>
+    <string name="r3_remote_note">واجهة متوافقة مع aria2 ‏(JSON-RPC) على هذا الجهاز فقط (127.0.0.1) ومحمية برمز سري. تعمل ما دام التطبيق يعمل.</string>
+    <string name="r3_remote_switch">تشغيل الواجهة المحلية</string>
+    <string name="r3_remote_failed">تعذّر التشغيل: %1$s</string>
+    <string name="r3_remote_secret">الرمز السري: %1$s</string>
+    <string name="r3_remote_show">إظهار</string>
+    <string name="r3_remote_hide">إخفاء</string>
+    <string name="r3_remote_copy">نسخ</string>
+    <string name="r3_remote_new">رمز جديد</string>
+    <string name="r3_stats_title">الإحصاءات</string>
+    <string name="r3_stats_line">اكتمل: %1$d · الحجم: %2$s · فشل: %3$d</string>
+    <string name="r3_stats_speed">متوسط السرعة: %1$s في الثانية</string>
+    <string name="r3_stats_note">تُحسب من التنزيلات الموجودة في القائمة الآن.</string>
+</resources>

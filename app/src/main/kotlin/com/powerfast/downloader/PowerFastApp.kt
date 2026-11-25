@@ -56,6 +56,8 @@ class PowerFastApp : Application(), BrowserHost {
         runCatching { OverlayControl.sync(this) }
         // Self-update (ADR-015). No source is built in: the user sets the address in Settings.
         runCatching { com.powerfast.downloader.integration.AppUpdater.init(this) }
+        // Team R3: restart the loopback remote-control server if the user had switched it on.
+        runCatching { com.powerfast.downloader.r3.R3.init(this) }
     }
 
     /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */

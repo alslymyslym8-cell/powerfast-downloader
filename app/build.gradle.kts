@@ -3,7 +3,8 @@ import com.github.jk1.license.render.InventoryHtmlReportRenderer
 import com.github.jk1.license.render.JsonReportRenderer
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-// :app — PowerFast Downloader shell (R0: no product features, D-095).
+// :app — PowerFast Downloader UI (R1a, D-101). Talks to the download service only through
+// com.powerfast.model.DownloadsApi (:model); see PowerFastApp.kt for the single injection seam.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -24,7 +25,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
-        versionName = "0.0.1-r0"
+        versionName = "0.3.0-r1a.2"
     }
 
     signingConfigs {
@@ -63,6 +64,8 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        // 16 KB pages (AD10): libtorrent4j natives stay uncompressed and page-aligned in the APK.
+        jniLibs.useLegacyPackaging = false
     }
 }
 
@@ -74,12 +77,23 @@ kotlin {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":model"))
+    implementation(project(":downloads"))
+    // R1b (D-104): torrent (libtorrent4j), HLS/DASH streams, built-in browser (process ":browser").
+    implementation(project(":torrent"))
+    implementation(project(":streams"))
+    implementation(project(":browser"))
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons.extended)
 }
 
 licenseReport {

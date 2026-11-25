@@ -90,6 +90,7 @@ class OkHttpTransport(
                 headerMap = response.headers.toMultimap(),
                 body = stream,
                 closer = Closeable { response.close() },
+                finalUrl = response.request.url.toString(),
             )
         }
 

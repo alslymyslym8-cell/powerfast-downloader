@@ -23,9 +23,14 @@ class TransportResponse(
     private val headerMap: Map<String, List<String>>,
     val body: InputStream,
     private val closer: Closeable,
+    /** URL of the final response after redirects (R1a: file name and mirror refresh); null if unknown. */
+    val finalUrl: String? = null,
 ) : Closeable {
     /** Same response with a wrapped body stream (e.g. for byte counting); closing still closes the original. */
-    fun withBody(newBody: InputStream): TransportResponse = TransportResponse(code, protocol, headerMap, newBody, closer)
+    fun withBody(newBody: InputStream): TransportResponse = TransportResponse(code, protocol, headerMap, newBody, closer, finalUrl)
+
+    /** All response headers as received (R1a inc2: evidence for the discovery engine). */
+    fun allHeaders(): Map<String, List<String>> = headerMap
 
     fun header(name: String): String? =
         headerMap.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value?.firstOrNull()

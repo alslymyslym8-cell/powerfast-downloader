@@ -1,0 +1,472 @@
+# registry=signatures; version=1; schema=1; updated=2026-11-19; clause = OFFSET:HEX[/MASK]; OFFSET = n | a-b (search window for the pattern start) | -n (from end; needs tail bytes); all clauses must match
+id,format_id,clauses,confidence,note
+ftyp-isom,mp4,4:66747970 & 8:69736F6D,0.95,ISOBMFF major brand 'isom'
+ftyp-iso2,mp4,4:66747970 & 8:69736F32,0.95,ISOBMFF major brand 'iso2'
+ftyp-iso3,mp4,4:66747970 & 8:69736F33,0.95,ISOBMFF major brand 'iso3'
+ftyp-iso4,mp4,4:66747970 & 8:69736F34,0.95,ISOBMFF major brand 'iso4'
+ftyp-iso5,mp4,4:66747970 & 8:69736F35,0.95,ISOBMFF major brand 'iso5'
+ftyp-iso6,mp4,4:66747970 & 8:69736F36,0.95,ISOBMFF major brand 'iso6'
+ftyp-iso7,mp4,4:66747970 & 8:69736F37,0.95,ISOBMFF major brand 'iso7'
+ftyp-iso8,mp4,4:66747970 & 8:69736F38,0.95,ISOBMFF major brand 'iso8'
+ftyp-iso9,mp4,4:66747970 & 8:69736F39,0.95,ISOBMFF major brand 'iso9'
+ftyp-mp41,mp4,4:66747970 & 8:6D703431,0.95,ISOBMFF major brand 'mp41'
+ftyp-mp42,mp4,4:66747970 & 8:6D703432,0.95,ISOBMFF major brand 'mp42'
+ftyp-mp71,mp4,4:66747970 & 8:6D703731,0.95,ISOBMFF major brand 'mp71'
+ftyp-avc1,mp4,4:66747970 & 8:61766331,0.95,ISOBMFF major brand 'avc1'
+ftyp-msnv,mp4,4:66747970 & 8:4D534E56,0.95,ISOBMFF major brand 'MSNV'
+ftyp-xavc,mp4,4:66747970 & 8:58415643,0.95,ISOBMFF major brand 'XAVC'
+ftyp-mp21,mp4,4:66747970 & 8:6D703231,0.95,ISOBMFF major brand 'mp21'
+ftyp-ndsc,mp4,4:66747970 & 8:4E445343,0.95,ISOBMFF major brand 'NDSC'
+ftyp-ndsh,mp4,4:66747970 & 8:4E445348,0.95,ISOBMFF major brand 'NDSH'
+ftyp-ndsm,mp4,4:66747970 & 8:4E44534D,0.95,ISOBMFF major brand 'NDSM'
+ftyp-ndsp,mp4,4:66747970 & 8:4E445350,0.95,ISOBMFF major brand 'NDSP'
+ftyp-ndss,mp4,4:66747970 & 8:4E445353,0.95,ISOBMFF major brand 'NDSS'
+ftyp-ndxc,mp4,4:66747970 & 8:4E445843,0.95,ISOBMFF major brand 'NDXC'
+ftyp-ndxh,mp4,4:66747970 & 8:4E445848,0.95,ISOBMFF major brand 'NDXH'
+ftyp-ndxm,mp4,4:66747970 & 8:4E44584D,0.95,ISOBMFF major brand 'NDXM'
+ftyp-ndxp,mp4,4:66747970 & 8:4E445850,0.95,ISOBMFF major brand 'NDXP'
+ftyp-ndxs,mp4,4:66747970 & 8:4E445853,0.95,ISOBMFF major brand 'NDXS'
+ftyp-dby1,mp4,4:66747970 & 8:64627931,0.95,ISOBMFF major brand 'dby1'
+ftyp-hvc1,mp4,4:66747970 & 8:68766331,0.95,ISOBMFF major brand 'hvc1'
+ftyp-av01,mp4,4:66747970 & 8:61763031,0.95,ISOBMFF major brand 'av01'
+ftyp-dash,mpeg-dash-segment,4:66747970 & 8:64617368,0.95,ISOBMFF major brand 'dash'
+ftyp-msdh,mpeg-dash-segment,4:66747970 & 8:6D736468,0.95,ISOBMFF major brand 'msdh'
+ftyp-msix,mpeg-dash-segment,4:66747970 & 8:6D736978,0.95,ISOBMFF major brand 'msix'
+ftyp-cmfc,mpeg-dash-segment,4:66747970 & 8:636D6663,0.95,ISOBMFF major brand 'cmfc'
+ftyp-cmf2,mpeg-dash-segment,4:66747970 & 8:636D6632,0.95,ISOBMFF major brand 'cmf2'
+ftyp-cmfs,mpeg-dash-segment,4:66747970 & 8:636D6673,0.95,ISOBMFF major brand 'cmfs'
+ftyp-cmff,mpeg-dash-segment,4:66747970 & 8:636D6666,0.95,ISOBMFF major brand 'cmff'
+ftyp-cmfl,mpeg-dash-segment,4:66747970 & 8:636D666C,0.95,ISOBMFF major brand 'cmfl'
+ftyp-isml,smooth-fragment,4:66747970 & 8:69736D6C,0.95,ISOBMFF major brand 'isml'
+ftyp-piff,smooth-fragment,4:66747970 & 8:70696666,0.95,ISOBMFF major brand 'piff'
+ftyp-m4v,m4v,4:66747970 & 8:4D345620,0.95,ISOBMFF major brand 'M4V '
+ftyp-m4vh,m4v,4:66747970 & 8:4D345648,0.95,ISOBMFF major brand 'M4VH'
+ftyp-m4vp,m4v,4:66747970 & 8:4D345650,0.95,ISOBMFF major brand 'M4VP'
+ftyp-m4a,m4a,4:66747970 & 8:4D344120,0.95,ISOBMFF major brand 'M4A '
+ftyp-m4b,m4a,4:66747970 & 8:4D344220,0.95,ISOBMFF major brand 'M4B '
+ftyp-m4p,m4a,4:66747970 & 8:4D345020,0.95,ISOBMFF major brand 'M4P '
+ftyp-aax,aax,4:66747970 & 8:61617820,0.95,ISOBMFF major brand 'aax '
+ftyp-qt,mov,4:66747970 & 8:71742020,0.95,ISOBMFF major brand 'qt  '
+ftyp-3gp4,3gp,4:66747970 & 8:33677034,0.95,ISOBMFF major brand '3gp4'
+ftyp-3gp5,3gp,4:66747970 & 8:33677035,0.95,ISOBMFF major brand '3gp5'
+ftyp-3gp6,3gp,4:66747970 & 8:33677036,0.95,ISOBMFF major brand '3gp6'
+ftyp-3gp7,3gp,4:66747970 & 8:33677037,0.95,ISOBMFF major brand '3gp7'
+ftyp-3gp8,3gp,4:66747970 & 8:33677038,0.95,ISOBMFF major brand '3gp8'
+ftyp-3gp9,3gp,4:66747970 & 8:33677039,0.95,ISOBMFF major brand '3gp9'
+ftyp-3ge6,3gp,4:66747970 & 8:33676536,0.95,ISOBMFF major brand '3ge6'
+ftyp-3ge7,3gp,4:66747970 & 8:33676537,0.95,ISOBMFF major brand '3ge7'
+ftyp-3gg6,3gp,4:66747970 & 8:33676736,0.95,ISOBMFF major brand '3gg6'
+ftyp-3gs7,3gp,4:66747970 & 8:33677337,0.95,ISOBMFF major brand '3gs7'
+ftyp-3gr6,3gp,4:66747970 & 8:33677236,0.95,ISOBMFF major brand '3gr6'
+ftyp-3g2a,3g2,4:66747970 & 8:33673261,0.95,ISOBMFF major brand '3g2a'
+ftyp-3g2b,3g2,4:66747970 & 8:33673262,0.95,ISOBMFF major brand '3g2b'
+ftyp-3g2c,3g2,4:66747970 & 8:33673263,0.95,ISOBMFF major brand '3g2c'
+ftyp-f4v,f4v,4:66747970 & 8:66347620,0.95,ISOBMFF major brand 'f4v '
+ftyp-f4p,f4v,4:66747970 & 8:66347020,0.95,ISOBMFF major brand 'f4p '
+ftyp-f4a,f4v,4:66747970 & 8:66346120,0.95,ISOBMFF major brand 'f4a '
+ftyp-f4b,f4v,4:66747970 & 8:66346220,0.95,ISOBMFF major brand 'f4b '
+ftyp-heic,heic,4:66747970 & 8:68656963,0.95,ISOBMFF major brand 'heic'
+ftyp-heix,heic,4:66747970 & 8:68656978,0.95,ISOBMFF major brand 'heix'
+ftyp-heim,heic,4:66747970 & 8:6865696D,0.95,ISOBMFF major brand 'heim'
+ftyp-heis,heic,4:66747970 & 8:68656973,0.95,ISOBMFF major brand 'heis'
+ftyp-hevc,heic,4:66747970 & 8:68657663,0.95,ISOBMFF major brand 'hevc'
+ftyp-hevx,heic,4:66747970 & 8:68657678,0.95,ISOBMFF major brand 'hevx'
+ftyp-hevm,heic,4:66747970 & 8:6865766D,0.95,ISOBMFF major brand 'hevm'
+ftyp-hevs,heic,4:66747970 & 8:68657673,0.95,ISOBMFF major brand 'hevs'
+ftyp-mif1,heif,4:66747970 & 8:6D696631,0.95,ISOBMFF major brand 'mif1'
+ftyp-msf1,heif,4:66747970 & 8:6D736631,0.95,ISOBMFF major brand 'msf1'
+ftyp-mif2,heif,4:66747970 & 8:6D696632,0.95,ISOBMFF major brand 'mif2'
+ftyp-avif,avif,4:66747970 & 8:61766966,0.95,ISOBMFF major brand 'avif'
+ftyp-avis,avif,4:66747970 & 8:61766973,0.95,ISOBMFF major brand 'avis'
+ftyp-crx,cr3,4:66747970 & 8:63727820,0.95,ISOBMFF major brand 'crx '
+ftyp-jp2,jp2,4:66747970 & 8:6A703220,0.95,ISOBMFF major brand 'jp2 '
+ftyp-jpx,jp2,4:66747970 & 8:6A707820,0.95,ISOBMFF major brand 'jpx '
+ftyp-jpm,jp2,4:66747970 & 8:6A706D20,0.95,ISOBMFF major brand 'jpm '
+ftyp-mjp2,mj2,4:66747970 & 8:6D6A7032,0.95,ISOBMFF major brand 'mjp2'
+ftyp-mj2s,mj2,4:66747970 & 8:6D6A3273,0.95,ISOBMFF major brand 'mj2s'
+isobmff-ftyp-other,mp4,4:66747970,0.60,ftyp box with an unlisted major brand: some ISOBMFF file
+isobmff-box-moov,mov,4:6D6F6F76,0.60,Top-level 'moov' box without ftyp
+isobmff-box-mdat,mov,4:6D646174,0.45,Top-level 'mdat' box without ftyp
+isobmff-box-wide,mov,4:77696465,0.55,Top-level 'wide' box without ftyp
+isobmff-box-free,mov,4:66726565,0.40,Top-level 'free' box without ftyp
+isobmff-box-skip,mov,4:736B6970,0.40,Top-level 'skip' box without ftyp
+isobmff-box-pnot,mov,4:706E6F74,0.60,Top-level 'pnot' box without ftyp
+isobmff-box-moof,mpeg-dash-segment,4:6D6F6F66,0.75,Top-level 'moof' box without ftyp
+isobmff-box-styp,mpeg-dash-segment,4:73747970,0.85,Top-level 'styp' box without ftyp
+isobmff-box-sidx,mpeg-dash-segment,4:73696478,0.70,Top-level 'sidx' box without ftyp
+ebml-webm,webm,0:1A45DFA3 & 4-64:7765626D,0.95,EBML header with DocType webm
+ebml-matroska,mkv,0:1A45DFA3 & 4-64:6D6174726F736B61,0.95,EBML header with DocType matroska
+ebml-generic,mkv,0:1A45DFA3,0.70,"EBML header, DocType not found in the first 64 bytes"
+riff-avi,avi,0:52494646 & 8:41564920,0.95,RIFF form type 'AVI '
+riff-avix,avi,0:52494646 & 8:41564958,0.90,RIFF form type 'AVIX'
+riff-wave,wav,0:52494646 & 8:57415645,0.95,RIFF form type 'WAVE'
+riff-webp,webp,0:52494646 & 8:57454250,0.95,RIFF form type 'WEBP'
+riff-rmid,rmid,0:52494646 & 8:524D4944,0.95,RIFF form type 'RMID'
+riff-qlcm,qcp,0:52494646 & 8:514C434D,0.95,RIFF form type 'QLCM'
+riff-cdxa,cdxa,0:52494646 & 8:43445841,0.90,RIFF form type 'CDXA'
+riff-cdr9,cdr,0:52494646 & 8:43445239,0.90,RIFF form type 'CDR9'
+riff-cdra,cdr,0:52494646 & 8:43445241,0.90,RIFF form type 'CDRA'
+riff-cdr6,cdr,0:52494646 & 8:43445236,0.85,RIFF form type 'CDR6'
+riff-cdr7,cdr,0:52494646 & 8:63647237,0.85,RIFF form type 'cdr7'
+riff-cdr8,cdr,0:52494646 & 8:63647238,0.85,RIFF form type 'cdr8'
+rf64-wave,rf64,0:52463634 & 8:57415645,0.95,
+bw64-wave,rf64,0:42573634 & 8:57415645,0.95,
+wave64,w64,0:726966662E91CF11A5D628DB04C10000,0.95,Wave64 RIFF GUID
+riff-generic,wav,0:52494646,0.30,RIFF container with unlisted form type
+asf-header,asf,0:3026B2758E66CF11A6D900AA0062CE6C,0.90,ASF Header Object GUID (WMV/WMA/DVR-MS share it)
+wtv-header,wtv,0:B7D800203749DA11A64E0007E95EAD8D,0.95,
+flv,flv,0:464C5601,0.90,
+mpeg-ps-pack,mpeg-ps,0:000001BA,0.85,MPEG-PS pack start code
+mpeg-video-seq,mpeg-video,0:000001B3,0.80,MPEG video sequence header
+mpeg-ts-sync3,mpeg-ts,0:47 & 188:47 & 376:47,0.90,Three 0x47 sync bytes 188 apart
+mpeg-ts-sync2,mpeg-ts,0:47 & 188:47,0.70,Two 0x47 sync bytes 188 apart (short input)
+m2ts-sync,m2ts,4:47 & 196:47 & 388:47,0.90,192-byte BDAV packets
+mxf-partition,mxf,0:060E2B34020501010D010201,0.95,MXF header partition pack key
+gxf,gxf,0:0000000001BC,0.75,
+dv-dif,dv,0:1F0700,0.60,DV DIF header section
+nsv,nsv,0:4E535666,0.90,
+nsv-sync,nsv,0:4E535673,0.85,
+ivf,ivf,0:444B4946,0.90,
+y4m,y4m,0:595556344D5045473220,0.95,
+realmedia,realmedia,0:2E524D46,0.90,
+realaudio,realaudio,0:2E7261FD,0.90,
+swf-uncompressed,swf,0:465753,0.70,
+swf-zlib,swf,0:435753,0.70,
+swf-lzma,swf,0:5A5753,0.70,
+bink1,bink,0:42494B,0.60,
+bink2,bink,0:4B4232,0.60,
+smacker,smacker,0:534D4B32,0.85,
+smacker4,smacker,0:534D4B34,0.85,
+jp2-signature,jp2,0:0000000C6A5020200D0A870A,0.97,JPEG 2000 signature box (also starts MJ2)
+ogg-vorbis,vorbis,0:4F676753 & 28:01766F72626973,0.95,
+ogg-opus,opus,0:4F676753 & 28:4F70757348656164,0.95,
+ogg-theora,ogv,0:4F676753 & 28:807468656F7261,0.95,
+ogg-speex,speex,0:4F676753 & 28:5370656578202020,0.95,
+ogg-flac,ogg-flac,0:4F676753 & 28:7F464C4143,0.95,
+ogg-generic,ogg,0:4F676753,0.85,Ogg page; first codec not recognised
+id3v2,mp3,0:494433,0.80,ID3v2 tag (almost always MP3)
+mpeg-audio-l3-v1,mp3,0:FFFB,0.45,MPEG-1 Layer III frame sync
+mpeg-audio-l3-v1-np,mp3,0:FFFA,0.40,
+mpeg-audio-l3-v2,mp3,0:FFF3,0.40,MPEG-2 Layer III frame sync
+mpeg-audio-l3-v25,mp3,0:FFE3,0.35,MPEG-2.5 Layer III
+mpeg-audio-l2,mp3,0:FFFD,0.35,MPEG-1 Layer II frame sync
+adts-aac,aac,0:FFF0/FFF6,0.50,ADTS sync (layer 00)
+flac,flac,0:664C6143,0.95,
+ac3,ac3,0:0B77 & 5:40/C0,0.55,"AC-3 sync word, bsid <= 8 (top 2 bits 01)"
+ac3-bsid,ac3,0:0B77 & 5:00/80,0.45,"AC-3 sync word, low bsid"
+eac3,eac3,0:0B77 & 5:80/F8,0.60,"E-AC-3 sync word, bsid 16"
+dts-core,dts,0:7FFE8001,0.85,
+dts-core-le,dts,0:FE7F0180,0.85,DTS 16-bit little-endian
+dts-14bit,dts,0:1FFFE800,0.75,
+dtshd,dtshd,0:4454534844484452,0.95,DTS-HD file header
+dtshd-substream,dtshd,0:64582025,0.80,
+truehd,truehd,4:F8726FBA,0.85,
+mlp,truehd,4:F8726FBB,0.85,
+aiff,aiff,0:464F524D & 8:41494646,0.95,
+aifc,aiff,0:464F524D & 8:41494643,0.95,
+iff-8svx,8svx,0:464F524D & 8:38535658,0.95,
+ape,ape,0:4D414320,0.85,
+wavpack,wavpack,0:7776706B,0.90,
+tta,tta,0:54544131,0.90,
+tak,tak,0:7442614B,0.90,
+amr-nb,amr,0:2321414D520A,0.95,
+amr-wb,amr-wb,0:2321414D522D57420A,0.95,
+au,au,0:2E736E64,0.85,
+caf,caf,0:63616666,0.90,
+midi,midi,0:4D54686400000006,0.95,
+voc,voc,0:437265617469766520566F6963652046696C65,0.97,
+musepack-sv8,musepack,0:4D50434B,0.90,
+musepack-sv7,musepack,0:4D502B,0.70,
+dsf,dsf,0:445344201C000000,0.95,
+dff,dff,0:46524D38 & 12:44534420,0.95,
+shorten,shorten,0:616A6B67,0.90,
+optimfrog,optimfrog,0:4F465220,0.85,
+xm,xm,0:457874656E646564204D6F64756C653A20,0.97,
+it,it,0:494D504D,0.90,
+s3m,s3m,44:5343524D,0.85,
+mod-mk,mod,1080:4D2E4B2E,0.85,
+mod-flt4,mod,1080:464C5434,0.80,
+jpeg-jfif,jpeg,0:FFD8FFE0 & 6:4A46494600,0.97,
+jpeg-exif,jpeg,0:FFD8FFE1 & 6:4578696600,0.97,
+jpeg-soi,jpeg,0:FFD8FF,0.85,JPEG SOI + marker
+png-apng,apng,0:89504E470D0A1A0A & 8-256:6163544C,0.97,PNG with an acTL chunk before the first IDAT
+png,png,0:89504E470D0A1A0A,0.97,
+gif87a,gif,0:474946383761,0.97,
+gif89a,gif,0:474946383961,0.97,
+bmp,bmp,0:424D & 6:00000000,0.60,BM + zero reserved fields
+tiff-le,tiff,0:49492A00,0.85,
+tiff-be,tiff,0:4D4D002A,0.85,
+bigtiff-le,bigtiff,0:49492B00,0.90,
+bigtiff-be,bigtiff,0:4D4D002B,0.90,
+ico,ico,0:00000100 & 5:00,0.50,ICONDIR type 1 (weak)
+cur,cur,0:00000200 & 5:00,0.50,
+icns,icns,0:69636E73,0.90,
+psd,psd,0:384250530001,0.95,
+psb,psb,0:384250530002,0.95,
+tga-v2-footer,tga,-18:54525545564953494F4E2D5846494C45,0.95,TGA 2.0 footer (tail bytes)
+dds,dds,0:444453207C000000,0.95,
+exr,exr,0:762F3101,0.95,
+radiance,radiance-hdr,0:233F52414449414E4345,0.95,
+rgbe,radiance-hdr,0:233F52474245,0.90,
+j2k-codestream,j2k,0:FF4FFF51,0.90,
+jxl-codestream,jxl,0:FF0A,0.50,JPEG XL naked codestream (2 bytes)
+jxl-container,jxl,0:0000000C4A584C200D0A870A,0.97,
+xcf,xcf,0:67696D702078636620,0.95,
+qoi,qoi,0:716F6966,0.90,
+bpg,bpg,0:425047FB,0.90,
+flif,flif,0:464C4946,0.85,
+farbfeld,farbfeld,0:6661726266656C64,0.95,
+wmf-placeable,wmf,0:D7CDC69A,0.90,
+emf,emf,0:01000000 & 40:20454D46,0.95,
+ktx1,ktx,0:AB4B5458203131BB0D0A1A0A,0.97,
+ktx2,ktx2,0:AB4B5458203230BB0D0A1A0A,0.97,
+pvr3,pvr,0:50565203,0.85,
+astc,astc,0:13ABA15C,0.90,
+vtf,vtf,0:56544600,0.90,
+dpx-be,dpx,0:53445058,0.90,
+dpx-le,dpx,0:58504453,0.90,
+cineon,cineon,0:802A5FD7,0.90,
+pbm-ascii,pbm,0:5031 & 2:0A,0.40,
+pgm-ascii,pbm,0:5032 & 2:0A,0.40,
+ppm-ascii,pbm,0:5033 & 2:0A,0.40,
+pbm-bin,pbm,0:5034 & 2:0A,0.45,
+pgm-bin,pbm,0:5035 & 2:0A,0.45,
+ppm-bin,pbm,0:5036 & 2:0A,0.45,
+pam,pbm,0:50370A5749445448,0.80,
+pcx,pcx,0:0A050108,0.60,"PCX v5, RLE, 8 bpp"
+djvu-single,djvu,0:41542654464F524D & 12:444A5655,0.97,
+djvu-multi,djvu,0:41542654464F524D & 12:444A564D,0.97,
+eps-dos-binary,eps,0:C5D0D3C6,0.90,
+eps-ascii,eps,0:252150532D41646F62652D & 11-40:45505346,0.95,
+cr2,cr2,0:49492A00 & 8:435202,0.95,
+crw-ciff,crw,0:49491A000000 & 6:4845415043434452,0.95,
+orf-iiro,orf,0:4949524F,0.90,
+orf-iirs,orf,0:49495253,0.90,
+orf-mmor,orf,0:4D4D4F52,0.90,
+rw2,rw2,0:49495500,0.90,
+raf,raf,0:46554A4946494C4D4343442D524157,0.97,
+x3f,x3f,0:464F5662,0.90,
+mrw,mrw,0:004D524D,0.90,
+pdf,pdf,0:255044462D,0.95,
+pdf-late-header,pdf,1-1016:255044462D,0.70,PDF header within the first 1 KiB (allowed by readers)
+postscript,postscript,0:25215053,0.85,
+rtf,rtf,0:7B5C727466,0.95,
+cfb-ole2,cfb,0:D0CF11E0A1B11AE1,0.95,Compound File Binary (DOC/XLS/PPT/MSI/MSG/MAX)
+cfb-beta,cfb,0:0E11FC0DD0CF11E0,0.80,Pre-release OLE2 signature
+wordperfect,wordperfect,0:FF575043,0.90,
+wri,wri,0:31BE0000,0.70,
+wri-32,wri,0:32BE0000,0.70,
+chm-itsf,chm,0:4954534603000000,0.95,
+hlp,hlp,0:3F5F0300,0.85,
+warc,warc,0:574152432F312E,0.95,
+bplist,plist-binary,0:62706C6973743030,0.97,
+mobi,mobi,60:424F4F4B4D4F4249,0.90,PalmDB type/creator BOOKMOBI (also AZW)
+palmdoc,palmdoc,60:5445587452454164,0.90,
+lit,lit,0:49544F4C49544C53,0.95,
+lrf,lrf,0:4C0052004600000000,0.90,'LRF' in UTF-16LE
+zip-local,zip,0:504B0304,0.85,ZIP local file header (container: entries decide the real type)
+zip-empty,zip,0:504B0506,0.80,Empty ZIP (EOCD only)
+zip-spanned,zip,0:504B0708,0.80,Spanned ZIP marker
+rar4,rar,0:526172211A0700,0.97,
+rar5,rar,0:526172211A070100,0.98,
+7z,7z,0:377ABCAF271C,0.97,
+gzip,gzip,0:1F8B08,0.90,gzip with deflate
+bzip2,bzip2,0:425A68 & 3:30/F0,0.85,BZh + block size digit
+xz,xz,0:FD377A585A00,0.97,
+zstd,zstd,0:28B52FFD,0.95,
+zstd-skippable,zstd,0:502A4D18/F0FFFFFF,0.70,Zstandard skippable frame
+lz4-frame,lz4,0:04224D18,0.95,
+lz4-legacy,lz4,0:02214C18,0.90,
+lzip,lzip,0:4C5A4950,0.90,
+lzma-alone,lzma,0:5D0000,0.35,Common LZMA properties byte 0x5D + dictionary size (weak)
+lzop,lzop,0:894C5A4F000D0A1A0A,0.97,
+compress-lzw,compress,0:1F9D,0.60,
+cab,cab,0:4D53434600000000,0.95,
+arj,arj,0:60EA,0.60,
+ace,ace,7:2A2A4143452A2A,0.95,
+arc,arc,0:1A08,0.30,SEA ARC (weak)
+cpio-newc,cpio,0:303730373031,0.85,
+cpio-crc,cpio,0:303730373032,0.85,
+cpio-odc,cpio,0:303730373037,0.85,
+cpio-bin-le,cpio,0:C771,0.40,
+deb,deb,0:213C617263683E0A64656269616E2D62696E617279,0.98,ar archive whose first member is debian-binary
+ar,ar,0:213C617263683E0A,0.90,
+lzh-lh5,lzh,2:2D6C68 & 6:2D,0.85,
+lzh-lz,lzh,2:2D6C7A & 6:2D,0.80,
+tar-posix,tar,257:7573746172003030,0.95,POSIX ustar magic at 257
+tar-gnu,tar,257:7573746172202000,0.95,GNU tar magic at 257
+sit-classic,sit,0:53495421,0.85,
+sit5,sit,0:537475666649742028632931393937,0.97,
+sitx,sit,0:5374756666497421,0.90,
+zoo,zoo,20:DCA7C4FD,0.90,
+wim,wim,0:4D5357494D000000,0.97,
+squashfs-le,squashfs,0:68737173,0.90,
+squashfs-be,squashfs,0:73717368,0.90,
+cramfs,cramfs,0:453DCD28,0.90,
+xar,xar,0:78617221,0.90,
+snappy-framed,snappy,0:FF060000734E61507059,0.97,
+par2,par2,0:5041523200504B54,0.97,
+iso9660-1,iso9660,32769:4344303031,0.95,Primary volume descriptor (needs >= 32774 head bytes)
+iso9660-2,iso9660,34817:4344303031,0.90,
+iso9660-3,iso9660,36865:4344303031,0.90,
+udf-bea,udf,32769:4245413031,0.85,UDF volume recognition sequence
+udf-nsr02,udf,32769-40961:4E53523032,0.90,
+udf-nsr03,udf,32769-40961:4E53523033,0.90,
+rpm,rpm,0:EDABEEDB,0.95,
+dmg-koly,dmg,-512:6B6F6C79,0.95,UDIF trailer (tail bytes)
+vhd-footer-head,vhd,0:636F6E6563746978,0.95,Dynamic VHD footer copy at offset 0
+vhd-footer-tail,vhd,-512:636F6E6563746978,0.95,VHD footer (tail bytes)
+vhdx,vhdx,0:7668647866696C65,0.97,
+vmdk-sparse,vmdk,0:4B444D56,0.90,
+vmdk-descriptor,vmdk,0:23204469736B2044657363726970746F7246696C65,0.95,
+qcow1,qcow,0:514649FB00000001,0.97,
+qcow2,qcow2,0:514649FB00000002,0.97,
+qcow3,qcow2,0:514649FB00000003,0.97,
+vdi,vdi,64:7F10DABE,0.90,
+nrg-v2,nrg,-12:4E455235,0.85,Nero v2 footer (tail bytes)
+nrg-v1,nrg,-8:4E45524F,0.80,Nero v1 footer (tail bytes)
+mds,mdf,0:4D454449412044455343524950544F52,0.95,Alcohol .mds descriptor
+gpt,gpt,512:4546492050415254,0.95,
+mbr-boot,mbr,510:55AA,0.30,Boot signature (weak)
+android-sparse,android-sparse,0:3AFF26ED,0.95,
+android-boot,android-boot,0:414E44524F494421,0.95,
+ext-superblock,ext-fs,1080:53EF,0.50,ext superblock magic (2 bytes)
+ntfs,ntfs,3:4E54465320202020,0.95,
+ubi,ubi,0:55424923,0.90,
+luks,luks,0:4C554B53BABE,0.97,
+dex,dex,0:6465780A30 & 7:00,0.95,DEX magic dex\n03x\0
+odex,dex,0:6465790A30,0.90,Optimised DEX
+android-binary-xml,android-binary-xml,0:03000800,0.60,RES_XML_TYPE chunk header
+pe-mz,msdos-exe,0:4D5A,0.50,MZ header; the PE header check is structural
+elf,elf,0:7F454C46,0.95,
+appimage-type2,appimage,0:7F454C46 & 8:414902,0.97,
+appimage-type1,appimage,0:7F454C46 & 8:414901,0.97,
+macho-32-be,macho,0:FEEDFACE,0.90,
+macho-64-be,macho,0:FEEDFACF,0.90,
+macho-32-le,macho,0:CEFAEDFE,0.90,
+macho-64-le,macho,0:CFFAEDFE,0.90,
+cafebabe,java-class,0:CAFEBABE,0.50,Java class OR Mach-O fat binary: structural check decides
+wasm,wasm,0:0061736D,0.90,
+lua-bytecode,lua-bytecode,0:1B4C7561,0.90,
+shebang,shell-script,0:23212F,0.60,
+crx,crx,0:43723234,0.90,
+nsis-marker,nsis,0:4D5A & 0-65536:EFBEADDE4E756C6C736F6674496E7374,0.95,NSIS first-header marker (needs the bytes that contain it)
+fbx-binary,fbx,0:4B617964617261204642582042696E617279202000,0.98,
+glb,glb,0:676C544602000000,0.95,glTF binary v2
+glb-v1,glb,0:676C544601000000,0.90,
+blend,blend,0:424C454E444552,0.95,
+step,step,0:49534F2D31303330332D32313B,0.90,STEP Part 21 (IFC uses it too; FILE_SCHEMA decides)
+ifc,ifc,0:49534F2D31303330332D32313B & 13-2048:46494C455F534348454D41282827494643,0.97,
+dwg-ac1012,dwg,0:414331303132,0.95,DWG version AC1012
+dwg-ac1014,dwg,0:414331303134,0.95,DWG version AC1014
+dwg-ac1015,dwg,0:414331303135,0.95,DWG version AC1015
+dwg-ac1018,dwg,0:414331303138,0.95,DWG version AC1018
+dwg-ac1021,dwg,0:414331303231,0.95,DWG version AC1021
+dwg-ac1024,dwg,0:414331303234,0.95,DWG version AC1024
+dwg-ac1027,dwg,0:414331303237,0.95,DWG version AC1027
+dwg-ac1032,dwg,0:414331303332,0.95,DWG version AC1032
+dxf-binary,dxf,0:4175746F4341442042696E617279204458460D0A1A00,0.98,
+dxf-ascii,dxf,0-8:53454354494F4E & 0-64:484541444552,0.60,ASCII DXF group 0 SECTION / 2 HEADER
+usdc,usd,0:5058522D55534443,0.97,
+usda,usd,0:237573646120,0.95,
+ply-lf,ply,0:706C790A666F726D617420,0.95,
+ply-crlf,ply,0:706C790D0A666F726D617420,0.95,
+skp,skp,0:FFFEFF0E53006B00650074006300680055007000,0.97,'SketchUp' in UTF-16LE
+3ds-main,3ds,0:4D4D & 6:0200,0.40,Main chunk 0x4D4D + version chunk (weak)
+maya-binary,maya-binary,0:464F5234 & 8:4D617961,0.80,
+maya-binary-8,maya-binary,0:464F5238 & 12:4D617961,0.80,
+maya-ascii,maya-ascii,0:2F2F4D617961204153434949,0.95,
+vrml2,vrml,0:2356524D4C2056322E30,0.95,
+vrml1,vrml,0:2356524D4C2056312E30,0.95,
+hdf5,hdf5,0:894844460D0A1A0A,0.97,
+hdf5-userblock-512,hdf5,512:894844460D0A1A0A,0.90,HDF5 after a 512-byte user block
+mat-v73,mat-v73,0:4D41544C414220372E33204D41542D66696C65 & 512:894844460D0A1A0A,0.98,
+mat-v5,mat-v5,0:4D41544C414220352E30204D41542D66696C65,0.97,
+hdf4,hdf4,0:0E031301,0.90,
+netcdf-classic,netcdf,0:43444601,0.90,
+netcdf-64bit,netcdf,0:43444602,0.90,
+netcdf-cdf5,netcdf,0:43444605,0.90,
+fits,fits,0:53494D504C4520203D,0.95,
+dicom,dicom,128:4449434D,0.95,
+nifti1-single,nifti,344:6E2B3100,0.95,
+nifti1-pair,nifti,344:6E693100,0.90,
+nifti2,nifti,4:6E2B3200,0.85,
+nrrd,nrrd,0:4E525244303030,0.95,
+npy,npy,0:934E554D5059,0.97,
+parquet,parquet,0:50415231,0.85,
+parquet-tail,parquet,-4:50415231,0.85,Parquet footer magic (tail bytes)
+feather-v1,feather,0:46454131,0.90,
+arrow-ipc,arrow,0:4152524F57310000,0.97,
+avro,avro,0:4F626A01,0.90,
+orc,orc,0:4F5243,0.40,
+spss-sav,spss-sav,0:24464C32,0.90,
+spss-zsav,spss-sav,0:24464C33,0.90,
+sas7bdat,sas7bdat,0:000000000000000000000000C2EA8160B31411CFBD92080009C7318C181F1011,0.98,
+rdata-v2,rdata,0:524458320A,0.95,
+rdata-v3,rdata,0:524458330A,0.95,
+rds-xdr,rds,0:580A000000,0.50,Uncompressed XDR serialization (weak)
+stata-dta,stata-dta,0:3C73746174615F6474613E,0.97,
+grib,grib,0:47524942,0.85,
+bufr,bufr,0:42554652,0.85,
+git-pack-v2,git-pack,0:5041434B00000002,0.95,
+git-pack-v3,git-pack,0:5041434B00000003,0.95,
+quake-pak,quake-pak,0:5041434B,0.60,
+vpk,vpk,0:3412AA55,0.90,
+wad-iwad,wad,0:49574144,0.90,
+wad-pwad,wad,0:50574144,0.90,
+wad2,wad,0:57414432,0.90,
+wad3,wad,0:57414433,0.90,
+bsa,bsa,0:42534100,0.90,
+ba2,ba2,0:42544458,0.90,
+uasset,uasset,0:C1832A9E,0.90,
+unityfs,unity-bundle,0:556E697479465300,0.97,
+unityweb,unity-bundle,0:556E69747957656200,0.95,
+unityraw,unity-bundle,0:556E69747952617700,0.95,
+godot-pck,godot-pck,0:47445043,0.90,
+ea-bigf,big,0:42494746,0.85,
+ea-big4,big,0:42494734,0.85,
+sqlite3,sqlite,0:53514C69746520666F726D6174203300,0.98,
+geopackage,geopackage,0:53514C69746520666F726D6174203300 & 68:47504B47,0.99,SQLite application_id GPKG
+access-jet,access,4:5374616E64617264204A6574204442,0.97,
+access-ace,access,4:5374616E6461726420414345204442,0.97,
+berkeley-btree,berkeley-db,12:62310500,0.80,Btree magic 0x053162 (LE)
+berkeley-hash,berkeley-db,12:61150600,0.80,Hash magic 0x061561 (LE)
+dbase3,dbase,0:03 & 29:00 & 30:0000,0.20,dBase III (very weak)
+pcap-le,pcap,0:D4C3B2A1,0.95,
+pcap-be,pcap,0:A1B2C3D4,0.95,
+pcap-ns-le,pcap,0:4D3CB2A1,0.95,
+pcapng,pcapng,0:0A0D0D0A & 8:4D3C2B1A,0.97,
+pcapng-be,pcapng,0:0A0D0D0A & 8:1A2B3C4D,0.97,
+ttf,ttf,0:00010000 & 4:00,0.60,sfnt version 1.0 + numTables high byte 0
+ttf-mac,ttf,0:74727565,0.60,
+otf,otf,0:4F54544F,0.90,
+ttc,ttc,0:74746366,0.90,
+woff,woff,0:774F4646,0.95,
+woff2,woff2,0:774F4632,0.95,
+eot,eot,34:4C50,0.40,EOT magic 0x504C at 34 (weak)
+pfb,type1-pfb,0:8001 & 6:252150532D41646F6265466F6E74,0.95,
+pfa,type1-pfa,0:252150532D41646F6265466F6E74,0.95,
+bdf,bdf,0:5354415254464F4E5420,0.95,
+torrent-announce,torrent,0:64383A616E6E6F756E6365,0.95,
+torrent-announce-list,torrent,0:6431333A616E6E6F756E63652D6C697374,0.95,
+torrent-comment,torrent,0:64373A636F6D6D656E74,0.70,
+torrent-created,torrent,0:6431303A63726561746564206279,0.80,
+torrent-creation,torrent,0:6431333A6372656174696F6E2064617465,0.80,
+torrent-info,torrent,0:64343A696E666F,0.85,
+torrent-url-list,torrent,0:64383A75726C2D6C697374,0.80,
+jks,jks,0:FEEDFEED,0.90,
+jceks,jks,0:CECECECE,0.85,
+pem,pem,0:2D2D2D2D2D424547494E20,0.85,
+pgp-armor,pgp-armored,0:2D2D2D2D2D424547494E2050475020,0.95,
+lnk,windows-lnk,0:4C0000000114020000000000C000000000000046,0.99,
+regf,windows-registry,0:72656766,0.90,
+evtx,evtx,0:456C6646696C6500,0.97,
+pst,pst,0:2142444E,0.90,
+android-backup,android-backup,0:414E44524F4944204241434B55500A,0.98,
+shapefile,shapefile,0:0000270A,0.85,
+las,las,0:4C415346,0.90,
+osm-pbf,osm-pbf,4:0A094F534D486561646572,0.97,
+flatgeobuf,flatgeobuf,0:6667620366676201,0.97,
+uimage,uimage,0:27051956,0.90,
+minidump,dmp,0:4D444D5093A7,0.95,
+ebu-stl,ebu-stl,3:53544C & 8:2E,0.85,GSI block DFC 'STLxx.01'

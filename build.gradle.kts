@@ -1,6 +1,9 @@
 // Root build. Plugins are declared here once and applied in the modules.
 plugins {
     alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.room) apply false
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
@@ -22,6 +25,15 @@ tasks.register("checkModuleGraph") {
             .filter { it.name in setOf("api", "implementation", "compileOnly", "runtimeOnly") }
             .flatMap { cfg -> cfg.dependencies.filterIsInstance<ProjectDependency>().map { "${cfg.name} -> ${it.name}" } }
         check(projectDeps.isEmpty()) { ":core must not depend on other modules (ADR-001): $projectDeps" }
-        println("Module graph OK: :core is pure JVM with no project dependencies; :app and :spikes depend on :core.")
+        // D-105: :discovery is pure JVM too, with no project or Android dependencies.
+        val discovery = project(":discovery")
+        androidPlugins.forEach { id ->
+            check(!discovery.pluginManager.hasPlugin(id)) { ":discovery must stay pure JVM but applies $id" }
+        }
+        val discoveryDeps = discovery.configurations
+            .filter { it.name in setOf("api", "implementation", "compileOnly", "runtimeOnly") }
+            .flatMap { cfg -> cfg.dependencies.filterIsInstance<ProjectDependency>().map { "${cfg.name} -> ${it.name}" } }
+        check(discoveryDeps.isEmpty()) { ":discovery must not depend on other modules: $discoveryDeps" }
+        println("Module graph OK: :core and :discovery are pure JVM with no project dependencies; :app and :spikes depend on :core.")
     }
 }

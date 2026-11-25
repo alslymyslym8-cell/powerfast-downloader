@@ -1,0 +1,19 @@
+# registry=encryption_schemes; version=1; schema=1; updated=2026-11-19; decryption_support stays Unsupported: no decryption in :discovery; no DRM circumvention (Directive §7.3)
+id,name,signalling,specification,cipher,default_class,detection_support,decryption_support,notes
+aes-128-hls,"HLS AES-128 (full segment, CBC)",#EXT-X-KEY:METHOD=AES-128,RFC 8216 §4.3.2.4,AES-128-CBC,Encrypted with authorized key access,Fully Supported,Unsupported,Key fetched from the playlist's key URI with the user's own session; decryption not implemented
+sample-aes-hls,HLS SAMPLE-AES,#EXT-X-KEY:METHOD=SAMPLE-AES,Apple HLS Sample Encryption,AES-128-CBC (sample),Encrypted with authorized key access,Fully Supported,Unsupported,With KEYFORMAT of a DRM system it is DRM protected
+sample-aes-ctr-hls,HLS SAMPLE-AES-CTR,#EXT-X-KEY:METHOD=SAMPLE-AES-CTR,draft-pantos-hls-rfc8216bis,AES-128-CTR (sample),DRM protected,Fully Supported,Unsupported,Used with Widevine/PlayReady KEYFORMATs
+cenc,Common Encryption 'cenc',"schm=cenc / value=""cenc""",ISO/IEC 23001-7,AES-128-CTR full sample,Unknown protection mechanism,Fully Supported,Unsupported,Class depends on the DRM system signalled with it
+cens,Common Encryption 'cens',schm=cens,ISO/IEC 23001-7,AES-128-CTR pattern,Unknown protection mechanism,Fully Supported,Unsupported,
+cbc1,Common Encryption 'cbc1',schm=cbc1,ISO/IEC 23001-7,AES-128-CBC full sample,Unknown protection mechanism,Fully Supported,Unsupported,
+cbcs,Common Encryption 'cbcs',schm=cbcs,ISO/IEC 23001-7,AES-128-CBC pattern,Unknown protection mechanism,Fully Supported,Unsupported,Also used by FairPlay
+piff,PIFF sample encryption,uuid box A2394F52-5A9B-4F14-A244-6C427C648DF4,Microsoft PIFF 1.1,AES-128-CTR,DRM protected,Unsupported,Unsupported,PlayReady pre-CENC; uuid box not scanned yet
+webm-encryption,WebM encryption,ContentEncryption (EBML 0x5035),WebM encryption spec,AES-128-CTR,Unknown protection mechanism,Unsupported,Unsupported,EBML element scan not implemented
+zip-traditional,ZipCrypto,general purpose flag bit 0,APPNOTE 6.3.10 §6.1,PKWARE stream cipher,Encrypted with authorized key access,Fully Supported,Unsupported,Password held by the user; weak cipher
+zip-aes,WinZip AES,compression method 99 + extra field 0x9901,WinZip AE-1/AE-2,AES-128/192/256-CTR,Encrypted with authorized key access,Fully Supported,Unsupported,
+pdf-standard,PDF standard security handler,/Encrypt in the trailer,ISO 32000-2 §7.6,RC4 / AES-128 / AES-256,Encrypted with authorized key access,Partially Supported,Unsupported,Seen only if /Encrypt lies inside the inspected bytes
+7z-aes,7z AES-256,coder 06F10701,7-Zip,AES-256-CBC,Encrypted with authorized key access,Unsupported,Unsupported,Header parsing not implemented
+rar-aes,RAR AES,RAR5 encryption header,RARLAB,AES-256,Encrypted with authorized key access,Unsupported,Unsupported,Header parsing not implemented
+aes-256-generic,AES-256 (generic),container-specific,FIPS 197,AES-256,Encrypted with authorized key access,Unsupported,Unsupported,Registry entry for research; no generic detection possible
+aes-gcm,AES-GCM,container-specific,NIST SP 800-38D,AES-GCM,Unknown protection mechanism,Unsupported,Unsupported,Mostly transport-level (TLS); not a file signal
+luks,LUKS volume encryption,LUKS header,LUKS2 spec,aes-xts (typical),Encrypted with authorized key access,Fully Supported,Unsupported,Detected via signature

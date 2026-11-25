@@ -53,7 +53,23 @@ interface Journal {
     fun commit(state: JournalState)
 
     fun clear()
+
+    /** True if this journal stores the block ledger (N-004); the engine then hands it block checksums. */
+    val supportsBlocks: Boolean get() = false
+
+    /**
+     * One checkpoint plus the ledger rows of blocks completed since the previous one, in the same durable
+     * commit (Database_Design §4.4: the two cannot disagree). Default: no ledger.
+     */
+    fun commit(state: JournalState, newBlocks: List<BlockHash>) = commit(state)
+
+    fun loadBlocks(): List<BlockHash> = emptyList()
+
+    fun clearBlocks() {}
 }
+
+/** Block ledger row (N-004, FR-318): CRC32 of file block [index] (fixed block size per task), committed at tick [seq]. */
+data class BlockHash(val index: Long, val crc: Long, val seq: Long)
 
 /**
  * Two-slot file journal: each commit rewrites the slot (seq mod 2) with a CRC32 and forces it to disk.

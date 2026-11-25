@@ -1,0 +1,74 @@
+package com.powerfast.downloader
+
+import android.app.Application
+import android.content.Context
+import android.os.Build
+import com.powerfast.browser.BrowserDeps
+import com.powerfast.browser.BrowserHost
+import com.powerfast.browser.overlay.OverlayControl
+import com.powerfast.downloader.fake.FakeDownloadsApi
+import com.powerfast.downloader.integration.BrowserBridgeClient
+import com.powerfast.downloader.integration.StreamsHost
+import com.powerfast.downloader.integration.TorrentWork
+import com.powerfast.downloads.Downloads
+import com.powerfast.model.DownloadsApi
+import com.powerfast.torrent.TorrentApi
+import java.io.File
+
+/**
+ * The one place the UI gets its engines. Every ViewModel reads [AppGraph]; nothing else in :app knows which
+ * implementation is behind them. Main process only: the browser runs in ":browser" and talks to the main
+ * process through [com.powerfast.downloader.integration.BrowserBridgeService].
+ */
+object AppGraph {
+    lateinit var api: DownloadsApi
+        internal set
+
+    /** One TorrentEngine per process (ADR-007), hosted by the downloads service. */
+    lateinit var torrentWork: TorrentWork
+        internal set
+
+    /** TorrentApi for the UI: every action makes sure the session runs and the host is kept. */
+    val torrents: TorrentApi get() = torrentWork.api
+
+    /** HLS / DASH jobs (R1b :streams). */
+    lateinit var streams: StreamsHost
+        internal set
+
+    /** True while the in-memory demo implementation is in use (the UI shows a small banner). */
+    val isDemo: Boolean get() = api is FakeDownloadsApi
+}
+
+class PowerFastApp : Application(), BrowserHost {
+    override fun onCreate() {
+        super.onCreate()
+        if (isBrowserProcess(this)) {
+            // ":browser" (ADR-008): no database, no engines here; downloads go to the main process.
+            BrowserDeps.host = this
+            return
+        }
+        // Real download service (:downloads). The in-memory demo stays available for UI work only.
+        AppGraph.api = Downloads.api(this)
+        AppGraph.torrentWork = TorrentWork(this).also { Downloads.register(this, it) }
+        AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
+        BrowserDeps.host = this
+        // FR-221 floating window: start or stop the overlay service according to its saved setting.
+        runCatching { OverlayControl.sync(this) }
+    }
+
+    /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */
+    override fun browserDownloads(context: Context): DownloadsApi? =
+        if (isBrowserProcess(this)) BrowserBridgeClient.get(context) else AppGraph.api
+
+    companion object {
+        fun processName(context: Context): String? =
+            if (Build.VERSION.SDK_INT >= 28) {
+                Application.getProcessName()
+            } else {
+                runCatching { File("/proc/self/cmdline").readText().trim('\u0000', ' ', '\n') }.getOrNull()
+                    ?: context.packageName
+            }
+
+        fun isBrowserProcess(context: Context): Boolean = processName(context)?.endsWith(":browser") == true
+    }
+}

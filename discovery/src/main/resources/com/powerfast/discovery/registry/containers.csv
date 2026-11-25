@@ -1,0 +1,21 @@
+# registry=containers; version=1; schema=1; updated=2026-11-19; codecs listed are what the container can carry; codec identification inside a container is not implemented (R1b/R2)
+id,format_ids,name,video_codecs,audio_codecs,fragmented,delivery
+isobmff,mp4|m4v|m4a|mov|3gp|3g2|f4v|heif|avif|cr3|mpeg-dash-segment|smooth-fragment,ISO Base Media File Format,H.264|H.265|AV1|VP9|MPEG-4 Part 2|ProRes(MOV),AAC|ALAC|AC-3|E-AC-3|Opus|FLAC|MP3,"yes (moof/mfra, CMAF)","HLS fMP4, DASH, Smooth, progressive"
+matroska,mkv|webm,Matroska / WebM,H.264|H.265|AV1|VP8|VP9|Theora|FFV1,Opus|Vorbis|AAC|FLAC|AC-3|DTS|TrueHD,yes (WebM DASH),"DASH WebM, progressive"
+mpeg-ts,mpeg-ts|m2ts,MPEG-2 Transport Stream,H.264|H.265|MPEG-2,AAC|AC-3|E-AC-3|MP2,segments,"HLS TS, broadcast"
+mpeg-ps,mpeg-ps|vobsub-sub,MPEG-2 Program Stream,MPEG-1|MPEG-2,MP2|AC-3|LPCM|DTS,no,"DVD, VCD"
+riff-avi,avi,AVI,MPEG-4 Part 2|H.264|MJPEG|DV,MP3|PCM|AC-3,no,progressive
+asf,asf|wmv|wma|dvr-ms,ASF,VC-1|WMV,WMA,no,"MMS, progressive"
+flv,flv,FLV,H.264|Sorenson|VP6,AAC|MP3,tags,"RTMP, HDS (F4F is ISOBMFF)"
+ogg,ogg|ogv|opus|vorbis|speex|ogg-flac|ogm,Ogg,Theora,Vorbis|Opus|FLAC|Speex,pages,"Icecast, progressive"
+mxf,mxf,MXF,MPEG-2|AVC-Intra|DNxHD|JPEG 2000|ProRes,PCM,partitions,broadcast exchange
+gxf,gxf,GXF,MPEG-2|DV,PCM,no,broadcast
+dv,dv,DV DIF,DV,PCM,no,camcorders
+nsv,nsv,NSV,VP6|H.264,MP3|AAC,streamable,SHOUTcast TV
+wtv,wtv,WTV,MPEG-2|H.264,AC-3|MP2,no,Windows Media Center
+caf,caf,Core Audio Format,,ALAC|AAC|PCM|Opus,no,Apple
+wav,wav|rf64|w64,RIFF WAVE / RF64 / Wave64,,PCM|ADPCM|MP3,no,progressive
+aiff,aiff,AIFF/AIFF-C,,PCM,no,progressive
+realmedia,realmedia|realaudio,RealMedia,RealVideo,RealAudio|Cook,no,RTSP/PNM
+ivf,ivf,IVF,VP8|VP9|AV1,,no,test streams
+mj2,mj2|jp2,Motion JPEG 2000,JPEG 2000,,no,archival

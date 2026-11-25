@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B-0166: launcher shortcut "Add download". -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="add_download"
+        android:shortcutLongLabel="@string/shortcut_add_long"
+        android:shortcutShortLabel="@string/shortcut_add_short">
+        <intent
+            android:action="com.powerfast.downloader.action.ADD"
+            android:targetClass="com.powerfast.downloader.MainActivity"
+            android:targetPackage="com.powerfast.downloader" />
+    </shortcut>
+</shortcuts>

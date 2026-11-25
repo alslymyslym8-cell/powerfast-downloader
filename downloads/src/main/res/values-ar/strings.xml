@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pf_channel_downloads">التنزيلات</string>
+    <string name="pf_channel_downloads_desc">تقدّم التنزيلات الجارية</string>
+    <string name="pf_channel_finished">المكتملة والفاشلة</string>
+    <string name="pf_channel_finished_desc">اكتمل تنزيل أو فشل</string>
+    <string name="pf_service_title">PowerFast يُنزّل الآن</string>
+    <string name="pf_service_text">%1$d نشط · %2$s</string>
+    <string name="pf_service_idle">جارٍ تجهيز التنزيلات…</string>
+    <string name="pf_action_pause">إيقاف مؤقت</string>
+    <string name="pf_action_resume">استئناف</string>
+    <string name="pf_action_cancel">إلغاء</string>
+    <string name="pf_action_retry">إعادة المحاولة</string>
+    <string name="pf_action_open">فتح</string>
+    <string name="pf_state_waiting">بانتظار الشبكة</string>
+    <string name="pf_state_waiting_wifi">بانتظار Wi-Fi</string>
+    <string name="pf_state_retrying">ستُعاد المحاولة قريباً</string>
+    <string name="pf_state_verifying">جارٍ التحقق من البصمة…</string>
+    <string name="pf_done_title">اكتمل التنزيل</string>
+    <string name="pf_failed_title">فشل التنزيل</string>
+    <string name="pf_continue_title">أوقف Android التنزيلات مؤقتاً</string>
+    <string name="pf_continue_text">اضغط لمتابعة التنزيلات</string>
+    <string name="pf_alarm_inexact_title">قد تتأخر التنزيلات المجدولة</string>
+    <string name="pf_alarm_inexact_text">لا يسمح أندرويد لـ PowerFast بالمنبّهات الدقيقة، لذا قد يبدأ التنزيل المجدول متأخراً بضع دقائق. اضغط للسماح بـ «المنبّهات والتذكيرات».</string>
+</resources>

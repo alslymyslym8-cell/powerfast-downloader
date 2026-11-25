@@ -14,7 +14,16 @@ Versions are **to be verified by the first CI run**.
 | androidx.compose (BOM) ui, foundation, material3 | BOM 2025.05.00 | :app, :spikes | Apache-2.0 | yes |
 | com.squareup.okhttp3:mockwebserver3, okhttp-tls | 5.1.0 | :core tests | Apache-2.0 | no |
 | org.junit (BOM) jupiter, platform-launcher | 5.12.2 | :core tests | EPL-2.0 | no (test only; not in the scanned runtime configurations) |
+| androidx.webkit:webkit | 1.14.0 | :browser (R1b) | Apache-2.0 | yes |
+| androidx.room (runtime, ktx, compiler via KSP) | 2.8.3 | :browser (R1b) browser.db | Apache-2.0 | runtime yes |
+| androidx.compose.material:material-icons-core | BOM 2025.05.00 | :browser (R1b) | Apache-2.0 | yes |
+| junit:junit | 4.13.2 | :browser tests | EPL-1.0 | no (test only) |
 | Gradle plugins: AGP 8.11.1, Kotlin 2.2.20, Compose compiler 2.2.20, jk1 license report 2.9 | — | build | Apache-2.0 | no |
 | Gradle wrapper | 8.14.3 | build | Apache-2.0 | no |
+
+R1a increment 2 adds test-only dependencies of `:downloads` (never in the APK): Robolectric 4.14.1 (MIT) and
+androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on the JVM.
+
+`:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).

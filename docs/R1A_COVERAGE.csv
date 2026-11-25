@@ -7,7 +7,7 @@ A-0012,Part assembly (merge) at completion,A1 Download engine,P0,FR-001,DONE,DON
 A-0016,Smart download toggle,A1 Download engine,P0,FR-001,NOT DONE,NOT DONE,no smart-download toggle
 A-0026,Per-server connection exceptions table,A1 Download engine,P0,FR-002,DONE,DONE,Settings.hostRules; core HostLimits.connectionsFor; ui/settings/MoreSettings.kt
 A-0027,"Per-host rule set (threads, speed, credentials, UA)",A1 Download engine,P0,FR-002,PARTIAL,PARTIAL,per-host connections only; no per-host speed/credentials/User-Agent
-A-0028,"Per-download ""Downloading"" options in Editor",A1 Download engine,P0,FR-002,PARTIAL,PARTIAL,options at add time only; no edit of an existing download
+A-0028,"Per-download ""Downloading"" options in Editor",A1 Download engine,P0,FR-002,PARTIAL,DONE,ui/inc3/ItemDialogs.kt EditDownloadDialog → DownloadsApi.edit; downloads/EditRules.kt (Inc3LogicTest)
 A-0035,Fetch size and name before start,A1 Download engine,P0,FR-002,DONE,DONE,DownloadsApi.probe; core/engine/Probe.kt
 A-0039,Large-file support (over 2 GB / 4 GB),A1 Download engine,P0,FR-006,DONE,DONE,64-bit offsets everywhere (Long); not device-tested with >4 GB
 A-0040,Background downloading service,A1 Download engine,P0,FR-006,DONE,DONE,"downloads/host/DownloadsService.kt, UserInitiatedJobService.kt"
@@ -19,15 +19,15 @@ A-0075,"""Too many errors"" stop condition",A1 Download engine,P0,FR-003,DONE,DO
 A-0085,"Pre-allocation (""create empty file"")",A1 Download engine,P0,FR-006,NOT DONE,NOT DONE,no pre-allocation option
 A-0091,FAT32 4 GB limit error,A1 Download engine,P0,FR-006,NOT DONE,NOT DONE,no FAT32 4 GB check
 A-0093,Checksum option in Editor,A1 Download engine,P0,FR-004,DONE,DONE,AddSheet checksum fields
-A-0094,Hash of finished file (MD5 / SHA-1 / SHA-256),A1 Download engine,P0,FR-004,PARTIAL,PARTIAL,hash computed only when an expected hash was given
+A-0094,Hash of finished file (MD5 / SHA-1 / SHA-256),A1 Download engine,P0,FR-004,PARTIAL,DONE,HashDialog: MD5 / SHA-1 / SHA-256 of a finished file on demand (ListPlatform.hash)
 A-0095,Expected-hash verification per download,A1 Download engine,P0,FR-004,DONE,DONE,core/util/Checksums.kt; TaskRunner VERIFYING
 A-0112,"Global speed limit, changeable live",A1 Download engine,P0,FR-006,DONE,DONE,RateLimiter; updateSettings applies live
 A-0114,Per-download speed limit,A1 Download engine,P0,FR-006,DONE,DONE,AddRequest.speedLimitBytesPerSecond
 A-0129,Auto-cancel large downloads,A1 Download engine,P0,FR-006,NOT DONE,NOT DONE,no auto-cancel size limit
 A-0134,Redirect handling (incl. 307/308),A1 Download engine,P0,FR-005,DONE,DONE,core Probe/OkHttpTransport follow redirects; finalUrl stored
 A-0136,Duplicate link policy,A1 Download engine,P0,FR-005,DONE,DONE,core ConflictRules; Settings.duplicatePolicy
-A-0142,Refresh download address through the browser,A1 Download engine,P0,FR-006,PARTIAL,PARTIAL,DownloadsApi.refreshLink exists; no UI
-A-0143,Manual URL replacement on an existing download,A1 Download engine,P0,FR-006,PARTIAL,PARTIAL,DownloadsApi.refreshLink exists; no UI
+A-0142,Refresh download address through the browser,A1 Download engine,P0,FR-006,PARTIAL,DONE,ui/inc3/ItemDialogs.kt LinkDialog → DownloadsApi.refreshLink (same-file check in the service)
+A-0143,Manual URL replacement on an existing download,A1 Download engine,P0,FR-006,PARTIAL,DONE,"ui/inc3/ItemDialogs.kt LinkDialog (manual new link); details shows ""Refresh link"" for expired links"
 A-0148,File-exists conflict policy,A1 Download engine,P0,FR-005,DONE,DONE,Settings.fileExistsPolicy; Publisher.publish(policy)
 ADM-0196,Settings > Downloading: Multi-Threading,A1 Download engine,P0,FR-006,DONE,DONE,settings: connections per download
 A-0048,Auto-resume after process death / crash,A1 Download engine,P0,FR-348,DONE,DONE,downloads/db/RoomJournal.kt; recoverAfterProcessStart; core KillResumeTest
@@ -47,7 +47,7 @@ A-0268,Custom User-Agent for downloads,A3 Network,P0,FR-033,PARTIAL,PARTIAL,per-
 A-0269,Mobile / desktop User-Agent choice,A3 Network,P0,FR-033,NOT DONE,NOT DONE,no mobile/desktop choice
 A-0270,Per-download User-Agent,A3 Network,P0,FR-033,DONE,DONE,AddSheet User-Agent field
 A-0271,User-Agent presets / switcher,A3 Network,P0,FR-033,NOT DONE,NOT DONE,no presets
-A-0272,Custom request headers,A3 Network,P0,FR-034,PARTIAL,PARTIAL,"Referer, Cookie, User-Agent fields only"
+A-0272,Custom request headers,A3 Network,P0,FR-034,PARTIAL,DONE,"free ""Name: value"" headers in the add sheet and in edit (ListLogic.parseHeaderLines, tested)"
 A-0275,Browser-session cookies for login-required sites,A3 Network,P0,FR-034,PARTIAL,PARTIAL,browser hand-off passes headers (integration/BrowserBridge.kt); not device-tested
 A-0226,Unmetered-only global rule,A3 Network,P0,FR-031,DONE,DONE,Settings.networkRule UNMETERED_ONLY
 A-0227,Per-download unmetered-only flag,A3 Network,P0,FR-031,DONE,DONE,AddRequest.networkRule
@@ -61,9 +61,9 @@ A-0511,Add to queue vs start now,A6 Queues and concurrency,P0,FR-073,DONE,DONE,A
 A-0512,Start all / stop all / pause all,A6 Queues and concurrency,P0,FR-073,DONE,DONE,pauseAll/resumeAll; SummaryHeader
 A-0513,Max simultaneous downloads per host,A6 Queues and concurrency,P0,FR-073,DONE,DONE,Settings.maxDownloadsPerHost; HostLimits.select
 A-0514,Separate concurrency cap on mobile data,A6 Queues and concurrency,P0,FR-073,NOT DONE,NOT DONE,no separate cap on mobile data
-A-0518,Force download (bypass the limit),A6 Queues and concurrency,P0,FR-073,NOT DONE,NOT DONE,no force start
-A-0543,Manual reorder of the queue,A6 Queues and concurrency,P0,FR-074,PARTIAL,PARTIAL,DownloadsApi.move exists; no UI
-A-0544,Move to top / bottom,A6 Queues and concurrency,P0,FR-074,PARTIAL,PARTIAL,DownloadsApi.move exists; no UI
+A-0518,Force download (bypass the limit),A6 Queues and concurrency,P0,FR-073,NOT DONE,DONE,DownloadsApi.forceStart; downloads/StartNow.kt OverrideStore; Scheduler skips the parallel limit for forced tasks; row menu + Why? card
+A-0543,Manual reorder of the queue,A6 Queues and concurrency,P0,FR-074,PARTIAL,DONE,row menu move up/down → DownloadsViewModel.move; ListLogic.moveTarget (ListLogicTest)
+A-0544,Move to top / bottom,A6 Queues and concurrency,P0,FR-074,PARTIAL,DONE,row menu move to top/bottom
 ADM-0552,Code: text encoding: CP1251 fallback when reading link lists / names,B1 Link capture and adding downloads,P0,FR-085,DONE,DONE,core/ops/LinkList.kt windows-1251 fallback
 B-0001,Share-sheet target for links (ACTION_SEND),B1 Link capture and adding downloads,P0,FR-082,DONE,DONE,manifest SEND text/plain; capture/Capture.kt
 B-0002,Share multiple items (ACTION_SEND_MULTIPLE),B1 Link capture and adding downloads,P0,FR-082,NOT DONE,NOT DONE,no SEND_MULTIPLE filter
@@ -94,7 +94,7 @@ B-0167,Quick Settings tile as capture entry,B1 Link capture and adding downloads
 B-0496,MD5,B5 Post-download processing,P0,FR-166,DONE,DONE,core Checksums md5
 B-0497,SHA-1,B5 Post-download processing,P0,FR-166,DONE,DONE,core Checksums sha1
 B-0498,SHA-256,B5 Post-download processing,P0,FR-166,DONE,DONE,core Checksums sha256/sha512
-B-0502,On-demand hash calculation in details,B5 Post-download processing,P0,FR-166,NOT DONE,NOT DONE,no on-demand hash
+B-0502,On-demand hash calculation in details,B5 Post-download processing,P0,FR-166,NOT DONE,DONE,ui/inc3/ItemDialogs.kt HashDialog from the row menu and details
 B-0541,"""Beautiful"" file-name cleanup",B5 Post-download processing,P0,FR-167,NOT DONE,NOT DONE,sanitising only
 B-0551,Cataloguing by file type,B5 Post-download processing,P0,FR-167,NOT DONE,NOT DONE,no categories
 B-0556,Already-downloaded warning,B5 Post-download processing,P0,FR-167,DONE,DONE,DuplicateDialog shows the earlier download
@@ -104,7 +104,7 @@ B-0590,Scheduler: start at a set time,B6 Scheduling and automation,P0,FR-177,DON
 B-0591,Use system alarm for exact starts,B6 Scheduling and automation,P0,FR-177,DONE,DONE,Settings.exactAlarms; core AlarmPlan
 B-0593,Start and stop times,B6 Scheduling and automation,P0,FR-177,DONE,DONE,daily window start/stop
 B-0595,One-time or recurring schedule,B6 Scheduling and automation,P0,FR-177,PARTIAL,PARTIAL,one-time start and a daily window; no weekly recurrence
-B-0596,Daily download window,B6 Scheduling and automation,P0,FR-177,DONE,DONE,core DailyWindow; Scheduler
+B-0596,Daily download window,B6 Scheduling and automation,P0,FR-177,DONE,DONE,"daily window + ""start now"" override (DownloadsApi.startNow)"
 B-0614,Start queues or unfinished tasks at launch,B6 Scheduling and automation,P0,FR-177,DONE,DONE,recoverAfterProcessStart
 B-0620,Battery low auto-stop,B6 Scheduling and automation,P0,FR-178,NOT DONE,NOT DONE,no battery rule
 B-0621,Download only when charging,B6 Scheduling and automation,P0,FR-178,NOT DONE,NOT DONE,no charging rule
@@ -117,13 +117,13 @@ B-0599,Scheduler survives reboot,B6 Scheduling and automation,P0,FR-177,DONE,DON
 B-0623,Unmetered-only / metered interrupt,B6 Scheduling and automation,P0,FR-178,DONE,DONE,NetworkRule + Scheduler
 ADM-0014,Main list: List,C1 Main interface and download list,P0,FR-201,DONE,DONE,ui/list/DownloadsScreen.kt
 ADM-0016,Main list: Settings,C1 Main interface and download list,P0,FR-201,DONE,DONE,More tab
-ADM-0042,Download context menu / action bar: Options,C1 Main interface and download list,P0,FR-201,NOT DONE,NOT DONE,no row menu
-ADM-0066,Options drawer (quick settings): Notifications,C1 Main interface and download list,P0,FR-190,PARTIAL,PARTIAL,settings screen only; no quick-options sheet
-ADM-0067,Options drawer (quick settings): Options,C1 Main interface and download list,P0,FR-190,PARTIAL,PARTIAL,settings screen only; no quick-options sheet
-ADM-0069,Options drawer (quick settings): Interface,C1 Main interface and download list,P0,FR-190,PARTIAL,PARTIAL,settings screen only; no quick-options sheet
+ADM-0042,Download context menu / action bar: Options,C1 Main interface and download list,P0,FR-201,NOT DONE,DONE,ui/inc3/Sheets.kt RowMenuSheet; RowMenuLogic.actionsFor (RowMenuLogicTest)
+ADM-0066,Options drawer (quick settings): Notifications,C1 Main interface and download list,P0,FR-190,PARTIAL,PARTIAL,QuickOptionsSheet exists; notification switches are team C's rows
+ADM-0067,Options drawer (quick settings): Options,C1 Main interface and download list,P0,FR-190,PARTIAL,DONE,"ui/inc3/Sheets.kt QuickOptionsSheet (card info, units, bars) from the list menu"
+ADM-0069,Options drawer (quick settings): Interface,C1 Main interface and download list,P0,FR-190,PARTIAL,DONE,QuickOptionsSheet: bar and button options
 ADM-0127,Properties window: Status,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
 ADM-0128,Properties window: Name,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
-ADM-0129,Properties window: Category,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,no category
+ADM-0129,Properties window: Category,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,ExtraProperties: category derived from the file type (FileKind)
 ADM-0130,Properties window: Path,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
 ADM-0131,Properties window: Link,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
 ADM-0132,Properties window: Percent,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
@@ -134,81 +134,81 @@ ADM-0139,Properties window: Speed,C1 Main interface and download list,P0,FR-191,
 ADM-0141,Properties window: Download time,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
 ADM-0142,Properties window: Time left,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
 ADM-0151,Properties window: Threads per download,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties (connections)
-ADM-0152,Properties window: Download speed,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,speed limit not shown
-ADM-0153,Properties window: Upload speed,C1 Main interface and download list,P0,FR-191,PARTIAL,PARTIAL,upload speed exists for torrents only (torrent details)
-ADM-0155,Properties window: Downloading,C1 Main interface and download list,P0,FR-191,PARTIAL,PARTIAL,network rule shown; no editable section
-ADM-0156,Properties window: Scheduler,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,scheduled time not shown in properties
+ADM-0152,Properties window: Download speed,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,ExtraProperties: speed limit and average speed
+ADM-0153,Properties window: Upload speed,C1 Main interface and download list,P0,FR-191,PARTIAL,DONE,ExtraProperties: upload row (HTTP downloads do not upload; torrents show it in their details)
+ADM-0155,Properties window: Downloading,C1 Main interface and download list,P0,FR-191,PARTIAL,DONE,"EditDownloadDialog edits connections, speed, network rule, headers"
+ADM-0156,Properties window: Scheduler,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,ExtraProperties: scheduled start; Why? card shows the time
 ADM-0157,Properties window: After finishing,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,
 ADM-0161,Properties window: Addition time,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
-ADM-0162,Properties window: Starting time,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,start time not stored
+ADM-0162,Properties window: Starting time,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,DownloadItem.startedAtMillis; ExtraProperties
 ADM-0163,Properties window: Finishing time,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen Properties
-ADM-0167,Properties window: User-Agent,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,not shown
-ADM-0168,Properties window: Proxy,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,not shown
+ADM-0167,Properties window: User-Agent,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,ExtraProperties: User-Agent of the task
+ADM-0168,Properties window: Proxy,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,ExtraProperties: proxy name
 C-0001,Tabbed download list (Queue / Finished),C1 Main interface and download list,P0,FR-192,DONE,DONE,DownloadsScreen tabs
 C-0002,Swipe between tabs,C1 Main interface and download list,P0,FR-192,DONE,DONE,HorizontalPager
 C-0005,Download count on tabs / completed counter,C1 Main interface and download list,P0,FR-192,DONE,DONE,tab_with_count
-C-0010,Unified list for HTTP and torrent items,C1 Main interface and download list,P0,FR-192,PARTIAL,PARTIAL,torrents have their own tab; streams are a section in the list
+C-0010,Unified list for HTTP and torrent items,C1 Main interface and download list,P0,FR-192,PARTIAL,PARTIAL,torrents have their own tab; streams are a section in the list (finished streams now stay after a restart)
 C-0013,"Row info: speed, size, time",C1 Main interface and download list,P0,FR-193,DONE,DONE,DownloadRow progressLine
-C-0015,Customisable card info,C1 Main interface and download list,P0,FR-193,NOT DONE,NOT DONE,
+C-0015,Customisable card info,C1 Main interface and download list,P0,FR-193,NOT DONE,DONE,"ListPrefs (speed, time left, badges, parts bar) in QuickOptionsSheet; DownloadRow honours them"
 C-0018,Resume-capability indicator,C1 Main interface and download list,P0,FR-193,DONE,DONE,row_resumable badge
-C-0019,Average vs exact speed display,C1 Main interface and download list,P0,FR-193,NOT DONE,NOT DONE,
-C-0020,Size units style,C1 Main interface and download list,P0,FR-193,NOT DONE,NOT DONE,
-C-0021,Speed unit: bits or bytes,C1 Main interface and download list,P0,FR-193,NOT DONE,NOT DONE,
+C-0019,Average vs exact speed display,C1 Main interface and download list,P0,FR-193,NOT DONE,DONE,ListPrefs.averageSpeed; ListLogic.averageSpeed (tested)
+C-0020,Size units style,C1 Main interface and download list,P0,FR-193,NOT DONE,DONE,UnitFormat.bytes binary / IEC / decimal (tested); Fmt.sizeUnits
+C-0021,Speed unit: bits or bytes,C1 Main interface and download list,P0,FR-193,NOT DONE,DONE,UnitFormat.bits (tested); Fmt.speedInBits
 C-0023,Download status set,C1 Main interface and download list,P0,FR-201,DONE,DONE,DownloadState; ui/common/States.kt
-C-0024,Waiting-for-network and waiting-for-retry states,C1 Main interface and download list,P0,FR-201,DONE,DONE,"WAITING_NETWORK, WAITING_WIFI, RETRYING"
-C-0026,"Sort keys: order, size, name, time, category",C1 Main interface and download list,P0,FR-201,NOT DONE,NOT DONE,
-C-0028,Apply sorting to queue order,C1 Main interface and download list,P0,FR-201,NOT DONE,NOT DONE,
-C-0032,Right drawer for filter and sort,C1 Main interface and download list,P0,FR-194,NOT DONE,NOT DONE,
-C-0033,Filter by file type / category,C1 Main interface and download list,P0,FR-194,NOT DONE,NOT DONE,
+C-0024,Waiting-for-network and waiting-for-retry states,C1 Main interface and download list,P0,FR-201,DONE,DONE,"states plus Why? card for CAPTIVE_PORTAL, LOW_SPACE, OUTSIDE_WINDOW, HOST_LIMIT (WhyLogic, tested)"
+C-0026,"Sort keys: order, size, name, time, category",C1 Main interface and download list,P0,FR-201,NOT DONE,DONE,"FilterSortSheet; ListLogic.apply: queue, name, size, date, progress, type (tested)"
+C-0028,Apply sorting to queue order,C1 Main interface and download list,P0,FR-201,NOT DONE,DONE,"""Apply this order to the queue"": ListLogic.queueOrderFor + DownloadsViewModel.applySortToQueue"
+C-0032,Right drawer for filter and sort,C1 Main interface and download list,P0,FR-194,NOT DONE,DONE,"FilterSortSheet (a sheet, as the approved FilterSort artboard, not a right drawer)"
+C-0033,Filter by file type / category,C1 Main interface and download list,P0,FR-194,NOT DONE,DONE,"filter by file type (FileKind, tested)"
 C-0034,Filter by status,C1 Main interface and download list,P0,FR-194,DONE,DONE,status chips
-C-0036,Filter by date added,C1 Main interface and download list,P0,FR-194,NOT DONE,NOT DONE,
+C-0036,Filter by date added,C1 Main interface and download list,P0,FR-194,NOT DONE,DONE,"filter by date added: today / 7 days / 30 days (calendar days, tested)"
 C-0041,Search in download list,C1 Main interface and download list,P0,FR-201,DONE,DONE,search bar
 C-0047,Tree / folder view of multi-file tasks,C1 Main interface and download list,P0,FR-201,DONE,DONE,"torrent file tree (torrent/logic/FileTree.kt, TorrentDetailsScreen)"
 C-0049,Multi-select mode,C1 Main interface and download list,P0,FR-195,DONE,DONE,DownloadsViewModel selection
 C-0050,Select all,C1 Main interface and download list,P0,FR-195,DONE,DONE,selectAll
 C-0052,Invert selection / select inside,C1 Main interface and download list,P0,FR-195,DONE,DONE,invertSelection
-C-0054,Delete all / Remove all,C1 Main interface and download list,P0,FR-196,PARTIAL,PARTIAL,select all + delete; no single command
-C-0058,Multi-link editor: Start all / Change all,C1 Main interface and download list,P0,FR-196,NOT DONE,NOT DONE,
-C-0060,Clear finished / purge results,C1 Main interface and download list,P0,FR-196,NOT DONE,NOT DONE,
-C-0063,Long-press opens context menu,C1 Main interface and download list,P0,FR-197,PARTIAL,PARTIAL,long-press starts selection; no menu
-C-0067,Left drawer with quick options,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,"no drawer (bottom navigation instead, approved artboards)"
-C-0068,Live speed graph in drawer,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,
+C-0054,Delete all / Remove all,C1 Main interface and download list,P0,FR-196,PARTIAL,DONE,"main menu ""Delete all"" → delete dialog (list only or with files)"
+C-0058,Multi-link editor: Start all / Change all,C1 Main interface and download list,P0,FR-196,NOT DONE,DONE,"selection → ""Change all"" (ChangeAllDialog → editMany); start/pause selected already existed"
+C-0060,Clear finished / purge results,C1 Main interface and download list,P0,FR-196,NOT DONE,DONE,"main menu ""Clear finished"" → DownloadsApi.clearFinished (files stay)"
+C-0063,Long-press opens context menu,C1 Main interface and download list,P0,FR-197,PARTIAL,DONE,long-press opens the row menu (switch in quick options to start selection instead)
+C-0067,Left drawer with quick options,C1 Main interface and download list,P0,FR-198,NOT DONE,DONE,quick options as a sheet from the list menu (approved QuickOptions artboard; the app has no drawer)
+C-0068,Live speed graph in drawer,C1 Main interface and download list,P0,FR-198,NOT DONE,DONE,ui/inc3/Sheets.kt SpeedGraph; SpeedHistory (tested)
 C-0069,Summary progress of running downloads,C1 Main interface and download list,P0,FR-198,DONE,DONE,SummaryHeader
-C-0070,Bottom toolbar (can be switched off),C1 Main interface and download list,P0,FR-198,PARTIAL,PARTIAL,"bottom bar, cannot be switched off"
-C-0071,Floating add button (FAB) with off switch,C1 Main interface and download list,P0,FR-198,PARTIAL,PARTIAL,"FAB, no off switch"
-C-0073,"""Buttons in menu"" overflow",C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,
-C-0081,Item context menu,C1 Main interface and download list,P0,FR-199,NOT DONE,NOT DONE,
-C-0082,Open / Open with / Open folder,C1 Main interface and download list,P0,FR-199,PARTIAL,PARTIAL,Open only
-C-0083,Share file and share link,C1 Main interface and download list,P0,FR-199,PARTIAL,PARTIAL,share link only
+C-0070,Bottom toolbar (can be switched off),C1 Main interface and download list,P0,FR-198,PARTIAL,DONE,"""Start all / Stop all"" buttons can be switched off (they stay in the menu); the navigation bar itself stays"
+C-0071,Floating add button (FAB) with off switch,C1 Main interface and download list,P0,FR-198,PARTIAL,DONE,FAB off switch (ListPrefs.showFab); the add button moves to the bar
+C-0073,"""Buttons in menu"" overflow",C1 Main interface and download list,P0,FR-198,NOT DONE,DONE,"main ⋮ menu: start all, stop all, clear finished, delete all, quick options"
+C-0081,Item context menu,C1 Main interface and download list,P0,FR-199,NOT DONE,DONE,RowMenuSheet
+C-0082,Open / Open with / Open folder,C1 Main interface and download list,P0,FR-199,PARTIAL,DONE,"Open (default app), Open with (chooser), Open folder (ListPlatform)"
+C-0083,Share file and share link,C1 Main interface and download list,P0,FR-199,PARTIAL,DONE,Share file (content URI with read grant) and share link
 C-0084,Copy link,C1 Main interface and download list,P0,FR-199,DONE,DONE,DetailsScreen copy link
-C-0085,Redownload / restart,C1 Main interface and download list,P0,FR-199,PARTIAL,PARTIAL,retry for failed/cancelled only
+C-0085,Redownload / restart,C1 Main interface and download list,P0,FR-199,PARTIAL,DONE,"""Download again"" → DownloadsApi.redownload (EditRules.restarted, tested)"
 C-0086,Delete with downloaded file,C1 Main interface and download list,P0,FR-199,DONE,DONE,DeleteConfirmDialog with file
-C-0088,Edit download,C1 Main interface and download list,P0,FR-199,NOT DONE,NOT DONE,
+C-0088,Edit download,C1 Main interface and download list,P0,FR-199,NOT DONE,DONE,EditDownloadDialog
 C-0090,Properties window,C1 Main interface and download list,P0,FR-191,DONE,DONE,DetailsScreen
-C-0096,Hashes in properties with clipboard compare,C1 Main interface and download list,P0,FR-191,NOT DONE,NOT DONE,
+C-0096,Hashes in properties with clipboard compare,C1 Main interface and download list,P0,FR-191,NOT DONE,DONE,"HashDialog with ""Compare with clipboard"" (ListLogic.hashMatches, tested)"
 C-0097,Editor: link and file name with Start / Add,C1 Main interface and download list,P0,FR-200,DONE,DONE,AddSheet
 C-0098,"Editor sections: Scheduler, Checksum, Downloading",C1 Main interface and download list,P0,FR-200,DONE,DONE,AddSheet advanced sections
 C-0099,Per-download threads and speed,C1 Main interface and download list,P0,FR-200,DONE,DONE,AddSheet connections + speed
-C-0100,Per-download folder,C1 Main interface and download list,P0,FR-200,NOT DONE,NOT DONE,
+C-0100,Per-download folder,C1 Main interface and download list,P0,FR-200,NOT DONE,NOT DONE,"needs the folder picker and per-download folders (team C, C4 rows); engine draft parked on branch r1a-inc3-engine-extras"
 C-0102,Free-space display in editor,C1 Main interface and download list,P0,FR-200,DONE,DONE,add_free_space
 C-0103,Insert links from clipboard button,C1 Main interface and download list,P0,FR-200,DONE,DONE,add_paste
-C-0105,"Header, referer, cookie and User-Agent fields",C1 Main interface and download list,P0,FR-200,PARTIAL,PARTIAL,"Referer, Cookie, User-Agent; no free header"
+C-0105,"Header, referer, cookie and User-Agent fields",C1 Main interface and download list,P0,FR-200,PARTIAL,DONE,"Referer, Cookie, User-Agent and free headers in add and edit"
 C-0110,Auto-connect when add dialog opens,C1 Main interface and download list,P0,FR-200,DONE,DONE,AddViewModel auto-probe
 C-0119,Single list (merge Queue and Finished),C1 Main interface and download list,P0,FR-192,DONE,DONE,All tab
 C-0120,Empty-list placeholder,C1 Main interface and download list,P0,FR-192,DONE,DONE,EmptyState
-C-0121,Additional statistics in rows,C1 Main interface and download list,P0,FR-193,NOT DONE,NOT DONE,
-C-0122,Mark finished item whose file is missing,C1 Main interface and download list,P0,FR-193,NOT DONE,NOT DONE,
-C-0123,Open-or-download-again prompt,C1 Main interface and download list,P0,FR-197,NOT DONE,NOT DONE,
-C-0124,Stop-or-force prompt for queued items,C1 Main interface and download list,P0,FR-197,NOT DONE,NOT DONE,
-C-0125,Move up / down / to top / to bottom,C1 Main interface and download list,P0,FR-199,NOT DONE,NOT DONE,
-C-0126,Top bar at bottom,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,
-C-0127,Swap side menus,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,
-C-0128,Swap Exit and Browser buttons,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,
-C-0129,Main menu actions,C1 Main interface and download list,P0,FR-198,PARTIAL,PARTIAL,start all / stop all / search only
-C-0130,Tools section in drawer,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,
-C-0131,Per-download category,C1 Main interface and download list,P0,FR-200,NOT DONE,NOT DONE,
-C-0132,Per-download flags and after-finishing action,C1 Main interface and download list,P0,FR-200,NOT DONE,NOT DONE,
-C-0133,Remember these settings / Remember this folder,C1 Main interface and download list,P0,FR-200,NOT DONE,NOT DONE,
+C-0121,Additional statistics in rows,C1 Main interface and download list,P0,FR-193,NOT DONE,DONE,"ListPrefs.showStats: connections, average speed, date added on each row"
+C-0122,Mark finished item whose file is missing,C1 Main interface and download list,P0,FR-193,NOT DONE,DONE,"DownloadsApi.fileExists; ""File is missing"" badge; DownloadsViewModel.missing"
+C-0123,Open-or-download-again prompt,C1 Main interface and download list,P0,FR-197,NOT DONE,DONE,"tapping Open on a finished download whose file is gone asks ""open or download again?"""
+C-0124,Stop-or-force prompt for queued items,C1 Main interface and download list,P0,FR-197,NOT DONE,DONE,"tapping pause on a queued download asks ""pause or force start?"""
+C-0125,Move up / down / to top / to bottom,C1 Main interface and download list,P0,FR-199,NOT DONE,DONE,row menu: move up / down / top / bottom
+C-0126,Top bar at bottom,C1 Main interface and download list,P0,FR-198,NOT DONE,DONE,ListPrefs.barAtBottom
+C-0127,Swap side menus,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,not applicable to the approved layout: there are no side menus to swap
+C-0128,Swap Exit and Browser buttons,C1 Main interface and download list,P0,FR-198,NOT DONE,NOT DONE,not applicable to the approved layout: there is no Exit button (the browser is a navigation item)
+C-0129,Main menu actions,C1 Main interface and download list,P0,FR-198,PARTIAL,DONE,"main menu actions (start all, stop all, clear finished, delete all, filter/sort, quick options, search)"
+C-0130,Tools section in drawer,C1 Main interface and download list,P0,FR-198,NOT DONE,PARTIAL,hash tool in the row menu; import/export and diagnostics stay in settings (no drawer in the approved layout)
+C-0131,Per-download category,C1 Main interface and download list,P0,FR-200,NOT DONE,PARTIAL,category is derived from the file type and shown; a manual category needs team C's categories
+C-0132,Per-download flags and after-finishing action,C1 Main interface and download list,P0,FR-200,NOT DONE,NOT DONE,after-finishing actions are team B's rows (B6)
+C-0133,Remember these settings / Remember this folder,C1 Main interface and download list,P0,FR-200,NOT DONE,DONE,"add sheet ""Remember these settings"" (connections and network rule become the defaults)"
 C-0134,Refresh button in Editor,C1 Main interface and download list,P0,FR-200,DONE,DONE,AddSheet re-probe button
 C-0135,Link badges and name auto-complete,C1 Main interface and download list,P0,FR-200,PARTIAL,PARTIAL,badges for size/resume; no name auto-complete
 C-0136,Persistent service notification,"C2 Notifications, widgets, tiles, overlays and dialogs",P0,FR-217,DONE,DONE,Notifier.foreground
@@ -253,7 +253,7 @@ C-0227,Edge-to-edge list,C3 Appearance and personalisation,P0,FR-236,DONE,DONE,e
 C-0231,Multi-language interface,C3 Appearance and personalisation,P0,FR-234,DONE,DONE,"values (ar), values-ar, values-en; per-app language"
 C-0235,Community translation,C3 Appearance and personalisation,P0,FR-234,NOT DONE,NOT DONE,
 C-0237,Right-to-left languages,C3 Appearance and personalisation,P0,FR-236,DONE,DONE,supportsRtl; LTR isolation for names/links
-C-0239,Tablet support,C3 Appearance and personalisation,P0,FR-235,PARTIAL,PARTIAL,phone layout stretches; no two-pane
+C-0239,Tablet support,C3 Appearance and personalisation,P0,FR-235,PARTIAL,PARTIAL,"two panes from 840 dp (PaneLogic, tested); no emulator run yet"
 C-0242,Multi-window support,C3 Appearance and personalisation,P0,FR-235,PARTIAL,PARTIAL,resizable by default; not tested
 C-0244,Individual colour settings,C3 Appearance and personalisation,P0,FR-233,NOT DONE,NOT DONE,
 C-0245,Coloured icons in menus and dialogs,C3 Appearance and personalisation,P0,FR-233,NOT DONE,NOT DONE,
@@ -311,7 +311,7 @@ C-0371,Minimal-permission posture,C6 Security and privacy,P0,FR-269,DONE,DONE,sm
 C-0372,Notification permission prompt,C6 Security and privacy,P0,FR-269,DONE,DONE,NotificationPermissionGate
 C-0388,Tracker-free build,C6 Security and privacy,P0,FR-270,DONE,DONE,no analytics dependency; licence job
 C-0406,Finished / history list,"C7 Statistics, logs and diagnostics",P0,FR-281,DONE,DONE,Finished tab
-C-0432,Status and error message catalogue,"C7 Statistics, logs and diagnostics",P0,FR-280,DONE,DONE,States.kt FailureKind.info + strings
+C-0432,Status and error message catalogue,"C7 Statistics, logs and diagnostics",P0,FR-280,DONE,DONE,States.kt incl. UNSUPPORTED_RESOURCE and PROTECTED explainers
 C-0433,Last message in Properties,"C7 Statistics, logs and diagnostics",P0,FR-280,DONE,DONE,ErrorExplainer technical details
 C-0434,Site-specific help message,"C7 Statistics, logs and diagnostics",P0,FR-280,NOT DONE,NOT DONE,
 C-0435,Crash prompt asking for a video,"C7 Statistics, logs and diagnostics",P0,FR-281,NOT DONE,NOT DONE,

@@ -10,16 +10,16 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 
 | Status | Before increment 3 | Now |
 |---|---|---|
-| DONE | 139 | 139 |
-| PARTIAL | 70 | 70 |
-| NOT DONE | 134 | 134 |
+| DONE | 139 | 192 |
+| PARTIAL | 70 | 52 |
+| NOT DONE | 134 | 99 |
 | Total | 343 | 343 |
 
 ## By priority (now)
 
 | Priority | DONE | PARTIAL | NOT DONE |
 |---|---|---|---|
-| P0 | 138 | 66 | 132 |
+| P0 | 191 | 48 | 97 |
 | P1 | 1 | 1 | 1 |
 | P3 | 0 | 3 | 1 |
 
@@ -27,15 +27,15 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 
 | Category | Rows | DONE before | DONE now | PARTIAL now | NOT DONE now |
 |---|---|---|---|---|---|
-| A1 Download engine | 37 | 25 | 25 | 8 | 4 |
+| A1 Download engine | 37 | 25 | 29 | 4 | 4 |
 | A2 Protocols and sources | 2 | 1 | 1 | 0 | 1 |
-| A3 Network | 16 | 8 | 8 | 5 | 3 |
+| A3 Network | 16 | 8 | 9 | 4 | 3 |
 | A5 Cloud, hosters, debrid, remote control and sync | 1 | 0 | 0 | 1 | 0 |
-| A6 Queues and concurrency | 9 | 5 | 5 | 2 | 2 |
+| A6 Queues and concurrency | 9 | 5 | 8 | 0 | 1 |
 | B1 Link capture and adding downloads | 27 | 13 | 13 | 3 | 11 |
-| B5 Post-download processing | 8 | 4 | 4 | 1 | 3 |
+| B5 Post-download processing | 8 | 4 | 5 | 1 | 2 |
 | B6 Scheduling and automation | 16 | 7 | 7 | 1 | 8 |
-| C1 Main interface and download list | 96 | 42 | 42 | 16 | 38 |
+| C1 Main interface and download list | 96 | 42 | 86 | 5 | 5 |
 | C2 Notifications, widgets, tiles, overlays and dialogs | 29 | 6 | 6 | 7 | 16 |
 | C3 Appearance and personalisation | 20 | 8 | 8 | 4 | 8 |
 | C4 File management and storage | 20 | 3 | 3 | 2 | 15 |
@@ -53,14 +53,10 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 |---|---|---|---|---|
 | A-0016 | Smart download toggle | P0 | NOT DONE | no smart-download toggle |
 | A-0027 | Per-host rule set (threads, speed, credentials, UA) | P0 | PARTIAL | per-host connections only; no per-host speed/credentials/User-Agent |
-| A-0028 | Per-download "Downloading" options in Editor | P0 | PARTIAL | options at add time only; no edit of an existing download |
 | A-0065 | Maximum retries setting | P0 | PARTIAL | retry budget in minutes (Settings.retryBudgetMinutes), no retry-count setting |
 | A-0085 | Pre-allocation ("create empty file") | P0 | NOT DONE | no pre-allocation option |
 | A-0091 | FAT32 4 GB limit error | P0 | NOT DONE | no FAT32 4 GB check |
-| A-0094 | Hash of finished file (MD5 / SHA-1 / SHA-256) | P0 | PARTIAL | hash computed only when an expected hash was given |
 | A-0129 | Auto-cancel large downloads | P0 | NOT DONE | no auto-cancel size limit |
-| A-0142 | Refresh download address through the browser | P0 | PARTIAL | DownloadsApi.refreshLink exists; no UI |
-| A-0143 | Manual URL replacement on an existing download | P0 | PARTIAL | DownloadsApi.refreshLink exists; no UI |
 | A-0050 | Control-file auto-save interval | P0 | PARTIAL | fixed checkpoint interval, no setting |
 | A-0078 | Lowest-speed limit (stall watchdog) | P0 | PARTIAL | core SpeedFloorWatchdog with a fixed floor; no user setting |
 | A-0208 | file: and content: URIs | P0 | NOT DONE | only http(s) links are accepted |
@@ -69,14 +65,10 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 | A-0268 | Custom User-Agent for downloads | P0 | PARTIAL | per-download User-Agent only; no global setting |
 | A-0269 | Mobile / desktop User-Agent choice | P0 | NOT DONE | no mobile/desktop choice |
 | A-0271 | User-Agent presets / switcher | P0 | NOT DONE | no presets |
-| A-0272 | Custom request headers | P0 | PARTIAL | Referer, Cookie, User-Agent fields only |
 | A-0275 | Browser-session cookies for login-required sites | P0 | PARTIAL | browser hand-off passes headers (integration/BrowserBridge.kt); not device-tested |
 | A-0261 | TLS 1.3 and minimum TLS version | P0 | PARTIAL | platform/OkHttp default (TLS 1.2+1.3); no minimum-version setting |
 | A-0506 | Intent API to add a download | P0 | PARTIAL | action ADD opens the sheet; no url/extras |
 | A-0514 | Separate concurrency cap on mobile data | P0 | NOT DONE | no separate cap on mobile data |
-| A-0518 | Force download (bypass the limit) | P0 | NOT DONE | no force start |
-| A-0543 | Manual reorder of the queue | P0 | PARTIAL | DownloadsApi.move exists; no UI |
-| A-0544 | Move to top / bottom | P0 | PARTIAL | DownloadsApi.move exists; no UI |
 | B-0002 | Share multiple items (ACTION_SEND_MULTIPLE) | P0 | NOT DONE | no SEND_MULTIPLE filter |
 | B-0008 | Share a web page to the built-in browser | P0 | PARTIAL | browser claims VIEW http(s) through an alias; no SEND target for pages |
 | B-0015 | Disable link handler / Editor from system | P0 | NOT DONE | no switch to disable the link handler |
@@ -91,7 +83,6 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 | B-0111 | Letter ranges in batch patterns | P0 | NOT DONE | no batch pattern |
 | B-0118 | Import screen tools: Stop, Sorting, Delete duplicates | P0 | PARTIAL | import removes duplicates; no sort/stop tools |
 | B-0167 | Quick Settings tile as capture entry | P0 | NOT DONE | no tile |
-| B-0502 | On-demand hash calculation in details | P0 | NOT DONE | no on-demand hash |
 | B-0541 | "Beautiful" file-name cleanup | P0 | NOT DONE | sanitising only |
 | B-0551 | Cataloguing by file type | P0 | NOT DONE | no categories |
 | B-0587 | Install APK after download | P0 | PARTIAL | Open hands the file to the system chooser; the app never installs by itself |
@@ -104,59 +95,15 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 | B-0642 | Exit app on completion | P0 | NOT DONE |  |
 | B-0653 | Per-download on-completion options | P0 | NOT DONE |  |
 | B-0654 | Open file or folder automatically | P0 | NOT DONE |  |
-| ADM-0042 | Download context menu / action bar: Options | P0 | NOT DONE | no row menu |
-| ADM-0066 | Options drawer (quick settings): Notifications | P0 | PARTIAL | settings screen only; no quick-options sheet |
-| ADM-0067 | Options drawer (quick settings): Options | P0 | PARTIAL | settings screen only; no quick-options sheet |
-| ADM-0069 | Options drawer (quick settings): Interface | P0 | PARTIAL | settings screen only; no quick-options sheet |
-| ADM-0129 | Properties window: Category | P0 | NOT DONE | no category |
-| ADM-0152 | Properties window: Download speed | P0 | NOT DONE | speed limit not shown |
-| ADM-0153 | Properties window: Upload speed | P0 | PARTIAL | upload speed exists for torrents only (torrent details) |
-| ADM-0155 | Properties window: Downloading | P0 | PARTIAL | network rule shown; no editable section |
-| ADM-0156 | Properties window: Scheduler | P0 | NOT DONE | scheduled time not shown in properties |
+| ADM-0066 | Options drawer (quick settings): Notifications | P0 | PARTIAL | QuickOptionsSheet exists; notification switches are team C's rows |
 | ADM-0157 | Properties window: After finishing | P0 | NOT DONE |  |
-| ADM-0162 | Properties window: Starting time | P0 | NOT DONE | start time not stored |
-| ADM-0167 | Properties window: User-Agent | P0 | NOT DONE | not shown |
-| ADM-0168 | Properties window: Proxy | P0 | NOT DONE | not shown |
-| C-0010 | Unified list for HTTP and torrent items | P0 | PARTIAL | torrents have their own tab; streams are a section in the list |
-| C-0015 | Customisable card info | P0 | NOT DONE |  |
-| C-0019 | Average vs exact speed display | P0 | NOT DONE |  |
-| C-0020 | Size units style | P0 | NOT DONE |  |
-| C-0021 | Speed unit: bits or bytes | P0 | NOT DONE |  |
-| C-0026 | Sort keys: order, size, name, time, category | P0 | NOT DONE |  |
-| C-0028 | Apply sorting to queue order | P0 | NOT DONE |  |
-| C-0032 | Right drawer for filter and sort | P0 | NOT DONE |  |
-| C-0033 | Filter by file type / category | P0 | NOT DONE |  |
-| C-0036 | Filter by date added | P0 | NOT DONE |  |
-| C-0054 | Delete all / Remove all | P0 | PARTIAL | select all + delete; no single command |
-| C-0058 | Multi-link editor: Start all / Change all | P0 | NOT DONE |  |
-| C-0060 | Clear finished / purge results | P0 | NOT DONE |  |
-| C-0063 | Long-press opens context menu | P0 | PARTIAL | long-press starts selection; no menu |
-| C-0067 | Left drawer with quick options | P0 | NOT DONE | no drawer (bottom navigation instead, approved artboards) |
-| C-0068 | Live speed graph in drawer | P0 | NOT DONE |  |
-| C-0070 | Bottom toolbar (can be switched off) | P0 | PARTIAL | bottom bar, cannot be switched off |
-| C-0071 | Floating add button (FAB) with off switch | P0 | PARTIAL | FAB, no off switch |
-| C-0073 | "Buttons in menu" overflow | P0 | NOT DONE |  |
-| C-0081 | Item context menu | P0 | NOT DONE |  |
-| C-0082 | Open / Open with / Open folder | P0 | PARTIAL | Open only |
-| C-0083 | Share file and share link | P0 | PARTIAL | share link only |
-| C-0085 | Redownload / restart | P0 | PARTIAL | retry for failed/cancelled only |
-| C-0088 | Edit download | P0 | NOT DONE |  |
-| C-0096 | Hashes in properties with clipboard compare | P0 | NOT DONE |  |
-| C-0100 | Per-download folder | P0 | NOT DONE |  |
-| C-0105 | Header, referer, cookie and User-Agent fields | P0 | PARTIAL | Referer, Cookie, User-Agent; no free header |
-| C-0121 | Additional statistics in rows | P0 | NOT DONE |  |
-| C-0122 | Mark finished item whose file is missing | P0 | NOT DONE |  |
-| C-0123 | Open-or-download-again prompt | P0 | NOT DONE |  |
-| C-0124 | Stop-or-force prompt for queued items | P0 | NOT DONE |  |
-| C-0125 | Move up / down / to top / to bottom | P0 | NOT DONE |  |
-| C-0126 | Top bar at bottom | P0 | NOT DONE |  |
-| C-0127 | Swap side menus | P0 | NOT DONE |  |
-| C-0128 | Swap Exit and Browser buttons | P0 | NOT DONE |  |
-| C-0129 | Main menu actions | P0 | PARTIAL | start all / stop all / search only |
-| C-0130 | Tools section in drawer | P0 | NOT DONE |  |
-| C-0131 | Per-download category | P0 | NOT DONE |  |
-| C-0132 | Per-download flags and after-finishing action | P0 | NOT DONE |  |
-| C-0133 | Remember these settings / Remember this folder | P0 | NOT DONE |  |
+| C-0010 | Unified list for HTTP and torrent items | P0 | PARTIAL | torrents have their own tab; streams are a section in the list (finished streams now stay after a restart) |
+| C-0100 | Per-download folder | P0 | NOT DONE | needs the folder picker and per-download folders (team C, C4 rows); engine draft parked on branch r1a-inc3-engine-extras |
+| C-0127 | Swap side menus | P0 | NOT DONE | not applicable to the approved layout: there are no side menus to swap |
+| C-0128 | Swap Exit and Browser buttons | P0 | NOT DONE | not applicable to the approved layout: there is no Exit button (the browser is a navigation item) |
+| C-0130 | Tools section in drawer | P0 | PARTIAL | hash tool in the row menu; import/export and diagnostics stay in settings (no drawer in the approved layout) |
+| C-0131 | Per-download category | P0 | PARTIAL | category is derived from the file type and shown; a manual category needs team C's categories |
+| C-0132 | Per-download flags and after-finishing action | P0 | NOT DONE | after-finishing actions are team B's rows (B6) |
 | C-0135 | Link badges and name auto-complete | P0 | PARTIAL | badges for size/resume; no name auto-complete |
 | C-0138 | Shutdown / exit action in notification | P0 | NOT DONE |  |
 | C-0143 | Notification command buttons: Add, Settings, Browser | P0 | NOT DONE |  |
@@ -187,7 +134,7 @@ Under D-107 none of these rows is called "Fully Supported": no row here has an e
 | C-0220 | Colour picker with presets and transparency | P0 | NOT DONE |  |
 | C-0221 | Accent colour choice | P0 | NOT DONE |  |
 | C-0235 | Community translation | P0 | NOT DONE |  |
-| C-0239 | Tablet support | P0 | PARTIAL | phone layout stretches; no two-pane |
+| C-0239 | Tablet support | P0 | PARTIAL | two panes from 840 dp (PaneLogic, tested); no emulator run yet |
 | C-0242 | Multi-window support | P0 | PARTIAL | resizable by default; not tested |
 | C-0244 | Individual colour settings | P0 | NOT DONE |  |
 | C-0245 | Coloured icons in menus and dialogs | P0 | NOT DONE |  |
@@ -266,28 +213,28 @@ The design folder has 132 artboards. The ones below belong to R1a screens; the o
 | ListEnglish.dc.html | DONE | DONE | values-en |
 | ListDark.dc.html | DONE | DONE | ui/theme/Theme.kt |
 | ListLargeText.dc.html | PARTIAL | PARTIAL | flow layouts; no 200% test |
-| ListExpert.dc.html | NOT DONE | NOT DONE | no expert list mode |
+| ListExpert.dc.html | NOT DONE | PARTIAL | additional statistics switch on rows |
 | AddSheet.dc.html | DONE | DONE | ui/add/AddSheet.kt |
-| AddExpert.dc.html | PARTIAL | PARTIAL | advanced section; no folder, proxy, free headers |
+| AddExpert.dc.html | PARTIAL | PARTIAL | free headers and "remember these settings"; folder and proxy fields missing |
 | BatchAdd.dc.html | NOT DONE | NOT DONE |  |
-| Details.dc.html | DONE | DONE | ui/details/DetailsScreen.kt |
-| Properties.dc.html | PARTIAL | PARTIAL | properties inside details; fields missing |
+| Details.dc.html | DONE | DONE | DetailsScreen with WhyCardInc3 |
+| Properties.dc.html | PARTIAL | DONE | DetailsScreen Properties + ExtraProperties |
 | ErrorExplainer.dc.html | DONE | DONE | DetailsScreen ErrorExplainer |
-| ExpiredLink.dc.html | NOT DONE | NOT DONE | no refresh-link UI |
+| ExpiredLink.dc.html | NOT DONE | DONE | ui/inc3/ItemDialogs.kt LinkDialog |
 | DuplicateDialog.dc.html | DONE | DONE | ui/common/Dialogs.kt |
 | DeleteConfirm.dc.html | DONE | DONE | ui/common/Dialogs.kt |
 | CompletionSnackbar.dc.html | DONE | DONE | AppRoot |
 | CopiedLink.dc.html | PARTIAL | PARTIAL | clipboard link prefilled on open; no prompt card |
-| RowMenu.dc.html | NOT DONE | NOT DONE |  |
-| EditDownload.dc.html | NOT DONE | NOT DONE |  |
+| RowMenu.dc.html | NOT DONE | DONE | ui/inc3/Sheets.kt RowMenuSheet |
+| EditDownload.dc.html | NOT DONE | PARTIAL | EditDownloadDialog; folder and after-finishing fields belong to other teams |
 | RenameMove.dc.html | NOT DONE | NOT DONE |  |
-| FilterSort.dc.html | NOT DONE | NOT DONE |  |
-| QueueManager.dc.html | NOT DONE | NOT DONE |  |
+| FilterSort.dc.html | NOT DONE | DONE | ui/inc3/Sheets.kt FilterSortSheet |
+| QueueManager.dc.html | NOT DONE | PARTIAL | move up/down/top/bottom and "apply order to the queue"; no drag handle |
 | FolderPicker.dc.html | NOT DONE | NOT DONE |  |
 | Categories.dc.html | NOT DONE | NOT DONE |  |
-| ChecksumVerify.dc.html | PARTIAL | PARTIAL | verification of an expected hash only |
+| ChecksumVerify.dc.html | PARTIAL | DONE | HashDialog + verification of an expected hash |
 | Scheduler.dc.html | PARTIAL | PARTIAL | per-download time + daily window in settings |
-| QuickOptions.dc.html | NOT DONE | NOT DONE |  |
+| QuickOptions.dc.html | NOT DONE | DONE | ui/inc3/Sheets.kt QuickOptionsSheet |
 | QuitConfirm.dc.html | NOT DONE | NOT DONE |  |
 | Settings.dc.html | PARTIAL | PARTIAL | one page; no search, no simple/expert switch |
 | SettingsExpert.dc.html | NOT DONE | NOT DONE |  |
@@ -309,7 +256,7 @@ The design folder has 132 artboards. The ones below belong to R1a screens; the o
 | Help.dc.html | NOT DONE | NOT DONE |  |
 | AboutLicences.dc.html | DONE | DONE | ui/settings/AboutScreen.kt |
 | More.dc.html | PARTIAL | PARTIAL | More tab = settings |
-| Tablet.dc.html | NOT DONE | NOT DONE |  |
+| Tablet.dc.html | NOT DONE | PARTIAL | two panes from 840 dp; no navigation rail |
 | IntentCard.dc.html | NOT DONE | NOT DONE |  |
 | LogViewer.dc.html | NOT DONE | NOT DONE | diagnostic report export only |
 | DangerousFile.dc.html | NOT DONE | NOT DONE |  |
@@ -318,6 +265,6 @@ The design folder has 132 artboards. The ones below belong to R1a screens; the o
 | StorageManager.dc.html | NOT DONE | NOT DONE |  |
 | SiteProfiles.dc.html | PARTIAL | PARTIAL | host rules text editor |
 
-Artboards audited: 55 — DONE 10, PARTIAL 17, NOT DONE 28.
+Artboards audited: 55 — DONE 16, PARTIAL 19, NOT DONE 20.
 
 The full table with every row is `docs/R1A_COVERAGE.csv`.

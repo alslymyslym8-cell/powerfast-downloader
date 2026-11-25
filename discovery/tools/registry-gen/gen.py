@@ -2,9 +2,11 @@ import csv, io, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from formats_def import FORMATS
 from sigs_def import SIGS
+from sig_sources import SIG_SOURCES
 
 OUT = sys.argv[1]
-DATE = "2026-11-19"
+DATE = "2026-11-19"      # day the detection tests first passed (last_verified of unchanged rows)
+UPDATED = "2026-11-25"   # day of the D-107 (2) / review D105 reconciliation
 STRUCTURAL = set("""ooxml docx xlsx pptx xps vsix 3mf odf odt ods odp odg epub ora kra apk aab xapk apks apkm ipa msix msixbundle
 jar war ear cbz npz usdz kmz scorm imscc ims-package pe pe-dll msdos-exe macho-fat java-class stl h264-es h265-es av1-obu""".split())
 TEXT = set("""html xml json yaml csv tsv text svg hls m3u dash-mpd smooth-client-manifest smooth-server-manifest hds-f4m pls xspf asx smil ram qtl
@@ -39,9 +41,9 @@ for x in STRUCTURAL | TEXT:
 sids = [s["id"] for s in SIGS]
 assert len(sids) == len(set(sids)), [i for i in sids if sids.count(i) > 1]
 
-def w(name, header, rows, version=1, note=""):
+def w(name, header, rows, version=1, note="", schema=1, updated=DATE):
     buf = io.StringIO()
-    buf.write("# registry=%s; version=%d; schema=1; updated=%s; %s\n" % (name, version, DATE, note))
+    buf.write("# registry=%s; version=%d; schema=%d; updated=%s; %s\n" % (name, version, schema, updated, note))
     cw = csv.writer(buf, lineterminator="\n")
     cw.writerow(header)
     for r in rows:
@@ -111,9 +113,14 @@ for s in SIGS:
             cl.append("%s:%s/%s" % (off(o), hx, mask.upper()))
         else:
             cl.append("%s:%s" % (off(o), hx))
-    rows.append([s["id"], s["format_id"], " & ".join(cl), "%.2f" % s["confidence"], s["note"]])
-w("signatures", ["id", "format_id", "clauses", "confidence", "note"], rows,
-  note="clause = OFFSET:HEX[/MASK]; OFFSET = n | a-b (search window for the pattern start) | -n (from end; needs tail bytes); all clauses must match")
+    cls, src = SIG_SOURCES[s["id"]]
+    assert cls in ("A", "C", "F") and src and (cls == "F") == src.startswith("none:"), s["id"]
+    rows.append([s["id"], s["format_id"], " & ".join(cl), "%.2f" % s["confidence"], "false" if cls == "F" else "true", cls, src, s["note"]])
+assert set(SIG_SOURCES) == set(sids), set(SIG_SOURCES) ^ set(sids)
+w("signatures", ["id", "format_id", "clauses", "confidence", "verified", "evidence_class", "source", "note"], rows, version=2, schema=2, updated=UPDATED,
+  note="clause = OFFSET:HEX[/MASK]; OFFSET = n | a-b (search window for the pattern start) | -n (from end; needs tail bytes); all clauses must match; "
+       "evidence_class A = primary specification or official registry read verbatim, C = Apache Tika / libmagic / format owner's code read verbatim, "
+       "F = no primary source (verified=false: weak evidence, at most Probable unless corroborated); source keys are explained in tools/registry-gen/sig_sources.py")
 
 # ---------------- protocols ----------------
 P = []

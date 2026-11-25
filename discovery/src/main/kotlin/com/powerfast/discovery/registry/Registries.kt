@@ -82,7 +82,15 @@ class SignatureClause(
     }
 }
 
-/** A magic-byte rule: every clause must match. */
+/**
+ * A magic-byte rule: every clause must match.
+ *
+ * Every rule records where its bytes come from (review D105 H-1). [evidenceClass] is `A` (primary
+ * specification or official registry read verbatim), `C` (Apache Tika, libmagic or the format owner's
+ * code read verbatim) or `F` (no primary source found). A class F rule is **unverified**: the
+ * identifier treats it as weak evidence that can make a format Probable but never Identified,
+ * unless an independent signal corroborates it.
+ */
 class SignatureRule(
     val id: String,
     val formatId: String,
@@ -91,18 +99,43 @@ class SignatureRule(
     val note: String,
     /** The clause text exactly as written in signatures.csv. */
     val source: String,
+    /** False for a class F rule (no primary source). */
+    val verified: Boolean = true,
+    val evidenceClass: String = "C",
+    /** Where the rule's bytes were read (keys are explained in tools/registry-gen/sig_sources.py). */
+    val sourceReference: String = "",
 ) {
+    /**
+     * The weight this rule contributes as evidence: its [confidence] when verified, otherwise capped at
+     * [UNVERIFIED_MAX_WEIGHT], which is below the Identified threshold.
+     */
+    val weight: Double get() = if (verified) confidence else minOf(confidence, UNVERIFIED_MAX_WEIGHT)
+
+    /** True when this rule alone could support an Identified verdict. Never true for a class F rule. */
+    val isStrong: Boolean get() = verified && confidence >= STRONG_CONFIDENCE
+
     val specificity: Int get() = clauses.sumOf { it.significantBytes }
     val needsTail: Boolean get() = clauses.any { it.fromEnd }
     val headBytesNeeded: Int get() = clauses.maxOf { it.headBytesNeeded }
 
     companion object {
+        /** Highest evidence weight of an unverified (class F) rule. */
+        const val UNVERIFIED_MAX_WEIGHT = 0.70
+        /** Confidence from which a verdict is Identified (see ResourceIdentifier). */
+        const val STRONG_CONFIDENCE = 0.80
+        val EVIDENCE_CLASSES = setOf("A", "C", "F")
+
         /** Parses `OFFSET:HEX[/MASK] & ...`; OFFSET = n | a-b | -n. */
-        fun parse(id: String, formatId: String, text: String, confidence: Double, note: String): SignatureRule {
+        fun parse(
+            id: String, formatId: String, text: String, confidence: Double, note: String,
+            verified: Boolean = true, evidenceClass: String = "C", sourceReference: String = "",
+        ): SignatureRule {
             val clauses = text.split('&').map { it.trim() }.filter { it.isNotEmpty() }.map { parseClause(id, it) }
             if (clauses.isEmpty()) throw RegistryFormatException("signature $id: no clauses")
             if (confidence <= 0.0 || confidence >= 1.0) throw RegistryFormatException("signature $id: confidence must be in (0,1)")
-            return SignatureRule(id, formatId, clauses, confidence, note, text)
+            if (evidenceClass !in EVIDENCE_CLASSES) throw RegistryFormatException("signature $id: evidence_class must be one of A, C, F")
+            if (verified == (evidenceClass == "F")) throw RegistryFormatException("signature $id: verified must be false for class F and true otherwise")
+            return SignatureRule(id, formatId, clauses, confidence, note, text, verified, evidenceClass, sourceReference)
         }
 
         private fun parseClause(id: String, c: String): SignatureClause {
@@ -352,12 +385,24 @@ class Registries(
             for (fe in formats.values) {
                 if (fe.parent != null && fe.parent !in formats) throw RegistryFormatException("formats: '${fe.id}' has unknown parent '${fe.parent}'")
             }
-            val sigs = tables.getValue("signatures").rows.map { r ->
+            val sigTable = tables.getValue("signatures")
+            for (col in listOf("verified", "evidence_class", "source")) {
+                if (col !in sigTable.header) throw RegistryFormatException("signatures: column '$col' is missing (schema 2)")
+            }
+            val sigs = sigTable.rows.map { r ->
                 val fid = r.getValue("format_id")
                 if (fid !in formats) throw RegistryFormatException("signatures: '${r["id"]}' names unknown format '$fid'")
+                val verified = when (r.getValue("verified")) {
+                    "true" -> true
+                    "false" -> false
+                    else -> throw RegistryFormatException("signatures: '${r["id"]}': verified must be true or false")
+                }
+                val src = r.getValue("source").trim()
+                if (src.isEmpty()) throw RegistryFormatException("signatures: '${r["id"]}' has no source (write 'none: <reason>' for class F)")
+                if (verified == src.startsWith("none")) throw RegistryFormatException("signatures: '${r["id"]}': a verified rule needs a source reference; an unverified one must say 'none: <reason>'")
                 SignatureRule.parse(r.getValue("id"), fid, r.getValue("clauses"),
                     r.getValue("confidence").toDoubleOrNull() ?: throw RegistryFormatException("signatures: bad confidence in '${r["id"]}'"),
-                    r.getValue("note"))
+                    r.getValue("note"), verified, r.getValue("evidence_class").trim(), src)
             }
             if (sigs.map { it.id }.toSet().size != sigs.size) throw RegistryFormatException("signatures: duplicate id")
             val exts = tables.getValue("extensions").rows.associate { r ->

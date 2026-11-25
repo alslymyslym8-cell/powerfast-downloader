@@ -24,8 +24,9 @@ class RegistryConsistencyTest {
             assertNotNull(info, n)
             assertEquals(n, info!!.name)
             assertTrue(info.version >= 1, n)
-            assertEquals(1, info.schema, n)
-            assertEquals("2026-11-19", info.updated, n)
+            // signatures.csv is schema 2 since it carries verified / evidence_class / source (review D105 H-1).
+            assertEquals(if (n == "signatures") 2 else 1, info.schema, n)
+            assertTrue(Regex("\\d{4}-\\d{2}-\\d{2}").matches(info.updated) && info.updated >= "2026-11-19", "$n updated=${info.updated}")
         }
     }
 
@@ -208,13 +209,71 @@ class RegistryConsistencyTest {
             Registries::class.java.getResourceAsStream("${Registries.RESOURCE_DIR}$n.csv")!!.use { String(it.readBytes()) }
         }
         val broken = base.toMutableMap()
-        broken["signatures"] = base.getValue("signatures") + "bad-ref,no-such-format,0:00,0.50,\n"
+        broken["signatures"] = base.getValue("signatures") + "bad-ref,no-such-format,0:00,0.50,true,C,libmagic:x:1,\n"
         assertThrows(RegistryFormatException::class.java) { Registries.load { broken[it] } }
         assertThrows(RegistryFormatException::class.java) { Registries.load { if (it == "drm_systems") null else base[it] } }
         val badStatus = base.toMutableMap()
         badStatus["formats"] = base.getValue("formats").replaceFirst("Detection Only", "Mostly Works")
         assertThrows(RegistryFormatException::class.java) { Registries.load { badStatus[it] } }
         assertEquals(reg.formats.size, Registries.load { base[it] }.formats.size)
+    }
+
+    @Test
+    fun everySignatureRuleRecordsItsSource() {
+        for (r in reg.signatures) {
+            assertTrue(r.evidenceClass in SignatureRule.EVIDENCE_CLASSES, "${r.id}: class ${r.evidenceClass}")
+            assertEquals(r.evidenceClass != "F", r.verified, "${r.id}: verified must be false exactly for class F")
+            assertTrue(r.sourceReference.isNotBlank(), "${r.id}: no source")
+            assertEquals(r.evidenceClass == "F", r.sourceReference.startsWith("none:"), "${r.id}: source '${r.sourceReference}'")
+            if (r.verified) {
+                assertTrue(SOURCE_KEYS.any { r.sourceReference.removePrefix("narrows ").startsWith(it) }, "${r.id}: unknown source key in '${r.sourceReference}'")
+            }
+        }
+        // The unverified list may only shrink: a new rule needs a source before it ships.
+        val unverified = reg.signatures.filter { !it.verified }
+        assertTrue(unverified.size <= 53, "unverified rules: ${unverified.size} ${unverified.map { it.id }}")
+        assertTrue(reg.signatures.count { it.verified } >= 417)
+    }
+
+    @Test
+    fun classFSignatureRulesAreNeverStrong() {
+        assertTrue(SignatureRule.UNVERIFIED_MAX_WEIGHT < SignatureRule.STRONG_CONFIDENCE)
+        assertTrue(ResourceIdentifier.UNVERIFIED_ONLY_MAX_CONFIDENCE < SignatureRule.STRONG_CONFIDENCE)
+        val classF = reg.signatures.filter { it.evidenceClass == "F" }
+        assertTrue(classF.isNotEmpty())
+        for (r in classF) {
+            assertFalse(r.verified, r.id)
+            assertFalse(r.isStrong, "${r.id} is class F and strong")
+            assertTrue(r.weight <= SignatureRule.UNVERIFIED_MAX_WEIGHT, "${r.id} weight ${r.weight}")
+            // The rule's own bytes, with nothing else: never Identified on this rule alone.
+            val (head, tail) = Fixtures.synthesize(r)
+            val id = Fixtures.identifier.identify(ResourceEvidence(headBytes = head, tailBytes = tail))
+            val cand = id.candidates.first { it.formatId == r.formatId }
+            val own = cand.evidence.filter { it.method == DetectionMethod.MAGIC_BYTES && it.detail.startsWith("rule ${r.id} ") }
+            assertTrue(own.isNotEmpty(), "${r.id}: no evidence from the rule")
+            for (e in own) {
+                assertFalse(e.verified, "${r.id}: evidence marked verified")
+                assertTrue(e.weight <= SignatureRule.UNVERIFIED_MAX_WEIGHT, "${r.id}: evidence weight ${e.weight}")
+            }
+            if (cand.evidence.none { it.verified }) {
+                assertTrue(cand.weakEvidenceOnly, r.id)
+                assertTrue(cand.confidence <= ResourceIdentifier.UNVERIFIED_ONLY_MAX_CONFIDENCE, "${r.id}: confidence ${cand.confidence}")
+                assertFalse(id.verdict == Verdict.IDENTIFIED && id.best?.formatId == r.formatId, "${r.id} identified its format alone")
+            }
+        }
+        // Loader: the class and the verified flag cannot disagree, and schema-1 files are refused.
+        val base = Registries.NAMES.associateWith { n ->
+            Registries::class.java.getResourceAsStream("${Registries.RESOURCE_DIR}$n.csv")!!.use { String(it.readBytes()) }
+        }
+        for (bad in listOf("x1,png,0:00,0.90,true,F,none: nothing,\n", "x2,png,0:00,0.90,false,C,libmagic:x:1,\n", "x3,png,0:00,0.90,true,C,,\n",
+            "x4,png,0:00,0.90,true,B,libmagic:x:1,\n", "x5,png,0:00,0.90,maybe,C,libmagic:x:1,\n")) {
+            val m = base.toMutableMap()
+            m["signatures"] = base.getValue("signatures") + bad
+            assertThrows(RegistryFormatException::class.java, { Registries.load { m[it] } }, bad)
+        }
+        val old = base.toMutableMap()
+        old["signatures"] = "# registry=signatures; version=1; schema=1; updated=2026-11-19\nid,format_id,clauses,confidence,note\npng,png,0:89504E47,0.90,\n"
+        assertThrows(RegistryFormatException::class.java) { Registries.load { old[it] } }
     }
 
     @Test
@@ -231,5 +290,10 @@ class RegistryConsistencyTest {
         )
         for (s in SupportStatus.entries) assertEquals(s, SupportStatus.fromLabel(s.label))
         assertThrows(IllegalArgumentException::class.java) { SupportStatus.fromLabel("Supported") }
+    }
+
+    private companion object {
+        /** Source keys of signatures.csv (explained in tools/registry-gen/sig_sources.py). */
+        val SOURCE_KEYS = listOf("libmagic:", "tika:", "mp4ra:", "rfc1952:", "spec:", "src:")
     }
 }

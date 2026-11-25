@@ -168,3 +168,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 06:08 D-112: sponsor reports 3 features broken in 0.3.0 → 4 Opus teams (bug-browser, bug-discovery, bug-streams, e2e-media).
 - 2026-11-25 06:08 r1a-inc3 merged (R1a 192/52/99; C1 86/5/5). D-113 cleartext http allowed (was blocked at targetSdk 36).
 - 2026-11-25 06:13 D-114: six audit teams (android, engine, ui, security, modules, static) on Opus.
+- 2026-11-25 06:15 Team R1b green (45537731298): 98/2/0 of 100 rows. Merge into main conflicts (duplicate finished-streams persistence with r1a-inc3; main's copy stores manifest URL unredacted) → R1b team merging main + browser proxy fail-closed fix.

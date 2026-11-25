@@ -102,6 +102,7 @@ jobs:
 
       - name: Upload debug APKs
         if: always()
+        continue-on-error: true # artifact storage quota of the account can be full; an upload must not fail the build
         uses: actions/upload-artifact@v4
         with:
           name: debug-apks
@@ -110,6 +111,7 @@ jobs:
 
       - name: Upload dependency lists
         if: always()
+        continue-on-error: true # artifact storage quota of the account can be full; an upload must not fail the build
         uses: actions/upload-artifact@v4
         with:
           name: dependency-lists
@@ -118,6 +120,7 @@ jobs:
 
       - name: Upload test reports
         if: always()
+        continue-on-error: true # artifact storage quota of the account can be full; an upload must not fail the build
         uses: actions/upload-artifact@v4
         with:
           name: core-test-reports
@@ -136,6 +139,7 @@ jobs:
 
       - name: Upload Room schema (main.db; commit it to downloads/schemas when it changes)
         if: always()
+        continue-on-error: true # artifact storage quota of the account can be full; an upload must not fail the build
         uses: actions/upload-artifact@v4
         with:
           name: room-schema
@@ -229,6 +233,7 @@ jobs:
         run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
+        continue-on-error: true # artifact storage quota of the account can be full; an upload must not fail the build
         uses: actions/upload-artifact@v4
         with:
           name: licence-reports

@@ -1,0 +1,78 @@
+// STATIC audit (D-114): Gradle init script used ONLY by .github/workflows/static-analysis.yml.
+// It changes no module build file. It
+//   1. configures Android Lint on every Android module (report-only, extra security/crash checks);
+//   2. when -PpfR8Audit=true, turns R8 on for :app release and signs it with the auto-generated
+//      DEBUG key of the CI runner (throwaway; no key is stored in the repository), adding
+//      config/static/r8-audit.pro (-printconfiguration etc.).
+// Usage: ./gradlew --init-script config/static/static-analysis.init.gradle <tasks>
+
+def pfExtraChecks = [
+    'NewApi', 'InlinedApi', 'MissingPermission', 'ExportedService', 'ExportedReceiver',
+    'ExportedContentProvider', 'ExportedPreferenceActivity', 'UnspecifiedImmutableFlag',
+    'MissingTranslation', 'ExtraTranslation', 'StringFormatMatches', 'StringFormatInvalid',
+    'StringFormatCount', 'DuplicateStrings', 'ProtectedPermissions', 'ScopedStorage',
+    'ForegroundServiceType', 'ForegroundServicePermission', 'NotificationPermission',
+    'SetJavaScriptEnabled', 'JavascriptInterface', 'TrustAllX509TrustManager',
+    'BadHostnameVerifier', 'SecureRandom', 'WakelockTimeout', 'Wakelock',
+    'UnsafeImplicitIntentLaunch', 'UnsafeIntentLaunch', 'ObsoleteSdkInt',
+    'UnspecifiedRegisterReceiverFlag', 'MutableImplicitPendingIntent', 'InsecureBaseConfiguration',
+    'AcceptsUserCertificates', 'SetWorldReadable', 'SetWorldWritable', 'WorldReadableFiles',
+    'WorldWriteableFiles', 'HardcodedDebugMode', 'AllowBackup', 'DataExtractionRules',
+    'PackageManagerGetSignatures', 'UnsafeProtectedBroadcastReceiver', 'ExactAlarm',
+    'ScheduleExactAlarm', 'QueryAllPackagesPermission', 'RequestInstallPackagesPolicy',
+    'StateFlowValueCalledInComposition', 'CoroutineCreationDuringComposition',
+    'FlowOperatorInvokedInComposition', 'UnrememberedMutableState', 'RememberReturnType',
+    'ComposableNaming'
+] as Set
+
+allprojects { p ->
+    def configureLint = {
+        p.android.lint { l ->
+            l.abortOnError = false
+            l.warningsAsErrors = false
+            l.checkDependencies = p.plugins.hasPlugin('com.android.application')
+            l.checkReleaseBuilds = true
+            l.ignoreTestSources = true
+            l.xmlReport = true
+            l.textReport = true
+            l.htmlReport = false
+            l.sarifReport = false
+            l.xmlOutput = p.file("build/reports/static/lint-${p.name}.xml")
+            l.textOutput = p.file("build/reports/static/lint-${p.name}.txt")
+            l.enable.addAll(pfExtraChecks)
+        }
+    }
+    p.plugins.withId('com.android.application') { configureLint() }
+    p.plugins.withId('com.android.library') { configureLint() }
+    // Pure-JVM modules (:core, :model, :discovery, :streams-core): the standalone lint plugin lets
+    // :app's checkDependencies run analyse them too. Report-only; if it cannot be applied, skip.
+    p.plugins.withId('org.jetbrains.kotlin.jvm') {
+        try {
+            p.apply plugin: 'com.android.lint'
+            p.lint { l ->
+                l.abortOnError = false
+                l.warningsAsErrors = false
+                l.enable.addAll(pfExtraChecks)
+            }
+        } catch (Throwable t) {
+            p.logger.warn("STATIC: com.android.lint not applied to ${p.path}: ${t.message}")
+        }
+    }
+
+    if (p.path == ':app' && p.findProperty('pfR8Audit') == 'true') {
+        p.plugins.withId('com.android.application') {
+            p.androidComponents.finalizeDsl({ ext ->
+                def rel = ext.buildTypes.getByName('release')
+                rel.minifyEnabled = true
+                rel.shrinkResources = true
+                rel.signingConfig = ext.signingConfigs.getByName('debug') // CI runner's throwaway debug key
+                rel.proguardFiles(
+                    ext.getDefaultProguardFile('proguard-android-optimize.txt'),
+                    p.rootProject.file('build/static/r8-audit.pro') // generated from config/static/r8-audit.pro
+                )
+                def extra = p.rootProject.file('build/static/r8-missing-rules.pro')
+                if (extra.exists()) rel.proguardFiles(extra)
+            } as org.gradle.api.Action)
+        }
+    }
+}

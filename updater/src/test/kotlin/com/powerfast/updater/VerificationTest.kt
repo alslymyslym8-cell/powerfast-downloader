@@ -54,4 +54,23 @@ class VerificationTest {
         assertEquals(UpdateError.DOWNGRADE, ApkVerifier.verify(fileOf(bytes), r, installed(5)) { good })
         assertEquals(UpdateError.DOWNGRADE, ApkVerifier.verify(fileOf(bytes), r, installed(9)) { good })
     }
+
+    @Test fun proxySettingIsParsedOrRefusedNeverIgnored() {
+        assertNull(ProxySpec.parse(null))
+        assertNull(ProxySpec.parse("  "))
+        val socks = ProxySpec.parse("socks5://127.0.0.1:9050")!!
+        assertEquals(java.net.Proxy.Type.SOCKS, socks.type())
+        val address = socks.address() as java.net.InetSocketAddress
+        assertEquals("127.0.0.1", address.hostString)
+        assertEquals(9050, address.port)
+        assertEquals(true, address.isUnresolved)
+        assertEquals(java.net.Proxy.Type.HTTP, ProxySpec.parse("HTTP://proxy.example.org:8080")!!.type())
+        for (bad in listOf("socks4://h:1", "http://h", "http://h:0", "http://h:70000", "http://user:pw@h:8080", "h:8080", "socks5://h:80/x")) {
+            try {
+                ProxySpec.parse(bad)
+                org.junit.Assert.fail("must refuse $bad")
+            } catch (e: java.io.IOException) {
+            }
+        }
+    }
 }

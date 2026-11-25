@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.powerfast.updater.NoUpdateReason
 import com.powerfast.updater.R
@@ -271,17 +272,17 @@ private fun Buttons(content: @Composable () -> Unit) {
 
 /** Two switches for Settings: automatic check (off by default, FR-294) and Wi-Fi only. */
 @Composable
-fun UpdateSettingsRows(api: UpdateApi, modifier: Modifier = Modifier) {
+fun UpdateSettingsRows(api: UpdateApi, modifier: Modifier = Modifier, horizontalPadding: Dp = 16.dp) {
     val context = LocalContext.current
     var auto by remember { mutableStateOf(api.settings.autoCheckEnabled) }
     var wifi by remember { mutableStateOf(api.settings.wifiOnly) }
     Column(modifier.fillMaxWidth()) {
-        SwitchRow(stringResource(R.string.upd_set_auto), stringResource(R.string.upd_set_auto_sub), auto, true) {
+        SwitchRow(stringResource(R.string.upd_set_auto), stringResource(R.string.upd_set_auto_sub), auto, true, horizontalPadding) {
             auto = it
             api.settings.autoCheckEnabled = it
             Updater.syncSchedule(context)
         }
-        SwitchRow(stringResource(R.string.upd_set_wifi), stringResource(R.string.upd_set_wifi_sub), wifi, auto) {
+        SwitchRow(stringResource(R.string.upd_set_wifi), stringResource(R.string.upd_set_wifi_sub), wifi, auto, horizontalPadding) {
             wifi = it
             api.settings.wifiOnly = it
             Updater.syncSchedule(context)
@@ -290,13 +291,13 @@ fun UpdateSettingsRows(api: UpdateApi, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SwitchRow(title: String, subtitle: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(title: String, subtitle: String, checked: Boolean, enabled: Boolean, horizontalPadding: Dp, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
             .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = horizontalPadding, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

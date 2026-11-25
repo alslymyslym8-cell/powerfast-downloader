@@ -64,7 +64,18 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val now = System.currentTimeMillis()
         val zone = ZoneId.systemDefault()
         val window = DailyWindow.parse(settings.dailyWindow)
-        val windowOpen = window == null || window.isOpen(now, zone)
+        // Team B: weekly days of the window (B-0595) and the power rules (B-0620/B-0621) gate the queue like the window.
+        val opts = rt.extras.now()
+        val hold = com.powerfast.core.r1ab.PowerRule.hold(rt.power.levelPercent, rt.power.charging, opts.pauseBelowBatteryPercent, opts.onlyWhenCharging)
+        val holdDetail = when (hold) {
+            com.powerfast.core.r1ab.PowerRule.Hold.BATTERY_LOW -> "battery below ${opts.pauseBelowBatteryPercent}%: waiting for the charger"
+            com.powerfast.core.r1ab.PowerRule.Hold.NOT_CHARGING -> "waiting for the charger (download only when charging)"
+            com.powerfast.core.r1ab.PowerRule.Hold.NONE -> null
+        }
+        val scheduleOpen = com.powerfast.core.r1ab.WeeklyWindow.isOpen(window, opts.windowDays, now, zone)
+        val windowOpen = scheduleOpen && holdDetail == null
+        val onMobile = net.connected && !net.wifi && !net.unmetered
+        val maxParallel = com.powerfast.core.r1ab.ParallelCap.effective(settings.maxParallelDownloads, opts.maxParallelOnMobile, onMobile)
         val tasks = rt.dao.inStates(WORK_STATES)
         val lowSpacePaused = rt.dao.inStates(listOf(DownloadState.PAUSED.name)).filter { it.waitReason == WaitReason.LOW_SPACE.name }
         rt.unfinishedWork = tasks.isNotEmpty()
@@ -72,6 +83,9 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         // "Start now" / "force start" overrides end when the task is no longer waiting or running.
         rt.overrides.retain(tasks.mapTo(HashSet()) { it.id })
         val running = synchronized(runners) { runners.toMap() }
+        // ADM-0303: the schedule closed while there was work → tell the app (it may close itself).
+        if (lastScheduleOpen && !scheduleOpen && tasks.isNotEmpty()) rt.extras.emitScheduledStop(now)
+        lastScheduleOpen = scheduleOpen
         val free = rt.freeSpace()
         val threshold = settings.lowSpaceThresholdBytes
 
@@ -85,9 +99,9 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 SpaceRule.shouldPause(free, threshold, null) -> r.stop(TaskRunner.Stop.LOW_SPACE)
             }
         }
-        // A-0518: force-started tasks do not count against the parallel limit and are never asked to yield.
+        // A-0518: force-started tasks do not count against the parallel limit and are never asked to yield; A-0514: the mobile-data cap.
         val runningCandidates = running.keys.filter { !rt.overrides.isForced(it) }.mapNotNull { byId[it] }.map { QueueSelector.Candidate(it.id, it.queuePosition, true) }
-        QueueSelector.excess(runningCandidates, settings.maxParallelDownloads).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
+        QueueSelector.excess(runningCandidates, maxParallel).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
 
         // 1b. Tasks paused for low space resume when space returns (API §2.2).
         for (t in lowSpacePaused) {
@@ -138,8 +152,10 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 continue
             }
             if (!windowOpen && t.id !in rt.overrides) {
-                if (!outsideWindow) {
-                    rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name) }
+                if (!outsideWindow || (holdDetail != null && t.errorDetail != holdDetail)) {
+                    rt.mutate(t.id, { it.state == t.state }) {
+                        it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name, errorDetail = holdDetail ?: it.errorDetail)
+                    }
                 }
                 continue
             }
@@ -172,13 +188,18 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             val runningByHost = stillRunning.keys.mapNotNull { byId[it] ?: rt.dao.get(it) }
                 .mapNotNull { UrlKey.host(it.url) }.groupingBy { it }.eachCount()
             val counted = stillRunning.keys.count { !rt.overrides.isForced(it) }
-            val free0 = (settings.maxParallelDownloads.coerceAtLeast(1) - counted).coerceAtLeast(0)
-            val forcedNow = candidates.filter { rt.overrides.isForced(it.id) }.map { it.id }
-            val waiting = candidates.filter { it.id !in forcedNow }.map { HostLimits.Waiting(it.id, it.queuePosition, UrlKey.host(it.url)) }
+            val free0 = (maxParallel - counted).coerceAtLeast(0)
+            // A-0518: forced tasks start above the limit, up to the configured extra slots.
+            val forcedNow = com.powerfast.core.r1ab.ForceSlots.select(
+                candidates.filter { rt.overrides.isForced(it.id) }.map { it.id },
+                stillRunning.keys.count { rt.overrides.isForced(it) },
+                opts.forceExtraSlots,
+            )
+            val waiting = candidates.filter { !rt.overrides.isForced(it.id) }.map { HostLimits.Waiting(it.id, it.queuePosition, UrlKey.host(it.url)) }
             val toStart = forcedNow + HostLimits.select(waiting, runningByHost, free0, settings.maxDownloadsPerHost)
             if (settings.maxDownloadsPerHost > 0 && toStart.size - forcedNow.size < free0) {
                 val started = toStart.toSet()
-                candidates.filter { it.id !in started && it.waitReason != WaitReason.HOST_LIMIT.name }.forEach { c ->
+                candidates.filter { it.id !in started && !rt.overrides.isForced(it.id) && it.waitReason != WaitReason.HOST_LIMIT.name }.forEach { c ->
                     rt.mutate(c.id, { it.state == DownloadState.QUEUED.name }) { it.copy(waitReason = WaitReason.HOST_LIMIT.name) }
                 }
             }
@@ -188,7 +209,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 val marked = rt.mutate(id, { it.state == DownloadState.QUEUED.name || it.state == t.state }) {
                     it.copy(state = first.name, stateReason = null, nextRetryAt = null, waitReason = null)
                 } ?: continue
-                val r = TaskRunner(rt, id, settings, marked.speedLimit) { done -> onRunnerDone(done) }
+                val r = TaskRunner(rt, id, settings, rt.effectiveTaskLimit(marked)) { done -> onRunnerDone(done) }
                 synchronized(runners) { runners[id] = r }
                 r.start()
             }
@@ -199,7 +220,8 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
 
         // System alarm for scheduled starts and daily-window changes (exact when allowed; B-0591).
         val scheduledStarts = tasks.filter { it.state == DownloadState.SCHEDULED.name && it.waitReason == null }.mapNotNull { it.scheduledAt }
-        val alarmAt = AlarmPlan.nextWake(now, scheduledStarts, window, zone, hasWork = tasks.isNotEmpty())
+        val weeklyChange = if (tasks.isNotEmpty()) com.powerfast.core.r1ab.WeeklyWindow.nextChange(window, opts.windowDays, now, zone) else null
+        val alarmAt = listOfNotNull(AlarmPlan.nextWake(now, scheduledStarts, window, zone, hasWork = tasks.isNotEmpty()), weeklyChange).minOrNull()
         if (alarmAt != null) {
             val mode = rt.alarms.set(alarmAt, settings.exactAlarms)
             if (mode == AlarmPlan.Mode.INEXACT_NO_PERMISSION && !inexactNoticeShown) {
@@ -232,6 +254,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
     }
 
     @Volatile private var inexactNoticeShown = false
+    private var lastScheduleOpen = true
 
     private fun onRunnerDone(r: TaskRunner) {
         synchronized(runners) { if (runners[r.taskId] === r) runners.remove(r.taskId) }

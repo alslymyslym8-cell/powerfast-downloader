@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Content identification (bug-discovery 0.3.0, D-105). Default resources are Arabic. -->
+<resources>
+    <string name="discovery_detected">المكتشف: %1$s (%2$s)</string>
+    <string name="discovery_detected_unknown">المكتشف: نوع غير معروف</string>
+    <string name="discovery_conf_identified">مؤكَّد من المحتوى، %1$d٪</string>
+    <string name="discovery_conf_probable">مرجَّح، %1$d٪</string>
+    <string name="discovery_conf_unknown">غير مؤكَّد</string>
+    <string name="discovery_kind_video">فيديو</string>
+    <string name="discovery_kind_audio">صوت</string>
+    <string name="discovery_kind_image">صورة</string>
+    <string name="discovery_kind_document">مستند</string>
+    <string name="discovery_kind_archive">أرشيف</string>
+    <string name="discovery_kind_app">تطبيق</string>
+    <string name="discovery_kind_stream">بث (HLS/DASH)</string>
+    <string name="discovery_kind_other">ملف</string>
+    <string name="discovery_status">حالة الدعم: %1$s</string>
+    <string name="discovery_conflicts">تعارضات:</string>
+    <string name="discovery_html_instead">وصلت صفحة ويب بدل الملف (صفحة دخول أو بوابة شبكة أو صفحة تنزيل). افتح الرابط في المتصفح أو سجّل الدخول.</string>
+    <string name="discovery_unknown_warning">لم يُعرف نوع الملف من محتواه. سيُنزَّل كملف عادي دون التحقق من صيغته.</string>
+    <string name="discovery_warning">تنبيه: %1$s</string>
+    <string name="discovery_blocked">لن يُنزَّل: %1$s</string>
+    <string name="discovery_stream">هذا رابط بث (HLS/DASH): يُفتح منتقي الجودة لاختيار الدقة.</string>
+    <string name="discovery_choose_quality">اختيار الجودة</string>
+    <string name="discovery_section">تعرّف المحتوى</string>
+</resources>

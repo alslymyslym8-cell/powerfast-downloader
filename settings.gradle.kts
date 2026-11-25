@@ -33,3 +33,4 @@ include(":extractors")   // generic + declarative extractors (JSON-LD, OpenGraph
 include(":cloud")        // OAuth 2.0 + PKCE, Drive/Dropbox/OneDrive adapters, tus/S3/Google resumable uploads, relay, sync safety, encrypted backup
 include(":sources")      // research/open-data sources via official APIs; thunder, ed2k, IPFS, Gopher, Gemini text, NZB, yEnc parsers
 include(":recording")    // live stream detection and RECORD workflows (Icecast recorder, RTSP/SDP analysis, RTMP detection)
+include(":drmlab")       // authorized DRM test laboratory (Clear Key, own content and keys only) — JVM only, never a dependency of :app

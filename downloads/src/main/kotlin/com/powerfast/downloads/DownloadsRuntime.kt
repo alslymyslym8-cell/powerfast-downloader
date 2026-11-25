@@ -39,15 +39,20 @@ import java.util.concurrent.Executors
  * caller's thread: start-up work (default settings, recovery after process death) runs on the scheduler thread.
  */
 internal class DownloadsRuntime(val context: Context) {
-    private val opened = DownloadsDatabase.openWithRecovery(context)
-    val db: DownloadsDatabase = opened.first
+    /**
+     * Audit ENGINE-13 (ANDROID-3): main.db is checked (quick_check), opened and migrated on first use, never in the
+     * constructor: the runtime is created on the main thread (Application.onCreate, receivers, services). [start]
+     * touches it first on the scheduler thread; every other caller waits for that open (synchronized lazy).
+     */
+    private val opened by lazy { DownloadsDatabase.openWithRecovery(context) }
+    val db: DownloadsDatabase get() = opened.first
     /** AR-10: what the start-up database check found (corrupt main.db moved aside, queue rebuilt). */
-    val openReport: DownloadsDatabase.OpenReport = opened.second
+    val openReport: DownloadsDatabase.OpenReport get() = opened.second
     @Volatile var recoveryNote: String? = null
         private set
-    val dao = db.tasks()
-    val settingsDao = db.settings()
-    val events = EventLog(db.events())
+    val dao: com.powerfast.downloads.db.TaskDao by lazy { db.tasks() }
+    val settingsDao: com.powerfast.downloads.db.SettingsDao by lazy { db.settings() }
+    val events: EventLog by lazy { EventLog(db.events()) }
     val alarms = Alarms(context)
     val sources = SourceSwitcher(this)
     val overrides = OverrideStore(context)
@@ -360,8 +365,11 @@ internal class DownloadsRuntime(val context: Context) {
             val t = dao.get(id) ?: continue
             val e = live.get(id) ?: continue
             val state = Mapping.enumOr(t.state, DownloadState.RUNNING)
-            if (state == DownloadState.PAUSED || state == DownloadState.CANCELLED) continue
+            if (state.name !in com.powerfast.downloads.engine.Scheduler.RUNNING_STATES) continue
             notifier.progress(t, state, e.downloaded(), e.bps)
+            // Audit ENGINE-9: the runner may have ended (and cancelled its notification) while this one was built;
+            // an ongoing notification posted after that would stay forever.
+            if (live.get(id) !== e) notifier.cancelProgress(id)
         }
     }
 

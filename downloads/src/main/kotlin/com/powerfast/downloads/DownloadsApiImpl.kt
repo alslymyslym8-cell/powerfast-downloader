@@ -38,6 +38,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -47,17 +48,20 @@ import java.security.SecureRandom
 
 /** [DownloadsApi] backed by Room flows plus live in-memory progress. All work runs off the caller's thread. */
 internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi {
-    private val dao = rt.dao
+    private val dao get() = rt.dao
 
-    override val downloads: Flow<List<DownloadItem>> =
+    // Built when collected (off the main thread): creating the Room flows opens main.db (audit ENGINE-13).
+    override val downloads: Flow<List<DownloadItem>> = kotlinx.coroutines.flow.flow<List<DownloadItem>> { emitAll(
         combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow, rt.overrides.version) { tasks, segs, sources, live, _ ->
             val byTask = segs.groupBy { it.taskId }
             val srcByTask = sources.groupBy { it.taskId }
             tasks.map { t -> toItem(t, byTask[t.id].orEmpty(), live[t.id], srcByTask[t.id].orEmpty().filter { it.url != t.url }.map { it.url }) }
-        }.distinctUntilChanged().flowOn(Dispatchers.Default)
+        }) }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     override val settings: Flow<Settings> =
-        rt.settingsDao.observe()
+        // Audit ENGINE-13: the Room flow is built when collected (the database opens off the main thread);
+        // audit MODULES-06: an unreadable stored proxy reads as ProxySecret.UNREADABLE (fail-closed), never as direct.
+        kotlinx.coroutines.flow.flow<com.powerfast.downloads.db.SettingsEntity?> { emitAll(rt.settingsDao.observe()) }
             .map { e -> Mapping.settingsFrom(e, ProxySecret.plain(e?.proxyCipher, rt.memoryProxy) { SecretBox.decrypt(it) }, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)

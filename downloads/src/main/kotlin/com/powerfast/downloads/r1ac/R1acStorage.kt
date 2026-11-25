@@ -37,7 +37,7 @@ internal object StorageRouter {
      * Publishes [src] for task [taskId] when a non-default location applies; null = use the standard publisher.
      * The name is sanitised and never leaves the target folder (FR-246 containment).
      */
-    fun publish(context: Context, publisher: Publisher, src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy, taskId: Long?): Publisher.Published? {
+    fun publish(context: Context, publisher: Publisher, src: File, wantedName: String, serverMime: String?, policy: ConflictPolicy, taskId: Long?, keepSource: Boolean = false): Publisher.Published? {
         if (taskId == null) return null
         val name = FileNames.sanitize(wantedName)
         val dest = Routing.destination(
@@ -58,7 +58,7 @@ internal object StorageRouter {
             val msg = e.message ?: e.javaClass.simpleName
             throw Publisher.PublishException(if (Publisher.isNoSpace(msg)) FailureKind.NO_SPACE else FailureKind.STORAGE_DENIED, "saving to ${dest.label} failed: $msg")
         }
-        src.delete()
+        if (!keepSource) src.delete() // audit ENGINE-6: the runner deletes it after the COMPLETED write
         return out
     }
 

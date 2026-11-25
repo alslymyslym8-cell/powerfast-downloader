@@ -78,6 +78,8 @@ internal class TaskRunner(
 
     private val stopped: Boolean get() = stop.get() != null
 
+    @Volatile private var tempRef: File? = null
+
     fun stop(reason: Stop, wait: DownloadState? = null) {
         while (true) {
             val cur = stop.get()
@@ -128,6 +130,7 @@ internal class TaskRunner(
         }
         val committedBefore = t.doneBytes
         val temp = rt.publisher.tempFile(t.publicId)
+        tempRef = temp
         val portal = PortalGuard(transport)
 
         // 1. Probe (FR-035: size, name, type, resumability before the transfer).
@@ -344,8 +347,9 @@ internal class TaskRunner(
             rt.extras.task(taskId).folder, opts.defaultFolder, opts.catalogByType, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
         )
         val published = try {
-            // Integration R1: team B's folder (B-0069 / B-0551) when it is set, else Team C's router (FR-242…FR-244).
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub, taskId)
+            // Integration R1: team B's folder (B-0069 / B-0551) when it is set, else Team C's router (FR-242…FR-244);
+            // the temp file is deleted only after the COMPLETED write (audit ENGINE-6).
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub, taskId, keepSource = true)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)
@@ -367,6 +371,7 @@ internal class TaskRunner(
                 nextRetryAt = null,
             )
         }
+        temp.delete() // only now that the task row says COMPLETED (audit ENGINE-6)
         if (done != null) {
             rt.notifier.completed(done, published.uri, rt.publisher.mimeFor(published.name, done.mimeType))
             // B-0640 / B-0653: the completion action runs once, here, and never on failure.
@@ -420,7 +425,9 @@ internal class TaskRunner(
         val now = System.currentTimeMillis()
         val policy = RetryPolicy(budgetMs = settings.retryBudgetMinutes.coerceAtLeast(1) * 60_000L)
         val latest = rt.dao.get(taskId) ?: return
-        val progressed = latest.doneBytes > committedBefore || (!latest.resumable && sessionBytes >= PROGRESS_BYTES)
+        // Audit ENGINE-12: without ranges every run starts from zero, so bytes received are never progress; counting
+        // them reset the episode on every run and a link that always drops never failed (endless re-downloads).
+        val progressed = latest.resumable && latest.doneBytes > committedBefore
         val attempts = (if (progressed) 0 else latest.retryCount) + 1
         val episode = (if (progressed) null else latest.retryEpisodeStartedAt) ?: now
         // A-0065: an exact retry count, when set, replaces the time budget (0 = no retries).
@@ -532,7 +539,8 @@ internal class TaskRunner(
     private fun endStopped(temp: File?) {
         when (stop.get()) {
             Stop.CANCEL, Stop.DELETE -> {
-                (temp ?: rt.dao.get(taskId)?.let { rt.publisher.tempFile(it.publicId) })?.delete()
+                // Audit ENGINE-8: after a delete the row is gone, so the partial file is found through [tempRef].
+                (temp ?: tempRef ?: rt.dao.get(taskId)?.let { rt.publisher.tempFile(it.publicId) })?.delete()
                 if (stop.get() == Stop.CANCEL) rt.dao.clearJournal(taskId)
                 rt.notifier.cancelProgress(taskId)
             }

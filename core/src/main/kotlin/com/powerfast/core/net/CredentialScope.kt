@@ -86,24 +86,40 @@ object CredentialScope {
         return out
     }
 
+    /** Caller headers that may follow any redirect (no credential in them). */
+    private val SAFE_HEADERS = setOf("user-agent", "referer", "accept", "accept-language", "accept-encoding", "range", "if-range")
+
     /**
-     * OkHttp network interceptor: on every hop of a redirect chain, Cookie and Authorization of the original
-     * request are removed when the hop leaves the original site or goes from https to http. (OkHttp itself only
-     * drops Authorization, and only on a host change; it keeps a Cookie header set by the caller.)
+     * The one redirect credential guard of the app (integration R1: audit SECURITY S-01 `RedirectGuard` and audit
+     * ENGINE-5 `CrossOriginHeaderGuard` merged; union of their rules). OkHttp network interceptor, installed by
+     * [OkHttpTransport][com.powerfast.core.transport.OkHttpTransport] and by protocols-core's WebDAV OkHttpPort (S-18).
+     * On every hop that does not go to the first URL's exact scheme, host and port:
+     *  - Authorization and Proxy-Authorization are removed (another host);
+     *  - when the hop leaves the first URL's site ([sameSite], shared-hosting suffixes by exact host) or goes from
+     *    https to http, Cookie and every caller header outside [SAFE_HEADERS] (API keys, tokens) are removed too.
+     * The caller's headers are those of the call's original request (`chain.call().request()`), so no tag is needed.
+     * The internal [ORIGIN_HEADER] marker is never sent, on any hop.
      */
     object RedirectGuard : Interceptor {
         override fun intercept(chain: Interceptor.Chain): Response {
-            val original = chain.call().request().url
+            val first = chain.call().request()
             val current = chain.request()
+            val original = first.url
             val url = current.url
-            val downgrade = original.isHttps && !url.isHttps
-            if (url.host == original.host && !downgrade) return chain.proceed(current)
-            if (!downgrade && sameSite(original.host, url.host)) {
-                // Another host of the same site: Authorization stays with the exact host (OkHttp's rule), Cookie may go.
-                return chain.proceed(current.newBuilder().removeHeader("Authorization").build())
+            val b = current.newBuilder()
+            var changed = false
+            if (current.header(ORIGIN_HEADER) != null) { b.removeHeader(ORIGIN_HEADER); changed = true }
+            if (url.host == original.host && url.port == original.port && url.scheme == original.scheme) {
+                return chain.proceed(if (changed) b.build() else current)
             }
-            if (current.header("Cookie") == null && current.header("Authorization") == null) return chain.proceed(current)
-            return chain.proceed(current.newBuilder().removeHeader("Cookie").removeHeader("Authorization").build())
+            b.removeHeader("Authorization")
+            b.removeHeader("Proxy-Authorization")
+            val downgrade = original.isHttps && !url.isHttps
+            if (downgrade || !sameSite(original.host, url.host)) {
+                b.removeHeader("Cookie")
+                for (name in first.headers.names()) if (name.lowercase() !in SAFE_HEADERS) b.removeHeader(name)
+            }
+            return chain.proceed(b.build())
         }
     }
 }

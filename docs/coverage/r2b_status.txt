@@ -1,0 +1,268 @@
+# id|before|owner|evidence on main (before)   — statuses: D=DONE P=PARTIAL N=NOT DONE H=HELD (binding rule, not built)
+B-0004|N|r2b+protocols|no ftp:// intent filter; FTP engine is owned by the protocols team
+B-0005|N|r2b+protocols|no sftp:// intent filter; SFTP engine is owned by the protocols team
+B-0010|N|r2b|only text/plain EXTRA_TEXT is read (capture/Capture.kt); a shared .txt file is ignored
+B-0016|P|r2b|magnet: and .torrent intent filters exist (app AndroidManifest); no "default client" switch
+B-0020|H|-|needs an accessibility service or VPN to watch other apps: not built (privacy / access rules)
+B-0021|N|r2b|no companion add-on app
+B-0025|N|r2b|a shared page link opens the add sheet only; no media scan of the page
+B-0027|N|r2b|single edition; no cross-edition hand-off
+B-0031|D|r2b|Settings.clipboardOnOpen; ui/common/Platform.clipboardUrl; AddViewModel
+B-0032|N|r2b|Platform.clipboardUrl returns the first link only
+B-0037|D|r2b|AddSheet pre-fills the link from the clipboard when Add opens
+B-0056|D|R1b|browser BrowserController.confirmDownload sendCookies; DownloadHeaders
+B-0057|N|R3 desktop|needs the desktop extension (R3)
+B-0080|P|r2b|AddSheet has Referer / Cookie / User-Agent only; no free header list
+B-0081|D|r2b|AddSheet Cookie field -> AddRequest.headers
+B-0082|N|r2b|no user name / password fields
+B-0084|P|r2b|AddRequest.mirrors and DownloadsApi.addMirror exist; no field in the add sheet
+B-0086|N|media|extraction engine is owned by the :media team
+B-0090|N|R2a queues|single queue on main; multiple queues are R2a engine work
+B-0091|N|R2a queues|single queue on main
+B-0100|P|r2b|AddSheet "Before it starts" probe shows one file; no multi-file list
+B-0101|P|r2b|"Add without starting"; add does not wait for the probe result
+B-0106|P|r2b|AddSheet: start now / schedule at a time + network rule per download; no single prompt
+B-0113|N|R1a (batch add)|batch add is being built by Team R1a; pattern preview logic was missing
+B-0115|N|R1a (batch add)|batch add is being built by Team R1a
+B-0119|P|r2b|DownloadsApi.importLinks; no per-import folder choice
+B-0134|N|R4 sources|cloud folder expansion needs site adapters (R4)
+B-0168|N|r2b|no chat-bot intake
+FDM-0097|N|R1a (batch add)|batch add is being built by Team R1a
+FDM-0098|N|R1a (batch add)|batch add is being built by Team R1a
+FDM-0099|P|R1a (batch add)|ImportResult counts duplicates and rejected lines; no summary UI besides a toast
+FDM-0135|P|R1b|browser pf_sniffer.js / Sniffer note POST requests; POST body is not replayed
+TDM-0155|P|r2b|AddSheet shows "This is not an http or https link" only
+R-0054|N|r2b|no presigned-URL caveat
+B-0174|P|R1b|browser Panels.TabsPanel multi-select + close selected; no range select
+B-0179|N|r2b|no paste-and-go
+B-0193|D|R1b|browser BrowserApp.MediaButton over the page
+B-0196|N|r2b|browser strings: "blob: and data: downloads are not supported yet"
+B-0199|P|R1b|browser Panels MediaSheet MediaFilter chips (type); no size filter
+B-0203|P|R1b|MediaSheet downloads one item at a time; copy link exists
+B-0206|P|R1b|browser Screens.NetworkScreen lists page requests; no page-source view
+B-0209|D|R1b|browser incognito tabs with a separate profile (WebViewEngine, TabState.incognito)
+B-0212|P|R1b|manual "Clear cookies, history and cache" (BrowserController.clearBrowsingData); not on exit
+B-0218|P|R1b|padlock icon only (cd "Secure connection"); no certificate sheet
+B-0219|P|R1b|BrowserController.onExternalScheme opens the app directly (no confirmation)
+B-0222|P|R1b|PopupPolicy + NewWindowAction ASK dialog; no preview
+B-0226|D|R1b|BrowserController.toggleSiteAdblock; SitePermissionEntity.adblock
+B-0227|D|R1b|BrowserPrefs.blockedTotal; Screens.AdblockScreen reset button
+B-0240|D|R1b|incognito profile via androidx.webkit profiles (WebViewEngine)
+B-0241|H|-|challenge / CAPTCHA "fix" is an access-control bypass: excluded (Circumvention_Exclusions)
+B-0246|P|R1b|per-site JavaScript, images, ad-block, cookies (Screens.SitesScreen); camera/mic/location always refused
+B-0247|P|R1b|per-site images / JavaScript / desktop mode; no zoom or text size
+B-0253|D|R1b|browser BrowserApp.FindBar; EngineTab.find/findNext
+B-0256|N|r2b|not present
+B-0258|P|R1b|BrowserApp.StartPage shows bookmarks; no voice search
+B-0262|P|R1b|address bar: refresh / stop / bookmark; no QR or share action
+B-0270|P|R1b|"Offer as a system browser" switch disables the VIEW alias (BrowserController.setSystemBrowserEnabled)
+FDM-0121|D|R1b|browser BrowserPrefs.firstRunNoticeShown + first-run text
+FDM-0126|D|R1b|browser menu "Exit browser"
+TDM-0086|D|R1b|WebViewEngine onShowCustomView; BrowserController.onEnterFullscreen
+TDM-0226|D|R1b|same as TDM-0086
+TDM-0227|P|R1b|browser shows "WebView is missing/disabled — open the app store"; no outdated-version prompt
+TDM-0209|P|R1b|logic/AddressInput (address or search); no autocomplete list
+TDM-0220|N|r2b|hosts lists only; no block-this-domain from the page
+B-0292|P|R1b|Sniffer keeps pageTitle per captured item; FileNames does not use it for the name yet
+B-0340|H|-|custom command templates run arbitrary commands: not built (no execution of external commands)
+B-0341|H|-|built-in terminal: not built (no execution of external commands)
+B-0346|N|media|post-processor arguments belong to the :media engine
+B-0357|D|R1b|streams-core StreamDownloader decrypts AES-128 with the playlist key (clear key only)
+B-0364|D|R1b|streams Media3Processor merges separate audio and video
+B-0365|N|media|not present
+B-0368|N|media|Media3 muxes MP4 only
+B-0373|N|media|not present
+B-0377|D|R1b|streams-core StreamDownloader worker pool
+B-0379|N|r2b|segments are removed after merge; no keep option
+B-0384|D|R1b|browser pf_sniffer.js SourceBuffer / blob: detection ("player uses blob: (MSE)")
+B-0389|N|r2b|live playlists are detected (HlsPlaylists) but not recorded
+B-0391|N|r2b|not present
+B-0392|N|r2b|not present
+B-0406|N|media|not present
+B-0410|N|media|not present
+B-0413|N|r2b|not present
+B-0414|N|R4 sources|needs a lyrics source (R4)
+B-0427|H|-|DRM requests are refused by design (streams-core ProtectionClassifier); no handling option
+B-0478|N|r2b|not present
+B-0480|N|r2b|not present
+B-0492|N|r2b|not present
+B-0526|N|media|conversion engine is owned by the :media team
+B-0527|N|media|conversion engine is owned by the :media team
+B-0539|N|r2b|Probe reads Last-Modified as a validator only; file time is not set
+B-0540|P|r2b|:discovery identifies the real type (ResourceIdentifier); the file is not renamed
+B-0543|D|r2b|core/util/FileNames.sanitize + fallback name
+B-0544|P|r2b|FileNames.sanitize trims length; no "restrict to ASCII" option
+B-0557|D|r2b|ConflictPolicy.OVERWRITE; ui/common/Dialogs.DuplicateDialog "Replace the file"
+B-0568|N|r2b|not present
+B-0569|N|r2b|not present
+B-0570|N|r2b|not present
+B-0571|N|r2b|not present
+B-0572|N|r2b|not present
+B-0573|N|r2b|not present
+B-0574|N|r2b|not present
+B-0575|N|r2b|not present
+B-0576|N|r2b|not present
+B-0577|N|r2b|not present
+B-0578|N|r2b|not present
+B-0579|P|r2b|Platform.openFile uses the system chooser every time; no remembered app
+B-0580|N|r2b|not present
+B-0581|N|r2b|not present
+B-0582|N|r2b|not present
+B-0583|P|r2b|Platform.openFile hands the file to any player (ACTION_VIEW); no local HTTP
+B-0588|P|r2b|fileTypeIcon knows .apk only
+B-0589|H|-|installing split APKs is automatic execution of downloaded code: not built (never auto-execute)
+FDM-0078|N|media|owned by the :media team
+FDM-0147|N|r2b|not present
+FDM-0152|N|media|owned by the :media team
+FDM-0153|N|media|owned by the :media team
+FDM-0155|P|r2b|core/util/Checksums: MD5, SHA-1, SHA-256, SHA-512 for one download with an expected hash
+B-0503|N|r2b|no stand-alone checker
+B-0597|P|r2b|NetworkRule.WIFI_ONLY per download and global; no scheduler-specific Wi-Fi rule
+B-0625|D|r2b|AddRequest.networkRule; AddSheet "Network for this download"
+B-0603|P|r2b|downloads/engine/Alarms exact alarms start the service; no wake lock option
+B-0606|P|r2b|scheduled start (scheduledAtMillis) and daily window; no scheduled stop/pause actions
+B-0612|N|R2a queues|single queue on main
+B-0613|P|r2b|HostManager stops the service when nothing runs
+FDM-0220|N|r2b|BootReceiver handles BOOT_COMPLETED / MY_PACKAGE_REPLACED only
+C-0062|P|r2b|DownloadRow primary action pauses/resumes; tap opens details, not the file
+C-0112|D|r2b|ui/common/Components.SegmentMiniBar
+C-0006|D|r2b|DownloadsScreen ListTab (Queue / Finished / All) + StatusFilter chips
+C-0004|P|r2b|StatusFilter "Active" chip, not a tab
+C-0009|N|R2a queues|single queue on main
+C-0014|P|r2b|fixed progress line (bytes, %, speed, ETA); no options
+C-0025|P|r2b|DetailsScreen segment map shows per-part progress; no connection state
+C-0027|N|R1a (filter/sort)|sorting is being built by Team R1a
+TTL-0083|N|R1a (filter/sort)|sorting is being built by Team R1a
+C-0029|N|R1a (filter/sort)|sorting is being built by Team R1a; natural-order comparator was missing
+C-0040|P|R1a (filter/sort)|StatusFilter + search; no site or type filter
+C-0046|N|R2a queues|no packages
+C-0055|D|r2b|ui/common/Dialogs.DeleteConfirmDialog with "also delete the files"
+C-0056|N|R1a (row menu)|share one link only (Platform.shareText)
+C-0061|N|R2a queues|single queue, no categories
+C-0066|P|R1a|DownloadsApi.move exists; no drag handle in the list
+C-0087|P|R1a (row menu)|delete from list / delete files; no trash
+C-0091|D|r2b|ui/details/DetailsScreen
+C-0092|P|r2b|DetailsScreen has Overview and Why? sections; no log / statistics tabs
+C-0093|P|R1b|torrent TorrentDetailsScreen has peers and trackers tabs; HTTP mirrors are not listed
+C-0095|P|r2b|ErrorExplainer "Open the link's page"; referer not stored as a page link
+C-0104|N|r2b|no login fields
+C-0106|P|r2b|one name field; no extension split or page URL
+C-0109|N|r2b|Add is enabled before the probe returns
+C-0111|P|r2b|the probe fills the name automatically; no button
+C-0114|P|R1b|torrent details has a pieces tab; HTTP uses the segment map
+FDM-0010|P|r2b|select all / invert selection only
+FDM-0012|D|r2b|row tap opens details (DownloadsScreen)
+FDM-0018|P|r2b|PROBING and VERIFYING states are shown; no moving / extracting states
+FDM-0029|D|r2b|BackHandler in AppRoot and DownloadsScreen (selection, search, sub-screens)
+TDM-0183|P|r2b|ui/common/Components.fileTypeIcon covers a few types
+TDM-0150|P|r2b|DownloadsScreen SummaryHeader shows total speed; no drawer
+TDM-0151|N|r2b|bottom navigation by design (approved artboards); no drawer
+C-0137|D|r2b|downloads/host/HostManager starts and stops the foreground service with the work
+C-0140|D|R1a|downloads/notify/Notifier addAction pause / resume / cancel / retry / open
+C-0141|D|R1a|Notifier summary notification ("%d active")
+C-0149|P|R1a|only the Android channel switch ("Completed and failed" channel)
+C-0150|N|r2b|not present
+C-0152|P|R1a|two Android channels (progress; completed and failed)
+C-0155|D|r2b|the app has no push or marketing notifications
+C-0156|N|r2b|channels use the default badge
+C-0157|D|R1a|Notifier shows "Waiting for network / Wi-Fi", "Retrying soon"
+C-0158|P|R1a|Notifier "Open" action; no share action
+C-0160|P|r2b|AppRoot snackbars for add/pause; no completion snackbar
+C-0172|N|R1a (QS tile)|the Quick Settings tile is being built by Team R1a
+C-0177|D|R1b|browser/overlay OverlaySettingsActivity: floating progress window with count, speed, percent
+C-0183|N|r2b|not present
+C-0185|N|r2b|no post-download actions yet
+C-0187|P|r2b|the add sheet always confirms; no toggle
+FDM-0238|N|r2b|no speed-mode action in the notification
+FDM-0241|P|R1a|Notifier "Downloads paused by Android — tap to continue"
+TDM-0058|P|R1a|notification tap opens the app
+S-0003|P|R1a|failure notification exists for the download; no post-download steps yet
+C-0206|D|r2b|Compose Material 3 (ui/theme/Theme.kt)
+C-0214|D|r2b|Settings.theme system / light / dark + dynamic colour
+C-0209|N|r2b|not present
+C-0211|N|r2b|not present
+C-0213|N|r2b|not present
+C-0215|N|r2b|not present
+C-0216|N|R5|theme marketplace needs a server (not scheduled here)
+C-0236|D|r2b|Arabic and English resources are complete (values, values-ar, values-en)
+C-0240|N|R1a (tablet layout)|being built by Team R1a
+C-0241|N|R1a (tablet layout)|being built by Team R1a
+FLD-0027|N|R1b|not present
+C-0252|N|R1a (folder picker)|being built by Team R1a
+C-0272|N|R1a (folder picker)|being built by Team R1a
+C-0273|N|R1a (folder picker)|needs the folder picker (SAF)
+C-0274|P|r2b|Publisher: MediaStore on API 29+, app-private staging; no mode choice
+C-0275|H|-|MANAGE_EXTERNAL_STORAGE is not requested (policy: least access); SAF folders instead
+C-0277|P|r2b|DownloadsScreen StorageFooter shows free space only
+C-0282|D|r2b|core/util/FileNames.sanitize (illegal characters, length)
+C-0285|P|r2b|:discovery detects the real type; no rename
+C-0287|D|r2b|core/util/Conflicts + Settings.fileExistsPolicy RENAME
+C-0288|D|r2b|ConflictPolicy.ASK + DuplicateDialog
+C-0290|D|r2b|parts are written in app-private storage, then published (downloads/storage/Publisher)
+C-0291|P|r2b|fixed ".part" suffix; not configurable
+C-0292|D|r2b|download to app storage then move/publish (Publisher)
+C-0295|D|r2b|DownloadsApiImpl.cancel / delete removes the part file
+C-0296|P|r2b|the part is kept for resume by design; no delete-on-error option
+C-0298|N|r2b|not present
+C-0303|N|r2b|not present
+C-0304|D|r2b|MediaStore publishing indexes the file (Publisher); legacy path scan in Publisher
+C-0306|N|r2b|not present
+C-0309|N|r2b|not present
+C-0312|P|r2b|downloads are staged in app-private storage; no user-facing private directory
+FDM-0234|N|r2b|not present
+C-0317|P|r2b|SettingsScreen is grouped in sections; one long page
+C-0318|N|R1a (settings search)|being built by Team R1a
+C-0319|N|r2b|not present
+C-0331|N|r2b|not present
+TDM-0064|N|r2b|not present
+C-0334|P|r2b|WAKE_LOCK permission declared; the foreground service keeps the process, no explicit lock option
+C-0337|P|r2b|Settings.hostRules with wildcards for connections only
+C-0342|N|r2b|not present
+C-0344|P|r2b|global speed limit value; no quick on/off switch
+C-0346|P|r2b|DownloadsApi.exportJson / exportLinks / importLinks; all-or-nothing
+C-0355|D|r2b|DownloadsApi.exportJson + importLinks (PowerFast JSON)
+C-0360|P|r2b|AboutScreen with licences; no changelog or help
+FDM-0183|P|r2b|numeric steppers clamp values; no validation messages
+FDM-0211|D|r2b|SettingsViewModel.proxyValid + core/net/ProxySpec
+FLD-0057|D|r2b|foreground service / user-initiated job (downloads/host)
+C-0376|N|r2b|:downloads SecretBox encrypts proxy secrets only; no vault
+C-0382|P|r2b|core/util/Redactor hides tokens in logs and reports; no display mode
+C-0387|D|r2b|the app has no analytics at all
+C-0391|H|-|TLS validation is never disabled (binding rule)
+C-0393|N|r2b|not present
+TDM-0074|P|R1b|WebViewEngine sets third-party cookies off; no switch
+TDM-0083|P|R1b|third-party cookies off; no tracking-policy choice
+C-0409|P|r2b|DownloadsScreen search + multi-select delete on the Finished tab
+C-0410|P|r2b|delete with "also delete files"; no clear-all
+C-0411|P|r2b|Room database (downloads/db); no stale-record clean-up
+C-0412|P|r2b|DetailsScreen shows speed, time, connections
+C-0416|P|r2b|downloads/engine/EventLog keeps redacted events; no per-download view
+C-0418|P|r2b|Settings "Save a diagnostic report" (DownloadsApi.diagnosticReport)
+C-0422|N|R1b|not present
+C-0423|D|r2b|ui/common ErrorExplainer + FailureKind texts
+C-0426|P|r2b|diagnostic report is JSON, not ZIP
+FDM-0039|P|r2b|ErrorExplainer "copy details"; no report flow
+TDM-0088|N|r2b|empty category in the source app; nothing to build
+C-0441|P|r2b|magnet / .torrent filters always on; no switches
+C-0444|D|r2b|VIEW http/https filters for file types (app AndroidManifest)
+C-0455|N|r2b|only EXTRA_TEXT / data URI are read
+C-0458|P|R1b|browser VIEW alias opens links in the browser
+C-0464|P|r2b|standard resizable Compose app; not tested on Chrome OS
+C-0474|N|updater|owned by the :updater team
+FDM-0284|N|-|decision D-094 keeps minSdk 26 and 32-bit ARM; this row conflicts with that decision
+R-0109|D|r2b|downloads/storage/Publisher uses MediaStore.Downloads on API 29+
+X-0009|D|r2b|downloads AndroidManifest foregroundServiceType="dataSync"; UIDT job on API 34+
+C-0506|D|r2b|APK distribution through GitHub releases (ci.yml publish)
+C-0507|P|r2b|licence screen and allow-list scan (config/licence); repository is private
+C-0509|N|-|one edition by decision
+X-0025|N|R3 desktop|:core is shared pure JVM; no desktop edition yet
+R-0083|D|r2b|:discovery ResourceIdentifier (magic, then name, then declared type)
+R-0087|D|r2b|:discovery HTML_INSTEAD_OF_FILE conflict; FailureKind.CAPTIVE_PORTAL
+R-0101|P|r2b|:discovery StructuralDetectors / ZipInspector at probe time; not run after download
+N-007|P|r2b|captive-portal detection (WaitReason.CAPTIVE_PORTAL); no voucher guard
+N-111|N|updater|belongs with self-update signature checks
+B-0594|N|r2b|daily window only (Settings.dailyWindow)
+C-0325|N|r2b|not present
+S-0006|P|R1b|WebViewEngine MIXED_CONTENT_NEVER_ALLOW (strict by default); no compatibility switch
+TDM-0127|P|r2b|downloads NotificationActionReceiver actions; not a public API
+ODM-1351|N|r2b|no state broadcasts

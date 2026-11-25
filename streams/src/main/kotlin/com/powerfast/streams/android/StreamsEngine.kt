@@ -90,13 +90,34 @@ class StreamsEngine(
     override fun progress(id: Long): Flow<StreamJob?> = state.map { list -> list.firstOrNull { it.id == id } }.distinctUntilChanged()
 
     override suspend fun probe(url: String, headers: Map<String, String>): StreamProbe = withContext(Dispatchers.IO) {
-        try {
+        val result = try {
             val m = resolver.probe(url, headers)
             probed[url] = m to headers
             StreamProbe(m, m.refusal)
         } catch (e: StreamRefusedException) {
             StreamProbe(null, e.toRefusal())
+        } catch (e: Exception) {
+            // Never swallowed: the picker shows the reason and this detail (bug-streams 0.3.0).
+            StreamProbe(null, com.powerfast.streams.model.Refusal(com.powerfast.streams.model.RefusalReason.MALFORMED, e.message ?: e.javaClass.simpleName))
         }
+        logProbe(url, result)
+        result
+    }
+
+    /** One logcat line per probe for the emulator tests (e2e-media): host, outcome and reason only — no path, query or headers. */
+    private fun logProbe(url: String, p: StreamProbe) {
+        val host = runCatching { java.net.URI(url).host }.getOrNull() ?: "?"
+        val m = p.manifest
+        val line = if (p.refusal == null && m != null) {
+            "probe ok host=$host protocol=${m.protocol} variants=${m.variants.size} audio=${m.audio.size} subs=${m.subtitles.size}"
+        } else {
+            "probe refused host=$host reason=${p.refusal?.reason}"
+        }
+        runCatching { android.util.Log.i(LOG_TAG, line) }
+    }
+
+    companion object {
+        const val LOG_TAG = "PfStreams"
     }
 
     override suspend fun start(variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String): Long =

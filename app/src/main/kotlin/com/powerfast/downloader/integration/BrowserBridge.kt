@@ -84,16 +84,8 @@ object StreamHandoff {
 
     fun take(token: Long): Pending? = pending.remove(token)
 
-    fun isManifest(url: String, mime: String?): Boolean {
-        val m = mime?.substringBefore(';')?.trim()?.lowercase()
-        if (m in MANIFEST_MIMES) return true
-        val path = url.substringBefore('#').substringBefore('?').lowercase()
-        return path.endsWith(".m3u8") || path.endsWith(".mpd")
-    }
-
-    private val MANIFEST_MIMES = setOf(
-        "application/vnd.apple.mpegurl", "application/x-mpegurl", "audio/mpegurl", "audio/x-mpegurl", "application/dash+xml",
-    )
+    /** HLS / DASH by type, URL or suggested file name ([StreamRouting]). */
+    fun isManifest(url: String, mime: String?, fileName: String? = null): Boolean = StreamRouting.isStream(url, mime, fileName)
 }
 
 /** Main process side. */
@@ -142,7 +134,8 @@ class BrowserBridgeService : Service() {
                 val url = b.getString(BridgeProtocol.K_URL).orEmpty()
                 val name = b.getString(BridgeProtocol.K_NAME)
                 val headers = BridgeProtocol.headers(b)
-                if (StreamHandoff.isManifest(url, null)) {
+                // The browser names sniffed manifests *.m3u8 / *.mpd even when the URL has no extension (bug-streams 0.3.0).
+                if (StreamHandoff.isManifest(url, null, name)) {
                     // HLS/DASH: the user picks the quality in the main app (QualityPickerSheet); no silent start.
                     val token = StreamHandoff.put(StreamHandoff.Pending(url, headers, name))
                     startActivity(

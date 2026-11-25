@@ -45,7 +45,8 @@ class MainActivity : AppCompatActivity() {
     private fun handle(intent: Intent?) {
         // Tapped update notification: open the update sheet.
         if (com.powerfast.downloader.integration.AppUpdater.consumeShowRequest(intent)) return
-        val r1b = IncomingCapture.fromIntent(intent)
+        val debuggable = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val r1b = IncomingCapture.fromIntent(intent, debuggable)
         if (r1b != null) {
             incoming.value = r1b
             return

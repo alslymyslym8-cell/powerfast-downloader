@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.integration.StreamHandoff
+import com.powerfast.downloader.integration.StreamRouting
 import com.powerfast.model.AddRequest
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadsApi
@@ -101,6 +102,7 @@ class AddViewModel : ViewModel() {
         duplicate = null
         busy = false
         route = null
+        streamKind = null
         if (prefill != null) onUrlChange(prefill)
     }
 
@@ -128,8 +130,10 @@ class AddViewModel : ViewModel() {
         // C-0110: connect as soon as a link is there, after a short pause in typing.
         probeJob = viewModelScope.launch {
             delay(500)
-            // .m3u8 / .mpd: no plain probe, the quality picker reads the manifest (FR-143).
+            // .m3u8 / .mpd (also with a query string, format=m3u8, manifest(format=…)): no plain probe,
+            // the quality picker reads the manifest (FR-143).
             if (StreamHandoff.isManifest(url.trim(), null)) {
+                streamKind = StreamRouting.kindOfUrl(url.trim())
                 route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
                 return@launch
             }
@@ -144,19 +148,35 @@ class AddViewModel : ViewModel() {
 
     private suspend fun runProbe() {
         probe = ProbeUi.Loading
-        val result = runCatching { api.probe(url.trim(), headers()) }
-        probe = result.fold(
+        val link = url.trim()
+        val result = runCatching { api.probe(link, headers()) }
+        val outcome = result.fold(
             onSuccess = { r -> r.error?.let { ProbeUi.Failed(it) } ?: ProbeUi.Done(r) },
             onFailure = { e -> ProbeUi.Failed(e.message ?: e.javaClass.simpleName) },
         )
-        val done = probe as? ProbeUi.Done
-        if (done != null && StreamHandoff.isManifest(done.result.finalUrl, done.result.mimeType)) {
-            // Content-Type says HLS / DASH (application/vnd.apple.mpegurl, application/x-mpegURL, application/dash+xml).
-            route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
+        // bug-streams 0.3.0: decide HLS / DASH before the result is shown as a plain file. Content-Type (any case,
+        // with parameters), discovery's verdict, the final URL after redirects — and, when the type says nothing
+        // (text/plain, octet-stream, none) or the probe failed, the first bytes (#EXTM3U, <MPD).
+        val r = (outcome as? ProbeUi.Done)?.result
+        var kind = r?.let { StreamRouting.kindAfterProbe(link, it.finalUrl, it.mimeType, it.detectedType) }
+        val small = r?.totalBytes?.let { it <= SNIFF_MAX_SIZE } ?: true
+        if (kind == null && small && (r == null || StreamRouting.isGenericMime(r.mimeType))) {
+            kind = runCatching { AppGraph.streams.sniff(link, headers()) }.getOrNull()
+        }
+        if (kind != null) {
+            streamKind = kind
+            route = AddRoute.Stream(link, headers(), name.trim().ifBlank { null })
+            probe = ProbeUi.Idle
             return
         }
+        probe = outcome
+        val done = outcome as? ProbeUi.Done
         if (done != null && name.isBlank()) name = done.result.fileName
     }
+
+    /** Set when the last probe routed the link to the streams engine (tests and the e2e-media team read it). */
+    var streamKind by mutableStateOf<StreamRouting.Kind?>(null)
+        private set
 
     fun onNameChange(value: String) { name = value }
 
@@ -179,7 +199,8 @@ class AddViewModel : ViewModel() {
         if (!canSubmit) return
         val cleanUrl = url.trim()
         val finalName = name.trim()
-        if (StreamHandoff.isManifest(cleanUrl, (probe as? ProbeUi.Done)?.result?.mimeType)) {
+        val probed = (probe as? ProbeUi.Done)?.result
+        if (StreamHandoff.isManifest(cleanUrl, probed?.mimeType, finalName) || StreamRouting.kindOfDetectedType(probed?.detectedType) != null) {
             route = AddRoute.Stream(cleanUrl, headers(), finalName.ifBlank { null })
             return
         }
@@ -251,6 +272,9 @@ class AddViewModel : ViewModel() {
     }
 
     companion object {
+        /** Playlists and MPDs are small; a larger body of a generic type is not read again just to look at it. */
+        const val SNIFF_MAX_SIZE = 16L shl 20
+
         fun isHttpUrl(text: String): Boolean {
             val t = text.trim()
             if (t.contains(' ')) return false

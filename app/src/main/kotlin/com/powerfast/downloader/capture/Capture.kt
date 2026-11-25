@@ -49,10 +49,35 @@ object IncomingCapture {
         return type.equals(TORRENT_MIME, ignoreCase = true) || (uri.path ?: "").lowercase().endsWith(".torrent")
     }
 
+    /**
+     * Debug seam for the emulator tests (branch e2e-media), honoured only in debuggable builds:
+     * `adb shell am start -n <pkg>/com.powerfast.downloader.MainActivity -a com.powerfast.downloader.debug.PICK_STREAM --es url <manifest>`
+     * opens the quality picker for the URL exactly as a browser hand-off does (no headers).
+     */
+    const val ACTION_DEBUG_PICK_STREAM = "com.powerfast.downloader.debug.PICK_STREAM"
+    const val EXTRA_DEBUG_URL = "url"
+
+    /**
+     * An "open with" of an http(s) link whose type is HLS / DASH goes straight to the quality picker: the type is
+     * known only here (a URL like /playlist?id=1 says nothing), so it must not be lost on the way to the add sheet.
+     */
+    fun streamFromView(url: String?, type: String?): Incoming.Stream? {
+        val u = url ?: return null
+        if (!(u.startsWith("http://", true) || u.startsWith("https://", true))) return null
+        if (com.powerfast.downloader.integration.StreamRouting.kindOfMime(type) == null) return null
+        return Incoming.Stream(com.powerfast.downloader.ui.streams.StreamPick(u, emptyMap(), null))
+    }
+
     /** magnet: links (VIEW and shared text), .torrent files (VIEW / SEND of content:// or file://), browser stream hand-offs. */
-    fun fromIntent(intent: Intent?): Incoming? {
+    fun fromIntent(intent: Intent?, debuggable: Boolean = false): Incoming? {
         intent ?: return null
         when (intent.action) {
+            ACTION_DEBUG_PICK_STREAM -> {
+                if (!debuggable) return null
+                val url = intent.getStringExtra(EXTRA_DEBUG_URL)?.trim() ?: return null
+                if (!(url.startsWith("http://", true) || url.startsWith("https://", true))) return null
+                return Incoming.Stream(com.powerfast.downloader.ui.streams.StreamPick(url, emptyMap(), null))
+            }
             com.powerfast.downloader.MainActivity.ACTION_PICK_STREAM -> {
                 val token = intent.getLongExtra(com.powerfast.downloader.MainActivity.EXTRA_STREAM_TOKEN, -1)
                 val p = com.powerfast.downloader.integration.StreamHandoff.take(token) ?: return null
@@ -66,6 +91,7 @@ object IncomingCapture {
                 if (looksLikeTorrent(data, intent.type)) {
                     return Incoming.Torrent(com.powerfast.torrent.TorrentSource.ContentUri(data.toString()))
                 }
+                streamFromView(intent.dataString, intent.type)?.let { return it }
             }
             Intent.ACTION_SEND -> {
                 @Suppress("DEPRECATION")

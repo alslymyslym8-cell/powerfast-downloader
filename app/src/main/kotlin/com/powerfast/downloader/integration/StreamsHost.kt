@@ -109,12 +109,39 @@ class StreamsHost(context: Context) {
         scope.launch { restore() }
     }
 
+    private val transport = DownloadsShared.transport(app)
+
     suspend fun probe(url: String, headers: Map<String, String>): StreamProbe =
         try {
             engine.probe(url, headers)
         } catch (e: Exception) {
             StreamProbe(null, Refusal(RefusalReason.MALFORMED, e.message ?: e.javaClass.simpleName))
         }
+
+    /**
+     * Reads the first 4 KiB of [url] (Range 0-4095; a server that ignores ranges is read up to that size and
+     * closed) and says whether it is an HLS playlist or a DASH MPD by its signature. Null on any error.
+     * Used when the Content-Type says nothing (text/plain, octet-stream) — bug-streams 0.3.0.
+     */
+    suspend fun sniff(url: String, headers: Map<String, String>): StreamRouting.Kind? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val call = transport.newCall(com.powerfast.core.transport.TransportRequest(url, 0, SNIFF_BYTES - 1L, headers = headers))
+        try {
+            call.execute().use { r ->
+                if (r.code !in 200..299) return@withContext null
+                val out = java.io.ByteArrayOutputStream(SNIFF_BYTES)
+                val buf = ByteArray(4096)
+                while (out.size() < SNIFF_BYTES) {
+                    val n = r.body.read(buf, 0, minOf(buf.size, SNIFF_BYTES - out.size()))
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                }
+                call.cancel()
+                StreamRouting.kindOfBody(out.toByteArray())
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
 
     /** Starts the chosen streams and persists the request. Returns the job id. */
     suspend fun start(
@@ -212,6 +239,8 @@ class StreamsHost(context: Context) {
     }
 
     companion object {
+        private const val SNIFF_BYTES = 4096
+
         val ACTIVE = setOf(StreamJobState.QUEUED, StreamJobState.RESOLVING, StreamJobState.DOWNLOADING, StreamJobState.MERGING)
 
         fun defaultName(url: String): String {

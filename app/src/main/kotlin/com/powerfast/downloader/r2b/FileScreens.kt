@@ -253,7 +253,7 @@ internal fun StorageScreen(onBack: () -> Unit) {
             // Part files are named by an internal id, so "in use" cannot be told per file: they count as in use while anything is unfinished.
             val names = if (unfinished == 0) emptySet() else dirs.flatMap { it.list()?.toList() ?: emptyList() }.toSet()
             temp = TempFiles.scan(dirs, setOf(".part"), names)
-            breakdown = StorageInfo.breakdown(File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PowerFast")) { NameTemplate.typeOf(it.substringAfterLast('.', ""), null) }
+            breakdown = StorageInfo.breakdown(File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PowerFast"), typeOf = { n -> NameTemplate.typeOf(n.substringAfterLast('.', ""), null) })
         }
     }
     R2bScreen(title = stringResource(R.string.r2b_storage_title), onBack = onBack) { padding ->

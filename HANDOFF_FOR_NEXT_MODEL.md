@@ -90,3 +90,6 @@ No password, signing key, keystore or access token has been created or stored an
 - main now has: R1a inc 1–2, R1b torrent/streams/browser, :discovery + discovery-fix, :updater (wired; needs a public update URL from the sponsor).
 - Running teams: R1a A (r1a-inc3, C1), R1a B (r1a-team-b, A*/B*/IN), R1a C (r1a-team-c, C2–C9), R1b (team-r1b-complete), protocols (feat-protocols), media (feat-media), R2a, R2b, R3, R4, R5 (team-*), emulator harness + real-app smoke (powercut-emulator). Brief: /home/claude/r1a/TEAM_BRIEF.md (copy on project-docs r1a/).
 - CI: artifact storage quota hit → APKs published from the build job; device tests hand over via the Actions cache.
+
+## Rule (sponsor, 2026-11-25 06:08): limit fallback
+If any agent stops because the Fable 5.2 (or any) model limit is reached, do NOT redo or reset its branch. Start a NEW agent with model `opus` (Opus 5.5) on the SAME worktree/branch, telling it to read `git log`, its coverage file and docs/ first and continue from the last pushed commit. Never delete a branch or force-push.

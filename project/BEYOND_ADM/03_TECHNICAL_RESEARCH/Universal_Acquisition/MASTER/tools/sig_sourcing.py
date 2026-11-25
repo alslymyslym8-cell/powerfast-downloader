@@ -50,7 +50,7 @@ for mt, e in TIKA.items():
         tika_rules(mg['rules'], mt)
 
 NUM = {'byte': (1, 'big'), 'beshort': (2, 'big'), 'leshort': (2, 'little'), 'belong': (4, 'big'), 'lelong': (4, 'little'), 'bequad': (8, 'big'), 'lequad': (8, 'little'), 'short': (2, 'little'), 'long': (4, 'little')}
-MAGDIR = '/tmp/d105src/filemagic/magic/Magdir/'
+MAGDIR = S + 'libmagic_bbffb78/Magdir/'   # review 2 R2-L2: snapshot of file/file @bbffb78 kept in the project record (SHA256SUMS beside it)
 nmag = 0
 if os.path.isdir(MAGDIR):
     for fn in os.listdir(MAGDIR):
@@ -84,14 +84,13 @@ def clause_sourced(n, hexs):
         b = bytes.fromhex(hexs)
     except ValueError:
         return None
+    found = set()
     for lo, hi, v, o in SRC:
-        if len(b) < 2 and len(v) > 1:
-            pass
         for start in range(lo, hi + 1):
             k = n - start
             if 0 <= k and v[k:k + len(b)] == b and len(b) >= min(2, len(v)):
-                return o
-    return None
+                found.add(o); break
+    return found or None
 
 rows = []; stats = {'SOURCED': 0, 'PARTLY SOURCED': 0, 'UNSOURCED': 0}
 for x in A.rd('signatures.csv'):
@@ -104,20 +103,22 @@ for x in A.rd('signatures.csv'):
         if m.group(1).startswith('-'):
             res.append(None); continue  # tail clauses: no fixed-offset source format here
         lo = int(m.group(1)); hi = int(m.group(2) or lo)
-        o = None
+        o = set()
         for n in ([lo] if hi == lo else range(lo, min(hi, lo + 64) + 1)):
-            o = clause_sourced(n, m.group(3))
-            if o:
-                break
+            o |= clause_sourced(n, m.group(3)) or set()
         if not o and hi > lo:
-            o = clause_sourced(0, m.group(3))
-        res.append(o)
+            o = clause_sourced(0, m.group(3)) or set()
+        res.append(o or None)
     ok = sum(1 for r in res if r)
-    st = 'SOURCED' if ok == len(res) else ('PARTLY SOURCED' if ok else 'UNSOURCED')
+    # review 2 R2-M1: a rule is SOURCED only when ONE source entry (same Tika type or same libmagic Magdir file) carries every clause
+    common = set.intersection(*[r for r in res]) if ok == len(res) and res else set()
+    cross = ok == len(res) and not common
+    st = 'SOURCED' if common else ('PARTLY SOURCED' if ok else 'UNSOURCED')
+    res = [(', '.join(sorted(common)) if common else ', '.join(sorted(r)[:3]) + (' …' if len(r) > 3 else '')) if r else None for r in res]
     stats[st] += 1
     rows.append({'discovery_signature_id': x['id'], 'format_id': x['format_id'], 'clauses': x['clauses'], 'confidence_in_code': x['confidence'],
                  'source_check': st, 'matched_sources': ' | '.join(r or '—' for r in res),
-                 'evidence_class': 'C (rule bytes found verbatim in %s)' % ('Tika and/or libmagic' if st == 'SOURCED' else 'part of the clauses only') if st != 'UNSOURCED' else 'F (no primary source found; model knowledge until verified)',
+                 'evidence_class': 'C (every clause found verbatim in one Tika type or one libmagic file)' if st == 'SOURCED' else ('F (clauses match only rules of different, unrelated source entries — coincidence of bytes, not a source)' if cross else ('F (only part of the clauses found in a source)' if st == 'PARTLY SOURCED' else 'F (no primary source found; model knowledge until verified)')),
                  'action_for_discovery_owner': '' if st == 'SOURCED' else 'cite a primary specification for the unmatched clause(s) or mark the rule unverified in signatures.csv before the R1a exit (review D105 H-1)',
                  'note': x['note']})
 wcsv(M + 'DISCOVERY_SIGNATURE_SOURCING_D105.csv', rows, list(rows[0].keys()))

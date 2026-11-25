@@ -1,7 +1,7 @@
 {
 "stats": {
-"SOURCED": 335,
-"PARTLY SOURCED": 48,
+"SOURCED": 327,
+"PARTLY SOURCED": 56,
 "UNSOURCED": 87
 },
 "magic_rules": 10384,
@@ -273,7 +273,7 @@
 "SOURCED"
 ],
 "bmp": [
-"SOURCED"
+"PARTLY SOURCED"
 ],
 "tiff": [
 "SOURCED"
@@ -285,7 +285,7 @@
 "SOURCED"
 ],
 "cur": [
-"SOURCED"
+"PARTLY SOURCED"
 ],
 "icns": [
 "SOURCED"
@@ -358,6 +358,7 @@
 "UNSOURCED"
 ],
 "pbm": [
+"PARTLY SOURCED",
 "SOURCED",
 "UNSOURCED"
 ],
@@ -447,7 +448,7 @@
 "UNSOURCED"
 ],
 "bzip2": [
-"SOURCED"
+"PARTLY SOURCED"
 ],
 "xz": [
 "SOURCED"
@@ -781,7 +782,7 @@
 "SOURCED"
 ],
 "dbase": [
-"SOURCED"
+"PARTLY SOURCED"
 ],
 "pcap": [
 "SOURCED",
@@ -865,7 +866,7 @@
 "SOURCED"
 ],
 "ebu-stl": [
-"SOURCED"
+"PARTLY SOURCED"
 ]
 }
 }

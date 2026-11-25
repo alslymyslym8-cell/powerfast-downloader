@@ -8,7 +8,11 @@ enum class DownloadState { QUEUED, PROBING, RUNNING, PAUSED, WAITING_NETWORK, WA
 /** Why a task stopped; shown by the error explainer (ErrorExplainer artboard). */
 enum class FailureKind { NETWORK, HTTP, LINK_EXPIRED, NO_SPACE, STORAGE_DENIED, CHECKSUM_MISMATCH, SIZE_CHANGED, PROXY_FAILED_CLOSED, CANCELLED_BY_USER, UNKNOWN,
     /** A login/portal web page came back instead of the file (API §2.1a). Added in R1a increment 1. */
-    CAPTIVE_PORTAL }
+    CAPTIVE_PORTAL,
+    /** Discovery (D-105) found a resource this build has no engine for. Added in R1a increment 3. */
+    UNSUPPORTED_RESOURCE,
+    /** Discovery found DRM or another protection; the app does not circumvent it. Added in R1a increment 3. */
+    PROTECTED }
 
 enum class NetworkRule { ANY, WIFI_ONLY, UNMETERED_ONLY }
 
@@ -74,6 +78,27 @@ data class DownloadItem(
     val mirrors: List<String> = emptyList(),
     /** Proxy-manager entry chosen for this task; null = default proxy setting, "direct" = no proxy. */
     val proxyName: String? = null,
+    // ---- R1a increment 3 (defaulted, keep new fields last) ----
+    val speedLimitBytesPerSecond: Long? = null,
+    /** First time the transfer started (ADM-0162). */
+    val startedAtMillis: Long? = null,
+    /** The user chose "start now": the daily window is ignored for this task until it stops. */
+    val startNowOverride: Boolean = false,
+    /** Non-secret request headers of the task (User-Agent, Referer, …). Cookies and Authorization are never listed. */
+    val headers: Map<String, String> = emptyMap(),
+)
+
+/** Changes to an existing, unfinished download (C-0088 edit). Null = leave as it is. */
+data class EditRequest(
+    val fileName: String? = null,
+    val connections: Int? = null,
+    /** 0 = remove the limit. */
+    val speedLimitBytesPerSecond: Long? = null,
+    val networkRule: NetworkRule? = null,
+    /** "<algo>:<hex>"; "" = remove. */
+    val checksum: String? = null,
+    /** Replaces the non-secret headers; secret headers (Cookie, Authorization) given here replace the stored ones. */
+    val headers: Map<String, String>? = null,
 )
 
 data class ProbeResult(
@@ -182,4 +207,24 @@ interface DownloadsApi {
 
     /** Diagnostic report (AR-09): recent redacted events + device info, JSON, no secrets. */
     suspend fun diagnosticReport(): String = throw UnsupportedOperationException("diagnosticReport")
+
+    // ---- R1a increment 3, list and details lane (default implementations keep other implementations compiling) ----
+
+    /** "Start now" (B-0596 override): starts a waiting task and ignores the daily window for it until it stops. */
+    suspend fun startNow(id: Long): Unit = resume(id)
+
+    /** Edits an unfinished download (a running one is paused first and continues afterwards). */
+    suspend fun edit(id: Long, change: EditRequest): Unit = throw UnsupportedOperationException("edit")
+
+    /** Downloads the file again from zero (C-0085). A finished file on disk is kept; the new copy follows the file-exists policy. */
+    suspend fun redownload(id: Long): Unit = retry(id)
+
+    /** Removes finished entries from the list, never their files (C-0060). Returns how many were removed. */
+    suspend fun clearFinished(): Int = throw UnsupportedOperationException("clearFinished")
+
+    /** False when the finished file is no longer where it was published (C-0122). Null = not finished / unknown. */
+    suspend fun fileExists(id: Long): Boolean? = null
+
+    /** "Force start" (A-0518, C-0124): this task runs now even when the parallel limit is reached, until it stops. */
+    suspend fun forceStart(id: Long): Unit = startNow(id)
 }

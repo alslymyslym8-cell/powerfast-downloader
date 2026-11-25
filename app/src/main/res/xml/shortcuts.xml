@@ -12,4 +12,16 @@
             android:targetClass="com.powerfast.downloader.MainActivity"
             android:targetPackage="com.powerfast.downloader" />
     </shortcut>
+    <!-- R1a team B, B-0063: "Add several links". -->
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="add_several"
+        android:shortcutLongLabel="@string/r1ab_shortcut_batch_long"
+        android:shortcutShortLabel="@string/r1ab_shortcut_batch_short">
+        <intent
+            android:action="com.powerfast.downloader.action.BATCH"
+            android:targetClass="com.powerfast.downloader.r1ab.R1abActivity"
+            android:targetPackage="com.powerfast.downloader" />
+    </shortcut>
 </shortcuts>

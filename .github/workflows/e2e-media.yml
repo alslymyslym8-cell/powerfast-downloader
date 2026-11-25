@@ -69,6 +69,11 @@ jobs:
               targets = [{"ref": os.environ.get("GITHUB_SHA"), "label": branch, "shim": "auto"}]
           else:
               targets = json.load(open("tools/e2e-media/targets.json"))
+              # optional targets (the bug branches) only when they exist on the remote
+              import subprocess
+              def exists(ref):
+                  return subprocess.run(["git", "ls-remote", "--exit-code", "--heads", "origin", ref], capture_output=True).returncode == 0
+              targets = [t for t in targets if not t.get("optional") or exists(t["ref"])]
           inc = [dict(t, api=a) for t in targets for a in apis]
           print(json.dumps(inc, indent=1))
           open(os.environ["GITHUB_OUTPUT"], "a").write("matrix=%s\n" % json.dumps({"include": inc}))

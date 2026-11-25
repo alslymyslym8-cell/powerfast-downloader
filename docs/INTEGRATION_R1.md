@@ -29,7 +29,10 @@ Checks run locally after all merges:
 | 8 | bug-browser (03cc2d7, not 0c14ba3) | 4a461c3 | ci.yml, AndroidManifest.xml, DEPENDENCIES.md |
 | 9 | audit-engine (bfe7121) | efa2c9b | OkHttpTransport.kt, DownloadsApiImpl.kt, TaskRunner.kt, Publisher.kt |
 | 10 | bug-streams (8f1c879) | 764a288 | MainActivity.kt, BrowserBridge.kt, AddViewModel.kt, BrowserController.kt, StreamsEngine.kt, StreamMergeService.kt |
-| – | follow-ups | | strings layout of bug-streams, D-116 UI removal, first-run dialog order, version |
+| – | follow-ups | | strings layout of bug-streams, D-116 UI removal, first-run dialog order, version, D-118 |
+| 11 | audit-static (f86d18e) | 0b81b58 | StreamMergeService.kt |
+| 12 | feat-media (ffbadaf) | b8e3768 | ci.yml, DEPENDENCIES.md, libs.versions.toml, settings.gradle.kts |
+| 13 | e2e-media (c2f26df) | f46de7d | none |
 
 ## 2. Conflicts and how each was resolved
 
@@ -95,6 +98,26 @@ Checks run locally after all merges:
 - **D-116**: team B's "Download tools" no longer shows move (A-0543, A-0544), force start (A-0518), link refresh/replace (A-0142, A-0143), name/connections/speed/network/headers edit (A-0028, A-0272) or hashes (A-0094, B-0502). Team A's dialogs are the single UI. Team B's engine logic (`DownloadsExtrasApi` moveBy/moveTo*, hash, edit, auto-hash, OverrideStore force) is unchanged. The screen keeps team B's own rows: per-download proxy, folder, completion action, APK install, source page.
 - **First-run dialogs one after the other**: `R1acNav.firstLaunchPending` (set from prefs in `R1acLive.start`) replaces Team C's local state. AppRoot's notification rationale and the Android 8–9 storage request wait until the first-launch notice is closed.
 
+### D-118 (lead decisions, after merge 10)
+- **Digit style**: only Team C's Appearance setting remains. Team B's Advanced "١٢٣" row and `Fmt.arabicDigits` are removed, and `Fmt` converts with `R1acLive.digits` only. Team B screens format numbers with `Fmt.num`. If a user had chosen team B's "arabic", it is copied once into Team C's setting (only when that was never set), and team B's option is reset. Team B's parsing of Arabic-Indic digits in number fields (`Numerals.toLatin`) is unchanged.
+- **Quick Settings tiles**: team B's `CaptureTile` (B-0167) is removed from the code, the manifest and the strings (`r1ab_tile_label`). Team C's two configurable tiles remain; tile 2 defaults to "Add download". The file `r1ab/CaptureTile.kt` now holds only `BrowserShareActivity`.
+- **Categories**: Team C's `Categories` / `Routing` is now the only category system. Team B's auto-category rules (B-0551) were added to it: their extra extensions (m2ts, vob, mka, aiff, avif, heif, azw3, md, srt, ass, vtt, lz, lzma, apkm, pkg) joined the built-in lists, and their MIME-type fallback (`Categories.byMime`) applies when the extension is unknown. `StorageRouter` passes the server MIME type. Where team B and Team C disagree on an extension, Team C wins (`img` → Programs).
+  - Team B's "catalogue by type" switch is removed. If it was on, it is copied once into Team C's cataloguing and then reset.
+  - `TaskRunner` passes `catalogByType = false`.
+  - The batch screen's preview and category chips use Team C's categories, so the folder names match (Programs, Others).
+
+### 11 · audit-static
+- `StreamMergeService`: the same startForeground guard for the fourth time (STATIC-3). One guard is kept (`catch (e: Exception)`, log, `stopSelf()`). The rest are new files (`.github/workflows/static-analysis.yml`, `config/detekt`, `config/static`, docs).
+
+### 12 · feat-media
+- Only the modules are merged (`:media-core`, `:media`); they are **not wired into :app**, and `app/build.gradle.kts` has no media dependency.
+- `settings.gradle.kts` and `libs.versions.toml` got union resolutions.
+- `ci.yml`: integrate-r1's build and protocols jobs are kept, with feat-media's own `media` job added between them. Its licence-scan additions merged cleanly. Its strings are already Arabic in values/.
+
+### 13 · e2e-media
+- The committed `tools/e2e-media/__pycache__/*.pyc` is dropped, and `__pycache__/` and `*.pyc` were added to `.gitignore`.
+- `integrate-r1` is added as an optional target in `tools/e2e-media/targets.json` and to the workflow's push branches.
+
 ## 3. Fixes from the lead's list
 - S-13 (R1abActivity not exported), S-18 (WebDAV redirect guard): done, see above.
 - Single interceptor (S-01 + ENGINE-5): done.
@@ -112,16 +135,19 @@ Checks run locally after all merges:
 8. **S-02 + bug-streams redirects**: credentials are bound to the URL as typed. A manifest that redirects to a CDN on another site gets no Cookie on its segments (intended; tell the sponsor if a site breaks).
 9. **Lint step** (`:app:lintDebug`, `checkDependencies = true`) never ran. It is non-blocking (`|| true`, `abortOnError = false`), but `:app:assembleRelease` in the same step is blocking.
 10. **bug-discovery UI** (`IdentificationUi.kt`) and the AddSheet/DetailsScreen hooks were never compiled by anyone.
-11. Duplicate settings that still exist by design (see §5) could confuse a reviewer, but they compile.
+11. D-118 one-time migrations in `R1ab.init`: they suspend on `options.first { … }`, and `R1acStore.K_CATALOGUING` / `K.NUMERALS` are read from :app.
+12. New CI jobs that have never run: `media` (:media-core tests, :media assemble/lint/androidTest APK) and `static-analysis.yml`. The e2e-media workflow now also runs on pushes to integrate-r1.
+13. Unused code left in place (warnings only): team B's `categoryLabel`, core `r1ab.Categories`, unused imports in `CaptureTile.kt`, and the strings of the removed team B rows.
 
 ## 5. Left for the lead (behaviour, not compile)
-- There are two digit-style settings (team B Advanced → "١٢٣", Team C Appearance → Western/Arabic-Indic/Persian). The code now converts once. Pick one UI.
-- There are three Quick Settings tiles (team B "Add download", Team C tile 1 and 2). Consider dropping team B's.
-- There are two cataloguing features (team B `catalogByType`, Team C category routing). Team B's sub-folder wins when it is set.
+- Digit style, tiles and categories: decided in D-118 and done (see §2).
+- Team B's own default folder (`EngineOptions.defaultFolder`, a sub-folder of Download/PowerFast) still wins over Team C's default-folder and category routing when it is set (Publisher rule). This could be unified later.
 - UI-18 (open): with two panes, changing tab keeps the details on the right.
 - Crash-note prompt (C-0435) can still appear together with the notification rationale on the run after a crash. The first-launch notice and the rationale are sequenced.
 
 ## 6. Branches still to merge and expected conflict areas
+
+All branches named so far are merged (audit-static, feat-media and e2e-media in §2 merges 11–13). The notes below were written before those merges and are kept for the record.
 - **audit-static** (f86d18e): `StreamMergeService.kt`, the same startForeground guard as audit-android and bug-streams. Keep one; the current code already has the guard. The rest are new files (`.github/workflows/static-analysis.yml`, `config/detekt`, `config/static`), so no conflict.
 - **feat-media** (ffbadaf): `settings.gradle.kts` (adds `:media-core`, `:media` at the end), `gradle/libs.versions.toml` (androidx test runner/ext-junit), `.github/workflows/ci.yml` (job or steps; the build job now ends with the r1b schema step and the ANDROID release/lint step, then the protocols job), and `docs/DEPENDENCIES.md`. If it wires into :app later: AppRoot/Details (two-pane block) and the strings layout (values/ Arabic).
 - **e2e-media** (c2f26df): new files only (workflow, tools/e2e-media). It contains a committed `__pycache__/*.pyc`; drop it when merging. Its targets expect the debug seams that are now on integrate-r1 (`PF-DISCOVERY` log tag, `PfStreams` tag, `IncomingCapture.ACTION_DEBUG_PICK_STREAM`, browser debug receiver).

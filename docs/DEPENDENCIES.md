@@ -27,3 +27,8 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 `:discovery` (D-105) adds no dependency: Kotlin stdlib at runtime, the JUnit BOM above for its tests.
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
+
+## R1a Team C (r1ac)
+
+No new dependency. The widget, tiles, SAF folders, notifications and settings pages use the Android framework and the
+libraries already listed (AndroidX Core, Activity, Lifecycle, Compose Material 3, Material Icons).

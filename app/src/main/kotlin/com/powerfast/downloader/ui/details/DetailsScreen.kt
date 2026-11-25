@@ -101,6 +101,7 @@ fun DetailsScreen(
                 },
                 actions = {
                     if (item != null) {
+                        com.powerfast.downloader.r1ac.R1acFileAction(item) // R1a Team C: rename / change folder (C-0297, C-0299)
                         IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete)) }
                     }
                 },

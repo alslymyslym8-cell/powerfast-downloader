@@ -199,6 +199,9 @@ fun R1acRootEffects(items: List<DownloadItem>, onOpenSettings: () -> Unit, onOpe
         Box(Modifier.size(1.dp).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = announcement })
     }
 
+    // C-0302: files deleted outside the app are looked for when the app opens (marked or removed per the setting).
+    LaunchedEffect(Unit) { runCatching { R1acMissing.refresh(context.applicationContext) } }
+
     if (R1acNav.openSettings) {
         LaunchedEffect(Unit) { R1acNav.openSettings = false; onOpenSettings() }
     }

@@ -216,6 +216,20 @@ fun R1acAddExtras() {
     }
 }
 
+/** Toolbar button that opens [R1acRenameMoveDialog]; shows "file missing" in its label when the file is gone (C-0302). */
+@Composable
+fun R1acFileAction(item: DownloadItem) {
+    var open by remember { mutableStateOf(false) }
+    val missing = item.id in R1acMissing.ids
+    IconButton(onClick = { open = true }) {
+        Icon(
+            Icons.Filled.FolderOpen,
+            contentDescription = stringResource(R.string.r1ac_file_title) + if (missing) ", " + stringResource(R.string.r1ac_files_missing) else "",
+        )
+    }
+    if (open) R1acRenameMoveDialog(item) { open = false }
+}
+
 /**
  * RenameMove.dc.html (C-0297, C-0299) for one download. Other screens open it with one line:
  * `R1acRenameMoveDialog(item, onDismiss)`.

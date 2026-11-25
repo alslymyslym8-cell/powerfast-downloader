@@ -224,7 +224,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
 
     private fun pauseInternal(id: Long) {
         val t = rt.mutate(id, { it.state in Scheduler.WORK_STATES }) {
-            it.copy(state = DownloadState.PAUSED.name, nextRetryAt = null)
+            it.copy(state = DownloadState.PAUSED.name, nextRetryAt = null, waitReason = null)
         }
         rt.overrides.remove(id)
         if (t != null) rt.scheduler.runner(id)?.stop(TaskRunner.Stop.USER_PAUSE)

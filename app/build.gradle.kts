@@ -94,6 +94,8 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)
+    // R1a increment 3: JVM tests of the list logic (test classpath only).
+    testImplementation(libs.junit4)
 }
 
 licenseReport {

@@ -184,3 +184,108 @@ class SiteProfilesTest {
         assertTrue(SiteProfiles.decode("").isEmpty())
     }
 }
+
+class TorrentLinkRulesTest {
+    private val rules = com.powerfast.torrent.logic.TorrentLinkRules
+
+    @Test fun `torrent link by ending or by type`() {
+        assertTrue(rules.looksLikeTorrentLink("https://example.org/files/Ubuntu.TORRENT?x=1#y", null))
+        assertTrue(rules.looksLikeTorrentLink(" http://example.org/dl?id=7 ", "application/x-bittorrent; charset=binary"))
+        assertFalse(rules.looksLikeTorrentLink("https://example.org/dl?id=7", "application/octet-stream"))
+        assertFalse(rules.looksLikeTorrentLink("https://example.org/a.zip?name=x.torrent", null))
+        assertFalse(rules.looksLikeTorrentLink("ftp://example.org/a.torrent", null))
+        assertFalse(rules.looksLikeTorrentLink("magnet:?xt=urn:btih:abc", "application/x-bittorrent"))
+        assertFalse(rules.looksLikeTorrentLink("https://site.torrent", null))
+    }
+
+    @Test fun `torrent bytes are one dictionary with an info key`() {
+        val good = "d8:announce18:http://t.example/a4:infod6:lengthi1e4:name1:a12:piece lengthi16384e6:pieces0:ee".toByteArray()
+        assertTrue(rules.looksLikeTorrentFile(good))
+        assertFalse(rules.looksLikeTorrentFile("<html><body>Please sign in</body></html>".toByteArray()))
+        assertFalse(rules.looksLikeTorrentFile("d3:foo3:bar3:baz3:quxe".toByteArray()))
+        assertFalse(rules.looksLikeTorrentFile(ByteArray(0)))
+        assertFalse(rules.looksLikeTorrentFile(good.copyOf(good.size - 2)))
+    }
+
+    @Test fun `display name from the link`() {
+        assertEquals("Ubuntu 24.04", rules.displayName("https://example.org/f/Ubuntu%2024.04.torrent?x=1"))
+        assertEquals("a+b", rules.displayName("https://example.org/a+b.torrent"))
+        assertNull(rules.displayName("https://example.org/"))
+        assertNull(rules.displayName("https://example.org/.torrent"))
+    }
+}
+
+class TorrentRecordTableTest {
+    private val idA = "a".repeat(40)
+    private val idB = "b".repeat(40)
+
+    private class FakeTable : com.powerfast.torrent.logic.TorrentRecordTable {
+        val rows = LinkedHashMap<String, com.powerfast.torrent.logic.TorrentRecord>()
+        var failUpsert = false
+        override fun upsert(record: com.powerfast.torrent.logic.TorrentRecord) {
+            if (failUpsert) throw IllegalStateException("table down")
+            rows[record.id] = record
+        }
+        override fun delete(id: String) { rows.remove(id) }
+        override fun get(id: String) = rows[id]
+        override fun all() = rows.values.toList()
+    }
+
+    private fun record(id: String, added: Long = 1) = com.powerfast.torrent.logic.TorrentRecord(
+        id = id, addedAtMillis = added, savePath = "/data/$id", userPaused = true, comment = "line one\nline two",
+        seeding = SeedingOverride(seed = false, ratioLimit = 1.5, timeLimitMinutes = 10, action = SeedLimitAction.REMOVE),
+        publishedUris = listOf("content://x/1", "content://x/2"), publishedFiles = setOf(3, 1),
+        downloadLimit = 100, uploadLimit = 200, completedAtMillis = 7, creationDateSeconds = 9, createdBy = "tool",
+    )
+
+    @Test fun `old meta files move into the table once and are deleted`(@org.junit.jupiter.api.io.TempDir dir: java.io.File) {
+        val files = com.powerfast.torrent.logic.TorrentStore(dir)
+        files.writeRecord(record(idA))
+        files.writeResume(idA, byteArrayOf(1, 2, 3))
+        assertTrue(files.metaFile(idA).isFile)
+
+        val table = FakeTable()
+        val store = com.powerfast.torrent.logic.TorrentStore(dir, table)
+        assertEquals(record(idA), table.get(idA))
+        assertFalse(store.metaFile(idA).exists())
+        assertEquals(record(idA), store.readRecord(idA))
+        assertEquals(listOf(idA), store.ids())
+    }
+
+    @Test fun `a row already in the table is not overwritten by an old file`(@org.junit.jupiter.api.io.TempDir dir: java.io.File) {
+        com.powerfast.torrent.logic.TorrentStore(dir).writeRecord(record(idA, added = 1))
+        val table = FakeTable()
+        table.upsert(record(idA, added = 99))
+        com.powerfast.torrent.logic.TorrentStore(dir, table)
+        assertEquals(99L, table.get(idA)?.addedAtMillis)
+    }
+
+    @Test fun `a failing table keeps the old file readable`(@org.junit.jupiter.api.io.TempDir dir: java.io.File) {
+        com.powerfast.torrent.logic.TorrentStore(dir).writeRecord(record(idA))
+        val table = FakeTable().apply { failUpsert = true }
+        val store = com.powerfast.torrent.logic.TorrentStore(dir, table)
+        assertTrue(store.metaFile(idA).isFile)
+        assertEquals(record(idA), store.readRecord(idA))
+    }
+
+    @Test fun `writes and deletes go to the table`(@org.junit.jupiter.api.io.TempDir dir: java.io.File) {
+        val table = FakeTable()
+        val store = com.powerfast.torrent.logic.TorrentStore(dir, table)
+        store.writeRecord(record(idB))
+        store.writeResume(idB, byteArrayOf(9))
+        assertFalse(store.metaFile(idB).exists())
+        assertEquals(record(idB), table.get(idB))
+        store.delete(idB)
+        assertNull(table.get(idB))
+        assertFalse(store.resumeFile(idB).exists())
+    }
+
+    @Test fun `entity mapping round trip`() {
+        val m = com.powerfast.torrent.data.TorrentMetaMapping
+        val full = record(idA)
+        assertEquals(full, m.toRecord(m.toEntity(full)))
+        val bare = com.powerfast.torrent.logic.TorrentRecord(id = idB, addedAtMillis = 5, savePath = "/p")
+        assertEquals(bare, m.toRecord(m.toEntity(bare)))
+        assertEquals("1,3", m.toEntity(full).publishedFiles)
+    }
+}

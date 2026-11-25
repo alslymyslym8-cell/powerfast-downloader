@@ -28,6 +28,9 @@ sealed interface ProbeUi {
 sealed interface AddRoute {
     data class Magnet(val uri: String) : AddRoute
     data class Stream(val url: String, val headers: Map<String, String>, val fileName: String?) : AddRoute
+
+    /** r1b (A-0293): an http(s) link to a .torrent file; fetched, then opened in the torrent add dialog. */
+    data class TorrentLink(val url: String, val headers: Map<String, String>) : AddRoute
 }
 
 /** Hash algorithms offered in the add sheet; [hexLength] validates the pasted value. */
@@ -126,6 +129,10 @@ class AddViewModel : ViewModel() {
                 route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
                 return@launch
             }
+            if (com.powerfast.torrent.logic.TorrentLinkRules.looksLikeTorrentLink(url, null)) {
+                route = AddRoute.TorrentLink(url.trim(), headers())
+                return@launch
+            }
             runProbe()
         }
     }
@@ -146,6 +153,11 @@ class AddViewModel : ViewModel() {
         if (done != null && StreamHandoff.isManifest(done.result.finalUrl, done.result.mimeType)) {
             // Content-Type says HLS / DASH (application/vnd.apple.mpegurl, application/x-mpegURL, application/dash+xml).
             route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
+            return
+        }
+        if (done != null && com.powerfast.torrent.logic.TorrentLinkRules.looksLikeTorrentLink(done.result.finalUrl, done.result.mimeType)) {
+            // Content-Type application/x-bittorrent, or a redirect that ends in .torrent.
+            route = AddRoute.TorrentLink(url.trim(), headers())
             return
         }
         if (done != null && name.isBlank()) name = done.result.fileName

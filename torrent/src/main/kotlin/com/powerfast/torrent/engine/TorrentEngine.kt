@@ -110,7 +110,13 @@ class TorrentEngine(
     private val settingsState = MutableStateFlow(SettingsCodec.decode(prefs.all.mapValues { it.value.toString() }))
     override val settings: Flow<TorrentSettings> = settingsState.asStateFlow()
 
-    private val store = TorrentStore(File(app.filesDir, "torrent"))
+    // r1b: records live in Room (torrent.db); the file store stays the fallback if the database cannot be opened.
+    private val store = TorrentStore(
+        File(app.filesDir, "torrent"),
+        runCatching { com.powerfast.torrent.data.RoomRecordTable.open(app) as com.powerfast.torrent.logic.TorrentRecordTable }
+            .onFailure { Log.e("PfTorrent", "torrent.db unavailable, using files", it) }
+            .getOrNull(),
+    )
     private val saveRoot = File(app.getExternalFilesDir(null) ?: app.filesDir, "torrents")
     private val cacheDir = File(app.cacheDir, "torrent").apply { mkdirs() }
     private val network = NetworkWatcher(app)

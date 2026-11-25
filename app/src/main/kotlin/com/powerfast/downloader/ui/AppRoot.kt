@@ -193,6 +193,18 @@ fun AppRoot(
             when (val r = addRoute ?: return@LaunchedEffect) {
                 is AddRoute.Magnet -> torrentAdd = TorrentSource.Magnet(r.uri)
                 is AddRoute.Stream -> streamPick = StreamPick(r.url, r.headers, r.fileName)
+                is AddRoute.TorrentLink -> scope.launch {
+                    // r1b (A-0293): fetch the .torrent through the shared transport, then show the torrent dialog.
+                    launch { snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_fetching), duration = SnackbarDuration.Short) }
+                    try {
+                        torrentAdd = com.powerfast.downloader.integration.TorrentUrl.fetch(context, r.url, r.headers)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        snackbar.currentSnackbarData?.dismiss()
+                        snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_failed))
+                    }
+                }
             }
             addOpen = false
             addVm.consumeRoute()

@@ -36,7 +36,8 @@ import kotlinx.coroutines.launch
 class TorrentWork(context: Context) : HostedWork {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val engine = TorrentEngine(app)
+    // r1b: finished files are published by the downloads module (same rules as HTTP downloads).
+    val engine = TorrentEngine(app, publisherOverride = SharedTorrentPublisher(app))
 
     private val pinned = MutableStateFlow(false)
     @Volatile private var pinnedUntil = 0L

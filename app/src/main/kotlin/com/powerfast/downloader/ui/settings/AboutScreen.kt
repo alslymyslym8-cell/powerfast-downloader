@@ -66,6 +66,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp),
             )
+            UpdateCheckRow()
             SectionTitle(stringResource(R.string.about_open_source))
             COMPONENTS.forEach { (name, licence) ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).semantics(mergeDescendants = true) {}) {

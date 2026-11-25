@@ -70,3 +70,23 @@ object AdListJobRules {
         else -> Decision.UPDATE
     }
 }
+
+/** Result of reading Settings.proxy from the main process: [Known] (spec may be null = no proxy) or nothing. */
+sealed interface ProxyRead {
+    data class Known(val spec: String?) : ProxyRead
+}
+
+sealed interface ProxyDecision {
+    /** The setting is unknown: refuse every page request (never "no proxy" by default). */
+    data object Block : ProxyDecision
+    /** Apply [spec] to WebView (null/blank = no proxy configured by the user). */
+    data class Apply(val spec: String?) : ProxyDecision
+}
+
+/** ADR-019 SR-7 for the browser: an unreadable or timed-out setting blocks pages; it is never treated as direct. */
+object BrowserProxyRules {
+    fun decide(read: ProxyRead?): ProxyDecision = when (read) {
+        null -> ProxyDecision.Block
+        is ProxyRead.Known -> ProxyDecision.Apply(read.spec?.trim()?.takeIf { it.isNotEmpty() })
+    }
+}

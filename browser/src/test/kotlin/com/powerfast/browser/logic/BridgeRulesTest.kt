@@ -86,3 +86,15 @@ class OverlayExtrasTest {
         assertEquals(null, c.fraction)
     }
 }
+
+class BrowserProxyRulesTest {
+    @Test fun unknownSettingBlocks() {
+        assertEquals(ProxyDecision.Block, BrowserProxyRules.decide(null))
+    }
+
+    @Test fun knownSettingIsApplied() {
+        assertEquals(ProxyDecision.Apply("socks5://10.0.0.1:1080"), BrowserProxyRules.decide(ProxyRead.Known(" socks5://10.0.0.1:1080 ")))
+        assertEquals(ProxyDecision.Apply(null), BrowserProxyRules.decide(ProxyRead.Known(null)))
+        assertEquals(ProxyDecision.Apply(null), BrowserProxyRules.decide(ProxyRead.Known("  ")))
+    }
+}

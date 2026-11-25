@@ -17,6 +17,9 @@ interface BrowserEngine {
     /** WebView proxy override from ProxyResolver / Settings.proxy (ADR-019). Callback false = not applied (fail closed). */
     fun setProxy(rule: String?, onResult: (Boolean) -> Unit)
 
+    /** ADR-019: refuse every request until the next successful [setProxy] (the proxy setting is unknown). */
+    fun blockAllRequests()
+
     /** Cookie export for one origin, used only after per-site consent (ADR-008 consequence 2). */
     fun cookiesFor(url: String, incognito: Boolean): String?
 

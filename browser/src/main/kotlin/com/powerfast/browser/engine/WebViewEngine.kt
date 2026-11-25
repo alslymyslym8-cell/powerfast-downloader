@@ -38,6 +38,7 @@ import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.powerfast.browser.logic.LongPressScript
+import com.powerfast.browser.logic.ScriptAuth
 import java.io.ByteArrayInputStream
 import java.util.concurrent.Executor
 
@@ -182,9 +183,9 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
 
     private fun emptyResponse() = WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
 
-    private class Bridge(private val listener: EngineTabListener) {
+    private class Bridge(private val listener: EngineTabListener, private val token: String) {
         @JavascriptInterface
-        fun postMessage(message: String?) { if (message != null) listener.onScriptMessage(message, false) }
+        fun postMessage(message: String?) { if (ScriptAuth.isAuthentic(message, token)) listener.onScriptMessage(message!!, false) }
     }
 
     @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
@@ -198,6 +199,9 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         override val view: View get() = wv
         private var scriptHandler: ScriptHandler? = null
         private var destroyed = false
+        /** BUG-BROWSER-0.3.0 #8: only reports carrying this tab's token are accepted. */
+        private val token = ScriptAuth.newToken()
+        private val tabScript: String by lazy { ScriptAuth.scriptWithToken(script, token) }
         private var touchX = Float.NaN
         private var touchY = Float.NaN
 
@@ -224,10 +228,10 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             applyConfig(config)
             if (capabilities.webMessageListener) {
                 WebViewCompat.addWebMessageListener(wv, BRIDGE, setOf("*")) { _, message, _, isMainFrame, _ ->
-                    message.data?.let { listener.onScriptMessage(it, isMainFrame) }
+                    message.data?.let { if (ScriptAuth.isAuthentic(it, token)) listener.onScriptMessage(it, isMainFrame) }
                 }
             } else {
-                wv.addJavascriptInterface(Bridge(listener), BRIDGE)
+                wv.addJavascriptInterface(Bridge(listener, token), BRIDGE)
             }
             updateScript()
             wv.webViewClient = Client()
@@ -243,7 +247,7 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         private fun updateScript() {
             if (!capabilities.documentStartScript) return
             if (config.captureMedia && config.javascript) {
-                if (scriptHandler == null) scriptHandler = WebViewCompat.addDocumentStartJavaScript(wv, script, setOf("*"))
+                if (scriptHandler == null) scriptHandler = WebViewCompat.addDocumentStartJavaScript(wv, tabScript, setOf("*"))
             } else {
                 scriptHandler?.remove(); scriptHandler = null
             }
@@ -251,7 +255,7 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
 
         private fun injectFallback() {
             if (!capabilities.documentStartScript && config.captureMedia && config.javascript && !destroyed) {
-                wv.evaluateJavascript(script, null)
+                wv.evaluateJavascript(tabScript, null)
             }
         }
 

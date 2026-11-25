@@ -6,6 +6,10 @@
   try { if (window.__pfSniffer) return; window.__pfSniffer = true; } catch (e) { return; }
   var bridge = window.pfBridge;
   if (!bridge || !bridge.postMessage) return;
+  // Per-tab token (replaced by the app before injection): the app drops every message without it, so other
+  // scripts of the page or of ad frames cannot fake reports. Own references, so page scripts cannot wrap them.
+  var TOKEN = '__PF_TOKEN__';
+  var send = bridge.postMessage, stringify = JSON.stringify;
   var sent = {};
   function post(type, url, extra) {
     try {
@@ -13,8 +17,9 @@
       if (sent[key] && type !== 'meta') return;
       sent[key] = 1;
       var m = { t: type, u: url || '' };
-      if (extra) for (var k in extra) m[k] = extra[k];
-      bridge.postMessage(JSON.stringify(m));
+      if (extra) for (var k in extra) if (k !== 'k') m[k] = extra[k];
+      m.k = TOKEN;
+      send.call(bridge, stringify(m));
     } catch (e) {}
   }
   function abs(u) { try { return new URL(String(u), location.href).href; } catch (e) { return null; } }

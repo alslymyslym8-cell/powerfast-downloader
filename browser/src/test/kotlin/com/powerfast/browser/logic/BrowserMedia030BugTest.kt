@@ -156,3 +156,29 @@ class BrowserMedia030BugTest {
         assertEquals("\"a\\\"b\\\\c\\n\"", MediaDump.str("a\"b\\c\n"))
     }
 }
+
+/** BUG-BROWSER-0.3.0 #8: only reports of our injected sniffer (per-tab token) are accepted. */
+class ScriptAuthTest {
+    private val token = ScriptAuth.newToken()
+
+    @Test
+    fun tokenIsRandomHex() {
+        assertTrue(Regex("[0-9a-f]{32}").matches(token))
+        assertFalse(token == ScriptAuth.newToken())
+    }
+
+    @Test
+    fun onlyTheRightTokenIsAccepted() {
+        assertTrue(ScriptAuth.isAuthentic("""{"t":"net","u":"https://a.example/x.mp4","k":"$token"}""", token))
+        assertFalse(ScriptAuth.isAuthentic("""{"t":"net","u":"https://evil.example/x.mp4"}""", token))
+        assertFalse(ScriptAuth.isAuthentic("""{"t":"net","u":"https://evil.example/x.mp4","k":"${ScriptAuth.newToken()}"}""", token))
+        assertFalse(ScriptAuth.isAuthentic("""{"t":"net","k":"$token","k":"$token"}""", token)) // no smuggling of a second key
+        assertFalse(ScriptAuth.isAuthentic(null, token))
+        assertFalse(ScriptAuth.isAuthentic("""{"k":"$token","u":"${"a".repeat(9000)}"}""", token))
+    }
+
+    @Test
+    fun placeholderIsReplaced() {
+        assertEquals("var TOKEN = '$token';", ScriptAuth.scriptWithToken("var TOKEN = '${ScriptAuth.PLACEHOLDER}';", token))
+    }
+}

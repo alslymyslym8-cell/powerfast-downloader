@@ -2,7 +2,7 @@
 
 Reported by the sponsor on 0.3.0: in the built-in browser the media button / detected videos and audio do not
 work, and long-press on an image → "Download image" does not work.
-Branch `bug-browser` (from main 1d96cdd, main 7be4d76 merged). Status: **Partially Supported** (D-107): fixed and
+Branch `bug-browser` (from main 1d96cdd; main 7be4d76 and `team-r1b-complete` (proxy fail-closed, f924f55) merged). Status: **Partially Supported** (D-107): fixed and
 JVM-tested; the emulator test (branch `e2e-media`) has to confirm it on a device. **CI not run (GitHub Actions
 billing block since ~03:12Z)** — the JVM tests were compiled and run locally with Kotlin 2.0.21 (see "Verification").
 
@@ -25,6 +25,7 @@ billing block since ~03:12Z)** — the JVM tests were compiled and run locally w
 | 4 | Pages controlled by a **service worker**: all their subresource requests are made by the worker and never reach the tab's `WebViewClient.shouldInterceptRequest` → the sniffer saw none of them. Same gap let those requests bypass ad blocking and the fail-closed proxy rule (ADR-019). | `ServiceWorkerControllerCompat.setServiceWorkerClient` (feature-checked): fail-closed → empty response; otherwise ad-block decision and sniffer observation through the selected tab's listener (`setServiceWorkerListener`, set on tab select). | Code review (Android API; no JVM seam). Emulator test needed |
 | 5 | Long press did nothing when `getHitTestResult()` answers `UNKNOWN_TYPE`: image under a transparent overlay/link wrapper, CSS background image, lazy-loaded image wrappers, or a `<video>`/`<audio>`. Only `IMAGE_TYPE`, `SRC_ANCHOR_TYPE`, `SRC_IMAGE_ANCHOR_TYPE` were handled. (The listener itself is registered: `setOnLongClickListener`; no context menu is needed.) | Touch-down point is kept; on other types a read-only script hit test (`LongPressScript`: `elementsFromPoint`, visual-viewport aware) finds image, link and media URLs; the sheet then offers "Download image" and, for video/audio, "Download media" / "Copy media link" (through the sniffer, so EME/DRM rules apply; blob/MSE → opens the media list). Text selection is untouched. | `BrowserMedia030BugTest` (parse, schemes, touch point); JS syntax-checked with node |
 | 6 | A manifest detected at an extension-less URL and handed to the main process was added as a plain file (the bridge chose the quality picker by URL extension only) → the playlist text was downloaded. | The browser always names manifests `….m3u8` / `….mpd`; `StreamHandoff.isManifestHandOff(url, name)` decides by URL or name. | `StreamHandOffTest` (app) |
+| 8 | (Static audit) The `pfBridge` object exists in every frame (origin rule `*`, needed because embedded players live in third-party iframes), so any script of any frame — ads included — could post fake "media found" reports. | Per-tab random token (`ScriptAuth`, 128-bit SecureRandom) is written into the document-start script and sent as `"k"`; the engine drops every message without the exact token before parsing (both `addWebMessageListener` and the `addJavascriptInterface` fallback). The sniffer keeps private references to `postMessage` and `JSON.stringify`, so page scripts wrapping them cannot read the token. Accepted reports stay data only (http(s) URLs; listed, never fetched or downloaded without the user's tap and the DRM rules). Residual: the fallback for WebViews without DOCUMENT_START_SCRIPT injects late (after page scripts). | `ScriptAuthTest` (right/wrong/missing/duplicate token, size limit); node harness shows the page cannot see the token through `JSON.stringify` |
 | 7 | `TabState.engineTab` was a plain field read by Compose: a tab whose engine was (re)created without another state change (renderer crash → retry) could stay blank. | `engineTab` is Compose state. | Code review |
 
 ### Checked and found correct (not causes)
@@ -68,7 +69,7 @@ served as `application/vnd.apple.mpegurl` (#2/#6), a page with a service worker 
 
 ## Verification
 - Local (CI blocked): `browser` logic + tests compiled with kotlin-compiler 2.0.21 against `:model` and
-  `StreamModels.kt`; JUnit 4: **65 tests OK** (all `browser/src/test`, incl. 14 new in `BrowserMedia030BugTest`);
+  `StreamModels.kt`; JUnit 4: **65 tests OK** (all `browser/src/test`, incl. 14 new in `BrowserMedia030BugTest`, 3 in `ScriptAuthTest`): **71 tests OK** after the merge;
   `StreamHandOffTest` OK. Android-dependent files (engine, controller, UI, debug receiver) reviewed only — CI must
   compile them (`:browser:assembleDebug :browser:testDebugUnitTest`, `:app:testDebugUnitTest`).
 - `pf_sniffer.js` executed in a node stub harness: element (`tag`), fetch and XHR manifest reports emitted as expected.

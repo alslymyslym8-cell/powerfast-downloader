@@ -101,6 +101,8 @@ private typealias ST = settings_pack.string_types
 class TorrentEngine(
     context: Context,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+    /** r1b: publisher of finished files; null = the module's own [TorrentPublisher]. */
+    publisherOverride: com.powerfast.torrent.TorrentFilePublisher? = null,
 ) : TorrentApi, TorrentEngineControl {
 
     private val app = context.applicationContext
@@ -112,7 +114,7 @@ class TorrentEngine(
     private val saveRoot = File(app.getExternalFilesDir(null) ?: app.filesDir, "torrents")
     private val cacheDir = File(app.cacheDir, "torrent").apply { mkdirs() }
     private val network = NetworkWatcher(app)
-    private val publisher = TorrentPublisher(app)
+    private val publisher: com.powerfast.torrent.TorrentFilePublisher = publisherOverride ?: TorrentPublisher(app)
     private val watcher = WatchFolderScanner(app, this)
 
     private val lt = Executors.newSingleThreadExecutor { r -> Thread(r, "pf-torrent").apply { isDaemon = true } }
@@ -135,6 +137,19 @@ class TorrentEngine(
     override val status: StateFlow<EngineStatus> = statusState.asStateFlow()
     private val activeState = MutableStateFlow(false)
     override val hasActiveWork: StateFlow<Boolean> = activeState.asStateFlow()
+
+    private val sitePrefs = app.getSharedPreferences("pf_torrent_sites", Context.MODE_PRIVATE)
+    private val siteProfilesState = MutableStateFlow(com.powerfast.torrent.logic.SiteProfiles.decode(sitePrefs.getString("profiles", null)))
+    override val siteProfiles: Flow<List<com.powerfast.torrent.logic.TorrentSiteProfile>> = siteProfilesState.asStateFlow()
+
+    override suspend fun setSiteProfiles(profiles: List<com.powerfast.torrent.logic.TorrentSiteProfile>) {
+        val clean = profiles.mapNotNull { p ->
+            val host = com.powerfast.torrent.logic.SiteProfiles.normalisePattern(p.hostPattern)
+            if (host.isEmpty()) null else p.copy(hostPattern = host, name = p.name.ifBlank { host })
+        }
+        sitePrefs.edit().putString("profiles", com.powerfast.torrent.logic.SiteProfiles.encode(clean)).apply()
+        siteProfilesState.value = clean
+    }
 
     private val proxyState = MutableStateFlow<String?>(null)
     @Volatile private var budgetDown: Long? = null
@@ -239,6 +254,8 @@ class TorrentEngine(
     }
 
     private fun startSession(c: SessionConfig) {
+        listenPortSeen = 0
+        listenFailure = null
         statusState.value = EngineStatus(EngineState.STARTING)
         val sp = SettingsPack()
         fill(sp, c)
@@ -465,6 +482,9 @@ class TorrentEngine(
 
     // ---------------------------------------------------------------- alerts (alert thread)
 
+    @Volatile private var listenPortSeen = 0
+    @Volatile private var listenFailure: String? = null
+
     private val listener = object : AlertListener {
         override fun types(): IntArray = intArrayOf(
             AlertType.METADATA_RECEIVED.swig(),
@@ -476,6 +496,7 @@ class TorrentEngine(
             AlertType.STATE_CHANGED.swig(),
             AlertType.TORRENT_PAUSED.swig(),
             AlertType.LISTEN_FAILED.swig(),
+            AlertType.LISTEN_SUCCEEDED.swig(),
         )
 
         override fun alert(alert: Alert<*>) {
@@ -510,7 +531,18 @@ class TorrentEngine(
                         val th = (alert as TorrentAlert<*>).handle()
                         if (th.isValid && th.needSaveResumeData()) requestSave(th)
                     }
-                    AlertType.LISTEN_FAILED -> Log.w(TAG, alert.message())
+                    AlertType.LISTEN_FAILED -> {
+                        Log.w(TAG, alert.message())
+                        // ADM-0226: shown in Settings > Torrent unless another socket is already open.
+                        if (listenPortSeen <= 0) listenFailure = alert.message()
+                    }
+                    AlertType.LISTEN_SUCCEEDED -> {
+                        val port = (alert as org.libtorrent4j.alerts.ListenSucceededAlert).port()
+                        if (port > 0) {
+                            listenPortSeen = port
+                            listenFailure = null
+                        }
+                    }
                     else -> {}
                 }
             } catch (t: Throwable) {
@@ -527,6 +559,7 @@ class TorrentEngine(
         pendingPriorities.remove(id)?.let { chosen ->
             th.prioritizeFiles(priorityArray(ti, chosen))
         }
+        applyEdgePieces(th)
         requestSave(th)
     }
 
@@ -538,6 +571,35 @@ class TorrentEngine(
         for (i in raw.indices) {
             if (fs.padFileAt(i)) continue
             if (clean[i] != raw[i].replace('\\', '/')) th.renameFile(i, clean[i])
+        }
+    }
+
+    /**
+     * A-0347 "play while downloading": with sequential download on, the first and last pieces of every wanted
+     * file get top priority ([com.powerfast.torrent.logic.EdgePieces]). lt thread only. Other piece priorities
+     * are left to the file priorities.
+     */
+    private fun applyEdgePieces(th: TorrentHandle, sequential: Boolean? = null) {
+        try {
+            if (!th.isValid) return
+            val ti = th.torrentFile() ?: return
+            val seq = sequential ?: th.status(true).flags().and_(TorrentFlags.SEQUENTIAL_DOWNLOAD).non_zero()
+            if (!seq) return
+            val fs = ti.files()
+            val prios = th.filePriorities()
+            val spans = (0 until fs.numFiles()).map { i ->
+                com.powerfast.torrent.logic.EdgePieces.FileSpan(
+                    offset = fs.fileOffset(i),
+                    size = fs.fileSize(i),
+                    wanted = !fs.padFileAt(i) && prios.getOrNull(i) != Priority.IGNORE,
+                )
+            }
+            val top = Priority.fromSwig(7)
+            for (p in com.powerfast.torrent.logic.EdgePieces.forTorrent(spans, ti.pieceLength(), ti.numPieces())) {
+                th.piecePriority(p, top)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "edge pieces failed", t)
         }
     }
 
@@ -559,7 +621,7 @@ class TorrentEngine(
             (0 until fs.numFiles()).filter { i ->
                 !fs.padFileAt(i) && i !in rec.publishedFiles && prios.getOrNull(i) != Priority.IGNORE &&
                     progress.getOrNull(i) == fs.fileSize(i)
-            }.map { i -> i to TorrentPublisher.Item(File(th.savePath(), fs.filePath(i)), fs.filePath(i)) }
+            }.map { i -> i to com.powerfast.torrent.TorrentFilePublisher.Item(File(th.savePath(), fs.filePath(i)), fs.filePath(i)) }
         } ?: return
         if (items.isEmpty()) return
         try {
@@ -599,8 +661,12 @@ class TorrentEngine(
             }
         }
         activeState.value = active
+        val incoming = config?.enableIncomingTcp == true
         statusState.value = statusState.value.copy(
             downloadRate = sm.downloadRate(), uploadRate = sm.uploadRate(), dhtNodes = sm.dhtNodes(),
+            listenPort = listenPortSeen.takeIf { it > 0 && incoming },
+            listenError = listenFailure.takeIf { incoming },
+            incomingWanted = incoming,
         )
         publishItems()
     }
@@ -823,7 +889,9 @@ class TorrentEngine(
         return m.toUri(trackers, if (proxied) emptyList() else m.webSeeds)
     }
 
-    override suspend fun add(source: TorrentSource, options: AddTorrentOptions): String {
+    override suspend fun add(source: TorrentSource, options: AddTorrentOptions): String = addWithProfile(source, options)
+
+    private suspend fun addWithProfile(source: TorrentSource, userOptions: AddTorrentOptions): String {
         val bytes: ByteArray? = when (source) {
             is TorrentSource.Magnet -> inspected[parseMagnet(source.uri).id]
             else -> withContext(Dispatchers.IO) { readSource(source) }
@@ -837,6 +905,7 @@ class TorrentEngine(
             var comment: String? = null
             var createdBy: String? = null
             var created: Long? = null
+            var options = userOptions
             if (bytes != null) {
                 atp = load(bytes)
                 val ti = atp.torrentInfo ?: throw TorrentException(TorrentError(TorrentErrorKind.INVALID_TORRENT))
@@ -858,7 +927,15 @@ class TorrentEngine(
             if (records.containsKey(id) || handles.containsKey(id)) {
                 throw TorrentException(TorrentError(TorrentErrorKind.DUPLICATE, id))
             }
-            if (options.sequential ?: s.sequentialByDefault) atp.flags = atp.flags.or_(TorrentFlags.SEQUENTIAL_DOWNLOAD)
+            // A-0391: a site profile of one of the torrent's own trackers fills what the user left open.
+            val ownTrackers = runCatching {
+                atp.trackers + ((source as? TorrentSource.Magnet)?.let { parseMagnet(it.uri).trackers }.orEmpty())
+            }.getOrDefault(emptyList())
+            options = com.powerfast.torrent.logic.SiteProfiles.apply(
+                com.powerfast.torrent.logic.SiteProfiles.find(siteProfilesState.value, ownTrackers), options,
+            )
+            val sequentialWanted = options.sequential ?: s.sequentialByDefault
+            if (sequentialWanted) atp.flags = atp.flags.or_(TorrentFlags.SEQUENTIAL_DOWNLOAD)
             val rec = TorrentRecord(
                 id = id,
                 addedAtMillis = System.currentTimeMillis(),
@@ -879,6 +956,7 @@ class TorrentEngine(
             store.writeRecord(rec)
             handles[id] = th
             th.torrentFile()?.let { sanitiseNames(th, it) }
+            applyEdgePieces(th, sequential = sequentialWanted)
             applyPerTorrent(th, rec, keepRunState = false)
             requestSave(th)
             inspected.remove(id)
@@ -897,12 +975,14 @@ class TorrentEngine(
         val current = th.filePriorities()
         val merged = current.indices.associateWith { PriorityMapping.fromLibtorrent(current[it].swig().toInt()) } + priorities
         th.prioritizeFiles(priorityArray(ti, merged)) // applies mid-download without a restart (A-0343)
+        applyEdgePieces(th)
         requestSave(th)
     }
 
     override suspend fun setSequential(id: String, sequential: Boolean) = withContext(lt) {
         val th = handle(id)
         if (sequential) th.setFlags(TorrentFlags.SEQUENTIAL_DOWNLOAD) else th.unsetFlags(TorrentFlags.SEQUENTIAL_DOWNLOAD)
+        if (sequential) applyEdgePieces(th, sequential = true)
         requestSave(th)
     }
 

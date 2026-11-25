@@ -103,6 +103,7 @@ jobs:
       - name: Upload debug APKs
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true # r1b: the repository's artifact storage quota must not hide the checks below
         with:
           name: debug-apks
           path: dist/*.apk
@@ -111,6 +112,7 @@ jobs:
       - name: Upload dependency lists
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true # r1b: the repository's artifact storage quota must not hide the checks below
         with:
           name: dependency-lists
           path: dist/*.txt
@@ -119,6 +121,7 @@ jobs:
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true # r1b: the repository's artifact storage quota must not hide the checks below
         with:
           name: core-test-reports
           path: |
@@ -137,6 +140,7 @@ jobs:
       - name: Upload Room schema (main.db; commit it to downloads/schemas when it changes)
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true # r1b: the repository's artifact storage quota must not hide the checks below
         with:
           name: room-schema
           path: |
@@ -212,6 +216,7 @@ jobs:
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true # r1b: the repository's artifact storage quota must not hide the checks below
         with:
           name: licence-reports
           path: |

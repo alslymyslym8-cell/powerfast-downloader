@@ -23,11 +23,18 @@ object Fmt {
     private const val MB = KB * 1024
     private const val GB = MB * 1024
 
+    /** R1a team B, N-084: digit style chosen in Advanced settings ("١٢٣" instead of "123"); numbers only. */
+    @Volatile var arabicDigits: Boolean = false
+
+    private fun digits(text: String): String = com.powerfast.core.r1ab.Numerals.localize(text, arabicDigits)
+
     /** C-0020 / C-0021 (set by ListPrefsStore): "binary" (KB = 1024), "iec" (KiB) or "decimal" (kB = 1000); speed in bits. */
     @Volatile var sizeUnits: String = "binary"
     @Volatile var speedInBits: Boolean = false
 
-    fun bytes(value: Long): String {
+    fun bytes(value: Long): String = digits(bytesLatin(value))
+
+    private fun bytesLatin(value: Long): String {
         if (sizeUnits != "binary") return com.powerfast.downloader.ui.inc3.UnitFormat.bytes(value, decimal = sizeUnits == "decimal", iec = sizeUnits == "iec")
         val b = value.coerceAtLeast(0)
         return when {
@@ -41,8 +48,8 @@ object Fmt {
         }
     }
 
-    fun num(n: Long): String = n.toString()
-    fun num(n: Int): String = n.toString()
+    fun num(n: Long): String = digits(n.toString())
+    fun num(n: Int): String = digits(n.toString())
 
     fun percent(item: DownloadItem): Int? {
         val total = item.totalBytes ?: return null

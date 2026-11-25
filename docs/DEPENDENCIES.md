@@ -28,6 +28,18 @@ androidx.test:core 1.6.1 (Apache-2.0), for Room migration/DAO/recovery tests on 
 
 No GPL or LGPL code is linked (D-076 strategy (b): closed core, permissive libraries).
 
+`:protocols-core` (D-109, Directive §4.2) adds one shipped library and one test-only library; details and
+the choice of library in `docs/PROTOCOLS_STATUS.md` §5:
+
+| Dependency | Version | Used by | Licence | Shipped in APK |
+|---|---|---|---|---|
+| com.github.mwiede:jsch (maintained JSch fork; bundles JZlib and jBCrypt code) | 0.2.16 | :protocols-core (SFTP, SCP) | BSD-3-Clause ("Revised BSD"), ISC for jBCrypt | yes, once :app depends on the module (≈ 545 KB jar) |
+| org.apache.sshd:sshd-sftp (+ sshd-core, sshd-common, slf4j-api) | 2.12.1 | :protocols-core tests (in-process SFTP server) | Apache-2.0 (slf4j-api MIT) | no (test only) |
+
+FTP/FTPS, WebDAV and Metalink add no library (own code on JDK sockets/JSSE, OkHttp from `:core`, platform XML parser).
+`:protocols-core` is checked against `protocols-core/allowed-licenses.json`: the project allow-list plus the
+licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076).
+R1a team B (branch `r1a-team-b`, D-110) adds no dependency: the new code uses the Kotlin standard library, OkHttp (already in `:core`), AndroidX core and Compose Material 3 (already in `:app`).
 Team R3 modules (`:r3-common`, `:archive`, `:links`, `:grabber`, `:rules`, `:rpc`, `:stats`, `:accounts`, `:feeds`) add no runtime dependency:
 Kotlin stdlib and JDK classes only (java.util.zip, javax.crypto, javax.xml). Their tests use `junit:junit` 4.13.2 (EPL-1.0, test classpath only, already listed).
 RAR and 7z are recognised but not unpacked: no decoder is bundled (junrar's UnRAR licence is not on the allow-list; 7z would need Commons Compress + XZ, left for a lead decision).

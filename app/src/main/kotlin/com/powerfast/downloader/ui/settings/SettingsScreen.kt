@@ -168,6 +168,10 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             HorizontalDivider()
 
             MoreSettingsSection(s, vm)
+            // R1a team B: engine, network, battery, folders, after-completion actions, batch add, help.
+            ValueRow(stringResource(R.string.r1ab_entry_settings), null, supporting = stringResource(R.string.r1ab_entry_settings_note)) {
+                com.powerfast.downloader.r1ab.R1ab.open(context, com.powerfast.downloader.r1ab.R1ab.screenIntent(context, com.powerfast.downloader.r1ab.R1ab.ROUTE_SETTINGS))
+            }
             HorizontalDivider()
 
             SectionTitle(stringResource(R.string.settings_group_about))

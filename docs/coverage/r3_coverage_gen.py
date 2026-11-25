@@ -150,8 +150,10 @@ def main():
     mine = lambda x: x["owner"] == R3
     L = ["# Team R3 coverage audit (desktop parity)", "",
          f"Scope: {len(res)} rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOPE). "
-         "`before` = main at the audit, `after` = branch team-r3. JVM-tested features count as "
-         "«Partially Supported» for users until a device test (D-107); DONE here means code + JVM tests exist.", "",
+         "`before` = main at the audit, `after` = branch team-r3. DONE = code + JVM tests + reachable from the app (Settings → Desktop tools). "
+         "PARTIAL = logic + JVM tests in a pure module that is not (fully) wired into the app, or only part of the row. "
+         "Nothing here has had an emulator or device test, so for users every row is at most «Partially Supported» (D-107). "
+         "CI was not run for the later commits (GitHub Actions billing block); modules were compiled and tested locally with Kotlin 2.0.21.", "",
          "| | DONE | PARTIAL | NOT DONE |", "|---|---|---|---|"]
     for label, key, flt in (("All rows — before", "status_before", None), ("All rows — after", "status_after", None),
                             ("Rows owned by r3 — before", "status_before", mine), ("Rows owned by r3 — after", "status_after", mine)):

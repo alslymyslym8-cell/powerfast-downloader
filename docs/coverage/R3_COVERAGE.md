@@ -1,22 +1,22 @@
 # Team R3 coverage audit (desktop parity)
 
-Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOPE). `before` = main at the audit, `after` = branch team-r3. JVM-tested features count as «Partially Supported» for users until a device test (D-107); DONE here means code + JVM tests exist.
+Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOPE). `before` = main at the audit, `after` = branch team-r3. DONE = code + JVM tests + reachable from the app (Settings → Desktop tools). PARTIAL = logic + JVM tests in a pure module that is not (fully) wired into the app, or only part of the row. Nothing here has had an emulator or device test, so for users every row is at most «Partially Supported» (D-107). CI was not run for the later commits (GitHub Actions billing block); modules were compiled and tested locally with Kotlin 2.0.21.
 
 | | DONE | PARTIAL | NOT DONE |
 |---|---|---|---|
 | All rows — before | 16 | 31 | 490 |
-| All rows — after | 16 | 31 | 490 |
-| Rows owned by r3 — before | 2 | 8 | 259 |
-| Rows owned by r3 — after | 2 | 8 | 259 |
+| All rows — after | 33 | 211 | 293 |
+| Rows owned by r3 — before | 2 | 9 | 267 |
+| Rows owned by r3 — after | 19 | 189 | 70 |
 
 ## Owners
 
 | Owner | Rows |
 |---|---|
-| r3 | 269 |
-| owned by Team R2b (browser/UI) | 82 |
-| owned by Team R2a (engine/network) | 69 |
-| owned by :media team | 44 |
+| r3 | 278 |
+| owned by Team R2b (browser/UI) | 75 |
+| owned by Team R2a (engine/network) | 68 |
+| owned by :media team | 43 |
 | owned by Team R4 (plug-ins, cloud, extractors) | 39 |
 | owned by :protocols team | 32 |
 | owned by :updater team | 2 |
@@ -25,187 +25,195 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 
 | Package | Rows | DONE | PARTIAL | NOT DONE |
 |---|---|---|---|---|
-| accounts | 9 | 0 | 0 | 9 |
-| archive | 28 | 0 | 2 | 26 |
-| feeds | 7 | 0 | 0 | 7 |
-| grabber | 49 | 0 | 0 | 49 |
-| links | 45 | 1 | 4 | 40 |
-| remote | 46 | 0 | 0 | 46 |
-| rpc | 2 | 0 | 0 | 2 |
-| rules | 37 | 0 | 1 | 36 |
-| stats | 3 | 0 | 0 | 3 |
-| torrent | 40 | 1 | 1 | 38 |
-| torrent-tools | 3 | 0 | 0 | 3 |
+| accounts | 9 | 0 | 8 | 1 |
+| archive | 28 | 2 | 24 | 2 |
+| browser | 2 | 0 | 2 | 0 |
+| engine | 1 | 0 | 1 | 0 |
+| feeds | 7 | 0 | 7 | 0 |
+| grabber | 49 | 0 | 43 | 6 |
+| links | 45 | 7 | 35 | 3 |
+| media | 1 | 0 | 1 | 0 |
+| remote | 46 | 7 | 19 | 20 |
+| rpc | 2 | 1 | 1 | 0 |
+| rules | 37 | 0 | 36 | 1 |
+| stats | 3 | 1 | 2 | 0 |
+| torrent | 40 | 1 | 2 | 37 |
+| torrent-tools | 3 | 0 | 3 | 0 |
+| ui | 5 | 0 | 5 | 0 |
 
 ## r3 rows
 
 | ID | P | Feature | Package | Before | After | Evidence |
 |---|---|---|---|---|---|---|
-| A-0279 | P2 | Cookie login with pasted browser export | accounts | NOT DONE | NOT DONE | headers per task only (AddRequest.headers); no account store |
-| A-0285 | P2 | HTTP authentication schemes | accounts | NOT DONE | NOT DONE | headers per task only (AddRequest.headers); no account store |
-| A-0289 | P2 | Encrypted site-password manager | accounts | NOT DONE | NOT DONE | headers per task only (AddRequest.headers); no account store |
-| B-0703 | P2 | Account temp-disable timeouts | accounts | NOT DONE | NOT DONE | none |
-| B-0706 | P2 | Download password for protected hoster files | accounts | NOT DONE | NOT DONE | none |
-| R-0029 | P2 | Bearer token as a first-class credential (per host or per task) | accounts | NOT DONE | NOT DONE | headers per task only (AddRequest.headers); no account store |
-| R-0030 | P2 | Automatic choice of the strongest offered HTTP auth scheme | accounts | NOT DONE | NOT DONE | headers per task only (AddRequest.headers); no account store |
-| R-0051 | P2 | Per-source API key / access-token store | accounts | NOT DONE | NOT DONE | headers per task only (AddRequest.headers); no account store |
+| A-0279 | P2 | Cookie login with pasted browser export | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/HttpAuth.kt CookieJar (Netscape file, JSON export, raw header) + tests — logic + JVM tests; not wired into the app yet |
+| A-0285 | P2 | HTTP authentication schemes | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/HttpAuth.kt Basic / Bearer / Digest (RFC 7616 vectors), strongest scheme; NTLM / Negotiate declined; not used by the engine |
+| A-0289 | P2 | Encrypted site-password manager | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/Accounts.kt (AES-GCM vault, store, temporary disable) + AccountsTest; vault used by the app for the RPC secret; no accounts screen |
+| B-0703 | P2 | Account temp-disable timeouts | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/Accounts.kt (AES-GCM vault, store, temporary disable) + AccountsTest; vault used by the app for the RPC secret; no accounts screen |
+| B-0706 | P2 | Download password for protected hoster files | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/Accounts.kt (AES-GCM vault, store, temporary disable) + AccountsTest; vault used by the app for the RPC secret; no accounts screen |
+| R-0029 | P2 | Bearer token as a first-class credential (per host or per task) | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/Accounts.kt (AES-GCM vault, store, temporary disable) + AccountsTest; vault used by the app for the RPC secret; no accounts screen |
+| R-0030 | P2 | Automatic choice of the strongest offered HTTP auth scheme | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/HttpAuth.kt Basic / Bearer / Digest (RFC 7616 vectors), strongest scheme; NTLM / Negotiate declined; not used by the engine |
+| R-0051 | P2 | Per-source API key / access-token store | accounts | NOT DONE | PARTIAL | accounts/src/main/kotlin/com/powerfast/accounts/Accounts.kt (AES-GCM vault, store, temporary disable) + AccountsTest; vault used by the app for the RPC secret; no accounts screen |
 | S-0051 | P2 | Credential helper command | accounts | NOT DONE | NOT DONE | not built: a helper command would run an external program; not available to an Android app |
-| A-0045 | P2 | Automatic capture of split files | archive | NOT DONE | NOT DONE | no split-file capture on main |
-| A-0096 | P2 | Automatic hash check after download (CRC/SFV/MD5/SHA1) | archive | PARTIAL | PARTIAL | core/util/Checksums.kt verifies a user hash (sha/md5); no CRC/SFV |
-| B-0499 | P2 | CRC / SFV | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0504 | P2 | Automatic hash check with retry | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0505 | P2 | Sidecar / Metalink checksum compare | archive | NOT DONE | NOT DONE | no implementation found on main |
+| A-0045 | P2 | Automatic capture of split files | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt SplitJoiner + Queue.kt plan Join — logic + JVM tests; not wired into the app yet |
+| A-0096 | P2 | Automatic hash check after download (CRC/SFV/MD5/SHA1) | archive | PARTIAL | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt ChecksumFiles (SFV, md5/sha sidecars, GNU and BSD lines) + tests — logic + JVM tests; not wired into the app yet |
+| B-0499 | P2 | CRC / SFV | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt ChecksumFiles (SFV, md5/sha sidecars, GNU and BSD lines) + tests — logic + JVM tests; not wired into the app yet |
+| B-0504 | P2 | Automatic hash check with retry | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt ChecksumFiles (SFV, md5/sha sidecars, GNU and BSD lines) + tests — logic + JVM tests; not wired into the app yet |
+| B-0505 | P2 | Sidecar / Metalink checksum compare | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt ChecksumFiles (SFV, md5/sha sidecars, GNU and BSD lines) + tests — logic + JVM tests; not wired into the app yet |
 | B-0507 | P2 | PGP signature verification | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0508 | P1 | Auto-extract after download | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0509 | P1 | Supported archive formats | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0510 | P2 | RAR / RAR5 extraction | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0511 | P1 | Multi-part archives | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0512 | P1 | Archive password | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0513 | P2 | Password list with auto-try | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0514 | P1 | Delete archives after extraction | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0515 | P2 | Custom extraction path and sub-folder pattern | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0516 | P2 | Deep extraction | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0517 | P2 | Do-not-extract file blacklist | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0518 | P2 | Extraction overwrite policy and CPU priority | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0519 | P1 | Extraction queue and progress | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0520 | P2 | ZIP preview and extract during download | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0521 | P2 | Archive creation | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0523 | P2 | Skip recovery volumes | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0524 | P2 | Join split files (.001 / HJSplit) | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0546 | P2 | Renaming masks that create sub-folders | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0547 | P2 | Regex file-name clean-up maps | archive | NOT DONE | NOT DONE | no implementation found on main |
-| B-0548 | P2 | Path routing by file role | archive | NOT DONE | NOT DONE | no implementation found on main |
+| B-0508 | P1 | Auto-extract after download | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Queue.kt AutoExtractPlanner + tests; manual extraction in app/.../r3/R3ToolsActivity.kt; not triggered by a finished download yet |
+| B-0509 | P1 | Supported archive formats | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Formats.kt: ZIP, TAR, GZIP, TAR.GZ unpacked; RAR, 7z, bz2, xz, zstd recognised only |
+| B-0510 | P2 | RAR / RAR5 extraction | archive | NOT DONE | NOT DONE | RAR4/RAR5 recognised (Formats.kt) and reported as unsupported; no decoder bundled (UnRAR licence not on the allow-list — lead decision) |
+| B-0511 | P1 | Multi-part archives | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Formats.kt MultipartSets (rar parts, .r00, .z01, .001) + SplitJoiner; unpacking limited to joined ZIP/TAR |
+| B-0512 | P1 | Archive password | archive | NOT DONE | DONE | archive/src/main/kotlin/com/powerfast/archive/Zip.kt ZipCrypto + WinZip AES-128/192/256 + ArchiveTest; password field in app/.../r3/R3ToolsActivity.kt |
+| B-0513 | P2 | Password list with auto-try | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Safety.kt PasswordList + Extractor auto-try; the screen takes one password |
+| B-0514 | P1 | Delete archives after extraction | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt deleteArchiveAfter (only after success) — logic + JVM tests; not wired into the app yet |
+| B-0515 | P2 | Custom extraction path and sub-folder pattern | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt / Post.kt / Formats.kt — logic + JVM tests; not wired into the app yet |
+| B-0516 | P2 | Deep extraction | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt / Post.kt / Formats.kt — logic + JVM tests; not wired into the app yet |
+| B-0517 | P2 | Do-not-extract file blacklist | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt / Post.kt / Formats.kt — logic + JVM tests; not wired into the app yet |
+| B-0518 | P2 | Extraction overwrite policy and CPU priority | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt OverwritePolicy (skip / overwrite / rename); no CPU priority |
+| B-0519 | P1 | Extraction queue and progress | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Queue.kt ExtractionQueue with progress and cancel — logic + JVM tests; not wired into the app yet |
+| B-0520 | P2 | ZIP preview and extract during download | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Zip.kt ZipDirectory + ZipEntryReader over RandomRead (Range reads) + test; no UI, no Range reader in the app |
+| B-0521 | P2 | Archive creation | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt / Post.kt / Formats.kt — logic + JVM tests; not wired into the app yet |
+| B-0523 | P2 | Skip recovery volumes | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Extractor.kt / Post.kt / Formats.kt — logic + JVM tests; not wired into the app yet |
+| B-0524 | P2 | Join split files (.001 / HJSplit) | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt SplitJoiner + Queue.kt plan Join — logic + JVM tests; not wired into the app yet |
+| B-0546 | P2 | Renaming masks that create sub-folders | archive | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Files.kt Renaming / Housekeeping + tests — logic + JVM tests; not wired into the app yet |
+| B-0547 | P2 | Regex file-name clean-up maps | archive | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Files.kt Renaming / Housekeeping + tests — logic + JVM tests; not wired into the app yet |
+| B-0548 | P2 | Path routing by file role | archive | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Files.kt Renaming / Housekeeping + tests — logic + JVM tests; not wired into the app yet |
 | B-0558 | P1 | Prevent duplicates by URL, config or archive | archive | PARTIAL | PARTIAL | core/util/Conflicts.kt duplicate-link policy; no archive-file record |
-| B-0560 | P2 | Duplicate detection by content hash | archive | NOT DONE | NOT DONE | no implementation found on main |
-| S-0008 | P2 | Archive extraction with entry-path and size / count checks (negative l | archive | NOT DONE | NOT DONE | no implementation found on main |
-| A-0217 | P2 | Podcast / RSS enclosures | feeds | NOT DONE | NOT DONE | no feed reader on main |
-| A-0398 | P1 | RSS auto-download (broadcatching) | feeds | NOT DONE | NOT DONE | no RSS on main |
-| FLD-0072 | P1 | Per-feed storage path | feeds | NOT DONE | NOT DONE | no RSS on main |
-| FLD-0075 | P1 | Remove old feed items | feeds | NOT DONE | NOT DONE | no RSS on main |
-| S-0059 | P2 | RSS smart episode filter and repack / proper handling | feeds | NOT DONE | NOT DONE | no RSS on main |
-| S-0060 | P2 | RSS rule cloning and per-feed refresh interval | feeds | NOT DONE | NOT DONE | no RSS on main |
-| TTL-0066 | P1 | Export / import feeds | feeds | NOT DONE | NOT DONE | no RSS on main |
-| B-0431 | P2 | Site grabber / spider | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0432 | P2 | Four-step grabber wizard | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0433 | P2 | Project templates | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0434 | P2 | Start page and protocol | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0435 | P2 | Site login for crawling | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0436 | P2 | Logout page exclusion | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0437 | P2 | Named saved projects | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0438 | P2 | Save by category or to a single folder | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0439 | P2 | Keep relative sub-folders | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0440 | P2 | Convert links for offline browsing | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0441 | P2 | Overwrite existing files | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0442 | P2 | Add checked files to the main list | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0443 | P1 | Crawl depth levels | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0444 | P2 | Ignore popup windows | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0445 | P2 | Do not explore parent directories | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0446 | P2 | Explore all sites within the main domain | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0448 | P2 | Page include / exclude filters | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0449 | P2 | File-type filters | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0450 | P2 | Search files on this site only | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0451 | P2 | Hide duplicates found in different locations | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0452 | P2 | Size and path filters | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0453 | P2 | Auto-download all matches | grabber | NOT DONE | NOT DONE | no implementation found on main |
+| B-0560 | P2 | Duplicate detection by content hash | archive | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Post.kt ContentHashIndex — logic + JVM tests; not wired into the app yet |
+| S-0008 | P2 | Archive extraction with entry-path and size / count checks (negative l | archive | NOT DONE | DONE | archive/src/main/kotlin/com/powerfast/archive/Safety.kt, Extractor.kt (path, link, count, size, ratio, overlap limits) + ArchiveTest; used by app/.../r3/R3ToolsActivity.kt |
+| B-0051 | P2 | Site exclusion list for capture | browser | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Clipboard.kt ClipboardRules / ClipboardScanner + tests — logic + JVM tests; not wired into the app yet |
+| B-0052 | P2 | Address exceptions list | browser | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Clipboard.kt ClipboardRules / ClipboardScanner + tests — logic + JVM tests; not wired into the app yet |
+| R-0008 | P2 | Timestamping: download only if the remote copy is newer or the size di | engine | PARTIAL | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Mirror.kt LinkConverter / Timestamping + tests — logic + JVM tests; not wired into the app yet |
+| A-0217 | P2 | Podcast / RSS enclosures | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| A-0398 | P1 | RSS auto-download (broadcatching) | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| FLD-0072 | P1 | Per-feed storage path | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| FLD-0075 | P1 | Remove old feed items | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| S-0059 | P2 | RSS smart episode filter and repack / proper handling | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| S-0060 | P2 | RSS rule cloning and per-feed refresh interval | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| TTL-0066 | P1 | Export / import feeds | feeds | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| B-0431 | P2 | Site grabber / spider | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0432 | P2 | Four-step grabber wizard | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Project.kt GrabberWizard (four steps, back keeps input) + test; no screen |
+| B-0433 | P2 | Project templates | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0434 | P2 | Start page and protocol | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0435 | P2 | Site login for crawling | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0436 | P2 | Logout page exclusion | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0437 | P2 | Named saved projects | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0438 | P2 | Save by category or to a single folder | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0439 | P2 | Keep relative sub-folders | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0440 | P2 | Convert links for offline browsing | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Mirror.kt LinkConverter / Timestamping + tests — logic + JVM tests; not wired into the app yet |
+| B-0441 | P2 | Overwrite existing files | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0442 | P2 | Add checked files to the main list | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0443 | P1 | Crawl depth levels | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0444 | P2 | Ignore popup windows | grabber | NOT DONE | PARTIAL | the crawler runs no script and opens no windows (Grabber.kt); nothing to ignore |
+| B-0445 | P2 | Do not explore parent directories | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0446 | P2 | Explore all sites within the main domain | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0448 | P2 | Page include / exclude filters | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0449 | P2 | File-type filters | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0450 | P2 | Search files on this site only | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0451 | P2 | Hide duplicates found in different locations | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0452 | P2 | Size and path filters | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0453 | P2 | Auto-download all matches | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
 | B-0454 | P2 | Grabber main window | grabber | NOT DONE | NOT DONE | no implementation found on main |
 | B-0455 | P2 | Grabber item actions | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0456 | P2 | Grabber statistics window | grabber | NOT DONE | NOT DONE | no implementation found on main |
+| B-0456 | P2 | Grabber statistics window | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt GrabberStats; no window |
 | B-0457 | P2 | Thumbnail view for grabbed pictures | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0458 | P2 | Grabber concurrency settings | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0459 | P2 | Link text used as description | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0461 | P2 | Grabber retry limit | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0462 | P2 | Back navigation in the wizard | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0463 | P2 | Scheduled grabber projects | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0464 | P2 | Crawl limits and robots.txt | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0465 | P2 | Page requisites | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0466 | P2 | Mirror update / timestamping | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0467 | P2 | Pre-fetch and delete | grabber | NOT DONE | NOT DONE | no implementation found on main |
+| B-0458 | P2 | Grabber concurrency settings | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0459 | P2 | Link text used as description | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0461 | P2 | Grabber retry limit | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0462 | P2 | Back navigation in the wizard | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Project.kt GrabberWizard (four steps, back keeps input) + test; no screen |
+| B-0463 | P2 | Scheduled grabber projects | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Project.scheduleDaily + rules ScheduledActionType.RUN_GRABBER_PROJECT; no runner |
+| B-0464 | P2 | Crawl limits and robots.txt | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0465 | P2 | Page requisites | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0466 | P2 | Mirror update / timestamping | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Mirror.kt LinkConverter / Timestamping + tests — logic + JVM tests; not wired into the app yet |
+| B-0467 | P2 | Pre-fetch and delete | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
 | B-0468 | P2 | Site Explorer / FTP browser | grabber | NOT DONE | NOT DONE | no implementation found on main |
 | B-0469 | P2 | Integrated offline reader | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0471 | P2 | Single-file HTML page | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0476 | P2 | MHTML web archive | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0477 | P2 | WARC capture | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| B-0481 | P2 | Multi-format snapshot bundle | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0001 | P2 | Recursive retrieval with depth limit | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0002 | P2 | Mirror preset (recursion + timestamping + infinite depth) | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0003 | P2 | Convert links for offline viewing and fetch page requisites | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0004 | P2 | Crawl scope controls: no-parent, directory include/exclude, host spann | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0005 | P2 | Accept / reject lists by suffix, wildcard and full-URL regex | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0006 | P2 | Spider mode: check that links exist without saving | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| R-0007 | P2 | Polite crawl pacing: fixed wait and random wait | grabber | NOT DONE | NOT DONE | no implementation found on main |
+| B-0471 | P2 | Single-file HTML page | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/PageSaver.kt single-file HTML, MHTML, WARC(.gz), bundle + tests — logic + JVM tests; not wired into the app yet |
+| B-0476 | P2 | MHTML web archive | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/PageSaver.kt single-file HTML, MHTML, WARC(.gz), bundle + tests — logic + JVM tests; not wired into the app yet |
+| B-0477 | P2 | WARC capture | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/PageSaver.kt single-file HTML, MHTML, WARC(.gz), bundle + tests — logic + JVM tests; not wired into the app yet |
+| B-0481 | P2 | Multi-format snapshot bundle | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/PageSaver.kt single-file HTML, MHTML, WARC(.gz), bundle + tests — logic + JVM tests; not wired into the app yet |
+| R-0001 | P2 | Recursive retrieval with depth limit | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| R-0002 | P2 | Mirror preset (recursion + timestamping + infinite depth) | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| R-0003 | P2 | Convert links for offline viewing and fetch page requisites | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Mirror.kt LinkConverter / Timestamping + tests — logic + JVM tests; not wired into the app yet |
+| R-0004 | P2 | Crawl scope controls: no-parent, directory include/exclude, host spann | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| R-0005 | P2 | Accept / reject lists by suffix, wildcard and full-URL regex | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| R-0006 | P2 | Spider mode: check that links exist without saving | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| R-0007 | P2 | Polite crawl pacing: fixed wait and random wait | grabber | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
 | X-0023 | P2 | Content catalogue with size variants | grabber | NOT DONE | NOT DONE | no implementation found on main |
-| A-0139 | P2 | Link checker before download | links | NOT DONE | NOT DONE | no link checker on main |
-| A-0497 | P1 | Export / import an unfinished download | links | PARTIAL | PARTIAL | DownloadsApi.exportJson/importLinks (queue + settings, no partial data) |
-| A-0500 | P1 | Portable session file | links | PARTIAL | PARTIAL | DownloadsApi.exportJson/importLinks (queue + settings, no partial data) |
-| B-0033 | P2 | Clipboard capture can skip the editor | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0034 | P2 | Credentials in clipboard prompt | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0035 | P2 | Clipboard monitoring filtered by extension list | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0038 | P2 | Pre-parser finds archive passwords in pasted text | links | NOT DONE | NOT DONE | no implementation found on main |
+| A-0139 | P2 | Link checker before download | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/LinkChecker.kt; manual check in app/.../r3/R3ToolsActivity.kt; not run automatically before each download |
+| A-0497 | P1 | Export / import an unfinished download | links | PARTIAL | PARTIAL | links/src/main/kotlin/com/powerfast/links/SessionFile.kt (portable session; always imported paused) + tests — logic + JVM tests; not wired into the app yet |
+| A-0500 | P1 | Portable session file | links | PARTIAL | PARTIAL | links/src/main/kotlin/com/powerfast/links/SessionFile.kt (portable session; always imported paused) + tests — logic + JVM tests; not wired into the app yet |
+| B-0033 | P2 | Clipboard capture can skip the editor | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Clipboard.kt ClipboardRules / ClipboardScanner + tests — logic + JVM tests; not wired into the app yet |
+| B-0034 | P2 | Credentials in clipboard prompt | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Clipboard.kt ClipboardRules / ClipboardScanner + tests — logic + JVM tests; not wired into the app yet |
+| B-0035 | P2 | Clipboard monitoring filtered by extension list | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Clipboard.kt ClipboardRules / ClipboardScanner + tests — logic + JVM tests; not wired into the app yet |
+| B-0038 | P2 | Pre-parser finds archive passwords in pasted text | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Clipboard.kt ClipboardRules / ClipboardScanner + tests — logic + JVM tests; not wired into the app yet |
 | B-0099 | P2 | Start downloading while the dialog is shown | links | NOT DONE | NOT DONE | none |
-| B-0103 | P2 | Add-links dialog package fields | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0104 | P2 | Download-folder and package-name history | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0108 | P2 | Archive content preview before download | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0109 | P2 | Partial ZIP download | links | NOT DONE | NOT DONE | none |
-| B-0114 | P2 | Parameterised URIs with sets and stepped ranges | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0116 | P2 | OneClick! reuse of last selection settings | links | NOT DONE | NOT DONE | no implementation found on main |
+| B-0103 | P2 | Add-links dialog package fields | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt AddHistory / StagedPackage — logic + JVM tests; not wired into the app yet |
+| B-0104 | P2 | Download-folder and package-name history | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt AddHistory / StagedPackage — logic + JVM tests; not wired into the app yet |
+| B-0108 | P2 | Archive content preview before download | links | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Zip.kt ZipDirectory + ZipEntryReader over RandomRead (Range reads) + test; no UI, no Range reader in the app |
+| B-0109 | P2 | Partial ZIP download | links | NOT DONE | PARTIAL | archive/src/main/kotlin/com/powerfast/archive/Zip.kt ZipDirectory + ZipEntryReader over RandomRead (Range reads) + test; no UI, no Range reader in the app |
+| B-0114 | P2 | Parameterised URIs with sets and stepped ranges | links | NOT DONE | DONE | links/src/main/kotlin/com/powerfast/links/UrlPatterns.kt + LinksTest; Batch links in app/.../r3/R3ToolsActivity.kt |
+| B-0116 | P2 | OneClick! reuse of last selection settings | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt AddHistory / StagedPackage — logic + JVM tests; not wired into the app yet |
 | B-0122 | P2 | Import / export of the manager's own list file | links | DONE | DONE | core/ops/LinkList.kt ExportFormat + DownloadsApi.exportJson/importLinks |
-| B-0124 | P2 | Import links from an HTML page or playlist file | links | NOT DONE | NOT DONE | LinkListParser reads text/CSV/own JSON only |
-| B-0125 | P2 | Input file with mirrors and per-URI options | links | NOT DONE | NOT DONE | LinkListParser reads text/CSV/own JSON only |
-| B-0126 | P2 | Deferred reading of huge input lists | links | NOT DONE | NOT DONE | LinkListParser reads text/CSV/own JSON only |
-| B-0128 | P2 | Extra container and import formats | links | NOT DONE | NOT DONE | LinkListParser reads text/CSV/own JSON only |
+| B-0124 | P2 | Import links from an HTML page or playlist file | links | NOT DONE | DONE | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt (aria2 input, IDM .ef2, JDownloader .crawljob, HTML, M3U/PLS, OPML, feeds, bookmarks JSON, CSV) + LinksTest; Import in app/.../r3/R3ToolsActivity.kt |
+| B-0125 | P2 | Input file with mirrors and per-URI options | links | NOT DONE | DONE | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt (aria2 input, IDM .ef2, JDownloader .crawljob, HTML, M3U/PLS, OPML, feeds, bookmarks JSON, CSV) + LinksTest; Import in app/.../r3/R3ToolsActivity.kt |
+| B-0126 | P2 | Deferred reading of huge input lists | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt lazy sequences + test; the screen reads files up to 4 MiB whole |
+| B-0128 | P2 | Extra container and import formats | links | NOT DONE | DONE | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt (aria2 input, IDM .ef2, JDownloader .crawljob, HTML, M3U/PLS, OPML, feeds, bookmarks JSON, CSV) + LinksTest; Import in app/.../r3/R3ToolsActivity.kt |
 | B-0129 | P2 | Auto-import and auto-open containers after download | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0130 | P2 | Bulk import from bookmarks, history, RSS and read-later exports | links | NOT DONE | NOT DONE | LinkListParser reads text/CSV/own JSON only |
-| B-0137 | P2 | LinkGrabber staging area | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0139 | P2 | Crawler thread pool | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0140 | P2 | Crawler retry tasks by error type | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0141 | P2 | LinkCrawler rules (five types) | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0142 | P2 | Direct-HTTP acceptance policy | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0143 | P2 | Auto-confirm and auto-start of grabbed links | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0144 | P2 | Offline package and Various package | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0145 | P2 | Archive packagizer | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0146 | P2 | Split package by hoster | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0147 | P2 | File-name correction across split parts | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0148 | P2 | LinkGrabber filters (permanent exclusion) | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0149 | P2 | Views (quick filters) | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0151 | P2 | Mass selection with reusable filters | links | NOT DONE | NOT DONE | no implementation found on main |
-| B-0164 | P2 | Custom protocol handlers (motrix://, thunder://, ed2k://) | links | PARTIAL | PARTIAL | magnet scheme handled (AndroidManifest); no thunder/ed2k/motrix decoding |
-| B-0731 | P2 | Bulk online-status check | links | NOT DONE | NOT DONE | none |
-| B-0732 | P2 | Colour-coded link checker | links | NOT DONE | NOT DONE | none |
-| B-0734 | P1 | Broken-link detection and recovery | links | NOT DONE | NOT DONE | none |
-| C-0356 | P2 | Export / import lists in own format and from other managers | links | PARTIAL | PARTIAL | own format done (ExportFormat); nothing from other managers |
+| B-0130 | P2 | Bulk import from bookmarks, history, RSS and read-later exports | links | NOT DONE | DONE | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt (aria2 input, IDM .ef2, JDownloader .crawljob, HTML, M3U/PLS, OPML, feeds, bookmarks JSON, CSV) + LinksTest; Import in app/.../r3/R3ToolsActivity.kt |
+| B-0137 | P2 | LinkGrabber staging area | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0139 | P2 | Crawler thread pool | links | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0140 | P2 | Crawler retry tasks by error type | links | NOT DONE | PARTIAL | grabber/src/main/kotlin/com/powerfast/grabber/Grabber.kt / Scope.kt / Project.kt + GrabberTest — logic + JVM tests; not wired into the app yet |
+| B-0141 | P2 | LinkCrawler rules (five types) | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/CrawlerRules.kt: REWRITE, DIRECTHTTP, FOLLOWREDIRECT, DEEPDECRYPT applied; SUBMITFORM parsed, never run |
+| B-0142 | P2 | Direct-HTTP acceptance policy | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0143 | P2 | Auto-confirm and auto-start of grabbed links | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0144 | P2 | Offline package and Various package | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0145 | P2 | Archive packagizer | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0146 | P2 | Split package by hoster | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0147 | P2 | File-name correction across split parts | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0148 | P2 | LinkGrabber filters (permanent exclusion) | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0149 | P2 | Views (quick filters) | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0151 | P2 | Mass selection with reusable filters | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt (+ archive MultipartSets.correctNames) + tests — logic + JVM tests; not wired into the app yet |
+| B-0164 | P2 | Custom protocol handlers (motrix://, thunder://, ed2k://) | links | PARTIAL | PARTIAL | links/src/main/kotlin/com/powerfast/links/SchemeLinks.kt thunder / flashget / qqdl / motrix / ed2k decoding + tests; no intent filters |
+| B-0731 | P2 | Bulk online-status check | links | NOT DONE | DONE | links/src/main/kotlin/com/powerfast/links/LinkChecker.kt checkAll + summary; Check links in app/.../r3/R3ToolsActivity.kt |
+| B-0732 | P2 | Colour-coded link checker | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/LinkChecker.kt recover(), LinkStatus.colour — logic + JVM tests; not wired into the app yet |
+| B-0734 | P1 | Broken-link detection and recovery | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/LinkChecker.kt recover(), LinkStatus.colour — logic + JVM tests; not wired into the app yet |
+| C-0356 | P2 | Export / import lists in own format and from other managers | links | PARTIAL | PARTIAL | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt import (in the app) and export to aria2 / .ef2 / .crawljob (no UI) |
 | R-0013 | P2 | Form-based (POST) download with custom method and body | links | NOT DONE | NOT DONE | no implementation found on main |
-| R-0036 | P2 | API call recipe that returns the real download URL | links | NOT DONE | NOT DONE | no implementation found on main |
-| R-0053 | P2 | Recognise S3 presigned URLs and plan around their expiry | links | NOT DONE | NOT DONE | no implementation found on main |
-| R-0055 | P2 | Recognise Google Cloud Storage V4 signed URLs | links | NOT DONE | NOT DONE | no implementation found on main |
-| R-0056 | P2 | Recognise Azure SAS tokens (start / expiry / permissions) | links | NOT DONE | NOT DONE | no implementation found on main |
-| S-0041 | P2 | Apply the most recent download settings to new downloads | links | NOT DONE | NOT DONE | no implementation found on main |
-| A-0461 | P1 | aria2 remote client (JSON-RPC) | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0462 | P1 | Multiple server profiles | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0463 | P1 | Remote connection methods | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0465 | P1 | Remote notification service | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0466 | P1 | DirectDownload from server to phone | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0467 | P2 | qBittorrent remote (WebAPI v2) | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0468 | P1 | Transmission remote (RPC) | remote | NOT DONE | NOT DONE | no implementation found on main |
+| R-0036 | P2 | API call recipe that returns the real download URL | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/CrawlerRules.kt ApiRecipe + test — logic + JVM tests; not wired into the app yet |
+| R-0053 | P2 | Recognise S3 presigned URLs and plan around their expiry | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/SignedUrls.kt (expiry, advice) + tests; used by LinkChecker; not used by the engine |
+| R-0055 | P2 | Recognise Google Cloud Storage V4 signed URLs | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/SignedUrls.kt (expiry, advice) + tests; used by LinkChecker; not used by the engine |
+| R-0056 | P2 | Recognise Azure SAS tokens (start / expiry / permissions) | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/SignedUrls.kt (expiry, advice) + tests; used by LinkChecker; not used by the engine |
+| S-0041 | P2 | Apply the most recent download settings to new downloads | links | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt AddHistory / StagedPackage — logic + JVM tests; not wired into the app yet |
+| B-0534 | P2 | Tags per download with OS search | media | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| A-0461 | P1 | aria2 remote client (JSON-RPC) | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0462 | P1 | Multiple server profiles | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0463 | P1 | Remote connection methods | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0465 | P1 | Remote notification service | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0466 | P1 | DirectDownload from server to phone | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0467 | P2 | qBittorrent remote (WebAPI v2) | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0468 | P1 | Transmission remote (RPC) | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
 | A-0469 | P2 | Synology Download Station remote | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0470 | P2 | MyJDownloader remote | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0471 | P2 | MyJDownloader direct connection modes | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0472 | P2 | Remote extraction and account management | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0473 | P2 | Deluge remote | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0474 | P2 | NZBGet / SABnzbd remote | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0475 | P1 | Remote start on PC from Android app | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0476 | P2 | Remote download to NAS / router / PC | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0477 | P2 | Hand-off of torrents to another client | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0478 | P1 | JSON-RPC / XML-RPC / WebSocket server | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0479 | P1 | RPC authentication and TLS | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0480 | P1 | RPC CORS and request-size limits | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0481 | P1 | RPC method set and notifications | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0482 | P1 | Caller-chosen download ID | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0483 | P1 | aria2-compatible RPC served by the app | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0484 | P1 | REST API with token | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0485 | P1 | MCP endpoint for AI agents | remote | NOT DONE | NOT DONE | no implementation found on main |
+| A-0475 | P1 | Remote start on PC from Android app | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0476 | P2 | Remote download to NAS / router / PC | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0477 | P2 | Hand-off of torrents to another client | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| A-0478 | P1 | JSON-RPC / XML-RPC / WebSocket server | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/Server.kt JSON-RPC over HTTP and WebSocket; no XML-RPC |
+| A-0479 | P1 | RPC authentication and TLS | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/token on every call (in the app); TLS only as a socket-factory parameter, no certificate UI |
+| A-0480 | P1 | RPC CORS and request-size limits | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| A-0481 | P1 | RPC method set and notifications | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.METHODS + notification(); the app does not push events to WebSocket clients yet |
+| A-0482 | P1 | Caller-chosen download ID | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| A-0483 | P1 | aria2-compatible RPC served by the app | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| A-0484 | P1 | REST API with token | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| A-0485 | P1 | MCP endpoint for AI agents | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/Server.kt Mcp (tools list/add/pause/resume) + test; off, no switch in the app |
 | A-0486 | P2 | Self-hosted web UI / headless server | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0487 | P1 | Torrent web UI and remote API served by the client | remote | NOT DONE | NOT DONE | no implementation found on main |
-| A-0488 | P1 | Compatibility with existing remotes | remote | NOT DONE | NOT DONE | no implementation found on main |
+| A-0488 | P1 | Compatibility with existing remotes | remote | NOT DONE | PARTIAL | aria2 method set and status fields follow aria2; not tested with AriaNg or other remotes |
 | A-0489 | P1 | Daemon / thin-client split | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0490 | P2 | Web front-end for a download daemon | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0491 | P2 | Local deprecated API port | remote | NOT DONE | NOT DONE | no implementation found on main |
@@ -214,59 +222,59 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | A-0503 | P2 | Nearby Connections transfer | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0504 | P2 | Wi-Fi Direct / hotspot HTTP file server | remote | NOT DONE | NOT DONE | no implementation found on main |
 | A-0505 | P2 | Upload manager / file sharing | remote | NOT DONE | NOT DONE | no implementation found on main |
-| FDM-0272 | P1 | Pair by scanning a QR code | remote | NOT DONE | NOT DONE | no implementation found on main |
-| FDM-0273 | P1 | Automatically connect at start-up | remote | NOT DONE | NOT DONE | no implementation found on main |
-| FDM-0276 | P1 | Local-only actions hidden during a remote session | remote | NOT DONE | NOT DONE | no implementation found on main |
-| S-0022 | P2 | Remote-access secret generator (random token from a cryptographic sour | remote | NOT DONE | NOT DONE | no implementation found on main |
-| S-0061 | P2 | WebUI hardening options | remote | NOT DONE | NOT DONE | no implementation found on main |
-| S-0062 | P2 | Login-failure ban and session timeout | remote | NOT DONE | NOT DONE | no implementation found on main |
-| S-0063 | P2 | Local-subnet authentication bypass | remote | NOT DONE | NOT DONE | no implementation found on main |
-| S-0070 | P1 | Send captured items to a user HTTP endpoint | remote | NOT DONE | NOT DONE | no implementation found on main |
+| FDM-0272 | P1 | Pair by scanning a QR code | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/Server.kt PairingInfo (QR text) + test; no QR drawing or scanner |
+| FDM-0273 | P1 | Automatically connect at start-up | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| FDM-0276 | P1 | Local-only actions hidden during a remote session | remote | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/client/Remotes.kt (aria2, Transmission, qBittorrent, profiles, watcher) + RpcTest — logic + JVM tests; not wired into the app yet |
+| S-0022 | P2 | Remote-access secret generator (random token from a cryptographic sour | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| S-0061 | P2 | WebUI hardening options | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| S-0062 | P2 | Login-failure ban and session timeout | remote | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| S-0063 | P2 | Local-subnet authentication bypass | remote | NOT DONE | NOT DONE | not built on purpose: a subnet that skips the secret is unsafe on shared Wi-Fi; needs a lead decision |
+| S-0070 | P1 | Send captured items to a user HTTP endpoint | remote | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Hooks.kt (webhook JSON / ntfy / Gotify, https or local network only, URLs redacted) + tests — logic + JVM tests; not wired into the app yet |
 | S-0071 | P2 | Publish captured items over MQTT | remote | NOT DONE | NOT DONE | no implementation found on main |
 | TTL-0056 | P1 | UPnP for web interface port | remote | NOT DONE | NOT DONE | no implementation found on main |
 | X-0024 | P2 | Share installed apps offline | remote | NOT DONE | NOT DONE | no implementation found on main |
-| S-0029 | P2 | Remote server HTTPS by default; plain HTTP only by explicit opt-in wit | rpc | NOT DONE | NOT DONE | no served endpoint on main |
-| S-0100 | P2 | Loopback integration endpoint that refuses web-page origins, non-loopb | rpc | NOT DONE | NOT DONE | no served endpoint on main |
-| A-0120 | P2 | Named speed-limit profiles | rules | NOT DONE | NOT DONE | only one daily window (core/engine/Schedule.kt) |
-| A-0121 | P2 | Speed schedule by weekday and time | rules | NOT DONE | NOT DONE | only one daily window (core/engine/Schedule.kt) |
-| A-0126 | P2 | Rolling download quota (N MB per M hours) | rules | NOT DONE | NOT DONE | no quota on main |
-| A-0360 | P1 | Categories with save paths | rules | NOT DONE | NOT DONE | no categories/tags on main |
-| A-0361 | P1 | Tags / labels | rules | NOT DONE | NOT DONE | no categories/tags on main |
-| A-0376 | P2 | Alternative limits and bandwidth scheduler | rules | NOT DONE | NOT DONE | torrent speed limits exist (torrent/logic/SettingsCodec.kt); no alternative limits, schedule or caps |
-| A-0377 | P1 | Granular limits (torrent / tag / peer / network) | rules | NOT DONE | NOT DONE | torrent speed limits exist (torrent/logic/SettingsCodec.kt); no alternative limits, schedule or caps |
-| A-0378 | P2 | Capacity limits (overall transfer caps) | rules | NOT DONE | NOT DONE | torrent speed limits exist (torrent/logic/SettingsCodec.kt); no alternative limits, schedule or caps |
-| B-0601 | P2 | Periodic synchronisation runs | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0605 | P2 | Scheduler rule types | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0607 | P2 | Scheduled actions: speed, chunks, connections, stop mark | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0610 | P2 | Global scheduler with queue insertion | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0611 | P2 | Start mode per download | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0633 | P2 | Domain rules | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0634 | P2 | Packagizer rule engine | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0635 | P2 | Packagizer actions: folder, name, rename, move | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0636 | P2 | Packagizer actions: priority, extract, start, chunks | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0637 | P2 | Packagizer variables | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0638 | P2 | Link filter addon | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0639 | P2 | Restart failed downloads automatically | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0651 | P2 | Open a file or run a program | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0652 | P2 | Post-actions skipped on manual stop | rules | NOT DONE | NOT DONE | no implementation found on main |
+| S-0029 | P2 | Remote server HTTPS by default; plain HTTP only by explicit opt-in wit | rpc | NOT DONE | PARTIAL | rpc/src/main/kotlin/com/powerfast/rpc/RpcConfig.problems(): LAN needs TLS or an explicit opt-in; the app offers loopback only |
+| S-0100 | P2 | Loopback integration endpoint that refuses web-page origins, non-loopb | rpc | NOT DONE | DONE | rpc/src/main/kotlin/com/powerfast/rpc/Aria2Rpc.kt / Server.kt + RpcTest; loopback server switch, masked secret in app/.../r3/R3ToolsActivity.kt |
+| A-0120 | P2 | Named speed-limit profiles | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| A-0121 | P2 | Speed schedule by weekday and time | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| A-0126 | P2 | Rolling download quota (N MB per M hours) | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Quotas.kt RollingQuota / BatchQuota + tests — logic + JVM tests; not wired into the app yet |
+| A-0360 | P1 | Categories with save paths | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| A-0361 | P1 | Tags / labels | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| A-0376 | P2 | Alternative limits and bandwidth scheduler | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| A-0377 | P1 | Granular limits (torrent / tag / peer / network) | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| A-0378 | P2 | Capacity limits (overall transfer caps) | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Quotas.kt RollingQuota / BatchQuota + tests — logic + JVM tests; not wired into the app yet |
+| B-0601 | P2 | Periodic synchronisation runs | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| B-0605 | P2 | Scheduler rule types | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| B-0607 | P2 | Scheduled actions: speed, chunks, connections, stop mark | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| B-0610 | P2 | Global scheduler with queue insertion | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| B-0611 | P2 | Start mode per download | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| B-0633 | P2 | Domain rules | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| B-0634 | P2 | Packagizer rule engine | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| B-0635 | P2 | Packagizer actions: folder, name, rename, move | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| B-0636 | P2 | Packagizer actions: priority, extract, start, chunks | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| B-0637 | P2 | Packagizer variables | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| B-0638 | P2 | Link filter addon | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| B-0639 | P2 | Restart failed downloads automatically | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Quotas.kt QueueRules.restartAt — logic + JVM tests; not wired into the app yet |
+| B-0651 | P2 | Open a file or run a program | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Hooks.kt OFFER_OPEN (a button the user taps; never for program files); running a program is refused by design |
+| B-0652 | P2 | Post-actions skipped on manual stop | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Hooks.kt (webhook JSON / ntfy / Gotify, https or local network only, URLs redacted) + tests — logic + JVM tests; not wired into the app yet |
 | B-0655 | P2 | E-mail notification on completion | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0656 | P2 | Push notification services | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0677 | P2 | Generic feed watch that queues enclosures | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0678 | P2 | Folder Watch with job files | rules | NOT DONE | NOT DONE | no implementation found on main |
-| B-0679 | P2 | Crawl-job fields | rules | NOT DONE | NOT DONE | no implementation found on main |
+| B-0656 | P2 | Push notification services | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Hooks.kt (webhook JSON / ntfy / Gotify, https or local network only, URLs redacted) + tests — logic + JVM tests; not wired into the app yet |
+| B-0677 | P2 | Generic feed watch that queues enclosures | rules | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/Feeds.kt (reader, rules, watcher, OPML) + FeedsTest — logic + JVM tests; not wired into the app yet |
+| B-0678 | P2 | Folder Watch with job files | rules | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt crawljob fields + test; no watched folder |
+| B-0679 | P2 | Crawl-job fields | rules | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/ForeignLists.kt crawljob fields + test; no watched folder |
 | B-0680 | P2 | Hot folder for link files | rules | PARTIAL | PARTIAL | torrent/android/WatchFolderScanner.kt (torrent files only) |
-| C-0257 | P2 | Append label to save path | rules | NOT DONE | NOT DONE | none |
-| C-0301 | P2 | Delete empty sub-folders | rules | NOT DONE | NOT DONE | none |
-| C-0308 | P2 | Auto-clean finished items policy | rules | NOT DONE | NOT DONE | none |
-| C-0401 | P2 | Dangerous file-type warning | rules | NOT DONE | NOT DONE | none |
-| R-0012 | P2 | Byte quota for an automatic batch | rules | NOT DONE | NOT DONE | no quota on main |
-| R-0025 | P2 | Abort rule on maximum file size | rules | NOT DONE | NOT DONE | no implementation found on main |
-| S-0026 | P2 | Migration assistant importing tasks from an older version as paused re | rules | NOT DONE | NOT DONE | none |
-| S-0038 | P2 | Weekly 7 × 24 hour-grid scheduler with a state per hour (off / limited | rules | NOT DONE | NOT DONE | no implementation found on main |
-| S-0040 | P2 | Save a category (queue) with its downloads to a file and open it later | rules | NOT DONE | NOT DONE | none |
-| C-0407 | P2 | Statistics on past downloads | stats | NOT DONE | NOT DONE | no implementation found on main |
-| C-0414 | P2 | Connection test | stats | NOT DONE | NOT DONE | no implementation found on main |
-| R-0034 | P2 | Per-transfer metrics report from a user template | stats | NOT DONE | NOT DONE | no implementation found on main |
+| C-0257 | P2 | Append label to save path | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| C-0301 | P2 | Delete empty sub-folders | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Files.kt Renaming / Housekeeping + tests — logic + JVM tests; not wired into the app yet |
+| C-0308 | P2 | Auto-clean finished items policy | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Files.kt Renaming / Housekeeping + tests — logic + JVM tests; not wired into the app yet |
+| C-0401 | P2 | Dangerous file-type warning | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Hooks.kt DangerousTypes (program types, double extension, direction marks) + tests — logic + JVM tests; not wired into the app yet |
+| R-0012 | P2 | Byte quota for an automatic batch | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Quotas.kt RollingQuota / BatchQuota + tests — logic + JVM tests; not wired into the app yet |
+| R-0025 | P2 | Abort rule on maximum file size | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt + RulesTest — logic + JVM tests; not wired into the app yet |
+| S-0026 | P2 | Migration assistant importing tasks from an older version as paused re | rules | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/SessionFile.kt + app R3Mapping.toAddRequest: imported tasks are added paused |
+| S-0038 | P2 | Weekly 7 × 24 hour-grid scheduler with a state per hour (off / limited | rules | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Schedule.kt (WeeklyGrid, SpeedSchedule, ScheduleRule, Scheduler.due) + tests — logic + JVM tests; not wired into the app yet |
+| S-0040 | P2 | Save a category (queue) with its downloads to a file and open it later | rules | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/SessionFile.kt (portable session; always imported paused) + tests — logic + JVM tests; not wired into the app yet |
+| C-0407 | P2 | Statistics on past downloads | stats | NOT DONE | DONE | stats/src/main/kotlin/com/powerfast/stats/Statistics.kt + StatsTest; Statistics in app/.../r3/R3ToolsActivity.kt (from the current list; no stored history yet) |
+| C-0414 | P2 | Connection test | stats | NOT DONE | PARTIAL | stats/src/main/kotlin/com/powerfast/stats/Statistics.kt MetricsTemplate / ConnectionTest + tests — logic + JVM tests; not wired into the app yet |
+| R-0034 | P2 | Per-transfer metrics report from a user template | stats | NOT DONE | PARTIAL | stats/src/main/kotlin/com/powerfast/stats/Statistics.kt MetricsTemplate / ConnectionTest + tests — logic + JVM tests; not wired into the app yet |
 | A-0301 | P2 | SSL torrents | torrent | NOT DONE | NOT DONE | no implementation found on main |
 | A-0302 | P1 | Web seeding (BEP 19 / BEP 17) | torrent | PARTIAL | PARTIAL | magnet ws= parsed (torrent/logic/MagnetLink.kt); libtorrent handles url-list; no test |
 | A-0305 | P2 | Swarm merging | torrent | NOT DONE | NOT DONE | no implementation found on main |
@@ -306,10 +314,15 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | S-0077 | P2 | Skip hash check when adding a torrent | torrent | NOT DONE | NOT DONE | no implementation found on main |
 | S-0078 | P2 | Torrent content layout on add (Original / Subfolder / NoSubfolder) | torrent | NOT DONE | NOT DONE | no implementation found on main |
 | S-0079 | P2 | Stop condition on add (after metadata received / after files checked) | torrent | NOT DONE | NOT DONE | no implementation found on main |
-| S-0106 | P2 | Magnet file-selection window with a timeout; download all files if no  | torrent | NOT DONE | NOT DONE | no implementation found on main |
-| A-0298 | P2 | Magnet file-index selection (BEP 53) | torrent-tools | NOT DONE | NOT DONE | no torrent creation / safe bencode reader in pure JVM on main |
-| A-0386 | P1 | Torrent creation | torrent-tools | NOT DONE | NOT DONE | no torrent creation / safe bencode reader in pure JVM on main |
-| S-0053 | P2 | Limits against malformed `.torrent` files | torrent-tools | NOT DONE | NOT DONE | no torrent creation / safe bencode reader in pure JVM on main |
+| S-0106 | P2 | Magnet file-selection window with a timeout; download all files if no  | torrent | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/torrent/TorrentFiles.kt (creator, bounded reader, BEP 53) + FeedsTest; not connected to :torrent |
+| A-0298 | P2 | Magnet file-index selection (BEP 53) | torrent-tools | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/torrent/TorrentFiles.kt (creator, bounded reader, BEP 53) + FeedsTest; not connected to :torrent |
+| A-0386 | P1 | Torrent creation | torrent-tools | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/torrent/TorrentFiles.kt (creator, bounded reader, BEP 53) + FeedsTest; not connected to :torrent |
+| S-0053 | P2 | Limits against malformed `.torrent` files | torrent-tools | NOT DONE | PARTIAL | feeds/src/main/kotlin/com/powerfast/feeds/torrent/TorrentFiles.kt (creator, bounded reader, BEP 53) + FeedsTest; not connected to :torrent |
+| C-0048 | P2 | Tags / labels on downloads | ui | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| C-0192 | P2 | Third-party notification relays | ui | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Hooks.kt (webhook JSON / ntfy / Gotify, https or local network only, URLs redacted) + tests — logic + JVM tests; not wired into the app yet |
+| C-0268 | P2 | Categories with own limits | ui | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Packagizer.kt Tags / Categories + tests — logic + JVM tests; not wired into the app yet |
+| C-0300 | P2 | Move / rename follow-through | ui | NOT DONE | PARTIAL | rules/src/main/kotlin/com/powerfast/rules/Files.kt Renaming / Housekeeping + tests — logic + JVM tests; not wired into the app yet |
+| C-0386 | P2 | Clear add-URL history | ui | NOT DONE | PARTIAL | links/src/main/kotlin/com/powerfast/links/Staging.kt AddHistory / StagedPackage — logic + JVM tests; not wired into the app yet |
 
 ## Rows of other owners (audited on main, not built by r3)
 
@@ -354,7 +367,6 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | B-0529 | P2 | Hardware transcode and edit on export | :media team | NOT DONE | no implementation found on main |
 | B-0530 | P2 | FFmpeg command templates | :media team | NOT DONE | no implementation found on main |
 | B-0533 | P2 | Metadata refresh of an existing library | :media team | NOT DONE | no implementation found on main |
-| B-0534 | P2 | Tags per download with OS search | :media team | NOT DONE | no implementation found on main |
 | B-0537 | P2 | Media-server naming presets | :media team | NOT DONE | no implementation found on main |
 | S-0015 | P2 | Minimum media size threshold for sniffed video (XDM default 1024 KB) | :media team | NOT DONE | no implementation found on main |
 | S-0101 | P2 | External helper-tool installer that checks SHA-256 against the publish | :media team | NOT DONE | no implementation found on main |
@@ -434,7 +446,6 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | A-0549 | P2 | Exclude from queue | Team R2a (engine/network) | NOT DONE | no implementation found on main |
 | A-0550 | P2 | Start options per item | Team R2a (engine/network) | NOT DONE | no implementation found on main |
 | B-0629 | P2 | Device-idle requirement | Team R2a (engine/network) | NOT DONE | none |
-| R-0008 | P2 | Timestamping: download only if the remote copy is newer or the size di | Team R2a (engine/network) | PARTIAL | ETag/If-Range used for resume (core/engine/VerifiedResume.kt); no timestamping mode |
 | R-0010 | P2 | Separate DNS, connect and read timeouts | Team R2a (engine/network) | PARTIAL | connect/read timeouts in OkHttpTransport.kt; not user-set separately |
 | R-0011 | P2 | Start download at an arbitrary byte offset | Team R2a (engine/network) | NOT DONE | no implementation found on main |
 | R-0014 | P2 | HSTS cache that upgrades http:// to https:// | Team R2a (engine/network) | NOT DONE | no implementation found on main |
@@ -466,8 +477,6 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | B-0045 | P2 | Force / prevent capture keys | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | B-0046 | P2 | Context menu "Download with ..." | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | B-0050 | P2 | Floating panel for selected links | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| B-0051 | P2 | Site exclusion list for capture | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| B-0052 | P2 | Address exceptions list | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | B-0054 | P2 | Local listener port for extension hand-off | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | B-0060 | P2 | Drag and drop links onto the main window | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | B-0230 | P2 | uBO-syntax scriptlets, redirect resources and user rules | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
@@ -488,7 +497,6 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | C-0039 | P2 | Saved views and permanent filters | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0042 | P2 | Persistent search bar with find-next | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0043 | P2 | Regex search | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| C-0048 | P2 | Tags / labels on downloads | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0057 | P2 | Batch change folder | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0065 | P2 | Configurable double-click action | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0074 | P2 | Main toolbar button set | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
@@ -509,7 +517,6 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | C-0186 | P2 | Silent mode (no dialogs) | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0188 | P2 | In-app notification centre | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0190 | P2 | Silent / gaming mode | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| C-0192 | P2 | Third-party notification relays | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0217 | P2 | Skins | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0218 | P2 | Desktop style and icon set | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0226 | P2 | High-DPI rendering | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
@@ -518,11 +525,8 @@ Scope: 537 rows of R3_scope_all.csv. No row is Held / Not scheduled (all IN SCOP
 | C-0233 | P2 | Per-app language via system settings | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0243 | P2 | Foldable posture support | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0263 | P2 | Create category from the add dialog | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| C-0268 | P2 | Categories with own limits | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0276 | P2 | Zero-permission default save | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| C-0300 | P2 | Move / rename follow-through | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0324 | P2 | Launch countdown before auto-start | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
-| C-0386 | P2 | Clear add-URL history | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0402 | P2 | Private Space warning | Team R2b (browser/UI) | NOT DONE | no implementation found on main |
 | C-0431 | P2 | Debug and dry-run start flags | Team R2b (browser/UI) | NOT DONE | diagnostic report exists (downloads/ops/Reports.kt) |
 | C-0465 | P2 | Wear OS companion | Team R2b (browser/UI) | NOT DONE | no implementation found on main |

@@ -87,14 +87,49 @@ data class TorrentRecord(
     }
 }
 
+/** Where [TorrentRecord]s are kept when not in files (r1b: a Room table, see com.powerfast.torrent.data). */
+interface TorrentRecordTable {
+    fun upsert(record: TorrentRecord)
+    fun delete(id: String)
+    fun get(id: String): TorrentRecord?
+    fun all(): List<TorrentRecord>
+}
+
 /**
  * App-private store: `<id>.resume` (libtorrent fast-resume blob) and `<id>.meta` ([TorrentRecord]) per torrent.
  * Every write is atomic: write a temp file, fsync, rename (Database_Design §4.4 "atomic replace"), so a kill -9 in
  * the middle leaves the previous complete version (FR-048 A-0354).
  */
-class TorrentStore(private val dir: File) {
+class TorrentStore(private val dir: File, private val table: TorrentRecordTable? = null) {
     init {
         dir.mkdirs()
+        if (table != null) importLegacyRecords(table)
+    }
+
+    /**
+     * r1b: records moved from `<id>.meta` files to a table. Each old file is copied into the table once (unless
+     * the table already has that torrent) and deleted only after the row is written; a failure keeps the file
+     * for the next start. Returns how many records were imported.
+     */
+    private fun importLegacyRecords(table: TorrentRecordTable): Int {
+        var imported = 0
+        val files = dir.listFiles { f -> f.name.endsWith(".meta") } ?: return 0
+        for (f in files) {
+            val id = f.name.removeSuffix(".meta")
+            if (!idOk(id)) continue
+            try {
+                if (table.get(id) == null) {
+                    val rec = TorrentRecord.decode(f.readText())
+                    if (rec.id != id) continue
+                    table.upsert(rec)
+                    imported++
+                }
+                f.delete()
+            } catch (e: Exception) {
+                // unreadable file or table error: leave the file where it is
+            }
+        }
+        return imported
     }
 
     private fun idOk(id: String) = id.length in 40..64 && id.all { it in '0'..'9' || it in 'a'..'f' }
@@ -109,13 +144,23 @@ class TorrentStore(private val dir: File) {
 
     fun writeRecord(r: TorrentRecord) {
         require(idOk(r.id)) { "bad id" }
+        if (table != null) {
+            table.upsert(r)
+            return
+        }
         atomicWrite(metaFile(r.id), r.encode().toByteArray(Charsets.UTF_8))
     }
 
     fun readResume(id: String): ByteArray? = resumeFile(id).takeIf { it.isFile }?.readBytes()
 
-    fun readRecord(id: String): TorrentRecord? =
-        metaFile(id).takeIf { it.isFile }?.let { runCatching { TorrentRecord.decode(it.readText()) }.getOrNull() }
+    fun readRecord(id: String): TorrentRecord? {
+        val t = table
+        if (t != null) {
+            val row = runCatching { t.get(id) }.getOrNull()
+            if (row != null) return row
+        }
+        return metaFile(id).takeIf { it.isFile }?.let { runCatching { TorrentRecord.decode(it.readText()) }.getOrNull() }
+    }
 
     /** Ids that have resume data, oldest first (restore order = add order). */
     fun ids(): List<String> = (dir.listFiles { f -> f.name.endsWith(".resume") } ?: emptyArray())
@@ -124,6 +169,7 @@ class TorrentStore(private val dir: File) {
         .sortedBy { readRecord(it)?.addedAtMillis ?: Long.MAX_VALUE }
 
     fun delete(id: String) {
+        runCatching { table?.delete(id) }
         resumeFile(id).delete()
         metaFile(id).delete()
     }

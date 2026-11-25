@@ -50,9 +50,16 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
     private val main = Handler(Looper.getMainLooper())
     private val script: String by lazy { activity.assets.open("pf_sniffer.js").bufferedReader().use { it.readText() } }
 
-    /** True while a configured proxy could not be applied: every request is refused (ADR-019 SR-7). */
-    @Volatile var failClosed: Boolean = false
+    /**
+     * True while a configured proxy could not be applied, or before the proxy setting is known: every request
+     * is refused (ADR-019 SR-7). Starts true, so nothing loads before [setProxy] has run once.
+     */
+    @Volatile var failClosed: Boolean = true
         private set
+
+    override fun blockAllRequests() {
+        failClosed = true
+    }
 
     override val capabilities: EngineCapabilities by lazy {
         val pkg = try { WebViewCompat.getCurrentWebViewPackage(activity) } catch (e: Throwable) { null }

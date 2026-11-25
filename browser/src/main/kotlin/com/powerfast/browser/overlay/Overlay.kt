@@ -26,6 +26,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -96,7 +98,11 @@ class OverlayService : Service() {
         val api = BrowserDeps.downloads(this)
         if (!Settings.canDrawOverlays(this) || api == null || !OverlaySettings.get(this).current.enabled) { stopSelf(); return START_NOT_STICKY }
         if (job == null) job = scope.launch {
-            combine(api.downloads, OverlaySettings.get(this@OverlayService).flow) { list, prefs -> list to prefs }.collect { (list, prefs) ->
+            // r1b: torrents and stream jobs join the list (BrowserDeps.extraTransfers); a failing extra source is ignored.
+            val extras = (BrowserDeps.extraTransfers ?: kotlinx.coroutines.flow.flowOf(emptyList()))
+                .onStart { emit(emptyList()) }
+                .catch { emit(emptyList()) }
+            combine(api.downloads, extras, OverlaySettings.get(this@OverlayService).flow) { list, extra, prefs -> (list + extra) to prefs }.collect { (list, prefs) ->
                 if (!prefs.enabled) { stopSelf(); return@collect }
                 render(OverlayFormat.content(list, prefs, OverlayFormat.Labels(
                     count = { n -> resources.getQuantityString(R.plurals.overlay_count, n, n) },

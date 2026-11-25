@@ -120,7 +120,8 @@ private fun BrowserScreen(c: BrowserController) {
         Column(Modifier.fillMaxSize()) {
             if (!prefs.bottomAddressBar) { AddressBar(c); ProgressLine(c) }
             if (c.adblockOutdated && prefs.adblockEnabled) OutdatedBanner(c)
-            if (c.proxyFailed) Banner(stringResource(R.string.proxy_failed_closed))
+            if (c.proxySettingsUnknown) Banner(stringResource(R.string.r1b_proxy_settings_unknown))
+            else if (c.proxyFailed) Banner(stringResource(R.string.proxy_failed_closed))
             if (c.findOpen) FindBar(c)
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 val engineTab = t?.engineTab

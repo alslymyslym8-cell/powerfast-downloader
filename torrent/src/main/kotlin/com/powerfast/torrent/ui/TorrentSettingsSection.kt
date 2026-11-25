@@ -96,6 +96,7 @@ fun TorrentSettingsSection(api: TorrentApi, onPickWatchFolder: (((String) -> Uni
         SwitchRow(stringResource(R.string.pft_set_utp), s.utp, { v -> update { it.copy(utp = v) } })
         SwitchRow(stringResource(R.string.pft_set_upnp), s.portMapping, { v -> update { it.copy(portMapping = v) } })
         SwitchRow(stringResource(R.string.pft_set_incoming), s.incomingConnections, { v -> update { it.copy(incomingConnections = v) } })
+        ListeningStatusRow(api)
         SwitchRow(stringResource(R.string.pft_set_random_port), s.randomPort, { v -> update { it.copy(randomPort = v) } })
         if (!s.randomPort) NumberField(R.string.pft_set_port, s.listenPort.toString()) { t -> t.toIntOrNull()?.takeIf { it in 1024..65535 }?.let { v -> update { it.copy(listenPort = v) } } }
         Text(stringResource(R.string.pft_set_proxy_note), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
@@ -106,6 +107,7 @@ fun TorrentSettingsSection(api: TorrentApi, onPickWatchFolder: (((String) -> Uni
         Choice(listOf(EncryptionMode.PREFER to R.string.pft_enc_prefer, EncryptionMode.REQUIRE to R.string.pft_enc_require,
             EncryptionMode.DISABLE to R.string.pft_enc_disable), s.encryption) { v -> update { it.copy(encryption = v) } }
         Text(stringResource(R.string.pft_set_ip_note), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
+        SiteProfilesSection(api)
     }
 }
 

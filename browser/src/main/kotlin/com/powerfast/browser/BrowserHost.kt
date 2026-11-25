@@ -23,6 +23,12 @@ object BrowserDeps {
     /** Fetcher for ad-block lists; replace with an engine-backed "system" task when the contract offers one (ADR-018). */
     @Volatile var listFetcher: ListFetcher = HttpListFetcher
 
+    /**
+     * r1b (C-0176): transfers of other engines (torrents, HLS/DASH jobs) for the floating window, already
+     * shaped as list rows. Set by the app in the main process; null = HTTP downloads only.
+     */
+    @Volatile var extraTransfers: kotlinx.coroutines.flow.Flow<List<com.powerfast.model.DownloadItem>>? = null
+
     fun downloads(context: Context): DownloadsApi? =
         host?.browserDownloads(context) ?: (context.applicationContext as? BrowserHost)?.browserDownloads(context)
 

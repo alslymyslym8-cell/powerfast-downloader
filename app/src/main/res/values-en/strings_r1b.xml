@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team r1b strings. -->
+<resources>
+    <string name="r1b_torrent_quick_options">Quick torrent options</string>
+    <string name="r1b_torrent_link_fetching">Fetching the torrent file…</string>
+    <string name="r1b_torrent_link_failed">Could not fetch the torrent file from the link.</string>
+    <string name="r1b_stream_finished">Completed</string>
+    <string name="r1b_stream_link_refreshed">The link expired; the playlist was refreshed and the download continued.</string>
+    <string name="r1b_fg_torrents">Active torrents: %1$d</string>
+    <string name="r1b_fg_streams">Streams downloading: %1$d</string>
+</resources>

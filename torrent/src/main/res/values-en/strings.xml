@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add dialog (TorrentAdd artboard) -->
+    <string name="pft_add_title">Add torrent</string>
+    <string name="pft_fetching_metadata">Fetching metadata from peers…</string>
+    <string name="pft_size">Size</string>
+    <string name="pft_files_count">%1$d files</string>
+    <string name="pft_info_hash">Info-hash</string>
+    <string name="pft_v2">BitTorrent v2</string>
+    <string name="pft_hybrid">Hybrid v1 + v2</string>
+    <string name="pft_v1">BitTorrent v1</string>
+    <string name="pft_files">Files</string>
+    <string name="pft_select_all">Select all</string>
+    <string name="pft_select_none">Select none</string>
+    <string name="pft_search_files">Search file names</string>
+    <string name="pft_sort">Sort</string>
+    <string name="pft_sort_name">Name</string>
+    <string name="pft_sort_size">Size</string>
+    <string name="pft_sort_progress">Progress</string>
+    <string name="pft_save_to">Save to</string>
+    <string name="pft_sequential">Sequential download (preview while downloading)</string>
+    <string name="pft_start_paused">Start paused</string>
+    <string name="pft_selected">Selected: %1$s</string>
+    <string name="pft_free_space">Free space %1$s</string>
+    <string name="pft_start">Start download</string>
+    <string name="pft_cancel">Cancel</string>
+    <string name="pft_retry">Retry</string>
+    <string name="pft_folder_cd">Folder %1$s, %2$s</string>
+    <string name="pft_file_cd">File %1$s, %2$s, %3$s</string>
+    <string name="pft_checked">selected</string>
+    <string name="pft_unchecked">not selected</string>
+    <string name="pft_partly">partly selected</string>
+    <string name="pft_expand">Expand</string>
+    <string name="pft_collapse">Collapse</string>
+    <string name="pft_priority">Priority</string>
+    <string name="pft_prio_skip">Skip</string>
+    <string name="pft_prio_low">Low</string>
+    <string name="pft_prio_normal">Normal</string>
+    <string name="pft_prio_high">High</string>
+
+    <!-- Details (TorrentDetails artboard) -->
+    <string name="pft_details_title">Torrent details</string>
+    <string name="pft_tab_info">Info</string>
+    <string name="pft_tab_files">Files</string>
+    <string name="pft_tab_peers">Peers</string>
+    <string name="pft_tab_trackers">Trackers</string>
+    <string name="pft_tab_pieces">Pieces</string>
+    <string name="pft_ratio">Ratio %1$s</string>
+    <string name="pft_pause">Pause</string>
+    <string name="pft_resume">Resume</string>
+    <string name="pft_recheck">Check pieces</string>
+    <string name="pft_announce">Announce now</string>
+    <string name="pft_remove">Remove</string>
+    <string name="pft_remove_with_data">Remove with files</string>
+    <string name="pft_peers_connected">Connected peers · %1$d</string>
+    <string name="pft_no_peers">No peers connected</string>
+    <string name="pft_peer_cd">Peer %1$s, %2$s, download %3$s, progress %4$s</string>
+    <string name="pft_encrypted">encrypted</string>
+    <string name="pft_tracker_working">Working</string>
+    <string name="pft_tracker_updating">Updating</string>
+    <string name="pft_tracker_failed">Not working</string>
+    <string name="pft_no_trackers">No trackers (DHT / PEX / LSD only)</string>
+    <string name="pft_pieces_summary">%1$d / %2$d pieces · %3$s each</string>
+    <string name="pft_pieces_legend">Dark: complete · Light: partly · Grey: not started</string>
+    <string name="pft_pieces_cd">Piece map, %1$d of %2$d pieces complete</string>
+    <string name="pft_total_size">Total size</string>
+    <string name="pft_uploaded">Uploaded</string>
+    <string name="pft_upload_speed">Upload speed</string>
+    <string name="pft_download_speed">Download speed</string>
+    <string name="pft_availability">Availability</string>
+    <string name="pft_selected_files">Selected files</string>
+    <string name="pft_pieces">Pieces</string>
+    <string name="pft_piece_size">Piece size</string>
+    <string name="pft_created_on">Creation time</string>
+    <string name="pft_hash_v1">Info-hash v1</string>
+    <string name="pft_hash_v2">Info-hash v2</string>
+    <string name="pft_comment">Comment</string>
+    <string name="pft_created_by">Created in app</string>
+    <string name="pft_seeding_time">Seeding time</string>
+    <string name="pft_peers_seeds">Peers / seeds</string>
+    <string name="pft_save_path">Saved to</string>
+    <string name="pft_private">Private torrent</string>
+    <string name="pft_copied">Copied</string>
+    <string name="pft_copy_cd">%1$s: %2$s. Double tap to copy</string>
+    <string name="pft_unknown">—</string>
+    <string name="pft_no_metadata">Metadata not received yet</string>
+
+    <!-- States -->
+    <string name="pft_state_fetching">Fetching metadata</string>
+    <string name="pft_state_checking">Checking files</string>
+    <string name="pft_state_queued">Queued</string>
+    <string name="pft_state_downloading">Downloading</string>
+    <string name="pft_state_paused">Paused</string>
+    <string name="pft_state_seeding">Seeding</string>
+    <string name="pft_state_completed">Completed</string>
+    <string name="pft_state_waiting">Waiting for network</string>
+    <string name="pft_state_error">Error</string>
+
+    <!-- Errors (one suggested action each, NFR-REL-05) -->
+    <string name="pft_err_disabled">Torrents are turned off. Turn on Settings › Torrent › Download torrents.</string>
+    <string name="pft_err_proxy">Your proxy cannot carry torrent traffic safely, so torrents are stopped (no direct connection is made). Use a SOCKS5 or HTTP proxy, or remove the proxy.</string>
+    <string name="pft_err_network">Waiting for an allowed network. Check Settings › Torrent › network rule.</string>
+    <string name="pft_err_metadata">No peer sent the file list yet. Try again later or add the .torrent file.</string>
+    <string name="pft_err_invalid">This is not a valid torrent or magnet link. Check the link and try again.</string>
+    <string name="pft_err_duplicate">This torrent is already in your list.</string>
+    <string name="pft_err_storage">The files could not be written. Free some space and resume.</string>
+    <string name="pft_err_engine">The torrent engine reported an error. Resume to try again.</string>
+    <string name="pft_err_not_started">The torrent engine is not running yet. Try again in a moment.</string>
+
+    <!-- Settings › Torrent (SettingsTorrent 1-3, R1b rows) -->
+    <string name="pft_settings_title">Torrent</string>
+    <string name="pft_set_general">General</string>
+    <string name="pft_set_enabled">Download torrents</string>
+    <string name="pft_set_enabled_sub">Turning this off stops the torrent engine completely</string>
+    <string name="pft_set_sequential">Sequential download by default</string>
+    <string name="pft_set_default_trackers">Add default trackers to new torrents</string>
+    <string name="pft_set_default_trackers_list">Default trackers (one per line)</string>
+    <string name="pft_set_watch">Watched folder</string>
+    <string name="pft_set_watch_sub">Add .torrent files from a folder automatically</string>
+    <string name="pft_set_watch_pick">Choose folder</string>
+    <string name="pft_set_remove_added">Remove added .torrent files</string>
+    <string name="pft_set_seeding">Seeding</string>
+    <string name="pft_set_seed">Seed torrents</string>
+    <string name="pft_set_seed_sub">Share files after they are complete</string>
+    <string name="pft_set_seed_metered">Stop seeding on mobile data</string>
+    <string name="pft_set_active_seeds">Torrents seeding at the same time</string>
+    <string name="pft_set_ratio">Share-ratio limit (empty = none)</string>
+    <string name="pft_set_time">Seeding time limit, minutes (empty = none)</string>
+    <string name="pft_set_action">When the limit is reached</string>
+    <string name="pft_action_stop">Stop</string>
+    <string name="pft_action_remove">Remove</string>
+    <string name="pft_action_remove_data">Remove with files</string>
+    <string name="pft_set_limits">Connections and limits</string>
+    <string name="pft_set_down_limit">Download limit, KB/s (empty = none)</string>
+    <string name="pft_set_up_limit">Upload limit, KB/s (empty = none)</string>
+    <string name="pft_set_seed_up_limit">Upload speed while seeding, KB/s (empty = none)</string>
+    <string name="pft_set_max_conn">Connections</string>
+    <string name="pft_set_max_conn_torrent">Connections per torrent</string>
+    <string name="pft_set_slots">Upload slots per torrent</string>
+    <string name="pft_set_active_downloads">Maximum active torrents</string>
+    <string name="pft_set_network">Network and discovery</string>
+    <string name="pft_set_dht">Use DHT</string>
+    <string name="pft_set_lsd">Use LSD (local peers)</string>
+    <string name="pft_set_pex">Peer exchange (PEX)</string>
+    <string name="pft_set_utp">Use uTP</string>
+    <string name="pft_set_upnp">UPnP and NAT-PMP</string>
+    <string name="pft_set_incoming">Incoming connections</string>
+    <string name="pft_set_random_port">Random port</string>
+    <string name="pft_set_port">Listening port</string>
+    <string name="pft_set_wifi_only">Only on Wi-Fi</string>
+    <string name="pft_set_bind">Use only the current network</string>
+    <string name="pft_set_bind_sub">Binds torrents to this network; this bypasses an active VPN</string>
+    <string name="pft_set_proxy_note">Behind a proxy, DHT, LSD, uTP, UDP trackers, web seeds and incoming peers are turned off so that nothing leaves your device directly.</string>
+    <string name="pft_set_privacy">Privacy and encryption</string>
+    <string name="pft_set_anonymous">Anonymous mode</string>
+    <string name="pft_set_anonymous_sub">Does not send the client name or version</string>
+    <string name="pft_set_encryption">Encryption</string>
+    <string name="pft_enc_prefer">Prefer</string>
+    <string name="pft_enc_require">Require</string>
+    <string name="pft_enc_disable">Off</string>
+    <string name="pft_set_ip_note">Peers can see your IP address while you download or seed.</string>
+</resources>

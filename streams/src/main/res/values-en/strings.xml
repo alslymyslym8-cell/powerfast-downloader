@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quality picker (MediaChoice artboard) -->
+    <string name="pf_streams_pick_title">Choose quality</string>
+    <string name="pf_streams_from">From %1$s</string>
+    <string name="pf_streams_duration">Duration %1$s</string>
+    <string name="pf_streams_group_video">Video with audio</string>
+    <string name="pf_streams_group_audio_only">Audio only</string>
+    <string name="pf_streams_group_audio_track">Audio track</string>
+    <string name="pf_streams_group_subtitles">Subtitles</string>
+    <string name="pf_streams_recommended">recommended</string>
+    <string name="pf_streams_size_unknown">size unknown</string>
+    <string name="pf_streams_subtitle_side_file">Save subtitles (%1$s) as a separate file</string>
+    <string name="pf_streams_language_unknown">unknown language</string>
+    <string name="pf_streams_drm_note">Content protected by digital rights management (DRM) is not downloaded; the reason is shown instead.</string>
+    <string name="pf_streams_download">Download</string>
+    <string name="pf_streams_download_size">Download, %1$s</string>
+    <string name="pf_streams_cancel">Cancel</string>
+    <string name="pf_streams_close">Close</string>
+    <string name="pf_streams_refused_title">This stream cannot be downloaded</string>
+    <string name="pf_streams_selected">selected</string>
+    <string name="pf_streams_not_selected">not selected</string>
+
+    <!-- Refusal reasons (NFR-LEG-01; D-105 §7.5) -->
+    <string name="pf_streams_refused_drm">Protected content (DRM) cannot be downloaded.</string>
+    <string name="pf_streams_refused_encryption">This encrypted stream is not downloaded in this version.</string>
+    <string name="pf_streams_refused_live">Live streams cannot be recorded in this version.</string>
+    <string name="pf_streams_refused_unsupported">This stream\'s format cannot be saved as one file in this version.</string>
+    <string name="pf_streams_refused_not_stream">This link is not an HLS or DASH stream.</string>
+    <string name="pf_streams_refused_malformed">The stream\'s playlist could not be read.</string>
+    <string name="pf_streams_refused_auth">This stream needs you to sign in on the site first.</string>
+    <string name="pf_streams_refused_expired">The link has expired. Open the page again to get a fresh link.</string>
+    <string name="pf_streams_refused_detected_only">This streaming format was recognised but cannot be downloaded in this version.</string>
+
+    <!-- Protection classes (D-105 §7.5) -->
+    <string name="pf_streams_class_unencrypted">Unencrypted</string>
+    <string name="pf_streams_class_authorized_key">Encrypted with authorized key access</string>
+    <string name="pf_streams_class_drm">DRM protected</string>
+    <string name="pf_streams_class_license">Requires license</string>
+    <string name="pf_streams_class_auth">Authentication required</string>
+    <string name="pf_streams_class_unsupported">Unsupported encryption</string>
+    <string name="pf_streams_class_unknown">Unknown protection mechanism</string>
+
+    <!-- Merge service (ADR-005) -->
+    <string name="pf_streams_merge_channel">Joining video and audio</string>
+    <string name="pf_streams_merge_title">Preparing the file</string>
+</resources>

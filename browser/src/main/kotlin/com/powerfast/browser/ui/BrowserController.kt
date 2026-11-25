@@ -128,17 +128,45 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             if (initialUrl != null) newTab(initialUrl, incognito = false, background = false)
             if (tabs.isEmpty()) newTab(null, incognito = false, background = false)
             ensureEngine(tabs[current])
-            adBlocker.updateIfDue(BrowserDeps.listFetcher, proxySpec)
+            if (!proxySettingsUnknown) adBlocker.updateIfDue(BrowserDeps.listFetcher, proxySpec)
             refreshAdblockBanner()
+            com.powerfast.browser.adblock.AdListUpdateJob.sync(activity.applicationContext) // r1b: daily background update
         }
         scope.launch { db.sites().all().collect { list -> sitePerms = list.associateBy { it.site } } }
     }
 
-    private suspend fun applyProxy() {
-        val api = downloads ?: return
-        val spec = withTimeoutOrNull(3000) { try { api.settings.first().proxy } catch (e: Exception) { null } }
-        proxySpec = spec
-        engine.setProxy(spec) { ok -> proxyFailed = !ok }
+    /** True while Settings.proxy could not be read from the main process: no page loads (ADR-019, fail closed). */
+    var proxySettingsUnknown by mutableStateOf(false)
+
+    /**
+     * Reads Settings.proxy from the main process and applies it to WebView. A failed or timed-out read is NOT
+     * "no proxy": the engine refuses every request until a later read succeeds ([com.powerfast.browser.logic.BrowserProxyRules]).
+     */
+    private suspend fun applyProxy(): Boolean {
+        val api = downloads
+        val read = if (api == null) null else withTimeoutOrNull(PROXY_READ_TIMEOUT_MS) {
+            try { com.powerfast.browser.logic.ProxyRead.Known(api.settings.first().proxy) } catch (e: Exception) { null }
+        }
+        return when (val d = com.powerfast.browser.logic.BrowserProxyRules.decide(read)) {
+            com.powerfast.browser.logic.ProxyDecision.Block -> {
+                proxySettingsUnknown = true
+                proxyFailed = true
+                engine.blockAllRequests()
+                false
+            }
+            is com.powerfast.browser.logic.ProxyDecision.Apply -> {
+                proxySettingsUnknown = false
+                proxySpec = d.spec
+                engine.setProxy(d.spec) { ok -> proxyFailed = !ok }
+                true
+            }
+        }
+    }
+
+    /** Runs [then] after the proxy setting is known; tries to read it again first when it was not. */
+    private fun whenProxyKnown(then: () -> Unit) {
+        if (!proxySettingsUnknown) { then(); return }
+        scope.launch { if (applyProxy()) then() }
     }
 
     suspend fun refreshAdblockBanner() {
@@ -150,6 +178,12 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         if (adblockUpdating) return
         adblockUpdating = true
         scope.launch {
+            // Fail closed (ADR-019): no list download while the proxy setting is unknown.
+            if (proxySettingsUnknown && !applyProxy()) {
+                adblockUpdating = false
+                say(R.string.adblock_update_failed)
+                return@launch
+            }
             val failed = adBlocker.updateAll(BrowserDeps.listFetcher, proxySpec)
             adblockUpdating = false
             refreshAdblockBanner()
@@ -251,7 +285,9 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         }
     }
 
-    fun load(url: String) {
+    fun load(url: String) = whenProxyKnown { loadNow(url) }
+
+    private fun loadNow(url: String) {
         val t = tab ?: return
         ensureEngine(t)
         t.error = null
@@ -262,7 +298,9 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     fun home() = load(settings.current.homePage.ifBlank { "about:blank" })
     fun back() { tab?.engineTab?.goBack() }
     fun forward() { tab?.engineTab?.goForward() }
-    fun reload() { val t = tab ?: return; t.error = null; if (t.engineTab == null) { ensureEngine(t); t.engineTab?.load(t.url) } else t.engineTab?.reload() }
+    fun reload() = whenProxyKnown { reloadNow() }
+
+    private fun reloadNow() { val t = tab ?: return; t.error = null; if (t.engineTab == null) { ensureEngine(t); t.engineTab?.load(t.url) } else t.engineTab?.reload() }
     fun stop() { tab?.engineTab?.stop() }
 
     /** Back key: fullscreen > sheets > panels > history > (false: let the activity finish). */
@@ -708,5 +746,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     private fun logInspect(t: TabState, url: String, r: com.powerfast.browser.net.InspectResult) {
         t.net.add(NetEntry(System.currentTimeMillis(), "GET", Redact.url(url), Urls.host(url), false, MediaClassifier.classify(url, r.contentType), false, null, null,
             r.status, r.contentType?.take(80), r.contentLength, r.redirects, r.elapsedMillis, Redact.url(r.finalUrl), str(R.string.net_note_inspection)))
+    }
+
+    companion object {
+        /** How long the browser waits for Settings.proxy from the main process before it blocks pages. */
+        const val PROXY_READ_TIMEOUT_MS = 5_000L
     }
 }

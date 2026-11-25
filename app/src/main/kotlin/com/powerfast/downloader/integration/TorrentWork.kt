@@ -36,7 +36,8 @@ import kotlinx.coroutines.launch
 class TorrentWork(context: Context) : HostedWork {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val engine = TorrentEngine(app)
+    // r1b: finished files are published by the downloads module (same rules as HTTP downloads).
+    val engine = TorrentEngine(app, publisherOverride = SharedTorrentPublisher(app))
 
     private val pinned = MutableStateFlow(false)
     @Volatile private var pinnedUntil = 0L
@@ -53,6 +54,7 @@ class TorrentWork(context: Context) : HostedWork {
     init {
         // Torrents from an earlier run: give the session a chance to restore and resume them.
         scope.launch { if (engine.torrents.first().isNotEmpty()) ensureRunning() }
+        scope.launch { engine.torrents.collect { list -> activeTorrents = list.count { it.state in COUNTED } } }
     }
 
     /** Keeps the host for a while, asks the queue for it, and starts the session at once (start is idempotent). */
@@ -101,6 +103,13 @@ class TorrentWork(context: Context) : HostedWork {
         engine.setProxy(proxy)
     }
 
+    // r1b: torrents show in the foreground notification.
+    @Volatile private var activeTorrents = 0
+
+    override fun activeCount(): Int = activeTorrents
+
+    override fun bytesPerSecond(): Long = if (activeTorrents > 0) engine.status.value.downloadRate else 0L
+
     private inner class HostedTorrentApi : TorrentApi by engine {
         private suspend fun <T> run(block: suspend () -> T): T {
             ensureRunning()
@@ -126,5 +135,11 @@ class TorrentWork(context: Context) : HostedWork {
 
     companion object {
         const val GRACE_MS = 45_000L
+
+        /** States that count as a running transfer in the foreground notification. */
+        val COUNTED = setOf(
+            com.powerfast.torrent.TorrentState.DOWNLOADING, com.powerfast.torrent.TorrentState.SEEDING,
+            com.powerfast.torrent.TorrentState.FETCHING_METADATA, com.powerfast.torrent.TorrentState.CHECKING,
+        )
     }
 }

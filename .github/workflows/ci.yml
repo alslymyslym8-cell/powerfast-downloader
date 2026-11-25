@@ -89,6 +89,9 @@ jobs:
       - name: Self-updater module (:updater, ADR-015) — JVM tests and AAR
         run: ./gradlew :updater:testDebugUnitTest :updater:assembleDebug --stacktrace
 
+      - name: String resources match across values/, values-ar/, values-en/ (audit UI)
+        run: python3 -I tools/check_strings.py .
+
       - name: Collect APKs
         run: |
           mkdir -p dist

@@ -124,7 +124,9 @@ fun QualityPickerContent(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        // Audit UI-9: a manifest without variants would crash on variants.first(); show it as malformed instead.
         val blocked = refusal ?: manifest?.refusal
+            ?: if (manifest != null && manifest.variants.isEmpty()) Refusal(RefusalReason.MALFORMED, "no variants") else null
         if (manifest == null || blocked != null) {
             Text(stringResource(R.string.pf_streams_refused_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
             if (blocked != null) Text(refusalText(blocked.reason), style = MaterialTheme.typography.bodyLarge)

@@ -30,7 +30,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -148,9 +153,8 @@ fun AppRoot(
         ) { mutableStateListOf<Route>(Route.Home) }
         var homeTab by rememberSaveable { mutableIntStateOf(0) }
         var addOpen by rememberSaveable { mutableStateOf(false) }
-        // R1b sheets: not saveable (a TorrentSource or the stream headers must not go into the saved state).
-        var torrentAdd by remember { mutableStateOf<TorrentSource?>(null) }
-        var streamPick by remember { mutableStateOf<StreamPick?>(null) }
+        // R1b sheets: not saveable (a TorrentSource or the stream headers must not go into the saved state). They live in
+        // the activity-scoped AddViewModel so a rotation keeps them open (Audit UI-5: they used to close on rotation).
         val torrentSettings by AppGraph.torrents.settings.collectAsStateWithLifecycle(initialValue = TorrentSettings())
         val snackbar = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
@@ -187,8 +191,8 @@ fun AppRoot(
         val inc by incoming.collectAsStateWithLifecycle()
         LaunchedEffect(inc) {
             when (val i = inc ?: return@LaunchedEffect) {
-                is Incoming.Torrent -> { addOpen = false; torrentAdd = i.source }
-                is Incoming.Stream -> { addOpen = false; streamPick = i.pick }
+                is Incoming.Torrent -> { addOpen = false; addVm.torrentAdd = i.source }
+                is Incoming.Stream -> { addOpen = false; addVm.streamPick = i.pick }
             }
             onIncomingConsumed()
         }
@@ -197,13 +201,13 @@ fun AppRoot(
         val addRoute = addVm.route
         LaunchedEffect(addRoute) {
             when (val r = addRoute ?: return@LaunchedEffect) {
-                is AddRoute.Magnet -> torrentAdd = TorrentSource.Magnet(r.uri)
-                is AddRoute.Stream -> streamPick = StreamPick(r.url, r.headers, r.fileName)
+                is AddRoute.Magnet -> addVm.torrentAdd = TorrentSource.Magnet(r.uri)
+                is AddRoute.Stream -> addVm.streamPick = StreamPick(r.url, r.headers, r.fileName)
                 is AddRoute.TorrentLink -> scope.launch {
                     // r1b (A-0293): fetch the .torrent through the shared transport, then show the torrent dialog.
                     launch { snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_fetching), duration = SnackbarDuration.Short) }
                     try {
-                        torrentAdd = com.powerfast.downloader.integration.TorrentUrl.fetch(context, r.url, r.headers)
+                        addVm.torrentAdd = com.powerfast.downloader.integration.TorrentUrl.fetch(context, r.url, r.headers)
                     } catch (e: kotlinx.coroutines.CancellationException) {
                         throw e
                     } catch (e: Exception) {
@@ -271,7 +275,7 @@ fun AppRoot(
                     )
                     TAB_TORRENTS -> TorrentsScreen(
                         onDetails = { push(Route.TorrentDetails(it)) },
-                        onAdd = { torrentAdd = it },
+                        onAdd = { addVm.torrentAdd = it },
                         onSettings = { push(Route.TorrentSettings) },
                     )
                     else -> com.powerfast.downloader.r1ac.R1acMoreHost(
@@ -324,6 +328,22 @@ fun AppRoot(
                 is Route.TorrentDetails -> TorrentDetailsRoute(route.id, onBack = { pop() })
                 Route.TorrentSettings -> TorrentSettingsRoute(onBack = { pop() })
             }
+            // Audit UI-4: only the downloads list and the details screen show [snackbar]. Elsewhere (Torrents, More,
+            // About, torrent screens) "Torrent added" and the completion snackbars were never shown, and because
+            // showSnackbar waits for a host they queued up and blocked every later one. This host covers those screens.
+            val top = stack.last()
+            val hosted = top is Route.Details || (top == Route.Home && homeTab == TAB_DOWNLOADS)
+            if (!hosted) {
+                Box(Modifier.fillMaxSize()) {
+                    SnackbarHost(
+                        snackbar,
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = if (top == Route.Home) 80.dp else 0.dp),
+                    )
+                }
+            }
         }
 
         if (addOpen) {
@@ -337,13 +357,13 @@ fun AppRoot(
             )
         }
 
-        torrentAdd?.let { source ->
+        addVm.torrentAdd?.let { source ->
             TorrentAddDialog(
                 api = AppGraph.torrents,
                 source = source,
-                onDismiss = { torrentAdd = null },
+                onDismiss = { addVm.torrentAdd = null },
                 onAdded = {
-                    torrentAdd = null
+                    addVm.torrentAdd = null
                     while (stack.size > 1) stack.removeAt(stack.lastIndex)
                     homeTab = TAB_TORRENTS
                     scope.launch { snackbar.showSnackbar(context.getString(R.string.torrent_added)) }
@@ -354,10 +374,10 @@ fun AppRoot(
 
         com.powerfast.downloader.ui.settings.UpdateSheetHost()
 
-        streamPick?.let { pick ->
+        addVm.streamPick?.let { pick ->
             StreamPickerHost(
                 pick = pick,
-                onDismiss = { streamPick = null },
+                onDismiss = { addVm.streamPick = null },
                 onStarted = { name ->
                     while (stack.size > 1) stack.removeAt(stack.lastIndex)
                     homeTab = TAB_DOWNLOADS

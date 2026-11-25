@@ -154,4 +154,7 @@
     <string name="pft_enc_require">إلزام</string>
     <string name="pft_enc_disable">تعطيل</string>
     <string name="pft_set_ip_note">يرى النظراء عنوان IP الخاص بك أثناء التنزيل أو التوزيع.</string>
+    <!-- Audit UI-1: remove confirmation -->
+    <string name="pft_remove_confirm">إزالة «%1$s» من القائمة؟ تبقى الملفات المنزّلة.</string>
+    <string name="pft_remove_data_confirm">إزالة «%1$s» وحذف ملفاته المنزّلة؟ لا يمكن التراجع عن ذلك.</string>
 </resources>

@@ -79,6 +79,10 @@ class AddViewModel : ViewModel() {
 
     fun consumeRoute() { route = null }
 
+    /** Torrent add dialog and stream quality picker opened over any screen (memory only, survive rotation). */
+    var torrentAdd by mutableStateOf<com.powerfast.torrent.TorrentSource?>(null)
+    var streamPick by mutableStateOf<com.powerfast.downloader.ui.streams.StreamPick?>(null)
+
     private var probeJob: Job? = null
 
     /** Called each time the sheet opens. [prefill] comes from a share/VIEW intent or the clipboard. */
@@ -187,7 +191,13 @@ class AddViewModel : ViewModel() {
      * Adds the download. If the same link or file name is already in [existing], the duplicate dialog
      * is shown instead (B-0087) unless [force] is set. [onAdded] gets the final file name.
      */
-    fun submit(existing: List<DownloadItem>, force: Boolean = false, onAdded: (String) -> Unit, onError: (String) -> Unit) {
+    fun submit(
+        existing: List<DownloadItem>,
+        force: Boolean = false,
+        onAdded: (String) -> Unit,
+        onError: (String) -> Unit,
+        policy: com.powerfast.model.ConflictPolicy = com.powerfast.model.ConflictPolicy.ASK,
+    ) {
         if (!canSubmit) return
         val cleanUrl = url.trim()
         val finalName = name.trim()
@@ -196,7 +206,10 @@ class AddViewModel : ViewModel() {
             return
         }
         if (!force) {
-            val dup = existing.firstOrNull { it.url == cleanUrl } ?: existing.firstOrNull { finalName.isNotEmpty() && it.fileName.equals(finalName, ignoreCase = true) }
+            // Audit UI-3: with a duplicate policy other than "Ask" the engine decides for a repeated link (Settings);
+            // the dialog is only shown for "Ask" (and for a repeated file name, which the engine does not check here).
+            val byUrl = if (policy == com.powerfast.model.ConflictPolicy.ASK) existing.firstOrNull { it.url == cleanUrl } else null
+            val dup = byUrl ?: existing.firstOrNull { finalName.isNotEmpty() && it.url != cleanUrl && it.fileName.equals(finalName, ignoreCase = true) }
             if (dup != null) {
                 duplicate = dup
                 return
@@ -213,6 +226,9 @@ class AddViewModel : ViewModel() {
             scheduledAtMillis = scheduledAtMillis,
             checksum = checksumValue.trim().takeIf { it.isNotEmpty() }?.let { "${checksumAlgo.prefix}:${it.lowercase()}" },
             speedLimitBytesPerSecond = speedLimitKb.trim().toLongOrNull()?.takeIf { it > 0 }?.times(1024),
+            // Audit UI-3: the user already chose in the duplicate dialog ("new name" / "add anyway"); without this the
+            // engine applied the setting again (OVERWRITE deleted the old file, SKIP refused the add).
+            onDuplicate = if (force) com.powerfast.model.ConflictPolicy.ASK else null,
         )
         viewModelScope.launch {
             runCatching { api.add(request) }

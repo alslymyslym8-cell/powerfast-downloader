@@ -54,6 +54,8 @@ class PowerFastApp : Application(), BrowserHost {
         BrowserDeps.host = this
         // FR-221 floating window: start or stop the overlay service according to its saved setting.
         runCatching { OverlayControl.sync(this) }
+        // Self-update (ADR-015). No source is built in: the user sets the address in Settings.
+        runCatching { com.powerfast.downloader.integration.AppUpdater.init(this) }
     }
 
     /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */

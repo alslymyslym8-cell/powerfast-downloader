@@ -2,8 +2,11 @@ package com.powerfast.discovery
 
 /**
  * Support statuses with the exact names of Directive §22. Every status in a registry or adapter
- * descriptor must be evidence-based: anything without passing tests in this repository is at most
- * [DETECTION_ONLY] or [UNSUPPORTED].
+ * descriptor must be evidence-based (Decision D-107 (2)):
+ * - [FULLY_SUPPORTED] only after the capability's functional tests pass on an emulator or a device.
+ *   No such run exists yet, so nothing in this module claims it.
+ * - JVM unit tests in CI cap a capability at [PARTIALLY_SUPPORTED].
+ * - Anything without a passing test that exercises it is at most [DETECTION_ONLY] or [UNSUPPORTED].
  */
 enum class SupportStatus(val label: String) {
     FULLY_SUPPORTED("Fully Supported"),

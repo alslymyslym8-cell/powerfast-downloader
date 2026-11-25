@@ -51,8 +51,8 @@ class AdapterRegistryTest {
             assertEquals(SupportStatus.UNSUPPORTED, d.status(Capability.PROCESS), d.id)
         }
         val http = r.get("core.http-segmented")!!
-        assertEquals(SupportStatus.FULLY_SUPPORTED, http.status(Capability.DOWNLOAD))
-        assertEquals(SupportStatus.FULLY_SUPPORTED, http.status(Capability.RESUME))
+        assertEquals(SupportStatus.PARTIALLY_SUPPORTED, http.status(Capability.DOWNLOAD))
+        assertEquals(SupportStatus.PARTIALLY_SUPPORTED, http.status(Capability.RESUME))
         assertEquals(SupportStatus.UNSUPPORTED, http.status(Capability.DETECT), "download engine does not detect")
         assertEquals(SupportStatus.UNSUPPORTED, r.get("discovery.identifier")!!.status(Capability.DOWNLOAD), "detector does not download")
         assertTrue(r.diagnostics().all { it.state == AdapterState.ACTIVE })
@@ -142,7 +142,7 @@ class AdapterRegistryTest {
         val r = AdapterRegistry.withBuiltIns(reg)
         val id = Fixtures.identify(png, url = "https://example.org/a.png")
         val s = r.select(id) as EngineSelection.Selected
-        assertEquals("core.http-segmented", s.adapterId); assertEquals(SupportStatus.FULLY_SUPPORTED, s.status)
+        assertEquals("core.http-segmented", s.adapterId); assertEquals(SupportStatus.PARTIALLY_SUPPORTED, s.status)
         val unknown = Fixtures.identify(Fixtures.noise(4096), url = "https://example.org/blob", whole = false)
         val su = r.select(unknown) as EngineSelection.Selected
         assertTrue(su.notes.any { it.contains("without format validation") })
@@ -192,8 +192,8 @@ class AdapterRegistryTest {
         assertEquals(Capability.entries.toSet(), caps.keys)
         assertEquals(SupportStatus.PARTIALLY_SUPPORTED, caps.getValue(Capability.DETECT).status)
         assertEquals("discovery.identifier", caps.getValue(Capability.DETECT).adapterId)
-        assertEquals(SupportStatus.FULLY_SUPPORTED, caps.getValue(Capability.DOWNLOAD).status)
-        assertEquals(SupportStatus.FULLY_SUPPORTED, caps.getValue(Capability.RESUME).status)
+        assertEquals(SupportStatus.PARTIALLY_SUPPORTED, caps.getValue(Capability.DOWNLOAD).status)
+        assertEquals(SupportStatus.PARTIALLY_SUPPORTED, caps.getValue(Capability.RESUME).status)
         for (c in listOf(Capability.PROCESS, Capability.VALIDATE, Capability.PLAY, Capability.EXPORT, Capability.ANALYSE)) {
             assertEquals(SupportStatus.DETECTION_ONLY, caps.getValue(c).status, "$c")
             assertNull(caps.getValue(c).adapterId)

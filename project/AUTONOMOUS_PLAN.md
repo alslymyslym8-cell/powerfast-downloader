@@ -162,3 +162,4 @@ Schedule for the check-ins (start each as soon as its inputs exist; do not wait 
 - 2026-11-25 05:21 Resumed after weekly limit (reset 25 Nov). Emulator run 44463496358 analysed; D-108 R0 exit passed with conditions. Agents r1a-inc3, discovery-fix, D-105 review 2 had stopped at the limit with no saved changes → resuming.
 - 2026-11-25 05:27 D-105 review 2: ACCEPTED WITH CONDITIONS (0H, 3M, 6L; ~10 rows). Fixes assigned to registries agent.
 - 2026-11-25 05:33 D-105 review-2 fixes done (fix log part 2); lead spot-check of 12 corrected rows OK (STR-007 kept: test dashDynamicAndLowLatency asserts ll-dash). D-110: 7 release teams + 6 support teams running.
+- 2026-11-25 05:36 Server restart stopped all 12 agents → all resumed. R1a split into 3 teams (A: C1 on r1a-inc3; B: A*/B*/IN on r1a-team-b; C: C2–C9 on r1a-team-c). Audit: R1a 139 DONE / 70 PARTIAL / 134 NOT DONE.

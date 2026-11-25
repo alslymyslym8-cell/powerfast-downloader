@@ -74,13 +74,15 @@ class ResourceIdentifier(
         val ruleResults = if (head.isNotEmpty()) matcher.evaluate(input) else emptyList()
         val partial = ruleResults.filter { it.outcome == MatchOutcome.PARTIAL_PREFIX }
         val notEvaluable = ruleResults.filter { it.outcome == MatchOutcome.NEEDS_MORE_BYTES }
-        for (p in partial) findings += Finding(p.rule.formatId, 0.4, DetectionMethod.MAGIC_BYTES, "truncated input: ${p.detail}")
+        for (p in partial) findings += Finding(p.rule.formatId, 0.4, DetectionMethod.MAGIC_BYTES, "truncated input: ${p.detail}", p.rule.verified)
 
         // ---- candidates
         val ev = LinkedHashMap<String, MutableList<Evidence>>()
         fun add(id: String, x: Evidence) { if (registries.format(id) != null) ev.getOrPut(id) { ArrayList() } += x }
-        for (f in findings) add(f.formatId, Evidence(f.method, f.detail, f.confidence))
+        for (f in findings) add(f.formatId, Evidence(f.method, f.detail, f.confidence, f.verified))
         val strongContent = findings.filter { it.confidence >= 0.5 && !it.detail.startsWith("truncated input") }
+        // Formats whose strong content evidence comes only from unverified (class F) signature rules.
+        val unverifiedContent = strongContent.groupBy { it.formatId }.filterValues { g -> g.none { it.verified } }.keys
 
         data class Declared(val method: DetectionMethod, val label: String, val ids: List<String>, val weight: Double)
         val declaredSources = ArrayList<Declared>()
@@ -127,7 +129,10 @@ class ResourceIdentifier(
             val parent = anc.firstOrNull { it in contentBest } ?: continue
             if (zipComplete && child in zipDetector.producedFormatIds) continue // the full entry list would have shown it
             if (contentBest.keys.any { it != parent && parent in registries.ancestors(it) }) continue // content already found a more specific child
-            add(child, Evidence(DetectionMethod.PARENT_REFINEMENT, "content is '$parent'; ${d.label} refines it to '$child'", contentBest.getValue(parent) * 0.95))
+            // A refinement of a parent known only through unverified rules is itself unverified evidence;
+            // the declared source that names the child is the independent signal.
+            add(child, Evidence(DetectionMethod.PARENT_REFINEMENT, "content is '$parent'; ${d.label} refines it to '$child'", contentBest.getValue(parent) * 0.95,
+                verified = parent !in unverifiedContent))
         }
 
         val contentMethods = setOf(DetectionMethod.MAGIC_BYTES, DetectionMethod.STRUCTURAL, DetectionMethod.ZIP_ENTRIES, DetectionMethod.TEXT_SNIFF,
@@ -138,7 +143,12 @@ class ResourceIdentifier(
             var c = 1.0 - list.fold(1.0) { acc, x -> acc * (1.0 - x.weight.coerceIn(0.0, 0.99)) }
             c = c.coerceAtMost(0.99)
             if (!verified) c = c.coerceAtMost(0.6)
-            Candidate(id, fe.name, fe.category, c, verified, list.sortedByDescending { it.weight })
+            // Unverified (class F) signature rules are weak evidence: without an independent signal
+            // (a verified rule, a structural or text detector, or declared metadata naming this format)
+            // the candidate stays below the Identified threshold (review D105 H-1).
+            val weakOnly = verified && list.none { it.verified }
+            if (weakOnly) c = c.coerceAtMost(UNVERIFIED_ONLY_MAX_CONFIDENCE)
+            Candidate(id, fe.name, fe.category, c, verified, list.sortedByDescending { it.weight }, weakOnly)
         }
         // A declared, content-detectable format whose signature did not show although the bytes were there.
         val conflicts = ArrayList<Conflict>()
@@ -161,7 +171,7 @@ class ResourceIdentifier(
         val topFormat = top?.let { registries.requireFormat(it.formatId) }
         val verdict = when {
             top == null -> Verdict.UNKNOWN
-            top.contentVerified && top.confidence >= 0.8 -> Verdict.IDENTIFIED
+            top.contentVerified && top.confidence >= 0.8 && !top.weakEvidenceOnly -> Verdict.IDENTIFIED
             top.contentVerified && top.confidence >= 0.5 -> Verdict.PROBABLE
             !top.contentVerified && top.confidence >= 0.2 && (!haveContent || !enoughBytes || topFormat?.contentDetectable == false ||
                 notEvaluable.any { it.rule.formatId == top.formatId }) -> Verdict.PROBABLE
@@ -169,9 +179,13 @@ class ResourceIdentifier(
         }
         if (!haveContent) notes += "no content bytes inspected: the result rests on declared metadata only"
         if (verdict == Verdict.UNKNOWN) notes += "identification inconclusive: classified Unknown (Directive §2.2)"
+        if (verdict != Verdict.UNKNOWN && top?.weakEvidenceOnly == true) {
+            notes += "'${top.formatId}' rests only on an unverified signature rule (evidence class F): Probable at most until another signal confirms it"
+        }
 
         // ---- conflicts
-        val observed = candidates.firstOrNull { c -> c.contentVerified && c.confidence >= 0.6 && c.evidence.any { it.method in contentMethods && it.method != DetectionMethod.PARENT_REFINEMENT && it.weight >= 0.5 } }
+        // A candidate known only through unverified rules is too weak to contradict declared metadata.
+        val observed = candidates.firstOrNull { c -> c.contentVerified && !c.weakEvidenceOnly && c.confidence >= 0.6 && c.evidence.any { it.method in contentMethods && it.method != DetectionMethod.PARENT_REFINEMENT && it.weight >= 0.5 } }
         if (observed != null) {
             val o = observed.formatId
             for (d in declaredSources) {
@@ -270,7 +284,7 @@ class ResourceIdentifier(
                 if (!p.contentVerified) continue
                 val j = (i + 1 until out.size).firstOrNull { k ->
                     val c = out[k]
-                    c.contentVerified && c.confidence >= 0.5 && p.formatId in registries.ancestors(c.formatId) &&
+                    c.contentVerified && !c.weakEvidenceOnly && c.confidence >= 0.5 && p.formatId in registries.ancestors(c.formatId) &&
                         c.evidence.any { it.method in refining && it.weight >= 0.5 && !it.detail.startsWith("truncated input") }
                 } ?: continue
                 out.add(i, out.removeAt(j))
@@ -304,6 +318,8 @@ class ResourceIdentifier(
     }
 
     companion object {
+        /** Highest confidence of a candidate supported only by unverified (class F) signature rules. */
+        const val UNVERIFIED_ONLY_MAX_CONFIDENCE = 0.79
         val MANIFESTS = setOf("hls", "dash-mpd", "smooth-client-manifest", "hds-f4m")
         val GENERIC_MIME = setOf("application/octet-stream", "binary/octet-stream", "application/unknown", "application/download", "application/force-download", "application/x-download")
         private val CAPTIVE_WORDS = listOf("password", "log in", "login", "sign in", "signin", "captive", "hotspot", "wi-fi", "wifi", "accept the terms", "authenticate")

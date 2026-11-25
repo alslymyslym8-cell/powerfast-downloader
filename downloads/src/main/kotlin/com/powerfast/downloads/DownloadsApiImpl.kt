@@ -118,6 +118,8 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             val ident = inspection?.identification
             // Debug seam (emulator team, e2e-media): one logcat line per probe; no URL, no header, no byte.
             inspection?.let { ins ->
+                // Never silent: a failed discovery is logged (EventLog redacts secrets) and shown as the warning.
+                ins.error?.let { rt.events.warn(null, "DISCOVERY_FAILED", it) }
                 val x = ins.identification
                 runCatching {
                     android.util.Log.i("PF-DISCOVERY", "format=${x.formatId} verdict=${x.verdict} confidence=${x.confidencePercent} " +

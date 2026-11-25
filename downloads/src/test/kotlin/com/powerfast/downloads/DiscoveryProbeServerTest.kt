@@ -266,6 +266,16 @@ class DiscoveryProbeServerTest {
         assertNull(s.id.blockedReason)
     }
 
+    @Test fun torrentFileOverHttpIsNotRefused() {
+        // MODULES audit finding 12: a .torrent reached over HTTP must not be refused as "not in this build".
+        val meta = ascii("d8:announce30:http://tracker.example.org/ann4:infod6:lengthi1024e4:name5:a.bin12:piece lengthi16384e6:pieces20:") +
+            ByteArray(20) + ascii("ee")
+        val s = serve("/t/linux.torrent", "application/x-bittorrent", meta)
+        assertNull(s.id.blockedReason)
+        assertFalse(s.id.streamManifest)
+        assertEquals(s.id.toString(), "torrent", s.id.formatId)
+    }
+
     @Test fun unreachableResourceGivesAReasonNotSilence() {
         val port = java.net.ServerSocket(0).use { it.localPort } // closed again: connections are refused
         val url = "http://127.0.0.1:$port/gone.bin"

@@ -1,47 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Quality picker (MediaChoice artboard) -->
-    <string name="pf_streams_pick_title">Choose quality</string>
-    <string name="pf_streams_from">From %1$s</string>
-    <string name="pf_streams_duration">Duration %1$s</string>
-    <string name="pf_streams_group_video">Video with audio</string>
-    <string name="pf_streams_group_audio_only">Audio only</string>
-    <string name="pf_streams_group_audio_track">Audio track</string>
-    <string name="pf_streams_group_subtitles">Subtitles</string>
-    <string name="pf_streams_recommended">recommended</string>
-    <string name="pf_streams_size_unknown">size unknown</string>
-    <string name="pf_streams_subtitle_side_file">Save subtitles (%1$s) as a separate file</string>
-    <string name="pf_streams_language_unknown">unknown language</string>
-    <string name="pf_streams_drm_note">Content protected by digital rights management (DRM) is not downloaded; the reason is shown instead.</string>
-    <string name="pf_streams_download">Download</string>
-    <string name="pf_streams_download_size">Download, %1$s</string>
-    <string name="pf_streams_cancel">Cancel</string>
-    <string name="pf_streams_close">Close</string>
-    <string name="pf_streams_refused_title">This stream cannot be downloaded</string>
-    <string name="pf_streams_selected">selected</string>
-    <string name="pf_streams_not_selected">not selected</string>
+    <string name="pf_streams_pick_title">اختر الجودة</string>
+    <string name="pf_streams_from">من %1$s</string>
+    <string name="pf_streams_duration">المدة %1$s</string>
+    <string name="pf_streams_group_video">فيديو مع صوت</string>
+    <string name="pf_streams_group_audio_only">صوت فقط</string>
+    <string name="pf_streams_group_audio_track">المسار الصوتي</string>
+    <string name="pf_streams_group_subtitles">الترجمة</string>
+    <string name="pf_streams_recommended">مُوصى به</string>
+    <string name="pf_streams_size_unknown">الحجم غير معروف</string>
+    <string name="pf_streams_subtitle_side_file">حفظ الترجمة (%1$s) في ملف منفصل</string>
+    <string name="pf_streams_language_unknown">لغة غير معروفة</string>
+    <string name="pf_streams_drm_note">المحتوى المحمي بنظام إدارة الحقوق (DRM) لا يُنزَّل — يُعرض سبب الرفض بدلاً منه.</string>
+    <string name="pf_streams_download">تنزيل</string>
+    <string name="pf_streams_download_size">تنزيل، %1$s</string>
+    <string name="pf_streams_cancel">إلغاء</string>
+    <string name="pf_streams_close">إغلاق</string>
+    <string name="pf_streams_refused_title">لا يمكن تنزيل هذا البث</string>
+    <string name="pf_streams_selected">محدَّد</string>
+    <string name="pf_streams_not_selected">غير محدَّد</string>
 
-    <!-- Refusal reasons (NFR-LEG-01; D-105 §7.5) -->
-    <string name="pf_streams_refused_drm">Protected content (DRM) cannot be downloaded.</string>
-    <string name="pf_streams_refused_encryption">This encrypted stream is not downloaded in this version.</string>
-    <string name="pf_streams_refused_live">Live streams cannot be recorded in this version.</string>
-    <string name="pf_streams_refused_unsupported">This stream\'s format cannot be saved as one file in this version.</string>
-    <string name="pf_streams_refused_not_stream">This link is not an HLS or DASH stream.</string>
-    <string name="pf_streams_refused_malformed">The stream\'s playlist could not be read.</string>
-    <string name="pf_streams_refused_auth">This stream needs you to sign in on the site first.</string>
-    <string name="pf_streams_refused_expired">The link has expired. Open the page again to get a fresh link.</string>
-    <string name="pf_streams_refused_detected_only">This streaming format was recognised but cannot be downloaded in this version.</string>
+    <string name="pf_streams_refused_drm">المحتوى المحمي بنظام إدارة الحقوق (DRM) لا يُنزَّل.</string>
+    <string name="pf_streams_refused_encryption">هذا البث المشفّر لا يُنزَّل في هذا الإصدار.</string>
+    <string name="pf_streams_refused_live">تسجيل البث المباشر غير متاح في هذا الإصدار.</string>
+    <string name="pf_streams_refused_unsupported">لا يمكن حفظ صيغة هذا البث كملف واحد في هذا الإصدار.</string>
+    <string name="pf_streams_refused_not_stream">هذا الرابط ليس بث HLS أو DASH.</string>
+    <string name="pf_streams_refused_malformed">تعذّرت قراءة قائمة تشغيل البث.</string>
+    <string name="pf_streams_refused_auth">يحتاج هذا البث إلى تسجيل الدخول في الموقع أولاً.</string>
+    <string name="pf_streams_refused_expired">انتهت صلاحية الرابط. افتح الصفحة مرة أخرى للحصول على رابط جديد.</string>
+    <string name="pf_streams_refused_detected_only">تم التعرّف على صيغة البث هذه لكن لا يمكن تنزيلها في هذا الإصدار.</string>
 
-    <!-- Protection classes (D-105 §7.5) -->
-    <string name="pf_streams_class_unencrypted">Unencrypted</string>
-    <string name="pf_streams_class_authorized_key">Encrypted with authorized key access</string>
-    <string name="pf_streams_class_drm">DRM protected</string>
-    <string name="pf_streams_class_license">Requires license</string>
-    <string name="pf_streams_class_auth">Authentication required</string>
-    <string name="pf_streams_class_unsupported">Unsupported encryption</string>
-    <string name="pf_streams_class_unknown">Unknown protection mechanism</string>
+    <string name="pf_streams_class_unencrypted">غير مشفّر</string>
+    <string name="pf_streams_class_authorized_key">مشفّر بمفتاح مصرَّح بالوصول إليه</string>
+    <string name="pf_streams_class_drm">محمي بإدارة الحقوق الرقمية (DRM)</string>
+    <string name="pf_streams_class_license">يتطلب ترخيصاً</string>
+    <string name="pf_streams_class_auth">يتطلب تسجيل الدخول</string>
+    <string name="pf_streams_class_unsupported">تشفير غير مدعوم</string>
+    <string name="pf_streams_class_unknown">آلية حماية غير معروفة</string>
 
-    <!-- Merge service (ADR-005) -->
-    <string name="pf_streams_merge_channel">Joining video and audio</string>
-    <string name="pf_streams_merge_title">Preparing the file</string>
+    <string name="pf_streams_merge_channel">دمج الفيديو والصوت</string>
+    <string name="pf_streams_merge_title">تجهيز الملف</string>
 </resources>

@@ -18,20 +18,18 @@ import java.io.IOException
  * libtorrent keeps its own copy in app-specific storage for seeding; that copy is deleted when the torrent is
  * removed (or by the seeding limit action "remove").
  */
-class TorrentPublisher(private val context: Context) {
+class TorrentPublisher(private val context: Context) : com.powerfast.torrent.TorrentFilePublisher {
 
-    /** One file to publish: [source] on disk, [relativePath] already sanitised ("Folder/sub/name.ext" or "name.ext"). */
-    data class Item(val source: File, val relativePath: String)
 
     /** Returns the URIs (content:// on 29+, file:// before) of the published files. */
     @Throws(IOException::class)
-    fun publish(items: List<Item>): List<String> = items.map { item ->
+    override fun publish(items: List<com.powerfast.torrent.TorrentFilePublisher.Item>): List<String> = items.map { item ->
         val rel = TorrentNames.relativePath(item.relativePath)
         if (Build.VERSION.SDK_INT >= 29) publishMediaStore(item.source, rel) else publishLegacy(item.source, rel)
     }
 
     /** Deletes published copies (remove with data). Errors are ignored: the user may have moved the files. */
-    fun unpublish(uris: List<String>) {
+    override fun unpublish(uris: List<String>) {
         for (u in uris) {
             runCatching {
                 val uri = Uri.parse(u)

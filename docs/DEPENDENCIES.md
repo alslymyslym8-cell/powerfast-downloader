@@ -40,3 +40,5 @@ FTP/FTPS, WebDAV and Metalink add no library (own code on JDK sockets/JSSE, OkHt
 `:protocols-core` is checked against `protocols-core/allowed-licenses.json`: the project allow-list plus the
 licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076).
 R1a team B (branch `r1a-team-b`, D-110) adds no dependency: the new code uses the Kotlin standard library, OkHttp (already in `:core`), AndroidX core and Compose Material 3 (already in `:app`).
+Team r1b (R1b completion) adds no new library: `:torrent` now also uses androidx.room 2.8.3 (runtime, compiler
+via KSP; Apache-2.0, already used by `:downloads` and `:browser`) for `torrent.db`.

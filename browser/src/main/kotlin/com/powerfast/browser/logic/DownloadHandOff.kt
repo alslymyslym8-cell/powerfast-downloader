@@ -46,6 +46,8 @@ class DownloadHandOff(private val api: DownloadsApi) {
         val l = candidate.url.lowercase()
         require(l.startsWith("http://") || l.startsWith("https://")) { "Only http(s) downloads are handed over" }
         val headers = DownloadHeaders.build(candidate.url, candidate.pageUrl, candidate.userAgent, cookie, cookieConsent)
-        return api.add(AddRequest(url = candidate.url, fileName = FileNames.sanitize(candidate.fileName), headers = headers))
+        val request = AddRequest(url = candidate.url, fileName = FileNames.sanitize(candidate.fileName), headers = headers)
+        // r1b: the MIME type goes along when the host can carry it (manifest recognition on handover).
+        return if (api is MimeAwareDownloads) api.add(request, candidate.mimeType) else api.add(request)
     }
 }

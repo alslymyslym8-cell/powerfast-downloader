@@ -123,6 +123,20 @@ class StreamsEngine(
         return id
     }
 
+    /**
+     * r1b: starts job [jobId] again from a freshly probed manifest (its signed links expired). The work folder
+     * and the segment journal are kept, so parts already downloaded are not fetched again.
+     * @throws IllegalStateException if the job is still running.
+     */
+    suspend fun restart(jobId: Long, variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String): Long {
+        val old = running[jobId]
+        if (old != null) {
+            check(old.job?.isActive != true) { "job $jobId is still running" }
+            running.remove(jobId)
+        }
+        return start(variant, audio, subtitles, fileName, jobId)
+    }
+
     override suspend fun pause(id: Long) {
         val r = running[id] ?: return
         r.pauseRequested = true

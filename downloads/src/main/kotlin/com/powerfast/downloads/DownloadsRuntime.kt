@@ -342,7 +342,16 @@ internal class DownloadsRuntime(val context: Context) {
     private fun tickNotifications() {
         live.tick()
         val ids = live.activeIds()
-        if (hosts.hasForegroundService) notifier.updateForeground(ids.size, live.totalSpeed())
+        if (hosts.hasForegroundService) {
+            // r1b: torrents and stream jobs count too (HostedWork.activeCount / bytesPerSecond).
+            var hostedActive = 0
+            var hostedSpeed = 0L
+            for (w in works) {
+                hostedActive += runCatching { w.activeCount() }.getOrDefault(0).coerceAtLeast(0)
+                hostedSpeed += runCatching { w.bytesPerSecond() }.getOrDefault(0L).coerceAtLeast(0L)
+            }
+            notifier.updateForeground(ids.size + hostedActive, live.totalSpeed() + hostedSpeed)
+        }
         if (ids.isEmpty()) return
         for (id in ids) {
             val t = dao.get(id) ?: continue

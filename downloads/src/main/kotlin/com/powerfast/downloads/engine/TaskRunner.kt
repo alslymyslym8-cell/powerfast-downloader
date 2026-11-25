@@ -59,8 +59,22 @@ internal class TaskRunner(
     @Volatile private var pauseHook: (() -> Unit)? = null
     @Volatile var waitState: DownloadState = DownloadState.WAITING_NETWORK
 
+    /** Team-B options as they were when the task started (running downloads keep their values). */
+    private val opts = rt.extras.now()
+    private val record = rt.extras.task(taskId)
+
+    /** N-006 trickle profile: one connection, no stall kills, progress saved after every small piece. */
+    val trickle: Boolean = com.powerfast.core.r1ab.Trickle.active(opts.trickle.name, record.lastSpeed, record.trickle)
+
     /** Speed floor chosen at start; 0 when a speed limit is set (a throttled link must not look like a stall). */
-    val floorBytesPerSec: Long = floorFor(settings.globalSpeedLimitBytesPerSecond, taskSpeedLimit)
+    val floorBytesPerSec: Long = expectedFloor(settings.globalSpeedLimitBytesPerSecond, taskSpeedLimit)
+
+    /** The floor this runner would choose for these limits (A-0078: the user's floor; 0 in trickle mode). */
+    fun expectedFloor(globalLimit: Long?, taskLimit: Long?): Long =
+        if (trickle) 0 else floorFor(globalLimit, taskLimit, opts.speedFloorBytesPerSecond)
+
+    private val startedAtMs = System.currentTimeMillis()
+    @Volatile private var sessionBytes: () -> Long = { 0L }
 
     private val stopped: Boolean get() = stop.get() != null
 
@@ -84,6 +98,7 @@ internal class TaskRunner(
                 if (!stopped) fail(FailureKind.UNKNOWN, t.message ?: t.javaClass.simpleName)
                 else endStopped(null)
             } finally {
+                noteSpeed()
                 rt.live.end(taskId)
                 rt.notifier.cancelProgress(taskId)
                 onDone(this)
@@ -106,7 +121,8 @@ internal class TaskRunner(
             return fail(FailureKind.PROXY_FAILED_CLOSED, e.message)
         }
         val live = rt.live.begin(taskId, t.doneBytes, t.totalBytes)
-        val taskLimiter = RateLimiter(t.speedLimit ?: 0)
+        sessionBytes = { live.session.get() }
+        val taskLimiter = RateLimiter(rt.effectiveTaskLimit(t) ?: 0)
         val transport: Transport = DecoratingTransport(base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter)) {
             live.session.addAndGet(it.toLong())
         }
@@ -155,10 +171,10 @@ internal class TaskRunner(
                     return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file (${dv.conflicts.firstOrNull() ?: "HTML"}); sign in or open the link in a browser")
                 }
                 // Refused (e.g. DRM, expired signed URL) or NotAvailable (e.g. a streaming manifest until R1b): never overridden.
-                if (dv.blockReason != null) return fail(FailureKind.UNKNOWN, "not downloaded — ${dv.blockReason}")
+                if (dv.blockReason != null) return fail(Discovery.failureKind(dv), "not downloaded — ${dv.blockReason}")
             }
             val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
-            val name = if (t.nameFromUser) t.displayName else suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
+            val name = if (t.nameFromUser) t.displayName else suggested?.let { rt.pretty(it) } ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
             val size = p.totalSize.takeIf { it > 0 }
             t = rt.mutateRunning(taskId) {
                 it.copy(
@@ -177,6 +193,24 @@ internal class TaskRunner(
         if (!t.dataComplete) {
             val total = t.totalBytes
             val dir = temp.parentFile ?: rt.publisher.tempDir()
+            // A-0129 / A-0223: size rules on mobile data (the size is known only after the probe).
+            val netNow = rt.network.state
+            val onMobile = netNow.connected && !netNow.wifi && !netNow.unmetered
+            when (com.powerfast.core.r1ab.MobileSizeRule.decide(total, onMobile, opts.maxSizeOnMobileBytes, opts.wifiAboveBytes)) {
+                com.powerfast.core.r1ab.MobileSizeRule.Decision.REFUSE ->
+                    return fail(FailureKind.UNKNOWN, "not downloaded on mobile data: ${(total ?: 0) shr 20} MiB is above the limit of ${opts.maxSizeOnMobileBytes shr 20} MiB; retry on Wi-Fi or raise the limit")
+                com.powerfast.core.r1ab.MobileSizeRule.Decision.WAIT_FOR_WIFI -> if (t.networkPolicy == com.powerfast.model.NetworkRule.ANY.name) {
+                    rt.events.info(taskId, "WAIT_WIFI_SIZE", "${(total ?: 0) shr 20} MiB is above ${opts.wifiAboveBytes shr 20} MiB")
+                    rt.mutateRunning(taskId) { it.copy(state = DownloadState.QUEUED.name, networkPolicy = com.powerfast.model.NetworkRule.WIFI_ONLY.name) }
+                    return
+                }
+                com.powerfast.core.r1ab.MobileSizeRule.Decision.START -> Unit
+            }
+            // A-0091: FAT32 cannot hold 4 GiB; refused before the first byte, nothing is left behind.
+            if (t.doneBytes == 0L && com.powerfast.core.r1ab.Fat32.refuses(total, rt.workingFsType())) {
+                temp.delete()
+                return fail(FailureKind.UNKNOWN, "this storage is FAT32 and cannot hold a file of 4 GB or more; use the internal storage or format the card as exFAT")
+            }
             // Free-space check before start (C-0278) → PAUSED with LOW_SPACE, resumed when space returns (API §2.2).
             val freeNow = rt.freeSpace()
             val remainingNow = if (total != null && total > 0) total - t.doneBytes else null
@@ -186,15 +220,38 @@ internal class TaskRunner(
             t = rt.mutateRunning(taskId) { it.copy(state = DownloadState.RUNNING.name, startedAt = it.startedAt ?: System.currentTimeMillis()) }
                 ?: return endStopped(null)
             val connections = HostLimits.connectionsFor(t.url, t.maxConnections, settings.hostRules.map { HostLimits.HostRule(it.pattern, it.maxConnections) })
+            if (trickle && !record.trickle) {
+                rt.extras.putTask(taskId) { it.copy(trickle = true) }
+                rt.events.info(taskId, "TRICKLE", "slow link (${record.lastSpeed} B/s): one connection, small checkpoints")
+            }
             val config = DownloadConfig(
                 blockSize = t.blockSize,
-                connections = connections.coerceIn(1, 16),
-                checkpointIntervalMs = 2_000,
-                checkpointEveryBytes = 16L shl 20,
+                connections = if (trickle) 1 else connections.coerceIn(1, 16),
+                // A-0050: the user's checkpoint interval; trickle saves after every small piece.
+                checkpointIntervalMs = if (trickle) com.powerfast.core.r1ab.Trickle.CHECKPOINT_MS else opts.checkpointSeconds.coerceIn(1, 30) * 1000L,
+                checkpointEveryBytes = if (trickle) com.powerfast.core.r1ab.Trickle.CHECKPOINT_BYTES else 16L shl 20,
                 speedFloorBytesPerSec = floorBytesPerSec,
-                speedFloorWindowMs = 10_000,
-                maxRetriesPerSegment = 6,
+                speedFloorWindowMs = opts.speedFloorWindowSeconds.coerceIn(3, 120) * 1000L,
+                // A-0065: with an exact retry count every failure is counted at task level.
+                maxRetriesPerSegment = if (trickle) com.powerfast.core.r1ab.Trickle.SEGMENT_RETRIES else if (opts.maxRetries >= 0) 1 else 6,
+                // A-0016: SMART = dynamic splitting, CLASSIC = fixed equal parts.
+                dynamicSplit = opts.splitMode == com.powerfast.model.SplitMode.SMART && !trickle,
             )
+            // A-0085: reserve the whole file first; where the file system cannot, fall back to a free-space check with a margin.
+            if (opts.preallocate && total != null && total > 0 && t.doneBytes == 0L) {
+                dir.mkdirs()
+                when (com.powerfast.downloads.r1ab.Prealloc.reserve(temp, total)) {
+                    com.powerfast.downloads.r1ab.Prealloc.Result.RESERVED -> rt.events.info(taskId, "PREALLOCATED", "${total shr 20} MiB")
+                    com.powerfast.downloads.r1ab.Prealloc.Result.NO_SPACE -> {
+                        temp.delete()
+                        return lowSpace("cannot reserve ${total shr 20} MiB")
+                    }
+                    com.powerfast.downloads.r1ab.Prealloc.Result.UNSUPPORTED -> {
+                        rt.events.info(taskId, "PREALLOC_FALLBACK", "not supported here; free-space check with a margin")
+                        if (freeNow in 0 until total + SPACE_MARGIN) return lowSpace("needs ${total shr 20} MiB plus a margin, ${freeNow shr 20} MiB free")
+                    }
+                }
+            }
             val listener = object : DownloadListener {
                 override fun onProgress(committedOrWritten: Long, total: Long) {
                     rt.live.onCheckpoint(taskId, committedOrWritten)
@@ -251,14 +308,33 @@ internal class TaskRunner(
         }
         if (stopped) return endStopped(temp)
 
+        // 3b. A-0094: hash of every finished file when the option is on (kept with the download, shown in details).
+        val autoName = opts.autoHash
+        val autoAlg = autoName?.let { com.powerfast.downloads.r1ab.OptionsCodec.javaAlgorithm(it) }
+        if (autoName != null && autoAlg != null && temp.isFile && !rt.extras.task(taskId).hashes.containsKey(autoName)) {
+            rt.mutateRunning(taskId) { it.copy(state = DownloadState.VERIFYING.name) } ?: return endStopped(temp)
+            val hex = try {
+                Checksums.digest(temp, autoAlg) { stopped }
+            } catch (e: IOException) {
+                rt.events.warn(taskId, "HASH_FAILED", e.message)
+                ""
+            } ?: return endStopped(temp)
+            if (hex.isNotEmpty()) rt.extras.putTask(taskId) { it.copy(hashes = it.hashes + (autoName to hex)) }
+        }
+        if (stopped) return endStopped(temp)
+
         // 4. Publish to Download/PowerFast.
         if (!temp.isFile) {
             rt.dao.clearJournal(taskId)
             rt.mutateRunning(taskId) { it.copy(dataComplete = false, probed = false, doneBytes = 0) }
             return transient("partial file missing; starting again", 0, committedBefore, 0)
         }
+        // B-0069 / B-0551: the download's own folder, else the type folder, else the default folder.
+        val publishSub = com.powerfast.core.r1ab.FolderNames.resolve(
+            rt.extras.task(taskId).folder, opts.defaultFolder, opts.catalogByType, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
+        )
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy)
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)
@@ -272,6 +348,7 @@ internal class TaskRunner(
                 stateReason = null,
                 errorDetail = null,
                 destinationRef = published.uri,
+                destinationLabel = Publisher.labelFor(publishSub),
                 displayName = published.name,
                 completedAt = System.currentTimeMillis(),
                 retryCount = 0,
@@ -279,7 +356,23 @@ internal class TaskRunner(
                 nextRetryAt = null,
             )
         }
-        if (done != null) rt.notifier.completed(done, published.uri, rt.publisher.mimeFor(published.name, done.mimeType))
+        if (done != null) {
+            rt.notifier.completed(done, published.uri, rt.publisher.mimeFor(published.name, done.mimeType))
+            // B-0640 / B-0653: the completion action runs once, here, and never on failure.
+            val rec = rt.extras.task(taskId)
+            val action = rec.onComplete?.let { c -> com.powerfast.model.CompletionAction.entries.firstOrNull { it.name == c } } ?: opts.onComplete
+            val queueEmpty = rt.dao.inStates(Scheduler.WORK_STATES).none { it.id != taskId }
+            if (action == com.powerfast.model.CompletionAction.REMOVE_FROM_LIST) {
+                synchronized(rt.dbLock) {
+                    rt.dao.deleteSegments(taskId)
+                    rt.dao.delete(taskId)
+                }
+                rt.extras.removeTask(taskId)
+            }
+            rt.extras.emitCompletion(
+                com.powerfast.model.CompletionEvent(taskId, published.name, rt.publisher.mimeFor(published.name, done.mimeType), published.uri, action, queueEmpty),
+            )
+        }
     }
 
     private fun classify(r: DownloadResult, committedBefore: Long, sessionBytes: Long) {
@@ -305,8 +398,9 @@ internal class TaskRunner(
     }
 
     /** A transient failure: back-off within the retry budget (API §2.1c); no network = wait, budget untouched. */
-    private fun transient(detail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
+    private fun transient(rawDetail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
         if (stopped) return endStopped(null)
+        val detail = explainTls(rawDetail)
         if (!rt.network.state.connected) {
             rt.mutateRunning(taskId) { it.copy(state = DownloadState.WAITING_NETWORK.name, errorDetail = detail) }
             return
@@ -317,7 +411,9 @@ internal class TaskRunner(
         val progressed = latest.doneBytes > committedBefore || (!latest.resumable && sessionBytes >= PROGRESS_BYTES)
         val attempts = (if (progressed) 0 else latest.retryCount) + 1
         val episode = (if (progressed) null else latest.retryEpisodeStartedAt) ?: now
-        if (!settings.autoRetry || policy.exhausted(attempts, episode, now)) {
+        // A-0065: an exact retry count, when set, replaces the time budget (0 = no retries).
+        val spent = if (opts.maxRetries >= 0) com.powerfast.core.r1ab.RetryCount.exhausted(opts.maxRetries, attempts) else policy.exhausted(attempts, episode, now)
+        if (!settings.autoRetry || spent) {
             return failOrFailover(FailureKind.NETWORK, "$detail (gave up after $attempts attempts)", null)
         }
         // A source that keeps failing hands over to a verified mirror (Directive §9.2) instead of waiting out the budget.
@@ -334,6 +430,16 @@ internal class TaskRunner(
                 retryEpisodeStartedAt = episode,
                 nextRetryAt = now + delay,
             )
+        }
+    }
+
+    /** N-006: remembers the average speed of this run so AUTO trickle can switch on for the next one. */
+    private fun noteSpeed() {
+        try {
+            val speed = com.powerfast.core.r1ab.Trickle.measured(sessionBytes(), System.currentTimeMillis() - startedAtMs) ?: return
+            if (rt.dao.get(taskId) != null) rt.extras.putTask(taskId) { it.copy(lastSpeed = speed) }
+        } catch (e: Exception) {
+            // a measurement only
         }
     }
 
@@ -482,8 +588,15 @@ internal class TaskRunner(
             return ext.isNotEmpty() && ext != name.lowercase() && ext !in HTML_EXTENSIONS
         }
 
-        fun floorFor(globalLimit: Long?, taskLimit: Long?): Long =
-            if ((globalLimit ?: 0) > 0 || (taskLimit ?: 0) > 0) 0 else SPEED_FLOOR
+        /** A-0261: a failed TLS handshake gets a plain explanation (old servers that offer only TLS 1.0/1.1 are refused). */
+        fun explainTls(detail: String): String {
+            val d = detail.lowercase()
+            val tls = d.contains("handshake") || d.contains("protocol_version") || d.contains("sslprotocolexception") || d.contains("unsupported protocol")
+            return if (tls && !d.contains("tls 1.2")) "$detail — the secure connection was refused: this app needs TLS 1.2 or newer (see Advanced settings > Minimum TLS version)" else detail
+        }
+
+        fun floorFor(globalLimit: Long?, taskLimit: Long?, floor: Long = SPEED_FLOOR): Long =
+            if ((globalLimit ?: 0) > 0 || (taskLimit ?: 0) > 0) 0 else floor.coerceAtLeast(0)
 
         val RETRYABLE = setOf(408, 425, 429, 500, 502, 503, 504)
         const val FAILOVER_AFTER_ATTEMPTS = 3

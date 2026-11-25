@@ -27,6 +27,7 @@ include(":torrent")
 include(":streams-core") // R1b: pure-JVM HLS/DASH parsing, DRM refusal, segment downloader
 include(":streams")      // R1b: Android — StreamsApi, Media3 merge, quality picker
 include(":updater")      // Self-update (ADR-015): manifest, verification, PackageInstaller, UI
+include(":protocols-core") // D-109: FTP/FTPS/SFTP/WebDAV engines + Metalink, pure JVM (Directive §4.2)
 // R4 (D-105 placement): plug-ins and universal sources — pure JVM modules.
 include(":plugins")      // plug-in manifest, signed data-only packages, permissions, hooks, event rules, sandbox broker
 include(":extractors")   // generic + declarative extractors (JSON-LD, OpenGraph, HTML5, oEmbed, feeds, M3U), formats, playlists, subtitles, metadata

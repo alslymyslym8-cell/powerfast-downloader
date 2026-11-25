@@ -88,10 +88,102 @@ class DownloadsViewModel : ViewModel() {
 
     suspend fun openTarget(id: Long): String? = api.openTarget(id)
 
+    // ---- R1a increment 3: row menu, edit, queue order, missing files ----
+
+    /** Finished downloads whose file is gone (C-0122). Re-checked when the finished set changes. */
+    private val _missing = MutableStateFlow<Set<Long>>(emptySet())
+    val missing: StateFlow<Set<Long>> = _missing.asStateFlow()
+
+    /** Total speed samples of the last minute for the live graph (C-0068). */
+    val speedHistory = com.powerfast.downloader.ui.inc3.SpeedHistory(60)
+    private val _speedTick = MutableStateFlow(0L)
+    val speedTick: StateFlow<Long> = _speedTick.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            var checked: Set<Long> = emptySet()
+            api.downloads.collect { list ->
+                val done = list.filter { it.state == DownloadState.COMPLETED }.map { it.id }.take(MAX_EXISTENCE_CHECKS).toSet()
+                if (done != checked) {
+                    checked = done
+                    _missing.value = done.filter { id -> runCatching { api.fileExists(id) }.getOrNull() == false }.toSet()
+                }
+            }
+        }
+        viewModelScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(1_000)
+                val speed = items.value.orEmpty().filter { it.state == DownloadState.RUNNING }.sumOf { it.bytesPerSecond }
+                speedHistory.add(speed)
+                _speedTick.value = _speedTick.value + 1
+            }
+        }
+    }
+
+    fun recheckMissing() {
+        viewModelScope.launch {
+            val done = items.value.orEmpty().filter { it.state == DownloadState.COMPLETED }.map { it.id }.take(MAX_EXISTENCE_CHECKS)
+            _missing.value = done.filter { id -> runCatching { api.fileExists(id) }.getOrNull() == false }.toSet()
+        }
+    }
+
+    fun startNow(id: Long) = act { api.startNow(id) }
+    fun forceStart(id: Long) = act { api.forceStart(id) }
+    fun redownload(id: Long) = act { api.redownload(id) }
+    fun cancel(id: Long) = act { api.cancel(id) }
+
+    /** Runs [block]; [onResult] gets null on success or the error text. */
+    private fun attempt(onResult: (String?) -> Unit, block: suspend () -> Unit) {
+        viewModelScope.launch {
+            val r = runCatching { block() }
+            onResult(r.exceptionOrNull()?.let { it.message ?: it.javaClass.simpleName })
+        }
+    }
+
+    fun edit(id: Long, change: com.powerfast.model.EditRequest, onResult: (String?) -> Unit) = attempt(onResult) { api.edit(id, change) }
+
+    fun editMany(ids: Collection<Long>, change: com.powerfast.model.EditRequest, onResult: (String?) -> Unit) {
+        val copy = ids.toList()
+        attempt(onResult) {
+            val editable = items.value.orEmpty().filter { it.id in copy && it.state != DownloadState.COMPLETED }
+            editable.forEach { api.edit(it.id, change) }
+        }
+    }
+
+    fun refreshLink(id: Long, url: String, onResult: (String?) -> Unit) = attempt(onResult) { api.refreshLink(id, url) }
+    fun addMirror(id: Long, url: String, onResult: (String?) -> Unit) = attempt(onResult) { api.addMirror(id, url) }
+    fun removeMirror(id: Long, url: String) = act { api.removeMirror(id, url) }
+
+    fun clearFinished(onResult: (Int) -> Unit) {
+        viewModelScope.launch { onResult(runCatching { api.clearFinished() }.getOrDefault(0)) }
+    }
+
+    /** Queue order of the unfinished tasks. */
+    fun queueIds(): List<Long> = items.value.orEmpty().filter { it.state != DownloadState.COMPLETED }.map { it.id }
+
+    fun move(id: Long, to: com.powerfast.downloader.ui.inc3.MoveTo) {
+        val all = items.value.orEmpty()
+        val queue = all.filter { it.state != DownloadState.COMPLETED }.map { it.id }
+        val target = com.powerfast.downloader.ui.inc3.ListLogic.moveTarget(queue, id, to) ?: return
+        // The service orders the whole list; the neighbour's index there is the position to move to.
+        val index = all.indexOfFirst { it.id == queue[target] }
+        if (index >= 0) act { api.move(id, index) }
+    }
+
+    /** C-0028: the queue takes the order the list shows now. */
+    fun applySortToQueue(q: com.powerfast.downloader.ui.inc3.ListQuery, onDone: () -> Unit) {
+        val order = com.powerfast.downloader.ui.inc3.ListLogic.queueOrderFor(items.value.orEmpty(), q, System.currentTimeMillis(), java.time.ZoneId.systemDefault())
+        viewModelScope.launch {
+            runCatching { order.forEachIndexed { index, id -> api.move(id, index) } }
+            onDone()
+        }
+    }
+
     private fun act(block: suspend () -> Unit) { viewModelScope.launch { runCatching { block() } } }
 
     companion object {
         private val RETRYABLE = setOf(DownloadState.FAILED, DownloadState.CANCELLED)
+        private const val MAX_EXISTENCE_CHECKS = 300
 
         fun inTab(item: DownloadItem, tab: ListTab) = when (tab) {
             ListTab.QUEUE -> item.state != DownloadState.COMPLETED

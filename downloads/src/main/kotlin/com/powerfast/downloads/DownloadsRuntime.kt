@@ -50,6 +50,7 @@ internal class DownloadsRuntime(val context: Context) {
     val events = EventLog(db.events())
     val alarms = Alarms(context)
     val sources = SourceSwitcher(this)
+    val overrides = OverrideStore(context)
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val brain = Executors.newSingleThreadExecutor { r -> Thread(r, "pf-scheduler").apply { isDaemon = true } }.asCoroutineDispatcher()
@@ -57,7 +58,44 @@ internal class DownloadsRuntime(val context: Context) {
     /** Guards read-modify-write of task rows against each other and against journal commits. */
     val dbLock = Any()
 
-    val http: OkHttpClient = OkHttpClient.Builder().followRedirects(true).followSslRedirects(true).build()
+    // ---- R1a team B: options store, power state, kill forensics ----
+    val extras = com.powerfast.downloads.r1ab.ExtrasStore(context)
+    val power = com.powerfast.downloads.r1ab.PowerMonitor(context) { kick() }
+    val forensics = com.powerfast.downloads.r1ab.KillForensics(context, extras)
+    val extrasApi: com.powerfast.model.DownloadsExtrasApi by lazy { com.powerfast.downloads.r1ab.ExtrasApiImpl(this) }
+
+    private val baseHttp: OkHttpClient = OkHttpClient.Builder().followRedirects(true).followSslRedirects(true).build()
+    @Volatile private var tlsHttp: Pair<String, OkHttpClient>? = null
+
+    /** The shared client with the minimum TLS version of the options (A-0261); TLS 1.0/1.1 are never offered. */
+    val http: OkHttpClient
+        get() {
+            val min = com.powerfast.core.r1ab.TlsChoice.normalize(extras.now().minTls)
+            tlsHttp?.let { (m, c) -> if (m == min) return c }
+            val versions = com.powerfast.core.r1ab.TlsChoice.versions(min).map { okhttp3.TlsVersion.forJavaName(it) }.toTypedArray()
+            val spec = okhttp3.ConnectionSpec.Builder(okhttp3.ConnectionSpec.MODERN_TLS).tlsVersions(*versions).build()
+            val c = baseHttp.newBuilder().connectionSpecs(listOf(spec, okhttp3.ConnectionSpec.CLEARTEXT)).build()
+            tlsHttp = min to c
+            return c
+        }
+
+    /** A-0027: the per-host profile for [url], if any. */
+    fun hostProfile(url: String): com.powerfast.model.HostProfile? =
+        com.powerfast.core.r1ab.HostMatch.first(url, extras.now().hostProfiles) { it.pattern }
+
+    /** The task's own speed limit, else the limit of its host profile (A-0027). */
+    fun effectiveTaskLimit(t: TaskEntity?): Long? = t?.speedLimit ?: t?.let { hostProfile(it.url)?.speedLimitBytesPerSecond }
+
+    /** B-0541: the readable form of a server-given name when the option is on (the extension never changes). */
+    fun pretty(name: String): String =
+        if (extras.now().beautifyNames) FileNames.sanitize(com.powerfast.core.r1ab.NameBeautifier.beautify(name)) else name
+
+    /** File-system type where partial files are written, from /proc/mounts (A-0091); null if unknown. */
+    fun workingFsType(): String? = try {
+        com.powerfast.core.r1ab.Fat32.fsTypeFor(publisher.tempDir().canonicalPath, java.io.File("/proc/mounts").readText())
+    } catch (e: Exception) {
+        null
+    }
     val globalLimiter = RateLimiter(0)
     val live = LiveProgress()
     val notifier = Notifier(context)
@@ -123,6 +161,8 @@ internal class DownloadsRuntime(val context: Context) {
             events.info(null, "START", "sdk=${android.os.Build.VERSION.SDK_INT} tasks=${dao.count()}")
             startSnapshots()
             network.start()
+            power.start()
+            runCatching { extras.prune(dao.all().map { it.id }.toSet()) }
             scheduler.start()
             scheduler.kick()
         }
@@ -261,7 +301,12 @@ internal class DownloadsRuntime(val context: Context) {
      */
     fun headersFor(t: TaskEntity, url: String = t.url): Map<String, String> {
         val out = LinkedHashMap<String, String>()
-        out["User-Agent"] = DEFAULT_USER_AGENT
+        // A-0268/A-0027: host profile, else the global choice, else the app's own value; the task's own header wins.
+        val profile = hostProfile(url)
+        out["User-Agent"] = com.powerfast.core.r1ab.UserAgents.resolve(profile?.userAgent ?: extras.now().userAgent, DEFAULT_USER_AGENT)
+        val user = profile?.username
+        val pass = profile?.password
+        if (user != null && pass != null) out["Authorization"] = com.powerfast.core.r1ab.HostMatch.basic(user, pass)
         out.putAll(Mapping.fromJson(t.headersJson))
         val primary = runCatching { dao.sources(t.id).firstOrNull { it.mirrorRank == 0 }?.url }.getOrNull() ?: t.url
         val sameHost = com.powerfast.core.util.UrlKey.host(primary) == com.powerfast.core.util.UrlKey.host(url)
@@ -277,7 +322,7 @@ internal class DownloadsRuntime(val context: Context) {
         val raw = FileNames.fromContentDisposition(contentDisposition)
             ?: finalUrl?.let { FileNames.fromUrl(it) }
             ?: FileNames.fromUrl(url)
-        return FileNames.sanitize(FileNames.withExtension(FileNames.sanitize(raw), publisher.extensionFor(mime)))
+        return pretty(FileNames.sanitize(FileNames.withExtension(FileNames.sanitize(raw), publisher.extensionFor(mime))))
     }
 
     fun mutate(id: Long, cond: (TaskEntity) -> Boolean = { true }, f: (TaskEntity) -> TaskEntity): TaskEntity? {

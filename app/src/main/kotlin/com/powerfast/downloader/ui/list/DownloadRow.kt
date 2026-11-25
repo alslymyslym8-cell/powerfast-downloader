@@ -56,6 +56,10 @@ import com.powerfast.downloader.ui.common.speedText
 import com.powerfast.downloader.ui.common.stateLabel
 import com.powerfast.downloader.ui.common.tone
 import com.powerfast.downloader.ui.common.toneColors
+import androidx.compose.material.icons.filled.MoreVert
+import com.powerfast.downloader.ui.common.currentLocale
+import com.powerfast.downloader.ui.inc3.ListLogic
+import com.powerfast.downloader.ui.inc3.ListPrefs
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadState
 import com.powerfast.model.NetworkRule
@@ -86,7 +90,7 @@ private fun RowAction.labelRes(): Int = when (this) {
 
 /** The second line under the name: "412 MB of 980 MB · 1.6 MB/s · 6 min left" (C-0013). */
 @Composable
-fun progressLine(item: DownloadItem): String {
+fun progressLine(item: DownloadItem, prefs: ListPrefs = ListPrefs()): String {
     val total = item.totalBytes
     val done = Fmt.bytes(item.downloadedBytes)
     val parts = mutableListOf<String>()
@@ -100,9 +104,13 @@ fun progressLine(item: DownloadItem): String {
         }
     }
     if (item.state == DownloadState.RUNNING) {
-        parts += speedText(item.bytesPerSecond)
+        if (prefs.showSpeed) {
+            // C-0019: average since the start instead of the current speed, when chosen and known.
+            val average = if (prefs.averageSpeed) ListLogic.averageSpeed(item, System.currentTimeMillis()) else null
+            parts += if (average != null) stringResource(R.string.r1a_row_average, speedText(average)) else speedText(item.bytesPerSecond)
+        }
         val eta = item.etaSeconds
-        if (eta != null) parts += stringResource(R.string.row_eta, durationText(eta))
+        if (eta != null && prefs.showEta) parts += stringResource(R.string.row_eta, durationText(eta))
     }
     return parts.joinToString(" · ")
 }
@@ -119,9 +127,24 @@ fun DownloadRow(
     onWhy: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    prefs: ListPrefs = ListPrefs(),
+    fileMissing: Boolean = false,
+    onMenu: (() -> Unit)? = null,
 ) {
     val action = primaryAction(item)
-    val line = progressLine(item)
+    val line = progressLine(item, prefs)
+    val missingLabel = stringResource(R.string.r1a_row_missing)
+    val menuLabel = stringResource(R.string.r1a_row_menu)
+    val stats = if (prefs.showStats) {
+        val locale = currentLocale()
+        buildList {
+            add(stringResource(R.string.r1a_row_connections, Fmt.num(item.connections)))
+            ListLogic.averageSpeed(item, System.currentTimeMillis())?.let { add(stringResource(R.string.r1a_row_average, speedText(it))) }
+            add(Fmt.dateTime(item.createdAtMillis, locale))
+        }.joinToString(" · ")
+    } else {
+        null
+    }
     val state = stateLabel(item)
     val fraction = Fmt.fraction(item)
     val tone = item.state.tone()
@@ -139,6 +162,8 @@ fun DownloadRow(
         add(state)
         add(line)
         if (failureTitle != null) add(failureTitle)
+        if (fileMissing) add(missingLabel)
+        if (stats != null) add(stats)
         if (selected) add(selectLabel)
     }.joinToString(", ")
 
@@ -159,6 +184,7 @@ fun DownloadRow(
                 customActions = buildList {
                     if (action != null && actionLabel != null) add(CustomAccessibilityAction(actionLabel) { onAction(action); true })
                     if (failure != null || waiting) add(CustomAccessibilityAction(whyLabel) { onWhy(); true })
+                    if (onMenu != null) add(CustomAccessibilityAction(menuLabel) { onMenu(); true })
                     add(CustomAccessibilityAction(deleteLabel) { onDelete(); true })
                 }
             },
@@ -180,18 +206,23 @@ fun DownloadRow(
                         LinearProgressIndicator(color = barColor, modifier = Modifier.fillMaxWidth())
                     }
                 }
-                if (item.state == DownloadState.RUNNING || item.state == DownloadState.PAUSED) SegmentMiniBar(item)
+                if (prefs.showSegments && (item.state == DownloadState.RUNNING || item.state == DownloadState.PAUSED)) SegmentMiniBar(item)
                 Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (stats != null) Text(stats, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     StateChip(item)
-                    if (item.networkRule != NetworkRule.ANY && item.state != DownloadState.COMPLETED) {
-                        Badge(stringResource(item.networkRule.labelRes()), Icons.Filled.Wifi)
-                    }
-                    if (!item.resumable && item.state != DownloadState.COMPLETED) {
-                        Badge(stringResource(R.string.row_not_resumable), Icons.Filled.WarningAmber)
-                    }
-                    if (item.state == DownloadState.COMPLETED && item.checksumVerified == true) {
-                        Badge(stringResource(R.string.row_checksum_ok), Icons.Filled.Check)
+                    // C-0122: the finished file is no longer where it was saved.
+                    if (fileMissing) Badge(missingLabel, Icons.Filled.WarningAmber)
+                    if (prefs.showBadges) {
+                        if (item.networkRule != NetworkRule.ANY && item.state != DownloadState.COMPLETED) {
+                            Badge(stringResource(item.networkRule.labelRes()), Icons.Filled.Wifi)
+                        }
+                        if (!item.resumable && item.state != DownloadState.COMPLETED) {
+                            Badge(stringResource(R.string.row_not_resumable), Icons.Filled.WarningAmber)
+                        }
+                        if (item.state == DownloadState.COMPLETED && item.checksumVerified == true) {
+                            Badge(stringResource(R.string.row_checksum_ok), Icons.Filled.Check)
+                        }
                     }
                 }
                 if (failureTitle != null) {
@@ -202,9 +233,18 @@ fun DownloadRow(
                     TextButton(onClick = onWhy, enabled = !selectionMode) { Text(whyLabel) }
                 }
             }
-            if (action != null && !selectionMode) {
-                IconButton(onClick = { onAction(action) }) {
-                    Icon(action.icon(), contentDescription = actionLabel)
+            if (!selectionMode) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (action != null) {
+                        IconButton(onClick = { onAction(action) }) {
+                            Icon(action.icon(), contentDescription = actionLabel)
+                        }
+                    }
+                    if (onMenu != null) {
+                        IconButton(onClick = onMenu) {
+                            Icon(Icons.Filled.MoreVert, contentDescription = menuLabel)
+                        }
+                    }
                 }
             }
         }

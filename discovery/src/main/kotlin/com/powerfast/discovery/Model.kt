@@ -45,8 +45,12 @@ class ResourceEvidence(
     }
 }
 
-/** One reason that supports a candidate. [weight] is this evidence's own confidence. */
-data class Evidence(val method: DetectionMethod, val detail: String, val weight: Double)
+/**
+ * One reason that supports a candidate. [weight] is this evidence's own confidence. [verified] is
+ * false for a match of an unverified (evidence class F) signature rule and for evidence derived
+ * only from such a match.
+ */
+data class Evidence(val method: DetectionMethod, val detail: String, val weight: Double, val verified: Boolean = true)
 
 data class Candidate(
     val formatId: String,
@@ -57,6 +61,12 @@ data class Candidate(
     /** True if at least one piece of evidence came from the content itself. */
     val contentVerified: Boolean,
     val evidence: List<Evidence>,
+    /**
+     * True when everything that supports this candidate comes from unverified (evidence class F)
+     * signature rules. Its [confidence] is then capped below the Identified threshold: such a
+     * candidate can be Probable, never Identified, until an independent signal corroborates it.
+     */
+    val weakEvidenceOnly: Boolean = false,
 )
 
 enum class ConflictType {
@@ -80,7 +90,7 @@ enum class ConflictType {
 data class Conflict(val type: ConflictType, val message: String, val declared: String?, val observed: String?)
 
 enum class Verdict {
-    /** Content-verified with confidence >= 0.8. */
+    /** Content-verified with confidence >= 0.8, and not resting on unverified signature rules alone. */
     IDENTIFIED,
     /** Plausible but not content-verified, or content evidence of modest strength. */
     PROBABLE,

@@ -69,6 +69,8 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val lowSpacePaused = rt.dao.inStates(listOf(DownloadState.PAUSED.name)).filter { it.waitReason == WaitReason.LOW_SPACE.name }
         rt.unfinishedWork = tasks.isNotEmpty()
         val byId = tasks.associateBy { it.id }
+        // "Start now" / "force start" overrides end when the task is no longer waiting or running.
+        rt.overrides.retain(tasks.mapTo(HashSet()) { it.id })
         val running = synchronized(runners) { runners.toMap() }
         val free = rt.freeSpace()
         val threshold = settings.lowSpaceThresholdBytes
@@ -79,11 +81,12 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             val t = byId[id] ?: continue
             when {
                 !rt.network.satisfies(rule(t), net) -> r.stop(TaskRunner.Stop.NETWORK, rt.network.waitState(net))
-                !windowOpen -> r.stop(TaskRunner.Stop.WINDOW)
+                !windowOpen && id !in rt.overrides -> r.stop(TaskRunner.Stop.WINDOW)
                 SpaceRule.shouldPause(free, threshold, null) -> r.stop(TaskRunner.Stop.LOW_SPACE)
             }
         }
-        val runningCandidates = running.keys.mapNotNull { byId[it] }.map { QueueSelector.Candidate(it.id, it.queuePosition, true) }
+        // A-0518: force-started tasks do not count against the parallel limit and are never asked to yield.
+        val runningCandidates = running.keys.filter { !rt.overrides.isForced(it) }.mapNotNull { byId[it] }.map { QueueSelector.Candidate(it.id, it.queuePosition, true) }
         QueueSelector.excess(runningCandidates, settings.maxParallelDownloads).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
 
         // 1b. Tasks paused for low space resume when space returns (API §2.2).
@@ -134,7 +137,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
                 if (state != wait || t.waitReason != null) rt.mutate(t.id, { it.state == t.state }) { it.copy(state = wait.name, waitReason = null) }
                 continue
             }
-            if (!windowOpen) {
+            if (!windowOpen && t.id !in rt.overrides) {
                 if (!outsideWindow) {
                     rt.mutate(t.id, { it.state == t.state }) { it.copy(state = DownloadState.SCHEDULED.name, waitReason = WaitReason.OUTSIDE_WINDOW.name) }
                 }
@@ -168,10 +171,12 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             // A-0513: at most N downloads per host at once (0 = no limit).
             val runningByHost = stillRunning.keys.mapNotNull { byId[it] ?: rt.dao.get(it) }
                 .mapNotNull { UrlKey.host(it.url) }.groupingBy { it }.eachCount()
-            val free0 = (settings.maxParallelDownloads.coerceAtLeast(1) - stillRunning.size).coerceAtLeast(0)
-            val waiting = candidates.map { HostLimits.Waiting(it.id, it.queuePosition, UrlKey.host(it.url)) }
-            val toStart = HostLimits.select(waiting, runningByHost, free0, settings.maxDownloadsPerHost)
-            if (settings.maxDownloadsPerHost > 0 && toStart.size < free0) {
+            val counted = stillRunning.keys.count { !rt.overrides.isForced(it) }
+            val free0 = (settings.maxParallelDownloads.coerceAtLeast(1) - counted).coerceAtLeast(0)
+            val forcedNow = candidates.filter { rt.overrides.isForced(it.id) }.map { it.id }
+            val waiting = candidates.filter { it.id !in forcedNow }.map { HostLimits.Waiting(it.id, it.queuePosition, UrlKey.host(it.url)) }
+            val toStart = forcedNow + HostLimits.select(waiting, runningByHost, free0, settings.maxDownloadsPerHost)
+            if (settings.maxDownloadsPerHost > 0 && toStart.size - forcedNow.size < free0) {
                 val started = toStart.toSet()
                 candidates.filter { it.id !in started && it.waitReason != WaitReason.HOST_LIMIT.name }.forEach { c ->
                     rt.mutate(c.id, { it.state == DownloadState.QUEUED.name }) { it.copy(waitReason = WaitReason.HOST_LIMIT.name) }

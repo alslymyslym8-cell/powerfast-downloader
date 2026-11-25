@@ -14,6 +14,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.ui.platform.LocalConfiguration
+import com.powerfast.downloader.ui.inc3.PaneLogic
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
@@ -220,14 +225,20 @@ fun AppRoot(
         BackHandler(enabled = stack.size == 1 && homeTab != TAB_DOWNLOADS) { homeTab = TAB_DOWNLOADS }
 
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-            when (val route = stack.last()) {
-                Route.Home -> Column(Modifier.fillMaxSize()) {
+            // Tablet.dc.html (C-0239): from 840 dp the list stays visible beside the details.
+            val widthDp = LocalConfiguration.current.screenWidthDp
+            val twoPane = PaneLogic.twoPane(widthDp)
+            val homeContent: @Composable (Modifier) -> Unit = { paneModifier ->
+                Column(paneModifier) {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         when (homeTab) {
                             TAB_DOWNLOADS -> DownloadsScreen(
                                 vm = downloadsVm,
                                 snackbarHostState = snackbar,
-                                onDetails = { push(Route.Details(it)) },
+                                onDetails = { id ->
+                                    // Two panes: choosing another row replaces the open details instead of stacking them.
+                                    if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
+                                },
                                 onAdd = { openAdd(null, shared = false) },
                                 onOpen = openItem,
                                 header = { StreamsSection() },
@@ -269,18 +280,36 @@ fun AppRoot(
                             label = { Text(stringResource(R.string.nav_more)) },
                         )
                     }
+                
                 }
-                is Route.Details -> DetailsScreen(
-                    id = route.id,
-                    vm = downloadsVm,
-                    snackbarHostState = snackbar,
-                    onBack = { pop() },
-                    onOpen = openItem,
-                    onOpenSettings = {
-                        while (stack.size > 1) stack.removeAt(stack.lastIndex)
-                        homeTab = TAB_MORE
-                    },
-                )
+            }
+            when (val route = stack.last()) {
+                Route.Home -> homeContent(Modifier.fillMaxSize())
+                is Route.Details -> {
+                    val detailsPane: @Composable () -> Unit = {
+                        DetailsScreen(
+                            id = route.id,
+                            vm = downloadsVm,
+                            snackbarHostState = snackbar,
+                            onBack = { pop() },
+                            onOpen = openItem,
+                            onOpenSettings = {
+                                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                                homeTab = TAB_MORE
+                            },
+                        )
+                    }
+                    if (twoPane) {
+                        Row(Modifier.fillMaxSize()) {
+                            val listWeight = PaneLogic.listWeight(widthDp)
+                            homeContent(Modifier.weight(listWeight).fillMaxHeight())
+                            VerticalDivider()
+                            Box(Modifier.weight(1f - listWeight).fillMaxHeight()) { detailsPane() }
+                        }
+                    } else {
+                        detailsPane()
+                    }
+                }
                 Route.About -> AboutScreen(onBack = { pop() })
                 is Route.TorrentDetails -> TorrentDetailsRoute(route.id, onBack = { pop() })
                 Route.TorrentSettings -> TorrentSettingsRoute(onBack = { pop() })
@@ -312,6 +341,8 @@ fun AppRoot(
                 sequentialDefault = torrentSettings.sequentialByDefault,
             )
         }
+
+        com.powerfast.downloader.ui.settings.UpdateSheetHost()
 
         streamPick?.let { pick ->
             StreamPickerHost(

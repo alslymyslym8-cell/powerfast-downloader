@@ -25,7 +25,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
-        versionName = "0.3.0-r1a.2"
+        versionName = "0.4.0-r1a.3"
     }
 
     signingConfigs {
@@ -83,6 +83,8 @@ dependencies {
     implementation(project(":torrent"))
     implementation(project(":streams"))
     implementation(project(":browser"))
+    // Self-update (ADR-015): manifest check, verification, PackageInstaller session, update sheet.
+    implementation(project(":updater"))
     implementation(project(":parity")) // Team R2b: pure-JVM parity rules
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
@@ -95,6 +97,8 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)
+    // R1a increment 3: JVM tests of the list logic (test classpath only).
+    testImplementation(libs.junit4)
 }
 
 licenseReport {

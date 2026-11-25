@@ -238,6 +238,7 @@ private fun FileRowView(
     var menu by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clickable(role = Role.Checkbox, onClick = onToggle)
             .semantics(mergeDescendants = true) { contentDescription = cd; stateDescription = stateText }
             .padding(start = (row.depth * 16).dp, top = 2.dp, bottom = 2.dp),

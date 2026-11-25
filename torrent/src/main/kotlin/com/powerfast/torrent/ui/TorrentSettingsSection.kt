@@ -3,6 +3,7 @@ package com.powerfast.torrent.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -144,7 +145,7 @@ private fun <T> Choice(options: List<Pair<T, Int>>, selected: T, onSelect: (T) -
     Column(Modifier.padding(horizontal = 8.dp)) {
         options.forEach { (v, label) ->
             Row(
-                Modifier.fillMaxWidth().selectable(selected = v == selected, role = Role.RadioButton, onClick = { onSelect(v) }).padding(8.dp),
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected = v == selected, role = Role.RadioButton, onClick = { onSelect(v) }).padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RadioButton(selected = v == selected, onClick = null)

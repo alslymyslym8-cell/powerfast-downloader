@@ -11,6 +11,6 @@ for x in out pkgtools merge_tools merge_tools2 research revscripts; do m /home/c
 find /home/claude/work -maxdepth 1 -type f -exec cp -a {} $D/workspace/work/ \;
 cd $D && git add -A && git commit -qm "Sync project records $(date -u +%FT%TZ)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FQPWVf8YFVPT75gpbPjWyB"; git push -q origin project-docs 2>&1 | grep -v "^remote:\|acknowledg\|negotiation"
 echo "docs: $(git -C $D log --oneline -1)"

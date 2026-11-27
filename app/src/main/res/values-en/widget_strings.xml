@@ -1,0 +1,13 @@
+<resources>
+    <string name="widget_title">PowerFast downloads</string>
+    <string name="widget_settings">Download widget settings</string>
+    <string name="widget_dark">Dark background</string>
+    <string name="widget_transparency">Translucent background</string>
+    <string name="widget_show_stats">Show total and speed</string>
+    <string name="widget_apply">Apply</string>
+    <string name="widget_empty">No downloads</string>
+    <string name="widget_item">%1$s · %2$s</string>
+    <string name="widget_schedule">Scheduled: %1$d</string>
+    <string name="widget_window">%1$s · %2$s</string>
+    <string name="widget_summary">%1$d downloads · %2$s/s</string>
+</resources>

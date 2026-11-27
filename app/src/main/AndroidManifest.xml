@@ -273,6 +273,18 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+        <receiver android:name=".widget.DownloadWidget" android:exported="false" android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/download_widget" />
+        </receiver>
+
+        <activity android:name=".widget.WidgetSettingsActivity" android:exported="true" android:label="@string/widget_settings">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 
     <!-- R1a team B, B-0587: "Install" uses REQUEST_INSTALL_PACKAGES, declared by :updater (merged manifest). -->

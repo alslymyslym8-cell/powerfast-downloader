@@ -22,6 +22,7 @@ android {
 
     defaultConfig {
         applicationId = "com.powerfast.downloader" // permanent (D-094)
+        testInstrumentationRunner = "com.powerfast.downloader.widget.WidgetAcceptance"
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
@@ -76,6 +77,7 @@ kotlin {
 }
 
 dependencies {
+    testImplementation(libs.junit4)
     implementation(project(":core"))
     implementation(project(":model"))
     implementation(project(":downloads"))

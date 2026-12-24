@@ -193,6 +193,7 @@ private fun kindText(i: CapturedItem): String = stringResource(when (i.kind) {
     MediaKind.HLS -> R.string.kind_hls; MediaKind.DASH -> R.string.kind_dash
     MediaKind.VIDEO -> R.string.kind_video; MediaKind.AUDIO -> R.string.kind_audio
     MediaKind.SUBTITLE -> R.string.kind_subtitle; MediaKind.IMAGE -> R.string.kind_image
+    MediaKind.DOCUMENT -> R.string.filter_documents
     else -> R.string.kind_file
 })
 
@@ -202,13 +203,18 @@ private fun kindText(i: CapturedItem): String = stringResource(when (i.kind) {
 internal fun MediaSheet(c: BrowserController) {
     val t = c.tab ?: return
     @Suppress("UNUSED_VARIABLE") val v = t.snifferVersion
-    var filter by remember { mutableStateOf(MediaFilter.ALL_MEDIA) }
+    var filter by remember(t) {
+        mutableStateOf(if (t.sniffer.badgeCount() == 0 && t.sniffer.documentCount() > 0) MediaFilter.DOCUMENTS else MediaFilter.ALL_MEDIA)
+    }
     var expanded by remember { mutableStateOf<String?>(null) }
     ModalBottomSheet(onDismissRequest = { c.mediaSheet = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         val all = t.sniffer.snapshot()
         val shown = all.filter { filter.accepts(it) && (it.parentUrl == null || filter != MediaFilter.ALL_MEDIA) }
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-            Text(stringResource(R.string.media_panel_title, t.sniffer.badgeCount()), style = MaterialTheme.typography.titleMedium)
+            val documents = t.sniffer.documentCount()
+            val title = if (documents > 0) stringResource(R.string.captured_resources, t.sniffer.badgeCount() + documents)
+                else stringResource(R.string.media_panel_title, t.sniffer.badgeCount())
+            Text(title, style = MaterialTheme.typography.titleMedium)
             Text(t.title.ifBlank { Urls.host(t.url) ?: "" }, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (f in MediaFilter.entries) FilterChip(selected = filter == f, onClick = { filter = f }, label = { Text(filterText(f)) })
@@ -236,6 +242,7 @@ internal fun MediaSheet(c: BrowserController) {
 private fun filterText(f: MediaFilter): String = stringResource(when (f) {
     MediaFilter.ALL_MEDIA -> R.string.filter_media; MediaFilter.VIDEO -> R.string.filter_video; MediaFilter.AUDIO -> R.string.filter_audio
     MediaFilter.SUBTITLES -> R.string.filter_subtitles; MediaFilter.IMAGES -> R.string.filter_images; MediaFilter.MANIFESTS -> R.string.filter_manifests
+    MediaFilter.DOCUMENTS -> R.string.filter_documents
     MediaFilter.OTHER -> R.string.filter_other
 })
 
@@ -308,6 +315,7 @@ private fun roleText(r: MediaRole): String = stringResource(when (r) {
 
 @Composable
 private fun methodText(m: com.powerfast.browser.logic.DetectionMethod): String = stringResource(when (m) {
+    com.powerfast.browser.logic.DetectionMethod.DOCUMENT_ELEMENT -> R.string.method_document_element
     com.powerfast.browser.logic.DetectionMethod.NETWORK_REQUEST -> R.string.method_network
     com.powerfast.browser.logic.DetectionMethod.MEDIA_ELEMENT -> R.string.method_element
     com.powerfast.browser.logic.DetectionMethod.FETCH_XHR -> R.string.method_fetch

@@ -5,7 +5,11 @@ import com.powerfast.core.transport.OkHttpTransport
 import com.powerfast.downloads.engine.Discovery
 import com.powerfast.model.Identification
 import com.powerfast.core.transport.Transport
-import com.sun.net.httpserver.HttpServer
+import mockwebserver3.Dispatcher
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import mockwebserver3.RecordedRequest
+import okio.Buffer
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -14,15 +18,13 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
-import java.net.InetSocketAddress
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * bug-discovery 0.3.0: the whole probe → discovery path against a real in-process HTTP server (the JDK's
- * com.sun.net.httpserver: no new dependency), with the app's real OkHttp transport: the :core probe, the head (4 KiB) and
+ * bug-discovery 0.3.0: the whole probe → discovery path against an in-process MockWebServer with the app's real OkHttp transport: the :core probe, the head (4 KiB) and
  * tail (64 KiB) range reads, the plain-GET fallback for servers without Range, and the download policy.
  * Fixtures are synthetic bytes built in code (no third-party media).
  */
@@ -37,58 +39,40 @@ class DiscoveryProbeServerTest {
     /** The transport under test: the app's own OkHttp transport. */
     private fun transport(): Transport = OkHttpTransport(OkHttpClient())
 
-    /** Serves [body] at [path] (JDK in-process HTTP server) and runs the app's probe + discovery against it. */
+    /** Serves [body] at [path] (in-process MockWebServer) and runs the app's probe + discovery against it. */
     private fun serve(path: String, contentType: String?, body: ByteArray, mode: RangeMode = RangeMode.RANGES, extra: Map<String, String> = emptyMap()): Served {
         val ranges = CopyOnWriteArrayList<String?>()
-        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") { ex ->
-            try {
-                val range = ex.requestHeaders.getFirst("Range")
-                ranges += range
-                var start = 0L
-                var end = body.size - 1L
-                var partial = false
-                var code = 200
-                if (range != null && range.startsWith("bytes=") && mode != RangeMode.IGNORES_RANGES) {
-                    val spec = range.removePrefix("bytes=")
-                    val bounded = spec.substringAfter('-').isNotEmpty()
-                    if (bounded && mode == RangeMode.REJECTS_BOUNDED_RANGES) {
-                        code = 416
-                    } else if (mode == RangeMode.RANGES) {
-                        start = spec.substringBefore('-').toLong()
-                        spec.substringAfter('-').takeIf { it.isNotEmpty() }?.let { end = minOf(it.toLong(), body.size - 1L) }
-                        partial = true
-                        code = 206
+        MockWebServer().use { server ->
+            server.dispatcher = object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val range = request.headers["Range"]
+                    ranges += range
+                    val spec = range?.takeIf { it.startsWith("bytes=") }?.removePrefix("bytes=")
+                    val bounded = spec?.substringAfter('-')?.isNotEmpty() == true
+                    val partial = spec != null && mode == RangeMode.RANGES
+                    val start = if (partial) spec!!.substringBefore('-').toInt() else 0
+                    val requestedEnd = spec?.substringAfter('-')?.toIntOrNull() ?: body.lastIndex
+                    val end = if (partial) minOf(requestedEnd, body.lastIndex) else body.lastIndex
+                    if ((bounded && mode == RangeMode.REJECTS_BOUNDED_RANGES) || start !in 0..end) {
+                        return MockResponse.Builder().code(416).addHeader("Content-Range", "bytes */${body.size}").build()
                     }
+                    val response = MockResponse.Builder().code(if (partial) 206 else 200)
+                    contentType?.let { response.addHeader("Content-Type", it) }
+                    if (mode == RangeMode.RANGES) {
+                        response.addHeader("Accept-Ranges", "bytes")
+                        response.addHeader("ETag", "\"pf-test\"")
+                    }
+                    if (partial) response.addHeader("Content-Range", "bytes $start-$end/${body.size}")
+                    extra.forEach { (key, value) -> response.addHeader(key, value) }
+                    return response.body(Buffer().write(body, start, end - start + 1)).build()
                 }
-                val h = ex.responseHeaders
-                if (code == 416) {
-                    h.add("Content-Range", "bytes */${body.size}")
-                    ex.sendResponseHeaders(416, -1)
-                } else {
-                    contentType?.let { h.add("Content-Type", it) }
-                    if (mode == RangeMode.RANGES) { h.add("Accept-Ranges", "bytes"); h.add("ETag", "\"pf-test\"") }
-                    if (partial) h.add("Content-Range", "bytes $start-$end/${body.size}")
-                    extra.forEach { (k, v) -> h.add(k, v) }
-                    val len = end - start + 1
-                    ex.sendResponseHeaders(code, len)
-                    ex.responseBody.use { it.write(body, start.toInt(), len.toInt()) }
-                }
-            } catch (_: java.io.IOException) {
-                // the client closed the connection after the bytes it needed (probe, head read)
-            } finally {
-                ex.close()
             }
-        }
-        server.start()
-        try {
-            val url = "http://127.0.0.1:${server.address.port}$path"
-            val t = transport()
-            val p = Probe(t).probe(url)
-            assertTrue("probe HTTP ${p.code}", p.code in 200..299)
-            return Served(Discovery.inspect(t, url, p), ranges.toList())
-        } finally {
-            server.stop(0)
+            server.start()
+            val url = server.url(path).toString()
+            val transport = transport()
+            val probe = Probe(transport).probe(url)
+            assertTrue("probe HTTP ${probe.code}", probe.code in 200..299)
+            return Served(Discovery.inspect(transport, url, probe), ranges.toList())
         }
     }
 

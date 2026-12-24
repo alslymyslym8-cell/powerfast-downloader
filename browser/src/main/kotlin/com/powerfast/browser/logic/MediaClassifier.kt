@@ -4,7 +4,7 @@ package com.powerfast.browser.logic
  * What the sniffer thinks a URL is (FR-107 B-0197; D-105 §6.3). SEGMENT items are grouped under their stream
  * and counted, never listed on their own; NONE is an unrelated page resource. FILE = a non-media download.
  */
-enum class MediaKind { HLS, DASH, VIDEO, AUDIO, SUBTITLE, IMAGE, FILE, SEGMENT, NONE;
+enum class MediaKind { HLS, DASH, VIDEO, AUDIO, SUBTITLE, IMAGE, DOCUMENT, FILE, SEGMENT, NONE;
     val isListed: Boolean get() = this != SEGMENT && this != NONE
     val isManifest: Boolean get() = this == HLS || this == DASH
     /** Counts toward the "N media found" badge. */
@@ -25,6 +25,16 @@ object MediaClassifier {
     private val SEGMENT_EXT = setOf("ts", "m4s", "m4f", "cmfv", "cmfa", "m4v_seg", "fmp4", "aac_seg")
     private val SUBTITLE_EXT = setOf("vtt", "srt", "ttml", "dfxp", "ass", "ssa", "sbv")
     private val SUBTITLE_MIME = setOf("text/vtt", "application/ttml+xml", "application/x-subrip", "text/srt")
+    private val DOCUMENT_EXT = setOf("pdf", "epub", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf")
+    private val DOCUMENT_MIME = setOf(
+        "application/pdf", "application/epub+zip", "application/msword", "application/vnd.ms-excel",
+        "application/vnd.ms-powerpoint", "application/rtf", "text/rtf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/vnd.oasis.opendocument.text", "application/vnd.oasis.opendocument.spreadsheet",
+        "application/vnd.oasis.opendocument.presentation",
+    )
     private val IMAGE_EXT = setOf("jpg", "jpeg", "png", "gif", "webp", "avif", "bmp", "svg", "heic")
 
     fun classify(url: String, mimeType: String? = null): MediaKind {
@@ -37,6 +47,7 @@ object MediaClassifier {
             mime in SEGMENT_MIME -> return MediaKind.SEGMENT
             mime in SUBTITLE_MIME -> return MediaKind.SUBTITLE
         }
+        if (mime in DOCUMENT_MIME) return MediaKind.DOCUMENT
         val ext = extensionOf(url)
         when (ext) {
             in HLS_EXT -> return MediaKind.HLS
@@ -52,6 +63,7 @@ object MediaClassifier {
             in VIDEO_EXT -> MediaKind.VIDEO
             in AUDIO_EXT -> MediaKind.AUDIO
             in IMAGE_EXT -> MediaKind.IMAGE
+            in DOCUMENT_EXT -> MediaKind.DOCUMENT
             else -> MediaKind.NONE
         }
     }

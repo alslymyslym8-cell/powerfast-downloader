@@ -342,4 +342,8 @@
         <item quantity="one">%1$d download</item>
         <item quantity="other">%1$d downloads</item>
     </plurals>
+    <string name="filter_documents">Documents</string>
+    <string name="documents_found">Documents found (%1$d)</string>
+    <string name="captured_resources">Page resources (%1$d)</string>
+    <string name="method_document_element">Document link or embed</string>
 </resources>

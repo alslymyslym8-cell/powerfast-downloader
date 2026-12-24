@@ -3,7 +3,7 @@ package com.powerfast.browser.logic
 import java.net.URI
 
 /** How an item was found (D-105 §6.5 "Detection method"). */
-enum class DetectionMethod { NETWORK_REQUEST, MEDIA_ELEMENT, FETCH_XHR, DOWNLOAD_LISTENER, MANIFEST, BYTE_RANGE, SOURCE_BUFFER }
+enum class DetectionMethod { NETWORK_REQUEST, MEDIA_ELEMENT, FETCH_XHR, DOWNLOAD_LISTENER, MANIFEST, BYTE_RANGE, SOURCE_BUFFER, DOCUMENT_ELEMENT }
 
 /** Role of an item inside its group (D-105 §6.3 correlation). */
 enum class MediaRole { MAIN, VARIANT, AUDIO_TRACK, SUBTITLE_TRACK, PREVIEW }
@@ -70,7 +70,7 @@ data class CapturedItem(
 }
 
 /** Filters of the media panel (D-105 §6.5). */
-enum class MediaFilter { ALL_MEDIA, VIDEO, AUDIO, SUBTITLES, IMAGES, MANIFESTS, OTHER;
+enum class MediaFilter { ALL_MEDIA, VIDEO, AUDIO, SUBTITLES, IMAGES, MANIFESTS, DOCUMENTS, OTHER;
     fun accepts(i: CapturedItem): Boolean = when (this) {
         ALL_MEDIA -> i.kind.isMedia && i.role != MediaRole.PREVIEW
         VIDEO -> (i.kind == MediaKind.VIDEO || (i.kind.isManifest && !i.audioOnly))
@@ -78,6 +78,7 @@ enum class MediaFilter { ALL_MEDIA, VIDEO, AUDIO, SUBTITLES, IMAGES, MANIFESTS, 
         SUBTITLES -> i.kind == MediaKind.SUBTITLE || i.role == MediaRole.SUBTITLE_TRACK
         IMAGES -> i.kind == MediaKind.IMAGE
         MANIFESTS -> i.kind.isManifest
+        DOCUMENTS -> i.kind == MediaKind.DOCUMENT
         OTHER -> i.kind == MediaKind.FILE || i.role == MediaRole.PREVIEW
     }
 }
@@ -114,6 +115,7 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
     @Synchronized fun offerableCount(): Int = items.values.count { it.parentUrl == null && it.kind.isMedia && it.role != MediaRole.PREVIEW && it.downloadable }
     /** Badge count (B-0198): media groups found, protected ones included (they are shown, not offered). */
     @Synchronized fun badgeCount(): Int = items.values.count { it.parentUrl == null && it.kind.isMedia && it.role != MediaRole.PREVIEW }
+    @Synchronized fun documentCount(): Int = items.values.count { it.kind == MediaKind.DOCUMENT }
     @Synchronized fun size(): Int = items.size
     @Synchronized fun segmentTotal(): Int = orphanSegments + items.values.sumOf { it.segmentCount }
     @Synchronized fun codecsSeen(): Set<String> = pageCodecs.toSet()
@@ -331,7 +333,7 @@ data class ScriptReport(
 }
 
 object ScriptReports {
-    private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb")
+    private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb", "doc")
 
     /** Minimal JSON-object reader for the flat messages our script sends; anything else is dropped. */
     fun parse(json: String): ScriptReport? {
@@ -342,7 +344,7 @@ object ScriptReports {
         val type = map["t"] ?: return null
         if (type !in TYPES) return null
         val url = map["u"].orEmpty()
-        if (type in setOf("net", "el", "meta")) {
+        if (type in setOf("net", "el", "meta", "doc")) {
             val l = url.lowercase()
             if (!(l.startsWith("http://") || l.startsWith("https://")) || url.length > 4096) return null
         }

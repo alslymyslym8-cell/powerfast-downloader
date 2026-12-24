@@ -1,5 +1,5 @@
 // PowerFast browser sniffer (ADR-008): observes media on the page and reports it. It never blocks,
-// changes or delays the page, never reads page content beyond media URLs, and never touches keys.
+// changes or delays the page, never reads page content beyond media and document URLs, and never touches keys.
 // EME use (requestMediaKeySystemAccess / setMediaKeys / "encrypted") is reported so the app can mark
 // the page's media as DRM-protected and refuse to download it (NFR-LEG-01).
 (function () {
@@ -93,7 +93,26 @@
     };
   } catch (e) {}
 
+  var DOCUMENT = /\.(pdf|epub|docx?|xlsx?|pptx?|odt|ods|odp|rtf)$/i;
+  function scanDocuments() {
+    try {
+      var els = document.querySelectorAll('a[href],iframe[src],embed[src],object[data]');
+      for (var i = 0, count = 0; i < els.length && count < 80; i++) {
+        var el = els[i];
+        var url = abs(el.getAttribute('href') || el.getAttribute('data') || el.getAttribute('src') || '');
+        if (!url) continue;
+        var parsed = new URL(url);
+        if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password) continue;
+        var mime = (el.getAttribute('type') || '').slice(0, 100);
+        if (!DOCUMENT.test(parsed.pathname) && !/^application\/pdf(?:\s*;|$)/i.test(mime)) continue;
+        post('doc', url, { mime: mime });
+        count++;
+      }
+    } catch (e) {}
+  }
+
   function scan() {
+    scanDocuments();
     try {
       var els = document.querySelectorAll('video,audio,video source,audio source');
       for (var i = 0; i < els.length; i++) {
@@ -123,6 +142,6 @@
     setTimeout(scan, 1500);
     var timer = 0;
     new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(scan, 600); })
-      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'data', 'type'] });
   } catch (e) {}
 })();

@@ -42,6 +42,7 @@ android {
     }
 
     buildTypes {
+        debug { versionNameSuffix = "-pf2.1" }
         release {
             isMinifyEnabled = false // R0 shell; R8 rules come with features
             if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")

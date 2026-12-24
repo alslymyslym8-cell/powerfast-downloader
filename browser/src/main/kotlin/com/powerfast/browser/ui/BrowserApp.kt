@@ -207,14 +207,20 @@ private fun MediaButton(c: BrowserController, t: TabState, modifier: Modifier) {
     @Suppress("UNUSED_VARIABLE") val v = t.snifferVersion
     if (!prefs.captureMedia) return
     val n = t.sniffer.badgeCount()
-    val label = if (n > 0) stringResource(R.string.media_found, n) else stringResource(R.string.media_scan)
-    if (n == 0 && t.isBlank) return
+    val documents = t.sniffer.documentCount()
+    val label = when {
+        documents > 0 && n > 0 -> stringResource(R.string.captured_resources, n + documents)
+        documents > 0 -> stringResource(R.string.documents_found, documents)
+        n > 0 -> stringResource(R.string.media_found, n)
+        else -> stringResource(R.string.media_scan)
+    }
+    if (n == 0 && documents == 0 && t.isBlank) return
     ExtendedFloatingActionButton(
         onClick = { c.mediaSheet = true; c.probeSizes(t) },
         modifier = modifier.semantics { contentDescription = label },
         icon = { Icon(Icons.Filled.PlayArrow, null) },
         text = { Text(label) },
-        containerColor = if (n > 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+        containerColor = if (n > 0 || documents > 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
     )
 }
 

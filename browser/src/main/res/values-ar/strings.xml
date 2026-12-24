@@ -346,4 +346,8 @@
         <item quantity="many">%1$d تنزيلاً</item>
         <item quantity="other">%1$d تنزيل</item>
     </plurals>
+    <string name="filter_documents">المستندات</string>
+    <string name="documents_found">المستندات المكتشفة (%1$d)</string>
+    <string name="captured_resources">موارد الصفحة (%1$d)</string>
+    <string name="method_document_element">رابط أو مستند مضمن</string>
 </resources>

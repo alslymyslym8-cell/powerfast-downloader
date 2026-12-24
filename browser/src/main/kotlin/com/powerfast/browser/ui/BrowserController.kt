@@ -602,6 +602,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             val ranged = headers?.keys?.any { it.equals("Range", true) } == true
             val kind = MediaClassifier.classify(url, null)
             if (kind == MediaKind.NONE || kind == MediaKind.IMAGE && headers?.get("Accept")?.contains("image") != true) return
+            if (kind == MediaKind.DOCUMENT && !method.equals("GET", ignoreCase = true)) return
             val changed = t.sniffer.add(url, null, t.pageUrlForThreads, t.pageTitleForThreads, DetectionMethod.NETWORK_REQUEST, System.currentTimeMillis(), hasRangeHeader = ranged)
             if (changed) ui { bump(); if (kind.isManifest) inspect(t, url, kind) }
             else if (kind == MediaKind.SEGMENT) ui { bump() }
@@ -617,6 +618,11 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
                     "mse" -> t.sniffer.markMse()
                     "blob" -> t.sniffer.markBlobMedia()
                     "sb" -> t.sniffer.addSourceBufferType(r.mime)
+                    "doc" -> {
+                        if (r.kind() == MediaKind.DOCUMENT) {
+                            t.sniffer.add(r.url, r.mime, t.url, t.title, DetectionMethod.DOCUMENT_ELEMENT, now, inFrame = !isMainFrame)
+                        }
+                    }
                     "net", "el" -> {
                         val method = if (r.type == "net") DetectionMethod.FETCH_XHR else DetectionMethod.MEDIA_ELEMENT
                         // BUG-BROWSER-0.3.0 #2: element sources without a media extension are video/audio by their tag.

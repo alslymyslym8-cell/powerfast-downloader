@@ -99,7 +99,9 @@
       var els = document.querySelectorAll('a[href],iframe[src],embed[src],object[data]');
       for (var i = 0, count = 0; i < els.length && count < 80; i++) {
         var el = els[i];
-        var url = abs(el.getAttribute('href') || el.getAttribute('data') || el.getAttribute('src') || '');
+        var value = el.getAttribute('href') || el.getAttribute('data') || el.getAttribute('src');
+        if (!value) continue;
+        var url = abs(value);
         if (!url) continue;
         var parsed = new URL(url);
         if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password) continue;

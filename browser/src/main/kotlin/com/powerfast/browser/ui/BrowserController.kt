@@ -543,10 +543,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             t.sniffer.resetForNavigation(NavigationStart.resetPoint(t.mainFrameRequest, url, System.currentTimeMillis()))
             t.mainFrameRequest = null
             t.net.clear(); t.blockedCounter.set(0); t.blockedOnPage = 0
-            // A media URL opened as the page itself (WebView plays it in a media document): list it too.
+            // List a direct media or document URL opened as the page itself.
             if (t.capture) {
                 val k = MediaClassifier.classify(url, null)
-                if (k.isMedia) {
+                if (k.isMedia || k == MediaKind.DOCUMENT) {
                     t.sniffer.add(url, null, url, t.title, DetectionMethod.NETWORK_REQUEST, System.currentTimeMillis())
                     if (k.isManifest) inspect(t, url, k)
                 }

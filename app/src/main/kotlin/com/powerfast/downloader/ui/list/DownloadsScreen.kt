@@ -97,6 +97,8 @@ import com.powerfast.downloader.ui.inc3.RowMenuSheet
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import com.powerfast.downloader.ui.streams.StreamTransferRow
+import com.powerfast.downloader.ui.torrent.TorrentRow
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadState
 import kotlinx.coroutines.launch
@@ -117,8 +119,7 @@ fun DownloadsScreen(
     onDetails: (Long) -> Unit,
     onAdd: () -> Unit,
     onOpen: (DownloadItem) -> Unit,
-    /** R1b: the Streams section (HLS / DASH jobs) above the tabs. */
-    header: @Composable () -> Unit = {},
+    onTorrentDetails: (String) -> Unit,
 ) {
     val context0 = LocalContext.current
     val itemsOrNull by vm.items.collectAsStateWithLifecycle()
@@ -136,22 +137,32 @@ fun DownloadsScreen(
     var dialog by remember { mutableStateOf<ListDialog?>(null) }
     var filterOpen by rememberSaveable { mutableStateOf(false) }
     var quickOpen by rememberSaveable { mutableStateOf(false) }
+    var duplicatesOpen by remember { mutableStateOf(false) }
     var mainMenu by remember { mutableStateOf(false) }
     val tabs = ListTab.entries
     val pager = rememberPagerState(initialPage = 0) { tabs.size }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
+    val torrents by AppGraph.torrents.torrents.collectAsStateWithLifecycle(initialValue = emptyList())
+    val streams by AppGraph.streams.entries.collectAsStateWithLifecycle()
+    val hosted = remember(torrents, streams) {
+        buildList<HostedTransfer> {
+            torrents.forEach { add(HostedTransfer.Torrent(it, size)) }
+            streams.forEach { add(HostedTransfer.Stream(it, size)) }
+        }.associateBy { it.item.id }
+    }
+    // Selection and destructive batch actions are scoped to the direct-download engine.
+    val selectionMode = selection.isNotEmpty()
+    val transfers = if (selectionMode) items else items + hosted.values.map { it.item }
     val key = Fmt.searchKey(query.trim())
-    val searched = if (key.isBlank()) items else items.filter { Fmt.searchKey(it.fileName).contains(key) || it.url.lowercase().contains(key) }
+    val searched = if (key.isBlank()) transfers else transfers.filter { Fmt.searchKey(it.fileName).contains(key) || it.url.lowercase().contains(key) }
     fun visibleFor(tab: ListTab): List<DownloadItem> {
         val inTab = searched.filter { DownloadsViewModel.inTab(it, tab) }
         val byStatus = if (tab == ListTab.FINISHED) inTab else inTab.filter { matches(it, filter) }
         return ListLogic.apply(byStatus, prefs.query, System.currentTimeMillis(), java.time.ZoneId.systemDefault())
     }
     val currentVisible = visibleFor(tabs[pager.currentPage])
-    val selectionMode = selection.isNotEmpty()
-
     BackHandler(enabled = selectionMode) { vm.clearSelection() }
     BackHandler(enabled = searchOpen && !selectionMode) { searchOpen = false; vm.setQuery("") }
 
@@ -160,8 +171,8 @@ fun DownloadsScreen(
                 selectionMode -> SelectionBar(
                     count = selection.size,
                     onExit = vm::clearSelection,
-                    onSelectAll = { vm.selectAll(currentVisible.map { it.id }) },
-                    onInvert = { vm.invertSelection(currentVisible.map { it.id }) },
+                    onSelectAll = { vm.selectAll(currentVisible.filterNot { it.id in hosted }.map { it.id }) },
+                    onInvert = { vm.invertSelection(currentVisible.filterNot { it.id in hosted }.map { it.id }) },
                     onPause = vm::pauseSelected,
                     onResume = vm::resumeSelected,
                     onDelete = { deleteIds = selection.toList() },
@@ -170,7 +181,10 @@ fun DownloadsScreen(
                 searchOpen -> SearchBar(query = query, onQuery = vm::setQuery, onClose = { searchOpen = false; vm.setQuery("") })
                 else -> TopAppBar(
                     colors = com.powerfast.downloader.r1ac.r1acTopBarColors(), // R1a Team C: toolbar colour (C-0219)
-                    title = { Text(stringResource(R.string.list_title), modifier = Modifier.semantics { heading() }) },
+                    title = {
+                        val title = if (tabs[pager.currentPage] == ListTab.FINISHED) R.string.transfer_library else R.string.list_title
+                        Text(stringResource(title), modifier = Modifier.semantics { heading() })
+                    },
                     actions = {
                         if (!prefs.showFab) {
                             IconButton(onClick = onAdd) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.action_add_download)) }
@@ -186,10 +200,24 @@ fun DownloadsScreen(
                         }
                         IconButton(onClick = { mainMenu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.action_more)) }
                         DropdownMenu(expanded = mainMenu, onDismissRequest = { mainMenu = false }) {
-                            DropdownMenuItem(text = { Text(stringResource(R.string.action_start_all)) }, onClick = { mainMenu = false; vm.resumeAll() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.action_stop_all)) }, onClick = { mainMenu = false; vm.pauseAll() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.r1a_clear_finished_title)) }, onClick = { mainMenu = false; dialog = ListDialog.ClearFinished })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.r1a_delete_all_title)) }, onClick = { mainMenu = false; dialog = ListDialog.DeleteAll })
+                            if (tabs[pager.currentPage] != ListTab.FINISHED) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.transfer_library)) },
+                                    onClick = {
+                                        mainMenu = false
+                                        scope.launch { pager.animateScrollToPage(tabs.indexOf(ListTab.FINISHED)) }
+                                    },
+                                )
+                            }
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.transfer_duplicates)) },
+                                enabled = itemsOrNull != null,
+                                onClick = { mainMenu = false; duplicatesOpen = true },
+                            )
+                            DropdownMenuItem(text = { Text(stringResource(R.string.transfer_start_direct)) }, onClick = { mainMenu = false; vm.resumeAll() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.transfer_stop_direct)) }, onClick = { mainMenu = false; vm.pauseAll() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.transfer_clear_finished_direct)) }, onClick = { mainMenu = false; dialog = ListDialog.ClearFinished })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.transfer_delete_direct)) }, onClick = { mainMenu = false; dialog = ListDialog.DeleteAll })
                             DropdownMenuItem(text = { Text(stringResource(R.string.r1a_quick_title)) }, onClick = { mainMenu = false; quickOpen = true })
                         }
                     },
@@ -218,15 +246,14 @@ fun DownloadsScreen(
                 .fillMaxSize(),
         ) {
             if (AppGraph.isDemo) DemoBanner()
-            SummaryHeader(items, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll, showButtons = prefs.showHeaderButtons)
-            header()
+            SummaryHeader(transfers, onStartAll = vm::resumeAll, onStopAll = vm::pauseAll, showButtons = prefs.showHeaderButtons)
             PrimaryTabRow(selectedTabIndex = pager.currentPage) {
                 tabs.forEachIndexed { index, tab ->
                     val count = searched.count { DownloadsViewModel.inTab(it, tab) }
                     val label = stringResource(
                         when (tab) {
                             ListTab.QUEUE -> R.string.tab_queue
-                            ListTab.FINISHED -> R.string.tab_finished
+                            ListTab.FINISHED -> R.string.transfer_library
                             ListTab.ALL -> R.string.tab_all
                         },
                     )
@@ -247,47 +274,59 @@ fun DownloadsScreen(
                     }
                     when {
                         itemsOrNull == null -> Spacer(Modifier.weight(1f))
-                        items.isEmpty() -> EmptyState(stringResource(R.string.empty_title), stringResource(R.string.empty_body), onAdd)
+                        transfers.isEmpty() -> EmptyState(stringResource(R.string.empty_title), stringResource(R.string.empty_body), onAdd)
                         visible.isEmpty() && query.isNotBlank() -> EmptyState(stringResource(R.string.empty_search, Fmt.isolate(query.trim())), null, null)
                         visible.isEmpty() -> EmptyState(stringResource(R.string.empty_filtered), null, null)
                         else -> LazyColumn(
                             contentPadding = PaddingValues(top = 4.dp, bottom = 96.dp),
                             modifier = Modifier.fillMaxSize(),
                         ) {
-                            items(visible, key = { it.id }) { item ->
-                                DownloadRow(
-                                    item = item,
-                                    selected = item.id in selection,
-                                    selectionMode = selectionMode,
-                                    onClick = { if (selectionMode) vm.toggleSelection(item.id) else onDetails(item.id) },
-                                    onLongClick = { if (prefs.longPressMenu && !selectionMode) menuFor = item.id else vm.toggleSelection(item.id) },
-                                    onAction = { action ->
-                                        when (action) {
-                                            // C-0124: a queued download asks "stop or start now?".
-                                            RowAction.PAUSE -> if (item.state == DownloadState.QUEUED) {
-                                                dialog = ListDialog.StopOrForce(item.id)
-                                            } else {
-                                                vm.pause(item.id); Platform.toast(context, context.getString(R.string.announce_paused))
+                            items(visible, key = { hosted[it.id]?.key ?: "http:" + it.id }) { item ->
+                                when (val transfer = hosted[item.id]) {
+                                    is HostedTransfer.Stream -> StreamTransferRow(transfer.entry)
+                                    is HostedTransfer.Torrent -> {
+                                        val torrent = transfer.torrent
+                                        TorrentRow(
+                                            torrent,
+                                            onClick = { onTorrentDetails(torrent.id) },
+                                            onPause = { scope.launch { runCatching { AppGraph.torrents.pause(torrent.id) } } },
+                                            onResume = { scope.launch { runCatching { AppGraph.torrents.resume(torrent.id) } } },
+                                        )
+                                    }
+                                    null -> DownloadRow(
+                                        item = item,
+                                        selected = item.id in selection,
+                                        selectionMode = selectionMode,
+                                        onClick = { if (selectionMode) vm.toggleSelection(item.id) else onDetails(item.id) },
+                                        onLongClick = { if (prefs.longPressMenu && !selectionMode) menuFor = item.id else vm.toggleSelection(item.id) },
+                                        onAction = { action ->
+                                            when (action) {
+                                                // C-0124: a queued download asks "stop or start now?".
+                                                RowAction.PAUSE -> if (item.state == DownloadState.QUEUED) {
+                                                    dialog = ListDialog.StopOrForce(item.id)
+                                                } else {
+                                                    vm.pause(item.id); Platform.toast(context, context.getString(R.string.announce_paused))
+                                                }
+                                                RowAction.RESUME -> vm.resume(item.id)
+                                                RowAction.RETRY -> vm.retry(item.id)
+                                                // C-0123: a finished download whose file is gone asks "open or download again?".
+                                                RowAction.OPEN -> if (item.id in missing) dialog = ListDialog.OpenOrAgain(item.id) else onOpen(item)
                                             }
-                                            RowAction.RESUME -> vm.resume(item.id)
-                                            RowAction.RETRY -> vm.retry(item.id)
-                                            // C-0123: a finished download whose file is gone asks "open or download again?".
-                                            RowAction.OPEN -> if (item.id in missing) dialog = ListDialog.OpenOrAgain(item.id) else onOpen(item)
-                                        }
-                                    },
-                                    prefs = prefs,
-                                    fileMissing = item.id in missing,
-                                    onMenu = { menuFor = item.id },
-                                    onWhy = { onDetails(item.id) },
-                                    onDelete = { deleteIds = listOf(item.id) },
-                                    modifier = Modifier.animateItem(),
-                                )
+                                        },
+                                        prefs = prefs,
+                                        fileMissing = item.id in missing,
+                                        onMenu = { menuFor = item.id },
+                                        onWhy = { onDetails(item.id) },
+                                        onDelete = { deleteIds = listOf(item.id) },
+                                        modifier = Modifier.animateItem(),
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
-            StorageFooter(items.size)
+            StorageFooter(transfers.size)
         }
     }
 
@@ -312,6 +351,8 @@ fun DownloadsScreen(
             )
         }
     }
+
+    if (duplicatesOpen) DuplicatesDialog(items, vm, onDetails, onDismiss = { duplicatesOpen = false })
 
     if (filterOpen) {
         FilterSortSheet(
@@ -385,12 +426,12 @@ private fun SummaryHeader(items: List<DownloadItem>, onStartAll: () -> Unit, onS
             FilledTonalButton(onClick = onStartAll) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(4.dp))
-                Text(stringResource(R.string.action_start_all))
+                Text(stringResource(R.string.transfer_start_direct))
             }
             OutlinedButton(onClick = onStopAll) {
                 Icon(Icons.Filled.Pause, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(4.dp))
-                Text(stringResource(R.string.action_stop_all))
+                Text(stringResource(R.string.transfer_stop_direct))
             }
         }
     }

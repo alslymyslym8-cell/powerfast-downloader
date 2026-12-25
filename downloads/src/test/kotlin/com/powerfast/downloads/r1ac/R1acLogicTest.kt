@@ -200,6 +200,23 @@ class R1acLogicTest {
     }
 
     @Test
+    fun sitePrefixIsSpecificSafeAndBackwardCompatible() {
+        val url = "https://cdn.example.com/file"
+        val site = SiteProfile("cdn.example.com", namePrefix = "عمل")
+        val profiles = listOf(SiteProfile("example.com", namePrefix = "Other"), site)
+        assertEquals(site, SiteProfiles.fromMap(SiteProfiles.toMap(site)))
+        assertNull(SiteProfiles.fromMap(mapOf("pattern" to "example.com"))!!.namePrefix)
+        assertNull(SiteProfiles.fromMap(mapOf("pattern" to "example.com", "namePrefix" to "../bad"))!!.namePrefix)
+        assertFalse(SiteProfiles.validPrefix("a".repeat(41)))
+        assertEquals("عمل - photo.jpg", SiteProfiles.suggestName(profiles, url, "../photo.jpg"))
+        assertEquals("عمل - photo.jpg", SiteProfiles.suggestName(profiles, url, "عمل - photo.jpg"))
+        assertEquals("photo.jpg", SiteProfiles.suggestName(profiles, "https://notexample.com", "photo.jpg"))
+        val long = SiteProfiles.suggestName(profiles, url, "ص".repeat(240) + ".jpg")
+        assertTrue(long.endsWith(".jpg"))
+        assertTrue(long.toByteArray().size <= 240)
+    }
+
+    @Test
     fun siteProfileMapRoundTripAndHeaderSafety() {
         val p = SiteProfile("example.com", 4, 512, "UA/1.0", "https://example.com/", FolderRef.mediaStore("Site"), true, "note")
         assertEquals(p, SiteProfiles.fromMap(SiteProfiles.toMap(p)))

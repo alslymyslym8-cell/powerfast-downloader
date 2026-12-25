@@ -92,7 +92,7 @@ private fun seconds(text: String): Long? = text.trim().replace(',', '.').toDoubl
  * explicit request.
  */
 @Composable
-fun ConvertDialog(info: MediaInfo, planner: MediaPlanner, onStart: (ConvertRequest) -> Unit, onDismiss: () -> Unit, transcodeTarget: TranscodeTarget = TranscodeTarget()) {
+fun ConvertDialog(info: MediaInfo, planner: MediaPlanner, onStart: (ConvertRequest) -> Unit, onDismiss: () -> Unit, transcodeTarget: TranscodeTarget = TranscodeTarget(), showExistsPolicy: Boolean = true) {
     var operation by remember { mutableStateOf(MediaOperation.REMUX) }
     var audioTrack by remember { mutableStateOf(info.audio.firstOrNull { it.isDefault != false }?.index ?: info.audio.firstOrNull()?.index) }
     var startText by remember { mutableStateOf("0") }
@@ -178,14 +178,16 @@ fun ConvertDialog(info: MediaInfo, planner: MediaPlanner, onStart: (ConvertReque
                     }
                 }
 
-                Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.pf_media_exists_label), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-                Column(Modifier.selectableGroup()) {
-                    for ((policy, label) in listOf(ExistsPolicy.RENAME to R.string.pf_media_exists_rename, ExistsPolicy.OVERWRITE to R.string.pf_media_exists_overwrite, ExistsPolicy.SKIP to R.string.pf_media_exists_skip)) {
-                        Row(Modifier.fillMaxWidth().selectable(selected = exists == policy, role = Role.RadioButton, onClick = { exists = policy }).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(selected = exists == policy, onClick = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                if (showExistsPolicy) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.pf_media_exists_label), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                    Column(Modifier.selectableGroup()) {
+                        for ((policy, label) in listOf(ExistsPolicy.RENAME to R.string.pf_media_exists_rename, ExistsPolicy.OVERWRITE to R.string.pf_media_exists_overwrite, ExistsPolicy.SKIP to R.string.pf_media_exists_skip)) {
+                            Row(Modifier.fillMaxWidth().selectable(selected = exists == policy, role = Role.RadioButton, onClick = { exists = policy }).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(selected = exists == policy, onClick = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                            }
                         }
                     }
                 }

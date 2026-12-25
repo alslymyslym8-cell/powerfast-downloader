@@ -79,4 +79,5 @@
     <string name="pf_media_action_ok">OK</string>
     <string name="pf_media_selected">Selected</string>
     <string name="pf_media_not_available">Not available</string>
+    <string name="pf_media_choose_audio">Choose audio to merge with this video</string>
 </resources>

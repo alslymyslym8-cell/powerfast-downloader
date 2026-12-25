@@ -11,6 +11,15 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://jitpack.io") {
+            content { includeGroup("com.github.adaptech-cz.Tesseract4Android") }
+            metadataSources { artifact() }
+        }
+        ivy("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/") {
+            content { includeGroup("tessdata") }
+            patternLayout { artifact("[artifact].[ext]") }
+            metadataSources { artifact() }
+        }
     }
 }
 

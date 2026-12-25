@@ -25,16 +25,22 @@ object MediaClassifier {
     private val SEGMENT_EXT = setOf("ts", "m4s", "m4f", "cmfv", "cmfa", "m4v_seg", "fmp4", "aac_seg")
     private val SUBTITLE_EXT = setOf("vtt", "srt", "ttml", "dfxp", "ass", "ssa", "sbv")
     private val SUBTITLE_MIME = setOf("text/vtt", "application/ttml+xml", "application/x-subrip", "text/srt")
-    private val DOCUMENT_EXT = setOf("pdf", "epub", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf")
-    private val DOCUMENT_MIME = setOf(
-        "application/pdf", "application/epub+zip", "application/msword", "application/vnd.ms-excel",
-        "application/vnd.ms-powerpoint", "application/rtf", "text/rtf",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-        "application/vnd.oasis.opendocument.text", "application/vnd.oasis.opendocument.spreadsheet",
-        "application/vnd.oasis.opendocument.presentation",
+    internal val documentExtensions = mapOf(
+        "application/pdf" to "pdf",
+        "application/epub+zip" to "epub",
+        "application/msword" to "doc",
+        "application/vnd.ms-excel" to "xls",
+        "application/vnd.ms-powerpoint" to "ppt",
+        "application/rtf" to "rtf",
+        "text/rtf" to "rtf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" to "docx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" to "xlsx",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation" to "pptx",
+        "application/vnd.oasis.opendocument.text" to "odt",
+        "application/vnd.oasis.opendocument.spreadsheet" to "ods",
+        "application/vnd.oasis.opendocument.presentation" to "odp",
     )
+    private val DOCUMENT_EXT = documentExtensions.values.toSet()
     private val IMAGE_EXT = setOf("jpg", "jpeg", "png", "gif", "webp", "avif", "bmp", "svg", "heic")
 
     fun classify(url: String, mimeType: String? = null): MediaKind {
@@ -47,7 +53,7 @@ object MediaClassifier {
             mime in SEGMENT_MIME -> return MediaKind.SEGMENT
             mime in SUBTITLE_MIME -> return MediaKind.SUBTITLE
         }
-        if (mime in DOCUMENT_MIME) return MediaKind.DOCUMENT
+        if (mime in documentExtensions) return MediaKind.DOCUMENT
         val ext = extensionOf(url)
         when (ext) {
             in HLS_EXT -> return MediaKind.HLS

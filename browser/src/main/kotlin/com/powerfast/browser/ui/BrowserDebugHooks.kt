@@ -4,7 +4,7 @@ import com.powerfast.browser.logic.MediaDump
 import java.lang.ref.WeakReference
 
 /**
- * Test seam (BUG-BROWSER-0.3.0): the live controller of process ":browser", read only by the debug-only
+ * Test seam (BUG-BROWSER-0.3.0): the live controller of the browser tab, read only by the debug-only
  * receiver in src/debug (not part of release builds). Holds a weak reference; nothing else uses it.
  */
 object BrowserDebugHooks {

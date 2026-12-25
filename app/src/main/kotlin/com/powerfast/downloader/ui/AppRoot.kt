@@ -58,14 +58,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.powerfast.browser.BrowserDeps
+import com.powerfast.browser.ui.BrowserSession
+import com.powerfast.browser.ui.BrowserTab
+import com.powerfast.browser.ui.BrowserSettingsSection
+import com.powerfast.browser.ui.BrowserSettingsPage
+import com.powerfast.downloader.BrowserOpenRequest
+import com.powerfast.downloader.r1ac.HOME_BROWSER
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.R
 import com.powerfast.downloader.capture.Incoming
 import com.powerfast.downloader.ui.add.AddRoute
 import com.powerfast.downloader.ui.streams.StreamPick
 import com.powerfast.downloader.ui.streams.StreamPickerHost
-import com.powerfast.downloader.ui.streams.StreamsSection
 import com.powerfast.downloader.ui.torrent.TorrentDetailsRoute
 import com.powerfast.downloader.ui.torrent.TorrentSettingsRoute
 import com.powerfast.downloader.ui.torrent.TorrentsScreen
@@ -92,6 +97,7 @@ import kotlinx.coroutines.launch
 
 /** Simple state-based navigation: a saveable back stack of routes. */
 sealed interface Route {
+    data class BrowserSettings(val section: BrowserSettingsSection) : Route
     data object Home : Route
     data class Details(val id: Long) : Route
     data object About : Route
@@ -100,6 +106,7 @@ sealed interface Route {
 
     companion object {
         fun encode(r: Route): String = when (r) {
+            is BrowserSettings -> "browser:" + r.section.name
             Home -> "home"
             About -> "about"
             is Details -> "details:${r.id}"
@@ -108,6 +115,9 @@ sealed interface Route {
         }
 
         fun decode(s: String): Route = when {
+            s.startsWith("browser:") -> BrowserSettings(BrowserSettingsSection.entries.firstOrNull {
+                it.name == s.substringAfter(':')
+            } ?: BrowserSettingsSection.GENERAL)
             s == "about" -> About
             s == "tsettings" -> TorrentSettings
             s.startsWith("details:") -> s.removePrefix("details:").toLongOrNull()?.let { Details(it) } ?: Home
@@ -127,6 +137,9 @@ private const val TAB_MORE = 2
 
 @Composable
 fun AppRoot(
+    browser: BrowserSession,
+    browserRequest: StateFlow<BrowserOpenRequest?>,
+    onBrowserConsumed: () -> Unit,
     captured: StateFlow<CaptureRequest?>,
     onCaptureConsumed: () -> Unit,
     incoming: StateFlow<Incoming?>,
@@ -162,10 +175,39 @@ fun AppRoot(
 
         fun push(r: Route) { stack.add(r) }
         fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
+        fun selectHome(tab: Int) {
+            while (stack.size > 1) pop()
+            homeTab = tab
+        }
+        val tabState = rememberSaveableStateHolder()
+        val browserVisible = stack.last() == Route.Home && homeTab == HOME_BROWSER
+        DisposableEffect(browserVisible) {
+            browser.setVisible(browserVisible)
+            onDispose { if (browserVisible) browser.setVisible(false) }
+        }
+        androidx.compose.runtime.SideEffect {
+            browser.onRecovered = { id ->
+                selectHome(TAB_DOWNLOADS)
+                push(Route.Details(id))
+            }
+            browser.onExit = { selectHome(TAB_DOWNLOADS) }
+            browser.onSettings = { section ->
+                val destination = Route.BrowserSettings(section)
+                if (stack.last() != destination) push(destination)
+            }
+        }
+        val browserOpen by browserRequest.collectAsStateWithLifecycle()
+        LaunchedEffect(browserOpen) {
+            val request = browserOpen ?: return@LaunchedEffect
+            browser.recovery = null
+            selectHome(HOME_BROWSER)
+            request.url?.let(browser::open)
+            onBrowserConsumed()
+        }
 
         fun openAdd(prefill: String?, shared: Boolean) {
             val url = prefill ?: if (settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
-            addVm.open(url, shared, settings)
+            addVm.open(url, shared, settings, com.powerfast.downloads.r1ac.R1acStore.siteProfiles(context))
             com.powerfast.downloader.r1ac.R1acIntents.applyTo(addVm, context) // R1a Team C: extras, folder, defaults
             addOpen = true
         }
@@ -264,42 +306,47 @@ fun AppRoot(
             val widthDp = LocalConfiguration.current.screenWidthDp
             val twoPane = PaneLogic.twoPane(widthDp)
             val tabContent: @Composable () -> Unit = {
-                when (homeTab) {
-                    TAB_DOWNLOADS -> DownloadsScreen(
-                        vm = downloadsVm,
-                        snackbarHostState = snackbar,
-                        onDetails = { id ->
-                            // Two panes: choosing another row replaces the open details instead of stacking them.
-                            if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
-                        },
-                        onAdd = { openAdd(null, shared = false) },
-                        onOpen = openItem,
-                        header = { StreamsSection() },
-                    )
-                    TAB_TORRENTS -> TorrentsScreen(
-                        onDetails = { push(Route.TorrentDetails(it)) },
-                        onAdd = { addVm.torrentAdd = it },
-                        onSettings = { push(Route.TorrentSettings) },
-                    )
-                    else -> com.powerfast.downloader.r1ac.R1acMoreHost(
-                        settingsVm,
-                        dark = dark,
-                        onLicences = { push(Route.About) },
-                        onTorrentSettings = { push(Route.TorrentSettings) },
-                    )
+                tabState.SaveableStateProvider(homeTab) {
+                    when (homeTab) {
+                        HOME_BROWSER -> BrowserTab(remember(browser) { browser.controller() }, embedded = true)
+                        TAB_DOWNLOADS -> DownloadsScreen(
+                            vm = downloadsVm,
+                            snackbarHostState = snackbar,
+                            onDetails = { id ->
+                                // Two panes: choosing another row replaces the open details instead of stacking them.
+                                if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
+                            },
+                            onAdd = { openAdd(null, shared = false) },
+                            onOpen = openItem,
+                            onTorrentDetails = { push(Route.TorrentDetails(it)) },
+                        )
+                        TAB_TORRENTS -> TorrentsScreen(
+                            onDetails = { push(Route.TorrentDetails(it)) },
+                            onAdd = { addVm.torrentAdd = it },
+                            onSettings = { push(Route.TorrentSettings) },
+                        )
+                        else -> com.powerfast.downloader.r1ac.R1acMoreHost(
+                            settingsVm,
+                            dark = dark,
+                            onLicences = { push(Route.About) },
+                            onTorrentSettings = { push(Route.TorrentSettings) },
+                            onBrowserSettings = { push(Route.BrowserSettings(BrowserSettingsSection.GENERAL)) },
+                        )
+                    }
                 }
             }
             val adaptiveHome: @Composable (@Composable () -> Unit) -> Unit = { body ->
                 com.powerfast.downloader.r1ac.R1acAdaptiveHome(
                     selected = homeTab,
                     dark = dark,
-                    onSelect = { homeTab = it },
-                    onBrowser = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
+                    onSelect = ::selectHome,
                     content = body,
                 )
             }
             when (val route = stack.last()) {
-                Route.Home -> adaptiveHome { tabContent() }
+                is Route.BrowserSettings -> BrowserSettingsPage(remember(browser) { browser.controller() }, route.section, onBack = ::pop)
+                Route.Home -> if (browserVisible && browser.activeController?.fullscreen != null) tabContent()
+                    else adaptiveHome { tabContent() }
                 is Route.Details -> {
                     val detailsPane: @Composable () -> Unit = {
                         DetailsScreen(
@@ -308,6 +355,14 @@ fun AppRoot(
                             snackbarHostState = snackbar,
                             onBack = { pop() },
                             onOpen = openItem,
+                            onRecover = { task ->
+                                val source = task.headers.entries.firstOrNull {
+                                    it.key.equals("Referer", ignoreCase = true)
+                                }?.value?.takeIf { com.powerfast.browser.logic.Urls.isHttp(it) }
+                                selectHome(HOME_BROWSER)
+                                browser.recovery = task
+                                if (source != null) browser.open(source)
+                            },
                             onOpenSettings = {
                                 while (stack.size > 1) stack.removeAt(stack.lastIndex)
                                 homeTab = TAB_MORE

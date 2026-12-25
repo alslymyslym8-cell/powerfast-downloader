@@ -34,6 +34,8 @@ data class StreamJob(
     val failureCode: String? = null,
     /** Notes such as "TS kept: remux failed" (FR-143 fallback) or EXT-X-GAP reports. */
     val notes: List<String> = emptyList(),
+    val recording: Boolean = false,
+    val recordingInterrupted: Boolean = false,
 ) {
     val fraction: Float get() = if (partsTotal > 0) partsDone.toFloat() / partsTotal else 0f
 }

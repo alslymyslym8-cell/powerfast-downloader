@@ -242,11 +242,11 @@ internal class DownloadsRuntime(val context: Context) {
     }
 
     /** Transport for [t] fetching [url] with the task's route; secret headers only to the task's primary host. */
-    fun transportFor(t: TaskEntity, url: String = t.url, extraHeaders: Map<String, String> = emptyMap()): com.powerfast.core.transport.Transport {
+    fun transportFor(t: TaskEntity, url: String = t.url, extraHeaders: Map<String, String> = emptyMap(), includeTaskSecrets: Boolean = true): com.powerfast.core.transport.Transport {
         val s = settingsNow()
         val route = com.powerfast.core.net.ProxyChooser.route(t.proxyName, s.proxy, s.proxies.map { com.powerfast.core.net.NamedProxy(it.name, it.spec) })
         val base = com.powerfast.core.transport.OkHttpTransport(http, route)
-        return com.powerfast.core.transport.DecoratingTransport(base, headersFor(t, url) + extraHeaders)
+        return com.powerfast.core.transport.DecoratingTransport(base, headersFor(t, url, includeTaskSecrets) + extraHeaders)
     }
 
     fun kick() = scheduler.kick()
@@ -306,7 +306,7 @@ internal class DownloadsRuntime(val context: Context) {
      * Request headers of [t]. Cookie/Authorization go only to the host of the task's primary source: a mirror on
      * another host never receives the user's login (credentials stay with the site they belong to).
      */
-    fun headersFor(t: TaskEntity, url: String = t.url): Map<String, String> {
+    fun headersFor(t: TaskEntity, url: String = t.url, includeTaskSecrets: Boolean = true): Map<String, String> {
         val out = LinkedHashMap<String, String>()
         // A-0268/A-0027: host profile, else the global choice, else the app's own value; the task's own header wins.
         val profile = hostProfile(url)
@@ -317,7 +317,7 @@ internal class DownloadsRuntime(val context: Context) {
         out.putAll(Mapping.fromJson(t.headersJson))
         val primary = runCatching { dao.sources(t.id).firstOrNull { it.mirrorRank == 0 }?.url }.getOrNull() ?: t.url
         val sameHost = com.powerfast.core.util.UrlKey.host(primary) == com.powerfast.core.util.UrlKey.host(url)
-        if (sameHost) {
+        if (sameHost && includeTaskSecrets) {
             out.putAll(Mapping.fromJson(SecretBox.decrypt(t.secretHeaders)))
             memorySecrets[t.id]?.let { out.putAll(it) }
         }

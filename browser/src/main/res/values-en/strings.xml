@@ -346,4 +346,12 @@
     <string name="documents_found">Documents found (%1$d)</string>
     <string name="captured_resources">Page resources (%1$d)</string>
     <string name="method_document_element">Document link or embed</string>
+    <string name="dns_title">Site address not found</string>
+    <string name="dns_help">Check your connection and DNS settings, then try again.</string>
+    <string name="search_once">Search once with %1$s</string>
+    <string name="recovery_target">Replace the link for %1$s</string>
+    <string name="recovery_check">Verify and replace link</string>
+    <string name="recovery_success">Link updated for %1$s</string>
+    <string name="document_author">Author (page metadata)</string>
+    <string name="document_pages">Pages (page metadata)</string>
 </resources>

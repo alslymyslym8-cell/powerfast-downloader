@@ -133,13 +133,14 @@ fun isWideWindow(): Boolean = LocalConfiguration.current.screenWidthDp >= 840
 const val HOME_DOWNLOADS = 0
 const val HOME_TORRENTS = 1
 const val HOME_MORE = 2
+const val HOME_BROWSER = 3
 
 /**
  * The home frame. Phones: the bottom bar. Tablets and wide windows (C-0239, C-0246): a permanent side menu,
  * unless "Hide the side menu" is on. Entries follow Settings › Interface › "Show in menu" (ADM-0347).
  */
 @Composable
-fun R1acAdaptiveHome(selected: Int, dark: Boolean, onSelect: (Int) -> Unit, onBrowser: () -> Unit, content: @Composable () -> Unit) {
+fun R1acAdaptiveHome(selected: Int, dark: Boolean, onSelect: (Int) -> Unit, content: @Composable () -> Unit) {
     val p = r1acPrefs()
     val showTorrents = p.getBoolean(K.MENU_TORRENTS, true)
     val showBrowser = p.getBoolean(K.MENU_BROWSER, true)
@@ -164,7 +165,7 @@ fun R1acAdaptiveHome(selected: Int, dark: Boolean, onSelect: (Int) -> Unit, onBr
                     }
                     if (showBrowser) {
                         NavigationDrawerItem(
-                            selected = false, onClick = onBrowser,
+                            selected = selected == HOME_BROWSER, onClick = { onSelect(HOME_BROWSER) },
                             icon = { Icon(Icons.Filled.Public, contentDescription = null) }, label = { Text(stringResource(R.string.nav_browser)) },
                         )
                     }
@@ -194,7 +195,7 @@ fun R1acAdaptiveHome(selected: Int, dark: Boolean, onSelect: (Int) -> Unit, onBr
                 }
                 if (showBrowser) {
                     NavigationBarItem(
-                        selected = false, onClick = onBrowser,
+                        selected = selected == HOME_BROWSER, onClick = { onSelect(HOME_BROWSER) },
                         icon = { Icon(Icons.Filled.Public, contentDescription = null) }, label = { Text(stringResource(R.string.nav_browser)) },
                     )
                 }

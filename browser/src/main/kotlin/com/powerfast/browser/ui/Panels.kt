@@ -128,7 +128,7 @@ internal fun TabsPanel(c: BrowserController) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
                     IconButton(onClick = { c.newTab(null, false, false); c.tabsPanel = false }) { Icon(Icons.Filled.Add, stringResource(R.string.new_tab)) }
                     IconButton(onClick = { c.confirmCloseAll = true }) { Icon(Icons.Filled.Delete, stringResource(R.string.close_all)) }
-                    IconButton(onClick = { c.screen = Screen.SETTINGS; c.tabsPanel = false }) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
+                    IconButton(onClick = { c.openSettings(); c.tabsPanel = false }) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                 }
             }
         }
@@ -169,9 +169,9 @@ internal fun OptionsPanel(c: BrowserController) {
         MenuRow(stringResource(R.string.new_incognito_tab)) { c.newTab(null, true, false); close() }
         MenuRow(stringResource(R.string.bookmarks)) { c.screen = Screen.BOOKMARKS; close() }
         MenuRow(stringResource(R.string.history)) { c.screen = Screen.HISTORY; close() }
-        MenuRow(stringResource(R.string.adblock_title), stringResource(R.string.blocked_total, prefs.blockedTotal)) { c.screen = Screen.ADBLOCK; close() }
-        MenuRow(stringResource(R.string.site_permissions)) { c.screen = Screen.SITES; close() }
-        MenuRow(stringResource(R.string.settings)) { c.screen = Screen.SETTINGS; close() }
+        MenuRow(stringResource(R.string.adblock_title), stringResource(R.string.blocked_total, prefs.blockedTotal)) { c.openSettings(BrowserSettingsSection.ADBLOCK); close() }
+        MenuRow(stringResource(R.string.site_permissions)) { c.openSettings(BrowserSettingsSection.SITES); close() }
+        MenuRow(stringResource(R.string.settings)) { c.openSettings(); close() }
         MenuRow(stringResource(R.string.about_browser)) { c.screen = Screen.ABOUT; close() }
         MenuRow(stringResource(R.string.exit_browser)) { close(); c.finishActivity() }
     }
@@ -248,8 +248,8 @@ private fun filterText(f: MediaFilter): String = stringResource(when (f) {
 
 @Composable
 private fun MediaRowView(c: BrowserController, t: TabState, item: CapturedItem, open: Boolean, toggle: () -> Unit) {
-    val name = FileNames.fromUrl(item.url)?.take(80) ?: Urls.host(item.url) ?: item.url.take(40)
-    val parts = listOfNotNull(kindText(item), item.qualityLabel, FileNames.formatBytes(item.displaySize)?.let { "~$it" }, item.durationSeconds?.let { fmtDuration(it) } ?: item.manifest?.durationSeconds?.let { fmtDuration(it) })
+    val name = item.documentName ?: FileNames.fromUrl(item.url)?.take(80) ?: Urls.host(item.url) ?: item.url.take(40)
+    val parts = listOfNotNull(kindText(item), item.qualityLabel, FileNames.formatBytes(item.displaySize)?.let { if (item.sizeBytes == null) "~$it" else it }, item.durationSeconds?.let { fmtDuration(it) } ?: item.manifest?.durationSeconds?.let { fmtDuration(it) })
     Column(Modifier.fillMaxWidth().clickable(onClick = toggle).padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -273,6 +273,10 @@ private fun MediaDetails(c: BrowserController, t: TabState, i: CapturedItem) {
     Column(Modifier.fillMaxWidth().padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         line(R.string.f_source, Urls.host(i.url) + if (i.inFrame) " (" + stringResource(R.string.f_in_frame) + ")" else "")
         line(R.string.f_url, Redact.url(i.url))
+        i.document?.let { info ->
+            line(R.string.document_author, info.author)
+            line(R.string.document_pages, info.pages?.toString())
+        }
         line(R.string.f_type, kindText(i) + if (i.role != MediaRole.MAIN) " · " + roleText(i.role) else "")
         line(R.string.f_method, i.methods.map { methodText(it) }.joinToString())
         line(R.string.f_protocol, i.protocol)
@@ -392,18 +396,23 @@ internal fun DownloadSheet(c: BrowserController, p: PendingDownload) {
     var remember by remember(p) { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = { c.pendingDownload = null }) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.download_confirm_title), style = MaterialTheme.typography.titleMedium)
-            OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.file_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            val target = c.session.recovery
+            val title = if (target == null) stringResource(R.string.download_confirm_title)
+                else stringResource(R.string.recovery_target, target.fileName)
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(name, { name = it }, readOnly = target != null, label = { Text(stringResource(R.string.file_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Text(listOfNotNull(Urls.host(p.candidate.url), FileNames.formatBytes(p.candidate.sizeBytes), p.candidate.mimeType).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.send_cookies, p.origin), cookies, stringResource(R.string.send_cookies_sub)) { cookies = it }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = remember, onCheckedChange = { remember = it })
-                Text(stringResource(R.string.remember_for_site))
+            if (p.site != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = remember, onCheckedChange = { remember = it })
+                    Text(stringResource(R.string.remember_for_site))
+                }
             }
             if (!c.downloadsConnected) Text(stringResource(R.string.downloads_not_connected), color = MaterialTheme.colorScheme.error)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { c.pendingDownload = null }) { Text(stringResource(R.string.cancel)) }
-                Button(onClick = { c.confirmDownload(p, name.ifBlank { p.candidate.fileName }, cookies, remember) }, enabled = c.downloadsConnected) { Text(stringResource(R.string.download)) }
+                Button(onClick = { c.confirmDownload(p, name.ifBlank { p.candidate.fileName }, cookies, remember) }, enabled = c.downloadsConnected && !c.recovering) { Text(stringResource(if (target == null) R.string.download else R.string.recovery_check)) }
             }
         }
     }

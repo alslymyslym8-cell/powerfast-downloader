@@ -199,6 +199,7 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         private val listener: EngineTabListener,
     ) : EngineTab {
         override val view: View get() = wv
+        override val hasCertificate: Boolean get() = wv.certificate != null
         private var scriptHandler: ScriptHandler? = null
         private var destroyed = false
         /** BUG-BROWSER-0.3.0 #8: only reports carrying this tab's token are accepted. */

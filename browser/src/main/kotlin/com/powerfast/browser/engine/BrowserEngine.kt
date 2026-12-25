@@ -62,6 +62,7 @@ class EngineUnavailableException(message: String, cause: Throwable? = null) : Ex
 interface EngineTab {
     val id: String
     val view: View
+    val hasCertificate: Boolean get() = false
     val incognito: Boolean
     fun load(url: String)
     fun goBack()

@@ -1,5 +1,7 @@
 package com.powerfast.streams.model
 
+import java.net.URI
+
 /** Manifest family (FR-384: A-0156 HLS, A-0157 MPEG-DASH). */
 enum class StreamProtocol { HLS, DASH }
 
@@ -149,6 +151,28 @@ data class StreamManifest(
     val hlsDefines: Map<String, String> = emptyMap(),
 ) {
     val downloadable: Boolean get() = refusal == null
+
+    /** Only an explicit one-off clip may use the current clear, self-contained HLS playlist. */
+    val clipVariant: StreamVariant?
+        get() {
+            if (!live || protocol != StreamProtocol.HLS || refusal?.reason != RefusalReason.LIVE_NOT_SUPPORTED ||
+                protection.cls != ProtectionClass.UNENCRYPTED
+            ) return null
+            return variants.firstOrNull { it.kind == MediaKind.MUXED && it.playlistUrl != null }
+        }
+
+    /** Return only a declared watch page, never credentials, a raw manifest, or a custom intent. */
+    fun liveSourcePage(headers: Map<String, String>): URI? {
+        if (!live || refusal?.reason != RefusalReason.LIVE_NOT_SUPPORTED) return null
+        val ref = headers.entries.firstOrNull { it.key.equals("Referer", ignoreCase = true) }?.value ?: return null
+        if (ref.length >= 8192) return null
+        val page = runCatching { URI(ref.substringBefore('#')) }.getOrNull() ?: return null
+        if (!page.scheme.equals("https", true) && !page.scheme.equals("http", true)) return null
+        if (page.host.isNullOrBlank() || page.rawUserInfo != null || page.port > 65535) return null
+        if (page.path.endsWith(".m3u8", true) || page.path.endsWith(".mpd", true)) return null
+        if (page.toString() == sourceUrl.substringBefore('#')) return null
+        return page
+    }
 
     /** Audio renditions usable with [variant] (its HLS group, or every DASH audio set). */
     fun audioFor(variant: StreamVariant): List<StreamRendition> = when (protocol) {

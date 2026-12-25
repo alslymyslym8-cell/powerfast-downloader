@@ -3,6 +3,7 @@ package com.powerfast.browser.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -59,10 +60,10 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-internal fun ScreenFrame(c: BrowserController, title: String, actions: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+internal fun ScreenFrame(c: BrowserController, title: String, onBack: () -> Unit = { c.screen = Screen.BROWSER }, actions: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { c.screen = Screen.BROWSER }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             actions()
         }
@@ -89,7 +90,7 @@ internal fun BookmarksScreen(c: BrowserController) {
     // Folders first, then the user's custom order (B-0183 "folders at top" with custom sort).
     val here = all.filter { it.parentId == folder }.sortedWith(compareByDescending<BookmarkEntity> { it.isFolder }.thenBy { it.position })
     val folderName = all.firstOrNull { it.id == folder }?.title
-    c.activity.onExportPicked = { uri ->
+    c.session.onExportPicked = { uri ->
         scope.launch {
             val ok = withContext(Dispatchers.IO) {
                 try {
@@ -104,7 +105,7 @@ internal fun BookmarksScreen(c: BrowserController) {
             c.say(if (ok) R.string.bookmarks_exported else R.string.bookmarks_io_failed)
         }
     }
-    c.activity.onImportPicked = { uri ->
+    c.session.onImportPicked = { uri ->
         scope.launch {
             val n = withContext(Dispatchers.IO) {
                 try {
@@ -126,8 +127,8 @@ internal fun BookmarksScreen(c: BrowserController) {
     }) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (folder != null) TextButton(onClick = { folder = all.firstOrNull { it.id == folder }?.parentId }) { Text(stringResource(R.string.up_folder)) }
-            TextButton(onClick = { c.activity.importBookmarks.launch(arrayOf("text/html", "text/*", "*/*")) }) { Text(stringResource(R.string.import_bookmarks)) }
-            TextButton(onClick = { c.activity.exportBookmarks.launch("bookmarks.html") }) { Text(stringResource(R.string.export_bookmarks)) }
+            TextButton(onClick = { c.session.importBookmarks.launch(arrayOf("text/html", "text/*", "*/*")) }) { Text(stringResource(R.string.import_bookmarks)) }
+            TextButton(onClick = { c.session.exportBookmarks.launch("bookmarks.html") }) { Text(stringResource(R.string.export_bookmarks)) }
         }
         Text(stringResource(R.string.bookmarks_count, all.count { !it.isFolder }, all.count { it.isFolder }), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall)
         if (here.isEmpty()) Text(stringResource(R.string.empty_list), Modifier.padding(24.dp))
@@ -228,13 +229,13 @@ internal fun HistoryScreen(c: BrowserController) {
 // ---------------- Ad blocking (B-0221, B-0223, B-0224, ADM-0396) ----------------
 
 @Composable
-internal fun AdblockScreen(c: BrowserController) {
+internal fun AdblockScreen(c: BrowserController, onBack: () -> Unit = { c.screen = Screen.BROWSER }) {
     val prefs by c.settings.flow.collectAsState()
     val sources by androidx.compose.runtime.remember { c.db.adblockSources().all() }.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var adding by remember { mutableStateOf(false) }
     val df = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
-    ScreenFrame(c, stringResource(R.string.adblock_title)) {
+    ScreenFrame(c, stringResource(R.string.adblock_title), onBack = onBack) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             if (c.adblockOutdated && prefs.adblockEnabled) {
                 Text(c.adblockAgeDays?.let { stringResource(R.string.adblock_outdated_days, it) } ?: stringResource(R.string.adblock_outdated_never), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
@@ -302,12 +303,12 @@ internal fun AdblockScreen(c: BrowserController) {
 // ---------------- Site permissions ----------------
 
 @Composable
-internal fun SitesScreen(c: BrowserController) {
+internal fun SitesScreen(c: BrowserController, onBack: () -> Unit = { c.screen = Screen.BROWSER }) {
     val sites = c.sitePerms.values.sortedBy { it.site }
     val prefs by c.settings.flow.collectAsState()
     var open by remember { mutableStateOf<String?>(c.tab?.url?.let { Urls.siteKey(it) }) }
     val scope = rememberCoroutineScope()
-    ScreenFrame(c, stringResource(R.string.site_permissions)) {
+    ScreenFrame(c, stringResource(R.string.site_permissions), onBack = onBack) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(stringResource(R.string.site_permissions_intro), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
             val current = open
@@ -341,12 +342,12 @@ internal fun SitesScreen(c: BrowserController) {
 // ---------------- Settings > Browser (FR-102, FR-109, FR-110) ----------------
 
 @Composable
-internal fun SettingsScreen(c: BrowserController) {
+internal fun SettingsScreen(c: BrowserController, onBack: () -> Unit = { c.screen = Screen.BROWSER }) {
     val p by c.settings.flow.collectAsState()
     var clearDialog by remember { mutableStateOf(false) }
     var systemBrowser by remember { mutableStateOf(c.isSystemBrowserEnabled()) }
     fun set(t: (com.powerfast.browser.data.BrowserPrefs) -> com.powerfast.browser.data.BrowserPrefs) = c.settings.update(t)
-    ScreenFrame(c, stringResource(R.string.settings)) {
+    ScreenFrame(c, stringResource(R.string.settings), onBack = onBack) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             SectionTitle(stringResource(R.string.set_general))
             SwitchRow(stringResource(R.string.set_history), p.historyEnabled) { v -> set { it.copy(historyEnabled = v) } }
@@ -409,8 +410,8 @@ internal fun SettingsScreen(c: BrowserController) {
 
             SectionTitle(stringResource(R.string.set_privacy))
             MenuRow(stringResource(R.string.clear_data), stringResource(R.string.clear_data_sub)) { clearDialog = true }
-            MenuRow(stringResource(R.string.site_permissions)) { c.screen = Screen.SITES }
-            MenuRow(stringResource(R.string.adblock_title)) { c.screen = Screen.ADBLOCK }
+            MenuRow(stringResource(R.string.site_permissions)) { c.openSettings(BrowserSettingsSection.SITES) }
+            MenuRow(stringResource(R.string.adblock_title)) { c.openSettings(BrowserSettingsSection.ADBLOCK) }
 
             SectionTitle(stringResource(R.string.set_system))
             SwitchRow(stringResource(R.string.set_system_browser), systemBrowser, stringResource(R.string.set_system_browser_sub)) { v -> c.setSystemBrowserEnabled(v); systemBrowser = c.isSystemBrowserEnabled() }
@@ -484,3 +485,14 @@ internal fun AboutScreen(c: BrowserController) {
 
 @Composable
 private fun yes(b: Boolean) = stringResource(if (b) R.string.yes else R.string.no)
+
+@Composable
+fun BrowserSettingsPage(controller: BrowserController, section: BrowserSettingsSection, onBack: () -> Unit) {
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        when (section) {
+            BrowserSettingsSection.GENERAL -> SettingsScreen(controller, onBack)
+            BrowserSettingsSection.ADBLOCK -> AdblockScreen(controller, onBack)
+            BrowserSettingsSection.SITES -> SitesScreen(controller, onBack)
+        }
+    }
+}

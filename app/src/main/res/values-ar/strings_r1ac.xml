@@ -264,6 +264,9 @@
     <string name="r1ac_site_add">إضافة موقع</string>
     <string name="r1ac_site_add_note">مثل example.com (يشمل النطاقات الفرعية)</string>
     <string name="r1ac_site_edit">تعديل الموقع</string>
+    <string name="r1ac_site_prefix">بادئة اسم الملف</string>
+    <string name="r1ac_site_prefix_hint">مثال: عمل - تقرير.pdf</string>
+    <string name="r1ac_site_prefix_error">استخدم حتى 40 حرفًا صالحًا لأسماء الملفات.</string>
     <string name="r1ac_site_host">الموقع</string>
     <string name="r1ac_site_connections">أقصى اتصالات لكل ملف (1–16)</string>
     <string name="r1ac_site_connections_value">%1$s اتصالات</string>

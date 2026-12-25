@@ -232,6 +232,93 @@ class StreamResolver(
         return planFor(manifest, variant, audio, subtitles, headers)
     }
 
+    /**
+     * Freeze a suffix of the currently available window, never a continuous recording. Re-read
+     * protection and playlist shape at the user's tap. Resume must reuse this same plan.
+     */
+    fun planLiveClip(
+        manifest: StreamManifest,
+        headers: Map<String, String> = emptyMap(),
+        maxSeconds: Int = 60,
+    ): StreamPlan {
+        require(maxSeconds in 1..300)
+        val selected = manifest.clipVariant
+            ?: throw StreamRefusedException(RefusalReason.UNSUPPORTED, "no clear HLS clip is available")
+        val fresh = probe(manifest.sourceUrl, headers)
+        val clearOnly = policy.copy(allowClearKeyAes128 = false)
+        ProtectionClassifier.enforce(fresh.protection, clearOnly)
+        val variant = fresh.clipVariant?.takeIf { it.id == selected.id && it.qualityLabel == selected.qualityLabel }
+            ?: throw StreamRefusedException(RefusalReason.UNSUPPORTED, "the live stream changed")
+        val document = fetchDoc(requireNotNull(variant.playlistUrl), headers)
+        val playlist = HlsParser.parse(document.text, document.url, fresh.hlsDefines) as? HlsMediaPlaylist
+            ?: throw StreamRefusedException(RefusalReason.MALFORMED, "expected a live media playlist")
+        ProtectionClassifier.enforce(ProtectionClassifier.classifyHls(playlist.keys), clearOnly)
+        if (!playlist.live || playlist.iFramesOnly) {
+            throw StreamRefusedException(RefusalReason.UNSUPPORTED, "not a live media playlist")
+        }
+        var duration = 0.0
+        var count = 0
+        val last = playlist.segments.lastOrNull()
+            ?: throw StreamRefusedException(RefusalReason.UNSUPPORTED, "empty live playlist")
+        for (segment in playlist.segments.asReversed()) {
+            if (segment.gap || segment.discontinuitySequence != last.discontinuitySequence || segment.map != last.map) break
+            if (!segment.durationSec.isFinite() || segment.durationSec <= 0.0 ||
+                duration + segment.durationSec > maxSeconds || count >= 120
+            ) break
+            duration += segment.durationSec
+            count++
+        }
+        if (count == 0) throw StreamRefusedException(RefusalReason.UNSUPPORTED, "no complete segment fits the clip")
+        val clip = playlist.copy(segments = playlist.segments.takeLast(count))
+        return StreamPlan(listOf(hlsTrackPlan("main", MediaKind.MUXED, clip, variant.codecs)))
+    }
+
+    /**
+     * Poll an explicitly requested clear HLS recording. Advance [afterSequence] only once
+     * the returned batch has been appended. A final batch can accompany EXT-X-ENDLIST.
+     */
+    fun nextLiveWindow(
+        manifest: StreamManifest,
+        headers: Map<String, String> = emptyMap(),
+        afterSequence: Long? = null,
+    ): LiveWindow {
+        val clearOnly = policy.copy(allowClearKeyAes128 = false)
+        ProtectionClassifier.enforce(manifest.protection, clearOnly)
+        val variant = manifest.clipVariant
+            ?: throw StreamRefusedException(RefusalReason.UNSUPPORTED, "no clear muxed live HLS variant")
+        val source = fetchDoc(manifest.sourceUrl, headers)
+        val root = HlsParser.parse(source.text, source.url)
+        val playlist = when (root) {
+            is HlsMediaPlaylist -> {
+                if (variant.playlistUrl != manifest.sourceUrl) {
+                    throw StreamRefusedException(RefusalReason.UNSUPPORTED, "live master replaced by media playlist")
+                }
+                ProtectionClassifier.enforce(ProtectionClassifier.classifyHls(root.keys), clearOnly)
+                validateLiveTags(source.text)
+                root
+            }
+            is HlsMasterPlaylist -> {
+                ProtectionClassifier.enforce(ProtectionClassifier.classifyHls(root.sessionKeys), clearOnly)
+                validateLiveTags(source.text)
+                val index = variant.id.substringAfter(':').toIntOrNull() ?: -1
+                val current = root.variants.getOrNull(index)
+                if (current == null || current.uri.substringBefore('?') != variant.playlistUrl?.substringBefore('?') ||
+                    current.codecs != variant.codecs || current.width != variant.width || current.height != variant.height ||
+                    root.media.any { it.type == "AUDIO" && it.groupId == current.audioGroup && it.uri != null }
+                ) {
+                    throw StreamRefusedException(RefusalReason.UNSUPPORTED, "live rendition changed")
+                }
+                val media = fetchDoc(current.uri, headers)
+                val parsed = HlsParser.parse(media.text, media.url, root.defines) as? HlsMediaPlaylist
+                    ?: throw StreamRefusedException(RefusalReason.MALFORMED, "expected a live media playlist")
+                ProtectionClassifier.enforce(ProtectionClassifier.classifyHls(parsed.keys), clearOnly)
+                validateLiveTags(media.text)
+                parsed
+            }
+        }
+        return liveWindow(playlist, variant.codecs, afterSequence)
+    }
+
     private fun planFor(
         manifest: StreamManifest,
         variant: StreamVariant,

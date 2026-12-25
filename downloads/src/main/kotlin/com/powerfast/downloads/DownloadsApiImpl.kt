@@ -374,11 +374,15 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     override suspend fun forceStart(id: Long) = withContext(Dispatchers.IO) { startOverride(id, force = true) }
 
     private fun startOverride(id: Long, force: Boolean) {
-        rt.overrides.add(id, force)
-        val t = rt.mutate(id, { it.state in START_NOW_STATES }) {
-            it.copy(state = DownloadState.QUEUED.name, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null, scheduledAt = null, waitReason = null)
+        synchronized(rt.dbLock) {
+            if (dao.get(id)?.state !in START_NOW_STATES) return
+            rt.overrides.add(id, force)
+            rt.mutate(id) {
+                it.copy(state = DownloadState.QUEUED.name, retryCount = 0, retryEpisodeStartedAt = null,
+                    nextRetryAt = null, scheduledAt = null, waitReason = null)
+            }
         }
-        if (t == null) rt.overrides.remove(id) else rt.events.info(id, if (force) "FORCE_START" else "START_NOW", "daily window ignored for this task")
+        rt.events.info(id, if (force) "FORCE_START" else "START_NOW", "daily window ignored for this task")
         rt.kick()
     }
 
@@ -483,8 +487,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         }
         val t = dao.get(id) ?: throw IllegalArgumentException("no such download")
         val clean = cleanHeaders(headers)
+        val sameOrigin = runCatching {
+            val previous = java.net.URI(t.url)
+            val next = java.net.URI(url)
+            previous.scheme.equals(next.scheme, true) && previous.host != null &&
+                previous.host.equals(next.host, true) && previous.port == next.port
+        }.getOrDefault(false)
         val transport = try {
-            rt.transportFor(t.copy(url = url), url, clean)
+            rt.transportFor(t, url, clean, includeTaskSecrets = headers.isEmpty() && sameOrigin)
         } catch (e: IllegalArgumentException) {
             throw IllegalStateException("proxy setting is invalid: ${e.message}")
         }
@@ -494,6 +504,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                 val plain = clean.filterKeys { !Mapping.isSecretHeader(it) }
                 synchronized(rt.dbLock) {
                     val cur = dao.get(id) ?: return@synchronized
+                    check(cur.url == t.url && cur.journalSeq == t.journalSeq && cur.state == t.state) {
+                        "Download changed during verification"
+                    }
+                    val replaceSecrets = !sameOrigin || headers.isNotEmpty()
+                    val stored = if (!replaceSecrets) cur.secretHeaders else
+                        Mapping.toJson(secret)?.let { SecretBox.encrypt(it) }
                     val progress = cur.journalSeq > 0 && cur.doneBytes > 0
                     dao.update(
                         cur.copy(
@@ -501,12 +517,16 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                             validator = if (progress) r.validator else cur.validator,
                             probed = progress || cur.dataComplete,
                             headersJson = if (plain.isEmpty()) cur.headersJson else Mapping.toJson(Mapping.fromJson(cur.headersJson) + plain),
-                            secretHeaders = if (secret.isEmpty()) cur.secretHeaders else SecretBox.encrypt(Mapping.toJson(Mapping.fromJson(SecretBox.decrypt(cur.secretHeaders)) + secret)!!) ?: cur.secretHeaders,
+                            secretHeaders = stored,
                             state = if (wasActive || cur.state == DownloadState.FAILED.name) DownloadState.QUEUED.name else cur.state,
                             stateReason = null, errorDetail = null, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null,
                             sizeRechecks = 0, waitReason = null,
                         ),
                     )
+                    if (replaceSecrets) {
+                        if (stored == null && secret.isNotEmpty()) rt.memorySecrets[id] = secret
+                        else rt.memorySecrets.remove(id)
+                    }
                     val primary = dao.sources(id).firstOrNull { it.mirrorRank == 0 }
                     if (primary != null) dao.updateSource(primary.copy(url = url, validatorValue = r.validator, contentLength = r.total, failureCount = 0, lastStatus = 200))
                     else dao.insertSource(SourceEntity(taskId = id, url = url, mirrorRank = 0, createdAt = System.currentTimeMillis()))

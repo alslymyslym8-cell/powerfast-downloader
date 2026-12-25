@@ -264,6 +264,9 @@
     <string name="r1ac_site_add">Add a site</string>
     <string name="r1ac_site_add_note">For example example.com (sub-domains included)</string>
     <string name="r1ac_site_edit">Edit the site</string>
+    <string name="r1ac_site_prefix">File name prefix</string>
+    <string name="r1ac_site_prefix_hint">Example: Work - report.pdf</string>
+    <string name="r1ac_site_prefix_error">Use up to 40 valid file name characters.</string>
     <string name="r1ac_site_host">Site</string>
     <string name="r1ac_site_connections">Maximum connections per file (1–16)</string>
     <string name="r1ac_site_connections_value">%1$s connections</string>

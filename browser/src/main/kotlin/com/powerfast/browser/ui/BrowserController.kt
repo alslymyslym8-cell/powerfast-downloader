@@ -66,14 +66,23 @@ enum class Screen { BROWSER, BOOKMARKS, HISTORY, ADBLOCK, SITES, SETTINGS, NETWO
 
 data class AuthRequest(val host: String, val realm: String?, val retry: Boolean, val proceed: (String, String) -> Unit, val cancel: () -> Unit)
 data class NewWindowRequest(val url: String, val incognito: Boolean)
-data class PendingDownload(val candidate: DownloadCandidate, val site: String?, val cookieDefault: Boolean, val origin: String)
+data class PendingDownload(
+    val candidate: DownloadCandidate,
+    val site: String?,
+    val cookieDefault: Boolean,
+    val origin: String,
+    val tabId: String?,
+    val recoveryId: Long?,
+    val incognito: Boolean,
+)
 data class FullscreenState(val view: View, val exit: () -> Unit)
 
 /**
  * Main-thread state holder of the browser screen. Owns the engine, the tabs and every sheet or dialog.
- * Lives as long as BrowserActivity (configuration changes do not recreate the activity; see the manifest).
+ * Lives as long as the host activity and survives changes of the selected app tab.
  */
-class BrowserController(val activity: BrowserActivity, private val scope: CoroutineScope) {
+class BrowserController internal constructor(internal val session: BrowserSession, private val scope: CoroutineScope) {
+    val activity = session.activity
     private val ctx: Context = activity.applicationContext
     private val main = Handler(Looper.getMainLooper())
     val settings = BrowserSettings.get(ctx)
@@ -116,7 +125,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
 
     // ---------- start-up ----------
 
-    fun start(initialUrl: String?) {
+    private val pendingLinks = ArrayDeque<String>()
+    private var tabsRestored = false
+
+    internal fun start() {
         scope.launch {
             sitePerms = withContext(Dispatchers.IO) { db.sites().allNow().associateBy { it.site } }
             adBlocker.reload()
@@ -125,9 +137,12 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             val restored = if (settings.current.rememberTabs) withContext(Dispatchers.IO) { db.tabs().all() } else emptyList()
             for (t in restored) tabs.add(TabState(t.id, false, t.url, t.title).also { it.desktop = t.desktopMode })
             current = restored.indexOfFirst { it.selected }.coerceAtLeast(0)
-            if (initialUrl != null) newTab(initialUrl, incognito = false, background = false)
-            if (tabs.isEmpty()) newTab(null, incognito = false, background = false)
-            ensureEngine(tabs[current])
+            tabsRestored = true
+            if (pendingLinks.isEmpty()) {
+                if (tabs.isEmpty()) newTab(null, incognito = false, background = false) else select(current)
+            } else {
+                while (pendingLinks.isNotEmpty()) openLink(pendingLinks.removeFirst())
+            }
             if (!proxySettingsUnknown) adBlocker.updateIfDue(BrowserDeps.listFetcher, proxySpec)
             refreshAdblockBanner()
             com.powerfast.browser.adblock.AdListUpdateJob.sync(activity.applicationContext) // r1b: daily background update
@@ -193,6 +208,13 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
 
     // ---------- tabs ----------
 
+    fun openLink(url: String) {
+        if (!Urls.isHttp(url)) return
+        screen = Screen.BROWSER
+        if (!tabsRestored) pendingLinks.addLast(url)
+        else newTab(url, incognito = false, background = false)
+    }
+
     fun newTab(url: String?, incognito: Boolean, background: Boolean) {
         if (incognito && !engine.capabilities.multiProfile && !settings.current.incognitoNoticeShown) {
             incognitoNotice = true
@@ -211,13 +233,13 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         val t = tabs[index]
         ensureEngine(t)
         engine.setServiceWorkerListener(t.engineListener)
-        t.engineTab?.onResume()
+        session.updateVisibility()
         findOpen = false
         saveTabs()
     }
 
     fun ensureEngine(t: TabState) {
-        if (t.engineTab != null) return
+        if (!session.visible || t.engineTab != null) return
         try {
             val l = Listener(t)
             t.engineListener = l
@@ -254,6 +276,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     fun closeSeveral(ids: Set<String>) { tabs.filter { it.id in ids }.forEach { close(it) } }
 
     fun saveTabs() {
+        if (!tabsRestored) return
         if (!settings.current.rememberTabs) { scope.launch(Dispatchers.IO) { db.tabs().clear() }; return }
         val now = System.currentTimeMillis()
         val list = tabs.filter { !it.incognito }.mapIndexed { i, t ->
@@ -262,11 +285,34 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         scope.launch(Dispatchers.IO) { db.tabs().replaceAll(list) }
     }
 
-    fun finishActivity() { onActivityFinishing(); activity.finish() }
+    fun finishActivity() = session.onExit()
 
-    fun onActivityFinishing() {
-        if (tabs.any { it.incognito }) engine.clearIncognitoData { }
+    fun openSettings(section: BrowserSettingsSection = BrowserSettingsSection.GENERAL) {
+        val route = session.onSettings
+        if (route != null) route(section) else screen = when (section) {
+            BrowserSettingsSection.GENERAL -> Screen.SETTINGS
+            BrowserSettingsSection.ADBLOCK -> Screen.ADBLOCK
+            BrowserSettingsSection.SITES -> Screen.SITES
+        }
+    }
+
+    internal fun leaveBrowserTab() {
+        fullscreen?.exit?.invoke()
+        mediaSheet = false
+        longPress = null
+        pendingDownload = null
+        newWindow = null
+        auth?.cancel?.invoke()
+        auth = null
+        tabsPanel = false
+        optionsPanel = false
         saveTabs()
+    }
+
+    internal fun destroy(finishing: Boolean) {
+        if (finishing && tabs.any { it.incognito }) engine.clearIncognitoData { }
+        engine.setServiceWorkerListener(null)
+        tabs.forEach { it.engineTab?.destroy(); it.engineTab = null }
     }
 
     // ---------- navigation ----------
@@ -275,7 +321,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         val p = settings.current
         when (val r = AddressInput.parse(text, p.searchEngine, p.customSearchTemplate)) {
             is AddressResult.Load -> load(r.url)
-            is AddressResult.Search -> load(r.url)
+            is AddressResult.Search -> whenProxyKnown {
+                tab?.submittedSearch = r
+                loadNow(r.url)
+            }
             is AddressResult.External -> openExternal(r.uri)
             is AddressResult.Rejected -> say(when (r.reason) {
                 AddressResult.Reason.UNSAFE_SCHEME -> R.string.address_unsafe
@@ -435,13 +484,24 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     fun offerDownload(c: DownloadCandidate) {
         if (!c.protection.downloadable) { say(R.string.media_protected_short); return }
         if (!Urls.isHttp(c.url)) { say(R.string.download_scheme_unsupported); return }
-        val siteKey = Urls.siteKey(c.url)
+        if (pendingDownload != null || recovering) return
+        val privateTab = tab?.incognito == true
+        val siteKey = if (privateTab) null else Urls.siteKey(c.url)
         val consent = siteKey?.let { sitePerms[it]?.cookieConsent } ?: "ASK"
-        pendingDownload = PendingDownload(c, siteKey, consent == "ALLOW", Urls.host(c.url) ?: "")
+        pendingDownload = PendingDownload(
+            c, siteKey, consent == "ALLOW", Urls.host(c.url) ?: "",
+            tab?.id, session.recovery?.id, privateTab,
+        )
     }
 
+    var recovering by mutableStateOf(false)
+        private set
+
     fun confirmDownload(p: PendingDownload, fileName: String, sendCookies: Boolean, remember: Boolean) {
+        if (pendingDownload !== p) return
         pendingDownload = null
+        val target = session.recovery
+        if (p.tabId != tab?.id || p.recoveryId != target?.id || recovering) return
         val api = downloads
         if (api == null) { say(R.string.downloads_not_connected); return }
         if (remember && p.site != null) {
@@ -450,12 +510,26 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             sitePerms = sitePerms + (key to next)
             scope.launch(Dispatchers.IO) { db.sites().put(next) }
         }
-        val incognito = tab?.incognito == true
-        val cookie = if (sendCookies) engine.cookiesFor(p.candidate.url, incognito) else null
+        val cookie = if (sendCookies) engine.cookiesFor(p.candidate.url, p.incognito) else null
         scope.launch {
             try {
-                DownloadHandOff(api).add(p.candidate.copy(fileName = fileName), cookie, sendCookies)
-                say(R.string.download_added, fileName)
+                if (target == null) {
+                    DownloadHandOff(api).add(p.candidate.copy(fileName = fileName), cookie, sendCookies)
+                    say(R.string.download_added, fileName)
+                } else {
+                    if (recovering) return@launch
+                    recovering = true
+                    try {
+                        DownloadHandOff(api).recover(target.id, p.candidate, cookie, sendCookies)
+                        if (session.recovery === target) {
+                            session.recovery = null
+                            say(R.string.recovery_success, target.fileName)
+                            session.onRecovered(target.id)
+                        }
+                    } finally {
+                        recovering = false
+                    }
+                }
             } catch (e: Exception) {
                 message = str(R.string.download_failed_to_add) + " " + (e.message?.let { Redact.url(it) } ?: "")
             }
@@ -486,7 +560,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
     }
 
     fun candidateFor(item: CapturedItem, t: TabState): DownloadCandidate {
-        val name = FileNames.guess(item.url, null, item.mimeType).let { n ->
+        val name = item.documentName ?: FileNames.guess(item.url, null, item.mimeType).let { n ->
             // Always the manifest's own extension: the main process opens the quality picker by it (BUG-BROWSER-0.3.0 #6, bug-streams 0.3.0; one rule: "index.php" becomes "index.m3u8", not "index.php.m3u8").
             val ext = if (item.kind == MediaKind.HLS) ".m3u8" else ".mpd"
             if (item.kind.isManifest && !n.lowercase().endsWith(ext)) n.substringBeforeLast('.', n).ifBlank { "stream" } + ext else n
@@ -530,6 +604,8 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         private fun bump() { t.snifferVersion++ }
 
         override fun onPageStarted(url: String) {
+            t.secureUrl = null
+            if (t.submittedSearch?.url != url) t.submittedSearch = null
             val newSite = Urls.siteKey(url) != Urls.siteKey(t.url)
             t.url = url
             t.loading = true
@@ -559,6 +635,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
         }
 
         override fun onPageFinished(url: String) {
+            t.secureUrl = url.takeIf {
+                it == t.url && t.error == null && it.startsWith("https://", ignoreCase = true) &&
+                    t.engineTab?.hasCertificate == true
+            }
             t.loading = false
             t.canBack = t.engineTab?.canGoBack() == true
             t.canForward = t.engineTab?.canGoForward() == true
@@ -620,7 +700,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
                     "sb" -> t.sniffer.addSourceBufferType(r.mime)
                     "doc" -> {
                         if (r.kind() == MediaKind.DOCUMENT) {
-                            t.sniffer.add(r.url, r.mime, t.url, t.title, DetectionMethod.DOCUMENT_ELEMENT, now, inFrame = !isMainFrame)
+                            t.sniffer.add(
+                                r.url, r.mime?.takeIf { it.isNotBlank() }, t.url, t.title,
+                                DetectionMethod.DOCUMENT_ELEMENT, now, inFrame = !isMainFrame, document = r.document,
+                            )
                         }
                     }
                     "net", "el" -> {
@@ -647,6 +730,7 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             val kind = MediaClassifier.classify(info.url, info.mimeType).let { if (it == MediaKind.NONE || it == MediaKind.SEGMENT) MediaKind.FILE else it }
             val size = info.contentLength.takeIf { it > 0 }
             if (t.capture) { t.sniffer.add(info.url, info.mimeType, t.url, t.title, DetectionMethod.DOWNLOAD_LISTENER, System.currentTimeMillis(), size, forceKind = kind); bump() }
+            if (t !== tab || !session.visible) return
             if (!settings.current.tappedLinksToEditor) { say(R.string.tapped_links_off); return }
             val protected = t.sniffer.snapshot().firstOrNull { it.url == info.url }?.protection ?: Protection.NONE
             offerDownload(DownloadCandidate(info.url, FileNames.guess(info.url, info.contentDisposition, info.mimeType), info.mimeType, size, t.url.takeIf { Urls.isHttp(it) } ?: info.pageUrl, info.userAgent ?: userAgentFor(t), protected))
@@ -672,7 +756,10 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
 
         override fun onMainFrameError(url: String?, code: Int, description: String) {
             t.loading = false
-            t.error = PageError(ErrorKind.NETWORK, url, description)
+            val kind = if (code == android.webkit.WebViewClient.ERROR_HOST_LOOKUP ||
+                description == "net::ERR_NAME_NOT_RESOLVED"
+            ) ErrorKind.DNS else ErrorKind.NETWORK
+            t.error = PageError(kind, url, description)
         }
 
         override fun onSslError(url: String?) {
@@ -687,20 +774,20 @@ class BrowserController(val activity: BrowserActivity, private val scope: Corout
             t.error = PageError(ErrorKind.CRASH, t.url, str(if (crashed) R.string.error_renderer_crashed else R.string.error_renderer_killed))
         }
 
-        override fun onShowFileChooser(intent: Intent, deliver: (Array<Uri>?) -> Unit): Boolean = activity.pickFiles(intent, deliver)
+        override fun onShowFileChooser(intent: Intent, deliver: (Array<Uri>?) -> Unit): Boolean = session.pickFiles(intent, deliver)
 
         override fun onLongPress(hit: HitInfo) { longPress = hit }
 
         override fun onEnterFullscreen(view: View, exit: () -> Unit) {
             fullscreen = FullscreenState(view, exit)
             if (settings.current.landscapeVideo) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-            activity.setFullscreen(true)
+            session.setFullscreen(true)
         }
 
         override fun onExitFullscreen() {
             fullscreen = null
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-            activity.setFullscreen(false)
+            session.setFullscreen(false)
         }
 
         override fun onExternalScheme(url: String): Boolean {

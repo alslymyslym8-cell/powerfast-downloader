@@ -8,6 +8,31 @@ import org.junit.Test
 
 class MediaClassifierTest {
     @Test
+    fun citationMetadataMergesIntoNetworkDocument() {
+        val report = ScriptReports.parse(
+            """{"t":"doc","u":"https://books.example/1.pdf#page=3","title":"البحث/الأول","author":"A. Smith","pages":8,"mime":"application/pdf"}"""
+        )!!
+        val store = SnifferStore()
+        store.add("https://books.example/1.pdf", null, "", "", DetectionMethod.NETWORK_REQUEST, 0)
+        store.add(report.url, report.mime, "", "", DetectionMethod.DOCUMENT_ELEMENT, 1, document = report.document)
+        val item = store.snapshot().single()
+        assertEquals("البحث_الأول.pdf", item.documentName)
+        assertEquals("A. Smith", item.document?.author)
+        assertEquals(8, item.document?.pages)
+        assertEquals(1, store.documentCount())
+    }
+
+    @Test
+    fun untrustedLabelsCannotReplaceTheDocumentType() {
+        assertEquals("Book.apk.pdf", FileNames.documentName("https://library.example/export", "application/pdf", "Book.apk"))
+        assertEquals("Book.pdf", FileNames.documentName("https://library.example/book.PDF?x=7", null, "Book.pdf"))
+        val mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        assertEquals("Book.docx", FileNames.documentName("https://library.example/export", mime, "Book"))
+        assertEquals(null, ScriptReports.parse("""{"t":"doc","u":"https://books.example/1.pdf","pages":-2}""")?.document)
+        assertEquals(null, ScriptReports.parse("""{"t":"net","u":"https://books.example/1.pdf","title":"Other"}""")?.document)
+    }
+
+    @Test
     fun documentsUseMimeOrExtensionWithoutCountingAsMedia() {
         assertEquals(MediaKind.DOCUMENT, MediaClassifier.classify("https://library.example/download?id=1", "application/pdf; charset=binary"))
         assertEquals(MediaKind.DOCUMENT, MediaClassifier.classify("https://library.example/guide.DOCX?download=1", "application/octet-stream"))

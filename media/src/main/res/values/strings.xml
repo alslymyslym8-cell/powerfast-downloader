@@ -79,4 +79,5 @@
     <string name="pf_media_action_ok">حسناً</string>
     <string name="pf_media_selected">محدَّد</string>
     <string name="pf_media_not_available">غير متاح</string>
+    <string name="pf_media_choose_audio">اختيار صوت لدمجه مع هذا الفيديو</string>
 </resources>

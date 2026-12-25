@@ -115,6 +115,22 @@ object StreamHandoff {
 }
 
 /** Main process side. */
+class LocalBrowserDownloads(private val context: Context, private val api: DownloadsApi) :
+    DownloadsApi by api, com.powerfast.browser.logic.MimeAwareDownloads {
+    override suspend fun add(request: AddRequest): Long = add(request, null)
+
+    override suspend fun add(request: AddRequest, mimeType: String?): Long {
+        val url = request.url
+        val name = request.fileName
+        if (StreamHandoff.isManifest(url, mimeType, name) ||
+            (StreamRouting.worthSniffing(url, name, mimeType) && AppGraph.streams.sniff(url, request.headers) != null)) {
+            StreamHandoff.openPicker(context, StreamHandoff.Pending(url, request.headers, name))
+            return 0
+        }
+        return api.add(request)
+    }
+}
+
 class BrowserBridgeService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var messenger: Messenger
@@ -160,19 +176,9 @@ class BrowserBridgeService : Service() {
                 val url = b.getString(BridgeProtocol.K_URL).orEmpty()
                 val name = b.getString(BridgeProtocol.K_NAME)
                 val headers = BridgeProtocol.headers(b)
-                // bug-streams 0.3.0: tokenised CDN manifests have no extension. Decide by the MIME type the browser saw
-                // (K_MIME, sent by MIME-aware clients), the suggested name (*.m3u8 / *.mpd), and — when nothing tells —
-                // the first bytes of the body (#EXTM3U, <MPD).
-                val mime = b.getString(BridgeProtocol.K_MIME)
-                val isStream = StreamHandoff.isManifest(url, mime, name) ||
-                    (StreamRouting.worthSniffing(url, name, mime) && AppGraph.streams.sniff(url, headers) != null)
-                if (isStream) {
-                    // HLS/DASH: the user picks the quality in the main app (QualityPickerSheet); no silent start.
-                    StreamHandoff.openPicker(this, StreamHandoff.Pending(url, headers, name))
-                    out.putLong(BridgeProtocol.K_ID, 0)
-                } else {
-                    out.putLong(BridgeProtocol.K_ID, api.add(AddRequest(url = url, fileName = name, headers = headers)))
-                }
+                val request = AddRequest(url = url, fileName = name, headers = headers)
+                val id = LocalBrowserDownloads(this, api).add(request, b.getString(BridgeProtocol.K_MIME))
+                out.putLong(BridgeProtocol.K_ID, id)
             }
             BridgeProtocol.LIST -> BridgeList.write(out, api.downloads.first())
             BridgeProtocol.PAUSE -> api.pause(b.getLong(BridgeProtocol.K_ID))

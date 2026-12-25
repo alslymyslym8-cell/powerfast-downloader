@@ -4,6 +4,13 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.powerfast.browser.logic.SearchEngine
+import com.powerfast.browser.logic.AddressInput
+import com.powerfast.browser.logic.AddressResult
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -79,29 +86,35 @@ import com.powerfast.browser.logic.Urls
 fun BrowserApp(c: BrowserController) {
     val dark = isSystemInDarkTheme()
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-        Surface(Modifier.fillMaxSize()) {
-            val snack = remember { SnackbarHostState() }
-            LaunchedEffect(c.message) { c.message?.let { snack.showSnackbar(it); c.message = null } }
-            BackHandler(enabled = true) { if (!c.handleBack()) c.finishActivity() }
-            Box(Modifier.fillMaxSize().safeDrawingPadding()) {
-                when (c.screen) {
-                    Screen.BROWSER -> BrowserScreen(c)
-                    Screen.BOOKMARKS -> BookmarksScreen(c)
-                    Screen.HISTORY -> HistoryScreen(c)
-                    Screen.ADBLOCK -> AdblockScreen(c)
-                    Screen.SITES -> SitesScreen(c)
-                    Screen.SETTINGS -> SettingsScreen(c)
-                    Screen.NETWORK -> NetworkScreen(c)
-                    Screen.ABOUT -> AboutScreen(c)
-                }
-                SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
+        BrowserTab(c, embedded = false)
+    }
+}
+
+@Composable
+fun BrowserTab(c: BrowserController, embedded: Boolean = true) {
+    Surface(Modifier.fillMaxSize()) {
+        val snack = remember { SnackbarHostState() }
+        LaunchedEffect(c.message) { c.message?.let { snack.showSnackbar(it); c.message = null } }
+        BackHandler(enabled = true) { if (!c.handleBack()) c.finishActivity() }
+        val insets = if (embedded) Modifier.statusBarsPadding().imePadding() else Modifier.safeDrawingPadding()
+        Box(Modifier.fillMaxSize().then(insets)) {
+            when (c.screen) {
+                Screen.BROWSER -> BrowserScreen(c)
+                Screen.BOOKMARKS -> BookmarksScreen(c)
+                Screen.HISTORY -> HistoryScreen(c)
+                Screen.ADBLOCK -> AdblockScreen(c)
+                Screen.SITES -> SitesScreen(c)
+                Screen.SETTINGS -> SettingsScreen(c)
+                Screen.NETWORK -> NetworkScreen(c)
+                Screen.ABOUT -> AboutScreen(c)
             }
-            c.fullscreen?.let { fs ->
-                AndroidView(factory = { ctx -> FrameLayout(ctx).apply { setBackgroundColor(android.graphics.Color.BLACK) } }, modifier = Modifier.fillMaxSize(),
-                    update = { host -> attachView(host, fs.view) })
-            }
-            Dialogs(c)
+            SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
         }
+        c.fullscreen?.let { fs ->
+            AndroidView(factory = { ctx -> FrameLayout(ctx).apply { setBackgroundColor(android.graphics.Color.BLACK) } }, modifier = Modifier.fillMaxSize(),
+                update = { host -> attachView(host, fs.view) })
+        }
+        Dialogs(c)
     }
 }
 
@@ -119,7 +132,27 @@ private fun BrowserScreen(c: BrowserController) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             if (!prefs.bottomAddressBar) { AddressBar(c); ProgressLine(c) }
-            if (c.adblockOutdated && prefs.adblockEnabled) OutdatedBanner(c)
+            val recovery = c.session.recovery
+            if (recovery != null) {
+                Row(
+                    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondaryContainer)
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.recovery_target, recovery.fileName),
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    )
+                    TextButton(onClick = { c.session.recovery = null }) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            } else if (t?.error == null && c.adblockOutdated && prefs.adblockEnabled) {
+                OutdatedBanner(c)
+            }
             if (c.proxySettingsUnknown) Banner(stringResource(R.string.r1b_proxy_settings_unknown))
             else if (c.proxyFailed) Banner(stringResource(R.string.proxy_failed_closed))
             if (c.findOpen) FindBar(c)
@@ -135,7 +168,7 @@ private fun BrowserScreen(c: BrowserController) {
                         }
                         if (t.isBlank && t.error == null) StartPage(c)
                         t.error?.let { ErrorPage(c, it) }
-                        MediaButton(c, t, Modifier.align(Alignment.BottomEnd).padding(16.dp))
+                        if (t.error == null) MediaButton(c, t, Modifier.align(Alignment.BottomEnd).padding(16.dp))
                     }
                 }
             }
@@ -164,7 +197,9 @@ private fun AddressBar(c: BrowserController) {
     val focus = LocalFocusManager.current
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         if (t?.incognito == true) Text(stringResource(R.string.incognito_short), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(end = 6.dp))
-        if (t != null && t.url.startsWith("https://")) Icon(Icons.Filled.Lock, stringResource(R.string.cd_secure), Modifier.size(18.dp))
+        if (!editing && t != null && !t.loading && t.error == null && t.secureUrl == t.url) {
+            Icon(Icons.Filled.Lock, stringResource(R.string.cd_secure), Modifier.size(18.dp))
+        }
         OutlinedTextField(
             value = if (editing) text else (t?.takeIf { !it.isBlank }?.url ?: ""),
             onValueChange = { text = it; editing = true },
@@ -260,7 +295,7 @@ private fun FindBar(c: BrowserController) {
 private fun StartPage(c: BrowserController) {
     val bookmarks by androidx.compose.runtime.remember { c.db.bookmarks().all() }.collectAsState(initial = emptyList())
     val prefs by c.settings.flow.collectAsState()
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(if (c.tab?.incognito == true) R.string.start_incognito_title else R.string.start_title), style = MaterialTheme.typography.headlineSmall)
         if (c.tab?.incognito == true) Text(stringResource(if (c.engine.capabilities.multiProfile) R.string.incognito_profile_info else R.string.incognito_fallback_info), style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(R.string.start_search_with, prefs.searchEngine.label), style = MaterialTheme.typography.bodySmall)
@@ -278,13 +313,39 @@ private fun StartPage(c: BrowserController) {
 
 @Composable
 private fun ErrorPage(c: BrowserController, e: PageError) {
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(when (e.kind) { ErrorKind.NETWORK -> R.string.error_title; ErrorKind.SSL -> R.string.error_ssl_title; ErrorKind.CRASH -> R.string.error_crash_title }), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.error_webview), style = MaterialTheme.typography.bodyMedium)
-        Text(e.description, style = MaterialTheme.typography.bodySmall)
-        e.url?.let { Text(Urls.host(it) ?: "", style = MaterialTheme.typography.bodySmall) }
-        Text(stringResource(R.string.error_downloads_unaffected), style = MaterialTheme.typography.bodySmall)
+    Column(
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)
+            .verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        val title = when (e.kind) {
+            ErrorKind.DNS -> R.string.dns_title
+            ErrorKind.NETWORK -> R.string.error_title
+            ErrorKind.SSL -> R.string.error_ssl_title
+            ErrorKind.CRASH -> R.string.error_crash_title
+        }
+        Text(stringResource(title), style = MaterialTheme.typography.titleLarge)
+        Urls.host(e.url)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        val detail = when {
+            e.kind == ErrorKind.DNS -> stringResource(R.string.dns_help)
+            e.description.isBlank() -> stringResource(R.string.error_webview)
+            else -> e.description
+        }
+        Text(detail, style = MaterialTheme.typography.bodyMedium)
         Button(onClick = { c.reload() }) { Text(stringResource(R.string.retry)) }
+        if (e.kind == ErrorKind.DNS) {
+            val search = c.tab?.submittedSearch
+            if (search != null && search.url == e.url) {
+                val alternate = if (Urls.host(search.url) == "www.google.com") SearchEngine.BING else SearchEngine.GOOGLE
+                val result = AddressInput.parse(search.query, alternate)
+                if (result is AddressResult.Search) {
+                    TextButton(onClick = { c.load(result.url) }) {
+                        Text(stringResource(R.string.search_once, alternate.label))
+                    }
+                }
+            }
+            TextButton(onClick = { c.openSettings() }) { Text(stringResource(R.string.settings)) }
+        }
     }
 }
 

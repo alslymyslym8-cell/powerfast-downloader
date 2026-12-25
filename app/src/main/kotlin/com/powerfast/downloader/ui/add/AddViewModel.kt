@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.integration.StreamHandoff
 import com.powerfast.downloader.integration.StreamRouting
+import com.powerfast.downloads.r1ac.SiteProfile
+import com.powerfast.downloads.r1ac.SiteProfiles
 import com.powerfast.model.AddRequest
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadsApi
@@ -15,6 +17,8 @@ import com.powerfast.model.NetworkRule
 import com.powerfast.model.ProbeResult
 import com.powerfast.model.Settings
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -85,9 +89,13 @@ class AddViewModel : ViewModel() {
     var streamPick by mutableStateOf<com.powerfast.downloader.ui.streams.StreamPick?>(null)
 
     private var probeJob: Job? = null
+    private var profiles = emptyList<SiteProfile>()
+    private var autoNamed = false
 
     /** Called each time the sheet opens. [prefill] comes from a share/VIEW intent or the clipboard. */
-    fun open(prefill: String?, shared: Boolean, settings: Settings) {
+    fun open(prefill: String?, shared: Boolean, settings: Settings, sites: List<SiteProfile> = emptyList()) {
+        profiles = sites
+        autoNamed = false
         probeJob?.cancel()
         url = ""
         name = ""
@@ -126,6 +134,11 @@ class AddViewModel : ViewModel() {
         !com.powerfast.downloader.ui.discovery.IdentificationLogic.blocks((probe as? ProbeUi.Done)?.result?.identification)
 
     fun onUrlChange(value: String) {
+        if (value.trim() != url.trim()) {
+            if (autoNamed) name = ""
+            autoNamed = false
+            probe = ProbeUi.Idle
+        }
         url = value
         probeJob?.cancel()
         if (com.powerfast.downloader.ui.torrent.isMagnet(value)) {
@@ -163,6 +176,7 @@ class AddViewModel : ViewModel() {
         probe = ProbeUi.Loading
         val link = url.trim()
         val result = runCatching { api.probe(link, headers()) }
+        currentCoroutineContext().ensureActive()
         val outcome = result.fold(
             onSuccess = { r -> r.error?.let { ProbeUi.Failed(it) } ?: ProbeUi.Done(r) },
             onFailure = { e -> ProbeUi.Failed(e.message ?: e.javaClass.simpleName) },
@@ -180,6 +194,7 @@ class AddViewModel : ViewModel() {
         if (kind == null && small && (r == null || StreamRouting.isGenericMime(r.mimeType))) {
             kind = runCatching { AppGraph.streams.sniff(link, headers()) }.getOrNull()
         }
+        currentCoroutineContext().ensureActive()
         if (kind != null) {
             streamKind = kind
             route = AddRoute.Stream(link, headers(), name.trim().ifBlank { null })
@@ -195,7 +210,10 @@ class AddViewModel : ViewModel() {
             route = AddRoute.TorrentLink(link, headers())
             return
         }
-        if (done != null && name.isBlank()) name = done.result.fileName
+        if (done != null && (name.isBlank() || autoNamed)) {
+            name = SiteProfiles.suggestName(profiles, link, done.result.fileName)
+            autoNamed = true
+        }
     }
 
     /** The discovery engine identified a BitTorrent metainfo file (registry format id "torrent"). */
@@ -206,10 +224,13 @@ class AddViewModel : ViewModel() {
     var streamKind by mutableStateOf<StreamRouting.Kind?>(null)
         private set
 
-    fun onNameChange(value: String) { name = value }
+    fun onNameChange(value: String) {
+        autoNamed = false
+        name = value
+    }
 
     fun keepOriginalName() {
-        (probe as? ProbeUi.Done)?.let { name = it.result.fileName }
+        (probe as? ProbeUi.Done)?.let { onNameChange(it.result.fileName) }
     }
 
     fun headers(): Map<String, String> = buildMap {
@@ -299,7 +320,7 @@ class AddViewModel : ViewModel() {
             n++
             candidate = "$stem ($n)$ext"
         }
-        name = candidate
+        onNameChange(candidate)
         duplicate = null
     }
 

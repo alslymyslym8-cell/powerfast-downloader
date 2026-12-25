@@ -8,13 +8,9 @@ import com.powerfast.browser.adblock.ListFetcher
 import com.powerfast.browser.ui.BrowserActivity
 import com.powerfast.model.DownloadsApi
 
-/**
- * Integration seam for the lead (ADR-008). The browser runs in process ":browser"; the app supplies a
- * [DownloadsApi] for that process (for example a bound-service client to the download service), either by
- * letting its Application implement [BrowserHost] or by setting [BrowserDeps.host] in Application.onCreate
- * (which also runs in ":browser"). Without one, the browser still works and says that downloads are not connected.
- */
+/** The Android host supplies its download queue and optionally an integrated browser destination. */
 interface BrowserHost {
+    fun browserIntent(context: Context, url: String?): Intent? = null
     fun browserDownloads(context: Context): DownloadsApi?
 }
 
@@ -32,9 +28,14 @@ object BrowserDeps {
     fun downloads(context: Context): DownloadsApi? =
         host?.browserDownloads(context) ?: (context.applicationContext as? BrowserHost)?.browserDownloads(context)
 
+    internal fun embeddedIntent(context: Context, url: String?): Intent? =
+        (host ?: context.applicationContext as? BrowserHost)?.browserIntent(
+            context, url?.takeIf { com.powerfast.browser.logic.Urls.isHttp(it) && it.length < 8192 },
+        )
+
     /** Intent that opens the built-in browser (optionally at [url], http/https only). */
     fun openIntent(context: Context, url: String? = null): Intent =
-        Intent(context, BrowserActivity::class.java).apply {
+        embeddedIntent(context, url) ?: Intent(context, BrowserActivity::class.java).apply {
             if (url != null && (url.startsWith("http://", true) || url.startsWith("https://", true))) data = Uri.parse(url)
         }
 }

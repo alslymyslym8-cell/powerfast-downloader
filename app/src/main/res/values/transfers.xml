@@ -1,0 +1,14 @@
+<resources>
+    <string name="transfer_library">المكتبة</string>
+    <string name="transfer_start_direct">بدء HTTP</string>
+    <string name="transfer_stop_direct">إيقاف HTTP</string>
+    <string name="transfer_clear_finished_direct">مسح تنزيلات HTTP المكتملة</string>
+    <string name="transfer_delete_direct">حذف كل تنزيلات HTTP</string>
+    <string name="transfer_duplicates">كشف ملفات HTTP المكررة</string>
+    <string name="transfer_comparing">جارٍ مقارنة التنزيلات المباشرة المكتملة على هذا الجهاز…</string>
+    <string name="transfer_no_duplicates">لم يتم العثور على نسخ متطابقة.</string>
+    <string name="transfer_skipped">عدد الملفات التي تغيّرت أو تعذّرت قراءتها: %1$s</string>
+    <string name="transfer_match_count">%1$s ملفات متطابقة · حجم كل منها %2$s</string>
+    <string name="transfer_comparing_file">الملف %1$s من %2$s</string>
+    <string name="transfer_extra_bytes">حجم النسخ الإضافية: %1$s</string>
+</resources>

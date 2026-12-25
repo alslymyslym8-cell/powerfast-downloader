@@ -75,6 +75,16 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val scheduleOpen = com.powerfast.core.r1ab.WeeklyWindow.isOpen(window, opts.windowDays, now, zone)
         val windowOpen = scheduleOpen && holdDetail == null
         val onMobile = net.connected && !net.wifi && !net.unmetered
+        // A change from Wi-Fi to mobile can happen well after the initial file probe.
+        fun rule(t: TaskEntity): NetworkRule {
+            val configured = Mapping.enumOr(t.networkPolicy, NetworkRule.ANY)
+            if (!onMobile || configured != NetworkRule.ANY || t.dataComplete) return configured
+            val decision = com.powerfast.core.r1ab.MobileSizeRule.decide(
+                t.totalBytes, onMobile, opts.maxSizeOnMobileBytes, opts.wifiAboveBytes,
+            )
+            return if (decision == com.powerfast.core.r1ab.MobileSizeRule.Decision.START) configured
+                else NetworkRule.WIFI_ONLY
+        }
         val maxParallel = com.powerfast.core.r1ab.ParallelCap.effective(settings.maxParallelDownloads, opts.maxParallelOnMobile, onMobile)
         val tasks = rt.dao.inStates(WORK_STATES)
         val lowSpacePaused = rt.dao.inStates(listOf(DownloadState.PAUSED.name)).filter { it.waitReason == WaitReason.LOW_SPACE.name }
@@ -261,7 +271,6 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         kick()
     }
 
-    private fun rule(t: TaskEntity): NetworkRule = Mapping.enumOr(t.networkPolicy, NetworkRule.ANY)
 
     companion object {
         /** States the queue looks after (PAUSED, COMPLETED, FAILED and CANCELLED wait for the user). */

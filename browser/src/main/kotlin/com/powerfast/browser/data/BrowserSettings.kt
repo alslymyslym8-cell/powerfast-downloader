@@ -29,7 +29,7 @@ data class BrowserPrefs(
     val webDarkMode: WebDarkMode = WebDarkMode.SYSTEM, // B-0252
     val javascript: Boolean = true,                  // B-0255
     val blockImages: Boolean = false,                // B-0255
-    val searchEngine: SearchEngine = SearchEngine.DUCKDUCKGO, // B-0257
+    val searchEngine: SearchEngine = SearchEngine.GOOGLE, // B-0257
     val customSearchTemplate: String = "",
     val homePage: String = "about:blank",            // ADM-0377 (about:blank shows the start page)
     val captureMedia: Boolean = true,                // B-0205
@@ -87,7 +87,10 @@ class BrowserSettings private constructor(context: Context) {
             webDarkMode = WebDarkMode.byName(p.getString("webDarkMode", d.webDarkMode.name)),
             javascript = p.getBoolean("javascript", d.javascript),
             blockImages = p.getBoolean("blockImages", d.blockImages),
-            searchEngine = SearchEngine.byId(p.getString("searchEngine", d.searchEngine.id)),
+            searchEngine = SearchEngine.fromPreferences(
+                p.getString("searchEngine", null),
+                legacy = !p.getBoolean("googleDefaultApplied", false),
+            ),
             customSearchTemplate = p.getString("customSearchTemplate", "") ?: "",
             homePage = p.getString("homePage", d.homePage) ?: d.homePage,
             captureMedia = p.getBoolean("captureMedia", d.captureMedia),
@@ -123,6 +126,7 @@ class BrowserSettings private constructor(context: Context) {
             .putBoolean("javascript", s.javascript)
             .putBoolean("blockImages", s.blockImages)
             .putString("searchEngine", s.searchEngine.id)
+            .putBoolean("googleDefaultApplied", true)
             .putString("customSearchTemplate", s.customSearchTemplate)
             .putString("homePage", s.homePage)
             .putBoolean("captureMedia", s.captureMedia)

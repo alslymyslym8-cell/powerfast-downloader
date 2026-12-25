@@ -1,5 +1,5 @@
 // PowerFast browser sniffer (ADR-008): observes media on the page and reports it. It never blocks,
-// changes or delays the page, never reads page content beyond media and document URLs, and never touches keys.
+// changes or delays the page, only reads resource URLs and associated public metadata, and never touches keys.
 // EME use (requestMediaKeySystemAccess / setMediaKeys / "encrypted") is reported so the app can mark
 // the page's media as DRM-protected and refuse to download it (NFR-LEG-01).
 (function () {
@@ -14,8 +14,9 @@
   function post(type, url, extra) {
     try {
       var key = type + '|' + (url || '') + '|' + (extra && extra.mime || '');
-      if (sent[key] && type !== 'meta') return;
-      sent[key] = 1;
+      var signature = type === 'doc' && extra ? stringify(extra) : 1;
+      if (sent[key] === signature && type !== 'meta') return;
+      sent[key] = signature;
       var m = { t: type, u: url || '' };
       if (extra) for (var k in extra) if (k !== 'k') m[k] = extra[k];
       m.k = TOKEN;
@@ -62,9 +63,13 @@
   var MANIFEST_MIME = /(mpegurl|dash\+xml)/i;
   function maybeType(u, ct) {
     try {
-      if (!u || !ct || !MANIFEST_MIME.test(ct)) return;
-      var a = abs(u);
-      if (a && /^https?:/i.test(a)) post('net', a, { mime: String(ct).slice(0, 100) });
+      if (!u || !ct) return;
+      var mime = String(ct).trim().slice(0, 100);
+      var type = DOCUMENT_MIME.test(mime) ? 'doc' : MANIFEST_MIME.test(mime) ? 'net' : null;
+      if (!type) return;
+      var parsed = new URL(u, location.href);
+      if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password) return;
+      post(type, parsed.href, { mime: mime });
     } catch (e) {}
   }
 
@@ -94,20 +99,35 @@
   } catch (e) {}
 
   var DOCUMENT = /\.(pdf|epub|docx?|xlsx?|pptx?|odt|ods|odp|rtf)$/i;
+  var DOCUMENT_MIME = /^(?:application\/(?:pdf|epub\+zip|msword|rtf|vnd\.ms-(?:excel|powerpoint)|vnd\.openxmlformats-officedocument\.[\w.]+|vnd\.oasis\.opendocument\.[\w.]+)|text\/rtf)(?:\s*;|$)/i;
+  function metadata(name) {
+    var node = document.querySelector('meta[name="' + name + '" i]');
+    return node ? (node.getAttribute('content') || '').trim().slice(0, 160) : '';
+  }
   function scanDocuments() {
     try {
-      var els = document.querySelectorAll('a[href],iframe[src],embed[src],object[data]');
+      // Explicit citation links associate metadata with one article, never with unrelated links.
+      var els = document.querySelectorAll('meta[name="citation_pdf_url" i][content],link[rel~="alternate"][href],a[href],iframe[src],embed[src],object[data]');
       for (var i = 0, count = 0; i < els.length && count < 80; i++) {
         var el = els[i];
-        var value = el.getAttribute('href') || el.getAttribute('data') || el.getAttribute('src');
-        if (!value) continue;
-        var url = abs(value);
-        if (!url) continue;
-        var parsed = new URL(url);
+        var citation = el.tagName === 'META';
+        var value = citation ? el.getAttribute('content') : el.getAttribute('href') || el.getAttribute('data') || el.getAttribute('src');
+        if (!value || !value.trim()) continue;
+        var parsed;
+        try { parsed = new URL(value, document.baseURI || location.href); } catch (e) { continue; }
         if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password) continue;
-        var mime = (el.getAttribute('type') || '').slice(0, 100);
-        if (!DOCUMENT.test(parsed.pathname) && !/^application\/pdf(?:\s*;|$)/i.test(mime)) continue;
-        post('doc', url, { mime: mime });
+        var mime = citation ? 'application/pdf' : (el.getAttribute('type') || '').trim().slice(0, 100);
+        if (!DOCUMENT.test(parsed.pathname) && !DOCUMENT_MIME.test(mime)) continue;
+        var extra = { mime: mime, title: (el.getAttribute('download') || el.getAttribute('title') || '').trim().slice(0, 160) };
+        if (citation) {
+          extra.title = metadata('citation_title') || metadata('dc.title');
+          extra.author = metadata('citation_author') || metadata('dc.creator');
+          var first = Number(metadata('citation_firstpage')), last = Number(metadata('citation_lastpage'));
+          if (Number.isSafeInteger(first) && Number.isSafeInteger(last) && first > 0 && last >= first) {
+            extra.pages = last - first + 1;
+          }
+        }
+        post('doc', parsed.href, extra);
         count++;
       }
     } catch (e) {}
@@ -143,7 +163,14 @@
     document.addEventListener('DOMContentLoaded', scan);
     setTimeout(scan, 1500);
     var timer = 0;
-    new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(scan, 600); })
-      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'data', 'type'] });
+    // A continuously updating page should still get a scan every 600 ms.
+    new MutationObserver(function () {
+      if (timer) return;
+      timer = setTimeout(function () {
+        timer = 0;
+        scan();
+      }, 600);
+    })
+      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'data', 'type', 'content', 'download', 'title', 'name', 'rel'] });
   } catch (e) {}
 })();

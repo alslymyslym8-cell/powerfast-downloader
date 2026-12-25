@@ -44,4 +44,14 @@
     <!-- Merge service (ADR-005) -->
     <string name="pf_streams_merge_channel">Joining video and audio</string>
     <string name="pf_streams_merge_title">Preparing the file</string>
+    <string name="pf_streams_live">Live stream · %1$s</string>
+    <string name="pf_streams_live_window">Current playlist window %1$s</string>
+    <string name="pf_streams_open_source">Open source page on %1$s</string>
+    <string name="pf_streams_clip_note">Save only the most recent complete segments available now up to the selected duration. Keep the app running until the clip finishes.</string>
+    <string name="pf_streams_clip_save">Save recent clip</string>
+    <string name="pf_streams_clip_preparing">Preparing clip…</string>
+    <string name="pf_streams_clip_failed">Could not prepare this clip. Reopen the stream to check its current availability.</string>
+    <string name="pf_record_start">Record live (MPEG-TS)</string>
+    <string name="pf_record_stop">Stop and save</string>
+    <string name="pf_record_interrupted">Recording interrupted. Only complete segments were saved.</string>
 </resources>

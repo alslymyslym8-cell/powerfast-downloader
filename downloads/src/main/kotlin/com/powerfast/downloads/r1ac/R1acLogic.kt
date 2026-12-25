@@ -1,5 +1,6 @@
 package com.powerfast.downloads.r1ac
 
+import com.powerfast.core.util.FileNames
 import java.util.Locale
 
 /*
@@ -309,6 +310,7 @@ data class SiteProfile(
     val startPaused: Boolean? = null,
     /** Shown when a download from this site fails (C-0434). */
     val note: String? = null,
+    val namePrefix: String? = null,
 )
 
 object SiteProfiles {
@@ -340,9 +342,23 @@ object SiteProfiles {
         return profiles.filter { matches(it.pattern, host) }.maxByOrNull { it.pattern.length }
     }
 
+    fun validPrefix(text: String): Boolean {
+        val prefix = text.trim()
+        return prefix.length <= 40 && (prefix.isEmpty() || FileNames.sanitize(prefix) == prefix)
+    }
+
+    fun suggestName(profiles: List<SiteProfile>, url: String, original: String): String {
+        val prefix = find(profiles, url)?.namePrefix?.trim() ?: return original
+        if (prefix.isEmpty() || !validPrefix(prefix)) return original
+        val base = FileNames.sanitize(original)
+        if (base.startsWith("$prefix - ")) return base
+        return FileNames.sanitize("$prefix - $base")
+    }
+
     fun toMap(p: SiteProfile): Map<String, Any?> = mapOf(
         "pattern" to p.pattern, "connections" to p.connections, "speedLimitKb" to p.speedLimitKb, "userAgent" to p.userAgent,
         "referer" to p.referer, "folder" to p.folder?.encode(), "startPaused" to p.startPaused, "note" to p.note,
+        "namePrefix" to p.namePrefix,
     )
 
     fun fromMap(m: Map<String, Any?>): SiteProfile? {
@@ -355,6 +371,7 @@ object SiteProfiles {
             referer = (m["referer"] as? String)?.takeIf { it.isNotBlank() && headerSafe(it) },
             folder = FolderRef.decode(m["folder"] as? String),
             startPaused = m["startPaused"] as? Boolean,
+            namePrefix = (m["namePrefix"] as? String)?.trim()?.takeIf { it.isNotEmpty() && validPrefix(it) },
             note = (m["note"] as? String)?.takeIf { it.isNotBlank() }?.take(500),
         )
     }

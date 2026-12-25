@@ -350,4 +350,12 @@
     <string name="documents_found">المستندات المكتشفة (%1$d)</string>
     <string name="captured_resources">موارد الصفحة (%1$d)</string>
     <string name="method_document_element">رابط أو مستند مضمن</string>
+    <string name="dns_title">تعذّر العثور على عنوان الموقع</string>
+    <string name="dns_help">تحقّق من الاتصال بالإنترنت وإعدادات DNS، ثم أعد المحاولة.</string>
+    <string name="search_once">البحث مرة واحدة باستخدام %1$s</string>
+    <string name="recovery_target">تجديد رابط %1$s</string>
+    <string name="recovery_check">التحقق من الرابط وتحديثه</string>
+    <string name="recovery_success">تم تحديث رابط %1$s</string>
+    <string name="document_author">المؤلف حسب الموقع</string>
+    <string name="document_pages">عدد الصفحات حسب الموقع</string>
 </resources>

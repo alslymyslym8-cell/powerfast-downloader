@@ -61,7 +61,7 @@ private enum class SettingDialog { SPEED, NETWORK, PROXY, DESTINATION, LANGUAGE,
 /** Settings.dc.html (simple mode groups) for the R1a settings rows of category C5. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSettings: () -> Unit = {}) {
+fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSettings: () -> Unit = {}, onBrowserSettings: () -> Unit = {}) {
     val s by vm.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var dialog by rememberSaveable { mutableStateOf<SettingDialog?>(null) }
@@ -148,7 +148,7 @@ fun SettingsScreen(vm: SettingsViewModel, onLicences: () -> Unit, onTorrentSetti
             SectionTitle(stringResource(R.string.settings_group_r1b))
             ValueRow(stringResource(R.string.settings_torrent), stringResource(R.string.settings_torrent_note), onClick = onTorrentSettings)
             ValueRow(stringResource(R.string.settings_browser), stringResource(R.string.settings_browser_note)) {
-                runCatching { context.startActivity(com.powerfast.browser.BrowserDeps.openIntent(context)) }
+                onBrowserSettings()
             }
             ValueRow(stringResource(R.string.settings_overlay), stringResource(R.string.settings_overlay_note)) {
                 runCatching { context.startActivity(android.content.Intent(context, com.powerfast.browser.overlay.OverlaySettingsActivity::class.java)) }

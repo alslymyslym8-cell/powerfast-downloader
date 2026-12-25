@@ -25,6 +25,25 @@ class SingleStreamTest {
     @TempDir lateinit var dir: File
 
     @Test
+    fun taskProxyCredentialsNeverReachTheOrigin() {
+        FaultServer().use { server ->
+            var observed = false
+            val client = OkHttpClient.Builder().addNetworkInterceptor { chain ->
+                val request = chain.request()
+                assertEquals(null, request.header("Proxy-Authorization"))
+                assertEquals("PF-test", request.header("User-Agent"))
+                observed = true
+                chain.proceed(request)
+            }.build()
+            val transport = DecoratingTransport(OkHttpTransport(client), mapOf(
+                "pRoXy-AuThOrIzAtIoN" to "test-only", "User-Agent" to "PF-test",
+            ))
+            Probe(transport).probe(server.url("/f/headers/100"))
+            assertTrue(observed)
+        }
+    }
+
+    @Test
     fun singleStreamIsByteExactAndCounted() {
         FaultServer().use { server ->
             val size = 3 * MIB + 5

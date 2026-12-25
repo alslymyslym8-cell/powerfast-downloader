@@ -5,10 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Close
@@ -16,7 +13,6 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -40,7 +36,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.R
 import com.powerfast.downloader.integration.StreamEntry
@@ -48,7 +43,6 @@ import com.powerfast.downloader.integration.StreamsHost
 import com.powerfast.downloader.ui.common.FileNameText
 import com.powerfast.downloader.ui.common.Fmt
 import com.powerfast.downloader.ui.common.Platform
-import com.powerfast.downloader.ui.common.SectionTitle
 import com.powerfast.downloader.ui.common.speedText
 import com.powerfast.streams.android.StreamJobState
 import com.powerfast.streams.android.StreamProbe
@@ -61,29 +55,18 @@ import kotlinx.coroutines.launch
 /** A stream link waiting for the quality picker: from the add sheet or the browser (headers in memory only). */
 data class StreamPick(val url: String, val headers: Map<String, String>, val fileName: String? = null, val nonce: Long = System.nanoTime())
 
-/** "Streams" section above the downloads tabs (HLS / DASH jobs with progress, pause, resume, cancel). */
 @Composable
-fun StreamsSection() {
-    val entries by AppGraph.streams.entries.collectAsStateWithLifecycle()
-    if (entries.isEmpty()) return
+internal fun StreamTransferRow(e: StreamEntry) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    Column(Modifier.fillMaxWidth()) {
-        SectionTitle(stringResource(R.string.streams_title), modifier = Modifier.padding(horizontal = 16.dp))
-        Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState())) {
-            for (e in entries) {
-                StreamRow(
-                    e,
-                    onPause = { scope.launch { runCatching { AppGraph.streams.pause(e.job.id) } } },
-                    onResume = { scope.launch { runCatching { AppGraph.streams.resume(e.job.id) } } },
-                    onCancel = { scope.launch { runCatching { AppGraph.streams.cancel(e.job.id) } } },
-                    onOpen = { Platform.openFile(context, e.publishedUris.firstOrNull(), null) },
-                    onDismiss = { AppGraph.streams.dismiss(e.job.id) },
-                )
-            }
-        }
-        HorizontalDivider()
-    }
+    StreamRow(
+        e,
+        onPause = { scope.launch { runCatching { AppGraph.streams.pause(e.job.id) } } },
+        onResume = { scope.launch { runCatching { AppGraph.streams.resume(e.job.id) } } },
+        onCancel = { scope.launch { runCatching { AppGraph.streams.cancel(e.job.id) } } },
+        onOpen = { Platform.openFile(context, e.publishedUris.firstOrNull(), null) },
+        onDismiss = { AppGraph.streams.dismiss(e.job.id) },
+    )
 }
 
 @Composable
@@ -119,9 +102,14 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = description }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.weight(1f).semantics { contentDescription = description }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             FileNameText(j.fileName)
-            if (j.state == StreamJobState.DOWNLOADING || j.state == StreamJobState.PAUSED || j.state == StreamJobState.QUEUED) {
+            if (j.recordingInterrupted) {
+                Text(stringResource(com.powerfast.streams.android.R.string.pf_record_interrupted))
+            }
+            if (j.recording && j.state == StreamJobState.DOWNLOADING) {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            } else if (j.state == StreamJobState.DOWNLOADING || j.state == StreamJobState.PAUSED || j.state == StreamJobState.QUEUED) {
                 LinearProgressIndicator(progress = { j.fraction.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             } else if (j.state == StreamJobState.RESOLVING || j.state == StreamJobState.MERGING) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -134,6 +122,9 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
                 if (j.state == StreamJobState.DOWNLOADING && j.bytesPerSecond > 0) Fmt.isolate(speedText(j.bytesPerSecond)) else null,
             ).joinToString(" · ")
             Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (j.state == StreamJobState.COMPLETED && !e.publishFailed && e.publishedUris.isNotEmpty()) {
+                com.powerfast.downloader.ui.details.MediaTools(j.fileName) { e.publishedUris.firstOrNull() }
+            }
             if (e.linkRefreshed && j.state != StreamJobState.COMPLETED) {
                 Text(stringResource(R.string.r1b_stream_link_refreshed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -142,6 +133,11 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
             }
         }
         when {
+            j.recording && j.state == StreamJobState.DOWNLOADING ->
+                TextButton(onClick = onPause) {
+                    Text(stringResource(com.powerfast.streams.android.R.string.pf_record_stop))
+                }
+            j.recording && j.state != StreamJobState.COMPLETED -> Unit
             j.state in StreamsHost.ACTIVE && j.state != StreamJobState.MERGING ->
                 IconButton(onClick = onPause) { Icon(Icons.Filled.Pause, contentDescription = stringResource(R.string.action_pause)) }
             j.state == StreamJobState.PAUSED || j.state == StreamJobState.FAILED ->
@@ -183,7 +179,39 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
         )
         return
     }
+    val liveSource = remember(p, pick) { p.manifest?.liveSourcePage(pick.headers) }
+    var preparingClip by remember(pick) { mutableStateOf(false) }
     QualityPickerSheet(
+        preparingClip = preparingClip,
+        onSaveLiveClip = p.manifest?.let { manifest ->
+            { maxSeconds ->
+                if (!preparingClip) {
+                    preparingClip = true
+                    scope.launch {
+                        val name = (if (maxSeconds == null) "live-" else "clip-") + System.currentTimeMillis()
+                        try {
+                            AppGraph.streams.engine.startLiveClip(manifest, name, maxSeconds)
+                            onStarted(name)
+                            onDismiss()
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            Platform.toast(context, context.getString(com.powerfast.streams.android.R.string.pf_streams_clip_failed))
+                        } finally {
+                            preparingClip = false
+                        }
+                    }
+                }
+            }
+        },
+        liveSourceHost = liveSource?.host,
+        onOpenLivePage = liveSource?.let { page ->
+            {
+                val intent = com.powerfast.browser.BrowserDeps.openIntent(context, page.toString())
+                context.startActivity(intent)
+                onDismiss()
+            }
+        },
         manifest = p.manifest,
         refusal = p.refusal,
         onDownload = { choice ->

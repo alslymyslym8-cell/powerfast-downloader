@@ -449,6 +449,8 @@ internal fun SitesPage(onBack: () -> Unit) {
 @Composable
 private fun SiteDialog(s: SiteProfile, isNew: Boolean, onSave: (SiteProfile) -> Unit, onDelete: () -> Unit, onDismiss: () -> Unit) {
     var pattern by rememberSaveable { mutableStateOf(s.pattern) }
+    var prefix by rememberSaveable { mutableStateOf(s.namePrefix.orEmpty()) }
+    val prefixOk = SiteProfiles.validPrefix(prefix)
     var connections by rememberSaveable { mutableStateOf(s.connections?.toString() ?: "") }
     var limit by rememberSaveable { mutableStateOf(s.speedLimitKb?.toString() ?: "") }
     var ua by rememberSaveable { mutableStateOf(s.userAgent ?: "") }
@@ -466,6 +468,14 @@ private fun SiteDialog(s: SiteProfile, isNew: Boolean, onSave: (SiteProfile) -> 
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(pattern, { pattern = it }, label = { Text(stringResource(R.string.r1ac_site_host)) }, placeholder = { Text("example.com") }, singleLine = true, isError = cleanPattern == null, textStyle = ltr, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(
+                    prefix, { prefix = it },
+                    label = { Text(stringResource(R.string.r1ac_site_prefix)) },
+                    supportingText = { Text(stringResource(if (prefixOk) R.string.r1ac_site_prefix_hint else R.string.r1ac_site_prefix_error)) },
+                    singleLine = true,
+                    isError = !prefixOk,
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 OutlinedTextField(connections, { v -> connections = v.filter { it.isDigit() }.take(2) }, label = { Text(stringResource(R.string.r1ac_site_connections)) }, singleLine = true, textStyle = ltr, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(limit, { v -> limit = v.filter { it.isDigit() }.take(7) }, label = { Text(stringResource(R.string.r1ac_site_limit)) }, singleLine = true, textStyle = ltr, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(referer, { referer = it }, label = { Text("Referer") }, singleLine = true, textStyle = ltr, modifier = Modifier.fillMaxWidth())
@@ -476,10 +486,11 @@ private fun SiteDialog(s: SiteProfile, isNew: Boolean, onSave: (SiteProfile) -> 
             }
         },
         confirmButton = {
-            TextButton(enabled = cleanPattern != null && headersOk, onClick = {
+            TextButton(enabled = cleanPattern != null && headersOk && prefixOk, onClick = {
                 onSave(
                     SiteProfile(
                         pattern = cleanPattern ?: return@TextButton,
+                        namePrefix = prefix.trim().ifEmpty { null },
                         connections = connections.toIntOrNull()?.coerceIn(1, 16),
                         speedLimitKb = limit.toLongOrNull()?.takeIf { it > 0 },
                         userAgent = ua.trim().ifEmpty { null },

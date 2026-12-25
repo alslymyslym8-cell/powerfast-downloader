@@ -71,9 +71,9 @@ internal fun protectionText(info: MediaInfo): String {
 /** "Media info" bottom sheet. [onConvert] null hides the convert button (for example for protected files). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MediaInfoSheet(info: MediaInfo, fileName: String, onDismiss: () -> Unit, onConvert: (() -> Unit)? = null) {
+fun MediaInfoSheet(info: MediaInfo, fileName: String, onDismiss: () -> Unit, onConvert: (() -> Unit)? = null, onMerge: (() -> Unit)? = null) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        MediaInfoContent(info, fileName, onDismiss, onConvert)
+        MediaInfoContent(info, fileName, onDismiss, onConvert, onMerge)
     }
 }
 
@@ -127,7 +127,7 @@ private fun Tracks(title: String, tracks: List<TrackInfo>) {
 }
 
 @Composable
-fun MediaInfoContent(info: MediaInfo, fileName: String, onDismiss: () -> Unit, onConvert: (() -> Unit)? = null) {
+fun MediaInfoContent(info: MediaInfo, fileName: String, onDismiss: () -> Unit, onConvert: (() -> Unit)? = null, onMerge: (() -> Unit)? = null) {
     val context = LocalContext.current
     val unknown = stringResource(R.string.pf_media_unknown)
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
@@ -175,6 +175,11 @@ fun MediaInfoContent(info: MediaInfo, fileName: String, onDismiss: () -> Unit, o
         Spacer(Modifier.height(16.dp))
         HorizontalDivider()
         Spacer(Modifier.height(12.dp))
+        if (onMerge != null && !info.protection.isProtected && info.video.isNotEmpty()) {
+            OutlinedButton(onClick = onMerge, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.pf_media_choose_audio))
+            }
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp, androidx.compose.ui.Alignment.End)) {
             OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.pf_media_action_close)) }
             if (onConvert != null && !info.protection.isProtected) Button(onClick = onConvert) { Text(stringResource(R.string.pf_media_action_convert)) }

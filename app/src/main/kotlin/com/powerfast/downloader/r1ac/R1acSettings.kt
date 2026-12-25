@@ -64,7 +64,7 @@ import com.powerfast.downloads.r1ac.TimeWindow
 
 /** Pages of the Team C settings. */
 enum class Page {
-    HUB, GENERAL, NOTIFICATIONS, APPEARANCE, STORAGE, CATEGORIES, FILES, BEHAVIOUR, SITES, PROFILES, WIDGET, BACKUP,
+    HUB, GENERAL, BROWSER, PDF, NOTIFICATIONS, APPEARANCE, STORAGE, CATEGORIES, FILES, BEHAVIOUR, SITES, PROFILES, WIDGET, BACKUP,
     READINESS, HELP, PRIVACY, INTEGRATION, TRANSLATE, UPDATES,
 }
 
@@ -76,6 +76,10 @@ private val SECTIONS = listOf(
         listOf(R.string.settings_parallel, R.string.settings_connections, R.string.settings_speed_limit, R.string.settings_auto_retry, R.string.settings_clipboard,
             R.string.settings_network_rule, R.string.settings_proxy, R.string.settings_language, R.string.settings_theme, R.string.settings_dynamic_color,
             R.string.settings_torrent, R.string.settings_browser, R.string.settings_overlay, R.string.more_duplicate)),
+    Section(Page.BROWSER, R.string.settings_browser, R.string.settings_browser_note, Icons.Filled.Language, false,
+        listOf(com.powerfast.browser.R.string.set_history, com.powerfast.browser.R.string.set_bottom_address_bar,
+            com.powerfast.browser.R.string.adblock_title, com.powerfast.browser.R.string.site_permissions)),
+    Section(Page.PDF, R.string.images_pdf, R.string.images_pdf_note, Icons.Filled.Folder, false, emptyList()),
     Section(Page.STORAGE, R.string.r1ac_sec_storage, R.string.r1ac_sec_storage_note, Icons.Filled.Folder, false,
         listOf(R.string.r1ac_storage_default, R.string.r1ac_storage_sd, R.string.r1ac_storage_cataloguing, R.string.r1ac_storage_clean_days, R.string.r1ac_storage_missing)),
     Section(Page.CATEGORIES, R.string.r1ac_sec_categories, R.string.r1ac_sec_categories_note, Icons.Filled.Category, true,
@@ -110,18 +114,19 @@ private val SECTIONS = listOf(
  * switch, the quick dark toggle (C-0210) and Exit (C-0327). Pages keep their own back stack.
  */
 @Composable
-fun R1acMoreHost(vm: SettingsViewModel, dark: Boolean, onLicences: () -> Unit, onTorrentSettings: () -> Unit) {
+fun R1acMoreHost(vm: SettingsViewModel, dark: Boolean, onLicences: () -> Unit, onTorrentSettings: () -> Unit, onBrowserSettings: () -> Unit) {
     val stack: SnapshotStateList<Page> = rememberSaveable(
         saver = listSaver<SnapshotStateList<Page>, String>(save = { l -> l.map { it.name } }, restore = { s -> mutableStateListOf(*s.map { Page.valueOf(it) }.toTypedArray()) }),
     ) { mutableStateListOf(Page.HUB) }
-    fun open(p: Page) { stack.add(p) }
+    fun open(p: Page) { if (p == Page.BROWSER) onBrowserSettings() else stack.add(p) }
     val back: () -> Unit = { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
     BackHandler(enabled = stack.size > 1, onBack = back)
     when (stack.last()) {
-        Page.HUB -> Hub(dark, ::open)
-        Page.GENERAL -> SettingsScreen(vm, onLicences = onLicences, onTorrentSettings = onTorrentSettings)
+        Page.HUB, Page.BROWSER -> Hub(dark, ::open)
+        Page.GENERAL -> SettingsScreen(vm, onLicences = onLicences, onTorrentSettings = onTorrentSettings, onBrowserSettings = onBrowserSettings)
         Page.NOTIFICATIONS -> NotificationsPage(back)
         Page.APPEARANCE -> AppearancePage(dark, back) { open(Page.TRANSLATE) }
+        Page.PDF -> ImagesPdfPage(back)
         Page.STORAGE -> StoragePage(back, { open(Page.CATEGORIES) }, { open(Page.FILES) }, onTorrentSettings)
         Page.CATEGORIES -> CategoriesPage(back)
         Page.FILES -> FilesPage(back)

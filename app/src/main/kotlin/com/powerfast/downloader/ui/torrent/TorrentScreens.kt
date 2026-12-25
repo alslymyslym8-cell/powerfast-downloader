@@ -182,7 +182,7 @@ private fun EngineBanner(status: EngineStatus) {
 }
 
 @Composable
-private fun TorrentRow(t: TorrentItem, onClick: () -> Unit, onPause: () -> Unit, onResume: () -> Unit) {
+internal fun TorrentRow(t: TorrentItem, onClick: () -> Unit, onPause: () -> Unit, onResume: () -> Unit) {
     val state = stringResource(TFmt.state(t.state))
     val percent = TFmt.percent(t.progress)
     val speeds = stringResource(R.string.torrent_speeds, TFmt.rate(t.downloadRate), TFmt.rate(t.uploadRate))

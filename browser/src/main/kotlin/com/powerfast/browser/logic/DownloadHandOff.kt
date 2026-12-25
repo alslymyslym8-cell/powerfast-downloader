@@ -42,12 +42,20 @@ class DownloadHandOff(private val api: DownloadsApi) {
      * Protected items are refused here as a second line of defence (NFR-LEG-01).
      */
     suspend fun add(candidate: DownloadCandidate, cookie: String?, cookieConsent: Boolean): Long {
+        val request = request(candidate, cookie, cookieConsent)
+        return if (api is MimeAwareDownloads) api.add(request, candidate.mimeType) else api.add(request)
+    }
+
+    suspend fun recover(id: Long, candidate: DownloadCandidate, cookie: String?, cookieConsent: Boolean) {
+        val replacement = request(candidate, cookie, cookieConsent)
+        api.refreshLink(id, replacement.url, replacement.headers)
+    }
+
+    private fun request(candidate: DownloadCandidate, cookie: String?, cookieConsent: Boolean): AddRequest {
         require(candidate.protection.downloadable) { "Protected content is never handed to the download service" }
         val l = candidate.url.lowercase()
         require(l.startsWith("http://") || l.startsWith("https://")) { "Only http(s) downloads are handed over" }
         val headers = DownloadHeaders.build(candidate.url, candidate.pageUrl, candidate.userAgent, cookie, cookieConsent)
-        val request = AddRequest(url = candidate.url, fileName = FileNames.sanitize(candidate.fileName), headers = headers)
-        // r1b: the MIME type goes along when the host can carry it (manifest recognition on handover).
-        return if (api is MimeAwareDownloads) api.add(request, candidate.mimeType) else api.add(request)
+        return AddRequest(url = candidate.url, fileName = FileNames.sanitize(candidate.fileName), headers = headers)
     }
 }

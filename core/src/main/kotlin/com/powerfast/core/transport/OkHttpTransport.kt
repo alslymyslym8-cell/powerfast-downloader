@@ -86,7 +86,10 @@ class OkHttpTransport(
         if (request.headers.keys.none { it.equals("Accept-Encoding", ignoreCase = true) }) builder.header("Accept-Encoding", "identity")
         // Engines that fan out to URLs read from a document bind their credentials to an origin (CredentialScope, S-02);
         // the marker header is removed here and never sent.
-        CredentialScope.scoped(request.url, request.headers).forEach { (k, v) -> builder.header(k, v) }
+        CredentialScope.scoped(request.url, request.headers).forEach { (k, v) ->
+            // Only the configured proxy authenticator may supply proxy credentials.
+            if (!k.trim().equals("Proxy-Authorization", ignoreCase = true)) builder.header(k, v)
+        }
         val call = clientFor(request).newCall(builder.build())
         return OkHttpTransportCall(call)
     }

@@ -8,6 +8,21 @@ import org.junit.Test
 
 class MediaClassifierTest {
     @Test
+    fun viewerDiagnosticsAreTransientAndDoNotCreateDownloadCandidates() {
+        val report = ScriptReports.parse(
+            """{"t":"viewer","pages":2,"first":7,"last":8,"flags":"canvas,text,virtual,preview"}"""
+        )!!
+        val store = SnifferStore()
+        store.updateViewer(report.viewer, 10)
+        store.resetForNavigation(9)
+        assertEquals(ViewerSummary(2, 7, 8, setOf("canvas", "text", "virtual", "preview")), store.viewer)
+        assertEquals(0, store.size())
+        store.resetForNavigation(11)
+        assertNull(store.viewer)
+        assertNull(ScriptReports.parse("""{"t":"viewer","pages":-1}""")?.viewer)
+    }
+
+    @Test
     fun citationMetadataMergesIntoNetworkDocument() {
         val report = ScriptReports.parse(
             """{"t":"doc","u":"https://books.example/1.pdf#page=3","title":"البحث/الأول","author":"A. Smith","pages":8,"mime":"application/pdf"}"""

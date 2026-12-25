@@ -694,6 +694,7 @@ class BrowserController internal constructor(internal val session: BrowserSessio
                 if (!t.capture) return@ui
                 val now = System.currentTimeMillis()
                 when (r.type) {
+                    "viewer" -> if (isMainFrame) t.sniffer.updateViewer(r.viewer, now)
                     "eme" -> t.sniffer.markEme(r.keySystem, now)
                     "mse" -> t.sniffer.markMse()
                     "blob" -> t.sniffer.markBlobMedia()

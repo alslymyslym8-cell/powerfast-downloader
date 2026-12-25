@@ -354,4 +354,12 @@
     <string name="recovery_success">Link updated for %1$s</string>
     <string name="document_author">Author (page metadata)</string>
     <string name="document_pages">Pages (page metadata)</string>
+    <string name="viewer_pages">Loaded page elements: %1$d</string>
+    <string name="viewer_range">Page numbers from %1$d to %2$d</string>
+    <string name="viewer_preview">Preview detected</string>
+    <string name="viewer_virtual">Virtual pages</string>
+    <string name="viewer_text">Text layer</string>
+    <string name="viewer_images">Page images</string>
+    <string name="viewer_tiles">Tiled rendering</string>
+    <string name="viewer_fonts">Web fonts</string>
 </resources>

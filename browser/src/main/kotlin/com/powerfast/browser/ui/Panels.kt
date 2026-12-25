@@ -220,6 +220,22 @@ internal fun MediaSheet(c: BrowserController) {
                 for (f in MediaFilter.entries) FilterChip(selected = filter == f, onClick = { filter = f }, label = { Text(filterText(f)) })
             }
             val diag = buildList {
+                t.sniffer.viewer?.let { viewer ->
+                    add(stringResource(R.string.viewer_pages, viewer.pages))
+                    if (viewer.first != null && viewer.last != null) {
+                        add(stringResource(R.string.viewer_range, viewer.first, viewer.last))
+                    }
+                    if ("preview" in viewer.flags) add(stringResource(R.string.viewer_preview))
+                    if ("virtual" in viewer.flags) add(stringResource(R.string.viewer_virtual))
+                    if ("pdf" in viewer.flags) add("PDF")
+                    if ("canvas" in viewer.flags) add("Canvas")
+                    if ("svg" in viewer.flags) add("SVG")
+                    if ("html" in viewer.flags) add("HTML")
+                    if ("text" in viewer.flags) add(stringResource(R.string.viewer_text))
+                    if ("images" in viewer.flags) add(stringResource(R.string.viewer_images))
+                    if ("tiles" in viewer.flags) add(stringResource(R.string.viewer_tiles))
+                    if ("fonts" in viewer.flags) add(stringResource(R.string.viewer_fonts))
+                }
                 if (t.sniffer.pageUsesEme) add(stringResource(R.string.diag_eme, t.sniffer.emeSystems.joinToString().ifBlank { "EME" }))
                 if (t.sniffer.mseSeen) add(stringResource(R.string.diag_mse))
                 if (t.sniffer.blobMediaSeen) add(stringResource(R.string.diag_blob))

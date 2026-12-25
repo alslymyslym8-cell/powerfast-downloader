@@ -358,4 +358,12 @@
     <string name="recovery_success">تم تحديث رابط %1$s</string>
     <string name="document_author">المؤلف حسب الموقع</string>
     <string name="document_pages">عدد الصفحات حسب الموقع</string>
+    <string name="viewer_pages">عناصر الصفحات المحمّلة: %1$d</string>
+    <string name="viewer_range">أرقام الصفحات من %1$d إلى %2$d</string>
+    <string name="viewer_preview">إشارة إلى معاينة</string>
+    <string name="viewer_virtual">صفحات متغيرة</string>
+    <string name="viewer_text">طبقة نصية</string>
+    <string name="viewer_images">صور الصفحات</string>
+    <string name="viewer_tiles">تجزئة إلى مربعات</string>
+    <string name="viewer_fonts">خطوط الويب</string>
 </resources>

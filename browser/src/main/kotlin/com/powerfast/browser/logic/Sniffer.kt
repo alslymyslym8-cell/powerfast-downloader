@@ -112,6 +112,15 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
         private set
     var blobMediaSeen: Boolean = false
         private set
+    var viewer: ViewerSummary? = null
+        private set
+    private var viewerAtMillis = 0L
+
+    @Synchronized fun updateViewer(summary: ViewerSummary?, now: Long) {
+        viewer = summary
+        viewerAtMillis = now
+    }
+
     private val pageCodecs = LinkedHashSet<String>()
 
     @Synchronized fun snapshot(): List<CapturedItem> = items.values.toList()
@@ -130,6 +139,7 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
 
     @Synchronized
     fun clear() {
+        viewer = null
         items.clear(); childOf.clear(); orphanSegments = 0; pageUsesEme = false; emeSystems = emptySet(); emeAtMillis = 0; mseSeen = false; blobMediaSeen = false; pageCodecs.clear()
     }
 
@@ -145,7 +155,9 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
         val keep = items.filterValues { it.firstSeenMillis >= navigationStartMillis }
         val emeKept = pageUsesEme && emeAtMillis >= navigationStartMillis
         val systems = emeSystems
+        val recentViewer = viewer.takeIf { viewerAtMillis >= navigationStartMillis }
         clear()
+        viewer = recentViewer
         items.putAll(keep)
         for (v in keep.values) if (v.parentUrl != null) childOf[v.url] = v.parentUrl to v.role
         if (emeKept) { pageUsesEme = true; emeSystems = systems; emeAtMillis = navigationStartMillis }
@@ -323,12 +335,15 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
     }
 }
 
+data class ViewerSummary(val pages: Int, val first: Int?, val last: Int?, val flags: Set<String>)
+
 /** One message from the injected page script (assets/pf_sniffer.js). */
 data class ScriptReport(
     val type: String, val url: String, val keySystem: String?, val mime: String?, val width: Int?, val height: Int?, val duration: Double?,
     /** "video" / "audio" when the report comes from a media element (BUG-BROWSER-0.3.0 #2). */
     val tag: String? = null,
     val document: DocumentInfo? = null,
+    val viewer: ViewerSummary? = null,
 ) {
     /**
      * Kind of the reported resource. A `<video>`/`<audio>` element's own source is a whole playable resource,
@@ -348,7 +363,7 @@ data class ScriptReport(
 }
 
 object ScriptReports {
-    private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb", "doc")
+    private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb", "doc", "viewer")
 
     /** Minimal JSON-object reader for the flat messages our script sends; anything else is dropped. */
     fun parse(json: String): ScriptReport? {
@@ -362,6 +377,15 @@ object ScriptReports {
         if (type in setOf("net", "el", "meta", "doc")) {
             val l = url.lowercase()
             if (!(l.startsWith("http://") || l.startsWith("https://")) || url.length > 4096) return null
+        }
+        if (type == "viewer") {
+            fun number(key: String) = map[key]?.toIntOrNull()?.takeIf { it in 1..100000 }
+            val pages = number("pages")
+            val first = number("first")
+            val last = number("last")?.takeIf { first != null && it >= first }
+            val flags = map["flags"].orEmpty().take(100).split(',').toSet()
+            val summary = pages?.let { ViewerSummary(it, first, last, flags) }
+            return ScriptReport(type, "", null, null, null, null, null, viewer = summary)
         }
         val tag = map["tag"]?.lowercase()?.takeIf { it == "video" || it == "audio" }
         fun metadata(key: String): String? = map[key]?.trim()?.takeIf { it.isNotBlank() && it != "null" }

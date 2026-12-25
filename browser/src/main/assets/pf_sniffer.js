@@ -14,7 +14,7 @@
   function post(type, url, extra) {
     try {
       var key = type + '|' + (url || '') + '|' + (extra && extra.mime || '');
-      var signature = type === 'doc' && extra ? stringify(extra) : 1;
+      var signature = (type === 'doc' || type === 'viewer') && extra ? stringify(extra) : 1;
       if (sent[key] === signature && type !== 'meta') return;
       sent[key] = signature;
       var m = { t: type, u: url || '' };
@@ -133,7 +133,58 @@
     } catch (e) {}
   }
 
+  // Inspect only page structure. Never read text, pixels, or font data, or request hidden pages.
+  var lastViewer = null, previousPages = [], virtualPages = false;
+  function scanViewer() {
+    try {
+      var root = document.querySelector('.pdfViewer,.react-pdf__Document,[data-document-viewer],[role="document"],.document-viewer');
+      var pages = (root || document).querySelectorAll('[data-page-number],[data-page-index],.react-pdf__Page,.pdf-page,.document-page');
+      if (!pages.length || (!root && !pages[0].querySelector('canvas,svg,.textLayer,img,[data-text-layer]'))) {
+        if (lastViewer) post('viewer', '', { pages: 0 });
+        lastViewer = null;
+        return;
+      }
+      var viewer = root || pages[0].parentNode;
+      if (viewer !== lastViewer) {
+        previousPages = [];
+        virtualPages = false;
+        lastViewer = viewer;
+      }
+      var numbers = [], flags = [];
+      function mark(flag) {
+        if (flags.indexOf(flag) === -1) flags.push(flag);
+      }
+      for (var i = 0; i < Math.min(pages.length, 512); i++) {
+        var page = pages[i];
+        var number = Number(page.getAttribute('data-page-number'));
+        var index = page.getAttribute('data-page-index');
+        if (!number && index !== null && index !== '') number = Number(index) + 1;
+        if (Number.isInteger(number) && number > 0 && number <= 100000) numbers.push(number);
+        if (i >= 12) continue;
+        if (page.querySelector('canvas')) mark('canvas');
+        if (page.querySelector('svg')) mark('svg');
+        if (page.querySelector('.textLayer,[data-text-layer],.react-pdf__Page__textContent')) mark('text');
+        if (page.querySelector('p,article,section')) mark('html');
+        if (page.querySelector('img,picture')) mark('images');
+        if (page.querySelector('[data-tile],.tile,.leaflet-tile')) mark('tiles');
+      }
+      if (numbers.length && previousPages.some(function (n) { return numbers.indexOf(n) === -1; })) virtualPages = true;
+      previousPages = numbers;
+      if (virtualPages) mark('virtual');
+      if (root && root.matches('.pdfViewer,.react-pdf__Document')) mark('pdf');
+      if (viewer.matches('[data-preview="true"],.preview') || viewer.querySelector('[data-preview="true"],.preview-overlay')) mark('preview');
+      if (document.fonts && document.fonts.size > 0) mark('fonts');
+      post('viewer', '', {
+        pages: pages.length,
+        first: numbers.length ? Math.min.apply(null, numbers) : 0,
+        last: numbers.length ? Math.max.apply(null, numbers) : 0,
+        flags: flags.join(',')
+      });
+    } catch (e) {}
+  }
+
   function scan() {
+    scanViewer();
     scanDocuments();
     try {
       var els = document.querySelectorAll('video,audio,video source,audio source');
@@ -171,6 +222,6 @@
         scan();
       }, 600);
     })
-      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'data', 'type', 'content', 'download', 'title', 'name', 'rel'] });
+      .observe(document.documentElement || document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'data', 'type', 'content', 'download', 'title', 'name', 'rel', 'data-page-number', 'data-page-index', 'data-preview'] });
   } catch (e) {}
 })();

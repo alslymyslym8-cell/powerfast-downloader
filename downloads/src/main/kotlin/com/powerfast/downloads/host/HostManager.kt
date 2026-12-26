@@ -80,7 +80,19 @@ internal class HostManager(private val context: Context, private val onAttached:
         val fgsPossible = !fgsBlocked && !(fromBoot && Build.VERSION.SDK_INT >= 35)
         if (fgsPossible) {
             try {
-                ContextCompat.startForegroundService(context, Intent(context, DownloadsService::class.java))
+                val intent = Intent(context, DownloadsService::class.java)
+                // A visible app can start normally on older Android versions, then promote
+                // immediately in the service. A slow main thread otherwise trips Oreo's watchdog.
+                if (visible && Build.VERSION.SDK_INT in 26..30) {
+                    try {
+                        checkNotNull(context.startService(intent))
+                    } catch (_: IllegalStateException) {
+                        // Visibility changed between the foreground check and the binder call.
+                        ContextCompat.startForegroundService(context, intent)
+                    }
+                } else {
+                    ContextCompat.startForegroundService(context, intent)
+                }
                 fgsRequestedAt = now
                 return
             } catch (e: Exception) {

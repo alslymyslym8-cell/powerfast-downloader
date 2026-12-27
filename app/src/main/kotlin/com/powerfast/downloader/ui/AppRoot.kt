@@ -196,8 +196,14 @@ fun AppRoot(
                 if (stack.last() != destination) push(destination)
             }
         }
+        // Keep incoming links in their StateFlows until startup dialogs have finished.
+        val firstLaunchOpen = com.powerfast.downloader.r1ac.R1acNav.firstLaunchPending
+        NotificationPermissionGate(context, waiting = firstLaunchOpen)
+        val waitingForStorage = LegacyStoragePermissionGate(context, waiting = firstLaunchOpen)
+        val startupPending = firstLaunchOpen || waitingForStorage
         val browserOpen by browserRequest.collectAsStateWithLifecycle()
-        LaunchedEffect(browserOpen) {
+        LaunchedEffect(browserOpen, startupPending) {
+            if (startupPending) return@LaunchedEffect
             val request = browserOpen ?: return@LaunchedEffect
             browser.recovery = null
             selectHome(HOME_BROWSER)
@@ -221,7 +227,8 @@ fun AppRoot(
 
         // Links from the share sheet, "open with" and the launcher shortcut (B1).
         val capture by captured.collectAsStateWithLifecycle()
-        LaunchedEffect(capture) {
+        LaunchedEffect(capture, startupPending) {
+            if (startupPending) return@LaunchedEffect
             val c = capture ?: return@LaunchedEffect
             while (stack.size > 1) stack.removeAt(stack.lastIndex)
             homeTab = 0
@@ -231,7 +238,8 @@ fun AppRoot(
 
         // magnet: / .torrent from outside, and HLS/DASH links handed over by the browser.
         val inc by incoming.collectAsStateWithLifecycle()
-        LaunchedEffect(inc) {
+        LaunchedEffect(inc, startupPending) {
+            if (startupPending) return@LaunchedEffect
             when (val i = inc ?: return@LaunchedEffect) {
                 is Incoming.Torrent -> { addOpen = false; addVm.torrentAdd = i.source }
                 is Incoming.Stream -> { addOpen = false; addVm.streamPick = i.pick }
@@ -241,7 +249,8 @@ fun AppRoot(
 
         // The add sheet hands a magnet link or a manifest to the torrent / streams sheet.
         val addRoute = addVm.route
-        LaunchedEffect(addRoute) {
+        LaunchedEffect(addRoute, startupPending) {
+            if (startupPending) return@LaunchedEffect
             when (val r = addRoute ?: return@LaunchedEffect) {
                 is AddRoute.Magnet -> addVm.torrentAdd = TorrentSource.Magnet(r.uri)
                 is AddRoute.Stream -> addVm.streamPick = StreamPick(r.url, r.headers, r.fileName)
@@ -290,12 +299,6 @@ fun AppRoot(
                 openAdd(url, shared = true)
             },
         )
-        // Integration R1: first-launch notice (Team C), then the notification rationale, then (Android 8–9) the
-        // storage request — one after the other, never stacked.
-        val firstLaunchOpen = com.powerfast.downloader.r1ac.R1acNav.firstLaunchPending
-        NotificationPermissionGate(context, waiting = firstLaunchOpen)
-        LegacyStoragePermissionGate(context, waiting = firstLaunchOpen)
-
         BackHandler(enabled = stack.size > 1) { pop() }
         BackHandler(enabled = stack.size == 1 && homeTab != TAB_DOWNLOADS) { homeTab = TAB_DOWNLOADS }
 
@@ -404,7 +407,7 @@ fun AppRoot(
             }
         }
 
-        if (addOpen) {
+        if (addOpen && !startupPending) {
             AddSheet(
                 vm = addVm,
                 existing = items ?: emptyList(),
@@ -448,18 +451,28 @@ fun AppRoot(
 
 /** Android 8–9 (API 26–28): publishing to Download/PowerFast needs WRITE_EXTERNAL_STORAGE (maxSdkVersion 28). Asked once. */
 @Composable
-private fun LegacyStoragePermissionGate(context: Context, waiting: Boolean = false) {
-    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) return
-    if (waiting) return
+private fun LegacyStoragePermissionGate(context: Context, waiting: Boolean): Boolean {
+    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P || waiting) return false
     val prefs = remember { context.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    var pending by rememberSaveable {
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
+            PackageManager.PERMISSION_GRANTED
+        mutableStateOf(!granted && !prefs.getBoolean(KEY_STORAGE_ASKED, false))
+    }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        pending = false
+    }
     LaunchedEffect(Unit) {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
-        if (!granted && !prefs.getBoolean(KEY_STORAGE_ASKED, false)) {
-            prefs.edit().putBoolean(KEY_STORAGE_ASKED, true).apply()
-            runCatching { launcher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) }
+        if (pending && !prefs.getBoolean(KEY_STORAGE_ASKED, false)) {
+            try {
+                launcher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                prefs.edit().putBoolean(KEY_STORAGE_ASKED, true).apply()
+            } catch (_: IllegalStateException) {
+                pending = false
+            }
         }
     }
+    return pending
 }
 
 /** Permissions.dc.html: explain once, then ask for POST_NOTIFICATIONS (Android 13+). */

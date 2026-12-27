@@ -45,9 +45,9 @@ android {
 
     buildTypes {
         debug {
-            versionNameSuffix = "-pf2.5.1"
+            versionNameSuffix = "-pf2.5.2"
             if (providers.gradleProperty("pfPreview").orNull == "true") {
-                applicationIdSuffix = ".preview251"
+                applicationIdSuffix = ".preview252"
                 manifestPlaceholders["powerFastLabel"] = "PowerFast Preview"
             }
         }

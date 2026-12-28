@@ -45,9 +45,9 @@ android {
 
     buildTypes {
         debug {
-            versionNameSuffix = "-pf2.5.2"
+            versionNameSuffix = "-pf2.5.3"
             if (providers.gradleProperty("pfPreview").orNull == "true") {
-                applicationIdSuffix = ".preview252"
+                applicationIdSuffix = ".preview253"
                 manifestPlaceholders["powerFastLabel"] = "PowerFast Preview"
             }
         }
@@ -110,7 +110,7 @@ android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("ge
 tasks.named("preBuild") { dependsOn(prepareOcrAssets) }
 
 dependencies {
-    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.9.0@aar")
+    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0@aar")
     add(ocrModels.name, "tessdata:ara:1@traineddata")
     add(ocrModels.name, "tessdata:eng:1@traineddata")
     implementation(project(":core"))

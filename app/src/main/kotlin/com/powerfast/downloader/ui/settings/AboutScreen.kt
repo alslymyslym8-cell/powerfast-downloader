@@ -37,7 +37,7 @@ private val COMPONENTS = listOf(
     "AndroidX Core, AppCompat, Activity, Lifecycle" to "Apache-2.0",
     "Jetpack Compose (UI, Foundation, Material 3)" to "Apache-2.0",
     "Material Icons" to "Apache-2.0",
-    "Tesseract4Android 4.9.0 © 2019 Adaptech s.r.o., Robert Pösel" to "Apache-2.0",
+    "Tesseract4Android 4.8.0 © 2019 Adaptech s.r.o., Robert Pösel" to "Apache-2.0",
     "Tesseract OCR 5.5.1" to "Apache-2.0",
     "tessdata_fast (ara, eng) · 8741641" to "Apache-2.0",
     "Leptonica 1.85.0" to "BSD-2-Clause",

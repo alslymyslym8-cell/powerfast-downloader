@@ -1,4 +1,8 @@
 import java.security.MessageDigest
+import com.github.jk1.license.License
+import com.github.jk1.license.PomData
+import com.github.jk1.license.ProjectData
+import com.github.jk1.license.filter.DependencyFilter
 import com.github.jk1.license.filter.LicenseBundleNormalizer
 import com.github.jk1.license.render.InventoryHtmlReportRenderer
 import com.github.jk1.license.render.JsonReportRenderer
@@ -138,9 +142,26 @@ dependencies {
     testImplementation(libs.junit4)
 }
 
+// The JitPack AAR omits license metadata. Use the license from the exact upstream tag.
+class TesseractLicenseMetadata : DependencyFilter {
+    override fun filter(data: ProjectData): ProjectData {
+        val module = data.allDependencies.singleOrNull {
+            it.group == "com.github.adaptech-cz.Tesseract4Android" &&
+                it.name == "tesseract4android" && it.version == "4.8.0"
+        } ?: return data
+        if (module.poms.none { it.licenses.isNotEmpty() }) {
+            val source = "https://github.com/adaptech-cz/Tesseract4Android/blob/4.8.0/LICENSE"
+            val metadata = PomData()
+            metadata.licenses.add(License("Apache-2.0", source))
+            module.poms.add(metadata)
+        }
+        return data
+    }
+}
+
 licenseReport {
     configurations = arrayOf("releaseRuntimeClasspath")
-    filters = arrayOf(LicenseBundleNormalizer())
+    filters = arrayOf(TesseractLicenseMetadata(), LicenseBundleNormalizer())
     renderers = arrayOf(InventoryHtmlReportRenderer("index.html"), JsonReportRenderer())
     allowedLicensesFile = rootProject.file("config/licence/allowed-licenses.json")
 }

@@ -48,6 +48,9 @@ jobs:
       - name: Discovery engine tests (:discovery, D-105)
         run: ./gradlew :discovery:test --stacktrace
 
+      - name: MDM engine client tests (:mdm-bridge)
+        run: ./gradlew :mdm-bridge:test --stacktrace
+
       - name: Core tests (incl. OT-1…OT-6) and debug APKs
         run: ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
 

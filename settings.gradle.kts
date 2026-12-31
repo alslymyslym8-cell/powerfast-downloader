@@ -28,3 +28,4 @@ include(":streams-core") // R1b: pure-JVM HLS/DASH parsing, DRM refusal, segment
 include(":streams")      // R1b: Android — StreamsApi, Media3 merge, quality picker
 include(":updater")      // Self-update (ADR-015): manifest, verification, PackageInstaller, UI
 include(":protocols-core") // D-109: FTP/FTPS/SFTP/WebDAV engines + Metalink, pure JVM (Directive §4.2)
+include(":mdm-bridge")    // Client for the Mister Download Manager engine (automation API over loopback), pure JVM

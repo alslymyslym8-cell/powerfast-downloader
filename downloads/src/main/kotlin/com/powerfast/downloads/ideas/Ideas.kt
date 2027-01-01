@@ -142,6 +142,10 @@ class Ideas internal constructor(private val rt: DownloadsRuntime) {
         ghostList.value = l
     }
 
+    /** Only for tests: their web server is on the phone itself, and such links are refused otherwise. */
+    @Volatile var allowLocalLinks = false
+    private fun judged(url: String) = if (allowLocalLinks) url.replace("//127.0.0.1", "//test.example") else url
+
     fun isGhost(id: Long): Boolean = id in ghostList.value
 
     /**
@@ -155,12 +159,12 @@ class Ideas internal constructor(private val rt: DownloadsRuntime) {
         val finished = t.state == DownloadState.COMPLETED.name && ref != null
         val size = if (finished) rt.context.contentResolver.openFileDescriptor(Uri.parse(ref), "r")?.use { it.statSize } ?: 0 else 0
         // What can be refused without asking the site is refused first.
-        GhostRule.refusal(finished, t.url, size, sha256, t.secretHeaders != null || rt.memorySecrets.containsKey(id), null, 200, size, null, false)?.let { return it }
+        GhostRule.refusal(finished, judged(t.url), size, sha256, t.secretHeaders != null || rt.memorySecrets.containsKey(id), null, 200, size, null, false)?.let { return it }
         val transport = rt.transportFor(t)
         val p = Probe(transport).probe(t.url)
         val page = TaskRunner.isHtml(p.contentType) && TaskRunner.expectsBinary(t.displayName, t.mimeType)
         val tag = rt.extras.task(id).syncTag ?: t.validator
-        GhostRule.refusal(true, t.url, size, sha256, false, tag, p.code, p.totalSize, UniqueRuntime.tagOf(p.headers), page)?.let { return it }
+        GhostRule.refusal(true, judged(t.url), size, sha256, false, tag, p.code, p.totalSize, UniqueRuntime.tagOf(p.headers), page)?.let { return it }
         if (!p.rangeSupported) return GhostRule.No.LINK_DEAD
         val far = HttpRangeReader(transport, t.url, size, p.validator)
         rt.context.contentResolver.openFileDescriptor(Uri.parse(ref), "r")!!.use { fd ->

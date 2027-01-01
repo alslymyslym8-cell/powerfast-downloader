@@ -29,6 +29,7 @@ android {
         manifestPlaceholders["powerFastLabel"] = "@string/app_name"
         applicationId = "com.powerfast.downloader" // permanent (D-094)
         minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
         versionName = "0.9.0-rc1"
@@ -119,7 +120,14 @@ val prepareShrinker by tasks.registering(Sync::class) {
 android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/shrinkerAssets"))
 tasks.named("preBuild") { dependsOn(prepareOcrAssets, prepareShrinker) }
 
+// IdeasOnDeviceTest (.github/workflows/ideas-emulator.yml) uses the same small files as the tests of :core.
+android.sourceSets.getByName("androidTest").assets.srcDir("../core/src/test/resources/ideas")
+
 dependencies {
+    androidTestImplementation(libs.junit4)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0@aar")
     add(ocrModels.name, "tessdata:ara:1@traineddata")
     add(ocrModels.name, "tessdata:eng:1@traineddata")

@@ -48,7 +48,13 @@ internal class Publisher(private val context: Context) {
         return dir
     }
 
-    fun tempFile(publicId: String): File = File(tempDir(), "$publicId.part")
+    /** Private downloads are never written to external storage, not even while they run. */
+    fun tempFile(publicId: String): File =
+        if (com.powerfast.downloads.vault.PrivateId.isPrivate(publicId)) {
+            File(File(context.filesDir, com.powerfast.downloads.vault.PrivateFolder.PARTIAL).apply { mkdirs() }, "$publicId.part")
+        } else {
+            File(tempDir(), "$publicId.part")
+        }
 
     /** MIME type from the extension first (MediaStore renames files whose extension disagrees with the MIME type). */
     fun mimeFor(name: String, serverMime: String?): String {

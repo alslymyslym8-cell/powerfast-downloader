@@ -33,4 +33,11 @@ object QueueSelector {
         list.add(toPosition.coerceIn(0, list.size), id)
         return list.withIndex().associate { it.value to it.index }
     }
+
+    /** [move] where [toPosition] counts only the ids outside [hidden]; hidden ids stay in their slots. */
+    fun moveVisible(orderedIds: List<Long>, hidden: Set<Long>, id: Long, toPosition: Int): Map<Long, Int> {
+        if (hidden.isEmpty() || id in hidden) return move(orderedIds, id, toPosition)
+        val moved = move(orderedIds.filterNot { it in hidden }, id, toPosition).entries.sortedBy { it.value }.map { it.key }.iterator()
+        return orderedIds.withIndex().associate { (i, v) -> (if (v in hidden) v else moved.next()) to i }
+    }
 }

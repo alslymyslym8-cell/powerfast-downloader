@@ -151,10 +151,12 @@ fun AddSheet(
             }
 
             // Original ideas (docs/ORIGINAL_IDEAS.md) 2, 6, 7, 8, 9, 18, 22.
-            com.powerfast.downloader.ideas.IdeaAddHelpers(vm.url, probed) { vm.checksumAlgo = com.powerfast.downloader.ui.add.ChecksumAlgo.SHA256; vm.checksumValue = it; vm.advancedOpen = true }
+            if (!vm.privateFolder) com.powerfast.downloader.ideas.IdeaAddHelpers(vm.url, probed) { vm.checksumAlgo = com.powerfast.downloader.ui.add.ChecksumAlgo.SHA256; vm.checksumValue = it; vm.advancedOpen = true }
+
+            com.powerfast.downloader.vault.SaveChoice(vm.privateFolder) { vm.privateFolder = it }
 
             // Folder (C-0100; picker comes with the storage increment)
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (!vm.privateFolder) Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.size(8.dp))
                 Column {
@@ -175,7 +177,7 @@ fun AddSheet(
 
             SwitchRow(stringResource(R.string.add_start_paused), vm.startPaused) { vm.startPaused = it }
             // R1a Team C: save location and per-download cataloguing (FolderPicker.dc.html).
-            com.powerfast.downloader.r1ac.R1acAddExtras()
+            if (!vm.privateFolder) com.powerfast.downloader.r1ac.R1acAddExtras()
 
             // Advanced (AddExpert.dc.html)
             TextButton(onClick = { vm.advancedOpen = !vm.advancedOpen }) {

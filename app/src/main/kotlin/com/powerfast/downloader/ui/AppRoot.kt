@@ -101,6 +101,7 @@ sealed interface Route {
     data object Home : Route
     data class Details(val id: Long) : Route
     data object About : Route
+    data object PrivateFolder : Route
     data class TorrentDetails(val id: String) : Route
     data object TorrentSettings : Route
 
@@ -109,6 +110,7 @@ sealed interface Route {
             is BrowserSettings -> "browser:" + r.section.name
             Home -> "home"
             About -> "about"
+            PrivateFolder -> "private"
             is Details -> "details:${r.id}"
             is TorrentDetails -> "tdetails:${r.id}"
             TorrentSettings -> "tsettings"
@@ -119,6 +121,7 @@ sealed interface Route {
                 it.name == s.substringAfter(':')
             } ?: BrowserSettingsSection.GENERAL)
             s == "about" -> About
+            s == "private" -> PrivateFolder
             s == "tsettings" -> TorrentSettings
             s.startsWith("details:") -> s.removePrefix("details:").toLongOrNull()?.let { Details(it) } ?: Home
             s.startsWith("tdetails:") -> TorrentDetails(s.removePrefix("tdetails:"))
@@ -178,6 +181,12 @@ fun AppRoot(
         fun selectHome(tab: Int) {
             while (stack.size > 1) pop()
             homeTab = tab
+        }
+        val openPrivate = com.powerfast.downloader.vault.PrivateNav.open
+        LaunchedEffect(openPrivate) {
+            if (!openPrivate) return@LaunchedEffect
+            com.powerfast.downloader.vault.PrivateNav.open = false
+            if (stack.last() != Route.PrivateFolder) push(Route.PrivateFolder)
         }
         val tabState = rememberSaveableStateHolder()
         val browserVisible = stack.last() == Route.Home && homeTab == HOME_BROWSER
@@ -253,8 +262,8 @@ fun AppRoot(
             if (startupPending) return@LaunchedEffect
             when (val r = addRoute ?: return@LaunchedEffect) {
                 is AddRoute.Magnet -> addVm.torrentAdd = TorrentSource.Magnet(r.uri)
-                is AddRoute.Stream -> addVm.streamPick = StreamPick(r.url, r.headers, r.fileName)
-                is AddRoute.TorrentLink -> scope.launch {
+                is AddRoute.Stream -> addVm.streamPick = StreamPick(r.url, r.headers, r.fileName, privateFolder = addVm.privateFolder)
+                is AddRoute.TorrentLink -> { if (addVm.privateFolder) Platform.toast(context, context.getString(R.string.private_not_torrents)); scope.launch {
                     // r1b (A-0293): fetch the .torrent through the shared transport, then show the torrent dialog.
                     launch { snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_fetching), duration = SnackbarDuration.Short) }
                     try {
@@ -265,7 +274,7 @@ fun AppRoot(
                         snackbar.currentSnackbarData?.dismiss()
                         snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_failed))
                     }
-                }
+                } }
             }
             addOpen = false
             addVm.consumeRoute()
@@ -385,6 +394,7 @@ fun AppRoot(
                         detailsPane()
                     }
                 }
+                Route.PrivateFolder -> com.powerfast.downloader.vault.PrivateFolderScreen(onBack = { pop() })
                 Route.About -> AboutScreen(onBack = { pop() })
                 is Route.TorrentDetails -> TorrentDetailsRoute(route.id, onBack = { pop() })
                 Route.TorrentSettings -> TorrentSettingsRoute(onBack = { pop() })
@@ -413,7 +423,7 @@ fun AppRoot(
                 existing = items ?: emptyList(),
                 settings = settings,
                 onDismiss = { addOpen = false },
-                onAdded = { name -> scope.launch { snackbar.showSnackbar(context.getString(R.string.add_added, Fmt.isolate(name))) } },
+                onAdded = { name -> scope.launch { snackbar.showSnackbar(if (addVm.privateFolder) context.getString(R.string.private_added) else context.getString(R.string.add_added, Fmt.isolate(name))) } },
                 onOpenExisting = openItem,
             )
         }
@@ -439,10 +449,10 @@ fun AppRoot(
             StreamPickerHost(
                 pick = pick,
                 onDismiss = { addVm.streamPick = null },
-                onStarted = { name ->
+                onStarted = { name, private ->
                     while (stack.size > 1) stack.removeAt(stack.lastIndex)
                     homeTab = TAB_DOWNLOADS
-                    scope.launch { snackbar.showSnackbar(context.getString(R.string.stream_added, Fmt.isolate(name))) }
+                    scope.launch { snackbar.showSnackbar(if (private) context.getString(R.string.private_added) else context.getString(R.string.stream_added, Fmt.isolate(name))) }
                 },
             )
         }

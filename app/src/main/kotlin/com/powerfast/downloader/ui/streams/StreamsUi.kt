@@ -54,7 +54,7 @@ import com.powerfast.streams.model.RefusalReason
 import kotlinx.coroutines.launch
 
 /** A stream link waiting for the quality picker: from the add sheet or the browser (headers in memory only). */
-data class StreamPick(val url: String, val headers: Map<String, String>, val fileName: String? = null, val nonce: Long = System.nanoTime())
+data class StreamPick(val url: String, val headers: Map<String, String>, val fileName: String? = null, val nonce: Long = System.nanoTime(), val privateFolder: Boolean = false)
 
 @Composable
 internal fun StreamTransferRow(e: StreamEntry) {
@@ -163,7 +163,7 @@ private fun StreamRow(e: StreamEntry, onPause: () -> Unit, onResume: () -> Unit,
  * without the user's tap on Download.
  */
 @Composable
-fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String) -> Unit) {
+fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String, Boolean) -> Unit) {
     var probe by remember(pick) { mutableStateOf<StreamProbe?>(null) }
     var attempt by remember(pick) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
@@ -185,7 +185,9 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
     }
     val liveSource = remember(p, pick) { p.manifest?.liveSourcePage(pick.headers) }
     var preparingClip by remember(pick) { mutableStateOf(false) }
+    var private by remember(pick) { mutableStateOf(pick.privateFolder) }
     QualityPickerSheet(
+        saveChoice = { com.powerfast.downloader.vault.SaveChoice(private) { private = it } },
         preparingClip = preparingClip,
         onSaveLiveClip = p.manifest?.let { manifest ->
             { maxSeconds ->
@@ -194,8 +196,8 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
                     scope.launch {
                         val name = (if (maxSeconds == null) "live-" else "clip-") + System.currentTimeMillis()
                         try {
-                            AppGraph.streams.engine.startLiveClip(manifest, name, maxSeconds)
-                            onStarted(name)
+                            AppGraph.streams.engine.startLiveClip(manifest, if (private) StreamsHost.PRIVATE_PREFIX + name else name, maxSeconds)
+                            onStarted(name, private)
                             onDismiss()
                         } catch (e: kotlinx.coroutines.CancellationException) {
                             throw e
@@ -221,8 +223,8 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
         onDownload = { choice ->
             val name = pick.fileName?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: StreamsHost.defaultName(pick.url)
             scope.launch {
-                runCatching { AppGraph.streams.start(pick.url, pick.headers, choice.variant, choice.audio, choice.subtitles, name) }
-                    .onSuccess { onStarted(name) }
+                runCatching { AppGraph.streams.start(pick.url, pick.headers, choice.variant, choice.audio, choice.subtitles, name, private) }
+                    .onSuccess { onStarted(name, private) }
                     .onFailure { Platform.toast(context, context.getString(R.string.add_failed, it.message ?: it.javaClass.simpleName)) }
                 onDismiss()
             }
@@ -231,7 +233,7 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
         onRetry = { attempt++ },
         more = {
             // docs/ORIGINAL_IDEAS.md 3
-            if ((p.manifest?.variants?.size ?: 0) > 1) androidx.compose.material3.OutlinedButton(onClick = {
+            if (!private && (p.manifest?.variants?.size ?: 0) > 1) androidx.compose.material3.OutlinedButton(onClick = {
                 com.powerfast.downloader.ideas.openSharp(context, pick.url, pick.headers)
                 onDismiss()
             }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.id_sharp)) }

@@ -134,6 +134,8 @@ class IdeasOnDeviceTest {
 
     @Test fun nine_pictures_are_shown_without_the_film() {
         site.files["/lecture.mp4"] = asset("lecture.mp4")
+        // As fast as a good line: without it the phone's own buffers swallow parts that nobody asked for.
+        site.slow = 2_000_000
         val t = Look.taste(IdeaApp.core.far(site.url("/lecture.mp4")))
         assertEquals(9, t.shots.size)
         assertTrue(t.shots.all { it.picture.width > 100 })
@@ -330,22 +332,23 @@ class IdeasOnDeviceTest {
     }
 
     @Test fun every_screen_opens_in_arabic_and_english() {
+        // No open screen while the language changes: Android 13+ would build it anew at a moment of its own.
+        screen.close()
+        fun language(tag: String) = if (Build.VERSION.SDK_INT >= 33) app.getSystemService(android.app.LocaleManager::class.java).applicationLocales = android.os.LocaleList.forLanguageTags(tag)
+            else ins.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag)) }
         for (language in listOf("ar", "en")) {
-            ins.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language)) }
-            // Android 13+ changes the language in the background and builds open screens anew; let it finish.
-            val end = System.currentTimeMillis() + 15_000
-            var now = ""
-            while (now != language && System.currentTimeMillis() < end) { Thread.sleep(250); screen.onActivity { now = it.resources.configuration.locales[0].language } }
-            assertEquals(language, now)
-            Thread.sleep(1_000); ins.waitForIdleSync()
+            language(language)
+            val end = System.currentTimeMillis() + 5_000
+            while (Build.VERSION.SDK_INT >= 33 && app.resources.configuration.locales[0].language != language && System.currentTimeMillis() < end) Thread.sleep(100)
+            Thread.sleep(1_000)
             for (i in listOf<Idea?>(null) + Idea.entries) ActivityScenario.launch<R1abActivity>(R1ab.screenIntent(app, R1ab.ROUTE_IDEAS).putExtra(R1ab.EXTRA_TEXT, i?.name)).use { s ->
                 ins.waitForIdleSync(); Thread.sleep(400)
                 assertEquals("$language $i", androidx.lifecycle.Lifecycle.State.RESUMED, s.state)
-                s.onActivity { assertFalse("$language $i", it.isFinishing) }
+                s.onActivity { assertFalse("$language $i", it.isFinishing); assertEquals("$i", language, it.resources.configuration.locales[0].language) }
                 ins.uiAutomation.takeScreenshot()?.let { b -> File(app.getExternalFilesDir(null), "screens").apply { mkdirs() }.resolve("$language-${i ?: "list"}.png").outputStream().use { o -> b.compress(Bitmap.CompressFormat.PNG, 90, o) } }
             }
         }
-        ins.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList()) }
+        language("")
     }
 
     @Test fun the_tools_of_a_download_open() {

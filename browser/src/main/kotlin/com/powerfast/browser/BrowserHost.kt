@@ -16,6 +16,9 @@ interface BrowserHost {
 
 object BrowserDeps {
     @Volatile var host: BrowserHost? = null
+    /** "Public or private?" in the download sheet; set by the app in the main process, null = no choice shown. */
+    @Volatile var saveChoice: (@androidx.compose.runtime.Composable (private: Boolean, onChange: (Boolean) -> Unit) -> Unit)? = null
+
     /** Fetcher for ad-block lists; replace with an engine-backed "system" task when the contract offers one (ADR-018). */
     @Volatile var listFetcher: ListFetcher = HttpListFetcher
 

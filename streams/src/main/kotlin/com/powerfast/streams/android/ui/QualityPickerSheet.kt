@@ -76,11 +76,13 @@ fun QualityPickerSheet(
     preparingClip: Boolean = false,
     /** More ways to get this stream, above the download button. */
     more: @Composable () -> Unit = {},
+    /** Shown above the download button: where the file goes. */
+    saveChoice: @Composable () -> Unit = {},
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         QualityPickerContent(
             manifest, refusal, onDownload, onDismiss, showSubtitles, preferredLanguages, onRetry,
-            liveSourceHost, onOpenLivePage, onSaveLiveClip, preparingClip, more,
+            liveSourceHost, onOpenLivePage, onSaveLiveClip, preparingClip, more, saveChoice,
         )
     }
 }
@@ -146,6 +148,8 @@ fun QualityPickerContent(
     preparingClip: Boolean = false,
     /** More ways to get this stream, above the download button. */
     more: @Composable () -> Unit = {},
+    /** Shown above the download button: where the file goes. */
+    saveChoice: @Composable () -> Unit = {},
 ) {
     val context = LocalContext.current
     Column(
@@ -180,6 +184,7 @@ fun QualityPickerContent(
                         }
                     }
                 }
+                saveChoice()
                 Button(onClick = { onSaveLiveClip(maxSeconds) }, enabled = !preparingClip, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(if (preparingClip) R.string.pf_streams_clip_preparing else R.string.pf_streams_clip_save))
                 }
@@ -292,6 +297,7 @@ fun QualityPickerContent(
         }
         Text(stringResource(R.string.pf_streams_drm_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
+        saveChoice()
         val size = sizeOf(selected)
         more()
         Button(

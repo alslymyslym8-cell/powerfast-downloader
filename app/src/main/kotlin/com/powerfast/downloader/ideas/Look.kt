@@ -192,7 +192,21 @@ internal object Posters {
         return b
     }
 
+    private var ids: Set<Long>? = null
+
+    /** A download that left the list (deleted, or moved into the private folder) leaves no picture and no older copy. */
+    private fun forgetGone(l: List<DownloadItem>) {
+        val live = l.mapTo(HashSet()) { it.id }
+        if (live == ids) return
+        ids?.filter { it !in live }?.forEach { IdeaApp.core.forgetOld(it) }
+        ids = live
+        dir.listFiles()?.filter { it.name.removeSuffix(".jpg").toLongOrNull() !in live }?.forEach { it.delete() }
+        synchronized(made) { made.keys.retainAll(live) }
+        if (_now.value?.let { it.id !in live } == true) _now.value = null
+    }
+
     fun update(l: List<DownloadItem>) {
+        forgetGone(l)
         if (!wanted) return
         val i = l.filter { it.state == DownloadState.RUNNING && (it.totalBytes ?: 0) > 0 }.maxByOrNull { it.downloadedBytes.toDouble() / it.totalBytes!! }
         if (i == null) { _now.value = _now.value?.let { n -> l.firstOrNull { it.id == n.id && it.state == DownloadState.COMPLETED }?.let { Now(n.id, n.name, n.picture, cells(it)) } ?: n }; return }

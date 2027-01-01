@@ -26,6 +26,7 @@ fun performMenuAction(
         MenuAction.OPEN_WITH -> onOpenWith(item)
         MenuAction.OPEN_FOLDER -> ListPlatform.openFolder(context, item.destinationLabel)
         MenuAction.SHARE_FILE -> scope.launch { ListPlatform.shareFile(context, runCatching { vm.targetForUser(id, context) }.getOrNull(), item.mimeType) }
+        MenuAction.MOVE_PRIVATE -> com.powerfast.downloader.vault.PrivateActions.moveIn(context, id)
         MenuAction.PAUSE -> vm.pause(id)
         MenuAction.RESUME -> vm.resume(id)
         MenuAction.RETRY -> vm.retry(id)

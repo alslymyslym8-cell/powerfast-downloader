@@ -47,6 +47,7 @@ import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 
 /** From the quality picker; the headers of the page (they can hold a login) stay in memory only. */
 internal fun openSharp(c: android.content.Context, url: String, headers: Map<String, String>) {
@@ -108,7 +109,14 @@ internal object Sharp {
         Lab.hold(this)
         try {
             tell(true)
-            while (!stopped) { val p = x.next() ?: break; if (!w.fetch(p)) break; tell(true) }
+            val rule = kotlinx.coroutines.runBlocking { com.powerfast.downloader.AppGraph.api.settings.first().networkRule }
+            while (!stopped) {
+                // "Wi-Fi only" counts here too: wait until the network fits.
+                if (!com.powerfast.downloads.Downloads.networkSatisfies(Lab.app, rule)) { Thread.sleep(1_000); continue }
+                val p = x.next() ?: break
+                if (!w.fetch(p)) break
+                tell(true)
+            }
             if (stopped || !x.progress().done) { tell(false); return }
             // The joined film leaves the parts alone: somebody may be watching.
             val out = File(dir, "out").apply { mkdirs() }

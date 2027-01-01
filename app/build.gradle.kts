@@ -36,6 +36,7 @@ android {
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 36
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
         versionName = "0.9.0-rc1"
     }
@@ -181,6 +182,12 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
     // R1a increment 3: JVM tests of the list logic (test classpath only).
     testImplementation(libs.junit4)
+    // PrivateFolderOnDeviceTest: the app on an emulator (.github/workflows/private-folder-emulator.yml).
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }
 
 // The JitPack AAR omits license metadata. Use the license from the exact upstream tag.

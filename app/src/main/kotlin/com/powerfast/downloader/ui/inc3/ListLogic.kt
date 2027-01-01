@@ -280,7 +280,7 @@ object PaneLogic {
 /** Everything the row menu can offer (RowMenu.dc.html, C-0081…C-0088, C-0125). */
 enum class MenuAction {
     OPEN, OPEN_WITH, OPEN_FOLDER, SHARE_FILE, PAUSE, RESUME, RETRY, START_NOW, FORCE_START, REDOWNLOAD, EDIT, REFRESH_LINK, ADD_MIRROR,
-    HASH, COPY_LINK, SHARE_LINK, MOVE_TOP, MOVE_UP, MOVE_DOWN, MOVE_BOTTOM, SELECT, PROPERTIES, DELETE,
+    MOVE_PRIVATE, HASH, COPY_LINK, SHARE_LINK, MOVE_TOP, MOVE_UP, MOVE_DOWN, MOVE_BOTTOM, SELECT, PROPERTIES, DELETE,
 }
 
 object RowMenuLogic {
@@ -298,7 +298,7 @@ object RowMenuLogic {
     fun actionsFor(item: DownloadItem, queueIds: List<Long>, fileMissing: Boolean = false): List<MenuAction> = buildList {
         val done = item.state == DownloadState.COMPLETED
         if (done && !fileMissing) {
-            add(MenuAction.OPEN); add(MenuAction.OPEN_WITH); add(MenuAction.OPEN_FOLDER); add(MenuAction.SHARE_FILE); add(MenuAction.HASH)
+            add(MenuAction.OPEN); add(MenuAction.OPEN_WITH); add(MenuAction.OPEN_FOLDER); add(MenuAction.SHARE_FILE); add(MenuAction.MOVE_PRIVATE); add(MenuAction.HASH)
         }
         if (item.state in PAUSABLE) add(MenuAction.PAUSE)
         if (item.state == DownloadState.PAUSED) add(MenuAction.RESUME)

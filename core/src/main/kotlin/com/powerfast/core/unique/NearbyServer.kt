@@ -183,9 +183,9 @@ class DataLender(
         while (budget() > 0) {
             val n = i.read(b)
             if (n < 0) return
+            onBytes(n.toLong()) // spent once read, also if the other phone is gone
             o.write(b, 0, n)
             o.flush()
-            onBytes(n.toLong())
         }
         throw IOException("the lent amount is used up")
     }

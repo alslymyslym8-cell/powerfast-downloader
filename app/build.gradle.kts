@@ -130,6 +130,11 @@ android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("ge
 tasks.named("preBuild") { dependsOn(prepareOcrAssets) }
 
 dependencies {
+    // The app on an emulator (.github/workflows/home-phone-emulator.yml).
+    androidTestImplementation(libs.junit4)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0@aar")
     add(ocrModels.name, "tessdata:ara:1@traineddata")
     add(ocrModels.name, "tessdata:eng:1@traineddata")
@@ -166,9 +171,6 @@ dependencies {
     // PrivateFolderOnDeviceTest: the app on an emulator (.github/workflows/private-folder-emulator.yml).
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.test.core)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.ext.junit)
 }
 
 // The JitPack AAR omits license metadata. Use the license from the exact upstream tag.

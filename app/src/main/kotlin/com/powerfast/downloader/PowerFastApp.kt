@@ -57,6 +57,7 @@ class PowerFastApp : Application(), BrowserHost {
         AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
         com.powerfast.downloader.nearby.Nearby.init(this)
         com.powerfast.downloader.lab.Lab.init(this)
+        com.powerfast.downloader.sms.HomePhone.init(this)
         BrowserDeps.host = this
         BrowserDeps.saveChoice = { private, onChange -> com.powerfast.downloader.vault.SaveChoice(private, onChange) }
         // r1b (C-0176): the floating window also lists torrents and stream jobs.

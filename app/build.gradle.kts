@@ -118,7 +118,8 @@ dependencies {
     add(ocrModels.name, "tessdata:ara:1@traineddata")
     add(ocrModels.name, "tessdata:eng:1@traineddata")
     implementation(project(":core"))
-    implementation(project(":protocols-core"))
+    // Only the FTP part is used (X15); its SFTP library would bring duplicate files and licences to check.
+    implementation(project(":protocols-core")) { exclude(group = "com.github.mwiede") }
     implementation(libs.jsoup)
     implementation(libs.vosk) { exclude(group = "net.java.dev.jna") }
     implementation(libs.jna) { artifact { type = "aar" } }

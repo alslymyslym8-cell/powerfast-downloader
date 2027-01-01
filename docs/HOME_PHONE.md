@@ -1,7 +1,7 @@
 # Text your home phone
 
 You are out without internet. You send an SMS to the phone at home, it downloads the link on Wi-Fi and answers when the
-file is ready. Settings → Smart features → Text your home phone. Off by default.
+file is ready. Settings → Advanced download settings → Smart features → Text your home phone. Off by default.
 
 | You send | What happens |
 |---|---|

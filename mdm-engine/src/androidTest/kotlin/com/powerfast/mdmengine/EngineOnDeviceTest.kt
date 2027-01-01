@@ -40,7 +40,23 @@ class EngineOnDeviceTest {
 
     private fun waitFor(what: String, seconds: Int = 60, test: () -> Boolean) {
         repeat(seconds * 10) { if (test()) return; Thread.sleep(100) }
-        throw AssertionError("timed out waiting for $what")
+        throw AssertionError("timed out waiting for $what\n" + diagnosis())
+    }
+
+    /** What the engine left behind, for a failure's message: its files and the tail of its logs. No tokens. */
+    private fun diagnosis(): String = buildString {
+        appendLine("data folder: " + (data.list()?.sorted()?.joinToString() ?: "missing"))
+        appendLine("ipc.json exists: " + File(data, "ipc.json").exists())
+        data.walkTopDown().filter { it.isFile && (it.extension == "log" || it.parentFile?.name == "logs") }.forEach { f ->
+            appendLine("--- ${f.relativeTo(data)} (${f.length()} bytes)")
+            appendLine(runCatching { f.readText().takeLast(6000) }.getOrElse { "unreadable: $it" })
+        }
+        val logcat = runCatching {
+            ProcessBuilder("logcat", "-d", "-t", "400").redirectErrorStream(true).start().inputStream.bufferedReader().readText()
+        }.getOrDefault("")
+        appendLine("--- logcat (lines that mention the engine or a crash)")
+        logcat.lineSequence().filter { l -> listOf("pfmdm", "mdm", "rust", "panic", "FATAL", "DEBUG   ", "libc", "linker", "rustls", "platformverifier").any { it in l } }
+            .toList().takeLast(120).forEach { appendLine(it) }
     }
 
     /** A one-file HTTP server on loopback: GET and HEAD, no ranges. */

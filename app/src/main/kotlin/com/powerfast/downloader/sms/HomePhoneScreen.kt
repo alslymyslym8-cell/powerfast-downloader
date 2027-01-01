@@ -73,7 +73,7 @@ fun HomePhoneScreen(onBack: () -> Unit) {
         denied = !HomePhone.canReceive(context)
         if (!denied) save { HomePhone.setEnabled(true) } else tick++
     }
-    val sendPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { denied = !it; tick++ }
+    val sendPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { denied = !HomePhone.canSend(context); tick++ }
 
     R1abScaffold(title = stringResource(R.string.hp_title), onBack = onBack) {
         Note(stringResource(R.string.hp_note))
@@ -86,7 +86,7 @@ fun HomePhoneScreen(onBack: () -> Unit) {
             ClickRow(stringResource(R.string.hp_word), word, stringResource(R.string.hp_word_note), ltrValue = true) { ask = Ask.WORD }
             SwitchRow(stringResource(R.string.hp_on), on, enabled = on || (numbers.isNotEmpty() && word.isNotEmpty()), supporting = stringResource(R.string.hp_on_note)) { v ->
                 if (!v) save { HomePhone.setEnabled(false) }
-                else permissions.launch(if (replies == HomePhone.Replies.NEVER) arrayOf(Manifest.permission.RECEIVE_SMS) else arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.SEND_SMS))
+                else permissions.launch(if (replies == HomePhone.Replies.NEVER) arrayOf(Manifest.permission.RECEIVE_SMS) else arrayOf(Manifest.permission.RECEIVE_SMS) + HomePhone.sendPermissions)
             }
             if (denied) {
                 Text(stringResource(R.string.hp_denied), color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite })
@@ -94,7 +94,7 @@ fun HomePhoneScreen(onBack: () -> Unit) {
             }
             ClickRow(stringResource(R.string.hp_replies), stringResource(label(replies)), stringResource(R.string.hp_replies_note)) { ask = Ask.REPLIES }
             if (on && replies != HomePhone.Replies.NEVER && !remember(tick) { HomePhone.canSend(context) }) {
-                ClickRow(stringResource(R.string.hp_send_denied)) { sendPermission.launch(Manifest.permission.SEND_SMS) }
+                ClickRow(stringResource(R.string.hp_send_denied)) { sendPermission.launch(HomePhone.sendPermissions) }
             }
             if (on && !remember(tick) { context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName) }) {
                 ClickRow(stringResource(R.string.hp_battery), supporting = stringResource(R.string.hp_battery_note)) { open(context, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }

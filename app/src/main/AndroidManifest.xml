@@ -30,6 +30,8 @@
     <!-- "Text your home phone" (docs/HOME_PHONE.md). Asked for only when the user turns it on. -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Android 8.0 alone refuses to send an SMS without it. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" android:maxSdkVersion="26" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <application

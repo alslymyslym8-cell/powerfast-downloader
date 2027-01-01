@@ -22,6 +22,7 @@ file is ready. Settings → Advanced download settings → Smart features → Te
 
 - Android 13 and later may refuse the SMS permission to an app installed from a file until the user opens App info → ⋮ →
   "Allow restricted settings".
+- Android 8.0 alone also asks for the "phone" permission before it sends the answers. Later versions do not ask.
 - After a restart nothing arrives until the phone was unlocked once. After "Force stop" nothing arrives until the app is
   opened.
 - With battery optimisation on, Android may start the download a little later.

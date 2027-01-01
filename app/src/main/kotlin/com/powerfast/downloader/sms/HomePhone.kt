@@ -8,8 +8,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
 import android.provider.Telephony
 import android.telephony.SmsManager
+import android.util.Log
 import androidx.core.content.ContextCompat
 import com.powerfast.core.unique.DailyCount
 import com.powerfast.core.unique.TextOrder
@@ -95,7 +97,11 @@ object HomePhone {
 
     fun hasSms(context: Context): Boolean = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
     fun canReceive(context: Context): Boolean = granted(context, Manifest.permission.RECEIVE_SMS)
-    fun canSend(context: Context): Boolean = granted(context, Manifest.permission.SEND_SMS)
+    fun canSend(context: Context): Boolean = sendPermissions.all { granted(context, it) }
+
+    /** Android 8.0 alone also asks for the phone state before it sends an SMS. */
+    val sendPermissions: Array<String> =
+        if (Build.VERSION.SDK_INT == 26) arrayOf(Manifest.permission.SEND_SMS, Manifest.permission.READ_PHONE_STATE) else arrayOf(Manifest.permission.SEND_SMS)
     private fun granted(c: Context, p: String) = ContextCompat.checkSelfPermission(c, p) == PackageManager.PERMISSION_GRANTED
 
     fun setWord(w: String) = Lab.putSecret("sms_word", w.trim())
@@ -229,12 +235,13 @@ object HomePhone {
         try {
             @Suppress("DEPRECATION")
             val m = when {
-                sub >= 0 && android.os.Build.VERSION.SDK_INT >= 31 -> app.getSystemService(SmsManager::class.java).createForSubscriptionId(sub)
+                sub >= 0 && Build.VERSION.SDK_INT >= 31 -> app.getSystemService(SmsManager::class.java).createForSubscriptionId(sub)
                 sub >= 0 -> SmsManager.getSmsManagerForSubscriptionId(sub)
                 else -> SmsManager.getDefault()
             }
             m.sendMultipartTextMessage(to, null, m.divideMessage(message), null, null)
         } catch (e: Exception) {
+            Log.w("PowerFastSms", "answer not sent: ${if (e is SecurityException) e.message else e.javaClass.simpleName}")
             note(What.NO_REPLY, "")
         }
     }

@@ -40,3 +40,4 @@ include(":protocols-core") // D-109: FTP/FTPS/SFTP/WebDAV engines + Metalink, pu
 include(":media-core")   // D-109 / Directive §10: pure-JVM container inspection, subtitle conversion, container policy
 include(":media")        // D-109 / Directive §10: Android — MediaApi (Media3 Transformer, MediaMuxer, MediaCodec), media info sheet, convert dialog
 include(":mdm-bridge")    // Client for the Mister Download Manager engine (automation API over loopback), pure JVM
+include(":mdm-engine")    // The MDM engine as a native library (libpfmdm.so) + MdmNative

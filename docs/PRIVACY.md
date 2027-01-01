@@ -6,6 +6,8 @@ The same text is in the app: More → Privacy and about (Arabic and English, `r1
 - **On the device only:** download list, settings, event log, sign-in data (AES-GCM under an Android Keystore key).
 - **Connections:** only the servers of links the user adds, the user's proxy, torrent trackers/peers of torrents the user
   adds, and the update source the user configured — only when the update check is on.
+  archive.org gets a dead link only when the user presses "Look for a copy"; links with a token or login are never sent.
+  "Polite speed" times a connection to the server the download already uses, never another one.
 - **Never:** ads, trackers, analytics, accounts, personal-data collection, automatic crash upload.
 - **Data collected:** none. **Data shared:** none. **In transit:** https with certificate validation always;
   http only for links the user chose, and it can be switched off.

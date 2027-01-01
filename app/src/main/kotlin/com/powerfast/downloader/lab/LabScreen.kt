@@ -375,7 +375,7 @@ private fun SpeechTool(d: Doer) {
     Sounds.LANGUAGES.forEach { l ->
         val has = remember(job?.running, l, d.message, d.busy) { Sounds.has(l) }
         ClickRow(
-            java.util.Locale(l.code).let { it.getDisplayLanguage(context.resources.configuration.locales[0]) },
+            languageName(l.code),
             stringResource(if (has) R.string.uq_speech_remove else R.string.uq_speech_get, Fmt.num(l.megabytes)), enabled = job?.running != true && !d.busy,
         ) { d.run { if (has) Sounds.removeModel(l) else Sounds.getModel(l); null } }
     }
@@ -499,6 +499,9 @@ internal fun SoundJob(id: Long) {
     }
 }
 
+@Composable
+private fun languageName(code: String): String = java.util.Locale.forLanguageTag(code).getDisplayLanguage(androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
+
 /** The sound tools of one finished download. */
 @Composable
 internal fun SoundTools(item: com.powerfast.model.DownloadItem) {
@@ -513,7 +516,7 @@ internal fun SoundTools(item: com.powerfast.model.DownloadItem) {
     val ready = remember(job?.running) { Sounds.LANGUAGES.filter { Sounds.has(it) } }
     Note(stringResource(if (ready.isEmpty()) R.string.uq_speech_need else R.string.uq_speech_make))
     Buttons {
-        ready.forEach { l -> OutlinedButton(enabled = free, onClick = { d.run { Sounds.listen(item, l); null } }) { Text(stringResource(R.string.uq_speech_in, java.util.Locale(l.code).let { it.getDisplayLanguage(LocalContext.current.resources.configuration.locales[0]) })) } }
+        ready.forEach { l -> OutlinedButton(enabled = free, onClick = { d.run { Sounds.listen(item, l); null } }) { Text(stringResource(R.string.uq_speech_in, languageName(l.code))) } }
         if (sound) Action(R.string.uq_songs_find, free) { d.run { Sounds.recognise(item); null } }
         if (name.endsWith(".mp3") && item.url.startsWith("http")) Action(R.string.uq_ads_cut, free) { d.run { Sounds.cutAds(item); null } }
     }

@@ -160,6 +160,10 @@ internal fun OptionsPanel(c: BrowserController) {
             MenuRow(stringResource(R.string.bookmark_toggle)) { c.bookmarkCurrent(); close() }
             MenuRow(stringResource(R.string.find_in_page)) { c.findOpen = true; close() }
             MenuRow(stringResource(R.string.uq_page_save), stringResource(R.string.uq_page_save_sub)) { c.savePageAsOneFile(); close() }
+            if (prefs.recordCalls && (t.callTracks > 0 || c.recordingTab != null)) {
+                MenuRow(stringResource(if (c.recordingTab != null) R.string.uq_call_stop else R.string.uq_call_record), stringResource(R.string.uq_call_record_sub)) { c.recordCall(t); close() }
+            }
+            if (c.unsavedCall != null) MenuRow(stringResource(R.string.uq_call_save)) { c.saveCall(); close() }
             SwitchRow(stringResource(R.string.desktop_mode), t.desktop, stringResource(R.string.desktop_mode_sub)) { c.toggleDesktop() }
             SwitchRow(stringResource(R.string.site_javascript), cfg?.javascript == true) { c.toggleSiteJavascript() }
             SwitchRow(stringResource(R.string.site_block_images), cfg?.blockImages == true) { c.toggleSiteImages() }
@@ -171,6 +175,7 @@ internal fun OptionsPanel(c: BrowserController) {
         MenuRow(stringResource(R.string.new_incognito_tab)) { c.newTab(null, true, false); close() }
         MenuRow(stringResource(R.string.bookmarks)) { c.screen = Screen.BOOKMARKS; close() }
         MenuRow(stringResource(R.string.history)) { c.screen = Screen.HISTORY; close() }
+        if (prefs.keepVisits) MenuRow(stringResource(R.string.uq_visits), stringResource(R.string.uq_visits_sub)) { c.screen = Screen.VISITS; close() }
         MenuRow(stringResource(R.string.adblock_title), stringResource(R.string.blocked_total, prefs.blockedTotal)) { c.openSettings(BrowserSettingsSection.ADBLOCK); close() }
         MenuRow(stringResource(R.string.site_permissions)) { c.openSettings(BrowserSettingsSection.SITES); close() }
         MenuRow(stringResource(R.string.settings)) { c.openSettings(); close() }

@@ -18,4 +18,27 @@
     <string name="uq_link_page">The link gives a web page instead of the file.</string>
     <string name="uq_link_server">The site answers with an error right now.</string>
     <string name="uq_link_other">The file has a different size from the one the browser saw.</string>
+    <string name="uq_visits_title">Browsing archive and call recorder</string>
+    <string name="uq_visits">Kept pages</string>
+    <string name="uq_visits_sub">Search everything you have read</string>
+    <string name="uq_visits_on">Keep the pages I visit</string>
+    <string name="uq_visits_on_sub">Kept only on your phone, to search later. Private tabs and pages with a password field are never kept.</string>
+    <string name="uq_visits_never">Sites that are never kept</string>
+    <string name="uq_visits_mb">%1$d MB</string>
+    <string name="uq_visits_search">Words from the page</string>
+    <string name="uq_visits_keep">Keep forever</string>
+    <string name="uq_visits_unkeep">Kept forever. Press to undo</string>
+    <string name="uq_visits_live">Open the live page</string>
+    <string name="uq_visits_clear">Delete all</string>
+    <string name="uq_visits_clear_body">All kept pages will be deleted from this phone.</string>
+    <string name="uq_call_on">Web call recorder</string>
+    <string name="uq_call_on_sub">Adds a record button to the menu when a page shows a call or a live WebRTC stream. Reload the page after turning it on.</string>
+    <string name="uq_call_record">Record the call</string>
+    <string name="uq_call_record_sub">Tell the others first. The law may require their consent.</string>
+    <string name="uq_call_stop">Stop and save the recording</string>
+    <string name="uq_call_save">Save the last recording</string>
+    <string name="uq_call_started">Recording</string>
+    <string name="uq_call_touch">Recording without sound. Touch the page once and start again.</string>
+    <string name="uq_call_saved">Recording saved</string>
+    <string name="uq_call_failed">The recording did not start</string>
 </resources>

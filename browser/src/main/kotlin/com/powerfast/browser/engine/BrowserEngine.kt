@@ -55,6 +55,8 @@ data class TabConfig(
     val desktop: Boolean,
     val darken: Boolean,
     val captureMedia: Boolean,
+    /** X25: load the call recorder script. */
+    val recordCalls: Boolean = false,
 )
 
 class EngineUnavailableException(message: String, cause: Throwable? = null) : Exception(message, cause)
@@ -79,6 +81,9 @@ interface EngineTab {
 
     /** The page with its pictures and styles as MHTML in [file]; false when WebView could not save it. */
     fun savePage(file: java.io.File, onDone: (Boolean) -> Unit) { onDone(false) }
+
+    /** X25: starts or ends the recording of the call in this page. */
+    fun recordCall(on: Boolean) {}
     fun onPause()
     fun onResume()
     fun destroy()
@@ -112,6 +117,7 @@ interface EngineTabListener {
     fun onRequestObserved(url: String, isMainFrame: Boolean, method: String?, headers: Map<String, String>?, blocked: Boolean) {}
     /** Any thread. A message from the injected sniffer script. */
     fun onScriptMessage(json: String, isMainFrame: Boolean) {}
+    fun onCall(event: com.powerfast.browser.logic.CallEvent) {}
     fun onDownloadRequested(info: DownloadInfo) {}
     /** A page asked for a new window; [url] is the first URL it navigated to. */
     fun onNewWindow(url: String, isUserGesture: Boolean) {}

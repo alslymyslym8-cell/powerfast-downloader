@@ -68,7 +68,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-enum class Screen { BROWSER, BOOKMARKS, HISTORY, ADBLOCK, SITES, SETTINGS, NETWORK, ABOUT }
+enum class Screen { BROWSER, BOOKMARKS, HISTORY, ADBLOCK, SITES, SETTINGS, NETWORK, ABOUT, VISITS }
 
 data class AuthRequest(val host: String, val realm: String?, val retry: Boolean, val proceed: (String, String) -> Unit, val cancel: () -> Unit)
 data class NewWindowRequest(val url: String, val incognito: Boolean)
@@ -385,6 +385,7 @@ class BrowserController internal constructor(internal val session: BrowserSessio
             desktop = t.desktop,
             darken = p.webDarkMode.darken(systemDark()),
             captureMedia = p.captureMedia,
+            recordCalls = p.recordCalls,
         )
     }
 
@@ -533,6 +534,85 @@ class BrowserController internal constructor(internal val session: BrowserSessio
             }
         }
         runCatching { session.savePage.launch(FileNames.sanitize("$title.html")) }.onFailure { say(R.string.uq_page_failed) }
+    }
+
+    // ---------- R22: visited pages kept for searching ----------
+
+    val visits by lazy { com.powerfast.core.unique.VisitArchive(java.io.File(ctx.filesDir, "visits")) { settings.current.keepVisitsMb.toLong() shl 20 } }
+
+    private fun keepVisit(t: TabState, url: String) {
+        val s = settings.current
+        val never = s.keepVisitsNever.split('\n', ',', ' ').filter { it.isNotBlank() }
+        if (!s.keepVisits || t.incognito || !com.powerfast.core.unique.VisitArchive.allowed(url, never)) return
+        scope.launch {
+            kotlinx.coroutines.delay(4_000) // pages that build themselves need a moment; short visits are not kept
+            val page = t.engineTab ?: return@launch
+            if (t.url != url || t.loading || page.currentUrl() != url || !settings.current.keepVisits) return@launch
+            val f = java.io.File(ctx.cacheDir, "visit-${System.nanoTime()}.mht")
+            val title = t.title
+            page.savePage(f) { ok ->
+                scope.launch(Dispatchers.IO) {
+                    try { if (ok && f.length() in 1..(30L shl 20)) visits.add(url, title, f.readBytes(), System.currentTimeMillis(), never) } catch (e: Exception) { } catch (e: OutOfMemoryError) { } finally { f.delete() }
+                }
+            }
+        }
+    }
+
+    // ---------- X25: call recorder ----------
+
+    private class CallFile(val tab: TabState, val file: java.io.File) { val out = file.outputStream(); var next = 0; var broken = false }
+    private var call: CallFile? = null
+    val recordingTab: TabState? get() = callTab
+    private var callTab by mutableStateOf<TabState?>(null)
+    /** A finished recording that has no place yet. */
+    var unsavedCall by mutableStateOf<java.io.File?>(null)
+        private set
+
+    fun recordCall(t: TabState) {
+        if (call != null) { call?.tab?.engineTab?.recordCall(false); return }
+        if (t.sniffer.pageUsesEme) { say(R.string.media_protected_short); return }
+        unsavedCall?.delete(); unsavedCall = null
+        ctx.cacheDir.listFiles { f -> f.name.startsWith("call-") }?.forEach { it.delete() }
+        call = CallFile(t, java.io.File(ctx.cacheDir, "call-${System.currentTimeMillis()}.webm"))
+        callTab = t
+        t.engineTab?.recordCall(true)
+        // No answer means that the call ended in the meantime.
+        scope.launch { kotlinx.coroutines.delay(5_000); if (call?.tab === t && call?.next == 0) endCall() }
+    }
+
+    private fun onCallEvent(t: TabState, e: com.powerfast.browser.logic.CallEvent) {
+        if (e is com.powerfast.browser.logic.CallEvent.Tracks) { t.callTracks = e.count; return }
+        val c = call?.takeIf { it.tab === t } ?: return
+        when (e) {
+            is com.powerfast.browser.logic.CallEvent.Started -> say(if (e.sound) R.string.uq_call_started else R.string.uq_call_touch)
+            is com.powerfast.browser.logic.CallEvent.Data -> if (!c.broken) {
+                // A few hundred KB each second; a gap would make the rest unreadable, so it ends the file there.
+                if (e.number != c.next) c.broken = true else try { c.out.write(e.bytes); c.next++ } catch (x: java.io.IOException) { c.broken = true; t.engineTab?.recordCall(false) }
+            }
+            else -> endCall()
+        }
+    }
+
+    private fun endCall() {
+        val c = call ?: return
+        call = null
+        callTab = null
+        runCatching { c.out.close() }
+        if (c.file.length() == 0L) { c.file.delete(); say(R.string.uq_call_failed); return }
+        unsavedCall = c.file
+        saveCall()
+    }
+
+    fun saveCall() {
+        val f = unsavedCall ?: return
+        session.onCallPicked = { uri ->
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri, "wt")!!.use { o -> f.inputStream().use { it.copyTo(o) } } }.isSuccess }
+                if (ok) { f.delete(); if (unsavedCall == f) unsavedCall = null }
+                say(if (ok) R.string.uq_call_saved else R.string.uq_page_failed)
+            }
+        }
+        runCatching { session.saveCall.launch(f.name) }.onFailure { say(R.string.uq_page_failed) }
     }
 
     /** X05: the link test of the open confirmation sheet; null = not tested or good. */
@@ -695,6 +775,8 @@ class BrowserController internal constructor(internal val session: BrowserSessio
         private fun bump() { t.snifferVersion++ }
 
         override fun onPageStarted(url: String) {
+            t.callTracks = 0
+            if (call?.tab === t) endCall()
             t.secureUrl = null
             if (t.submittedSearch?.url != url) t.submittedSearch = null
             val newSite = Urls.siteKey(url) != Urls.siteKey(t.url)
@@ -734,6 +816,7 @@ class BrowserController internal constructor(internal val session: BrowserSessio
             t.canBack = t.engineTab?.canGoBack() == true
             t.canForward = t.engineTab?.canGoForward() == true
             recordHistory(t, url)
+            keepVisit(t, url)
             saveTabs()
         }
 
@@ -778,6 +861,8 @@ class BrowserController internal constructor(internal val session: BrowserSessio
             if (changed) ui { bump(); if (kind.isManifest) inspect(t, url, kind) }
             else if (kind == MediaKind.SEGMENT) ui { bump() }
         }
+
+        override fun onCall(event: com.powerfast.browser.logic.CallEvent) { ui { onCallEvent(t, event) } }
 
         override fun onScriptMessage(json: String, isMainFrame: Boolean) {
             val r = ScriptReports.parse(json) ?: return

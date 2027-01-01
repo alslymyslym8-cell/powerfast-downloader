@@ -38,6 +38,7 @@ import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.powerfast.browser.logic.LongPressScript
+import com.powerfast.browser.logic.CallEvent
 import com.powerfast.browser.logic.ScriptAuth
 import java.io.ByteArrayInputStream
 import java.util.concurrent.Executor
@@ -50,6 +51,8 @@ import java.util.concurrent.Executor
 class WebViewEngine(private val activity: Activity) : BrowserEngine {
     private val main = Handler(Looper.getMainLooper())
     private val script: String by lazy { activity.assets.open("pf_sniffer.js").bufferedReader().use { it.readText() } }
+
+    private val recorder: String by lazy { activity.assets.open("pf_recorder.js").bufferedReader().use { it.readText() } }
 
     /**
      * True while a configured proxy could not be applied, or before the proxy setting is known: every request
@@ -187,7 +190,10 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
 
     private class Bridge(private val listener: EngineTabListener, private val token: String) {
         @JavascriptInterface
-        fun postMessage(message: String?) { if (ScriptAuth.isAuthentic(message, token)) listener.onScriptMessage(message!!, false) }
+        fun postMessage(message: String?) {
+            CallEvent.parse(message, token)?.let { e -> Handler(Looper.getMainLooper()).post { listener.onCall(e) }; return }
+            if (ScriptAuth.isAuthentic(message, token)) listener.onScriptMessage(message!!, false)
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
@@ -205,6 +211,10 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         /** BUG-BROWSER-0.3.0 #8: only reports carrying this tab's token are accepted. */
         private val token = ScriptAuth.newToken()
         private val tabScript: String by lazy { ScriptAuth.scriptWithToken(script, token) }
+        private var recorderHandler: ScriptHandler? = null
+        /** Frames with a call and how many tracks each has; the one being recorded. */
+        private val calls = java.util.WeakHashMap<androidx.webkit.JavaScriptReplyProxy, Int>()
+        private var recorded: androidx.webkit.JavaScriptReplyProxy? = null
         private var touchX = Float.NaN
         private var touchY = Float.NaN
 
@@ -230,7 +240,8 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             CookieManager.getInstance().setAcceptThirdPartyCookies(wv, false)
             applyConfig(config)
             if (capabilities.webMessageListener) {
-                WebViewCompat.addWebMessageListener(wv, BRIDGE, setOf("*")) { _, message, _, isMainFrame, _ ->
+                WebViewCompat.addWebMessageListener(wv, BRIDGE, setOf("*")) { _, message, _, isMainFrame, reply ->
+                    CallEvent.parse(message.data, token)?.let { e -> onCallMessage(e, reply); return@addWebMessageListener }
                     message.data?.let { if (ScriptAuth.isAuthentic(it, token)) listener.onScriptMessage(it, isMainFrame) }
                 }
             } else {
@@ -254,6 +265,24 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
             } else {
                 scriptHandler?.remove(); scriptHandler = null
             }
+            if (config.recordCalls && config.javascript) {
+                if (recorderHandler == null) recorderHandler = WebViewCompat.addDocumentStartJavaScript(wv, ScriptAuth.scriptWithToken(recorder, token), setOf("*"))
+            } else {
+                recorderHandler?.remove(); recorderHandler = null
+            }
+        }
+
+        private fun onCallMessage(e: CallEvent, from: androidx.webkit.JavaScriptReplyProxy) {
+            if (e is CallEvent.Tracks) { calls[from] = e.count; listener.onCall(CallEvent.Tracks(calls.values.maxOrNull() ?: 0)) } else if (from == recorded) listener.onCall(e)
+        }
+
+        override fun recordCall(on: Boolean) {
+            if (destroyed) return
+            val order = if (on) "pfrec:start" else "pfrec:stop"
+            if (capabilities.webMessageListener) {
+                if (on) recorded = calls.maxByOrNull { it.value }?.key
+                runCatching { recorded?.postMessage(order) }
+            } else wv.evaluateJavascript("document.dispatchEvent(new CustomEvent('pfrec',{detail:'$order'}))", null)
         }
 
         private fun injectFallback() {

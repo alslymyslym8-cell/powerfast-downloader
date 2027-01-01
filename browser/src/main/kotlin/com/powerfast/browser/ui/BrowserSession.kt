@@ -52,6 +52,11 @@ class BrowserSession(internal val activity: ComponentActivity, private val edgeT
         if (uri != null) onPagePicked?.invoke(uri)
     }
 
+    internal var onCallPicked: ((Uri) -> Unit)? = null
+    internal val saveCall = activity.registerForActivityResult(ActivityResultContracts.CreateDocument("video/webm")) { uri ->
+        if (uri != null) onCallPicked?.invoke(uri)
+    }
+
     fun controller(): BrowserController = activeController ?: BrowserController(this, scope).also {
         activeController = it
         BrowserDebugHooks.attach(it)

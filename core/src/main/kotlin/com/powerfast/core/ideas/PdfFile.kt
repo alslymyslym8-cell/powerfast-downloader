@@ -22,7 +22,7 @@ class PdfFile(private val site: RangeReader) {
 
     // ---- reading through a small store, so that neighbouring parts cost one request ----
 
-    private val blocks = object : LinkedHashMap<Long, ByteArray>(16, 0.75f, true) { override fun removeEldestEntry(e: Map.Entry<Long, ByteArray>) = size > 128 }
+    private val blocks = object : LinkedHashMap<Long, ByteArray>(16, 0.75f, true) { override fun removeEldestEntry(e: Map.Entry<Long, ByteArray>) = size > 512 }
 
     private fun bytes(from: Long, want: Int): ByteArray {
         val length = minOf(want.toLong(), site.size - from).toInt()
@@ -35,7 +35,7 @@ class PdfFile(private val site: RangeReader) {
             if (b == null) {
                 // All missing neighbours in one request.
                 var e = k
-                while (e < last && blocks[e + 1] == null && e - k < 511) e++
+                while (e < last && blocks[e + 1] == null && e - k < 4095) e++
                 val a = k * BLOCK; val n = (minOf((e + 1) * BLOCK, site.size) - a).toInt()
                 val all = site.read(a, n); fetched += n
                 for (x in k..e) { val o = ((x - k) * BLOCK).toInt(); val part = all.copyOfRange(o, minOf(all.size, o + BLOCK.toInt())); put(part, x * BLOCK, out, from); blocks[x] = part }
@@ -318,6 +318,8 @@ class PdfFile(private val site: RangeReader) {
         repeat(60) {
             for (k in INHERIT) node[k]?.let { got[k] = it }
             val kids = get(node["Kids"]) as? List<*> ?: return node + got.filterKeys { it !in node }
+            // A list with as many entries as pages has one page each: no need to look at the others.
+            if ((get(node["Count"]) as? Number)?.toInt() == kids.size && dict(kids.getOrNull(skip))?.get("Kids") == null) { node = dict(kids.getOrNull(skip)) ?: throw IOException("this PDF has no page ${n + 1}"); skip = 0; return@repeat }
             node = kids.asSequence().mapNotNull { dict(it) }.firstOrNull { k ->
                 val c = if (k["Kids"] == null) 1 else (get(k["Count"]) as? Number)?.toInt() ?: 0
                 if (skip < c) true else { skip -= c; false }
@@ -462,7 +464,7 @@ class PdfFile(private val site: RangeReader) {
     }
 
     companion object {
-        private const val BLOCK = 32L * 1024
+        private const val BLOCK = 8L * 1024
         private const val MAX_PART = 32 shl 20
         private const val MAX_OUT = 400 shl 20
         private val WIN = charset("windows-1252")

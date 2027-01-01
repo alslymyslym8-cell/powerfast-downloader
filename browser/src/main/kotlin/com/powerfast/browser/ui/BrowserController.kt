@@ -488,6 +488,9 @@ class BrowserController internal constructor(internal val session: BrowserSessio
 
     // ---------- downloads ----------
 
+    /** The choice in the open confirmation sheet: the private folder instead of public storage. */
+    var savePrivate by mutableStateOf(false)
+
     fun offerDownload(c: DownloadCandidate) {
         if (!c.protection.downloadable) { say(R.string.media_protected_short); return }
         if (!Urls.isHttp(c.url)) { say(R.string.download_scheme_unsupported); return }
@@ -496,6 +499,7 @@ class BrowserController internal constructor(internal val session: BrowserSessio
         val siteKey = if (privateTab) null else Urls.siteKey(c.url)
         val consent = siteKey?.let { sitePerms[it]?.cookieConsent } ?: "ASK"
         linkProblem = null
+        savePrivate = false
         pendingDownload = PendingDownload(
             c, siteKey, consent == "ALLOW", Urls.host(c.url) ?: "",
             tab?.id, session.recovery?.id, privateTab,
@@ -682,10 +686,11 @@ class BrowserController internal constructor(internal val session: BrowserSessio
             scope.launch(Dispatchers.IO) { db.sites().put(next) }
         }
         val cookie = if (sendCookies) engine.cookiesFor(p.candidate.url, p.incognito) else null
+        val private = savePrivate
         scope.launch {
             try {
                 if (target == null) {
-                    DownloadHandOff(api).add(p.candidate.copy(fileName = fileName), cookie, sendCookies)
+                    DownloadHandOff(api).add(p.candidate.copy(fileName = fileName), cookie, sendCookies, private)
                     say(R.string.download_added, fileName)
                 } else {
                     if (recovering) return@launch

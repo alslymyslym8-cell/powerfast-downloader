@@ -8,6 +8,9 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
 
+    <!-- Opening the private folder with a fingerprint (optional, switched on by the user). -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
     <!-- "Phones nearby" (X13, X14, R19). Each one is asked for only when its button is pressed. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

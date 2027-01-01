@@ -59,6 +59,7 @@ class PowerFastApp : Application(), BrowserHost {
         com.powerfast.downloader.lab.Lab.init(this)
         com.powerfast.downloader.sms.HomePhone.init(this)
         BrowserDeps.host = this
+        BrowserDeps.saveChoice = { private, onChange -> com.powerfast.downloader.vault.SaveChoice(private, onChange) }
         // r1b (C-0176): the floating window also lists torrents and stream jobs.
         BrowserDeps.extraTransfers = com.powerfast.downloader.integration.OverlayTransfers.flow(AppGraph.torrentWork.engine.torrents, AppGraph.streams.entries)
         // FR-221 floating window: start or stop the overlay service according to its saved setting.

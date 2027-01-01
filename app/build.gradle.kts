@@ -168,6 +168,9 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
     // R1a increment 3: JVM tests of the list logic (test classpath only).
     testImplementation(libs.junit4)
+    // PrivateFolderOnDeviceTest: the app on an emulator (.github/workflows/private-folder-emulator.yml).
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
 }
 
 // The JitPack AAR omits license metadata. Use the license from the exact upstream tag.

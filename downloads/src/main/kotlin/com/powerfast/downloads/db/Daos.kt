@@ -149,6 +149,9 @@ abstract class EventDao {
     @Query("SELECT * FROM event_log WHERE taskId = :taskId AND code = :code ORDER BY id DESC LIMIT 1")
     abstract fun latest(taskId: Long, code: String): EventEntity?
 
+    @Query("DELETE FROM event_log WHERE taskId = :taskId")
+    abstract fun deleteFor(taskId: Long)
+
     @Query("SELECT COUNT(*) FROM event_log")
     abstract fun count(): Int
 

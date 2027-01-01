@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The private folder (password-protected downloads). -->
+<resources>
+    <string name="private_title">المجلد الخاص</string>
+    <string name="private_sec_note">ملفات لا تظهر إلا داخل التطبيق وبكلمة مرور</string>
+    <string name="private_where">أين تريد الحفظ؟</string>
+    <string name="private_public">المجلد العام</string>
+    <string name="private_public_note">يظهر في الملفات والمعرض</string>
+    <string name="private_private_note">داخل هذا التطبيق فقط، بكلمة مرور</string>
+    <string name="private_added">أُضيف إلى المجلد الخاص</string>
+    <string name="private_notification">تنزيل خاص</string>
+    <string name="private_not_torrents">تُحفظ التورنتات في المجلد العام. بعد اكتمالها يمكنك إضافة ملفاتها إلى المجلد الخاص.</string>
+    <string name="private_intro">الملفات التي تحفظها هنا لا تظهر في مدير الملفات ولا في المعرض. تفتحها داخل هذا التطبيق فقط بكلمة المرور.</string>
+    <string name="private_warning">احفظ كلمة المرور جيداً: لا يمكن استرجاعها، بل مسحها مع الملفات فقط. حذف التطبيق أو مسح بياناته يحذف الملفات الخاصة أيضاً.</string>
+    <string name="private_create">تعيين كلمة مرور</string>
+    <string name="private_change">تغيير كلمة المرور</string>
+    <string name="private_password">كلمة المرور</string>
+    <string name="private_password_again">كلمة المرور مرة أخرى</string>
+    <string name="private_old_password">كلمة المرور الحالية</string>
+    <string name="private_too_short">%1$s أحرف على الأقل</string>
+    <string name="private_differs">كلمتا المرور غير متطابقتين</string>
+    <string name="private_wrong">كلمة المرور خاطئة</string>
+    <string name="private_wait">محاولات خاطئة كثيرة. حاول مرة أخرى بعد %1$s ثانية.</string>
+    <string name="private_unlock">فتح</string>
+    <string name="private_use_password">استخدام كلمة المرور</string>
+    <string name="private_fingerprint">فتح ببصمة الإصبع</string>
+    <string name="private_fingerprint_on">السماح بالفتح ببصمة الإصبع</string>
+    <string name="private_fingerprint_off">إيقاف الفتح ببصمة الإصبع</string>
+    <string name="private_fingerprint_note">أي بصمة محفوظة في هذا الهاتف ستفتحه</string>
+    <string name="private_forgot">نسيت كلمة المرور؟</string>
+    <string name="private_forgot_note">لا يمكن استرجاع كلمة المرور. يمكنك مسحها فقط، وهذا يحذف كل ملفات المجلد الخاص نهائياً.</string>
+    <string name="private_erase">حذف كل شيء</string>
+    <string name="private_erased">مُسح المجلد الخاص</string>
+    <string name="private_lock_now">قفل الآن</string>
+    <string name="private_options">خيارات</string>
+    <string name="private_add">إضافة ملفات من الهاتف</string>
+    <string name="private_empty">لا يوجد شيء بعد. اختر المجلد الخاص عند بدء التنزيل، أو أضف ملفات من الهاتف.</string>
+    <string name="private_uninstall_note">حذف التطبيق أو مسح بياناته يحذف هذه الملفات. انقل ما تريد الاحتفاظ به إلى المجلد العام أولاً.</string>
+    <string name="private_move_in">نقل إلى المجلد الخاص</string>
+    <string name="private_move_out">نقل إلى المجلد العام</string>
+    <string name="private_moved_in">نُقل إلى المجلد الخاص</string>
+    <string name="private_moved_out">حُفظ في المجلد العام: %1$s</string>
+    <string name="private_original_stays">تمت الإضافة. لم يسمح أندرويد بحذف الأصل، فاحذفه بنفسك.</string>
+    <string name="private_set_first">عيّن كلمة مرور للمجلد الخاص أولاً</string>
+    <string name="private_failed">لم ينجح ذلك: %1$s</string>
+    <string name="private_delete_note">حذف %1$s نهائياً؟</string>
+    <string name="private_cannot_show">لا يمكن عرض هذا الملف هنا</string>
+    <string name="private_open_elsewhere">فتح بتطبيق آخر</string>
+</resources>

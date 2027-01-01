@@ -170,6 +170,8 @@ data class AddRequest(
     val proxyName: String? = null,
     /** Duplicate-link policy for this add; null = the setting (an interactive ASK has already asked). */
     val onDuplicate: ConflictPolicy? = null,
+    /** Save into the private folder: never listed in [DownloadsApi.downloads], never in public storage. */
+    val privateFolder: Boolean = false,
 )
 
 data class Settings(
@@ -204,6 +206,8 @@ data class Settings(
 /** Everything the UI may ask of the download service. Implemented in :downloads. */
 interface DownloadsApi {
     val downloads: Flow<List<DownloadItem>>
+    /** Unfinished downloads for the private folder; they are not in [downloads]. Finished ones are in the folder only. */
+    val privateDownloads: Flow<List<DownloadItem>> get() = kotlinx.coroutines.flow.flowOf(emptyList())
     val settings: Flow<Settings>
     suspend fun probe(url: String, headers: Map<String, String> = emptyMap()): ProbeResult
     suspend fun add(request: AddRequest): Long

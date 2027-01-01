@@ -115,6 +115,8 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
     var onComplete by rememberSaveable { mutableStateOf("") }
     var wifiOnly by rememberSaveable { mutableStateOf(false) }
     var startPaused by rememberSaveable { mutableStateOf(false) }
+    /** Everything in this batch goes to the private folder. */
+    var private by rememberSaveable { mutableStateOf(false) }
     var force by rememberSaveable { mutableStateOf(false) }
     var more by rememberSaveable { mutableStateOf(false) }
     var loaded by rememberSaveable { mutableStateOf(false) }
@@ -313,6 +315,9 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
             )
         }
 
+        com.powerfast.downloader.vault.SaveChoice(private) { private = it }
+        if (private) Text(stringResource(R.string.private_not_torrents), style = MaterialTheme.typography.bodySmall)
+
         progress?.let { (done, total) ->
             LinearProgressIndicator(progress = { if (total == 0) 0f else done.toFloat() / total }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
             Text(stringResource(R.string.r1ab_batch_progress, n(done), n(total)), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
@@ -340,6 +345,7 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
                             proxyName = proxy.takeIf { it.isNotEmpty() },
                             // Several links at once cannot ask one by one: an existing link is skipped and counted.
                             onDuplicate = ConflictPolicy.SKIP,
+                            privateFolder = private,
                         )
                     }
                     val options = TaskOptions(
@@ -363,7 +369,7 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
                                 // Details (bug-discovery STREAM_DETAIL), never as a plain playlist file.
                                 if (line.kind != LinkLines.Kind.MAGNET && !pickerOpened &&
                                     com.powerfast.downloader.integration.StreamHandoff.isManifest(url, null, line.fileName)) {
-                                    com.powerfast.downloader.integration.StreamHandoff.openPicker(context, com.powerfast.downloader.integration.StreamHandoff.Pending(url, request(url).headers, line.fileName))
+                                    com.powerfast.downloader.integration.StreamHandoff.openPicker(context, com.powerfast.downloader.integration.StreamHandoff.Pending(url, request(url).headers, line.fileName, private))
                                     pickerOpened = true
                                     added++
                                     progress = (i + 1) to todo.size

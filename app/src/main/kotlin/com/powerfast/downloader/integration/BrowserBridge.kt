@@ -78,7 +78,7 @@ internal object BridgeProtocol {
 
 /** HLS/DASH links handed over from the browser: kept in memory until the picker opens (never in an intent). */
 object StreamHandoff {
-    data class Pending(val url: String, val headers: Map<String, String>, val fileName: String?)
+    data class Pending(val url: String, val headers: Map<String, String>, val fileName: String?, val privateFolder: Boolean = false)
 
     private val pending = ConcurrentHashMap<Long, Pending>()
     private val random = java.security.SecureRandom()
@@ -124,7 +124,7 @@ class LocalBrowserDownloads(private val context: Context, private val api: Downl
         val name = request.fileName
         if (StreamHandoff.isManifest(url, mimeType, name) ||
             (StreamRouting.worthSniffing(url, name, mimeType) && AppGraph.streams.sniff(url, request.headers) != null)) {
-            StreamHandoff.openPicker(context, StreamHandoff.Pending(url, request.headers, name))
+            StreamHandoff.openPicker(context, StreamHandoff.Pending(url, request.headers, name, request.privateFolder))
             return 0
         }
         return api.add(request)

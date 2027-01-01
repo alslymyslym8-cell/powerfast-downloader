@@ -30,6 +30,8 @@ import com.powerfast.downloads.DownloadsRuntime
 import com.powerfast.downloads.db.RoomJournal
 import com.powerfast.downloads.db.TaskEntity
 import com.powerfast.downloads.storage.Publisher
+import com.powerfast.downloads.vault.PrivateFolder
+import com.powerfast.downloads.vault.PrivateId
 import com.powerfast.model.DownloadState
 import com.powerfast.model.FailureKind
 import com.powerfast.model.Settings
@@ -121,6 +123,9 @@ internal class TaskRunner(
 
     private fun run() {
         var t = rt.dao.get(taskId) ?: return
+        val private = PrivateId.isPrivate(t.publicId)
+        // Killed between "file in the private folder" and "row removed": only the row is left to do.
+        if (private && PrivateFolder.get(rt.context).files.has(t.publicId)) return finishPrivate(t)
         // Proxy manager (A-0246/A-0248), fail closed: an unknown named proxy or a bad spec never goes direct.
         val route = try {
             ProxyChooser.route(t.proxyName, settings.proxy, settings.proxies.map { NamedProxy(it.name, it.spec) })
@@ -376,6 +381,15 @@ internal class TaskRunner(
             rt.mutateRunning(taskId) { it.copy(dataComplete = false, probed = false, doneBytes = 0) }
             return transient("partial file missing; starting again", 0, committedBefore, 0)
         }
+        if (private) {
+            try {
+                PrivateFolder.get(rt.context).files.moveIn(t.publicId, temp, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType))
+            } catch (e: IOException) {
+                if (Publisher.isNoSpace(e.message)) return lowSpace("no space for the private folder")
+                return fail(FailureKind.STORAGE_DENIED, e.message)
+            }
+            return finishPrivate(t)
+        }
         // B-0069 / B-0551: the download's own folder, else the type folder, else the default folder.
         val publishSub = com.powerfast.core.r1ab.FolderNames.resolve(
             // D-118: cataloguing by type is Team C's (StorageRouter); team B's catalogByType is migrated into it.
@@ -424,6 +438,22 @@ internal class TaskRunner(
                 com.powerfast.model.CompletionEvent(taskId, published.name, rt.publisher.mimeFor(published.name, done.mimeType), published.uri, action, queueEmpty),
             )
         }
+    }
+
+    /** The file is in the private folder; the list, the log and the notification keep nothing of it. */
+    private fun finishPrivate(t: TaskEntity) {
+        rt.notifier.completedPrivate(t)
+        synchronized(rt.dbLock) {
+            rt.dao.deleteSegments(taskId)
+            rt.dao.deleteBlocks(taskId)
+            rt.dao.delete(taskId)
+        }
+        rt.extras.removeTask(taskId)
+        rt.memorySecrets.remove(taskId)
+        rt.overrides.remove(taskId)
+        Discovery.cache.remove(taskId)
+        rt.events.forget(taskId)
+        PrivateFolder.get(rt.context).changed()
     }
 
     private fun classify(r: DownloadResult, committedBefore: Long, sessionBytes: Long) {

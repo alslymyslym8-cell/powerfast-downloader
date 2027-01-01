@@ -25,6 +25,10 @@ The same text is in the app: More → Privacy and about (Arabic and English, `r1
 - **Never:** ads, trackers, analytics, accounts, personal-data collection, automatic crash upload.
 - **Data collected:** none. **Data shared:** none. **In transit:** https with certificate validation always;
   http only for links the user chose, and it can be switched off.
+- **Private folder:** files the user saves there are in the app's internal storage, which other apps, file managers and the
+  gallery cannot read, and show only after a password (stored as a salted PBKDF2 hash) or, when switched on, a fingerprint.
+  The files are not encrypted with that password. Uninstalling the app or clearing its data deletes them. Another app
+  reads one only when the user opens it there. Exports and diagnostic reports leave private downloads out.
 - **Backups:** Android system backup is off (CR-1); exports never contain credentials.
 - **Deleting:** "Clear all app data" or uninstalling.
 - **Distribution:** outside the Play Store; DRM-protected content, access-control bypass and key extraction are refused

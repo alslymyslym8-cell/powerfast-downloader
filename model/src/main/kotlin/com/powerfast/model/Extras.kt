@@ -121,6 +121,28 @@ data class SlowReason(val cause: String, val value: Long, val canFix: Boolean)
 /** G02 / R13: a copy of a dead link's file in the Internet Archive. */
 data class ArchivedCopy(val url: String, val date: String)
 
+/** R29: one file inside a remote ZIP; [usable] is false for encrypted files and unknown compression. */
+data class RemoteFile(val index: Int, val name: String, val size: Long, val packedSize: Long, val usable: Boolean)
+
+/** R25: an installable file of a release page, best for this phone first. */
+data class ReleaseFile(val name: String, val url: String, val size: Long)
+
+enum class FileJobKind { PICK, REPAIR, UPDATE, CLIP }
+
+/**
+ * A running or finished job on parts of a file. [result] by kind: PICK = number of files; REPAIR =
+ * "damaged/checked/bytes fetched"; UPDATE = "bytes fetched/size"; CLIP = name of the new file.
+ */
+data class FileJob(
+    val taskId: Long,
+    val kind: FileJobKind,
+    val done: Long = 0,
+    val total: Long = 0,
+    val finished: Boolean = false,
+    val result: String? = null,
+    val error: String? = null,
+)
+
 /** X06: what the site serves now, compared with a finished download. */
 enum class UpdateState { SAME, CHANGED, GONE, UNKNOWN }
 
@@ -223,6 +245,24 @@ interface DownloadsExtrasApi {
 
     suspend fun setKeepInSync(id: Long, on: Boolean) {}
 
+    /** R29: the files inside the ZIP behind the download's link; only the list is fetched. */
+    suspend fun remoteFiles(id: Long): List<RemoteFile> = throw UnsupportedOperationException("remoteFiles")
+
+    /** The one job on parts of files (pick, repair, update, clip); it runs in the service and survives the screen. */
+    val fileJob: StateFlow<FileJob?> get() = NO_JOB
+    suspend fun startPick(id: Long, indexes: Set<Int>) {}
+    suspend fun startRepair(id: Long) {}
+    suspend fun startUpdate(id: Long) {}
+    suspend fun videoDurationMs(id: Long): Long = throw UnsupportedOperationException("videoDurationMs")
+    suspend fun startClip(id: Long, startMs: Long, endMs: Long) {}
+    fun cancelFileJob() {}
+
+    /** Removes the finished job from [fileJob]. */
+    fun clearFileJob() {}
+
+    /** R25: installable files of a GitHub or Codeberg release page that fit [abis]. */
+    suspend fun releaseFiles(page: String, abis: List<String>): List<ReleaseFile> = throw UnsupportedOperationException("releaseFiles")
+
     /** R02: mobile data used this month by the Wi-Fi-and-mobile mode. */
     suspend fun bondingUsedBytes(): Long = 0
 
@@ -232,3 +272,5 @@ interface DownloadsExtrasApi {
     /** N-008: marks the start of a survival self-test; the result is read by [killReport] on the next launch. */
     suspend fun selfTest(seconds: Int): ForensicLine
 }
+
+private val NO_JOB: StateFlow<FileJob?> = kotlinx.coroutines.flow.MutableStateFlow(null)

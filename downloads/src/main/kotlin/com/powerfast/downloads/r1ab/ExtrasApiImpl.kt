@@ -198,6 +198,16 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
         store.putTask(id) { it.copy(keepInSync = on, syncSame = 0) }
         Unit
     }
+    override suspend fun remoteFiles(id: Long) = withContext(Dispatchers.IO) { rt.files.remoteFiles(id) }
+    override val fileJob: StateFlow<com.powerfast.model.FileJob?> get() = rt.files.job
+    override suspend fun startPick(id: Long, indexes: Set<Int>) = withContext(Dispatchers.IO) { rt.files.fetchRemoteFiles(id, indexes) }
+    override suspend fun startRepair(id: Long) = withContext(Dispatchers.IO) { rt.files.repair(id) }
+    override suspend fun startUpdate(id: Long) = withContext(Dispatchers.IO) { rt.files.update(id) }
+    override suspend fun videoDurationMs(id: Long): Long = withContext(Dispatchers.IO) { rt.files.videoDurationMs(id) }
+    override suspend fun startClip(id: Long, startMs: Long, endMs: Long) = withContext(Dispatchers.IO) { rt.files.clip(id, startMs, endMs) }
+    override fun cancelFileJob() = rt.files.cancel()
+    override fun clearFileJob() = rt.files.clear()
+    override suspend fun releaseFiles(page: String, abis: List<String>) = withContext(Dispatchers.IO) { rt.unique.releaseFiles(page, abis) }
     override suspend fun bondingUsedBytes(): Long = withContext(Dispatchers.IO) { rt.unique.dataCap.usedBytes() }
     override suspend fun forgetSites() = withContext(Dispatchers.IO) { rt.unique.forgetSites() }
 

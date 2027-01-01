@@ -69,6 +69,8 @@ internal class DownloadsRuntime(val context: Context) {
     val forensics = com.powerfast.downloads.r1ab.KillForensics(context, extras)
     /** Unique features: learned sites, second network path, idle and polite speed, keep in sync. */
     val unique = com.powerfast.downloads.unique.UniqueRuntime(this)
+    /** Jobs on parts of files: pick from a remote ZIP, repair, update, clip. */
+    val files = com.powerfast.downloads.unique.FileTools(this)
     val extrasApi: com.powerfast.model.DownloadsExtrasApi by lazy { com.powerfast.downloads.r1ab.ExtrasApiImpl(this) }
 
     private val baseHttp: OkHttpClient = OkHttpClient.Builder().followRedirects(true).followSslRedirects(true).build()
@@ -172,6 +174,7 @@ internal class DownloadsRuntime(val context: Context) {
             network.start()
             power.start()
             unique.start()
+            runCatching { files.cleanUp() }
             runCatching { extras.prune(dao.all().map { it.id }.toSet()) }
             scheduler.start()
             scheduler.kick()
@@ -246,9 +249,9 @@ internal class DownloadsRuntime(val context: Context) {
     }
 
     /** The task's network route with none of its headers, cookies or login. */
-    fun plainTransport(t: TaskEntity): com.powerfast.core.transport.Transport {
+    fun plainTransport(t: TaskEntity?): com.powerfast.core.transport.Transport {
         val s = settingsNow()
-        val route = com.powerfast.core.net.ProxyChooser.route(t.proxyName, s.proxy, s.proxies.map { com.powerfast.core.net.NamedProxy(it.name, it.spec) })
+        val route = com.powerfast.core.net.ProxyChooser.route(t?.proxyName, s.proxy, s.proxies.map { com.powerfast.core.net.NamedProxy(it.name, it.spec) })
         return com.powerfast.core.transport.OkHttpTransport(http, route)
     }
 

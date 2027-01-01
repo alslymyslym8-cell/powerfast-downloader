@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unique features (docs/UNIQUE_FEATURES.md): Arabic (default). The same keys in every language. -->
+<resources>
+    <string name="uq_image_largest">تنزيل أكبر نسخة من الصورة</string>
+    <string name="uq_image_looking">جارٍ البحث عن نسخة أكبر</string>
+    <string name="uq_image_none">لا توجد نسخة أكبر على الموقع</string>
+    <string name="uq_link_testing">جارٍ فحص الرابط</string>
+    <string name="uq_link_anyway">نزّل على أي حال</string>
+    <string name="uq_link_login">يطلب الموقع تسجيل الدخول لهذا الملف.</string>
+    <string name="uq_link_login_cookies">يبدو أن الموقع يطلب تسجيل الدخول. فعّل إرسال ملفات الارتباط وجرّب مرة أخرى.</string>
+    <string name="uq_link_gone">الملف غير موجود على الموقع.</string>
+    <string name="uq_link_expired">انتهت صلاحية الرابط أو رُفض. أعد فتح الصفحة واضغط الرابط من جديد.</string>
+    <string name="uq_link_page">يعطي الرابط صفحة ويب بدل الملف.</string>
+    <string name="uq_link_server">الموقع يرد بخطأ الآن.</string>
+    <string name="uq_link_other">حجم الملف مختلف عمّا عرضه المتصفح.</string>
+</resources>

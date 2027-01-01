@@ -129,6 +129,9 @@ fun AddSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
+            // R25: a release page offers the file that fits this phone.
+            com.powerfast.downloader.r1ab.ReleaseFinder(vm.url, vm::onUrlChange)
+
             // Name (B-0096)
             OutlinedTextField(
                 value = vm.name,

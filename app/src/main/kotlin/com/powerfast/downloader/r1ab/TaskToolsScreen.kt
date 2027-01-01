@@ -95,6 +95,7 @@ fun TaskToolsScreen(id: Long, onBack: () -> Unit) {
         message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }) }
 
         UniqueTaskTools(item = item, extras = ex, onChanged = { refresh++ })
+        FilePartTools(item = item, onChanged = { refresh++ })
 
         if (!finished) {
             // D-116 (integration R1): move up/down/top/bottom (A-0543, A-0544), force start (A-0518) and link refresh /

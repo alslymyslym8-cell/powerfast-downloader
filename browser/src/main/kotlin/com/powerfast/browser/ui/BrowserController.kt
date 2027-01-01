@@ -39,6 +39,7 @@ import com.powerfast.browser.logic.CapturedItem
 import com.powerfast.browser.logic.DetectionMethod
 import com.powerfast.browser.logic.DownloadCandidate
 import com.powerfast.browser.logic.DownloadHandOff
+import com.powerfast.browser.logic.DownloadHeaders
 import com.powerfast.browser.logic.FileNames
 import com.powerfast.browser.logic.ManifestInspector
 import com.powerfast.browser.logic.MediaClassifier
@@ -50,17 +51,20 @@ import com.powerfast.browser.logic.PopupPolicy
 import com.powerfast.browser.logic.Protection
 import com.powerfast.browser.logic.Redact
 import com.powerfast.browser.logic.ScriptReports
-import com.powerfast.browser.logic.UserAgents
 import com.powerfast.browser.logic.Urls
+import com.powerfast.browser.logic.UserAgents
 import com.powerfast.browser.net.InspectFetcher
+import com.powerfast.browser.net.LinkProbe
+import com.powerfast.core.unique.LargestImage
+import com.powerfast.core.unique.LinkCheck
 import com.powerfast.model.DownloadsApi
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.util.UUID
 
 enum class Screen { BROWSER, BOOKMARKS, HISTORY, ADBLOCK, SITES, SETTINGS, NETWORK, ABOUT }
 
@@ -488,6 +492,7 @@ class BrowserController internal constructor(internal val session: BrowserSessio
         val privateTab = tab?.incognito == true
         val siteKey = if (privateTab) null else Urls.siteKey(c.url)
         val consent = siteKey?.let { sitePerms[it]?.cookieConsent } ?: "ASK"
+        linkProblem = null
         pendingDownload = PendingDownload(
             c, siteKey, consent == "ALLOW", Urls.host(c.url) ?: "",
             tab?.id, session.recovery?.id, privateTab,
@@ -496,6 +501,59 @@ class BrowserController internal constructor(internal val session: BrowserSessio
 
     var recovering by mutableStateOf(false)
         private set
+
+    /** X05: the link test of the open confirmation sheet; null = not tested or good. */
+    var linkProblem by mutableStateOf<LinkCheck.Verdict?>(null)
+    var linkTesting by mutableStateOf(false)
+        private set
+
+    /**
+     * Tests the link with the same headers the download will send, and hands it over only when the answer looks like
+     * the file. A problem is shown in the sheet, where the user can still download. No answer is not a problem.
+     */
+    fun testThenDownload(p: PendingDownload, fileName: String, sendCookies: Boolean, remember: Boolean) {
+        if (linkTesting || pendingDownload !== p) return
+        if (linkProblem != null || session.recovery != null || proxySettingsUnknown || proxyFailed) { confirmDownload(p, fileName, sendCookies, remember); return }
+        val cookie = if (sendCookies) engine.cookiesFor(p.candidate.url, p.incognito) else null
+        val headers = DownloadHeaders.build(p.candidate.url, p.candidate.pageUrl, p.candidate.userAgent, cookie, sendCookies)
+        linkTesting = true
+        scope.launch {
+            try {
+                val verdict = withContext(Dispatchers.IO) {
+                    runCatching { LinkProbe.ask(p.candidate.url, headers, proxySpec) }.getOrNull()
+                }?.let { LinkCheck.verdict(it.code, it.mime, it.total, p.candidate.mimeType, p.candidate.sizeBytes, "Cookie" in headers) } ?: LinkCheck.Verdict.GOOD
+                if (pendingDownload !== p) return@launch
+                if (verdict == LinkCheck.Verdict.GOOD) confirmDownload(p, fileName, sendCookies, remember) else linkProblem = verdict
+            } finally {
+                linkTesting = false
+            }
+        }
+    }
+
+    /** R24: offers the largest version of an image that the site really serves, or says that there is none. */
+    fun offerLargestImage(original: DownloadCandidate) {
+        if (linkTesting) return
+        if (proxySettingsUnknown || proxyFailed) { offerDownload(original); return }
+        linkTesting = true
+        say(R.string.uq_image_looking)
+        scope.launch {
+            try {
+                val best = withContext(Dispatchers.IO) {
+                    fun size(u: String) = runCatching {
+                        LinkProbe.ask(u, DownloadHeaders.build(u, original.pageUrl, original.userAgent, null, false), proxySpec)
+                    }.getOrNull()?.takeIf { it.code in 200..299 && it.mime?.startsWith("image/", true) == true }
+                    val options = LargestImage.candidates(original.url).take(4)
+                    val now = if (options.isEmpty()) null else size(original.url)
+                    options.mapNotNull { u -> size(u)?.let { a -> Triple(u, a.total ?: 0L, a.mime) } }
+                        .filter { it.second > (now?.total ?: 0L) }.maxByOrNull { it.second }
+                }
+                if (best == null) { say(R.string.uq_image_none); offerDownload(original) }
+                else offerDownload(original.copy(url = best.first, fileName = FileNames.guess(best.first, null, best.third).let { if (it.contains('.')) it else "$it.jpg" }, mimeType = best.third, sizeBytes = best.second))
+            } finally {
+                linkTesting = false
+            }
+        }
+    }
 
     fun confirmDownload(p: PendingDownload, fileName: String, sendCookies: Boolean, remember: Boolean) {
         if (pendingDownload !== p) return

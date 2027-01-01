@@ -105,6 +105,9 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
 
     private fun saveCap() = prefs.edit().putString(KEY_MONTH, dataCap.monthKey()).putLong(KEY_USED, dataCap.usedBytes()).apply()
 
+    /** [t] under the app's speed limits, for work that does not run as a normal download. */
+    fun limited(t: Transport): Transport = com.powerfast.core.transport.DecoratingTransport(t, emptyMap(), listOf(rt.globalLimiter, politeLimiter))
+
     // ---- idle and polite speed (R36, X16) ----
 
     val politeLimiter = RateLimiter(0)
@@ -233,21 +236,34 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
         val t = rt.dao.get(id) ?: throw IllegalArgumentException("no such download")
         DeadLinkRescue.refusal(t.url)?.let { throw RescueRefusedException(it.name) }
         // The archive gets the link and nothing else: no cookies, referer or user name of the download.
-        val transport = rt.plainTransport(t)
-        val body = transport.newCall(TransportRequest(DeadLinkRescue.lookupUrl(t.url), headers = mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT)))
-            .execute().use { r ->
-                if (r.code !in 200..299) throw IOException("archive.org answered HTTP ${r.code}")
-                val out = java.io.ByteArrayOutputStream()
-                val buf = ByteArray(8192)
-                while (out.size() < MAX_ANSWER) {
-                    val n = r.body.read(buf)
-                    if (n < 0) break
-                    out.write(buf, 0, n)
-                }
-                out.toString("UTF-8")
-            }
+        val body = fetchText(rt.plainTransport(t), DeadLinkRescue.lookupUrl(t.url), "archive.org", MAX_ANSWER)
         val page = !TaskRunner.expectsBinary(t.displayName, t.mimeType)
         return DeadLinkRescue.parse(body, page).map { ArchivedCopy(it.url, it.date) }
+    }
+
+    private fun fetchText(transport: Transport, url: String, who: String, max: Int): String =
+        transport.newCall(TransportRequest(url, headers = mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT))).execute().use { r ->
+            if (r.code !in 200..299) throw IOException("$who answered HTTP ${r.code}")
+            val out = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(8192)
+            while (true) {
+                val n = r.body.read(buf)
+                if (n < 0) break
+                out.write(buf, 0, n)
+                if (out.size() > max) throw IOException("the answer of $who is too long")
+            }
+            out.toString("UTF-8")
+        }
+
+    // ---- release files (R25) ----
+
+    fun releaseFiles(page: String, abis: List<String>): List<com.powerfast.model.ReleaseFile> {
+        val api = com.powerfast.core.unique.ReleasePicker.apiUrl(page) ?: throw IllegalArgumentException("not a release page")
+        val assets = org.json.JSONObject(fetchText(rt.plainTransport(null), api, "the site", 4 shl 20)).optJSONArray("assets") ?: return emptyList()
+        val all = (0 until assets.length()).map { assets.getJSONObject(it) }
+            .map { com.powerfast.model.ReleaseFile(it.optString("name"), it.optString("browser_download_url"), it.optLong("size")) }
+            .filter { it.url.startsWith("https://") }.associateBy { it.name }
+        return com.powerfast.core.unique.ReleasePicker.rank(all.keys.toList(), abis).mapNotNull { all[it] }
     }
 
     // ---- keep in sync (X06) ----

@@ -180,3 +180,26 @@ class FilesTest {
         assertNull(ReleasePicker.abiOf("charm64x.apk"))
     }
 }
+
+class SmallRulesTest {
+    @org.junit.jupiter.api.Test fun clock() {
+        org.junit.jupiter.api.Assertions.assertEquals(listOf(75_000L, 75_000L, 3_723_500L, 0L, null, null, null, null), listOf("75", "1:15", "1:02:03.5", "0:00", "1:75", "a", "", "1:60:00").map(Clock::parse))
+        org.junit.jupiter.api.Assertions.assertEquals(listOf("0:09", "1:01:01"), listOf(9_999L, 3_661_000L).map(Clock::format))
+    }
+
+    @org.junit.jupiter.api.Test fun linkCheck() {
+        fun v(code: Int, mime: String? = "application/zip", total: Long? = 10, cookies: Boolean = false) = LinkCheck.verdict(code, mime, total, "application/zip", 10, cookies)
+        org.junit.jupiter.api.Assertions.assertEquals(
+            listOf("GOOD", "GOOD", "GOOD", "NEEDS_LOGIN", "EXPIRED", "NEEDS_LOGIN", "WEB_PAGE", "GONE", "OTHER_FILE", "SERVER_ERROR"),
+            listOf(v(206), v(405), v(206, total = null), v(403), v(403, cookies = true), v(200, "text/html; charset=utf-8"), v(200, "text/html", cookies = true), v(404), v(206, total = 11), v(503)).map { it.name },
+        )
+        org.junit.jupiter.api.Assertions.assertEquals(99L, LinkCheck.total(206, "bytes 0-0/99", 1, null))
+        org.junit.jupiter.api.Assertions.assertNull(LinkCheck.total(200, null, 50, "gzip"))
+    }
+
+    @org.junit.jupiter.api.Test fun releasePages() {
+        val api = "https://api.github.com/repos/o/r.x/releases/"
+        org.junit.jupiter.api.Assertions.assertEquals(listOf(api + "latest", api + "latest", api + "latest", api + "tags/v1.2", "https://codeberg.org/api/v1/repos/o/r/releases/latest", null, null, null),
+            listOf("https://github.com/o/r.x", "https://github.com/o/r.x/releases/", "https://github.com/o/r.x/releases/latest", "https://github.com/o/r.x/releases/tag/v1.2", "https://codeberg.org/o/r", "https://github.com/o", "https://github.com/o/r/blob/main/a", "https://evil.org/github.com/o/r").map(ReleasePicker::apiUrl))
+    }
+}

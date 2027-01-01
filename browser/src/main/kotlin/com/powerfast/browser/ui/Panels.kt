@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -31,7 +32,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.Button
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -57,6 +57,7 @@ import com.powerfast.browser.logic.MediaKind
 import com.powerfast.browser.logic.MediaRole
 import com.powerfast.browser.logic.Redact
 import com.powerfast.browser.logic.Urls
+import com.powerfast.core.unique.LinkCheck
 
 @Composable
 internal fun MenuRow(text: String, sub: String? = null, onClick: () -> Unit) {
@@ -379,6 +380,7 @@ internal fun LongPressSheet(c: BrowserController, hit: HitInfo) {
         hit.imageUrl?.let { img ->
             if (Urls.isHttp(img)) {
                 add(Action(stringResource(R.string.download_image)) { c.offerDownload(DownloadCandidate(img, FileNames.guess(img, null, "image/jpeg").let { n -> if (n.contains('.')) n else "$n.jpg" }, null, null, t?.url, t?.let { c.userAgentFor(it) })) })
+                add(Action(stringResource(R.string.uq_image_largest)) { c.offerLargestImage(DownloadCandidate(img, FileNames.guess(img, null, "image/jpeg").let { n -> if (n.contains('.')) n else "$n.jpg" }, null, null, t?.url, t?.let { c.userAgentFor(it) })) })
                 add(Action(stringResource(R.string.open_image_new_tab)) { c.newTab(img, t?.incognito == true, false) })
                 add(Action(stringResource(R.string.copy_image_link)) { c.copy(img) })
             } else if (img.startsWith("data:")) add(Action(stringResource(R.string.download_data_unsupported)) {})
@@ -403,6 +405,15 @@ internal fun LongPressSheet(c: BrowserController, hit: HitInfo) {
     }
 }
 
+private fun linkProblemText(v: LinkCheck.Verdict, cookiesOn: Boolean): Int = when (v) {
+    LinkCheck.Verdict.NEEDS_LOGIN -> if (cookiesOn) R.string.uq_link_login else R.string.uq_link_login_cookies
+    LinkCheck.Verdict.GONE -> R.string.uq_link_gone
+    LinkCheck.Verdict.EXPIRED -> R.string.uq_link_expired
+    LinkCheck.Verdict.WEB_PAGE -> R.string.uq_link_page
+    LinkCheck.Verdict.SERVER_ERROR, LinkCheck.Verdict.GOOD -> R.string.uq_link_server
+    LinkCheck.Verdict.OTHER_FILE -> R.string.uq_link_other
+}
+
 /** Confirmation before any download (NFR-SAF-04: no silent start; ADR-008 cookie consent per site). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -418,17 +429,20 @@ internal fun DownloadSheet(c: BrowserController, p: PendingDownload) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(name, { name = it }, readOnly = target != null, label = { Text(stringResource(R.string.file_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Text(listOfNotNull(Urls.host(p.candidate.url), FileNames.formatBytes(p.candidate.sizeBytes), p.candidate.mimeType).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
-            SwitchRow(stringResource(R.string.send_cookies, p.origin), cookies, stringResource(R.string.send_cookies_sub)) { cookies = it }
+            SwitchRow(stringResource(R.string.send_cookies, p.origin), cookies, stringResource(R.string.send_cookies_sub)) { cookies = it; c.linkProblem = null }
             if (p.site != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = remember, onCheckedChange = { remember = it })
                     Text(stringResource(R.string.remember_for_site))
                 }
             }
+            c.linkProblem?.let { Text(stringResource(linkProblemText(it, cookies)), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
             if (!c.downloadsConnected) Text(stringResource(R.string.downloads_not_connected), color = MaterialTheme.colorScheme.error)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { c.pendingDownload = null }) { Text(stringResource(R.string.cancel)) }
-                Button(onClick = { c.confirmDownload(p, name.ifBlank { p.candidate.fileName }, cookies, remember) }, enabled = c.downloadsConnected && !c.recovering) { Text(stringResource(if (target == null) R.string.download else R.string.recovery_check)) }
+                Button(onClick = { c.testThenDownload(p, name.ifBlank { p.candidate.fileName }, cookies, remember) }, enabled = c.downloadsConnected && !c.recovering && !c.linkTesting) {
+                    Text(stringResource(when { target != null -> R.string.recovery_check; c.linkTesting -> R.string.uq_link_testing; c.linkProblem != null -> R.string.uq_link_anyway; else -> R.string.download }))
+                }
             }
         }
     }

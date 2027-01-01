@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unique features (docs/UNIQUE_FEATURES.md): English. The same keys in every language. -->
+<resources>
+    <string name="uq_image_largest">Download the largest version</string>
+    <string name="uq_image_looking">Looking for a larger version</string>
+    <string name="uq_image_none">The site has no larger version</string>
+    <string name="uq_link_testing">Testing the link</string>
+    <string name="uq_link_anyway">Download anyway</string>
+    <string name="uq_link_login">The site asks for a sign-in for this file.</string>
+    <string name="uq_link_login_cookies">The site seems to ask for a sign-in. Turn on sending cookies and try again.</string>
+    <string name="uq_link_gone">The file is not on the site.</string>
+    <string name="uq_link_expired">The link expired or was refused. Reload the page and tap the link again.</string>
+    <string name="uq_link_page">The link gives a web page instead of the file.</string>
+    <string name="uq_link_server">The site answers with an error right now.</string>
+    <string name="uq_link_other">The file has a different size from the one the browser saw.</string>
+</resources>

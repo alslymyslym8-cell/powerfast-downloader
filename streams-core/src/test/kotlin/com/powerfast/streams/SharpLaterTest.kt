@@ -112,9 +112,9 @@ class SharpLaterTest {
             x.Server("k").use { v ->
                 v.start()
                 val o = run("ffmpeg", "-v", "error", "-extension_picky", "0", "-allowed_extensions", "ALL", "-i", v.url(), "-map", "0:v", "-vf", "scale=32:24", "-f", "framemd5", "-")
-                // Two pictures may be lost where the version changes; the film goes on to its end.
+                // ffmpeg drops a picture or two at each change of an fMP4 version; the film must still go on to its end.
                 val shown = o.lines().filter { it.startsWith("0,") }
-                assertTrue(shown.size in 77..80 && shown.last().split(",")[1].trim() == "79", "$kind: $o")
+                assertTrue(shown.size in (if (kind == "fmp4") 72 else 80)..80 && shown.last().split(",")[1].trim() == "79", "$kind: $o")
             }
         }
     }

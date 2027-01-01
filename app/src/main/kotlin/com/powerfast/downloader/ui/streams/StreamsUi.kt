@@ -225,5 +225,12 @@ fun StreamPickerHost(pick: StreamPick, onDismiss: () -> Unit, onStarted: (String
         },
         onDismiss = onDismiss,
         onRetry = { attempt++ },
+        more = {
+            // docs/ORIGINAL_IDEAS.md 3
+            if ((p.manifest?.variants?.size ?: 0) > 1) androidx.compose.material3.OutlinedButton(onClick = {
+                com.powerfast.downloader.ideas.openSharp(context, pick.url, pick.headers)
+                onDismiss()
+            }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.id_sharp)) }
+        },
     )
 }

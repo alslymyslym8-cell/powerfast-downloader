@@ -85,10 +85,10 @@ internal fun FaceView(face: Face, size: Dp) {
 }
 
 @Composable
-internal fun Poster(item: DownloadItem, modifier: Modifier = Modifier) {
+internal fun Poster(item: DownloadItem, modifier: Modifier = Modifier, version: Int = 0) {
     val picture = remember(item.id) { Posters.saved(item.id) ?: Posters.painted(item.fileName) }
     var made by remember(item.id) { mutableStateOf(picture) }
-    LaunchedEffect(item.id) { made = withContext(Dispatchers.IO) { Posters.saved(item.id) ?: picture } }
+    LaunchedEffect(item.id, version) { made = withContext(Dispatchers.IO) { Posters.saved(item.id) ?: picture } }
     val cells = Posters.cells(item)
     val label = stringResource(R.string.id_poster)
     Canvas(modifier.fillMaxWidth().aspectRatio(16f / 9).clip(RoundedCornerShape(16.dp)).semantics { contentDescription = label }) {
@@ -167,9 +167,10 @@ internal fun IdeaTaskTools(item: DownloadItem, hash: String?, onChanged: () -> U
     fun go(i: Idea) = R1ab.open(context, IdeasScreenIntent.of(context, i).putExtra(R1ab.EXTRA_ID, item.id).putExtra(R1ab.EXTRA_PAGE, item.url))
 
     SectionTitle(stringResource(R.string.id_title))
-    Poster(item, Modifier.widthIn(max = 480.dp))
+    var drawn by remember(item.id) { mutableStateOf(0) }
+    Poster(item, Modifier.widthIn(max = 480.dp), drawn)
     Buttons {
-        if (Posters.isFilm(item) && !done && Posters.saved(item.id) == null) Action(R.string.id_poster_make, !d.busy) { d.run { Posters.make(item); null }; onChanged() }
+        if (Posters.isFilm(item) && !done && Posters.saved(item.id) == null) Action(R.string.id_poster_make, !d.busy) { d.run { Posters.make(item); drawn++; null } }
         if (item.state == DownloadState.RUNNING || item.state == DownloadState.PAUSED) Action(R.string.id_hand, !d.busy && item.totalBytes != null) { d.run { Nearby.offerGrowing(item.id); withContext(Dispatchers.Main) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_NEARBY)) }; null } }
         if (mp4) { Action(R.string.id_minute) { go(Idea.MINUTE) }; Action(R.string.id_lecture) { go(Idea.LECTURE) } }
         if (item.fileName.endsWith(".pdf", true)) Action(R.string.id_pages) { go(Idea.PAGES) }

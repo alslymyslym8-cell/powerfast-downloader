@@ -48,6 +48,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+/** From the quality picker; the headers of the page (they can hold a login) stay in memory only. */
+internal fun openSharp(c: android.content.Context, url: String, headers: Map<String, String>) {
+    Sharp.asked = url to headers
+    com.powerfast.downloader.r1ab.R1ab.open(c, IdeasScreenIntent.of(c, Idea.SHARP).putExtra(com.powerfast.downloader.r1ab.R1ab.EXTRA_PAGE, url))
+}
+
 /** Idea 3: one film at a time comes whole and small first, and gets sharp part by part while it can already be watched. */
 internal object Sharp {
     data class Now(val name: String, val url: String, val small: String, val sharp: String, val progress: SharpLater.Progress, val parts: Int, val running: Boolean, val saved: String? = null, val error: String? = null)
@@ -59,6 +65,7 @@ internal object Sharp {
     @Volatile private var worker: SharpLater.Worker? = null
     @Volatile private var stopped = false
 
+    @Volatile var asked: Pair<String, Map<String, String>>? = null
     private val resolver get() = StreamResolver(Lab.transport)
 
     private fun size(v: StreamVariant) = (v.height ?: 0).toLong() * 1_000_000 + (v.averageBandwidth ?: v.bandwidth ?: 0)
@@ -81,7 +88,7 @@ internal object Sharp {
     private fun picture(p: StreamPlan): TrackPlan = p.tracks.first { it.kind != MediaKind.AUDIO }
 
     /** Blocking: fetches until the sharp film is complete and saved, or [stop]. */
-    fun run(url: String, name: String, maxHeight: Int, given: Map<String, String> = emptyMap()) {
+    fun run(url: String, name: String, maxHeight: Int, given: Map<String, String> = asked?.takeIf { it.first == url }?.second.orEmpty()) {
         if (_now.value?.running == true) throw IOException("busy")
         clear()
         stopped = false

@@ -160,8 +160,8 @@ class MdmEngineHostTest {
         val h = MdmEngineHost(slow, MdmDownloads(client), scope, activeMs = 30, idleMs = 400)
         h.setProxy(MdmProxy.NONE)
         h.setEnabled(true)
-        withTimeout(10_000) { h.state.first { it is MdmEngineState.Failed } }
-        assertEquals(MdmEngineState.Failed(MdmFailure.TIMEOUT), h.state.value)
+        // Waited for by value: reading state.value after the wait would race the host's next step.
+        withTimeout(10_000) { h.state.first { it == MdmEngineState.Failed(MdmFailure.TIMEOUT) } }
         withTimeout(5_000) { h.lastError.first { it == "TIMEOUT" } }
         native.onStart = { engine.listen() }
         h.retry()

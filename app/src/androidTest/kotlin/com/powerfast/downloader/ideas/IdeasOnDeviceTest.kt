@@ -215,6 +215,11 @@ class IdeasOnDeviceTest {
         wait(id)
     }
 
+    /** A start right after the last download ended: the old host is still leaving then. */
+    @Test fun downloads_one_right_after_the_other_never_stand_still() {
+        for (i in 1..15) { wait(add("/row$i.bin", noise(50_000, i.toLong()))); Thread.sleep(i * 20L) }
+    }
+
     @Test fun a_new_version_of_a_text_shows_what_changed() {
         val a = "The exam is on Monday at nine. Bring a pen, a ruler and your card to the large hall."
         val id = add("/exam.txt", a.toByteArray())

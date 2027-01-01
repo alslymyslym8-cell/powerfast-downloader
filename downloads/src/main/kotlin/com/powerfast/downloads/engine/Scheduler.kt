@@ -195,9 +195,12 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         // Hosted work (torrent, streams) keeps whichever host is attached alive: UIDT job, dataSync service or job.
         val wantHost = stillRunning.isNotEmpty() || candidates.isNotEmpty() || soon || rt.worksNeedHost()
 
+        var hostCheckAt: Long? = null
         if (wantHost && !rt.hosts.ready) {
             rt.hosts.request(fromBoot)
             fromBoot = false
+            // The system can drop a start without a word: look again, or the queue would stand still.
+            hostCheckAt = now + com.powerfast.downloads.host.HostManager.START_MS + 1_000
         }
         if (rt.hosts.ready) {
             // A-0513: at most N downloads per host at once (0 = no limit).
@@ -269,7 +272,7 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         }
         // In-process timer for the nearest start time, back-off end or portal re-check.
         timer?.cancel()
-        wake?.let { at ->
+        listOfNotNull(wake, hostCheckAt).minOrNull()?.let { at ->
             timer = scope.launch(brain) {
                 delay((at - System.currentTimeMillis()).coerceAtLeast(0) + 50)
                 kick()

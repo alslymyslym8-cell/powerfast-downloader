@@ -6,8 +6,9 @@ T=$P.test/androidx.test.runner.AndroidJUnitRunner
 C=$P.sms.HomePhoneOnDeviceTest
 OUT=${1:-home-phone-report}
 FILE=https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar
+PREFS=/data/data/$P/shared_prefs/lab.xml
 mkdir -p "$OUT"
-fail() { echo "::error::$1"; adb logcat -d | grep -iE "powerfast|sms|ForegroundService" | tail -150 > "$OUT/log.txt"; adb exec-out screencap -p > "$OUT/failed.png"; adb shell content query --uri content://sms --projection address:body:type > "$OUT/sms.txt"; cat "$OUT/sms.txt"; tail -60 "$OUT/log.txt"; adb shell dumpsys activity processes $P | grep -iE "adj|state|service" | head -30; exit 1; }
+fail() { echo "::error::$1"; adb logcat -d | grep -iE "powerfast|sms|ForegroundService" | tail -150 > "$OUT/log.txt"; adb exec-out screencap -p > "$OUT/failed.png"; adb shell content query --uri content://sms --projection address:body:type > "$OUT/sms.txt"; cat "$OUT/sms.txt"; tail -60 "$OUT/log.txt"; adb shell cat $PREFS | grep sms_; adb shell ls -l /sdcard/Download/PowerFast; adb shell dumpsys activity processes $P | grep -iE "adj|state|service" | head -30; exit 1; }
 run() { adb shell am instrument -w -e class "$C#$1" "${@:2}" "$T" | tee "$OUT/$1.txt"; grep -q "^OK (1 test)" "$OUT/$1.txt" || fail "$1 failed"; }
 sent() { adb shell content query --uri content://sms/sent --projection address:body; }
 await() { # text seconds
@@ -21,6 +22,7 @@ adb install -r -g app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || exit 1
 run strangersAndWrongWordsAreIgnored
 run prepare -e stage prepare
+adb shell cat $PREFS | grep -q 'name="sms_on">1<' || fail "the settings were not saved"
 adb shell am start -W -n $P/.MainActivity; sleep 5
 quiet
 

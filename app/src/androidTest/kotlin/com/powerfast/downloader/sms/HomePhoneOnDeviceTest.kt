@@ -32,6 +32,7 @@ class HomePhoneOnDeviceTest {
         HomePhone.setEnabled(true)
         assertTrue(HomePhone.enabled)
         assertEquals("testword9", HomePhone.word)
+        Thread.sleep(2_000) // settings reach the disk a moment later, and the process is killed when this test ends
     }
 
     @Test

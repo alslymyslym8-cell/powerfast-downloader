@@ -35,3 +35,4 @@ real phone.
 
 Rules kept: no DRM or access control is bypassed, downloaded files are never executed, cookies and logins are not written to
 logs or recordings, permissions are asked for only when a button needs them.
+Files in the private folder take no part in the ideas: no picture, no older copy, no ghost, no hand-over.

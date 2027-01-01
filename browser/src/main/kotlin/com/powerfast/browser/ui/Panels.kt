@@ -159,6 +159,7 @@ internal fun OptionsPanel(c: BrowserController) {
             }
             MenuRow(stringResource(R.string.bookmark_toggle)) { c.bookmarkCurrent(); close() }
             MenuRow(stringResource(R.string.find_in_page)) { c.findOpen = true; close() }
+            MenuRow(stringResource(R.string.uq_page_save), stringResource(R.string.uq_page_save_sub)) { c.savePageAsOneFile(); close() }
             SwitchRow(stringResource(R.string.desktop_mode), t.desktop, stringResource(R.string.desktop_mode_sub)) { c.toggleDesktop() }
             SwitchRow(stringResource(R.string.site_javascript), cfg?.javascript == true) { c.toggleSiteJavascript() }
             SwitchRow(stringResource(R.string.site_block_images), cfg?.blockImages == true) { c.toggleSiteImages() }

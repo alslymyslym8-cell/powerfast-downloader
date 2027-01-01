@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.powerfast.core.r1ab.Numerals
 import com.powerfast.core.unique.Clock
+import com.powerfast.core.unique.DeepZoom
 import com.powerfast.core.unique.ReleasePicker
 import com.powerfast.downloader.R
 import com.powerfast.downloader.ui.common.Fmt
@@ -67,6 +68,8 @@ private fun jobText(j: FileJob): String {
             else stringResource(R.string.uq_repair_done, Fmt.num(p[0]), Fmt.bytes(p.getOrElse(2) { 0 }))
         FileJobKind.UPDATE -> stringResource(R.string.uq_update_done, Fmt.bytes(p[0]), Fmt.bytes(p.getOrElse(1) { 0 }))
         FileJobKind.CLIP -> stringResource(R.string.uq_clip_done, j.result.orEmpty())
+        FileJobKind.UNPACK -> stringResource(R.string.uq_pick_done, Fmt.num(p[0]))
+        FileJobKind.JOIN -> stringResource(R.string.uq_join_done, j.result.orEmpty())
     }
 }
 
@@ -76,7 +79,9 @@ internal fun FilePartTools(item: DownloadItem, onChanged: () -> Unit) {
     val name = item.fileName.lowercase()
     val zip = item.mimeType == "application/zip" || ZIP_ENDS.any { name.endsWith(it) }
     val video = item.mimeType == "video/mp4" || item.mimeType == "video/quicktime" || MP4_ENDS.any { name.endsWith(it) }
-    if (!zip && !video) return
+    val tar = TAR_ENDS.any { name.endsWith(it) }
+    val done = item.state == DownloadState.COMPLETED
+    if (!zip && !video && !tar && !done) return
     val context = LocalContext.current
     val api = remember { R1ab.extras(context) }
     val scope = rememberCoroutineScope()
@@ -104,7 +109,6 @@ internal fun FilePartTools(item: DownloadItem, onChanged: () -> Unit) {
         }
     }
     val free = !busy && !running
-    val done = item.state == DownloadState.COMPLETED
 
     SectionTitle(stringResource(R.string.uq_parts_title))
     job?.takeIf { it.taskId == item.id }?.let { j ->
@@ -131,6 +135,15 @@ internal fun FilePartTools(item: DownloadItem, onChanged: () -> Unit) {
             OutlinedButton(enabled = free, onClick = { run { api.startUpdate(item.id) } }) { Text(stringResource(R.string.uq_update_button)) }
         }
     }
+    if (!zip && done) {
+        Note(stringResource(R.string.uq_zsync_note))
+        OutlinedButton(enabled = free, onClick = { run { api.startUpdate(item.id) } }) { Text(stringResource(R.string.uq_update_button)) }
+    }
+    if ((zip || tar) && !done) {
+        Note(stringResource(R.string.uq_unpack_note))
+        OutlinedButton(enabled = free, onClick = { run { api.startUnpack(item.id) } }) { Text(stringResource(R.string.uq_unpack_button)) }
+    }
+    if (done) ProofTool(item, free)
     if (video) {
         Note(stringResource(R.string.uq_clip_note))
         OutlinedButton(enabled = free, onClick = { run { duration = api.videoDurationMs(item.id) } }) { Text(stringResource(R.string.uq_clip_button)) }
@@ -140,6 +153,64 @@ internal fun FilePartTools(item: DownloadItem, onChanged: () -> Unit) {
     }
     duration?.let { d ->
         ClipDialog(d, onDismiss = { duration = null }) { a, b -> duration = null; run { api.startClip(item.id, a, b) } }
+    }
+}
+
+/** R12. */
+@Composable
+private fun ProofTool(item: DownloadItem, free: Boolean) {
+    val context = LocalContext.current
+    val api = remember { R1ab.extras(context) }
+    val scope = rememberCoroutineScope()
+    val failed = stringResource(R.string.r1ab_action_failed)
+    var state by remember(item.id) { mutableStateOf<com.powerfast.model.TimeProofState?>(null) }
+    var error by remember(item.id) { mutableStateOf<String?>(null) }
+    var busy by remember(item.id) { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(item.id) { state = runCatching { api.timeProof(item.id, false) }.getOrNull() }
+    Note(stringResource(R.string.uq_proof_note))
+    state?.let { s ->
+        Said(if (s.blocks.isNotEmpty()) stringResource(R.string.uq_proof_done, Fmt.num(s.blocks.min())) else stringResource(R.string.uq_proof_waiting))
+    }
+    error?.let { Said(it) }
+    if (state?.blocks.isNullOrEmpty()) OutlinedButton(enabled = free && !busy, onClick = {
+        busy = true
+        error = null
+        scope.launch {
+            try {
+                state = api.timeProof(item.id, true)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = "$failed: ${e.message ?: e.javaClass.simpleName}"
+            } finally {
+                busy = false
+            }
+        }
+    }) { Text(stringResource(if (state == null) R.string.uq_proof_button else R.string.uq_proof_complete)) }
+}
+
+/** R23: shown in the add sheet when the link describes a zoomable picture. */
+@Composable
+fun PictureJoiner(url: String) {
+    if (!DeepZoom.isDescription(url.trim())) return
+    val context = LocalContext.current
+    val api = remember { R1ab.extras(context) }
+    val scope = rememberCoroutineScope()
+    val job by api.fileJob.collectAsStateWithLifecycle()
+    val failed = stringResource(R.string.r1ab_action_failed)
+    var error by remember(url) { mutableStateOf<String?>(null) }
+    Note(stringResource(R.string.uq_join_note))
+    OutlinedButton(enabled = job?.finished != false, onClick = {
+        error = null
+        scope.launch { runCatching { api.startJoin(url.trim()) }.onFailure { error = "$failed: ${it.message}" } }
+    }) { Text(stringResource(R.string.uq_join_button)) }
+    error?.let { Said(it) }
+    job?.takeIf { it.kind == FileJobKind.JOIN }?.let { j ->
+        if (j.finished) Said(jobText(j))
+        else {
+            LinearProgressIndicator(progress = { if (j.total > 0) j.done.toFloat() / j.total else 0f }, modifier = Modifier.fillMaxWidth())
+            TextButton(onClick = { api.cancelFileJob() }) { Text(stringResource(R.string.uq_job_stop)) }
+        }
     }
 }
 
@@ -241,4 +312,5 @@ fun ReleaseFinder(url: String, onPick: (String) -> Unit) {
 }
 
 private val ZIP_ENDS = listOf(".zip", ".apk", ".apks", ".xapk", ".apkm", ".jar", ".cbz", ".epub", ".docx", ".xlsx", ".pptx", ".aar", ".obb")
+private val TAR_ENDS = listOf(".tar", ".tar.gz", ".tgz")
 private val MP4_ENDS = listOf(".mp4", ".m4v", ".mov", ".m4a")

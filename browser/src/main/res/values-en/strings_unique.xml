@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Unique features (docs/UNIQUE_FEATURES.md): English. The same keys in every language. -->
 <resources>
+    <string name="uq_page_save">Save the page as one file</string>
+    <string name="uq_page_save_sub">Opens in any browser without internet, and is also a ZIP</string>
+    <string name="uq_page_saving">Saving the page</string>
+    <string name="uq_page_saved">Page saved</string>
+    <string name="uq_page_failed">The page could not be saved</string>
     <string name="uq_image_largest">Download the largest version</string>
     <string name="uq_image_looking">Looking for a larger version</string>
     <string name="uq_image_none">The site has no larger version</string>

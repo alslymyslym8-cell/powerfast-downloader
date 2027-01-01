@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Unique features (docs/UNIQUE_FEATURES.md): Arabic. The same keys in every language. -->
 <resources>
+    <string name="uq_page_save">حفظ الصفحة في ملف واحد</string>
+    <string name="uq_page_save_sub">يفتح في أي متصفح دون إنترنت، وهو أيضًا ملف ZIP</string>
+    <string name="uq_page_saving">جارٍ حفظ الصفحة</string>
+    <string name="uq_page_saved">حُفظت الصفحة</string>
+    <string name="uq_page_failed">تعذر حفظ الصفحة</string>
     <string name="uq_image_largest">تنزيل أكبر نسخة من الصورة</string>
     <string name="uq_image_looking">جارٍ البحث عن نسخة أكبر</string>
     <string name="uq_image_none">لا توجد نسخة أكبر على الموقع</string>

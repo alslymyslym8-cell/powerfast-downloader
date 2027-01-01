@@ -86,4 +86,24 @@
     <string name="uq_release_button">ابحث عن الملف المناسب لهاتفي</string>
     <string name="uq_release_best">استخدم %1$s</string>
     <string name="uq_release_none">لا يوجد ملف APK مناسب في هذا الإصدار.</string>
+    <string name="uq_group_files">الملفات</string>
+    <string name="uq_quality">نسخة أفضل لاحقًا</string>
+    <string name="uq_quality_note">تضيف المواقع أحيانًا جودة أعلى بعد ساعات من النشر. يفحص التطبيق الفيديو المحفوظ حتى أسبوع وينزّل النسخة الأفضل على شبكة غير محدودة.</string>
+    <string name="uq_look_title">ملفات متشابهة</string>
+    <string name="uq_look_note">يبحث بين الصور والفيديوهات التي نزّلتها عن نسخ تبدو متطابقة وإن اختلف حجمها أو صيغتها.</string>
+    <string name="uq_look_button">ابحث الآن</string>
+    <string name="uq_look_none">لا توجد ملفات متشابهة.</string>
+    <string name="uq_look_delete">حذف</string>
+    <string name="uq_look_ask">حذف هذا الملف من الهاتف؟</string>
+    <string name="uq_unpack_note">يفك الأرشيف أثناء التنزيل مباشرة دون حفظ الأرشيف نفسه، فيحتاج مساحة أقل.</string>
+    <string name="uq_unpack_button">فك الأرشيف دون حفظه</string>
+    <string name="uq_zsync_note">إذا كان الموقع ينشر ملف zsync بجانب هذا الملف، فسينزّل التطبيق الأجزاء المتغيرة فقط.</string>
+    <string name="uq_proof_note">إثبات مفتوح بأن هذا الملف كان موجودًا اليوم. تُرسل بصمة مموّهة إلى خوادم OpenTimestamps، ولا يُرسل الملف أبدًا.</string>
+    <string name="uq_proof_button">أنشئ إثبات الوقت</string>
+    <string name="uq_proof_complete">أكمل الإثبات</string>
+    <string name="uq_proof_waiting">حُفظ الإثبات بجانب الملف. يكتمل بعد بضع ساعات، فارجع واضغط إكمال.</string>
+    <string name="uq_proof_done">الوقت مؤكد في كتلة بيتكوين رقم %1$s.</string>
+    <string name="uq_join_note">هذا الرابط يصف صورة قابلة للتكبير مقسمة إلى قطع.</string>
+    <string name="uq_join_button">اجمع الصورة كاملة</string>
+    <string name="uq_join_done">حُفظت الصورة: %1$s</string>
 </resources>

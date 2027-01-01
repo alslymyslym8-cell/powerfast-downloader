@@ -7,11 +7,17 @@ import com.powerfast.core.transport.TransportCall
 import com.powerfast.core.unique.ArchiveRepair
 import com.powerfast.core.unique.Blocks
 import com.powerfast.core.unique.ChannelBlocks
+import com.powerfast.core.unique.DeepZoom
+import com.powerfast.core.unique.ForwardReader
 import com.powerfast.core.unique.HttpRangeReader
 import com.powerfast.core.unique.Mp4Clip
+import com.powerfast.core.unique.PngWriter
 import com.powerfast.core.unique.RemoteZip
+import com.powerfast.core.unique.TarStream
+import com.powerfast.core.unique.TimeProof
 import com.powerfast.core.unique.ZipDelta
 import com.powerfast.core.unique.ZipList
+import com.powerfast.core.unique.Zsync
 import com.powerfast.core.util.Redactor
 import com.powerfast.downloads.DownloadsRuntime
 import com.powerfast.downloads.HostedWork
@@ -22,6 +28,7 @@ import com.powerfast.model.DownloadState
 import com.powerfast.model.FileJob
 import com.powerfast.model.FileJobKind
 import com.powerfast.model.RemoteFile
+import com.powerfast.model.TimeProofState
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -138,11 +145,13 @@ internal class FileTools(private val rt: DownloadsRuntime) {
         needSpace(picked.maxOf { it.size })
         val base = com.powerfast.core.r1ab.FolderNames.clean(listOf(Publisher.subOf(s.task.destinationLabel), s.task.displayName.substringBeforeLast('.')).filter { it.isNotEmpty() }.joinToString("/"))
         var done = 0L
-        for (e in picked) {
+        // Many small files next to each other come with one request.
+        val reader = if (picked.size > 3) ForwardReader(s.reader) else s.reader
+        for (e in picked.sortedBy { it.headerAt }) {
             val path = RemoteZip.safePath(e.name) ?: throw IOException("unsafe name in the archive: ${e.name.take(80)}")
             val f = temp("pick")
             try {
-                FileOutputStream(f).use { out -> RemoteZip.extract(s.reader, list, e, out) { n -> done += n; report(done, total) } }
+                FileOutputStream(f).use { out -> RemoteZip.extract(reader, list, e, out) { n -> done += n; report(done, total) } }
                 val folder = path.substringBeforeLast('/', "")
                 publish(f, path.substringAfterLast('/'), null, s.task, com.powerfast.core.r1ab.FolderNames.clean(if (folder.isEmpty()) base else "$base/$folder"))
             } finally {
@@ -150,6 +159,151 @@ internal class FileTools(private val rt: DownloadsRuntime) {
             }
         }
         "${picked.size}"
+    }
+
+    // ---- X17 ----
+
+    fun unpack(id: Long) = start(id, FileJobKind.UNPACK) { report ->
+        val s = source(id)
+        val reader = ForwardReader(s.reader)
+        val name = s.task.displayName
+        val lower = name.lowercase()
+        val base = listOf(Publisher.subOf(s.task.destinationLabel), name.replace(Regex("\\.(?:tar\\.gz|tgz|tar|zip|\\w{2,5})$", RegexOption.IGNORE_CASE), "")).filter { it.isNotEmpty() }.joinToString("/")
+        var files = 0
+        fun save(entry: String, size: Long, write: (FileOutputStream) -> Unit) {
+            val path = RemoteZip.safePath(entry) ?: throw IOException("unsafe name in the archive: ${entry.take(80)}")
+            needSpace(size)
+            val f = temp("unpack")
+            try {
+                FileOutputStream(f).use(write)
+                val folder = path.substringBeforeLast('/', "")
+                publish(f, path.substringAfterLast('/'), null, s.task, com.powerfast.core.r1ab.FolderNames.clean(if (folder.isEmpty()) base else "$base/$folder"))
+                files++
+            } finally {
+                f.delete()
+            }
+        }
+        reader.use {
+            if (TAR_ENDS.any { lower.endsWith(it) }) {
+                var seen = 0L
+                val counted = object : java.io.FilterInputStream(reader.open(0, reader.size)) {
+                    override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) { seen += it; report(seen, reader.size) } }
+                }
+                val tar = TarStream(if (lower.endsWith("gz")) java.util.zip.GZIPInputStream(counted, 64 * 1024) else java.io.BufferedInputStream(counted, 64 * 1024))
+                while (true) {
+                    val e = tar.next() ?: break
+                    if (e.isFile) save(e.name, e.size) { out -> tar.copyTo(out) }
+                }
+            } else {
+                val list = ZipList.read(reader)
+                val all = list.items.filter { !it.isFolder }.sortedBy { it.headerAt }
+                all.firstOrNull { !it.readable }?.let { throw IOException("${it.name} is encrypted or packed in an unsupported way") }
+                val total = all.sumOf { it.size }
+                var done = 0L
+                for (e in all) save(e.name, e.size) { out -> RemoteZip.extract(reader, list, e, out) { n -> done += n; report(done, total) } }
+            }
+        }
+        if (files == 0) throw IOException("the archive is empty")
+        "$files"
+    }
+
+    // ---- R23 ----
+
+    fun join(url: String) = start(0, FileJobKind.JOIN) { report ->
+        val transport = rt.unique.limited(rt.plainTransport(null))
+        val d = DeepZoom.parse(url, rt.unique.fetchText(transport, url, "the site", 1 shl 20))
+        val strip = d.width.toLong() * d.rowHeight * 3
+        if (strip > Runtime.getRuntime().maxMemory() / 3) throw IOException("the picture is too wide for this phone")
+        val f = temp("join")
+        try {
+            val total = d.cols.toLong() * d.rows
+            var done = 0L
+            java.io.BufferedOutputStream(FileOutputStream(f), 1 shl 16).use { out ->
+                val png = PngWriter(out, d.width, d.height)
+                val lineBytes = d.width * 3
+                for (r in 0 until d.rows) {
+                    val top = r * d.rowHeight
+                    val lines = minOf(d.rowHeight, d.height - top)
+                    val rgb = ByteArray(lineBytes * lines)
+                    for (t in d.row(r)) {
+                        val b = tile(transport, t.url)
+                        try {
+                            val w = minOf(b.width, t.width)
+                            val px = IntArray(w)
+                            for (y in maxOf(t.y, top) until minOf(t.y + minOf(b.height, t.height), top + lines)) {
+                                b.getPixels(px, 0, w, 0, y - t.y, w, 1)
+                                var o = (y - top) * lineBytes + t.x * 3
+                                for (c in px) { rgb[o++] = (c shr 16).toByte(); rgb[o++] = (c shr 8).toByte(); rgb[o++] = c.toByte() }
+                            }
+                        } finally {
+                            b.recycle()
+                        }
+                        report(++done, total)
+                    }
+                    for (y in 0 until lines) png.line(rgb, y * lineBytes)
+                }
+            }
+            val name = url.substringBefore('?').removeSuffix("/info.json").removeSuffix("/ImageProperties.xml").removeSuffix(".dzi").substringAfterLast('/').ifEmpty { "picture" }
+            rt.publisher.publish(f, com.powerfast.core.util.FileNames.sanitize("$name.png"), "image/png", ConflictPolicy.RENAME).name
+        } finally {
+            f.delete()
+        }
+    }
+
+    private fun tile(t: Transport, url: String): android.graphics.Bitmap {
+        var last: IOException? = null
+        repeat(3) { n ->
+            if (stopped) throw IOException("stopped")
+            try {
+                val c = t.newCall(com.powerfast.core.transport.TransportRequest(url, headers = mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT)))
+                call.set(c)
+                return c.execute().use { r ->
+                    if (r.code !in 200..299) throw IOException("HTTP ${r.code} for a piece of the picture")
+                    android.graphics.BitmapFactory.decodeStream(r.body) ?: throw IOException("a piece of the picture cannot be read")
+                }
+            } catch (e: IOException) {
+                last = e
+                Thread.sleep(1_000L * (n + 1))
+            }
+        }
+        throw last!!
+    }
+
+    // ---- R12 ----
+
+    fun timeProof(id: Long, create: Boolean): TimeProofState? {
+        val t = rt.dao.get(id) ?: return null
+        val saved = rt.extras.task(id).timeProof?.let { runCatching { TimeProof.parse(java.util.Base64.getDecoder().decode(it)) }.getOrNull() }
+        if (!create) return saved?.let { TimeProofState(it.blocks(), it.waiting().size) }
+        val transport = rt.plainTransport(null)
+        fun ask(url: String, post: ByteArray?): ByteArray? = runCatching {
+            transport.newCall(com.powerfast.core.transport.TransportRequest(url, headers = mapOf("Accept" to "application/vnd.opentimestamps.v1", "User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT), post = post)).execute().use { r ->
+                if (r.code !in 200..299) return@use null
+                val b = ByteArray(10_000)
+                var n = 0
+                while (n < b.size) { val k = r.body.read(b, n, b.size - n); if (k < 0) break; n += k }
+                b.copyOf(n)
+            }
+        }.getOrNull()
+        val hash = withFile(finished(t), "r") { com.powerfast.core.unique.AppDelta.hash(it, "SHA-256") }.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        // A proof of an older version of the file is replaced.
+        val proof = if (saved != null && saved.sha256.contentEquals(hash)) {
+            saved.also { p -> for (w in p.waiting()) ask(w.url, null)?.let { a -> runCatching { p.upgrade(w, a) } } }
+        } else {
+            val salt = ByteArray(16).also { java.security.SecureRandom().nextBytes(it) }
+            val c = TimeProof.commitment(hash, salt)
+            TimeProof.create(hash, salt, TimeProof.SERVERS.mapNotNull { ask("$it/digest", c) })
+        }
+        val bytes = proof.toBytes()
+        rt.extras.putTask(id) { it.copy(timeProof = java.util.Base64.getEncoder().encodeToString(bytes)) }
+        val f = temp("proof")
+        try {
+            f.writeBytes(bytes)
+            publish(f, "${t.displayName}.ots", "application/vnd.opentimestamps.ots", t, policy = ConflictPolicy.OVERWRITE)
+        } finally {
+            f.delete()
+        }
+        return TimeProofState(proof.blocks(), proof.waiting().size)
     }
 
     // ---- R01 ----
@@ -197,8 +351,19 @@ internal class FileTools(private val rt: DownloadsRuntime) {
         val f = temp("update")
         try {
             val plan = withFile(finished(t), "r") { old ->
-                ZipDelta.plan(old, s.reader).also { p ->
-                    RandomAccessFile(f, "rw").use { raf -> ZipDelta.build(p, old, s.reader, ChannelBlocks(raf.channel), { stopped }) { report(it, p.size) } }
+                val zsync = runCatching { ZipDelta.plan(old, s.reader) }.getOrNull().let { zip ->
+                    if (zip != null && zip.reused > 0) null else zsyncOf(t)?.takeIf { it.size == s.reader.size }
+                }
+                RandomAccessFile(f, "rw").use { raf ->
+                    val out = ChannelBlocks(raf.channel)
+                    if (zsync != null) {
+                        zsync.plan(old) { stopped }.also { p ->
+                            ZipDelta.copy(p, old, s.reader, out, { stopped }) { report(it, p.size) }
+                            if (zsync.sha1 != null && com.powerfast.core.unique.AppDelta.hash(out, "SHA-1") != zsync.sha1) throw IOException("the rebuilt file failed its check")
+                        }
+                    } else {
+                        ZipDelta.plan(old, s.reader).also { p -> ZipDelta.build(p, old, s.reader, out, { stopped }) { report(it, p.size) } }
+                    }
                 }
             }
             val out = publish(f, t.displayName, t.mimeType, t, policy = rt.settingsNow().fileExistsPolicy.let { if (it == ConflictPolicy.SKIP) ConflictPolicy.RENAME else it })
@@ -211,6 +376,17 @@ internal class FileTools(private val rt: DownloadsRuntime) {
             f.delete()
         }
     }
+
+    /** R31: the block list some sites publish beside a large file. */
+    private fun zsyncOf(t: TaskEntity): Zsync? = runCatching {
+        rt.transportFor(t).newCall(com.powerfast.core.transport.TransportRequest(t.url.substringBefore('#').substringBefore('?') + ".zsync")).execute().use { r ->
+            if (r.code !in 200..299) return null
+            val o = java.io.ByteArrayOutputStream()
+            val b = ByteArray(64 * 1024)
+            while (true) { val n = r.body.read(b); if (n < 0) break; o.write(b, 0, n); if (o.size() > 64 shl 20) return null }
+            Zsync.parse(o.toByteArray())
+        }
+    }.getOrNull()
 
     // ---- X08 ----
 
@@ -229,6 +405,10 @@ internal class FileTools(private val rt: DownloadsRuntime) {
         } finally {
             f.delete()
         }
+    }
+
+    private companion object {
+        val TAR_ENDS = listOf(".tar", ".tar.gz", ".tgz")
     }
 
     /** Closes what a killed process left behind. */

@@ -131,6 +131,8 @@ fun AddSheet(
 
             // R25: a release page offers the file that fits this phone.
             com.powerfast.downloader.r1ab.ReleaseFinder(vm.url, vm::onUrlChange)
+            // R23: the description of a zoomable picture.
+            com.powerfast.downloader.r1ab.PictureJoiner(vm.url)
 
             // Name (B-0096)
             OutlinedTextField(

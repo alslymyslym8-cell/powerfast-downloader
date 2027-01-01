@@ -14,6 +14,8 @@ data class TransportRequest(
     /** Segment index; used by the pool-per-segment connection mode (ADR-003 option B). */
     val segmentIndex: Int = -1,
     val headers: Map<String, String> = emptyMap(),
+    /** When set, the request is a POST with these bytes. */
+    val post: ByteArray? = null,
 )
 
 /** A response whose body is streamed, never buffered whole (SR-5). */

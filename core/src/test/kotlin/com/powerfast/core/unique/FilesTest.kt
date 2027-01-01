@@ -202,4 +202,11 @@ class SmallRulesTest {
         org.junit.jupiter.api.Assertions.assertEquals(listOf(api + "latest", api + "latest", api + "latest", api + "tags/v1.2", "https://codeberg.org/api/v1/repos/o/r/releases/latest", null, null, null),
             listOf("https://github.com/o/r.x", "https://github.com/o/r.x/releases/", "https://github.com/o/r.x/releases/latest", "https://github.com/o/r.x/releases/tag/v1.2", "https://codeberg.org/o/r", "https://github.com/o", "https://github.com/o/r/blob/main/a", "https://evil.org/github.com/o/r").map(ReleasePicker::apiUrl))
     }
+
+    @org.junit.jupiter.api.Test fun betterQuality() {
+        fun o(h: Int, b: Long) = BetterQuality.Offer("$h/$b", h, b)
+        fun best(h: Int, b: Long, vararg l: BetterQuality.Offer) = BetterQuality.find(h, b, l.toList())?.id
+        org.junit.jupiter.api.Assertions.assertEquals(listOf("1080/5", null, "720/40", null, "2160/9"), listOf(best(720, 20, o(720, 20), o(1080, 5)), best(720, 20, o(720, 21), o(480, 90)), best(720, 20, o(720, 40)), best(0, 0, o(720, 1)), best(1080, 5, o(1440, 8), o(2160, 9))))
+        org.junit.jupiter.api.Assertions.assertEquals(listOf(7_200_001L, null), listOf(BetterQuality.nextCheckAt(1, 0), BetterQuality.nextCheckAt(1, 5)))
+    }
 }

@@ -86,4 +86,24 @@
     <string name="uq_release_button">Find the right file for my phone</string>
     <string name="uq_release_best">Use %1$s</string>
     <string name="uq_release_none">This release has no APK that fits this phone.</string>
+    <string name="uq_group_files">Files</string>
+    <string name="uq_quality">Better version later</string>
+    <string name="uq_quality_note">Sites often add a higher quality hours after publishing. The app looks again at a saved stream for up to a week and downloads the better version on an unmetered network.</string>
+    <string name="uq_look_title">Look-alike files</string>
+    <string name="uq_look_note">Looks through your downloaded pictures and videos for copies that look the same, even in another size or format.</string>
+    <string name="uq_look_button">Search now</string>
+    <string name="uq_look_none">No look-alike files were found.</string>
+    <string name="uq_look_delete">Delete</string>
+    <string name="uq_look_ask">Delete this file from the phone?</string>
+    <string name="uq_unpack_note">Unpacks the archive while it is fetched, without storing the archive itself, so it needs less space.</string>
+    <string name="uq_unpack_button">Unpack without keeping the archive</string>
+    <string name="uq_zsync_note">If the site publishes a zsync file next to this file, only the changed parts are fetched.</string>
+    <string name="uq_proof_note">An open proof that this file existed today. A salted fingerprint goes to the OpenTimestamps servers; the file itself is never sent.</string>
+    <string name="uq_proof_button">Create a time proof</string>
+    <string name="uq_proof_complete">Complete the proof</string>
+    <string name="uq_proof_waiting">The proof is saved next to the file. It can be completed in a few hours; come back and press the button.</string>
+    <string name="uq_proof_done">The time is confirmed in Bitcoin block %1$s.</string>
+    <string name="uq_join_note">This link describes a zoomable picture that is cut into pieces.</string>
+    <string name="uq_join_button">Join the full picture</string>
+    <string name="uq_join_done">Picture saved: %1$s</string>
 </resources>

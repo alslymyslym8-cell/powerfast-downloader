@@ -57,6 +57,8 @@ import com.powerfast.browser.net.InspectFetcher
 import com.powerfast.browser.net.LinkProbe
 import com.powerfast.core.unique.LargestImage
 import com.powerfast.core.unique.LinkCheck
+import com.powerfast.core.unique.Mhtml
+import com.powerfast.core.unique.WholePage
 import com.powerfast.model.DownloadsApi
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
@@ -501,6 +503,37 @@ class BrowserController internal constructor(internal val session: BrowserSessio
 
     var recovering by mutableStateOf(false)
         private set
+
+    /** X22: the open page as one file that opens anywhere and is also a ZIP. The user picks the place. */
+    fun savePageAsOneFile() {
+        val t = tab ?: return
+        val page = t.engineTab ?: return
+        val title = t.title.ifBlank { Urls.host(t.url) ?: "page" }
+        val url = t.url
+        session.onPagePicked = { uri ->
+            val mht = java.io.File(ctx.cacheDir, "page-${System.nanoTime()}.mht")
+            say(R.string.uq_page_saving)
+            page.savePage(mht) { ok ->
+                scope.launch {
+                    val done = ok && withContext(Dispatchers.IO) {
+                        try {
+                            if (mht.length() > 100L shl 20) throw java.io.IOException("too large")
+                            val day = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.ROOT).format(java.util.Date())
+                            val b = WholePage.build(Mhtml.parse(mht.readBytes()), title, day)
+                            ctx.contentResolver.openOutputStream(uri, "wt")?.use { it.write(b) } != null
+                        } catch (e: Exception) {
+                            false
+                        } catch (e: OutOfMemoryError) {
+                            false
+                        }
+                    }
+                    mht.delete()
+                    say(if (done) R.string.uq_page_saved else R.string.uq_page_failed)
+                }
+            }
+        }
+        runCatching { session.savePage.launch(FileNames.sanitize("$title.html")) }.onFailure { say(R.string.uq_page_failed) }
+    }
 
     /** X05: the link test of the open confirmation sheet; null = not tested or good. */
     var linkProblem by mutableStateOf<LinkCheck.Verdict?>(null)

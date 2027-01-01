@@ -76,6 +76,9 @@ interface EngineTab {
     fun find(query: String)
     fun findNext(forward: Boolean)
     fun clearFind()
+
+    /** The page with its pictures and styles as MHTML in [file]; false when WebView could not save it. */
+    fun savePage(file: java.io.File, onDone: (Boolean) -> Unit) { onDone(false) }
     fun onPause()
     fun onResume()
     fun destroy()

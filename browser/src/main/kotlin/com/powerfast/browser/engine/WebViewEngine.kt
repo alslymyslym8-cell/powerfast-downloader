@@ -319,6 +319,9 @@ class WebViewEngine(private val activity: Activity) : BrowserEngine {
         override fun find(query: String) { wv.findAllAsync(query) }
         override fun findNext(forward: Boolean) { wv.findNext(forward) }
         override fun clearFind() { wv.clearMatches() }
+        override fun savePage(file: java.io.File, onDone: (Boolean) -> Unit) {
+            if (destroyed) onDone(false) else wv.saveWebArchive(file.path, false) { onDone(it != null) }
+        }
         override fun onPause() { if (!destroyed) wv.onPause() }
         override fun onResume() { if (!destroyed) wv.onResume() }
 

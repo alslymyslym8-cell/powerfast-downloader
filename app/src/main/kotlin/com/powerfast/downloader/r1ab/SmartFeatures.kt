@@ -64,6 +64,10 @@ fun SmartFeaturesScreen(onBack: () -> Unit) {
             scope.launch { api.forgetSites(); forgotten = true }
         }
 
+        SectionTitle(stringResource(R.string.uq_group_files))
+        SwitchRow(stringResource(R.string.uq_quality), u.betterQuality, supporting = stringResource(R.string.uq_quality_note)) { v -> update { it.copy(betterQuality = v) } }
+        ClickRow(stringResource(R.string.uq_look_title), supporting = stringResource(R.string.uq_look_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_LOOKS)) }
+
         SectionTitle(stringResource(R.string.uq_group_bond))
         SwitchRow(stringResource(R.string.uq_bond), u.bonding, supporting = stringResource(R.string.uq_bond_note)) { v -> update { it.copy(bonding = v) } }
         ClickRow(

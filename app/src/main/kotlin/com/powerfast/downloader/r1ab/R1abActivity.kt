@@ -65,6 +65,7 @@ class R1abActivity : AppCompatActivity() {
                         R1ab.ROUTE_TOOLS -> TaskToolsScreen(id = i?.getLongExtra(R1ab.EXTRA_ID, -1) ?: -1, onBack = { finish() })
                         R1ab.ROUTE_HELP -> HelpScreen(initialTopic = i?.getStringExtra(R1ab.EXTRA_HELP_TOPIC), onBack = { finish() })
                         R1ab.ROUTE_SMART -> SmartFeaturesScreen(onBack = { finish() })
+                        R1ab.ROUTE_LOOKS -> LookAlikeScreen(onBack = { finish() })
                         R1ab.ROUTE_FORENSICS -> ForensicsScreen(onBack = { finish() })
                         else -> BatchAddScreen(intent = i, settings = settings, onBack = { finish() })
                     }

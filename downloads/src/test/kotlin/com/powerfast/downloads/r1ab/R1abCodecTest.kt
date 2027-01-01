@@ -59,12 +59,12 @@ class R1abCodecTest {
         assertEquals(0L, OptionsCodec.fromJson("{\"unique\":{\"bondingCap\":-5}}").unique.bondingMonthlyCapBytes)
         // Nothing that costs money or lifts a limit of the user is on by default.
         val d = com.powerfast.model.UniqueOptions()
-        assertFalse(d.bonding || d.fullSpeedWhenIdle || d.politeSpeed)
+        assertFalse(d.bonding || d.fullSpeedWhenIdle || d.politeSpeed || d.betterQuality)
     }
 
     @Test
     fun syncFieldsOfATaskRoundTrip() {
-        val r = TaskRecord(syncTag = "W/\"a\"", keepInSync = true, syncCheckedAt = 7, syncSame = 3)
+        val r = TaskRecord(syncTag = "W/\"a\"", keepInSync = true, syncCheckedAt = 7, syncSame = 3, timeProof = "AE9w")
         assertEquals(r, OptionsCodec.taskFromJson(OptionsCodec.taskToJson(r)))
         val tag = com.powerfast.downloads.unique.UniqueRuntime.Companion::tagOf
         assertEquals("W/\"a\"", tag(mapOf("etag" to listOf("W/\"a\""), "Last-Modified" to listOf("x"))))

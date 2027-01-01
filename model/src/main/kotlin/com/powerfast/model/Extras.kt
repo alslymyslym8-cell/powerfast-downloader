@@ -113,6 +113,8 @@ data class UniqueOptions(
     /** R02, X18: use Wi-Fi and mobile data together, up to [bondingMonthlyCapBytes] of mobile data per month (0 = never). */
     val bonding: Boolean = false,
     val bondingMonthlyCapBytes: Long = 1L shl 30,
+    /** R15: look again at saved streams and download a better version when the site adds one. */
+    val betterQuality: Boolean = false,
 )
 
 /** R11: one reason why a download is slow. [cause] is a code of core SpeedDiagnosis.Cause; [value] is its number. */
@@ -127,11 +129,15 @@ data class RemoteFile(val index: Int, val name: String, val size: Long, val pack
 /** R25: an installable file of a release page, best for this phone first. */
 data class ReleaseFile(val name: String, val url: String, val size: Long)
 
-enum class FileJobKind { PICK, REPAIR, UPDATE, CLIP }
+enum class FileJobKind { PICK, REPAIR, UPDATE, CLIP, UNPACK, JOIN }
+
+/** R12: [blocks] = Bitcoin blocks that confirm the time; [waiting] = servers that will confirm it later. */
+data class TimeProofState(val blocks: List<Long>, val waiting: Int)
 
 /**
  * A running or finished job on parts of a file. [result] by kind: PICK = number of files; REPAIR =
- * "damaged/checked/bytes fetched"; UPDATE = "bytes fetched/size"; CLIP = name of the new file.
+ * "damaged/checked/bytes fetched"; UPDATE = "bytes fetched/size"; CLIP and JOIN = name of the
+ * new file; UNPACK = number of files. [taskId] is 0 for JOIN.
  */
 data class FileJob(
     val taskId: Long,
@@ -255,6 +261,17 @@ interface DownloadsExtrasApi {
     suspend fun startUpdate(id: Long) {}
     suspend fun videoDurationMs(id: Long): Long = throw UnsupportedOperationException("videoDurationMs")
     suspend fun startClip(id: Long, startMs: Long, endMs: Long) {}
+    /** X17: unpacks a ZIP or TAR from the site; the archive itself is never stored. */
+    suspend fun startUnpack(id: Long) {}
+
+    /** R23: joins the tiles of a zoomable picture (IIIF, DZI, Zoomify description at [url]) to one PNG. */
+    suspend fun startJoin(url: String) {}
+
+    /** R16: groups of finished downloads that look the same. */
+    suspend fun lookAlikes(): List<List<Long>> = emptyList()
+
+    /** R12: null = no proof yet. With [create] a proof is requested, or a waiting one completed. */
+    suspend fun timeProof(id: Long, create: Boolean): TimeProofState? = null
     fun cancelFileJob() {}
 
     /** Removes the finished job from [fileJob]. */

@@ -205,6 +205,10 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
     override suspend fun startUpdate(id: Long) = withContext(Dispatchers.IO) { rt.files.update(id) }
     override suspend fun videoDurationMs(id: Long): Long = withContext(Dispatchers.IO) { rt.files.videoDurationMs(id) }
     override suspend fun startClip(id: Long, startMs: Long, endMs: Long) = withContext(Dispatchers.IO) { rt.files.clip(id, startMs, endMs) }
+    override suspend fun startUnpack(id: Long) = withContext(Dispatchers.IO) { rt.files.unpack(id) }
+    override suspend fun startJoin(url: String) = withContext(Dispatchers.IO) { rt.files.join(url) }
+    override suspend fun lookAlikes() = withContext(Dispatchers.Default) { com.powerfast.downloads.unique.Looks.groups(rt) }
+    override suspend fun timeProof(id: Long, create: Boolean) = withContext(Dispatchers.IO) { rt.files.timeProof(id, create) }
     override fun cancelFileJob() = rt.files.cancel()
     override fun clearFileJob() = rt.files.clear()
     override suspend fun releaseFiles(page: String, abis: List<String>) = withContext(Dispatchers.IO) { rt.unique.releaseFiles(page, abis) }

@@ -24,6 +24,8 @@ internal data class TaskRecord(
     val keepInSync: Boolean = false,
     val syncCheckedAt: Long = 0,
     val syncSame: Int = 0,
+    /** R12: the OpenTimestamps proof, Base64. */
+    val timeProof: String? = null,
 ) {
     val isEmpty: Boolean get() = this == EMPTY
 
@@ -96,7 +98,7 @@ internal object OptionsCodec {
                 linkedMapOf<String, Any?>(
                     "hedgeTail" to it.hedgeTail, "learnSites" to it.learnSites, "edgesFirst" to it.edgesFirst,
                     "fullSpeedWhenIdle" to it.fullSpeedWhenIdle, "politeSpeed" to it.politeSpeed,
-                    "bonding" to it.bonding, "bondingCap" to it.bondingMonthlyCapBytes,
+                    "bonding" to it.bonding, "bondingCap" to it.bondingMonthlyCapBytes, "betterQuality" to it.betterQuality,
                 )
             },
         ),
@@ -161,6 +163,7 @@ internal object OptionsCodec {
                         politeSpeed = flag("politeSpeed", d.unique.politeSpeed),
                         bonding = flag("bonding", d.unique.bonding),
                         bondingMonthlyCapBytes = (u["bondingCap"] as? Number)?.toLong() ?: d.unique.bondingMonthlyCapBytes,
+                        betterQuality = flag("betterQuality", d.unique.betterQuality),
                     )
                 },
             ),
@@ -182,7 +185,7 @@ internal object OptionsCodec {
         linkedMapOf<String, Any?>(
             "folder" to r.folder, "onComplete" to r.onComplete, "pageUrl" to r.pageUrl, "forced" to r.forced,
             "hashes" to r.hashes, "trickle" to r.trickle, "lastSpeed" to r.lastSpeed,
-            "syncTag" to r.syncTag, "keepInSync" to r.keepInSync, "syncCheckedAt" to r.syncCheckedAt, "syncSame" to r.syncSame,
+            "syncTag" to r.syncTag, "keepInSync" to r.keepInSync, "syncCheckedAt" to r.syncCheckedAt, "syncSame" to r.syncSame, "timeProof" to r.timeProof,
         ),
     )
 
@@ -200,6 +203,7 @@ internal object OptionsCodec {
             keepInSync = m["keepInSync"] as? Boolean ?: false,
             syncCheckedAt = (m["syncCheckedAt"] as? Number)?.toLong() ?: 0,
             syncSame = (m["syncSame"] as? Number)?.toInt() ?: 0,
+            timeProof = m["timeProof"] as? String,
         )
     }
 

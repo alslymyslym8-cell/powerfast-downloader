@@ -241,7 +241,7 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
         return DeadLinkRescue.parse(body, page).map { ArchivedCopy(it.url, it.date) }
     }
 
-    private fun fetchText(transport: Transport, url: String, who: String, max: Int): String =
+    internal fun fetchText(transport: Transport, url: String, who: String, max: Int): String =
         transport.newCall(TransportRequest(url, headers = mapOf("User-Agent" to DownloadsRuntime.DEFAULT_USER_AGENT))).execute().use { r ->
             if (r.code !in 200..299) throw IOException("$who answered HTTP ${r.code}")
             val out = java.io.ByteArrayOutputStream()

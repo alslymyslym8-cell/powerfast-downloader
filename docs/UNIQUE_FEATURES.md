@@ -4,7 +4,7 @@ The owner asked on 2027-01-01 for everything rare or unique found in the open-so
 There are 60 features: 23 marked X (found in one project only, or one family) and 37 marked R (found in a few).
 
 Code is written for PowerFast from the idea, or ported from permissive licences only (MIT, Apache-2.0, BSD). Nothing here opens DRM, accounts or paywalls.
-"Tested" means an automated test on the build machine. Nothing in group 1 has run on a real phone yet.
+"Tested" means an automated test on the build machine. Nothing here has run on a real phone yet.
 
 ## Group 1: faster and smarter downloading (in this pull request)
 
@@ -19,30 +19,30 @@ Code is written for PowerFast from the idea, or ported from permissive licences 
 | R10 | Pause when a file with the same space need will not fit, then resume by itself | [sabnzbd/sabnzbd](https://github.com/sabnzbd/sabnzbd) | Bytes promised to running downloads are not counted as free. Rule tested. |
 | R11 | Explain why a download is slow or stuck | [robtacconelli/OctoMX](https://github.com/robtacconelli/OctoMX) | `core/unique/SpeedDiagnosis.kt`, shown on the download's tools page. Tested. |
 | R13 | Rescue a dead link from the Wayback Machine | [dipu-bd/lightnovel-crawler](https://github.com/dipu-bd/lightnovel-crawler) | `core/unique/Rescue.kt`. Runs only when the user presses the button. Links with a token are never sent. Rules tested; archive.org itself could not be reached from the build machine. |
-| R28 | Smart preview: last part first | [saldl/saldl](https://github.com/saldl/saldl) | `SegmentPlanner.planEdgesFirst`. Tested. The preview player for an unfinished file comes in group 2. |
+| R28 | Smart preview: last part first | [saldl/saldl](https://github.com/saldl/saldl) | `SegmentPlanner.planEdgesFirst`. Tested. |
 | R36 | Full speed only while nobody is using the computer | [nexonic-technologies/nexonic-download-manager](https://github.com/nexonic-technologies/nexonic-download-manager) | `core/unique/SpeedRules.kt`. Off by default. Tested. |
 | X16 | Speed control that reads latency instead of a fixed number, for the whole client | [BiglySoftware/BiglyBT](https://github.com/BiglySoftware/BiglyBT) | `LatencyGovernor`, measured against the download's own server. Off by default. Tested with a simulated line. |
 | X06 | Keep finished files in sync with the server | [nexonic-technologies/nexonic-download-manager](https://github.com/nexonic-technologies/nexonic-download-manager) | Manual check, or automatic while the app runs on an unmetered network. Comparison rule tested. |
 
-## Group 2: files and media
+## Group 2: files and media (in this pull request)
 
 | Id | Feature | Seen in | Note |
 |---|---|---|---|
-| X05 | Safe browser hand-off: test the link before the browser lets go | [nexonic-technologies/nexonic-download-manager](https://github.com/nexonic-technologies/nexonic-download-manager) | Browser module: check the link with its headers before the WebView gives the download up |
-| X08 | Download a clip from an ordinary MP4 or WebM by reading its index, without yt-dlp or ffmpeg | [tonhowtf/omniget](https://github.com/tonhowtf/omniget) | Read the MP4 or WebM index, then fetch only the byte ranges of the clip |
-| X17 | Free the archive's disk space while it is still downloading and extracting | [agouin/peel](https://github.com/agouin/peel) | ZIP and TAR, with hole punching on the partial file |
-| R01 | Repair a finished archive by fetching only its damaged bytes | [armannnj/AR_DL](https://github.com/armannnj/AR_DL) | Find bad entries by CRC and fetch only their byte ranges |
-| R03 | Delta download: reuse an old local version | [nexonic-technologies/nexonic-download-manager](https://github.com/nexonic-technologies/nexonic-download-manager) | Rolling-hash reuse of an old copy |
-| R31 | Steam, Epic and GOG style chunk patching | [derrod/legendary](https://github.com/derrod/legendary) | Same block engine as R03 |
-| R29 | Merge remote ZIP browsing with normal downloads | [anefzaoui/misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | ZipInspector exists; selected entries must become normal downloads |
-| R24 | Largest version of any image from its thumbnail | [qsniyg/maxurl](https://github.com/qsniyg/maxurl) | Port of the rule set idea; maxurl is Apache-2.0 |
-| R23 | Deep-zoom image joined to full resolution | [lovasoa/dezoomify-rs](https://github.com/lovasoa/dezoomify-rs) | Tile plans for IIIF, Zoomify and DZI |
-| R25 | Choose the right release file for this machine | [zyedidia/eget](https://github.com/zyedidia/eget) | Rank release files by CPU type and Android version |
-| R15 | Scheduled re-download when better quality appears | [kieraneglin/pinchflat](https://github.com/kieraneglin/pinchflat) | Builds on X06 |
-| R16 | Look-alike duplicate finder | [hydrusnetwork/hydrus](https://github.com/hydrusnetwork/hydrus) | Perceptual hash of images and video frames |
-| X22 | Self-opening saved web page that is also a ZIP | [gildas-lormeau/SingleFile](https://github.com/gildas-lormeau/SingleFile) | HTML that is also a ZIP, from the built-in browser |
-| R12 | Proof of when a file was saved | [gildas-lormeau/single-file-cli](https://github.com/gildas-lormeau/single-file-cli) | OpenTimestamps proof of the file hash |
-| X21 | Assemble an app update from files already installed | [open-ani/animeko](https://github.com/open-ani/animeko) | Updater module: rebuild the APK from the installed one |
+| X05 | Safe browser hand-off: test the link before the browser lets go | [nexonic-technologies/nexonic-download-manager](https://github.com/nexonic-technologies/nexonic-download-manager) | `core/unique/LinkCheck.kt`, `browser/net/LinkProbe.kt`: one byte is asked with the real headers; a sign-in page, an expired link or another size is shown before the download starts. Rules tested. |
+| X08 | Download a clip from an ordinary MP4 or WebM by reading its index, without yt-dlp or ffmpeg | [tonhowtf/omniget](https://github.com/tonhowtf/omniget) | `core/unique/Mp4Clip.kt`. MP4, MOV and M4A; WebM is not covered yet. Tested; the clip was also checked with ffmpeg, picture for picture. |
+| X17 | Free the archive's disk space while it is still downloading and extracting | [agouin/peel](https://github.com/agouin/peel) | `TarStream`, `ForwardReader`: ZIP, TAR and TAR.GZ are unpacked while they are fetched and the archive is never stored. Tested with archives from GNU tar. |
+| R01 | Repair a finished archive by fetching only its damaged bytes | [armannnj/AR_DL](https://github.com/armannnj/AR_DL) | `ArchiveRepair`: damaged files are found by checksum and only they are fetched again. Tested. |
+| R03 | Delta download: reuse an old local version | [nexonic-technologies/nexonic-download-manager](https://github.com/nexonic-technologies/nexonic-download-manager) | `ZipDelta` for ZIP, APK and similar files. Tested. |
+| R31 | Steam, Epic and GOG style chunk patching | [derrod/legendary](https://github.com/derrod/legendary) | `core/unique/Zsync.kt`: for any file with a published `.zsync` block list. Tested with a list written from the format description, not by the original zsync tool. |
+| R29 | Merge remote ZIP browsing with normal downloads | [anefzaoui/misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | `RemoteZip`: see the list of a ZIP on the site and fetch only the chosen files. ZIP64 is read. Tested. |
+| R24 | Largest version of any image from its thumbnail | [qsniyg/maxurl](https://github.com/qsniyg/maxurl) | `core/unique/LargestImage.kt`: 19 address rules, and the site must answer with a larger image. Rules tested. |
+| R23 | Deep-zoom image joined to full resolution | [lovasoa/dezoomify-rs](https://github.com/lovasoa/dezoomify-rs) | `core/unique/DeepZoom.kt`: IIIF, Deep Zoom and Zoomify, joined to one PNG without a memory limit on the height. Plans and the PNG writer tested. |
+| R25 | Choose the right release file for this machine | [zyedidia/eget](https://github.com/zyedidia/eget) | `core/unique/ReleasePicker.kt`: GitHub and Codeberg project pages in the add sheet. Rules tested. |
+| R15 | Scheduled re-download when better quality appears | [kieraneglin/pinchflat](https://github.com/kieraneglin/pinchflat) | `core/unique/BetterQuality.kt`, `app/integration/QualityWatch.kt`: looks again after 2, 8, 24, 72 and 168 hours. Off by default. Rules tested. |
+| R16 | Look-alike duplicate finder | [hydrusnetwork/hydrus](https://github.com/hydrusnetwork/hydrus) | `core/unique/LookAlike.kt`, `downloads/unique/Looks.kt`: pictures, and videos by five moments. Grouping tested; reading real pictures on Android is not. |
+| X22 | Self-opening saved web page that is also a ZIP | [gildas-lormeau/SingleFile](https://github.com/gildas-lormeau/SingleFile) | `core/unique/WholePage.kt`: saved from the built-in browser. Tested; a page saved by Chromium was opened offline again and read by unzip. |
+| R12 | Proof of when a file was saved | [gildas-lormeau/single-file-cli](https://github.com/gildas-lormeau/single-file-cli) | `core/unique/TimeProof.kt`: OpenTimestamps file next to the download. Tested against the reference Python library; the public servers could not be reached from the build machine. |
+| X21 | Assemble an app update from files already installed | [open-ani/animeko](https://github.com/open-ani/animeko) | `AppDelta`, `app/integration/DeltaDownloader.kt`: must match the SHA-256 of the update manifest, otherwise the whole file is fetched. |
 
 ## Group 3: devices and torrents
 

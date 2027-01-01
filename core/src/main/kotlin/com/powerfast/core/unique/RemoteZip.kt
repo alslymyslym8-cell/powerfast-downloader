@@ -301,8 +301,8 @@ object ZipDelta {
         return Plan(parts, remote.size)
     }
 
-    /** Builds the new file in [target] and checks every file in it; throws when anything does not fit. */
-    fun build(plan: Plan, old: Blocks, remote: RangeReader, target: Blocks, shouldStop: () -> Boolean = { false }, onProgress: (Long) -> Unit = {}) {
+    /** Puts the new file together in [target] without checking it. */
+    fun copy(plan: Plan, old: Blocks, remote: RangeReader, target: Blocks, shouldStop: () -> Boolean = { false }, onProgress: (Long) -> Unit = {}) {
         var done = 0L
         val oldReader = ArchiveRepair.BlocksReader(old)
         for (p in plan.parts) {
@@ -315,6 +315,11 @@ object ZipDelta {
                 }
             }
         }
+    }
+
+    /** Builds the new file in [target] and checks every file in it; throws when anything does not fit. */
+    fun build(plan: Plan, old: Blocks, remote: RangeReader, target: Blocks, shouldStop: () -> Boolean = { false }, onProgress: (Long) -> Unit = {}) {
+        copy(plan, old, remote, target, shouldStop, onProgress)
         val list = ZipList.read(ArchiveRepair.BlocksReader(target))
         val bad = ArchiveRepair.damaged(target, list, shouldStop)
         if (bad.isNotEmpty()) throw IOException("the rebuilt file failed its check: ${bad.first().name}")

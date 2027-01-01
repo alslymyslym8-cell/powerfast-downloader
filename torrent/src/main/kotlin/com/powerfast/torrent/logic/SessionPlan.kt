@@ -73,10 +73,12 @@ data class NetworkSnapshot(
     val metered: Boolean,
     val vpn: Boolean,
     val interfaceName: String?,
+    /** R35: a mobile network kept open beside Wi-Fi, when the user wants both. */
+    val mobileInterface: String? = null,
 )
 
 sealed interface NetworkDecision {
-    data class Allowed(val bindInterface: String?, val metered: Boolean) : NetworkDecision
+    data class Allowed(val bindInterface: String?, val metered: Boolean, val second: String? = null) : NetworkDecision
     data class Blocked(val reason: Reason) : NetworkDecision
     enum class Reason { NO_NETWORK, WAITING_WIFI, WAITING_UNMETERED, NO_INTERFACE }
 }
@@ -95,7 +97,9 @@ object NetworkGate {
                 ?: return NetworkDecision.Blocked(NetworkDecision.Reason.NO_INTERFACE)
             return NetworkDecision.Allowed(iface, n.metered)
         }
-        return NetworkDecision.Allowed(null, n.metered)
+        // R35: only a rule that permits mobile data may add it, and never beside a VPN (it would go around it).
+        val second = n.mobileInterface?.takeIf { rule == NetworkRule.ANY && n.wifi && !n.vpn && n.interfaceName != null && it != n.interfaceName }
+        return NetworkDecision.Allowed(if (second != null) n.interfaceName else null, n.metered, second)
     }
 }
 
@@ -169,11 +173,13 @@ data class SessionConfig(
             require(proxy !is ProxyPlan.Refused) { "refused proxy must never reach the session" }
             val proxied = proxy is ProxyPlan.Proxied
             val port = if (s.randomPort) 0 else s.listenPort.coerceIn(1024, 65535)
-            val listen = network.bindInterface?.let { "$it:$port" } ?: "0.0.0.0:$port,[::]:$port"
+            val second = network.second?.takeIf { !proxied }
+            val first = network.bindInterface?.takeIf { network.second == null || second != null }
+            val listen = first?.let { "$it:$port" + (second?.let { m -> ",$m:$port" } ?: "") } ?: "0.0.0.0:$port,[::]:$port"
             val incoming = s.incomingConnections && !proxied
             return SessionConfig(
                 listenInterfaces = listen,
-                outgoingInterfaces = network.bindInterface ?: "",
+                outgoingInterfaces = listOfNotNull(first, second).joinToString(","),
                 enableDht = s.dht && !proxied,
                 enableLsd = s.lsd && !proxied,
                 enableUpnp = s.portMapping && incoming,

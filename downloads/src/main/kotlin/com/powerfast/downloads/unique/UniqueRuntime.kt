@@ -103,6 +103,15 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
         saveHosts()
     }
 
+    fun mobileLeft(): Boolean = rt.extras.now().unique.bondingMonthlyCapBytes > dataCap.usedBytes()
+
+    private var unsaved = 0L
+    fun mobileUsed(bytes: Long) {
+        dataCap.add(bytes)
+        unsaved += bytes
+        if (unsaved > 4L shl 20) { unsaved = 0; saveCap() }
+    }
+
     private fun saveCap() = prefs.edit().putString(KEY_MONTH, dataCap.monthKey()).putLong(KEY_USED, dataCap.usedBytes()).apply()
 
     /** [t] under the app's speed limits, for work that does not run as a normal download. */

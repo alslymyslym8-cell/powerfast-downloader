@@ -102,6 +102,9 @@ fun TorrentSettingsSection(api: TorrentApi, onPickWatchFolder: (((String) -> Uni
         if (!s.randomPort) NumberField(R.string.pft_set_port, s.listenPort.toString()) { t -> t.toIntOrNull()?.takeIf { it in 1024..65535 }?.let { v -> update { it.copy(listenPort = v) } } }
         Text(stringResource(R.string.pft_set_proxy_note), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
 
+        Section(R.string.pft_uq_section)
+        UniqueSettings(api, s, ::update)
+
         Section(R.string.pft_set_privacy)
         SwitchRow(stringResource(R.string.pft_set_anonymous), s.anonymousMode, { v -> update { it.copy(anonymousMode = v) } }, stringResource(R.string.pft_set_anonymous_sub))
         Text(stringResource(R.string.pft_set_encryption), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodyLarge)

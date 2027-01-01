@@ -105,6 +105,8 @@ class TorrentEngine(
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
     /** r1b: publisher of finished files; null = the module's own [TorrentPublisher]. */
     publisherOverride: com.powerfast.torrent.TorrentFilePublisher? = null,
+    /** R35: the app's monthly amount of mobile data beside Wi-Fi; null = the feature stays off. */
+    private val mobileBudget: com.powerfast.torrent.MobileBudget? = null,
 ) : TorrentApi, TorrentEngineControl {
 
     private val app = context.applicationContext
@@ -138,6 +140,10 @@ class TorrentEngine(
     private val meteredPaused = ConcurrentHashMap.newKeySet<String>()
     private val lastItems = ConcurrentHashMap<String, TorrentItem>()
     private val pendingSaves = AtomicInteger(0)
+    private val unique = TorrentUnique()
+    private val index by lazy { DhtIndex(app, scope, cacheDir) }
+    @Volatile private var peerRules = com.powerfast.torrent.logic.PeerRules.parse("")
+    private var ticks = 0L
 
     private val itemsState = MutableStateFlow<List<TorrentItem>>(emptyList())
     override val torrents: Flow<List<TorrentItem>> = itemsState.asStateFlow()
@@ -228,6 +234,8 @@ class TorrentEngine(
     private fun reconcile() {
         val s = settingsState.value
         if (!wanted) return stopSession(EngineState.STOPPED, null)
+        network.both(s.enabled && s.bothNetworks && mobileBudget?.allowed() == true)
+        peerRules = if (s.peerRulesOn) runCatching { com.powerfast.torrent.logic.PeerRules.parse(s.peerRules) }.getOrDefault(peerRules) else com.powerfast.torrent.logic.PeerRules.parse("")
         if (!s.enabled) return stopSession(EngineState.DISABLED, TorrentError(TorrentErrorKind.DISABLED))
         val plan = ProxyPlan.from(proxyState.value)
         if (plan is ProxyPlan.Refused) {
@@ -285,6 +293,7 @@ class TorrentEngine(
         }
         session = sm
         config = c
+        if (unique.blocked.isNotEmpty()) unique.apply(sm)
         restoreAll(sm)
         statusState.value = EngineStatus(EngineState.RUNNING, libtorrentVersion = runCatching { LibTorrent.version() }.getOrNull())
         pollJob?.cancel()
@@ -505,6 +514,7 @@ class TorrentEngine(
             AlertType.TORRENT_PAUSED.swig(),
             AlertType.LISTEN_FAILED.swig(),
             AlertType.LISTEN_SUCCEEDED.swig(),
+            AlertType.DHT_SAMPLE_INFOHASHES.swig(),
         )
 
         override fun alert(alert: Alert<*>) {
@@ -544,6 +554,7 @@ class TorrentEngine(
                         // ADM-0226: shown in Settings > Torrent unless another socket is already open.
                         if (listenPortSeen <= 0) listenFailure = alert.message()
                     }
+                    AlertType.DHT_SAMPLE_INFOHASHES -> index.onAlert(alert as org.libtorrent4j.alerts.DhtSampleInfohashesAlert)
                     AlertType.LISTEN_SUCCEEDED -> {
                         val port = (alert as org.libtorrent4j.alerts.ListenSucceededAlert).port()
                         if (port > 0) {
@@ -695,6 +706,7 @@ class TorrentEngine(
             }
         }
         activeState.value = active
+        runCatching { uniqueTick(sm) }.onFailure { Log.w(TAG, "unique features failed", it) }
         val incoming = config?.enableIncomingTcp == true
         statusState.value = statusState.value.copy(
             downloadRate = sm.downloadRate(), uploadRate = sm.uploadRate(), dhtNodes = sm.dhtNodes(),
@@ -704,6 +716,77 @@ class TorrentEngine(
         )
         publishItems()
     }
+
+    /** X01, X23, R35, R21: small steps next to the status poll. */
+    private fun uniqueTick(sm: SessionManager) {
+        val s = settingsState.value
+        val n = ticks++
+        if (s.mergeSwarms && n % 5 == 2L) unique.mergeSwarms(handles)
+        if ((s.peerRulesOn || unique.blocked.isNotEmpty()) && n % 10 == 7L) unique.judgePeers(sm, handles, peerRules, System.currentTimeMillis(), s.peerBlockHours)
+        if (s.bothNetworks && mobileBudget != null) {
+            val own = network.mobileAddresses
+            if (own.isNotEmpty()) {
+                var bytes = 0L
+                for (th in handles.values) {
+                    if (!th.isValid) continue
+                    val v = org.libtorrent4j.swig.peer_info_vector()
+                    th.swig().get_peer_info(v)
+                    for (p in v) if (p.local_endpoint().address().to_string() in own) bytes += p.down_speed.toLong() + p.up_speed
+                }
+                if (bytes > 0) mobileBudget.used(bytes)
+            }
+            if (!mobileBudget.allowed()) network.both(false)
+        }
+        if (s.dhtIndex && config?.enableDht == true && !network.snapshot.value.metered && charging()) index.tick(sm)
+    }
+
+    private fun charging(): Boolean = runCatching { app.getSystemService(android.os.BatteryManager::class.java).isCharging }.getOrDefault(false)
+
+    override suspend fun addWebSource(id: String, url: String) = withContext(lt) {
+        val u = url.trim()
+        if (!Regex("^https?://[^\\s]+$", RegexOption.IGNORE_CASE).matches(u)) throw TorrentException(TorrentError(TorrentErrorKind.ENGINE, "not a web address"))
+        // Behind a proxy web sources stay off, like those of the torrent itself (ADR-019).
+        if (config?.stripWebSeeds == true) throw TorrentException(TorrentError(TorrentErrorKind.PROXY_UNSUPPORTED, "web sources are off behind a proxy"))
+        val th = handle(id)
+        th.addUrlSeed(u)
+        requestSave(th)
+    }
+
+    override suspend fun adoptFiles(id: String, treeUri: String): Int {
+        val files = withContext(lt) {
+            val th = handle(id)
+            val fs = th.torrentFile()?.files() ?: throw TorrentException(TorrentError(TorrentErrorKind.INVALID_TORRENT, "the file list is not known yet"))
+            (0 until fs.numFiles()).filter { !fs.padFileAt(it) }.map { Triple(fs.filePath(it), fs.fileSize(it), File(th.savePath(), fs.filePath(it))) }
+        }
+        val wasPaused = records[id]?.userPaused == true
+        return withContext(Dispatchers.IO) {
+            val found = com.powerfast.torrent.android.TreeFiles.list(app, Uri.parse(treeUri))
+            val match = com.powerfast.torrent.logic.AdoptFiles.match(files.map { it.first to it.second }, found.map { com.powerfast.torrent.logic.AdoptFiles.Found(it.path, it.size) })
+            if (match.isEmpty()) return@withContext 0
+            val need = match.values.sumOf { found[it].size }
+            saveRoot.mkdirs()
+            if (saveRoot.usableSpace < need + 64L * 1024 * 1024) throw TorrentException(TorrentError(TorrentErrorKind.STORAGE, "not enough free space to copy the files"))
+            if (!wasPaused) pause(id)
+            try {
+                delay(1_000)
+                for ((i, k) in match) {
+                    val target = files[i].third
+                    target.parentFile?.mkdirs()
+                    app.contentResolver.openInputStream(found[k].uri)?.use { input -> java.io.FileOutputStream(target).use { input.copyTo(it, 256 * 1024) } }
+                }
+            } finally {
+                forceRecheck(id)
+                if (!wasPaused) resume(id)
+            }
+            match.size
+        }
+    }
+
+    override suspend fun searchIndex(text: String, limit: Int) = withContext(Dispatchers.IO) { index.search(text, limit.coerceIn(1, 500)) }
+    override suspend fun indexSize() = withContext(Dispatchers.IO) { index.count() }
+    override suspend fun clearIndex() = withContext(Dispatchers.IO) { index.clear() }
+    override suspend fun blockedPeers(): Map<String, String> = withContext(lt) { unique.blocked.mapValues { it.value.second } }
+    override suspend fun unblockPeers() = withContext(lt) { unique.blocked.clear(); session?.let { unique.apply(it) }; Unit }
 
     private fun evaluateSeeding(id: String, th: TorrentHandle, immediate: Boolean, st: TorrentStatus? = null) {
         if (!th.isValid) return

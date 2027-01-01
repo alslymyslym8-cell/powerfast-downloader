@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unique features (docs/UNIQUE_FEATURES.md): Arabic. The same keys in every language. -->
+<resources>
+    <string name="pft_uq_tab">أدوات</string>
+    <string name="pft_uq_section">ميزات نادرة</string>
+    <string name="pft_uq_web_note">أضف رابط ويب يقدّم الملف نفسه. يأخذ التطبيق الأجزاء من الموقع ومن الأقران معًا، ويفحص كل جزء.</string>
+    <string name="pft_uq_web_label">رابط الملف</string>
+    <string name="pft_uq_web_add">أضف المصدر</string>
+    <string name="pft_uq_web_added">أُضيف المصدر.</string>
+    <string name="pft_uq_adopt_note">اختر مجلد برنامج تورنت آخر ليكمل التطبيق ما نزّله ذلك البرنامج. تُنسخ الملفات ثم تُفحص.</string>
+    <string name="pft_uq_adopt_button">اختر المجلد</string>
+    <string name="pft_uq_adopt_done">الملفات المنسوخة: %1$d. يجري فحصها الآن.</string>
+    <string name="pft_uq_adopt_none">لا توجد ملفات مطابقة في هذا المجلد.</string>
+    <string name="pft_uq_merge">تبادل الأجزاء بين التورنتات</string>
+    <string name="pft_uq_merge_sub">إذا احتوى تورنتان على الملف نفسه يكمل كل منهما الآخر.</string>
+    <string name="pft_uq_both">Wi-Fi وبيانات الهاتف معًا</string>
+    <string name="pft_uq_both_sub">يتصل بالأقران عبر الشبكتين، ضمن الحد الشهري المحدد في الميزات الذكية. يحتاج قاعدة شبكة تسمح بأي اتصال.</string>
+    <string name="pft_uq_rules">حظر الأقران حسب السلوك</string>
+    <string name="pft_uq_rules_sub">قواعد تكتبها بنفسك. يُحظر القرين بعد ثلاث مخالفات متتالية.</string>
+    <string name="pft_uq_rules_label">القواعد، واحدة في كل سطر</string>
+    <string name="pft_uq_rules_words">الكلمات: client ip uploaded downloaded up down progress torrent size seconds private، مع and or not contains starts matches</string>
+    <string name="pft_uq_rules_bad">خطأ في السطر %1$d: %2$s</string>
+    <string name="pft_uq_rules_reset">القواعد الأصلية</string>
+    <string name="pft_uq_unblock">فك حظر %1$d</string>
+    <string name="pft_uq_index">فهرس بحث خاص بك</string>
+    <string name="pft_uq_index_sub">يجمع أسماء التورنتات من الشبكة أثناء الشحن وعلى شبكة غير محدودة. يرى الآخرون عنوان IP الخاص بك مثل أي استخدام للتورنت.</string>
+    <string name="pft_uq_index_count">في الفهرس: %1$d</string>
+    <string name="pft_uq_index_search">ابحث في الفهرس</string>
+    <string name="pft_uq_index_go">بحث</string>
+    <string name="pft_uq_index_clear">مسح الفهرس</string>
+    <string name="pft_uq_index_none">لا نتائج.</string>
+    <string name="pft_uq_index_add">إضافة</string>
+</resources>

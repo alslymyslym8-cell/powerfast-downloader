@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unique features (docs/UNIQUE_FEATURES.md): English. The same keys in every language. -->
+<resources>
+    <string name="pft_uq_tab">Tools</string>
+    <string name="pft_uq_section">Rare features</string>
+    <string name="pft_uq_web_note">Add a web address that serves the same file. The app then takes pieces from the site and from peers together, and checks every piece.</string>
+    <string name="pft_uq_web_label">Address of the file</string>
+    <string name="pft_uq_web_add">Add the source</string>
+    <string name="pft_uq_web_added">Source added.</string>
+    <string name="pft_uq_adopt_note">Pick the folder of another torrent app and continue what it has already downloaded. The files are copied and then checked.</string>
+    <string name="pft_uq_adopt_button">Choose the folder</string>
+    <string name="pft_uq_adopt_done">Files copied: %1$d. They are being checked now.</string>
+    <string name="pft_uq_adopt_none">No matching files in this folder.</string>
+    <string name="pft_uq_merge">Share pieces between torrents</string>
+    <string name="pft_uq_merge_sub">When two torrents hold the same file, each one fills the other.</string>
+    <string name="pft_uq_both">Wi-Fi and mobile data together</string>
+    <string name="pft_uq_both_sub">Connects to peers over both networks, within the monthly amount set in Smart features. Needs a network rule that allows any connection.</string>
+    <string name="pft_uq_rules">Block peers by behaviour</string>
+    <string name="pft_uq_rules_sub">Rules that you write. A peer is blocked after it fits a rule three times in a row.</string>
+    <string name="pft_uq_rules_label">Rules, one per line</string>
+    <string name="pft_uq_rules_words">Words: client ip uploaded downloaded up down progress torrent size seconds private, with and or not contains starts matches</string>
+    <string name="pft_uq_rules_bad">Line %1$d: %2$s</string>
+    <string name="pft_uq_rules_reset">Original rules</string>
+    <string name="pft_uq_unblock">Unblock %1$d</string>
+    <string name="pft_uq_index">Your own search index</string>
+    <string name="pft_uq_index_sub">Collects torrent names from the network while charging on an unmetered network. Others see your IP address, as with any torrent use.</string>
+    <string name="pft_uq_index_count">In the index: %1$d</string>
+    <string name="pft_uq_index_search">Search the index</string>
+    <string name="pft_uq_index_go">Search</string>
+    <string name="pft_uq_index_clear">Clear the index</string>
+    <string name="pft_uq_index_none">Nothing found.</string>
+    <string name="pft_uq_index_add">Add</string>
+</resources>

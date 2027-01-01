@@ -40,7 +40,10 @@ class TorrentWork(context: Context) : HostedWork {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     // r1b: finished files are published by the downloads module (same rules as HTTP downloads).
-    val engine = TorrentEngine(app, publisherOverride = SharedTorrentPublisher(app))
+    val engine = TorrentEngine(app, publisherOverride = SharedTorrentPublisher(app), mobileBudget = object : com.powerfast.torrent.MobileBudget {
+        override fun allowed() = com.powerfast.downloads.DownloadsShared.mobileAllowed(app)
+        override fun used(bytes: Long) = com.powerfast.downloads.DownloadsShared.mobileUsed(app, bytes)
+    })
 
     private val pinned = MutableStateFlow(false)
     @Volatile private var pinnedUntil = 0L

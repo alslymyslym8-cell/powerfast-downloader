@@ -7,15 +7,16 @@ C=$P.sms.HomePhoneOnDeviceTest
 OUT=${1:-home-phone-report}
 FILE=https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar
 mkdir -p "$OUT"
-fail() { echo "::error::$1"; adb logcat -d | grep -iE "powerfast|sms|ForegroundService" | tail -150 > "$OUT/log.txt"; adb exec-out screencap -p > "$OUT/failed.png"; adb shell content query --uri content://sms --projection address:body:type > "$OUT/sms.txt"; cat "$OUT/sms.txt"; exit 1; }
+fail() { echo "::error::$1"; adb logcat -d | grep -iE "powerfast|sms|ForegroundService" | tail -150 > "$OUT/log.txt"; adb exec-out screencap -p > "$OUT/failed.png"; adb shell content query --uri content://sms --projection address:body:type > "$OUT/sms.txt"; cat "$OUT/sms.txt"; tail -60 "$OUT/log.txt"; adb shell dumpsys activity processes $P | grep -iE "adj|state|service" | head -30; exit 1; }
 run() { adb shell am instrument -w -e class "$C#$1" "${@:2}" "$T" | tee "$OUT/$1.txt"; grep -q "^OK (1 test)" "$OUT/$1.txt" || fail "$1 failed"; }
 sent() { adb shell content query --uri content://sms/sent --projection address:body; }
 await() { # text seconds
   for _ in $(seq "$2"); do sent | grep -qF "$1" && return 0; sleep 1; done; fail "no answer with: $1"; }
-quiet() { # the app goes to the background and its process ends, without "force stop"
+quiet() { # the app goes to the background and its process ends as when memory is short, without "force stop"
   adb shell input keyevent HOME; sleep 2
-  for _ in $(seq 20); do adb shell am kill $P; sleep 1; [ -z "$(adb shell pidof $P)" ] && return 0; done; fail "the app is still running"; }
+  for _ in $(seq 20); do PID=$(adb shell pidof $P | tr -d "\r"); [ -z "$PID" ] && return 0; adb shell kill -9 $PID; sleep 2; done; fail "the app is still running"; }
 
+adb root; sleep 3; adb wait-for-device # to read the sent messages and end the process, also on Android 8
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || exit 1
 run strangersAndWrongWordsAreIgnored

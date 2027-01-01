@@ -127,7 +127,7 @@ fun NearbyScreen(file: Long?, onBack: () -> Unit) {
     val bluetooth = if (Build.VERSION.SDK_INT >= 31) Manifest.permission.BLUETOOTH_CONNECT else null
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { target = u; moving = null } }
     fun arrived(text: String) {
-        val t = Ticket.fromText(text) ?: return
+        val t = Ticket.fromText(text)?.takeIf { it.kind != Ticket.Kind.TEAM } ?: return
         camera = false
         found = t
     }
@@ -330,7 +330,7 @@ private fun MovingCodeView(s: MovingCode.Sender) {
 }
 
 @Composable
-private fun CameraView(onText: (String) -> Unit, onFile: (MovingCode.Result) -> Unit, onFail: (String) -> Unit) {
+internal fun CameraView(onText: (String) -> Unit, onFile: (MovingCode.Result) -> Unit, onFail: (String) -> Unit) {
     KeepScreenOn()
     val scope = rememberCoroutineScope()
     var known by remember { mutableIntStateOf(0) }

@@ -400,6 +400,7 @@ private fun CacheTool(d: Doer) {
 
 @Composable
 private fun TeamTool(d: Doer) {
+    val context = LocalContext.current
     val state by Team.state.collectAsStateWithLifecycle()
     var code by rememberSaveable { mutableStateOf("") }
     var slots by remember { mutableStateOf("${Team.slots}") }
@@ -412,6 +413,16 @@ private fun TeamTool(d: Doer) {
     val s = state
     if (s == null) {
         Action(R.string.uq_team_lead, !d.busy, true) { d.run { Team.lead(); null } }
+        val denied = stringResource(R.string.uq_near_denied)
+        var camera by remember { mutableStateOf(false) }
+        val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) camera = true else d.message = denied }
+        if (camera) {
+            com.powerfast.downloader.nearby.CameraView(
+                onText = { text -> Ticket.fromText(text)?.takeIf { it.kind == Ticket.Kind.TEAM }?.let { camera = false; Team.join(it) } },
+                onFile = { camera = false }, onFail = { camera = false; d.message = it },
+            )
+            Action(R.string.uq_job_stop) { camera = false }
+        } else Action(R.string.uq_near_scan, !d.busy) { ask.launch(android.Manifest.permission.CAMERA) }
         Field(code, R.string.uq_team_code) { code = it }
         Action(R.string.uq_team_join, code.isNotBlank() && !d.busy) { val t = Ticket.fromText(code.trim()); if (t?.kind == Ticket.Kind.TEAM) Team.join(t) else d.message = bad }
         return
@@ -420,6 +431,7 @@ private fun TeamTool(d: Doer) {
     if (s.leading) {
         Note(stringResource(R.string.uq_team_invite))
         TicketView(s.ticket, null, false)
+        Action(R.string.uq_team_share) { com.powerfast.downloader.ui.common.Platform.shareText(context, s.ticket.toText()) }
         Field(url, R.string.uq_team_url) { url = it }
         Field(label, R.string.uq_team_label, false) { label = it }
         Action(R.string.uq_team_add, url.isNotBlank() && !d.busy, true) { val u = url; val l = label; d.run { Team.addRoom(u, l); url = ""; null } }

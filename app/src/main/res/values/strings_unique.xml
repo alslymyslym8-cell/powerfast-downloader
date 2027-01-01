@@ -261,7 +261,7 @@
     <string name="uq_team_code">رمز الفريق</string>
     <string name="uq_team_join">انضم</string>
     <string name="uq_team_lost">لا يمكن الوصول إلى قائد الفريق. التسجيل الجاري مستمر. (%1$s)</string>
-    <string name="uq_team_invite">انسخ الرمز إلى الهواتف الأخرى أو امسحه بالكاميرا.</string>
+    <string name="uq_team_invite">امسح الرمز بالهواتف الأخرى أو أرسله إليها. من يملكه يستطيع الانضمام.</string>
     <string name="uq_team_url">عنوان البث</string>
     <string name="uq_team_label">النوع (اختياري)</string>
     <string name="uq_team_add">أضف البث</string>
@@ -306,4 +306,5 @@
     <string name="uq_private_yes">يعمل. يرى الموقع عنوان Tor: %1$s</string>
     <string name="uq_private_no">الاتصال لا يمر عبر Tor. يظهر العنوان: %1$s</string>
     <string name="uq_private_torrent">للتورنت داخل I2P يوجد خيار منفصل في إعدادات التورنت.</string>
+    <string name="uq_team_share">أرسل الرمز</string>
 </resources>

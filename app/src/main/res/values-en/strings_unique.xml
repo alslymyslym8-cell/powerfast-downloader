@@ -261,7 +261,7 @@
     <string name="uq_team_code">Team code</string>
     <string name="uq_team_join">Join</string>
     <string name="uq_team_lost">The leader of the team cannot be reached. Running recordings go on. (%1$s)</string>
-    <string name="uq_team_invite">Scan this code with the other phones.</string>
+    <string name="uq_team_invite">Scan this code with the other phones, or send it to them. Anyone who has it can join.</string>
     <string name="uq_team_url">Address of the stream</string>
     <string name="uq_team_label">Label (optional)</string>
     <string name="uq_team_add">Add the stream</string>
@@ -306,4 +306,5 @@
     <string name="uq_private_yes">It works. Sites see the Tor address %1$s</string>
     <string name="uq_private_no">The connection does not go through Tor. Sites see %1$s</string>
     <string name="uq_private_torrent">For torrents inside I2P there is a separate option in the torrent settings.</string>
+    <string name="uq_team_share">Send the code</string>
 </resources>

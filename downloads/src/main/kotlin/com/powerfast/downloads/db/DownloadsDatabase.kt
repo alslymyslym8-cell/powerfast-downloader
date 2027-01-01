@@ -2,6 +2,7 @@ package com.powerfast.downloads.db
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteDatabaseCorruptException
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -95,44 +96,65 @@ abstract class DownloadsDatabase : RoomDatabase() {
 
         /**
          * AR-10 recovery on corruption: main.db is checked before Room opens it (with an error handler that never
-         * deletes the file, unlike SQLite's default). A file that cannot be opened or fails `PRAGMA quick_check`
-         * is moved aside with its -wal/-shm files (kept for support), and a fresh database is created; the caller
-         * then rebuilds the queue from the snapshot file.
+         * deletes the file, unlike SQLite's default). A file that fails `PRAGMA quick_check` or is reported as
+         * corrupt is moved aside with its -wal/-shm files (kept for support), and a fresh database is created; the
+         * caller then rebuilds the queue from the snapshot file.
+         *
+         * A full or unreadable storage is not corruption: the list is healthy and only cannot be opened now. It is
+         * left where it is and [OpenWait] says how long to try again ([DatabaseTrouble]).
          */
-        fun openWithRecovery(context: Context, name: String = NAME): Pair<DownloadsDatabase, OpenReport> {
+        fun openWithRecovery(
+            context: Context,
+            name: String = NAME,
+            waiting: OpenWait = OpenWait(),
+            check: (File) -> Throwable? = ::problemOf,
+            open: () -> DownloadsDatabase = { openRoom(context, name) },
+        ): Pair<DownloadsDatabase, OpenReport> {
             val file = context.getDatabasePath(name)
             var report = OpenReport(false, null, null)
-            val problem = check(file)
-            if (problem != null) report = OpenReport(true, moveAside(file), problem)
+            val problem = try {
+                waiting.until { check(file)?.also { if (DatabaseTrouble.isPassing(it)) throw it } }
+            } catch (e: Exception) {
+                e // there is free space and it still cannot be read after several tries
+            }
+            if (problem != null) report = OpenReport(true, moveAside(file), "${problem.javaClass.simpleName}: ${problem.message}")
+            return try {
+                waiting.until(open) to report
+            } catch (e: Exception) {
+                // Room itself could not open it (e.g. a failed migration): move aside once and start empty.
+                val moved = moveAside(file)
+                waiting.until(open) to OpenReport(true, moved, "open failed: ${e.javaClass.simpleName}: ${e.message}")
+            }
+        }
+
+        private fun openRoom(context: Context, name: String): DownloadsDatabase {
             val db = builder(context, name).build()
             try {
                 db.openHelper.writableDatabase.query("SELECT COUNT(*) FROM task").use { it.moveToFirst() }
             } catch (e: Exception) {
-                // Room itself could not open it (e.g. a failed migration): move aside once and start empty.
                 runCatching { db.close() }
-                val moved = moveAside(file)
-                val fresh = builder(context, name).build()
-                fresh.openHelper.writableDatabase
-                return fresh to OpenReport(true, moved, "open failed: ${e.javaClass.simpleName}: ${e.message}")
+                throw e
             }
-            return db to report
+            return db
         }
 
         /** Null if [file] is absent or healthy; otherwise why it is not usable. */
-        fun check(file: File): String? {
+        fun check(file: File): String? = problemOf(file)?.let { "${it.javaClass.simpleName}: ${it.message}" }
+
+        private fun problemOf(file: File): Throwable? {
             if (!file.exists()) return null
             return try {
                 val db = SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE) { /* never delete */ }
                 try {
                     db.rawQuery("PRAGMA quick_check", null).use { c ->
                         val ok = c.moveToFirst() && c.getString(0).equals("ok", ignoreCase = true)
-                        if (ok) null else "quick_check: " + (if (c.count > 0) c.getString(0) else "no result")
+                        if (ok) null else SQLiteDatabaseCorruptException("quick_check: " + (if (c.count > 0) c.getString(0) else "no result"))
                     }
                 } finally {
                     db.close()
                 }
             } catch (e: Exception) {
-                "${e.javaClass.simpleName}: ${e.message}"
+                e
             }
         }
 

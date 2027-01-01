@@ -382,4 +382,14 @@ class MdmBridgeTest {
             files.stop(0)
         }
     }
+
+    @Test
+    fun `the files of finished downloads are read and of others not`(@TempDir dir: File) {
+        val list = """{"downloads":[
+            {"id":1,"url":"https://x/a","file":"a","status":"Complete","path":"/d/a","finished":77},
+            {"id":2,"url":"https://x/b","file":"b","status":"Complete","path":"/d/b","kind":"torrent"},
+            {"id":3,"url":"https://x/c","file":"c","status":"Downloading","path":"/d/c"}]}""".replace("\n", "")
+        val s = fakeEngine(dir) { list }.use { MdmDownloads(MdmClient(dir)).snapshot() }
+        assertEquals(mapOf(1L to MdmFile("/d/a", null, 77), 2L to MdmFile("/d/b", "torrent", 0)), s.files)
+    }
 }

@@ -343,6 +343,9 @@
     <string name="stream_state_queued">في الانتظار</string>
     <string name="stream_state_resolving">جارٍ تحليل البث</string>
     <string name="stream_state_downloading">جارٍ التنزيل</string>
+    <string name="stream_state_wait_wifi">بانتظار شبكة Wi-Fi</string>
+    <string name="stream_state_wait_network">بانتظار الاتصال بالإنترنت</string>
+    <string name="stream_state_wait_space">بانتظار مساحة فارغة</string>
     <string name="stream_state_paused">متوقف مؤقتًا</string>
     <string name="stream_state_merging">جارٍ الدمج</string>
     <string name="stream_state_completed">اكتمل</string>

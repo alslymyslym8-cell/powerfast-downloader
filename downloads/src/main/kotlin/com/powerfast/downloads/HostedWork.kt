@@ -41,6 +41,31 @@ interface HostedWork {
 
     /** Download speed of this work in bytes per second; added to the speed in the foreground notification. */
     fun bytesPerSecond(): Long = 0L
+
+    /**
+     * The network this work needs to go on, when it waits for one and nothing of it runs. The queue then plans a
+     * wake-up of the app (also after the process was ended) and attaches a host; ask for a new look with
+     * [DownloadsShared.kick] when it changes.
+     */
+    fun networkWait(): NetworkWait = NetworkWait.NONE
+}
+
+/** See [HostedWork.networkWait]. */
+enum class NetworkWait {
+    NONE, ANY, UNMETERED;
+
+    companion object {
+        /** One wake-up serves all: the one that comes first, so any network when somebody waits for just that. */
+        fun of(all: List<NetworkWait>): NetworkWait = when {
+            ANY in all -> ANY
+            UNMETERED in all -> UNMETERED
+            else -> NONE
+        }
+
+        /** What [rule] waits for while the current network does not satisfy it. */
+        fun forRule(rule: com.powerfast.model.NetworkRule): NetworkWait =
+            if (rule == com.powerfast.model.NetworkRule.ANY) ANY else UNMETERED
+    }
 }
 
 /** A file published to public Download/PowerFast by the same [com.powerfast.downloads.storage.Publisher] as HTTP downloads. */

@@ -123,4 +123,19 @@ class MdmEngineRulesTest {
         assertFalse(file.exists())
         assertTrue(MdmNetworkGate(file).heldIds.isEmpty())
     }
+
+    @Test
+    fun `a resume list is read back as written`() {
+        val r = MdmResume(listOf(3L, 7L), listOf("", "night: queue"))
+        assertEquals(r, MdmResume.decode(r.encode()))
+        assertEquals(MdmResume(), MdmResume.decode(""))
+    }
+
+    @Test
+    fun `what the network rule held is handed over once`() {
+        val gate = MdmNetworkGate()
+        gate.remember(MdmResume(listOf(3L), listOf("q")))
+        assertEquals(MdmResume(listOf(3L), listOf("q")), gate.take())
+        assertEquals(MdmResume(), gate.take())
+    }
 }

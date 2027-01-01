@@ -44,7 +44,16 @@ internal class DownloadsRuntime(val context: Context) {
      * constructor: the runtime is created on the main thread (Application.onCreate, receivers, services). [start]
      * touches it first on the scheduler thread; every other caller waits for that open (synchronized lazy).
      */
-    private val opened by lazy { DownloadsDatabase.openWithRecovery(context) }
+    private val opened by lazy {
+        // A full phone is waited for (with a notice): the download list must not be replaced by an empty one for that.
+        DownloadsDatabase.openWithRecovery(
+            context,
+            waiting = com.powerfast.downloads.db.OpenWait(
+                freeBytes = { runCatching { android.os.StatFs(context.filesDir.path).availableBytes }.getOrDefault(-1) },
+                onFull = { runCatching { notifier.storageFullNotice() } },
+            ),
+        )
+    }
     val db: DownloadsDatabase get() = opened.first
     /** AR-10: what the start-up database check found (corrupt main.db moved aside, queue rebuilt). */
     val openReport: DownloadsDatabase.OpenReport get() = opened.second
@@ -136,6 +145,9 @@ internal class DownloadsRuntime(val context: Context) {
 
     fun worksNeedHost(): Boolean = works.any { it.needsHost.value }
 
+    /** What the hosted engines wait for; the scheduler plans a wake-up of the app for it. */
+    fun worksWait(): NetworkWait = NetworkWait.of(works.map { runCatching { it.networkWait() }.getOrDefault(NetworkWait.NONE) })
+
     private fun worksAttached() {
         for (w in works) workCalls.submit { w.onHostAttached() }
     }
@@ -169,6 +181,7 @@ internal class DownloadsRuntime(val context: Context) {
         scope.launch(brain) {
             notifier.ensureChannels()
             if (openReport.corrupt) rebuildFromSnapshot()
+            runCatching { notifier.clearStorageFullNotice() }
             ensureSettings()
             recoverAfterProcessStart()
             events.info(null, "START", "sdk=${android.os.Build.VERSION.SDK_INT} tasks=${dao.count()}")

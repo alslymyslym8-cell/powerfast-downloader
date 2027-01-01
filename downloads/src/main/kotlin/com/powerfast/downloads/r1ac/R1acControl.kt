@@ -10,6 +10,7 @@ import com.powerfast.downloads.engine.Scheduler
 import com.powerfast.model.DownloadState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 
 /** Intent actions of Team C: notification commands, the widget, the Quick Settings tile and other apps (FR-218, FR-222, FR-293). */
 object R1acActions {
@@ -29,29 +30,52 @@ object R1acControl {
     /** Called after 'Exit' stopped every task: closes the screens and removes the app from Recents (C-0327). */
     @Volatile var onExit: (() -> Unit)? = null
 
-    /** Called before 'Exit' stops the HTTP queue, for the other engines (torrents, streams). */
-    @Volatile var onStopOthers: (suspend () -> Unit)? = null
+    /** The other engines (torrents, streams, MDM); set once by the application. */
+    @Volatile var others: OtherEngines? = null
+
+    /** What Start all, Stop all and Exit ask of the engines that are not the HTTP queue. */
+    interface OtherEngines {
+        suspend fun anyActive(): Boolean
+        suspend fun startAll()
+        suspend fun stopAll()
+
+        /** Pauses what runs and keeps a note of exactly that; returns when it is paused. */
+        suspend fun exit()
+
+        /** Goes on with what [exit] noted. */
+        suspend fun resumeAfterExit()
+    }
+
+    /** One at a time: an app opened again while 'Exit' is still pausing resumes after it, not in the middle. */
+    private val exitLock = kotlinx.coroutines.sync.Mutex()
 
     private const val K_EXIT_PAUSED = "x.exitPaused"
 
     suspend fun startAll(context: Context) {
         Downloads.api(context).resumeAll()
+        runCatching { others?.startAll() }
     }
 
     suspend fun stopAll(context: Context) {
+        runCatching { others?.stopAll() }
         Downloads.api(context).pauseAll()
     }
+
+    /** True while any engine other than the HTTP queue transfers (the tile shows Stop all then). */
+    suspend fun othersActive(): Boolean = runCatching { others?.anyActive() }.getOrNull() == true
 
     /**
      * 'Exit' (C-0138, C-0327): every running task stops through the pause path, which commits its journal;
      * the host (service or job) then ends because no work is left; notifications are cleared when chosen.
      * Tasks stopped here start again at the next launch ([resumeAfterExit]); tasks the user paused do not.
      */
-    suspend fun exit(context: Context) {
+    suspend fun exit(context: Context) = exitLock.withLock {
         val rt = Downloads.runtime(context)
         val stopped = rt.dao.inStates(Scheduler.WORK_STATES).map { it.id }
-        R1acStore.prefs(context).edit().putString(K_EXIT_PAUSED, stopped.joinToString(",")).commit()
-        runCatching { onStopOthers?.invoke() }
+        val prefs = R1acStore.prefs(context)
+        val noted = prefs.getString(K_EXIT_PAUSED, null)?.split(',')?.mapNotNull { it.toLongOrNull() }.orEmpty() // a second 'Exit' before the app was opened
+        prefs.edit().putString(K_EXIT_PAUSED, (noted + stopped).distinct().joinToString(",")).commit()
+        runCatching { kotlinx.coroutines.withTimeoutOrNull(8_000) { others?.exit() } }
         rt.api.pauseAll()
         var waited = 0
         while (rt.activeCount() > 0 && waited < 8_000) {
@@ -61,10 +85,16 @@ object R1acControl {
         rt.events.info(null, "EXIT", "stopped=${stopped.size} waitedMs=$waited")
         if (rt.notifier.config().clearOnExit) rt.notifier.clearAll()
         runCatching { onExit?.invoke() }
+        Unit
     }
 
-    /** At app start: the tasks that 'Exit' stopped go back to the queue. */
-    suspend fun resumeAfterExit(context: Context) {
+    /** When the app is opened (also in a process that outlived 'Exit'): what 'Exit' stopped goes on. */
+    suspend fun resumeAfterExit(context: Context) = exitLock.withLock {
+        runCatching { others?.resumeAfterExit() }
+        resumeQueue(context)
+    }
+
+    private suspend fun resumeQueue(context: Context) {
         val p = R1acStore.prefs(context)
         val ids = p.getString(K_EXIT_PAUSED, null)?.split(',')?.mapNotNull { it.toLongOrNull() }.orEmpty()
         if (ids.isEmpty()) return

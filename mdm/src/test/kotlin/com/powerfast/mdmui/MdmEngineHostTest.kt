@@ -168,4 +168,20 @@ class MdmEngineHostTest {
         withTimeout(10_000) { h.state.first { it == MdmEngineState.Running } }
         withTimeout(5_000) { h.lastError.first { it == null } }
     }
+
+    @Test
+    fun `pause all stops what runs and resume starts just that again`(): Unit = runBlocking {
+        engine.list = oneRunning
+        host.setProxy(MdmProxy.NONE)
+        host.setEnabled(true)
+        awaitState(MdmEngineState.Running)
+        val stopped = host.pauseAll()
+        assertEquals(MdmResume(ids = listOf(1L)), stopped)
+        engine.list = oneRunning.replace("Downloading", "Stopped")
+        host.refresh()
+        val before = engine.requests.size
+        host.resume(stopped)
+        val sent = engine.requests.drop(before).filter { it["query"] != "list" }.toString()
+        assertTrue(sent, "1" in sent && "2" !in sent.replace("token", ""))
+    }
 }

@@ -2,6 +2,7 @@ package com.powerfast.downloader.ui.list
 
 import com.powerfast.browser.logic.OverlayExtras
 import com.powerfast.downloader.integration.StreamEntry
+import com.powerfast.downloader.integration.StreamGate
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadState
 import com.powerfast.streams.android.StreamJobState
@@ -41,6 +42,8 @@ internal sealed interface HostedTransfer {
                 index, fileName, OverlayExtras.estimateStreamTotal(bytes, partsDone, partsTotal), bytes, bytesPerSecond,
             ).copy(
                 state = when {
+                    entry.waitsFor == StreamGate.NETWORK_RULE -> DownloadState.WAITING_WIFI
+                    entry.waitsFor == StreamGate.OFFLINE -> DownloadState.WAITING_NETWORK
                     entry.publishFailed || entry.restoreFailed -> DownloadState.FAILED
                     else -> when (state) {
                         StreamJobState.RESOLVING -> DownloadState.PROBING

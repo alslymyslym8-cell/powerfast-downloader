@@ -127,6 +127,8 @@ dependencies {
     implementation(project(":browser"))
     // Self-update (ADR-015): manifest check, verification, PackageInstaller session, update sheet.
     implementation(project(":updater"))
+    // The MDM engine as an additional, opt-in engine with its own screen (:mdm → :mdm-bridge, :mdm-engine).
+    implementation(project(":mdm"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

@@ -41,3 +41,4 @@ include(":media-core")   // D-109 / Directive §10: pure-JVM container inspectio
 include(":media")        // D-109 / Directive §10: Android — MediaApi (Media3 Transformer, MediaMuxer, MediaCodec), media info sheet, convert dialog
 include(":mdm-bridge")    // Client for the Mister Download Manager engine (automation API over loopback), pure JVM
 include(":mdm-engine")    // The MDM engine as a native library (libpfmdm.so) + MdmNative
+include(":mdm")           // The MDM engine in the app: engine host (lifetime, polling) + MdmScreen

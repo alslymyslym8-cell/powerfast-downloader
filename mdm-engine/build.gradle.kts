@@ -14,6 +14,8 @@ android {
 
     defaultConfig {
         minSdk = 26
+        // libpfmdm.so calls MdmNative and org.rustls.platformverifier by name.
+        consumerProguardFiles("consumer-rules.pro")
     }
 
     compileOptions {
@@ -27,3 +29,23 @@ android {
 }
 
 kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+
+dependencies {
+    // rustls-platform-verifier's Java half (CertificateVerifier and two small classes): the engine's
+    // HTTPS certificate checks go through it to Android's own. The classes of the project's
+    // rustls-platform-verifier-0.2.0.aar, the version upstream/Cargo.lock pins
+    // (rustls-platform-verifier-android 0.2.0); MIT OR Apache-2.0, licences beside it in libs/.
+    implementation(files("libs/rustls-platform-verifier-0.2.0.jar"))
+}
+
+// Rebuilds src/main/jniLibs/<abi>/libpfmdm.so (and libc++_shared.so) from ffi/ and upstream/ with
+// cargo-ndk: `./gradlew :mdm-engine:cargoBuildEngine [-Ppfmdm.abis=arm64-v8a,x86_64]`. Not part of
+// any other task: a normal build packages the committed libraries. It takes tens of minutes per ABI
+// (whole-program optimisation); build-engine.sh says what it needs installed.
+tasks.register<Exec>("cargoBuildEngine") {
+    group = "build"
+    description = "Rebuilds libpfmdm.so (the MDM engine) for Android with cargo-ndk"
+    val abis = ((findProperty("pfmdm.abis") as String?) ?: "arm64-v8a,x86_64").split(',').map(String::trim)
+    workingDir = projectDir
+    commandLine(listOf("bash", file("build-engine.sh").path) + abis)
+}

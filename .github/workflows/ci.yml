@@ -51,6 +51,9 @@ jobs:
       - name: MDM engine client tests (:mdm-bridge)
         run: ./gradlew :mdm-bridge:test --stacktrace
 
+      - name: MDM engine host and screen (:mdm) — JVM tests and AAR
+        run: ./gradlew :mdm:testDebugUnitTest :mdm:assembleDebug --stacktrace
+
       - name: Core tests (incl. OT-1…OT-6) and debug APKs
         run: ./gradlew :core:test :app:assembleDebug :spikes:assembleDebug --stacktrace
 
@@ -343,7 +346,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Generate licence reports
-        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport :updater:generateLicenseReport :media-core:generateLicenseReport :media:generateLicenseReport --stacktrace
+        run: ./gradlew :core:generateLicenseReport :app:generateLicenseReport :downloads:generateLicenseReport :torrent:generateLicenseReport :streams-core:generateLicenseReport :streams:generateLicenseReport :browser:generateLicenseReport :updater:generateLicenseReport :media-core:generateLicenseReport :media:generateLicenseReport :mdm:generateLicenseReport --stacktrace
       - name: Upload licence reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -364,7 +367,7 @@ jobs:
             media/build/reports/dependency-license/
           if-no-files-found: warn
       - name: Check every dependency is on the permissive allow-list
-        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :updater:checkLicense :media-core:checkLicense :media:checkLicense --stacktrace
+        run: ./gradlew :core:checkLicense :app:checkLicense :downloads:checkLicense :torrent:checkLicense :streams-core:checkLicense :streams:checkLicense :browser:checkLicense :updater:checkLicense :media-core:checkLicense :media:checkLicense :mdm:checkLicense --stacktrace
 
   publish:
     name: Publish test APKs (direct download link)

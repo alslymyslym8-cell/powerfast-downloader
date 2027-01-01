@@ -62,6 +62,8 @@ class PowerFastApp : Application(), BrowserHost {
         runCatching { com.powerfast.downloader.r1ab.R1ab.init(this) }
         // Self-update (ADR-015). No source is built in: the user sets the address in Settings.
         runCatching { com.powerfast.downloader.integration.AppUpdater.init(this) }
+        // MDM engine (:mdm): opt-in, off by default; hosted by the downloads service while it has active downloads.
+        runCatching { com.powerfast.downloader.integration.MdmWiring.init(this) }
     }
 
     /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */

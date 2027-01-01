@@ -1,0 +1,41 @@
+# libpfmdm.so: Mister Download Manager's engine without a window, inside the PowerFast Android
+# app's process, started from Kotlin (com.powerfast.mdmengine.MdmNative) through JNI.
+# A member of the engine's own workspace (../upstream), so it builds with that workspace's
+# Cargo.lock, [patch] entries and release profile.
+[package]
+name = "pfmdm"
+description = "Mister Download Manager's engine as a JNI library for the PowerFast Android app"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+publish = false
+workspace = "../upstream"
+
+[lib]
+name = "pfmdm"
+# cdylib: the library Android (and the host's JVM test) loads; rlib: for tests/engine.rs.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mdm-app = { path = "../upstream/crates/app" }
+jni = { version = "0.22.4", default-features = false }
+log = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+# winit builds for Android only with one of its activity backends chosen, and eframe's
+# `accesskit` (which the app's crate turns on) only with GameActivity's. No activity of this
+# library's ever runs (src/lib.rs `android_main`).
+eframe = { workspace = true, features = ["android-game-activity"] }
+egui-winit.workspace = true
+# HTTPS certificates checked by Android itself (src/lib.rs `tls`).
+rustls-platform-verifier.workspace = true
+# This library's own lines in logcat (tag "pfmdm").
+android_logger = "0.15.1"
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+# Not the workspace's lints: this crate is JNI, which needs `unsafe` (no_mangle).
+[lints]

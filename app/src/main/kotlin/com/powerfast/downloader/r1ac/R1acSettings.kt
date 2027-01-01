@@ -65,7 +65,7 @@ import com.powerfast.downloads.r1ac.TimeWindow
 /** Pages of the Team C settings. */
 enum class Page {
     HUB, GENERAL, BROWSER, PDF, NOTIFICATIONS, APPEARANCE, STORAGE, CATEGORIES, FILES, BEHAVIOUR, SITES, PROFILES, WIDGET, BACKUP,
-    READINESS, HELP, PRIVACY, INTEGRATION, TRANSLATE, UPDATES,
+    READINESS, HELP, PRIVACY, INTEGRATION, TRANSLATE, UPDATES, MDM,
 }
 
 /** One row of the section map (C-0316). [expert]: hidden in simple mode. [keywords]: string resources searched besides the title. */
@@ -103,6 +103,8 @@ private val SECTIONS = listOf(
         listOf(R.string.r1ac_bk_export_settings, R.string.r1ac_bk_export_all, R.string.r1ac_bk_import, R.string.r1ac_bk_reset, R.string.r1ac_bk_clear)),
     Section(Page.READINESS, R.string.r1ac_sec_readiness, R.string.r1ac_sec_readiness_note, Icons.Filled.VerifiedUser, false,
         listOf(R.string.r1ac_r_battery, R.string.r1ac_r_saver, R.string.r1ac_r_maker, R.string.r1ac_r_notifications, R.string.r1ac_r_alarms)),
+    Section(Page.MDM, com.powerfast.mdmui.R.string.mdm_title, com.powerfast.mdmui.R.string.mdm_sec_note, Icons.Filled.Download, false,
+        listOf(com.powerfast.mdmui.R.string.mdm_engine_switch, com.powerfast.mdmui.R.string.mdm_tab_video, com.powerfast.mdmui.R.string.mdm_tab_devices)),
     Section(Page.HELP, R.string.r1ac_sec_help, R.string.r1ac_sec_help_note, Icons.AutoMirrored.Filled.HelpOutline, false, emptyList()),
     Section(Page.UPDATES, R.string.r1ac_sec_updates, R.string.r1ac_sec_updates_note, Icons.Filled.SystemUpdate, false, listOf(R.string.updater_check, R.string.updater_source)),
     Section(Page.PRIVACY, R.string.r1ac_sec_privacy, R.string.r1ac_sec_privacy_note, Icons.Filled.PrivacyTip, false,
@@ -141,6 +143,7 @@ fun R1acMoreHost(vm: SettingsViewModel, dark: Boolean, onLicences: () -> Unit, o
         Page.INTEGRATION -> IntegrationPage(back)
         Page.TRANSLATE -> TranslatePage(back)
         Page.UPDATES -> UpdatesPage(back)
+        Page.MDM -> com.powerfast.downloader.integration.MdmPage(back)
     }
 }
 

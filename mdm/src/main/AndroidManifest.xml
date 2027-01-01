@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- :mdm. Merged into the app manifest. No component and no permission of its own: the engine runs in the
+     app's process and is kept alive by the downloads foreground service (:downloads, HostedWork). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

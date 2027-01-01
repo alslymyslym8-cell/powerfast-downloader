@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      The engine's helper programs (Python, QuickJS, ffmpeg, ffprobe: HELPERS.md) are executables
+      packed as lib*.so. Android runs an app's programs only from nativeLibraryDir, so the system
+      must extract the APK's native libraries there when it installs the app. Without this the
+      engine still runs, but finds no helpers and video look-ups answer "no-ytdlp".
+    -->
+    <application android:extractNativeLibs="true" />
+</manifest>

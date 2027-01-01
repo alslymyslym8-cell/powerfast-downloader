@@ -21,6 +21,15 @@ object Downloads {
     /** Registers another engine (torrent) to live under the downloads host (R1b, D-104). Call once per process. */
     fun register(context: Context, work: HostedWork) = runtime(context).registerWork(work)
 
+    /**
+     * For a hosted engine that has no network rule of its own (MDM): whether the default network satisfies
+     * [rule] now, as the download queue's own network monitor sees it (one observer for the app).
+     */
+    fun networkSatisfies(context: Context, rule: com.powerfast.model.NetworkRule): Boolean = runtime(context).network.satisfies(rule)
+
+    /** Changes its value whenever the default network changed: ask [networkSatisfies] again then. */
+    fun networkChanges(context: Context): kotlinx.coroutines.flow.StateFlow<Long> = runtime(context).networkChanges
+
     internal fun runtime(context: Context): DownloadsRuntime =
         runtime ?: synchronized(this) {
             runtime ?: DownloadsRuntime(context.applicationContext).also {

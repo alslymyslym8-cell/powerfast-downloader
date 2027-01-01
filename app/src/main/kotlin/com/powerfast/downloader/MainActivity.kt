@@ -62,6 +62,17 @@ class MainActivity : AppCompatActivity() {
         super.onPause()
     }
 
+    override fun onStart() {
+        super.onStart()
+        com.powerfast.downloads.vault.PrivateFolder.get(this).onReturn()
+    }
+
+    override fun onStop() {
+        // Leaving the app locks the private folder.
+        if (!isChangingConfigurations) com.powerfast.downloads.vault.PrivateFolder.get(this).onLeave()
+        super.onStop()
+    }
+
     override fun onDestroy() {
         browser.destroy(isFinishing)
         super.onDestroy()

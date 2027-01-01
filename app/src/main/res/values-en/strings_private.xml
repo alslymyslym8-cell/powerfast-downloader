@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The private folder (password-protected downloads). -->
+<resources>
+    <string name="private_title">Private folder</string>
+    <string name="private_sec_note">Files only this app can show, behind a password</string>
+    <string name="private_where">Where should it be saved?</string>
+    <string name="private_public">Public folder</string>
+    <string name="private_public_note">Shows in Files and the gallery</string>
+    <string name="private_private_note">Only in this app, with a password</string>
+    <string name="private_added">Added to the private folder</string>
+    <string name="private_notification">Private download</string>
+    <string name="private_not_torrents">Torrents are saved in the public folder. When one is finished you can add its files to the private folder.</string>
+    <string name="private_intro">Files you save here do not show in your file manager or gallery. You open them only in this app, with your password.</string>
+    <string name="private_warning">Remember this password: it cannot be recovered, only erased together with the files. Uninstalling the app or clearing its data also deletes the private files.</string>
+    <string name="private_create">Set a password</string>
+    <string name="private_change">Change password</string>
+    <string name="private_password">Password</string>
+    <string name="private_password_again">Password again</string>
+    <string name="private_old_password">Current password</string>
+    <string name="private_too_short">At least %1$s characters</string>
+    <string name="private_differs">The two passwords are not the same</string>
+    <string name="private_wrong">Wrong password</string>
+    <string name="private_wait">Too many wrong tries. Try again in %1$s seconds.</string>
+    <string name="private_unlock">Open</string>
+    <string name="private_use_password">Use the password</string>
+    <string name="private_fingerprint">Open with fingerprint</string>
+    <string name="private_fingerprint_on">Allow opening with fingerprint</string>
+    <string name="private_fingerprint_off">Stop opening with fingerprint</string>
+    <string name="private_fingerprint_note">Any fingerprint saved on this phone will open it</string>
+    <string name="private_forgot">Forgot the password?</string>
+    <string name="private_forgot_note">The password cannot be recovered. You can only erase it, and that deletes every file in the private folder for good.</string>
+    <string name="private_erase">Delete everything</string>
+    <string name="private_erased">The private folder was erased</string>
+    <string name="private_lock_now">Lock now</string>
+    <string name="private_options">Options</string>
+    <string name="private_add">Add files from this phone</string>
+    <string name="private_empty">Nothing here yet. Choose Private folder when you start a download, or add files from this phone.</string>
+    <string name="private_uninstall_note">Uninstalling the app or clearing its data deletes these files. Move the ones you want to keep to the public folder first.</string>
+    <string name="private_move_in">Move to private folder</string>
+    <string name="private_move_out">Move to public folder</string>
+    <string name="private_moved_in">Moved to the private folder</string>
+    <string name="private_moved_out">Saved in the public folder: %1$s</string>
+    <string name="private_original_stays">Added. Android did not allow deleting the original, so delete it yourself.</string>
+    <string name="private_set_first">Set a password for the private folder first</string>
+    <string name="private_failed">That did not work: %1$s</string>
+    <string name="private_delete_note">Delete %1$s for good?</string>
+    <string name="private_cannot_show">This file cannot be shown here</string>
+    <string name="private_open_elsewhere">Open with another app</string>
+</resources>

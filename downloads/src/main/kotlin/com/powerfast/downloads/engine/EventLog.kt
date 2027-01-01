@@ -40,6 +40,11 @@ internal class EventLog(private val dao: EventDao) {
         writer.submit(Runnable { flush() }).get()
     }
 
+    /** Removes every event of a private download, also the ones still waiting to be written. */
+    fun forget(taskId: Long) {
+        writer.execute { flush(); runCatching { dao.deleteFor(taskId) } }
+    }
+
     fun recent(limit: Int): List<EventEntity> {
         sync()
         return dao.recent(limit)

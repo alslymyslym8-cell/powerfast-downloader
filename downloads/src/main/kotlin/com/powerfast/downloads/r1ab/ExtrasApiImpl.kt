@@ -150,7 +150,7 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
     }
 
     override suspend fun moveBy(id: Long, delta: Int) = withContext(Dispatchers.IO) {
-        val ordered = dao.all().sortedWith(compareBy({ it.queuePosition }, { it.id })).map { it.id }
+        val ordered = dao.all().filterNot { com.powerfast.downloads.vault.PrivateId.isPrivate(it.publicId) }.sortedWith(compareBy({ it.queuePosition }, { it.id })).map { it.id }
         val i = ordered.indexOf(id)
         if (i < 0) return@withContext
         rt.api.move(id, (i + delta).coerceIn(0, ordered.lastIndex))

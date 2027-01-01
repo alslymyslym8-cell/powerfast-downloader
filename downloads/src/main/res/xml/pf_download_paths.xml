@@ -4,4 +4,6 @@
     <external-path name="downloads" path="Download/PowerFast/" />
     <!-- R1a Team C: other folders under public Download (default folder, category folders). -->
     <external-path name="public" path="Download/" />
+    <!-- Private folder: readable by another app only for the one file the user opens with it. -->
+    <files-path name="p" path="private/files/" />
 </paths>

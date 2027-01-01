@@ -270,9 +270,9 @@ class R1acApi(private val context: Context, private val d: DownloadsApi) : Downl
                 if (R1acAddState.saveAsDefault && R1acAddState.folder != null) Folders2.setDefault(context, d, R1acAddState.folder)
                 R1acAddState.disarm()
             }
-            if (folder != null || cataloguing != null) R1acFileOps.setTaskStorage(context, id, folder, cataloguing)
+            if (!r.privateFolder && (folder != null || cataloguing != null)) R1acFileOps.setTaskStorage(context, id, folder, cataloguing)
             if (prefs.getBoolean(K.ADD_TOP, false)) d.move(id, 0)
-            if (!r.startPaused) R1acControl.notifyQueued(context, id, r.fileName ?: r.url.substringAfterLast('/').substringBefore('?').ifBlank { r.url })
+            if (!r.startPaused) R1acControl.notifyQueued(context, id, if (r.privateFolder) context.getString(R.string.private_notification) else r.fileName ?: r.url.substringAfterLast('/').substringBefore('?').ifBlank { r.url })
         }
         return id
     }

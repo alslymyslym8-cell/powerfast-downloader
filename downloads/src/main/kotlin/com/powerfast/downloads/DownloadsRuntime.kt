@@ -106,7 +106,9 @@ internal class DownloadsRuntime(val context: Context) {
     val notifier = Notifier(context)
     val publisher = Publisher(context)
     val scheduler = Scheduler(this, scope, brain)
-    val network = NetworkMonitor(context) { scheduler.kick() }
+    /** Counts the changes of the default network, for hosted engines that follow the network rule ([Downloads.networkChanges]). */
+    val networkChanges = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    val network = NetworkMonitor(context) { scheduler.kick(); networkChanges.value += 1 }
     val hosts = HostManager(
         context,
         onAttached = { scheduler.kick(); worksAttached() },

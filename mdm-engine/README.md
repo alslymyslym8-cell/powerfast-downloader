@@ -11,6 +11,7 @@ a window and started from Kotlin (`com.powerfast.mdmengine.MdmNative`). Licence:
 | `ffi/` | the Rust crate `pfmdm`: the two JNI functions, and its tests |
 | `upstream/` | MDM's source, with the changes `PATCHES.md` lists |
 | `libs/rustls-platform-verifier-0.2.0.jar` | the Java half of the engine's HTTPS certificate checks |
+| `helpers/` | the programs video look-ups need, as `lib*.so` files: Python with yt-dlp, QuickJS, ffmpeg (`HELPERS.md`: sources, licences, how the engine finds them) |
 | `build-engine.sh` | rebuilds the libraries with cargo-ndk (`./gradlew :mdm-engine:cargoBuildEngine`) |
 
 ## What `start` returns

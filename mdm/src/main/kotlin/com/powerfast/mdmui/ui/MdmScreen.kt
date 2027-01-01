@@ -106,6 +106,17 @@ fun MdmScreen(
                 titles.forEachIndexed { i, t -> Tab(selected = vm.tab == i, onClick = { vm.tab = i }, text = { Text(stringResource(t)) }) }
             }
             NoticeBar(vm, digits)
+            val networkBlocked by host.networkBlocked.collectAsStateWithLifecycle()
+            if (networkBlocked && state == MdmEngineState.Running) {
+                Surface(color = MaterialTheme.colorScheme.tertiaryContainer, modifier = Modifier.fillMaxWidth().testTag("mdm_net_blocked")) {
+                    Text(
+                        stringResource(R.string.mdm_net_blocked),
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+            }
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 val body = Modifier.widthIn(max = 720.dp).fillMaxWidth()
                 val running = state == MdmEngineState.Running
@@ -113,7 +124,7 @@ fun MdmScreen(
                     vm.tab == TAB_ENGINE -> EngineTab(host, state, hold, body)
                     !running -> NotRunning(state, hold, body) { vm.tab = TAB_ENGINE }
                     vm.tab == TAB_VIDEO -> VideoTab(vm, digits, body)
-                    vm.tab == TAB_DEVICES -> DevicesTab(vm, digits, body)
+                    vm.tab == TAB_DEVICES -> DevicesTab(vm, host, digits, body)
                     else -> DownloadsTab(vm, host, digits, body)
                 }
             }
@@ -174,6 +185,7 @@ private fun holdText(hold: MdmHold): String? = when (hold) {
     MdmHold.DISABLED -> stringResource(R.string.mdm_hold_disabled)
     MdmHold.PROXY_UNKNOWN -> stringResource(R.string.mdm_hold_proxy_unknown)
     MdmHold.PROXY_SET -> stringResource(R.string.mdm_hold_proxy_set)
+    MdmHold.PROXY_NOT_APPLIED -> stringResource(R.string.mdm_hold_proxy_not_applied)
 }
 
 /** Downloads, Video and Devices while the engine is not running: why, and the way to the Engine tab. */
@@ -195,6 +207,7 @@ private fun NotRunning(state: MdmEngineState, hold: MdmHold, modifier: Modifier,
 private fun EngineTab(host: MdmEngineHost, state: MdmEngineState, hold: MdmHold, modifier: Modifier) {
     val enabled by Mdm.enabled.collectAsStateWithLifecycle()
     val lastError by host.lastError.collectAsStateWithLifecycle()
+    val settingsError by host.settingsError.collectAsStateWithLifecycle()
     val included = state != MdmEngineState.NotIncluded
     Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
         Row(
@@ -218,12 +231,14 @@ private fun EngineTab(host: MdmEngineHost, state: MdmEngineState, hold: MdmHold,
             if (hold == MdmHold.NONE) TextButton(onClick = { host.retry() }) { Text(stringResource(R.string.mdm_retry)) }
         }
         if (included && enabled) holdText(hold)?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+        if (included && enabled && hold == MdmHold.PROXY_NOT_APPLIED) TextButton(onClick = { host.retry() }) { Text(stringResource(R.string.mdm_retry)) }
         HorizontalDivider(Modifier.padding(top = 8.dp))
         Info(stringResource(R.string.mdm_folder_downloads), host.folders.downloads.absolutePath, ltr = true)
         Info(stringResource(R.string.mdm_folder_data), host.folders.data.absolutePath, ltr = true)
         Info(stringResource(R.string.mdm_folder_cache), host.folders.cache.absolutePath, ltr = true)
         HorizontalDivider(Modifier.padding(top = 8.dp))
         Info(stringResource(R.string.mdm_last_error), lastError ?: stringResource(R.string.mdm_none), ltr = lastError != null)
+        settingsError?.let { Info(stringResource(R.string.mdm_settings_error), it, ltr = true, tag = "mdm_settings_error") }
         Text(
             stringResource(R.string.mdm_engine_limits),
             style = MaterialTheme.typography.bodySmall,
@@ -252,10 +267,35 @@ internal fun SectionHeading(text: String) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DevicesTab(vm: MdmViewModel, digits: (String) -> String, modifier: Modifier) {
-    LaunchedEffect(Unit) { if (vm.devices == null) vm.loadDevices() }
+private fun DevicesTab(vm: MdmViewModel, host: MdmEngineHost, digits: (String) -> String, modifier: Modifier) {
+    val wanted by Mdm.remoteControl.collectAsStateWithLifecycle()
+    val proxied by host.proxied.collectAsStateWithLifecycle()
+    // The engine leaves its remote control off while a proxy is set, whatever the switch says.
+    val on = wanted && !proxied
+    LaunchedEffect(on) { if (on && vm.devices == null) vm.loadDevices() }
     Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
         Text(stringResource(R.string.mdm_dev_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .toggleable(value = on, enabled = !proxied && !vm.busy, role = Role.Switch, onValueChange = { vm.setRemoteControl(it) })
+                .padding(vertical = 8.dp)
+                .testTag("mdm_remote_switch"),
+        ) {
+            Column(Modifier.weight(1f).padding(end = 16.dp)) {
+                Text(stringResource(R.string.mdm_dev_switch), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.mdm_dev_switch_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = on, onCheckedChange = null, enabled = !proxied && !vm.busy)
+        }
+        if (proxied) Text(stringResource(R.string.mdm_dev_switch_proxy), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+        if (!on) {
+            if (!proxied) Text(stringResource(R.string.mdm_dev_off), style = MaterialTheme.typography.bodyMedium)
+            return@Column
+        }
+        HorizontalDivider()
 
         SectionHeading(stringResource(R.string.mdm_dev_this))
         OutlinedButton(onClick = { vm.newPairCode() }, enabled = !vm.busy) { Text(stringResource(R.string.mdm_dev_new_code)) }

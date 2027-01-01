@@ -31,11 +31,13 @@ class EngineOnDeviceTest {
     private val downloads = File(context.getExternalFilesDir(null) ?: context.filesDir, "mdm-downloads")
     private val cache = File(context.cacheDir, "mdm")
     private var server: ServerSocket? = null
+    private var pageServer: ServerSocket? = null
 
     @After
     fun tearDown() {
         runCatching { MdmNative.stop() }
         server?.close()
+        pageServer?.close()
     }
 
     private fun waitFor(what: String, seconds: Int = 60, test: () -> Boolean) {
@@ -120,5 +122,113 @@ class EngineOnDeviceTest {
         assertEquals("restart", 0, MdmNative.start(data.path, downloads.path, cache.path))
         waitFor("the engine to answer again") { client.isRunning() }
         assertTrue(api.snapshot().downloads.any { it.url == url && it.state == DownloadState.COMPLETED })
+    }
+
+    /** A page with one plain video file, and that file, on loopback: no site, no account, no protection. */
+    private fun serveVideoPage(): String {
+        val s = ServerSocket(0, 16, InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))).also { pageServer = it }
+        val base = "http://127.0.0.1:${s.localPort}"
+        val page = ("<!doctype html><html><head><title>PowerFast helper test</title></head><body>" +
+            "<video src=\"$base/clip.mp4\" width=\"640\" height=\"360\" controls></video></body></html>").toByteArray()
+        val clip = Random(7).nextBytes(64 * 1024)
+        thread(isDaemon = true) {
+            while (!s.isClosed) {
+                try {
+                    s.accept().use { c ->
+                        val head = c.getInputStream().bufferedReader().readLine().orEmpty()
+                        val video = head.split(' ').getOrNull(1).orEmpty().startsWith("/clip.mp4")
+                        val body = if (video) clip else page
+                        val type = if (video) "video/mp4" else "text/html; charset=utf-8"
+                        val out = c.getOutputStream()
+                        out.write("HTTP/1.1 200 OK\r\nContent-Length: ${body.size}\r\nContent-Type: $type\r\nConnection: close\r\n\r\n".toByteArray())
+                        if (!head.startsWith("HEAD")) out.write(body)
+                        out.flush()
+                    }
+                } catch (_: Exception) {
+                    // closed, or a connection dropped
+                }
+            }
+        }
+        return "$base/watch.html"
+    }
+
+    /** Runs one of the APK's helper programs and returns its exit code and output (no network, no secrets). */
+    private fun run(env: Map<String, String>, vararg command: String): Pair<Int, String> {
+        val builder = ProcessBuilder(*command).redirectErrorStream(true)
+        builder.environment().putAll(env)
+        val process = builder.start()
+        process.outputStream.close()
+        var text = ""
+        val reader = thread { text = process.inputStream.bufferedReader().readText() }
+        if (!process.waitFor(120, java.util.concurrent.TimeUnit.SECONDS)) {
+            process.destroyForcibly()
+            throw AssertionError("${File(command[0]).name} did not end in 120 s")
+        }
+        reader.join(5_000)
+        return process.exitValue() to text.trim()
+    }
+
+    /**
+     * The helper programs the library carries (HELPERS.md) on a real Android runtime: the system
+     * installed them where it lets programs run, each one runs, and the engine finds yt-dlp: a
+     * look-up of a page served by this test is answered by yt-dlp, not with "no-ytdlp".
+     */
+    @Test
+    fun helpersRunAndTheEngineFindsYtDlp() {
+        assertTrue("libpfmdm.so is not in this build for this CPU", MdmNative.available)
+        val lib = File(context.applicationInfo.nativeLibraryDir)
+        listOf("libpython.so", "libpython.zip.so", "libqjs.so", "libytdlp.zip.so", "libffmpeg.so", "libffprobe.so").forEach {
+            assertTrue("$it is not in ${lib.path} (${lib.list()?.sorted()?.joinToString()}): not packaged, or the native libraries were not extracted", File(lib, it).isFile)
+        }
+
+        // ffmpeg, ffprobe and QuickJS need nothing unpacked.
+        val libs = mapOf("LD_LIBRARY_PATH" to lib.path)
+        run(libs, File(lib, "libffmpeg.so").path, "-hide_banner", "-version").let { (code, text) ->
+            assertTrue("ffmpeg -version: exit $code: ${text.take(600)}", code == 0 && text.startsWith("ffmpeg version"))
+        }
+        run(libs, File(lib, "libffprobe.so").path, "-hide_banner", "-version").let { (code, text) ->
+            assertTrue("ffprobe -version: exit $code: ${text.take(600)}", code == 0 && text.startsWith("ffprobe version"))
+        }
+        run(libs, File(lib, "libqjs.so").path, "-e", "console.log(6 * 7)").let { (code, text) ->
+            assertEquals("qjs: exit $code: ${text.take(600)}", "42", text)
+        }
+
+        assertEquals("start", 0, MdmNative.start(data.path, downloads.path, cache.path))
+        val client = MdmClient(data)
+        val api = MdmDownloads(client)
+        waitFor("the engine to answer") { client.isRunning() }
+        client.turnApiOn()
+
+        // The engine unpacks Python's files once per APK; then Python runs the APK's yt-dlp.
+        val helpers = File(data, "helpers")
+        waitFor("Python's files to be unpacked into ${helpers.path}", seconds = 180) {
+            File(helpers, "unpacked").isFile && File(helpers, "bin/python").exists()
+        }
+        val home = File(helpers, "python/usr")
+        val python = mapOf(
+            "LD_LIBRARY_PATH" to "${home.path}/lib:${lib.path}",
+            "PYTHONHOME" to home.path,
+            "HOME" to helpers.path,
+            "TMPDIR" to cache.path,
+        )
+        run(python, File(lib, "libpython.so").path, File(lib, "libytdlp.zip.so").path, "--version").let { (code, text) ->
+            assertTrue("yt-dlp --version: exit $code: ${text.take(600)}", code == 0 && Regex("""\d{4}\.\d{2}\.\d{2}(\.\d+)?""").matches(text))
+        }
+
+        // The engine's own look-up, as the app asks for it.
+        val page = serveVideoPage()
+        var video = api.lookUpVideo(page)
+        val token = video.token
+        if (video.state == "pending" && token != null) {
+            waitFor("the look-up of $page", seconds = 180) {
+                video = api.pollVideo(token)
+                video.state != "pending"
+            }
+        }
+        val answer = "state=${video.state} message=${video.message} title=${video.title} choices=${video.choices.map { it.label }}"
+        assertFalse("the engine found no yt-dlp: $answer", video.message == "no-ytdlp")
+        // yt-dlp read the page: a video with its choices, or a video none of whose formats the engine offers.
+        assertTrue("yt-dlp did not answer for a plain video page: $answer", video.state == "ready" || video.message == "no-choices")
+        if (video.state == "ready") assertTrue("no choices: $answer", video.choices.isNotEmpty())
     }
 }

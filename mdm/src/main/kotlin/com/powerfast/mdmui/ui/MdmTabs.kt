@@ -314,6 +314,7 @@ internal fun VideoTab(vm: MdmViewModel, digits: (String) -> String, modifier: Mo
             VideoUi.Playlist -> Text(stringResource(R.string.mdm_video_playlist), color = error)
             VideoUi.Busy -> Text(stringResource(R.string.mdm_video_busy), color = error)
             VideoUi.TimedOut -> Text(stringResource(R.string.mdm_video_timeout), color = error)
+            VideoUi.ProxySet -> Text(stringResource(R.string.mdm_video_proxy), color = error, modifier = Modifier.testTag("mdm_video_proxy"))
             VideoUi.Unchecked -> Text(stringResource(R.string.mdm_n_unchecked), color = error, modifier = Modifier.testTag("mdm_video_unchecked"))
             is VideoUi.Protected -> Text(v.message ?: stringResource(R.string.mdm_protected_default), color = error, modifier = Modifier.testTag("mdm_video_protected"))
             is VideoUi.Failed -> Text(

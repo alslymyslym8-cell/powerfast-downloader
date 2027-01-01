@@ -91,7 +91,7 @@ class MdmClient(private val dataDir: File, private val timeoutMillis: Int = 20_0
             out.write(buffer, 0, n)
             if (out.size() > MAX_ANSWER_BYTES) throw MdmException("The engine sent too large an answer.")
         }
-        return out.toString(Charsets.UTF_8)
+        return String(out.toByteArray(), Charsets.UTF_8) // toString(Charset) is API 33+
     }
 
     private companion object {

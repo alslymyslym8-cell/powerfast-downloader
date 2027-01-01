@@ -20,7 +20,8 @@
     <string name="mdm_fail_api">بدأ المحرّك، لكن تعذّر تفعيل واجهة التحكم به.</string>
     <string name="mdm_hold_disabled">المحرّك مُطفأ. شغّله من تبويب «المحرّك».</string>
     <string name="mdm_hold_proxy_unknown">بانتظار إعداد الوسيط (البروكسي) في التطبيق…</string>
-    <string name="mdm_hold_proxy_set">يوجد وسيط (بروكسي) مضبوط في التطبيق. هذا المحرّك لا يستخدم وسيط التطبيق وسيتصل مباشرة، لذلك يبقى متوقفاً ما دام الوسيط مضبوطاً.</string>
+    <string name="mdm_hold_proxy_set">يوجد في التطبيق وسيط (بروكسي) لا يمكن إعطاؤه لهذا المحرّك: فهو يقبل وسيط SOCKS5 فقط (socks5://…). سيتصل المحرّك مباشرة، لذلك يبقى متوقفاً ما دام هذا الوسيط مضبوطاً.</string>
+    <string name="mdm_hold_proxy_not_applied">تعذّرت كتابة وسيط SOCKS5 الخاص بالتطبيق في إعدادات هذا المحرّك. يبقى المحرّك متوقفاً بدلاً من الاتصال بطريق آخر.</string>
     <string name="mdm_engine_switch">استخدام محرّك MDM</string>
     <string name="mdm_engine_switch_note">محرّك تنزيل إضافي (Mister Download Manager) له قائمته الخاصة. مُطفأ افتراضياً. لا يؤثر في تنزيلات التطبيق نفسه.</string>
     <string name="mdm_engine_state">الحالة</string>
@@ -28,10 +29,12 @@
     <string name="mdm_folder_data">مجلد البيانات</string>
     <string name="mdm_folder_cache">مجلد الملفات المؤقتة</string>
     <string name="mdm_last_error">آخر خطأ</string>
+    <string name="mdm_settings_error">إعدادات لم تُطبَّق</string>
     <string name="mdm_none">لا يوجد</string>
     <string name="mdm_retry">إعادة المحاولة</string>
     <string name="mdm_go_engine">فتح تبويب «المحرّك»</string>
-    <string name="mdm_engine_limits">حدّ السرعة وقاعدة الشبكة والوسيط في التطبيق لا تُطبَّق على هذا المحرّك. تُحفظ ملفاته في مجلد التطبيق الخاص الظاهر أعلاه وتُحذف عند إزالة التطبيق.</string>
+    <string name="mdm_engine_limits">وسيط SOCKS5 وحدّ السرعة العام في التطبيق يُضبطان في هذا المحرّك أيضاً: يُعاد تشغيله ليأخذ التغيير ثم يكمل ما كان ينزّله. الحدّ يُحسب لهذا المحرّك وحده، إلى جانب تنزيلات التطبيق الأخرى. ما دامت الشبكة لا توافق قاعدة الشبكة في التطبيق تتوقف تنزيلات هذا المحرّك مؤقتاً ثم تُستأنف تلقائياً. تُحفظ ملفاته في مجلد التطبيق الخاص الظاهر أعلاه وتُحذف عند إزالة التطبيق.</string>
+    <string name="mdm_net_blocked">متوقف مؤقتاً بسبب قاعدة الشبكة في التطبيق (Wi‑Fi فقط أو الشبكات غير المحدودة فقط). تُستأنف التنزيلات تلقائياً عندما تسمح الشبكة.</string>
     <string name="mdm_add">إضافة رابط</string>
     <string name="mdm_add_url">الرابط (http أو https أو ftp أو magnet)</string>
     <string name="mdm_add_url_bad">أدخل رابط http أو https أو ftp أو magnet.</string>
@@ -88,6 +91,7 @@
     <string name="mdm_video_checking">جارٍ فحص الصفحة…</string>
     <string name="mdm_video_looking">جارٍ البحث عن الفيديو…</string>
     <string name="mdm_video_no_helper">أداة الفيديو المساعدة للمحرّك (yt-dlp) غير مثبتة، لذلك لا يمكن البحث عن الفيديو في الصفحات.</string>
+    <string name="mdm_video_proxy">البحث عن الفيديو غير متاح ما دام في التطبيق وسيط (بروكسي) مضبوط: جزء من البحث لن يمرّ عبر الوسيط.</string>
     <string name="mdm_video_no_choices">لا يوجد في هذه الصفحة ما يمكن تنزيله.</string>
     <string name="mdm_video_playlist">هذه قائمة تشغيل أو قناة. المدعوم هنا الفيديو المفرد فقط.</string>
     <string name="mdm_video_busy">عمليات بحث كثيرة تعمل الآن. حاول بعد قليل.</string>
@@ -103,6 +107,10 @@
     <string name="mdm_video_download">تنزيل</string>
     <string name="mdm_protected_default">هذا المحتوى محميّ (مثل DRM). التطبيق لا يتجاوز الحماية، لذلك لا يمكن تنزيله.</string>
     <string name="mdm_dev_note">أرسل التنزيلات إلى جهاز آخر يعمل عليه MDM. يتم الاقتران برمز يُستخدم مرة واحدة؛ ما دام الرمز صالحاً يمكن الوصول إلى هذا المحرّك من الشبكة المحلية.</string>
+    <string name="mdm_dev_switch">السماح بالاقتران والتحكم عن بُعد</string>
+    <string name="mdm_dev_switch_note">مُطفأ افتراضياً. ما دام مفعّلاً يستمع هذا المحرّك على الشبكة المحلية: تستطيع الأجهزة المقترنة إضافة تنزيلاته والتحكم بها. يُعاد تشغيل المحرّك عند تغيير هذا الخيار.</string>
+    <string name="mdm_dev_switch_proxy">غير متاح ما دام في التطبيق وسيط (بروكسي) مضبوط: الاقتران والإرسال يجريان عبر الشبكة المحلية مباشرة لا عبر الوسيط.</string>
+    <string name="mdm_dev_off">فعّل الخيار أعلاه لاقتران الأجهزة وإرسال التنزيلات إليها.</string>
     <string name="mdm_dev_this">هذا الجهاز</string>
     <string name="mdm_dev_new_code">رمز اقتران جديد</string>
     <string name="mdm_dev_code">الرمز: %1$s</string>

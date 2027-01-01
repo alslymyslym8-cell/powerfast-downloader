@@ -115,6 +115,200 @@ class MdmBridgeTest {
         assertEquals("ar", (seen[3]["video_pick"] as Map<*, *>)["sub_lang"])
     }
 
+    // ---- The engine's settings (downloads.json) ----
+
+    @Test
+    fun `reads the app's proxy as the engine can take it`() {
+        assertEquals(MdmProxyRoute.Direct, MdmProxyRoute.of(null))
+        assertEquals(MdmProxyRoute.Direct, MdmProxyRoute.of("  "))
+        assertEquals(MdmProxyRoute.Socks5("10.0.0.2", 1080, "", ""), MdmProxyRoute.of("socks5://10.0.0.2"))
+        assertEquals(MdmProxyRoute.Socks5("proxy.example", 9050, "ann", "p@ss"), MdmProxyRoute.of("socks5h://ann:p%40ss@proxy.example:9050"))
+        assertEquals(MdmProxyRoute.Unsupported(MdmProxyRoute.Why.NOT_SOCKS5), MdmProxyRoute.of("http://10.0.0.2:8080"))
+        assertEquals(MdmProxyRoute.Unsupported(MdmProxyRoute.Why.NOT_SOCKS5), MdmProxyRoute.of("socks4://10.0.0.2:1080"))
+        assertEquals(MdmProxyRoute.Unsupported(MdmProxyRoute.Why.INVALID), MdmProxyRoute.of("https://10.0.0.2:8080"))
+        assertEquals(MdmProxyRoute.Unsupported(MdmProxyRoute.Why.INVALID), MdmProxyRoute.of("not a proxy"))
+        assertEquals(MdmProxyRoute.Unsupported(MdmProxyRoute.Why.LOGIN), MdmProxyRoute.of("socks5://ann:keychain%3Ax@10.0.0.2:1080"))
+        assertEquals(MdmProxyRoute.Unsupported(MdmProxyRoute.Why.LOGIN), MdmProxyRoute.of("socks5://:secret@10.0.0.2:1080"))
+        // The login never shows in a text made of the route.
+        assertFalse(MdmProxyRoute.of("socks5://ann:hunter2@10.0.0.2:1080").toString().contains("hunter2"))
+        assertFalse(MdmEngineSettings(MdmProxyRoute.of("socks5://ann:hunter2@10.0.0.2:1080")).toString().contains("hunter2"))
+    }
+
+    @Test
+    fun `builds the engine's setting names and types`() {
+        val direct = MdmEngineSettings().patch()
+        assertEquals(MdmJson.Num("0"), direct["proxy_mode"])
+        assertEquals(false, direct["torrent_proxy"])
+        assertEquals(false, direct["global_limit_on"])
+        assertEquals(false, direct["remote_on"])
+        assertFalse(direct.containsKey("global_limit_kb"))
+        assertFalse(direct.containsKey("proxy_host"))
+
+        val p = MdmEngineSettings(MdmProxyRoute.of("socks5://ann:pw@10.0.0.2:1081"), speedLimitBytesPerSecond = 1_500_000, remoteControl = true).patch()
+        assertEquals(MdmJson.Num("3"), p["proxy_mode"])
+        assertEquals("socks5", p["proxy_kind"])
+        assertEquals("10.0.0.2", p["proxy_host"])
+        assertEquals("1081", p["proxy_port"]) // text in the engine
+        assertEquals("ann", p["proxy_user"])
+        assertEquals("pw", p["proxy_pass"])
+        assertEquals(true, p["proxy_remote_dns"])
+        assertEquals(true, p["torrent_proxy"])
+        assertEquals(true, p["global_limit_on"])
+        assertEquals(MdmJson.Num("1465"), p["global_limit_kb"]) // KB/s, rounded up
+        assertEquals(false, p["global_only_active"])
+        assertEquals(true, p["remote_on"])
+        assertEquals(MdmJson.Num("1"), MdmEngineSettings(speedLimitBytesPerSecond = 1).patch()["global_limit_kb"])
+        assertEquals(false, MdmEngineSettings(speedLimitBytesPerSecond = 0).patch()["global_limit_on"])
+        assertThrows(MdmException::class.java) { MdmEngineSettings(MdmProxyRoute.of("http://10.0.0.2:8080")).patch() }
+    }
+
+    @Test
+    fun `keeps every other value of the list file as it was`(@TempDir dir: File) {
+        val original = javaClass.getResource("/engine-list.json")!!.readText()
+        // Numbers a Long or a Double would not give back as they were.
+        val odd = original.replaceFirst("{", """{"big":18446744073709551615,"fraction":0.10,"exp":1e3,"text":"a\u0000\"\\/ي",""")
+        File(dir, "downloads.json").writeText(odd)
+        val file = MdmSettingsFile(dir)
+        val wanted = MdmEngineSettings(MdmProxyRoute.of("socks5://ann:pw@10.0.0.2:1081"), 2048 * 1024, remoteControl = false)
+        assertFalse(file.isApplied(wanted))
+        file.apply(wanted)
+        assertTrue(file.isApplied(wanted))
+        assertFalse(file.isApplied(wanted.copy(speedLimitBytesPerSecond = null)))
+        assertFalse(file.isApplied(wanted.copy(proxy = MdmProxyRoute.of("socks5://ann:other@10.0.0.2:1081"))))
+
+        val text = File(dir, "downloads.json").readText()
+        assertTrue(text.contains("\"big\":18446744073709551615,\"fraction\":0.10,\"exp\":1e3,"), "numbers are written as they were read")
+        @Suppress("UNCHECKED_CAST")
+        val before = MdmJson.parse(odd) as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val after = MdmJson.parse(text) as Map<String, Any?>
+        assertEquals(before.keys.toList(), after.keys.toList())
+        assertEquals(before - "settings", after - "settings")
+        val s0 = before["settings"] as Map<*, *>
+        val s1 = after["settings"] as Map<*, *>
+        val changed = wanted.patch().keys
+        assertEquals(s0.keys.toList(), s1.keys.toList(), "no setting added or lost (the fixture has them all)")
+        assertEquals(s0 - changed, s1 - changed)
+        assertEquals(MdmJson.Num("3"), s1["proxy_mode"])
+        assertEquals("1081", s1["proxy_port"])
+        assertEquals(MdmJson.Num("2048"), s1["global_limit_kb"])
+        // The core parser reads the result too (a second opinion that it is JSON).
+        assertEquals(before.size, Json.parseObject(text).size)
+
+        // Once the engine stored the password in its own form, the settings still count as applied.
+        File(dir, "downloads.json").writeText(text.replace("\"proxy_pass\":\"pw\"", "\"proxy_pass\":\"keychain:1234\""))
+        assertTrue(file.isApplied(wanted))
+        // A value changed behind the mark (the engine started a new list) does not.
+        File(dir, "downloads.json").writeText(text.replace("\"proxy_mode\":3", "\"proxy_mode\":1"))
+        assertFalse(file.isApplied(wanted))
+    }
+
+    @Test
+    fun `makes a first list file and never replaces one it cannot read`(@TempDir dir: File) {
+        val file = MdmSettingsFile(File(dir, "data"))
+        val wanted = MdmEngineSettings(speedLimitBytesPerSecond = 512 * 1024)
+        assertFalse(file.isApplied(wanted))
+        file.apply(wanted)
+        assertTrue(file.isApplied(wanted))
+        val made = Json.parseObject(File(dir, "data/downloads.json").readText())
+        assertEquals(1L, made["next_id"])
+        assertEquals(emptyList<Any?>(), made["items"])
+        assertEquals(3L, made["version"])
+        assertEquals(512L, (made["settings"] as Map<*, *>)["global_limit_kb"])
+
+        for (broken in listOf("{\"next_id\":1,\"items\":[", "[]", "{\"settings\":{}}", "")) {
+            val d = File(dir, "broken${broken.length}").apply { mkdirs() }
+            File(d, "downloads.json").writeText(broken)
+            val e = assertThrows(MdmException::class.java) { MdmSettingsFile(d).apply(wanted) }
+            assertEquals("settings-not-written", e.code)
+            assertEquals(broken, File(d, "downloads.json").readText(), "the unreadable file is left as it is")
+            assertFalse(MdmSettingsFile(d).isApplied(wanted))
+        }
+    }
+
+    /**
+     * The real engine (MDM_ENGINE_BIN): it starts from a list file made here, keeps to the speed limit written
+     * into it, and with a SOCKS5 proxy that does not answer it fails the download without ever reaching the server.
+     */
+    @Test
+    fun `the real engine takes the settings file - limit and fail-closed proxy`(@TempDir dir: File) {
+        val bin = System.getenv("MDM_ENGINE_BIN").orEmpty()
+        assumeTrue(bin.isNotEmpty() && File(bin).canExecute(), "MDM_ENGINE_BIN is not set: live test skipped")
+        val payload = Random(9).nextBytes(3 * 1024 * 1024)
+        val hits = java.util.concurrent.atomic.AtomicInteger()
+        val files = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
+        files.createContext("/limited.bin") { ex ->
+            hits.incrementAndGet()
+            if (ex.requestMethod == "HEAD") {
+                ex.responseHeaders.add("Content-Length", payload.size.toString())
+                ex.sendResponseHeaders(200, -1)
+            } else {
+                ex.sendResponseHeaders(200, payload.size.toLong())
+                runCatching { ex.responseBody.use { it.write(payload) } }
+            }
+            ex.close()
+        }
+        files.executor = java.util.concurrent.Executors.newCachedThreadPool()
+        files.start()
+        val data = File(dir, "data").apply { mkdirs() }
+        val downloads = File(dir, "downloads").apply { mkdirs() }
+        val settings = MdmSettingsFile(data)
+        val client = MdmClient(data)
+        val api = MdmDownloads(client)
+        val url = "http://127.0.0.1:${files.address.port}/limited.bin"
+        fun waitFor(what: String, tries: Int = 400, test: () -> Boolean) {
+            repeat(tries) { if (test()) return; Thread.sleep(100) }
+            throw AssertionError("timed out waiting for $what\n" + File(dir, "engine.log").readText().takeLast(2000))
+        }
+        fun run(block: () -> Unit) {
+            val engine = ProcessBuilder(bin, "--headless", "--data", data.path, "--downloads", downloads.path)
+                .apply { environment()["MDM_DATA_DIR"] = data.path; environment()["MDM_REMOTE"] = "off" }
+                .redirectErrorStream(true).redirectOutput(File(dir, "engine.log")).start()
+            try {
+                waitFor("the engine") { client.isRunning() }
+                client.turnApiOn()
+                block()
+            } finally {
+                engine.destroy() // SIGTERM: the list is saved
+                if (!engine.waitFor(15, TimeUnit.SECONDS)) engine.destroyForcibly()
+                File(data, "ipc.json").delete()
+            }
+        }
+        fun row() = api.snapshot().downloads.firstOrNull { it.url == url }
+        fun asideFiles() = data.list().orEmpty().filter { it.contains("corrupt") }
+        try {
+            // 1. A first list file with a limit of 1 MiB/s: 3 MiB take about 3 s (unlimited: well under 1 s).
+            val limited = MdmEngineSettings(speedLimitBytesPerSecond = 1024 * 1024)
+            settings.apply(limited)
+            run {
+                val t0 = System.nanoTime()
+                api.add(AddRequest(url = url))
+                waitFor("the limited download") { row()?.state == DownloadState.COMPLETED }
+                val seconds = (System.nanoTime() - t0) / 1e9
+                assertTrue(seconds > 1.8, "3 MiB at 1 MiB/s took $seconds s")
+                api.remove(listOf(row()!!.id))
+            }
+            assertTrue(asideFiles().isEmpty(), "the engine read the file made here as a list: ${asideFiles()}")
+            assertTrue(settings.isApplied(limited), "still applied after the engine saved its list")
+
+            // 2. The engine's own saved file, changed: a SOCKS5 proxy on a port where nothing listens.
+            val dead = ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { it.localPort }
+            val proxied = MdmEngineSettings(MdmProxyRoute.of("socks5://ann:pw@127.0.0.1:$dead"))
+            settings.apply(proxied)
+            val before = hits.get()
+            run {
+                api.add(AddRequest(url = url))
+                waitFor("the failure", tries = 900) { row()?.state == DownloadState.FAILED }
+                assertTrue(row()!!.failureDetail.orEmpty().let { "SOCKS" in it || "proxy" in it }, "the error names the proxy: ${row()!!.failureDetail} (server reached ${hits.get() - before} times)")
+                assertEquals(before, hits.get(), "the server was never reached around the proxy")
+            }
+            assertTrue(asideFiles().isEmpty(), "the engine read the changed file as its list: ${asideFiles()}")
+            assertTrue(settings.isApplied(proxied), "still applied after the engine saved the password its way")
+        } finally {
+            files.stop(0)
+        }
+    }
+
     /** The real engine (MDM_ENGINE_BIN = its program): a download with a pause and a resume, checked by SHA-256. */
     @Test
     fun `drives the real engine through a paused and resumed download`(@TempDir dir: File) {

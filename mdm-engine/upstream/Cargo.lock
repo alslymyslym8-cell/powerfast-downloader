@@ -6619,6 +6619,7 @@ dependencies = [
  "jni 0.22.4",
  "log",
  "mdm-app",
+ "mdm-tools",
  "rustls-platform-verifier",
  "serde_json",
  "tempfile",

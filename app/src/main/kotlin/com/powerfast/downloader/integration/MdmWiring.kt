@@ -17,14 +17,22 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.stateIn
 
 /**
  * The MDM engine (:mdm) in the main process: an additional, opt-in engine with its own screen (More → MDM engine).
  *  - setting: "mdm.enabled" in the app's settings file (R1acStore), off by default; nothing starts while it is off;
  *  - keep-alive: the downloads foreground service hosts it like the torrent session ([MdmWork], D-104);
- *  - proxy: the engine does not take Settings.proxy, so it stays stopped while a proxy is set (fail closed, ADR-019);
+ *  - proxy: a SOCKS5 Settings.proxy is written into the engine's own settings (it fails rather than connect around
+ *    it); any other proxy holds the engine stopped (fail closed, ADR-019);
+ *  - Settings.globalSpeedLimitBytesPerSecond is the engine's own limit for all its downloads together;
+ *  - Settings.networkRule: while the default network does not satisfy it, the engine's transfers are paused and
+ *    started again afterwards (the downloads runtime's network monitor is asked, no second observer);
  *  - protection: every address goes through the app's own classification before the engine sees it ([AppPageGate]).
  */
 object MdmWiring {
@@ -33,6 +41,16 @@ object MdmWiring {
         Mdm.pageGate = AppPageGate(app.applicationContext)
         // Delivers Settings.proxy first (onProxy), then attaches; the engine cannot start before the proxy is known.
         Downloads.register(app, MdmWork(host))
+        val context = app.applicationContext
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        scope.launch {
+            AppGraph.api.settings.map { it.globalSpeedLimitBytesPerSecond }.distinctUntilChanged().catch { }.collect { Mdm.onSpeedLimit(it) }
+        }
+        scope.launch {
+            combine(AppGraph.api.settings.map { it.networkRule }.distinctUntilChanged(), Downloads.networkChanges(context)) { rule, _ -> rule }
+                .catch { }
+                .collect { rule -> Mdm.onNetwork(rule, Downloads.networkSatisfies(context, rule)) }
+        }
     }
 }
 
@@ -47,7 +65,11 @@ class MdmWork(private val host: MdmEngineHost) : HostedWork {
     override suspend fun onHostReleased() = Unit
     override suspend fun checkpoint() = Unit
 
-    /** Not applied: the engine has its own speed limit (said on the Engine tab). */
+    /**
+     * Not used: the budget changes whenever an HTTP transfer starts or ends, and the engine takes a new limit
+     * only with a restart. It is given Settings.globalSpeedLimitBytesPerSecond itself ([MdmWiring.init]), so
+     * the limit counts for this engine on its own (said on the Engine tab).
+     */
     override fun applyRateBudget(downloadBytesPerSecond: Long?) = Unit
 
     override suspend fun onProxy(proxy: String?) = Mdm.onProxy(proxy)

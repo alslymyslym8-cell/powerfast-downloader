@@ -42,6 +42,9 @@ sealed interface VideoUi {
     data object Busy : VideoUi
     data object TimedOut : VideoUi
     data object Unchecked : VideoUi
+
+    /** A proxy is set in the app: the look-up is not started (part of it would go around the proxy). */
+    data object ProxySet : VideoUi
     data class Protected(val message: String?) : VideoUi
     data class Failed(val message: String?) : VideoUi
 }
@@ -129,6 +132,12 @@ class MdmViewModel : ViewModel() {
         if (!canLookUp) return
         val page = pageUrl.trim()
         lookUp?.cancel()
+        // The engine checks a video's servers with a client of its own that does not take the manual proxy
+        // (upstream crates/tools/src/servers.rs, mdm_engine::net::own_proxy): not started behind a proxy.
+        if (h.proxied.value) {
+            video = VideoUi.ProxySet
+            return
+        }
         video = VideoUi.Checking
         lookUp = viewModelScope.launch {
             // AGENTS.md hard rule: the page goes through the app's protection classification before the engine sees it.
@@ -213,6 +222,13 @@ class MdmViewModel : ViewModel() {
     }
 
     fun forget(device: String) = act { h -> h.call { it.forget(device) }.onSuccess { devices = it } }
+
+    /** The switch of the Devices tab. The engine restarts; what the tab showed belongs to the run before. */
+    fun setRemoteControl(on: Boolean) {
+        pairCode = null
+        devices = null
+        Mdm.setRemoteControl(on)
+    }
 
     /** The engine's own sentence, or the kind of failure. The client never puts its token in a message. */
     private fun words(e: Throwable): String? = if (e is MdmException || e is IllegalStateException) e.message else e.javaClass.simpleName

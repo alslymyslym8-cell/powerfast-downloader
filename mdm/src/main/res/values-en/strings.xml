@@ -20,7 +20,8 @@
     <string name="mdm_fail_api">The engine started, but its control interface could not be turned on.</string>
     <string name="mdm_hold_disabled">The engine is off. Turn it on in the Engine tab.</string>
     <string name="mdm_hold_proxy_unknown">Waiting for the app\'s proxy setting…</string>
-    <string name="mdm_hold_proxy_set">A proxy is set in the app. This engine cannot use the app\'s proxy and would connect directly, so it stays off while a proxy is set.</string>
+    <string name="mdm_hold_proxy_set">A proxy is set in the app that this engine cannot be given: it takes only a SOCKS5 proxy (socks5://…). It would connect directly, so it stays off while this proxy is set.</string>
+    <string name="mdm_hold_proxy_not_applied">The app\'s SOCKS5 proxy could not be written into this engine\'s settings. The engine stays off rather than connect another way.</string>
     <string name="mdm_engine_switch">Use the MDM engine</string>
     <string name="mdm_engine_switch_note">An additional download engine (Mister Download Manager) with its own list. Off by default. The app\'s own downloads are not affected.</string>
     <string name="mdm_engine_state">State</string>
@@ -28,10 +29,12 @@
     <string name="mdm_folder_data">Data folder</string>
     <string name="mdm_folder_cache">Cache folder</string>
     <string name="mdm_last_error">Last error</string>
+    <string name="mdm_settings_error">Settings not applied</string>
     <string name="mdm_none">None</string>
     <string name="mdm_retry">Try again</string>
     <string name="mdm_go_engine">Open the Engine tab</string>
-    <string name="mdm_engine_limits">The app\'s speed limit, network rule and proxy do not apply to this engine. Its files are saved in the app\'s own folder shown above and are removed when the app is uninstalled.</string>
+    <string name="mdm_engine_limits">The app\'s SOCKS5 proxy and global speed limit are set in this engine too: it restarts to take a change and goes on with what was downloading. The limit counts for this engine on its own, beside the app\'s other downloads. While the network does not meet the app\'s network rule, this engine\'s downloads are paused and go on by themselves afterwards. Its files are saved in the app\'s own folder shown above and are removed when the app is uninstalled.</string>
+    <string name="mdm_net_blocked">Paused by the app\'s network rule (Wi‑Fi only or unmetered only). The downloads go on by themselves when the network allows it.</string>
     <string name="mdm_add">Add a link</string>
     <string name="mdm_add_url">Link (http, https, ftp or magnet)</string>
     <string name="mdm_add_url_bad">Enter an http, https, ftp or magnet link.</string>
@@ -88,6 +91,7 @@
     <string name="mdm_video_checking">Checking the page…</string>
     <string name="mdm_video_looking">Looking for the video…</string>
     <string name="mdm_video_no_helper">The engine\'s video helper (yt-dlp) is not installed, so videos on pages cannot be looked up.</string>
+    <string name="mdm_video_proxy">Video look-up is not available while a proxy is set in the app: part of the look-up would not go through the proxy.</string>
     <string name="mdm_video_no_choices">Nothing on this page can be downloaded.</string>
     <string name="mdm_video_playlist">This is a playlist or a channel. Only single videos are supported here.</string>
     <string name="mdm_video_busy">Too many look-ups are running. Try again in a moment.</string>
@@ -103,6 +107,10 @@
     <string name="mdm_video_download">Download</string>
     <string name="mdm_protected_default">This content is protected (for example by DRM). The app does not get around protection, so it cannot be downloaded.</string>
     <string name="mdm_dev_note">Send downloads to another device that runs MDM. Pairing uses a one-time code; while a code is valid, this engine can be reached from the local network.</string>
+    <string name="mdm_dev_switch">Allow pairing and remote control</string>
+    <string name="mdm_dev_switch_note">Off by default. While on, this engine listens on the local network: paired devices can add and control its downloads. The engine restarts when this is changed.</string>
+    <string name="mdm_dev_switch_proxy">Not available while a proxy is set in the app: pairing and sending go over the local network directly, not through the proxy.</string>
+    <string name="mdm_dev_off">Turn the switch on to pair devices and send downloads to them.</string>
     <string name="mdm_dev_this">This device</string>
     <string name="mdm_dev_new_code">New pairing code</string>
     <string name="mdm_dev_code">Code: %1$s</string>

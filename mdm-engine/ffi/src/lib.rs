@@ -72,6 +72,13 @@ fn writable(dir: &Path) -> bool {
 
 /// Start the engine: what `MdmNative.start` does, after its strings are read.
 pub fn start(data: &str, downloads: &str, cache: &str) -> i32 {
+    start_with(data, downloads, cache, || {})
+}
+
+/// [`start`], with `before` run once the folders are accepted and just before the engine's
+/// thread starts (Android: the APK's helper programs made known to the engine, [`helpers`]).
+/// Not run when the engine runs already or can't start.
+pub fn start_with(data: &str, downloads: &str, cache: &str, before: impl FnOnce()) -> i32 {
     let (data, downloads, cache) = (
         PathBuf::from(data),
         PathBuf::from(downloads),
@@ -124,6 +131,7 @@ pub fn start(data: &str, downloads: &str, cache: &str) -> i32 {
     .map(|s| (*s).to_owned())
     .collect();
     mdm_app::embedded_stop_reset();
+    before();
     let spawned = std::thread::Builder::new()
         .name("pfmdm-engine".into())
         // The window's thread on a desktop is the program's main thread (8 MiB on Linux).
@@ -244,7 +252,25 @@ pub extern "system" fn Java_com_powerfast_mdmengine_MdmNative_start<'local>(
             log::error!("Android's certificate checks: {e}");
             return Ok(code::NO_TLS);
         }
-        let started = std::panic::catch_unwind(|| start(&data, &downloads, &cache));
+        // The APK's helper programs (yt-dlp's Python, ffmpeg), when it carries them: asked of
+        // Android here, where there is a JNI environment, and given to the engine by `start`.
+        #[cfg(target_os = "android")]
+        let native_lib = match native_library_dir(env) {
+            Ok(dir) => Some(dir),
+            Err(e) => {
+                log::warn!("the APK's helper programs are not looked for: {e}");
+                None
+            }
+        };
+        #[cfg(not(target_os = "android"))]
+        let native_lib: Option<PathBuf> = None;
+        let started = std::panic::catch_unwind(|| {
+            start_with(&data, &downloads, &cache, || {
+                if let Some(lib) = &native_lib {
+                    helpers(lib, Path::new(&data), Path::new(&cache));
+                }
+            })
+        });
         Ok(started.unwrap_or(code::FAILED))
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
@@ -266,11 +292,23 @@ pub extern "system" fn Java_com_powerfast_mdmengine_MdmNative_stop<'local>(
 /// `ActivityThread.currentApplication()`. Once per process.
 #[cfg(target_os = "android")]
 fn tls(env: &mut jni::Env) -> Result<(), String> {
-    use jni::{jni_sig, jni_str};
     static DONE: std::sync::OnceLock<()> = std::sync::OnceLock::new();
     if DONE.get().is_some() {
         return Ok(());
     }
+    let application = application(env)?;
+    rustls_platform_verifier::android::init_with_env(env, application).map_err(|e| {
+        env.exception_clear();
+        e.to_string()
+    })?;
+    let _ = DONE.set(());
+    Ok(())
+}
+
+/// `ActivityThread.currentApplication()`: the application's context.
+#[cfg(target_os = "android")]
+fn application<'local>(env: &mut jni::Env<'local>) -> Result<JObject<'local>, String> {
+    use jni::{jni_sig, jni_str};
     let application = env
         .call_static_method(
             jni_str!("android/app/ActivityThread"),
@@ -287,12 +325,65 @@ fn tls(env: &mut jni::Env) -> Result<(), String> {
     if application.is_null() {
         return Err("no application yet".into());
     }
-    rustls_platform_verifier::android::init_with_env(env, application).map_err(|e| {
+    Ok(application)
+}
+
+/// `application.getApplicationInfo().nativeLibraryDir`: where Android installs the APK's
+/// `lib*.so` files, the only folder it runs an app's programs from (as
+/// upstream/crates/android/src/lib.rs `native_library_dir`).
+#[cfg(target_os = "android")]
+fn native_library_dir(env: &mut jni::Env) -> Result<PathBuf, String> {
+    use jni::{jni_sig, jni_str};
+    let application = application(env)?;
+    let dir = (|| -> jni::errors::Result<PathBuf> {
+        let info = env
+            .call_method(
+                &application,
+                jni_str!("getApplicationInfo"),
+                jni_sig!("()Landroid/content/pm/ApplicationInfo;"),
+                &[],
+            )?
+            .l()?;
+        let dir = env
+            .get_field(
+                &info,
+                jni_str!("nativeLibraryDir"),
+                jni_sig!("Ljava/lang/String;"),
+            )?
+            .l()?;
+        let dir = env.cast_local::<JString>(dir)?;
+        Ok(PathBuf::from(dir.try_to_string(env)?))
+    })();
+    dir.map_err(|e| {
         env.exception_clear();
-        e.to_string()
-    })?;
-    let _ = DONE.set(());
-    Ok(())
+        format!("nativeLibraryDir: {e}")
+    })
+}
+
+/// The file whose presence in `nativeLibraryDir` says the APK carries the video helpers and
+/// Android installed them as files (HELPERS.md): Python, which runs yt-dlp.
+pub const HELPERS_MARK: &str = "libpython.so";
+
+/// The helper programs the APK carries (mdm-engine/HELPERS.md: Python with yt-dlp, QuickJS,
+/// ffmpeg), made known to the engine as MDM's own Android app does
+/// (`mdm_tools::android::init`): Python's files are unpacked into `<data>/helpers` on a thread
+/// of their own, and the engine then finds yt-dlp (`libytdlp.zip.so`) and ffmpeg in `lib`.
+/// Nothing is done, and the engine stays without helpers as before, when `lib` has no
+/// [`HELPERS_MARK`] (an APK built without them, or one that keeps its libraries inside the APK:
+/// `android:extractNativeLibs="false"`). Nothing is ever downloaded: the engine's helpers are
+/// frozen (PATCHES.md). Once per process.
+#[allow(unused_variables)]
+fn helpers(lib: &Path, data: &Path, cache: &Path) {
+    if !lib.join(HELPERS_MARK).is_file() {
+        log::info!(
+            "no helper programs in {}: video look-ups stay off",
+            lib.display()
+        );
+        return;
+    }
+    #[cfg(target_os = "android")]
+    mdm_tools::android::init(lib, data, cache);
+    log::info!("helper programs: {}", lib.display());
 }
 
 /// winit's Android backend (android-activity's GameActivity glue) calls the app's

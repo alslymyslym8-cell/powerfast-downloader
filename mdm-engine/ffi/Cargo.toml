@@ -30,6 +30,8 @@ eframe = { workspace = true, features = ["android-game-activity"] }
 egui-winit.workspace = true
 # HTTPS certificates checked by Android itself (src/lib.rs `tls`).
 rustls-platform-verifier.workspace = true
+# The APK's helper programs made known to the engine (src/lib.rs `helpers`).
+mdm-tools.workspace = true
 # This library's own lines in logcat (tag "pfmdm").
 android_logger = "0.15.1"
 

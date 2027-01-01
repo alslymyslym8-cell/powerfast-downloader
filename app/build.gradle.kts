@@ -81,7 +81,7 @@ android {
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
         // 16 KB pages (AD10): libtorrent4j natives stay uncompressed and page-aligned in the APK.
-        jniLibs.useLegacyPackaging = false
+        jniLibs.useLegacyPackaging = true // the MDM helpers (python, ffmpeg) are programs run from nativeLibraryDir
     }
 }
 

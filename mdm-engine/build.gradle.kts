@@ -8,6 +8,11 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+// The helper programs video look-ups need (helpers/, HELPERS.md): Python with yt-dlp, QuickJS and
+// ffmpeg, about 37 MB per ABI. `-Ppfmdm.helpers=false` builds without them: the engine then answers
+// a video look-up with "no-ytdlp", as it did before they were added.
+val withHelpers = (findProperty("pfmdm.helpers") as String?) != "false"
+
 android {
     namespace = "com.powerfast.mdmengine"
     compileSdk = 36
@@ -19,6 +24,17 @@ android {
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    sourceSets {
+        getByName("main") {
+            if (withHelpers) {
+                // The programs, as lib*.so (helpers/SHA256SUMS), and their licences as the APK's
+                // assets (licenses/mdm-helpers/).
+                jniLibs.srcDir("helpers/jniLibs")
+                assets.srcDir("helpers/assets")
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -26,6 +42,17 @@ android {
 
     lint {
         abortOnError = false
+    }
+
+    // The helper programs (HELPERS.md) run only from nativeLibraryDir: the test APK's native
+    // libraries are compressed, so the system extracts them on install (the app module needs the
+    // same: HELPERS.md "What the app module must do"). The *.zip.so files are zips, not programs:
+    // nothing to strip.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += "**/*.zip.so"
+        }
     }
 }
 

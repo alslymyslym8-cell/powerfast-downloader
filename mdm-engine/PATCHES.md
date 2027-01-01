@@ -20,7 +20,8 @@ Every changed line in `upstream/` carries a comment that starts with `PowerFast:
 
 1. `Cargo.toml` (the workspace): `members = ["crates/*", "../ffi"]`, so `ffi/` (the crate `pfmdm`)
    builds as a member with the workspace's lock file, `[patch]` entries and release profile.
-2. `Cargo.lock`: one entry added, for `pfmdm`. No dependency's version changed (`cargo build --locked`).
+2. `Cargo.lock`: one entry added, for `pfmdm` (it names `mdm-tools` among its dependencies, for `ffi/`'s
+   call of `mdm_tools::android::init`). No dependency's version changed (`cargo build --locked`).
 3. `crates/app/src/lib.rs`: three public functions added, `embedded_main(args)`, `embedded_stop()` and
    `embedded_stop_reset()`. `embedded_main` takes the same steps as the desktop's `main` takes around a
    `--headless` run (the clock's thread, `headless::main`, the log flushed), with the arguments given to
@@ -49,3 +50,7 @@ Every changed line in `upstream/` carries a comment that starts with `PowerFast:
   Android without it (eframe's `accesskit` needs that one). No activity is declared, nothing is drawn,
   and `android_main` in `ffi/src/lib.rs` is empty. The library therefore still exports GameActivity's
   JNI symbols (`Java_com_google_androidgamesdk_GameActivity_*`), which nothing calls.
+- The helper programs: `ffi/src/lib.rs` calls upstream's own `mdm_tools::android::init` with the
+  application's `nativeLibraryDir` when the APK carries `libpython.so` (`HELPERS.md`); no file in
+  `upstream/` is changed for it. They stay frozen (change 4): the engine uses the yt-dlp and ffmpeg
+  in the APK and downloads none.

@@ -220,7 +220,14 @@ class MdmLogicTest {
         assertEquals(MdmHold.NONE, MdmPolicy.hold(true, MdmProxy.NONE))
         assertEquals(MdmProxy.NONE, MdmPolicy.proxyOf(null))
         assertEquals(MdmProxy.NONE, MdmPolicy.proxyOf("  "))
-        assertEquals(MdmProxy.SET, MdmPolicy.proxyOf("socks5://127.0.0.1:9050"))
+        // A SOCKS5 proxy is given to the engine; every other kind, and one that cannot be read, holds it.
+        assertEquals(MdmProxy.SOCKS5, MdmPolicy.proxyOf("socks5://127.0.0.1:9050"))
+        assertEquals(MdmProxy.SET, MdmPolicy.proxyOf("http://127.0.0.1:8080"))
+        assertEquals(MdmProxy.SET, MdmPolicy.proxyOf("socks4://127.0.0.1:1080"))
+        assertEquals(MdmProxy.SET, MdmPolicy.proxyOf("nonsense"))
+        assertEquals(MdmHold.NONE, MdmPolicy.hold(true, MdmProxy.SOCKS5))
+        assertEquals(MdmHold.PROXY_SET, MdmPolicy.hold(true, MdmProxy.SOCKS5, canSet = false))
+        assertEquals(MdmHold.DISABLED, MdmPolicy.hold(false, MdmProxy.SOCKS5))
     }
 
     @Test

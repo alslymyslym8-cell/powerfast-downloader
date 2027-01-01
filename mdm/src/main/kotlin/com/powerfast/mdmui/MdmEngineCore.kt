@@ -1,5 +1,6 @@
 package com.powerfast.mdmui
 
+import com.powerfast.mdm.MdmProxyRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
@@ -33,8 +34,12 @@ sealed interface MdmEngineState {
     data class Failed(val reason: MdmFailure, val detail: String? = null) : MdmEngineState
 }
 
-/** What the app knows about Settings.proxy (the downloads runtime delivers it after registration). */
-enum class MdmProxy { UNKNOWN, NONE, SET }
+/**
+ * What the app knows about Settings.proxy (the downloads runtime delivers it after registration).
+ * [SOCKS5]: a SOCKS5 proxy, which the engine is given and keeps to (it fails rather than connect around it).
+ * [SET]: any other proxy, or one that cannot be read: the engine cannot be trusted with it.
+ */
+enum class MdmProxy { UNKNOWN, NONE, SET, SOCKS5 }
 
 /** Why the engine is held stopped, whatever it could do. */
 enum class MdmHold {
@@ -47,21 +52,36 @@ enum class MdmHold {
     PROXY_UNKNOWN,
 
     /**
-     * A proxy is set in the app. This engine does not take the app's proxy, so it would connect directly;
-     * it stays stopped instead (fail closed, ADR-019).
+     * A proxy is set in the app that this engine cannot be given (not SOCKS5, or unreadable). It would
+     * connect directly, so it stays stopped instead (fail closed, ADR-019).
      */
     PROXY_SET,
+
+    /**
+     * A SOCKS5 proxy is set, but it could not be written into the engine's settings (or the engine did not
+     * stop for it). The engine stays stopped rather than start with another route (fail closed, ADR-019).
+     */
+    PROXY_NOT_APPLIED,
 }
 
 object MdmPolicy {
-    fun hold(enabled: Boolean, proxy: MdmProxy): MdmHold = when {
+    /** [canSet]: the engine's settings can be written (a host without that cannot give it a proxy). */
+    fun hold(enabled: Boolean, proxy: MdmProxy, canSet: Boolean = true): MdmHold = when {
         !enabled -> MdmHold.DISABLED
         proxy == MdmProxy.UNKNOWN -> MdmHold.PROXY_UNKNOWN
         proxy == MdmProxy.SET -> MdmHold.PROXY_SET
+        proxy == MdmProxy.SOCKS5 && !canSet -> MdmHold.PROXY_SET
         else -> MdmHold.NONE
     }
 
-    fun proxyOf(setting: String?): MdmProxy = if (setting.isNullOrBlank()) MdmProxy.NONE else MdmProxy.SET
+    fun proxyOfRoute(route: MdmProxyRoute?): MdmProxy = when (route) {
+        null -> MdmProxy.UNKNOWN
+        MdmProxyRoute.Direct -> MdmProxy.NONE
+        is MdmProxyRoute.Socks5 -> MdmProxy.SOCKS5
+        is MdmProxyRoute.Unsupported -> MdmProxy.SET
+    }
+
+    fun proxyOf(setting: String?): MdmProxy = proxyOfRoute(MdmProxyRoute.of(setting))
 }
 
 /** The native side (com.powerfast.mdmengine.MdmNative), as an interface so the state machine runs on the JVM. */
@@ -90,7 +110,10 @@ class MdmEngineCore(
     private val sleep: (Long) -> Unit = { Thread.sleep(it) },
     private val startTimeoutMs: Long = 20_000,
     private val probeEveryMs: Long = 150,
+    private val stopTimeoutMs: Long = 15_000,
 ) {
+    /** The native start was called in this process: only then can an engine of ours still be saving its list. */
+    @Volatile private var startedHere = false
     private val lock = Any()
     private val mutable = MutableStateFlow<MdmEngineState>(MdmEngineState.Stopped)
     val state: StateFlow<MdmEngineState> get() = mutable
@@ -117,6 +140,7 @@ class MdmEngineCore(
             return set(MdmEngineState.Failed(MdmFailure.NATIVE, e.javaClass.simpleName))
         }
         if (code != 0) return set(MdmEngineState.Failed(MdmFailure.START_CODE, code.toString()))
+        startedHere = true
         val deadline = now() + startTimeoutMs
         while (!answers()) {
             if (now() >= deadline) {
@@ -145,6 +169,23 @@ class MdmEngineCore(
                 set(MdmEngineState.Stopped)
             }
         }
+    }
+
+    /**
+     * [stop], then waits until the engine has really ended: it deletes its `ipc.json` as the last thing, after
+     * its list is saved (mdm-engine/README.md). True when it has (or never ran in this process), so that its
+     * list file can be changed; false when it is still there after [stopTimeoutMs].
+     */
+    fun stopConfirmed(): Boolean = synchronized(lock) {
+        stop()
+        if (!startedHere) return true
+        val endpoint = File(folders.data, "ipc.json")
+        val deadline = now() + stopTimeoutMs
+        while (endpoint.exists()) {
+            if (now() >= deadline) return false
+            sleep(probeEveryMs)
+        }
+        true
     }
 
     private fun available(): Boolean = try {

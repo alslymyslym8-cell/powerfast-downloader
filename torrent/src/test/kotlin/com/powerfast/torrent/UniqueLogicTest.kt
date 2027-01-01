@@ -55,7 +55,7 @@ class UniqueLogicTest {
 
 class UniqueSettingsTest {
     @Test fun `new settings survive saving`() {
-        val s = TorrentSettings(mergeSwarms = false, peerRulesOn = true, peerRules = "up > 1\ndown > 2", peerBlockHours = 3, bothNetworks = true, dhtIndex = true)
+        val s = TorrentSettings(mergeSwarms = false, peerRulesOn = true, peerRules = "up > 1\ndown > 2", peerBlockHours = 3, bothNetworks = true, dhtIndex = true, i2pPort = 7656)
         assertEquals(s, com.powerfast.torrent.logic.SettingsCodec.decode(com.powerfast.torrent.logic.SettingsCodec.encode(s)))
     }
 
@@ -72,5 +72,12 @@ class UniqueSettingsTest {
     @Test fun `index search text is made safe`() {
         assertEquals("\"ubuntu*\" \"24*\" \"عربي*\"", com.powerfast.torrent.logic.IndexQuery.fts("ubuntu-24 OR\" عربي".replace("OR", "")))
         assertNull(com.powerfast.torrent.logic.IndexQuery.fts("\"*- "))
+    }
+
+    @Test fun `an I2P torrent is never mixed with public trackers`() {
+        val i = "http://tracker.i2p/announce"; val o = "udp://open.example:1337"
+        assertEquals(listOf(i), com.powerfast.torrent.logic.TrackerRules.prepare(listOf(i), listOf(o), true, false))
+        assertEquals(listOf(i, o), com.powerfast.torrent.logic.TrackerRules.prepare(listOf(i, o), emptyList(), false, false))
+        assertEquals(listOf(true, true, false, false), listOf(listOf(i) to false, listOf(i, o) to true, listOf(i, o) to false, listOf(o) to true).map { (t, on) -> com.powerfast.torrent.logic.TrackerRules.goesI2p(t, on) })
     }
 }

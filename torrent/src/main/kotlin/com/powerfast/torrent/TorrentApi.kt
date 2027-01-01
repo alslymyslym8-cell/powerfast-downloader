@@ -208,6 +208,8 @@ data class TorrentSettings(
     val bothNetworks: Boolean = false,
     /** R21: build a search index of the torrent network while charging on an unmetered network. */
     val dhtIndex: Boolean = false,
+    /** R20: torrents whose tracker is inside I2P go through the I2P app on this phone (its SAM port); 0 = off. */
+    val i2pPort: Int = 0,
 )
 
 /** R21: a torrent found in the network; its magnet link needs only [hash]. */

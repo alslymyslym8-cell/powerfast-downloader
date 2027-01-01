@@ -367,6 +367,10 @@ class TorrentEngine(
         i(IT.connections_limit, c.connectionsLimit)
         i(IT.alert_queue_size, 4000)
         s(ST.user_agent, c.userAgent)
+        // R20: peers of an I2P torrent are never mixed with ordinary ones, which would show this phone's address.
+        b(BT.allow_i2p_mixed, false)
+        i(IT.i2p_port, c.i2pPort)
+        s(ST.i2p_hostname, if (c.i2pPort > 0) "127.0.0.1" else "")
         when (val p = c.proxy) {
             is ProxyPlan.Proxied -> {
                 val auth = p.username != null
@@ -403,6 +407,7 @@ class TorrentEngine(
             "enable_incoming_tcp" to (b(BT.enable_incoming_tcp) == c.enableIncomingTcp),
             "enable_incoming_utp" to (b(BT.enable_incoming_utp) == c.enableIncomingUtp),
             "enable_outgoing_utp" to (b(BT.enable_outgoing_utp) == c.enableOutgoingUtp),
+            "allow_i2p_mixed" to !b(BT.allow_i2p_mixed),
         )
         val p = c.proxy
         if (p is ProxyPlan.Proxied) {
@@ -451,20 +456,23 @@ class TorrentEngine(
         val proxied = c?.proxied == true
         val trackers = atp.trackers
         val tiers = atp.trackerTiers
+        val i2p = TrackerRules.goesI2p(trackers, (c?.i2pPort ?: 0) > 0)
         val kept = trackers.indices.filter { i ->
             val u = trackers[i]
-            TrackerRules.isSupported(u) && !(proxied && TrackerRules.isUdp(u))
+            TrackerRules.isSupported(u) && !(proxied && TrackerRules.isUdp(u)) && (!i2p || TrackerRules.isI2p(u))
         }
         if (kept.size != trackers.size) {
             atp.trackers = kept.map { trackers[it] }
             if (tiers.isNotEmpty()) atp.trackerTiers = kept.map { tiers.getOrElse(it) { 0 } }
         }
-        if (c?.stripWebSeeds == true) atp.urlSeeds = emptyList()
+        if (c?.stripWebSeeds == true || i2p) atp.urlSeeds = emptyList()
         atp.savePath = rec.savePath
         var f = atp.flags
         f = f.or_(TorrentFlags.PAUSED)
         f = f.and_(TorrentFlags.AUTO_MANAGED.inv())
         f = if (c?.pexAllowed == false) f.or_(TorrentFlags.DISABLE_PEX) else f.and_(TorrentFlags.DISABLE_PEX.inv())
+        // Set in every case, so that libtorrent never connects this torrent to ordinary peers.
+        if (i2p) f = f.or_(org.libtorrent4j.TorrentFlags.I2P_TORRENT)
         atp.flags = f
     }
 

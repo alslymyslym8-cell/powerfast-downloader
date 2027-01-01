@@ -296,4 +296,14 @@
     <string name="uq_model_fits">Fits the memory of this phone</string>
     <string name="uq_model_large">Too large for the memory of this phone</string>
     <string name="uq_one_version">One version per game</string>
+    <string name="uq_private">Anonymous networks</string>
+    <string name="uq_private_note">Sends all downloads of the app through Tor or I2P when its app runs on your phone. It is much slower.</string>
+    <string name="uq_private_tor">Use Tor (Orbot app)</string>
+    <string name="uq_private_i2p">Use I2P for .i2p addresses</string>
+    <string name="uq_private_off">Direct connection</string>
+    <string name="uq_private_now">Now: %1$s</string>
+    <string name="uq_private_test">Test Tor</string>
+    <string name="uq_private_yes">It works. Sites see the Tor address %1$s</string>
+    <string name="uq_private_no">The connection does not go through Tor. Sites see %1$s</string>
+    <string name="uq_private_torrent">For torrents inside I2P there is a separate option in the torrent settings.</string>
 </resources>

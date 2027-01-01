@@ -30,4 +30,7 @@
     <string name="pft_uq_index_clear">Clear the index</string>
     <string name="pft_uq_index_none">Nothing found.</string>
     <string name="pft_uq_index_add">Add</string>
+    <string name="pft_uq_i2p">Torrents over the I2P network</string>
+    <string name="pft_uq_i2p_sub">Needs the I2P app with SAM turned on. It applies only to torrents whose tracker is inside I2P; other torrents stay as they are.</string>
+    <string name="pft_uq_i2p_port">SAM port</string>
 </resources>

@@ -60,36 +60,41 @@ Code is written for PowerFast from the idea, or ported from permissive licences 
 | X13 | Connect two devices by sound, then transfer the file directly | [ggerganov/wave-share](https://github.com/ggerganov/wave-share) | `core/unique/SoundCode.kt`: own sound code with error correction, then a direct transfer. Tested with simulated noise and an echo. |
 | R19 | Files carried by animated QR codes | [infrost/RaptorQR](https://github.com/infrost/RaptorQR) | `core/unique/MovingCode.kt`: files up to 1 MB, and missed pictures do not matter. Tested with a third of the codes lost; the camera itself is not. |
 
-## Group 4: recognition, archiving and large engines
+## Group 4: recognition, archiving and large engines (in this pull request)
 
 | Id | Feature | Seen in | Note |
 |---|---|---|---|
-| R17 | Local speech recognition for subtitles and search | [nexmoe/VidBee](https://github.com/nexmoe/VidBee) | Needs a speech model download of 40 MB or more |
-| R18 | Music recognised by fingerprint and tagged | [henriquesebastiao/downtify](https://github.com/henriquesebastiao/downtify) | Fingerprint on the phone; the name lookup needs an outside service |
-| R14 | Scrapers that find an element again after a redesign | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Element fingerprints for site rules |
-| X20 | Downloader plugins that an AI workflow tests on real hosters and repairs | [firsttris/haul](https://github.com/firsttris/haul) | Site plug-ins with self-tests |
-| X25 | Record WebRTC video from inside the page | [xifangczy/cat-catch](https://github.com/xifangczy/cat-catch) | Recorder script in the built-in browser; never protected streams |
-| X26 | AI agent that searches the web for the file | [linroid/ketch](https://github.com/linroid/ketch) | Needs an AI key from the user |
-| X10 | Quality check of a saved website against the original | [webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler) | Compare saved page and live page |
-| X11 | Podcast advert removal by downloading the same episode twice | [ttlequals0/MinusPod](https://github.com/ttlequals0/MinusPod) | Compare two copies of one episode |
-| X24 | Change crawl filters while the crawl runs by editing a file | [ArchiveTeam/grab-site](https://github.com/ArchiveTeam/grab-site) | Editable filters for site grabs |
-| R22 | Passive archive of everything you browse | [Own-Data-Privateer/hoardy-web](https://github.com/Own-Data-Privateer/hoardy-web) | Opt-in archive of visited pages |
-| R26 | Model-aware downloads from Hugging Face | [bodaay/HuggingFaceModelDownloader](https://github.com/bodaay/HuggingFaceModelDownloader) | Model files chosen by size and phone memory |
-| R27 | Parser sandbox: converters cannot read your files | [scryer-media/weaver](https://github.com/scryer-media/weaver) | Unpackers in an isolated Android process |
-| R08 | Usenet: download, repair and unpack in one pass | [nzbfast/nzbfast](https://github.com/nzbfast/nzbfast) | Needs the user's own Usenet account |
-| R09 | Play from Usenet while repairing damage | [envermeister/Zanzibarr](https://github.com/envermeister/Zanzibarr) | After R08 |
-| R32 | Off-line network cache for game updates | [regix1/lancache-manager](https://github.com/regix1/lancache-manager) | Phone as a cache for a console or PC |
-| X09 | Recording fleet: one controller, many recording machines, automatic hand-over | [biliup/biliup](https://github.com/biliup/biliup) | Needs more than one machine |
+| R17 | Local speech recognition for subtitles and search | [nexmoe/VidBee](https://github.com/nexmoe/VidBee) | `core/unique/Speech.kt`, `app/lab/Sounds.kt`: subtitles and speech search with Vosk, without the internet after one model download (31 to 318 MB). Word and subtitle logic tested; Vosk itself was tried on the build machine, not on Android. |
+| R18 | Music recognised by fingerprint and tagged | [henriquesebastiao/downtify](https://github.com/henriquesebastiao/downtify) | `SoundPrint.kt`: own fingerprint code, equal to the original fpcalc in the test. The name lookup uses AcoustID with the user's own key and could not be reached from the build machine. |
+| R14 | Scrapers that find an element again after a redesign | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | `ElementFinder.kt`: finds the followed link again after a page was redesigned. Tested. |
+| X20 | Downloader plugins that an AI workflow tests on real hosters and repairs | [firsttris/haul](https://github.com/firsttris/haul) | `SitePlugin.kt`: recipes of simple steps with a built-in test and repair; a recipe cannot run code. Tested. |
+| X25 | Record WebRTC video from inside the page | [xifangczy/cat-catch](https://github.com/xifangczy/cat-catch) | `pf_recorder.js`: all pictures and voices of a web call in one file. Off by default, never with protected media. Tested in Chromium with two calls at once; not in Android's WebView. |
+| X26 | AI agent that searches the web for the file | [linroid/ketch](https://github.com/linroid/ketch) | `Assistant`: any service with the common chat interface, with the user's key. It can only search and open public pages and it downloads nothing by itself. Tested with a stand-in service. |
+| X10 | Quality check of a saved website against the original | [webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler) | `SaveCheck`: compares text, files and pictures of the saved and the live page. Tested; the picture part needs Android. |
+| X11 | Podcast advert removal by downloading the same episode twice | [ttlequals0/MinusPod](https://github.com/ttlequals0/MinusPod) | `AdCut.kt`: removes what differs between two copies of an MP3 episode. Finds only adverts that change between downloads. Tested. |
+| X24 | Change crawl filters while the crawl runs by editing a file | [ArchiveTeam/grab-site](https://github.com/ArchiveTeam/grab-site) | `SiteGrab.kt`: whole sites as standard WARC, with rules that can change while it runs. Tested; the file was also read by the reference library. |
+| R22 | Passive archive of everything you browse | [Own-Data-Privateer/hoardy-web](https://github.com/Own-Data-Privateer/hoardy-web) | `VisitArchive.kt`: visited pages kept for searching. Off by default; never private tabs or pages with a password field. Tested. |
+| R26 | Model-aware downloads from Hugging Face | [bodaay/HuggingFaceModelDownloader](https://github.com/bodaay/HuggingFaceModelDownloader) | `ModelPicker`: model files from Hugging Face pages, the best one for the memory of the phone first. Rules tested; the site could not be reached from the build machine. |
+| R27 | Parser sandbox: converters cannot read your files | [scryer-media/weaver](https://github.com/scryer-media/weaver) | `Unpacker.kt`, `UnpackService`: ZIP and TAR are read in an Android process without files, network or permissions. Both sides tested; the Android process itself is not. |
+| R08 | Usenet: download, repair and unpack in one pass | [nzbfast/nzbfast](https://github.com/nzbfast/nzbfast) | `Usenet.kt`: own NNTP, yEnc, PAR2 repair and RAR reading, and video plays while it arrives. Tested with real RAR and PAR2 files and a local news server. Packed RAR files are saved as they are; only stored ones are opened. |
+| R09 | Play from Usenet while repairing damage | [envermeister/Zanzibarr](https://github.com/envermeister/Zanzibarr) | `Par2.kt`: repairs missing parts. Tested with files made by the original par2. |
+| R32 | Off-line network cache for game updates | [regix1/lancache-manager](https://github.com/regix1/lancache-manager) | `StoreCache.kt`: a proxy on the phone that keeps game updates. Tested with a local server; encrypted stores pass through without being kept. |
+| X09 | Recording fleet: one controller, many recording machines, automatic hand-over | [biliup/biliup](https://github.com/biliup/biliup) | `Fleet.kt`: phones share the recording of live streams, and the work of a silent phone moves on. Rules and wire tested, not with two phones. |
 
-## Last: little use on a phone
+## Last features (in this pull request)
 
 | Id | Feature | Seen in | Note |
 |---|---|---|---|
-| R37 | New IP address by running a router reconnect script when a hoster's limit is reached | [pyload/pyload](https://github.com/pyload/pyload) | Needs a script for the user's router. It gets around a site's own limit, so it is checked against the exclusion list first. |
-| X15 | Direct server-to-server FTP copy | [lavv17/lftp](https://github.com/lavv17/lftp) | Direct FTP server to server copy; most servers refuse it today |
-| R20 | Hidden or illegal peers avoided through layered routing | [Tribler/tribler](https://github.com/Tribler/tribler) | A full onion network; an existing Tor or I2P proxy is the practical way |
-| R30 | Encryption that resists later quantum computers | [schollz/croc](https://github.com/schollz/croc) | Comes with the TLS library once Android and OkHttp offer it |
-| R33 | Retro game sets with one version per title | [shokoe/RomGoGetter](https://github.com/shokoe/RomGoGetter) | Only name sorting of lists the user brings; no links to copyrighted games |
+| X15 | Direct server-to-server FTP copy | [lavv17/lftp](https://github.com/lavv17/lftp) | `FtpDirectCopy.kt`: direct FTP server to server copy. Tested with two local servers; most public servers refuse it today. |
+| R20 | Hidden or illegal peers avoided through layered routing | [Tribler/tribler](https://github.com/Tribler/tribler) | Uses the Tor or I2P app on the phone, for downloads and for I2P torrents. It is not an onion network of our own. The I2P path was tested with real libtorrent and a stand-in router. |
+| R30 | Encryption that resists later quantum computers | [schollz/croc](https://github.com/schollz/croc) | `Kem.kt`, `Sealed.kt`: ML-KEM-768 (checked against BouncyCastle) and AES-GCM protect transfers between two phones. Web downloads get it once Android's TLS has it. |
+| R33 | Retro game sets with one version per title | [shokoe/RomGoGetter](https://github.com/shokoe/RomGoGetter) | `OneVersion`: keeps one version per game title in a list the user brings. Tested. |
+
+## Left out on purpose
+
+| Id | Feature | Seen in | Note |
+|---|---|---|---|
+| R37 | New IP address by running a router reconnect script when a hoster's limit is reached | [pyload/pyload](https://github.com/pyload/pyload) | Restarting the router for a new address gets around a site's own limit. `07_FEASIBILITY/Circumvention_Exclusions.md` and decision D-084 exclude it, so it is not built. |
 
 ## Not rare, but the best version of a common feature
 

@@ -66,6 +66,7 @@ private enum class Tool(val title: Int, val note: Int) {
     SPEECH(R.string.uq_speech, R.string.uq_speech_note),
     CACHE(R.string.uq_cache, R.string.uq_cache_note),
     TEAM(R.string.uq_team, R.string.uq_team_note),
+    PRIVATE(R.string.uq_private, R.string.uq_private_note),
     FTP(R.string.uq_ftp, R.string.uq_ftp_note),
     SONGS(R.string.uq_songs, R.string.uq_songs_note),
 }
@@ -150,6 +151,7 @@ fun LabScreen(onBack: () -> Unit) {
             Tool.SPEECH -> SpeechTool(d)
             Tool.CACHE -> CacheTool(d)
             Tool.TEAM -> TeamTool(d)
+            Tool.PRIVATE -> PrivateTool(d)
             Tool.FTP -> FtpTool(d)
             Tool.SONGS -> SongsTool(d)
         }
@@ -427,6 +429,28 @@ private fun TeamTool(d: Doer) {
     Said(stringResource(R.string.uq_team_own, Fmt.num(s.own.size)))
     Action(R.string.uq_team_leave) { Team.leave() }
 }
+
+@Composable
+private fun PrivateTool(d: Doer) {
+    val settings by AppGraph.api.settings.collectAsStateWithLifecycle(null)
+    val scope = rememberCoroutineScope()
+    val yes = stringResource(R.string.uq_private_yes); val no = stringResource(R.string.uq_private_no)
+    val now = settings?.proxy
+    fun use(p: String?) { scope.launch { AppGraph.api.updateSettings { it.copy(proxy = p) } } }
+    Said(stringResource(R.string.uq_private_now, now?.substringAfterLast('@') ?: stringResource(R.string.uq_private_off)))
+    Buttons {
+        Action(R.string.uq_private_tor, now != TOR) { use(TOR) }
+        Action(R.string.uq_private_i2p, now != I2P) { use(I2P) }
+        Action(R.string.uq_private_off, now != null) { use(null) }
+        Action(R.string.uq_private_test, now == TOR && !d.busy, true) {
+            d.run { val o = com.powerfast.core.util.Json.parseObject(Lab.page("https://check.torproject.org/api/ip")); (if (o["IsTor"] == true) yes else no).format(o["IP"]) }
+        }
+    }
+    Note(stringResource(R.string.uq_private_torrent))
+}
+
+private const val TOR = "socks5://127.0.0.1:9050"
+private const val I2P = "http://127.0.0.1:4444"
 
 @Composable
 private fun FtpTool(d: Doer) {

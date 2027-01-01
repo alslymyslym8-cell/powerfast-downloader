@@ -114,4 +114,50 @@ class UniqueNativeTest {
             leech.stop(); seed.stop()
         }
     }
+
+    @Test fun `a torrent with a tracker inside I2P goes to the I2P app`(@TempDir dir: File) {
+        assumeTrue(loaded)
+        val heard = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val sam = java.net.ServerSocket(0, 50, java.net.InetAddress.getByName("127.0.0.1"))
+        val name = "A".repeat(516)
+        Thread {
+            while (!sam.isClosed) {
+                val k = try { sam.accept() } catch (e: java.io.IOException) { break }
+                Thread {
+                    try {
+                        val r = k.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        fun say(t: String) { k.getOutputStream().write("$t\n".toByteArray()); k.getOutputStream().flush() }
+                        while (true) {
+                            val l = r.readLine() ?: break
+                            heard += l
+                            when {
+                                l.startsWith("HELLO") -> say("HELLO REPLY RESULT=OK VERSION=3.1")
+                                l.startsWith("SESSION CREATE") -> say("SESSION STATUS RESULT=OK DESTINATION=$name")
+                                l.startsWith("NAMING LOOKUP") -> say("NAMING REPLY RESULT=OK NAME=${l.substringAfter("NAME=").substringBefore(' ')} VALUE=$name")
+                                l.startsWith("STREAM CONNECT") -> say("STREAM STATUS RESULT=OK")
+                            }
+                        }
+                    } catch (e: java.io.IOException) {
+                    }
+                }.start()
+            }
+        }.start()
+        val sm = session(0)
+        try {
+            val sp = SettingsPack()
+            sp.setString(settings_pack.string_types.i2p_hostname.swigValue(), "127.0.0.1")
+            sp.setInteger(settings_pack.int_types.i2p_port.swigValue(), sam.localPort)
+            sm.applySettings(sp)
+            wait("I2P session") { heard.any { it.startsWith("SESSION CREATE") } }
+            val f = File(dir, "x/film.bin").apply { parentFile.mkdirs(); writeBytes(ByteArray(100_000)) }
+            val ti = TorrentInfo(TorrentBuilder().path(f).pieceSize(16 * 1024).flags(TorrentBuilder.V1_ONLY).generate().entry().bencode())
+            // libtorrent 2.1 keeps trackers outside TorrentInfo.
+            add(sm, ti, File(dir, "empty").apply { mkdirs() }).addTracker(org.libtorrent4j.AnnounceEntry("http://tracker.i2p/announce"))
+            try { wait("the tracker asked through I2P", 25) { heard.any { it.startsWith("GET /announce") } } } catch (e: AssertionError) { throw AssertionError("heard: ${heard.map { it.take(160) }}") }
+            assertTrue(heard.any { it.startsWith("STREAM CONNECT") })
+        } finally {
+            sm.stop()
+            sam.close()
+        }
+    }
 }

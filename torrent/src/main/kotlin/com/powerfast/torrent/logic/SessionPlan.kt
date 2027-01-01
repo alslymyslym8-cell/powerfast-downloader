@@ -111,10 +111,16 @@ object TrackerRules {
     fun isUdp(url: String) = scheme(url) == "udp"
     fun isSupported(url: String) = scheme(url) in setOf("http", "https", "udp")
 
+    fun isI2p(url: String): Boolean = runCatching { java.net.URI(url).host }.getOrNull()?.lowercase(Locale.ROOT)?.endsWith(".i2p") == true
+
+    /** R20: this torrent belongs to I2P. One that also has ordinary trackers does so only while I2P is switched on. */
+    fun goesI2p(trackers: List<String>, i2pOn: Boolean): Boolean = trackers.any(::isI2p) && (i2pOn || trackers.all(::isI2p))
+
     fun prepare(own: List<String>, defaults: List<String>, addDefaults: Boolean, proxied: Boolean): List<String> {
         val all = LinkedHashSet<String>()
         own.forEach { all += it.trim() }
-        if (addDefaults) defaults.forEach { all += it.trim() }
+        // Public trackers would show the address of someone who uses an I2P torrent.
+        if (addDefaults && !goesI2p(own.filter { it.isNotBlank() }, false)) defaults.forEach { all += it.trim() }
         return all.filter { it.isNotEmpty() && isSupported(it) && !(proxied && isUdp(it)) }
     }
 
@@ -151,6 +157,7 @@ data class SessionConfig(
     val stripUdpTrackers: Boolean,
     val pexAllowed: Boolean,
     val userAgent: String,
+    val i2pPort: Int = 0,
 ) {
     val proxied: Boolean get() = proxy is ProxyPlan.Proxied
 
@@ -201,6 +208,8 @@ data class SessionConfig(
                 stripUdpTrackers = proxied,
                 pexAllowed = s.pex,
                 userAgent = if (s.anonymousMode) "" else USER_AGENT,
+                // With a proxy every connection belongs to the proxy.
+                i2pPort = if (proxied) 0 else s.i2pPort,
             )
         }
     }

@@ -296,4 +296,14 @@
     <string name="uq_model_fits">يناسب ذاكرة هذا الهاتف</string>
     <string name="uq_model_large">أكبر من ذاكرة هذا الهاتف</string>
     <string name="uq_one_version">نسخة واحدة لكل لعبة</string>
+    <string name="uq_private">شبكات مجهولة</string>
+    <string name="uq_private_note">يمرر كل تنزيلات التطبيق عبر Tor أو I2P إذا كان تطبيقه يعمل على هاتفك. السرعة أبطأ بكثير.</string>
+    <string name="uq_private_tor">استخدم Tor (تطبيق Orbot)</string>
+    <string name="uq_private_i2p">استخدم I2P لعناوين .i2p</string>
+    <string name="uq_private_off">اتصال مباشر</string>
+    <string name="uq_private_now">الآن: %1$s</string>
+    <string name="uq_private_test">اختبر Tor</string>
+    <string name="uq_private_yes">يعمل. يرى الموقع عنوان Tor: %1$s</string>
+    <string name="uq_private_no">الاتصال لا يمر عبر Tor. يظهر العنوان: %1$s</string>
+    <string name="uq_private_torrent">للتورنت داخل I2P يوجد خيار منفصل في إعدادات التورنت.</string>
 </resources>

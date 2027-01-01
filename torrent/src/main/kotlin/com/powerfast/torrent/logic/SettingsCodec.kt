@@ -46,6 +46,7 @@ object SettingsCodec {
         put("peerBlockHours", s.peerBlockHours.toString())
         put("bothNetworks", s.bothNetworks.toString())
         put("dhtIndex", s.dhtIndex.toString())
+        put("i2pPort", s.i2pPort.toString())
     }
 
     fun decode(m: Map<String, String>): TorrentSettings {
@@ -92,6 +93,7 @@ object SettingsCodec {
             peerBlockHours = i("peerBlockHours", d.peerBlockHours).coerceIn(1, 720),
             bothNetworks = b("bothNetworks", d.bothNetworks),
             dhtIndex = b("dhtIndex", d.dhtIndex),
+            i2pPort = i("i2pPort", d.i2pPort).coerceIn(0, 65535),
         )
     }
 }

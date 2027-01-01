@@ -78,6 +78,8 @@ internal fun UniqueSettings(api: TorrentApi, s: TorrentSettings, update: ((Torre
     val scope = rememberCoroutineScope()
     SwitchRow(stringResource(R.string.pft_uq_merge), s.mergeSwarms, { v -> update { it.copy(mergeSwarms = v) } }, stringResource(R.string.pft_uq_merge_sub))
     SwitchRow(stringResource(R.string.pft_uq_both), s.bothNetworks, { v -> update { it.copy(bothNetworks = v) } }, stringResource(R.string.pft_uq_both_sub))
+    SwitchRow(stringResource(R.string.pft_uq_i2p), s.i2pPort > 0, { v -> update { it.copy(i2pPort = if (v) 7656 else 0) } }, stringResource(R.string.pft_uq_i2p_sub))
+    if (s.i2pPort > 0) NumberField(R.string.pft_uq_i2p_port, s.i2pPort.toString()) { t -> t.toIntOrNull()?.takeIf { it in 1..65535 }?.let { v -> update { it.copy(i2pPort = v) } } }
 
     SwitchRow(stringResource(R.string.pft_uq_rules), s.peerRulesOn, { v -> update { it.copy(peerRulesOn = v) } }, stringResource(R.string.pft_uq_rules_sub))
     if (s.peerRulesOn) {

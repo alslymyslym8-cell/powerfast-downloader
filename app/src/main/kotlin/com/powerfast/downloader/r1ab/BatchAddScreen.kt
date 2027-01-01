@@ -218,6 +218,7 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
                 Text(stringResource(R.string.r1ab_batch_file))
             }
             OutlinedButton(enabled = !busy && lines.size > 1, onClick = { sortOpen = true }) { Text(stringResource(R.string.r1ab_batch_sort)) }
+            OutlinedButton(enabled = !busy && lines.size > 1, onClick = { text = com.powerfast.core.unique.OneVersion.choose(lines) { l -> names[l.text] ?: android.net.Uri.decode(l.text.trim().substringBefore('?')) }.joinToString("\n") { it.text } }) { Text(stringResource(R.string.uq_one_version)) }
             OutlinedButton(enabled = !busy && duplicates > 0, onClick = { text = LinkLines.dedupe(lines).joinToString("\n") { it.text } }) {
                 Text(stringResource(R.string.r1ab_batch_dedupe))
             }

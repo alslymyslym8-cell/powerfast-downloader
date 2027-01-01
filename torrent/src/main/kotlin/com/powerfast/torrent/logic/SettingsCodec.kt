@@ -40,6 +40,13 @@ object SettingsCodec {
         put("encryption", s.encryption.name)
         put("networkRule", s.networkRule.name)
         put("bindToNetwork", s.bindToNetwork.toString())
+        put("mergeSwarms", s.mergeSwarms.toString())
+        put("peerRulesOn", s.peerRulesOn.toString())
+        put("peerRules", s.peerRules)
+        put("peerBlockHours", s.peerBlockHours.toString())
+        put("bothNetworks", s.bothNetworks.toString())
+        put("dhtIndex", s.dhtIndex.toString())
+        put("i2pPort", s.i2pPort.toString())
     }
 
     fun decode(m: Map<String, String>): TorrentSettings {
@@ -80,6 +87,13 @@ object SettingsCodec {
             encryption = m["encryption"]?.let { runCatching { EncryptionMode.valueOf(it) }.getOrNull() } ?: d.encryption,
             networkRule = m["networkRule"]?.let { runCatching { NetworkRule.valueOf(it) }.getOrNull() } ?: d.networkRule,
             bindToNetwork = b("bindToNetwork", d.bindToNetwork),
+            mergeSwarms = b("mergeSwarms", d.mergeSwarms),
+            peerRulesOn = b("peerRulesOn", d.peerRulesOn),
+            peerRules = m["peerRules"] ?: d.peerRules,
+            peerBlockHours = i("peerBlockHours", d.peerBlockHours).coerceIn(1, 720),
+            bothNetworks = b("bothNetworks", d.bothNetworks),
+            dhtIndex = b("dhtIndex", d.dhtIndex),
+            i2pPort = i("i2pPort", d.i2pPort).coerceIn(0, 65535),
         )
     }
 }

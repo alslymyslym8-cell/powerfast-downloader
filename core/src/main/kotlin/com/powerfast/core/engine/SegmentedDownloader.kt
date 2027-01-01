@@ -46,6 +46,18 @@ data class DownloadConfig(
     val ledgerRecheckTicks: Int = 2,
     /** At most this many blocks are hashed per checkpoint (bounds the read-back after an upgrade). */
     val maxLedgerBlocksPerTick: Int = 64,
+    /**
+     * R06: when nothing is left to split, an idle connection fetches the slowest remaining piece a second time and the
+     * first copy to finish wins. Costs at most one small piece of extra data. Off by default (mobile data).
+     */
+    val hedgeTail: Boolean = false,
+    /** A piece gets a backup only if it has run this long and still needs at least this long. */
+    val hedgeAfterMs: Long = 1_500,
+    val hedgeMaxBytes: Long = 4L shl 20,
+    /** R04: a 429 or 503 while several connections are open closes one of them instead of retrying with all. */
+    val shrinkOnRefusal: Boolean = false,
+    /** R28: the end of the file right after its beginning. */
+    val edgesFirst: Boolean = false,
 )
 
 enum class DownloadStatus { COMPLETE, PAUSED, FAILED }
@@ -131,6 +143,8 @@ interface DownloadListener {
     /** Called after [onCheckpoint] with the split of the same checkpoint. */
     fun onCheckpointTiming(timing: CheckpointTiming) {}
     fun onEvent(message: String) {}
+    /** R04: the server answered 429 or 503 while [activeConnections] were open. */
+    fun onRefused(code: Int, activeConnections: Int) {}
 }
 
 /**
@@ -157,6 +171,14 @@ class SegmentedDownloader(
     private val nextIndex = AtomicInteger()
     private val activeCalls = java.util.concurrent.ConcurrentHashMap.newKeySet<TransportCall>()
     private val bytesReceived = AtomicLong()
+    /** Workers that still take segments; guarded by [segLock]. */
+    private var aliveWorkers = 0
+    private val hedgeWins = AtomicInteger()
+    private val hedgesStarted = AtomicInteger()
+
+    /** R06 diagnostics: backup connections started, and how many of them finished first. */
+    val hedges: Int get() = hedgesStarted.get()
+    val hedgesWon: Int get() = hedgeWins.get()
     private val retries = AtomicLong()
     private val latencies = java.util.Collections.synchronizedList(ArrayList<Long>())
     private val syncCommitLatencies = java.util.Collections.synchronizedList(ArrayList<Long>())
@@ -238,7 +260,8 @@ class SegmentedDownloader(
             if (probe.rangeSupported && !useRanges) listener.onEvent("ranges supported but no strong validator: one stream, no resume")
             validator = if (useRanges) probe.validator else null
             val plan = if (useRanges) {
-                SegmentPlanner.plan(totalSize, config.connections, config.minSegmentSize)
+                if (config.edgesFirst) SegmentPlanner.planEdgesFirst(totalSize, config.connections, config.minSegmentSize)
+                else SegmentPlanner.plan(totalSize, config.connections, config.minSegmentSize)
             } else {
                 listOf(Segment(0, 0, totalSize, 0)) // one stream from zero
             }
@@ -270,6 +293,7 @@ class SegmentedDownloader(
         checkpointer.start()
 
         val workerCount = if (rangeMode) config.connections.coerceAtLeast(1) else 1
+        synchronized(segLock) { aliveWorkers = workerCount }
         val workers = List(workerCount) { n ->
             Thread({ workerLoop(watchdog, rangeMode) }, "pf-seg-$taskId-$n")
         }
@@ -541,30 +565,61 @@ class SegmentedDownloader(
         return false
     }
 
-    private fun claimSegment(): Segment? {
-        synchronized(segLock) {
-            val free = segments.firstOrNull { !it.assigned && !it.done }
-            if (free != null) {
-                free.assigned = true
-                return free
-            }
-            if (!config.dynamicSplit) return null
-            val victim = segments.filter { it.assigned && !it.done }.maxByOrNull { it.remaining } ?: return null
-            val tail = SegmentPlanner.split(victim, nextIndex.get(), config.minSegmentSize) ?: return null
-            nextIndex.incrementAndGet()
-            tail.assigned = true
-            segments += tail
-            listener.onEvent("split: $victim -> new $tail")
-            return tail
+    /** The next piece to fetch, or null. The caller holds [segLock]. */
+    private fun claimLocked(): Segment? {
+        val free = segments.firstOrNull { !it.assigned && !it.done }
+        if (free != null) return free.also { taken(it) }
+        if (!config.dynamicSplit) return null
+        val victim = segments.filter { it.assigned && !it.done && !it.hedged }.maxByOrNull { it.remaining } ?: return null
+        val tail = SegmentPlanner.split(victim, nextIndex.get(), config.minSegmentSize) ?: return null
+        nextIndex.incrementAndGet()
+        segments += tail
+        listener.onEvent("split: $victim -> new $tail")
+        return tail.also { taken(it) }
+    }
+
+    private fun taken(seg: Segment) {
+        seg.assigned = true
+        seg.claimedAtNanos = System.nanoTime()
+        seg.claimedOffset = seg.offset
+    }
+
+    /** R06: the running piece that will finish last, if it is slow enough for a backup. The caller holds [segLock]. */
+    private fun hedgeCandidateLocked(): Segment? {
+        val now = System.nanoTime()
+        fun restMs(s: Segment): Long {
+            val ms = ((now - s.claimedAtNanos) / 1_000_000).coerceAtLeast(1)
+            val moved = s.offset - s.claimedOffset
+            return if (moved <= 0) Long.MAX_VALUE else s.remaining * ms / moved
         }
+        return segments
+            .filter { it.assigned && !it.done && !it.hedged && it.remaining <= config.hedgeMaxBytes && (now - it.claimedAtNanos) / 1_000_000 >= config.hedgeAfterMs }
+            .map { it to restMs(it) }.filter { it.second >= config.hedgeAfterMs }
+            .maxByOrNull { it.second }?.first
     }
 
     private fun workerLoop(watchdog: SpeedFloorWatchdog, rangeMode: Boolean) {
         val buffer = ByteBuffer.allocate(config.bufferSize)
         while (!paused && failure.get() == null) {
-            val seg = claimSegment() ?: return
+            var backup: Segment? = null
+            val seg = synchronized(segLock) {
+                claimLocked() ?: run {
+                    val wait = config.hedgeTail && rangeMode && segments.any { !it.done }
+                    if (!wait) {
+                        aliveWorkers--
+                        return
+                    }
+                    backup = hedgeCandidateLocked()?.also { it.hedged = true }
+                    null
+                }
+            }
+            var retired = false
             try {
-                transferSegment(seg, buffer, watchdog, rangeMode)
+                when {
+                    seg != null -> retired = transferSegment(seg, buffer, watchdog, rangeMode)
+                    backup != null -> hedgeSegment(backup!!, buffer, watchdog)
+                    else -> sleepQuietly(HEDGE_POLL_MS)
+                }
             } catch (t: Throwable) {
                 // Audit ENGINE-4: an uncaught exception on any thread kills the whole app process on Android.
                 // Anything that is not an IOException (a library bug, a bad proxy credential length) ends the task instead.
@@ -572,24 +627,95 @@ class SegmentedDownloader(
                 pause()
                 return
             } finally {
-                synchronized(segLock) { seg.assigned = false }
+                // A retired worker already gave its segment back under the lock.
+                if (seg != null && !retired) synchronized(segLock) { seg.assigned = false }
             }
+            if (retired) return
         }
     }
 
-    private fun transferSegment(seg: Segment, buffer: ByteBuffer, watchdog: SpeedFloorWatchdog, rangeMode: Boolean) {
+    /** Moves the written mark of [seg] to [to]; two connections may race, so it only ever grows. */
+    private fun advance(seg: Segment, to: Long) = synchronized(segLock) {
+        if (to > seg.offset) seg.offset = minOf(to, seg.end)
+    }
+
+    /** R04: gives [seg] back and ends this worker, unless it is the last one. */
+    private fun retire(seg: Segment): Boolean = synchronized(segLock) {
+        if (aliveWorkers <= 1) return false
+        aliveWorkers--
+        seg.assigned = false
+        true
+    }
+
+    /**
+     * R06: fetches the rest of [seg] on this connection while its own connection continues. Both copies carry the same
+     * If-Range validator, so they are the same bytes of the same version. Any problem here only ends the backup.
+     */
+    private fun hedgeSegment(seg: Segment, buffer: ByteBuffer, watchdog: SpeedFloorWatchdog) {
+        val from = seg.offset
+        val end = seg.end
+        if (from >= end) return
+        val call = transport.newCall(TransportRequest(url, from, end - 1, validator, segmentIndex = nextIndex.getAndIncrement()))
+        activeCalls += call
+        seg.hedgeCall = call
+        if (paused || seg.done) call.cancel()
+        val watch = watchdog.watch { call.cancel() }
+        hedgesStarted.incrementAndGet()
+        listener.onEvent("backup connection for $seg")
+        try {
+            call.execute().use { r ->
+                val cr = ContentRange.parse(r.header("Content-Range"))
+                if (r.code != 206 || cr == null || cr.start != from || (cr.total >= 0 && cr.total != totalSize)) return
+                var pos = from
+                while (!paused && !seg.done) {
+                    val want = minOf(buffer.capacity().toLong(), minOf(end, cr.endInclusive + 1) - pos).toInt()
+                    if (want <= 0) break
+                    val n = r.body.read(buffer.array(), 0, want)
+                    if (n < 0) break
+                    (buffer as java.nio.Buffer).position(0).limit(n)
+                    storage.write(pos, buffer)
+                    (buffer as java.nio.Buffer).clear()
+                    pos += n
+                    watch.bytes.addAndGet(n.toLong())
+                    bytesReceived.addAndGet(n.toLong())
+                    val ahead = pos > seg.offset
+                    advance(seg, pos)
+                    if (ahead) trigger.onBytesWritten(n.toLong())
+                    if (ahead && seg.done) {
+                        hedgeWins.incrementAndGet()
+                        listener.onEvent("the backup finished segment ${seg.index} first")
+                        seg.primaryCall?.cancel()
+                    }
+                }
+            }
+        } catch (e: IOException) {
+            if (!paused && !seg.done) listener.onEvent("backup connection ended: ${e.message}")
+        } finally {
+            (buffer as java.nio.Buffer).clear()
+            watchdog.unwatch(watch)
+            activeCalls -= call
+            seg.hedgeCall = null
+        }
+    }
+
+    /** Returns true when this worker gave the segment back and must end ([retire]). */
+    private fun transferSegment(seg: Segment, buffer: ByteBuffer, watchdog: SpeedFloorWatchdog, rangeMode: Boolean): Boolean {
         var attempts = 0 // failed attempts in a row without real progress (IR-10 #3)
         while (!seg.done && !paused && failure.get() == null) {
             if (!rangeMode && seg.offset > seg.start) seg.offset = seg.start // no ranges: restart stream from zero
+            // The write position of this connection; seg.offset may run ahead of it when a backup is faster (R06).
+            var pos = seg.offset
+            if (seg.done) break
             val request = TransportRequest(
                 url = url,
-                rangeStart = if (rangeMode) seg.offset else null,
+                rangeStart = if (rangeMode) pos else null,
                 rangeEndInclusive = if (rangeMode) seg.end - 1 else null,
                 ifRange = validator,
                 segmentIndex = seg.index,
             )
             val call = transport.newCall(request)
             activeCalls += call
+            seg.primaryCall = call
             if (paused) call.cancel()
             val watch = watchdog.watch { call.cancel() }
             var retryAfterMs = 0L
@@ -601,10 +727,10 @@ class SegmentedDownloader(
                         rangeMode && r.code == 206 -> {
                             val cr = ContentRange.parse(r.header("Content-Range"))
                                 ?: throw IOException("bad Content-Range: ${r.header("Content-Range")}")
-                            if (cr.start != seg.offset) throw IOException("Content-Range start ${cr.start} != ${seg.offset}")
+                            if (cr.start != pos) throw IOException("Content-Range start ${cr.start} != $pos")
                             if (cr.total >= 0 && cr.total != totalSize) {
                                 failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "Content-Range total ${cr.total} != $totalSize")
-                                return
+                                return false
                             }
                             // A server may answer with less than the requested range (IR-10 #4): read to its end, then ask again.
                             responseEnd = cr.endInclusive + 1
@@ -612,46 +738,53 @@ class SegmentedDownloader(
                         rangeMode && r.code == 200 -> {
                             // With If-Range a 200 means the resource changed (or the server ignores ranges): never mix versions (SR-13, S2 defect 6).
                             failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "200 to a ranged request with If-Range")
-                            return
+                            return false
                         }
                         !rangeMode && r.code == 200 -> {
                             // Audit ENGINE-3: the single stream must carry exactly the probed length, else the file changed.
                             val len = r.header("Content-Length")?.trim()?.toLongOrNull()
                             if (len != null && len != totalSize) {
                                 failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "Content-Length $len != $totalSize")
-                                return
+                                return false
                             }
                         }
                         r.code == 416 -> {
                             failure.compareAndSet(null, FailReason.RANGE_NOT_SATISFIABLE to "416")
-                            return
+                            return false
                         }
                         r.code == 429 || r.code == 503 -> {
                             retryAfterMs = Probe.retryAfterMs(r.header("Retry-After"))
+                            val open = activeCalls.size
+                            if (open > 1) listener.onRefused(r.code, open)
+                            if (config.shrinkOnRefusal && retire(seg)) {
+                                listener.onEvent("HTTP ${r.code} with $open connections: one connection fewer")
+                                return true
+                            }
                             throw IOException("HTTP ${r.code}")
                         }
                         r.code in 400..499 && r.code !in RETRYABLE_CODES -> {
                             // Audit ENGINE-7: 401/403/404/410 mid-transfer (an expired link) is not a network fault: no retries.
                             failure.compareAndSet(null, FailReason.HTTP_ERROR to "segment ${seg.index}: HTTP ${r.code}")
-                            return
+                            return false
                         }
                         else -> throw IOException("HTTP ${r.code}")
                     }
                     val body = r.body
-                    while (!paused) {
-                        val want = minOf(buffer.capacity().toLong(), minOf(seg.end, responseEnd) - seg.offset).toInt()
+                    while (!paused && !seg.done) {
+                        val want = minOf(buffer.capacity().toLong(), minOf(seg.end, responseEnd) - pos).toInt()
                         if (want <= 0) break
                         val n = body.read(buffer.array(), 0, want)
-                        if (n < 0) throw IOException("early end of stream at ${seg.offset} (segment end ${seg.end})")
+                        if (n < 0) throw IOException("early end of stream at $pos (segment end ${seg.end})")
                         (buffer as java.nio.Buffer).position(0).limit(n) // Buffer cast: Android < 31 lacks ByteBuffer covariant overloads
                         try {
-                            storage.write(seg.offset, buffer)
+                            storage.write(pos, buffer)
                         } catch (e: IOException) {
                             failure.compareAndSet(null, FailReason.STORAGE_ERROR to "write: ${e.message}")
-                            return
+                            return false
                         }
                         (buffer as java.nio.Buffer).clear()
-                        seg.offset = minOf(seg.offset + n, seg.end)
+                        pos += n
+                        advance(seg, pos)
                         watch.bytes.addAndGet(n.toLong())
                         bytesReceived.addAndGet(n.toLong())
                         trigger.onBytesWritten(n.toLong())
@@ -659,15 +792,15 @@ class SegmentedDownloader(
                     if (!rangeMode && !paused && seg.done && body.read() >= 0) {
                         // Audit ENGINE-3: more bytes than the probed length: never publish a cut copy of a changed file.
                         failure.compareAndSet(null, FailReason.RESOURCE_CHANGED to "the response is longer than $totalSize bytes")
-                        return
+                        return false
                     }
-                    if (!paused && !seg.done && seg.offset >= responseEnd) {
-                        listener.onEvent("segment ${seg.index}: short 206 ended at ${seg.offset}; requesting the rest")
+                    if (!paused && !seg.done && pos >= responseEnd) {
+                        listener.onEvent("segment ${seg.index}: short 206 ended at $pos; requesting the rest")
                     }
                 }
                 attempts = 0 // the response was read to its end: not a failure
             } catch (e: IOException) {
-                if (paused) return
+                if (paused || seg.done) return false // stopped, or the backup connection finished this piece (R06)
                 // Audit ENGINE-2: without ranges every attempt starts again from zero, so its bytes are not progress.
                 if (rangeMode && seg.offset - offsetBefore >= config.retryResetProgressBytes) attempts = 0
                 attempts++
@@ -675,17 +808,21 @@ class SegmentedDownloader(
                 listener.onEvent("segment ${seg.index} attempt $attempts failed: ${e.message}")
                 if (attempts > config.maxRetriesPerSegment) {
                     failure.compareAndSet(null, FailReason.TOO_MANY_RETRIES to "segment ${seg.index}: ${e.message}")
-                    return
+                    return false
                 }
                 sleepQuietly(if (retryAfterMs > 0) minOf(retryAfterMs, config.maxRetryAfterMs) else config.retryBackoffMs * attempts.coerceAtMost(10))
             } finally {
                 watchdog.unwatch(watch)
                 activeCalls -= call
+                if (seg.primaryCall === call) seg.primaryCall = null
+                if (seg.done) seg.hedgeCall?.cancel()
             }
         }
+        return false
     }
 
     private companion object {
+        const val HEDGE_POLL_MS = 100L
         val RETRYABLE_CODES = setOf(408, 429, 500, 502, 503, 504)
     }
 

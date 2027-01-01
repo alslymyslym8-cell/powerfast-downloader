@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unique features (docs/UNIQUE_FEATURES.md): Arabic (default). The same keys in every language. -->
+<resources>
+    <string name="uq_page_save">حفظ الصفحة في ملف واحد</string>
+    <string name="uq_page_save_sub">يفتح في أي متصفح دون إنترنت، وهو أيضًا ملف ZIP</string>
+    <string name="uq_page_saving">جارٍ حفظ الصفحة</string>
+    <string name="uq_page_saved">حُفظت الصفحة</string>
+    <string name="uq_page_failed">تعذر حفظ الصفحة</string>
+    <string name="uq_image_largest">تنزيل أكبر نسخة من الصورة</string>
+    <string name="uq_image_looking">جارٍ البحث عن نسخة أكبر</string>
+    <string name="uq_image_none">لا توجد نسخة أكبر على الموقع</string>
+    <string name="uq_link_testing">جارٍ فحص الرابط</string>
+    <string name="uq_link_anyway">نزّل على أي حال</string>
+    <string name="uq_link_login">يطلب الموقع تسجيل الدخول لهذا الملف.</string>
+    <string name="uq_link_login_cookies">يبدو أن الموقع يطلب تسجيل الدخول. فعّل إرسال ملفات الارتباط وجرّب مرة أخرى.</string>
+    <string name="uq_link_gone">الملف غير موجود على الموقع.</string>
+    <string name="uq_link_expired">انتهت صلاحية الرابط أو رُفض. أعد فتح الصفحة واضغط الرابط من جديد.</string>
+    <string name="uq_link_page">يعطي الرابط صفحة ويب بدل الملف.</string>
+    <string name="uq_link_server">الموقع يرد بخطأ الآن.</string>
+    <string name="uq_link_other">حجم الملف مختلف عمّا عرضه المتصفح.</string>
+    <string name="uq_visits_title">أرشيف التصفح وتسجيل المكالمات</string>
+    <string name="uq_visits">الصفحات المحفوظة</string>
+    <string name="uq_visits_sub">ابحث في كل ما قرأته</string>
+    <string name="uq_visits_on">احتفظ بالصفحات التي أزورها</string>
+    <string name="uq_visits_on_sub">تُحفظ على هاتفك فقط للبحث فيها لاحقًا. لا تُحفظ الصفحات الخاصة ولا الصفحات التي فيها كلمة مرور.</string>
+    <string name="uq_visits_never">مواقع لا تُحفظ أبدًا</string>
+    <string name="uq_visits_mb">%1$d م.ب</string>
+    <string name="uq_visits_search">كلمات من الصفحة</string>
+    <string name="uq_visits_keep">احتفظ بها دائمًا</string>
+    <string name="uq_visits_unkeep">محفوظة دائمًا. اضغط للإلغاء</string>
+    <string name="uq_visits_live">افتح الموقع</string>
+    <string name="uq_visits_clear">حذف الكل</string>
+    <string name="uq_visits_clear_body">ستُحذف كل الصفحات المحفوظة من هذا الهاتف.</string>
+    <string name="uq_call_on">مسجل مكالمات الويب</string>
+    <string name="uq_call_on_sub">يضيف زر تسجيل إلى القائمة عندما تعرض الصفحة مكالمة أو بثًا مباشرًا عبر WebRTC. أعد تحميل الصفحة بعد تشغيله.</string>
+    <string name="uq_call_record">سجّل المكالمة</string>
+    <string name="uq_call_record_sub">أخبر الآخرين قبل التسجيل. قد يشترط القانون موافقتهم.</string>
+    <string name="uq_call_stop">أوقف التسجيل واحفظه</string>
+    <string name="uq_call_save">احفظ التسجيل الأخير</string>
+    <string name="uq_call_started">بدأ التسجيل</string>
+    <string name="uq_call_touch">يُسجَّل بدون صوت. المس الصفحة مرة ثم ابدأ من جديد.</string>
+    <string name="uq_call_saved">حُفظ التسجيل</string>
+    <string name="uq_call_failed">لم يبدأ التسجيل</string>
+</resources>

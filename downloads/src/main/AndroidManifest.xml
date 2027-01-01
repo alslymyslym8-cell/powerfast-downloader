@@ -5,6 +5,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Asks the system for the mobile network while Wi-Fi is the default (Wi-Fi and mobile together, R02). -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- Android 14+: required for foregroundServiceType="dataSync" -->
@@ -36,6 +38,13 @@
             android:name="com.powerfast.downloads.host.UserInitiatedJobService"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- R27: archives are read here, without files, network or permissions. -->
+        <service
+            android:name="com.powerfast.downloads.unique.UnpackService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":unpack" />
 
         <receiver
             android:name="com.powerfast.downloads.engine.ScheduleAlarmReceiver"

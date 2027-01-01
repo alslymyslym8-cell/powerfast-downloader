@@ -71,7 +71,7 @@ internal class TaskRunner(
 
     /** The floor this runner would choose for these limits (A-0078: the user's floor; 0 in trickle mode). */
     fun expectedFloor(globalLimit: Long?, taskLimit: Long?): Long =
-        if (trickle) 0 else floorFor(globalLimit, taskLimit, opts.speedFloorBytesPerSecond)
+        if (trickle || opts.unique.politeSpeed) 0 else floorFor(globalLimit, taskLimit, opts.speedFloorBytesPerSecond)
 
     private val startedAtMs = System.currentTimeMillis()
     @Volatile private var sessionBytes: () -> Long = { 0L }
@@ -79,6 +79,16 @@ internal class TaskRunner(
     private val stopped: Boolean get() = stop.get() != null
 
     @Volatile private var tempRef: File? = null
+
+    /** For "why is it slow" (R11). */
+    @Volatile var usedConnections = 0
+        private set
+    @Volatile var refusals = 0
+        private set
+    @Volatile var bonded = false
+    @Volatile private var extraConnections = 0
+    @Volatile private var manyPaths = false
+        private set
 
     fun stop(reason: Stop, wait: DownloadState? = null) {
         while (true) {
@@ -101,6 +111,7 @@ internal class TaskRunner(
                 else endStopped(null)
             } finally {
                 noteSpeed()
+                if (bonded) rt.unique.endLanes()
                 rt.live.end(taskId)
                 rt.notifier.cancelProgress(taskId)
                 onDone(this)
@@ -125,7 +136,12 @@ internal class TaskRunner(
         val live = rt.live.begin(taskId, t.doneBytes, t.totalBytes)
         sessionBytes = { live.session.get() }
         val taskLimiter = RateLimiter(rt.effectiveTaskLimit(t) ?: 0)
-        val transport: Transport = DecoratingTransport(base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter)) {
+        // R02 / X18: Wi-Fi and mobile data together when the user allowed it; otherwise just [base].
+        val lanes = rt.unique.lanesFor(t, base, route, opts.unique)
+        bonded = lanes?.mobile == true
+        extraConnections = lanes?.extraConnections ?: 0
+        manyPaths = lanes != null
+        val transport: Transport = DecoratingTransport(lanes?.transport ?: base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter, rt.unique.politeLimiter)) {
             live.session.addAndGet(it.toLong())
         }
         val committedBefore = t.doneBytes
@@ -189,6 +205,7 @@ internal class TaskRunner(
             val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = if (t.nameFromUser) t.displayName else suggested?.let { rt.pretty(it) } ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
             val size = p.totalSize.takeIf { it > 0 }
+            com.powerfast.downloads.unique.UniqueRuntime.tagOf(p.headers)?.let { tag -> rt.extras.putTask(taskId) { it.copy(syncTag = tag) } }
             t = rt.mutateRunning(taskId) {
                 it.copy(
                     probed = true,
@@ -232,7 +249,9 @@ internal class TaskRunner(
             }
             t = rt.mutateRunning(taskId) { it.copy(state = DownloadState.RUNNING.name, startedAt = it.startedAt ?: System.currentTimeMillis()) }
                 ?: return endStopped(null)
-            val connections = HostLimits.connectionsFor(t.url, t.maxConnections, settings.hostRules.map { HostLimits.HostRule(it.pattern, it.maxConnections) })
+            val allowed = HostLimits.connectionsFor(t.url, t.maxConnections, settings.hostRules.map { HostLimits.HostRule(it.pattern, it.maxConnections) })
+            // R04 / R05: what this site accepted and what was fastest last time; the second path gets connections of its own.
+            val connections = rt.unique.connectionsFor(t.url, allowed, opts.unique) + extraConnections
             if (trickle && !record.trickle) {
                 rt.extras.putTask(taskId) { it.copy(trickle = true) }
                 rt.events.info(taskId, "TRICKLE", "slow link (${record.lastSpeed} B/s): one connection, small checkpoints")
@@ -249,6 +268,10 @@ internal class TaskRunner(
                 maxRetriesPerSegment = if (trickle) com.powerfast.core.r1ab.Trickle.SEGMENT_RETRIES else if (opts.maxRetries >= 0) 1 else 6,
                 // A-0016: SMART = dynamic splitting, CLASSIC = fixed equal parts.
                 dynamicSplit = opts.splitMode == com.powerfast.model.SplitMode.SMART && !trickle,
+                // R06: never on a metered network, and not when a limit (not the connection) decides the speed.
+                hedgeTail = opts.unique.hedgeTail && !trickle && netNow.unmetered && floorBytesPerSec > 0,
+                shrinkOnRefusal = opts.unique.learnSites && !trickle,
+                edgesFirst = opts.unique.edgesFirst && !trickle,
             )
             // A-0085: reserve the whole file first; where the file system cannot, fall back to a free-space check with a margin.
             if (opts.preallocate && total != null && total > 0 && t.doneBytes == 0L) {
@@ -269,8 +292,16 @@ internal class TaskRunner(
                 override fun onProgress(committedOrWritten: Long, total: Long) {
                     rt.live.onCheckpoint(taskId, committedOrWritten)
                 }
+
+                override fun onRefused(code: Int, activeConnections: Int) {
+                    refusals++
+                    if (opts.unique.learnSites) rt.unique.refused(t.url, activeConnections)
+                    rt.events.warn(taskId, "SITE_LIMIT", "HTTP $code with $activeConnections connections")
+                }
             }
             dir.mkdirs()
+            usedConnections = config.connections
+            val transferStarted = System.currentTimeMillis()
             portal.expectBinary = expectsBinary(t.displayName, t.mimeType)
             val result: DownloadResult = if (total != null && total > 0) {
                 FileChannelStorage.open(temp).use { storage ->
@@ -289,6 +320,9 @@ internal class TaskRunner(
                 }
             }
             pauseHook = null
+            if (opts.unique.learnSites && !manyPaths && refusals == 0 && floorBytesPerSec > 0 && result.totalSize > 0) {
+                rt.unique.measured(t.url, config.connections, result.bytesReceived, System.currentTimeMillis() - transferStarted)
+            }
             if (result.status != DownloadStatus.COMPLETE && stopped) return endStopped(temp)
             if (result.status != DownloadStatus.COMPLETE && portal.tripped) {
                 return portalWait("transfer: HTML instead of the file")

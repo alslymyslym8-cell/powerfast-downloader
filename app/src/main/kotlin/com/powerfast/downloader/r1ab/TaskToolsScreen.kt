@@ -94,6 +94,9 @@ fun TaskToolsScreen(id: Long, onBack: () -> Unit) {
         Text(item.destinationLabel, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr), color = MaterialTheme.colorScheme.onSurfaceVariant)
         message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }) }
 
+        UniqueTaskTools(item = item, extras = ex, onChanged = { refresh++ })
+        FilePartTools(item = item, onChanged = { refresh++ })
+
         if (!finished) {
             // D-116 (integration R1): move up/down/top/bottom (A-0543, A-0544), force start (A-0518) and link refresh /
             // replacement (A-0142, A-0143) are Team A's list and details dialogs only; their engine calls stay.

@@ -66,6 +66,10 @@ object R1ab {
     const val ROUTE_TOOLS = "tools"
     const val ROUTE_HELP = "help"
     const val ROUTE_FORENSICS = "forensics"
+    const val ROUTE_SMART = "smart"
+    const val ROUTE_LOOKS = "looks"
+    const val ROUTE_NEARBY = "nearby"
+    const val ROUTE_LAB = "lab"
     private const val LINK_HANDLER_ALIAS = "com.powerfast.downloader.LinkHandler"
 
     @Volatile private var app: Application? = null

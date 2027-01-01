@@ -42,6 +42,8 @@ object AppGraph {
 class PowerFastApp : Application(), BrowserHost {
     override fun onCreate() {
         super.onCreate()
+        // The process that reads archives (R27) has no rights and needs nothing of the app.
+        if (android.os.Process.myUid() % 100_000 >= 90_000) return // isIsolated() needs Android 9
         if (isBrowserProcess(this)) {
             // ":browser" (ADR-008): no database, no engines here; downloads go to the main process.
             BrowserDeps.host = this
@@ -53,6 +55,8 @@ class PowerFastApp : Application(), BrowserHost {
         AppGraph.api = com.powerfast.downloader.r1ac.R1acApp.init(this, Downloads.api(this))
         AppGraph.torrentWork = TorrentWork(this).also { Downloads.register(this, it) }
         AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
+        com.powerfast.downloader.nearby.Nearby.init(this)
+        com.powerfast.downloader.lab.Lab.init(this)
         BrowserDeps.host = this
         // r1b (C-0176): the floating window also lists torrents and stream jobs.
         BrowserDeps.extraTransfers = com.powerfast.downloader.integration.OverlayTransfers.flow(AppGraph.torrentWork.engine.torrents, AppGraph.streams.entries)

@@ -40,7 +40,7 @@ object AppUpdater {
             if (isReleasesApi(url)) GitHubReleasesSource(url, fetcher = fetcher).fetch()
             else HttpManifestSource(listOf(url), fetcher).fetch()
         }
-        Updater.init(app, UpdaterConfig(source = source, fetcher = fetcher))
+        Updater.init(app, UpdaterConfig(source = source, fetcher = fetcher, downloader = DeltaDownloader(app, fetcher)))
     }
 
     fun sourceUrl(context: Context): String =

@@ -356,7 +356,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             rt.saveSettings(n)
             cur to n
         }
-        rt.globalLimiter.bytesPerSecond = next.globalSpeedLimitBytesPerSecond ?: 0
+        rt.globalLimiter.bytesPerSecond = rt.unique.globalLimit(next.globalSpeedLimitBytesPerSecond ?: 0)
         rt.onSettingsChanged(old, next)
         // A new proxy needs a new transport; a speed limit switched on/off changes the stall floor: restart the
         // affected transfers through their pause path (journal commit, then resume from it).

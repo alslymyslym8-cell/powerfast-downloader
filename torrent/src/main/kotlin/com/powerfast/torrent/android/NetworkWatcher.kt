@@ -23,6 +23,34 @@ class NetworkWatcher(context: Context) {
     }
     private var registered = false
 
+    // R35: a mobile network that stays up beside Wi-Fi while [both] is on.
+    @Volatile private var mobile: Pair<Network, String>? = null
+    private var mobileCallback: ConnectivityManager.NetworkCallback? = null
+
+    val mobileAddresses: Set<String> get() = mobile?.let { (n, _) -> runCatching { cm.getLinkProperties(n)?.linkAddresses?.mapNotNull { it.address.hostAddress?.substringBefore('%') }?.toSet() }.getOrNull() }.orEmpty()
+
+    @Synchronized fun both(on: Boolean) {
+        if (on == (mobileCallback != null)) return
+        if (!on) {
+            mobileCallback?.let { runCatching { cm.unregisterNetworkCallback(it) } }
+            mobileCallback = null
+            mobile = null
+            state.value = snapshot(cm.activeNetwork)
+            return
+        }
+        val cb = object : ConnectivityManager.NetworkCallback() {
+            override fun onLinkPropertiesChanged(network: Network, lp: android.net.LinkProperties) {
+                val caps = cm.getNetworkCapabilities(network)
+                val roaming = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING) != true
+                mobile = lp.interfaceName?.takeIf { !roaming }?.let { network to it }
+                state.value = snapshot(cm.activeNetwork)
+            }
+            override fun onLost(network: Network) { mobile = null; state.value = snapshot(cm.activeNetwork) }
+        }
+        val request = android.net.NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build()
+        runCatching { cm.requestNetwork(request, cb) }.onSuccess { mobileCallback = cb }
+    }
+
     fun start() {
         if (registered) return
         runCatching { cm.registerDefaultNetworkCallback(callback) }.onSuccess { registered = true }
@@ -30,6 +58,7 @@ class NetworkWatcher(context: Context) {
     }
 
     fun stop() {
+        both(false)
         if (!registered) return
         runCatching { cm.unregisterNetworkCallback(callback) }
         registered = false
@@ -46,6 +75,7 @@ class NetworkWatcher(context: Context) {
             metered = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED),
             vpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN),
             interfaceName = lp?.interfaceName,
+            mobileInterface = mobile?.second,
         )
     }
 }

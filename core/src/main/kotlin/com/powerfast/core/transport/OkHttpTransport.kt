@@ -16,6 +16,7 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.Closeable
 import java.io.InputStream
 import java.net.InetSocketAddress
@@ -75,7 +76,7 @@ class OkHttpTransport(
     }
 
     override fun newCall(request: TransportRequest): TransportCall {
-        val builder = Request.Builder().url(request.url).get()
+        val builder = Request.Builder().url(request.url).let { b -> request.post?.let { b.post(it.toRequestBody()) } ?: b.get() }
         if (request.rangeStart != null) {
             val end = request.rangeEndInclusive?.toString() ?: ""
             builder.header("Range", "bytes=${request.rangeStart}-$end")

@@ -198,7 +198,31 @@ data class TorrentSettings(
     val networkRule: NetworkRule = NetworkRule.ANY,
     /** Bind libtorrent to the interface of the allowed network ("only on this network"; bypasses a VPN, warned). */
     val bindToNetwork: Boolean = false,
+    /** X01: torrents that hold the same file give each other the pieces they have. */
+    val mergeSwarms: Boolean = true,
+    /** X23: block peers by the user's own rules ([com.powerfast.torrent.logic.PeerRules]). */
+    val peerRulesOn: Boolean = false,
+    val peerRules: String = com.powerfast.torrent.logic.PeerRules.DEFAULT,
+    val peerBlockHours: Int = 24,
+    /** R35: connect to peers over Wi-Fi and mobile data at the same time. */
+    val bothNetworks: Boolean = false,
+    /** R21: build a search index of the torrent network while charging on an unmetered network. */
+    val dhtIndex: Boolean = false,
+    /** R20: torrents whose tracker is inside I2P go through the I2P app on this phone (its SAM port); 0 = off. */
+    val i2pPort: Int = 0,
 )
+
+/** R21: a torrent found in the network; its magnet link needs only [hash]. */
+data class IndexedTorrent(val hash: String, val name: String, val size: Long, val files: Int, val seenAtMillis: Long) {
+    val magnet: String get() = "magnet:?xt=urn:btih:$hash&dn=" + java.net.URLEncoder.encode(name, "UTF-8")
+}
+
+/** R35: lets the app count and cap the mobile data that torrents use beside Wi-Fi. */
+interface MobileBudget {
+    /** False when the monthly amount is used up. */
+    fun allowed(): Boolean
+    fun used(bytes: Long)
+}
 
 enum class EngineState { STOPPED, STARTING, RUNNING, WAITING_NETWORK, REFUSED, DISABLED }
 
@@ -258,6 +282,20 @@ interface TorrentApi {
         get() = kotlinx.coroutines.flow.flowOf(emptyList())
 
     suspend fun setSiteProfiles(profiles: List<com.powerfast.torrent.logic.TorrentSiteProfile>) {}
+
+    /** R34: a normal web address that serves the same file; peers and the web server then feed one download. */
+    suspend fun addWebSource(id: String, url: String) {}
+
+    /** X04: copies matching files of another torrent app from [treeUri] and checks them. Returns how many were found. */
+    suspend fun adoptFiles(id: String, treeUri: String): Int = 0
+
+    suspend fun searchIndex(text: String, limit: Int = 100): List<IndexedTorrent> = emptyList()
+    suspend fun indexSize(): Long = 0
+    suspend fun clearIndex() {}
+
+    /** X23: blocked addresses with the rule that fitted. */
+    suspend fun blockedPeers(): Map<String, String> = emptyMap()
+    suspend fun unblockPeers() {}
 }
 
 /**

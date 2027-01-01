@@ -67,6 +67,8 @@ dependencies {
 
 // Print every unit test result (Robolectric DAO/migration/recovery tests included) in the CI log.
 tasks.withType<Test>().configureEach {
+    // Robolectric fetches Android by itself; Google's copy of Maven Central does not limit CI machines.
+    systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
     testLogging {
         events("passed", "failed", "skipped")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

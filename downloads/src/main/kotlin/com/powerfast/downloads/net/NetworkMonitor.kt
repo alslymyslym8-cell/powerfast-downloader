@@ -31,8 +31,17 @@ internal class NetworkMonitor(private val context: Context, private val onChange
 
     private val cm = context.getSystemService(ConnectivityManager::class.java)
 
-    @Volatile var state: State = readNow()
-        private set
+    @Volatile private var system: State = readNow()
+
+    /** A direct link to a nearby phone is up (X14): without any other network it still counts as connected. */
+    @Volatile var nearby: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            onChange()
+        }
+
+    val state: State get() = system.let { if (nearby && !it.connected) State(true, true, true) else it }
 
     @Volatile private var started = false
 
@@ -52,8 +61,8 @@ internal class NetworkMonitor(private val context: Context, private val onChange
 
                 override fun onLost(network: Network) {
                     val next = State(false, false, false)
-                    if (next != state) {
-                        state = next
+                    if (next != system) {
+                        system = next
                         onChange()
                     }
                 }
@@ -65,9 +74,9 @@ internal class NetworkMonitor(private val context: Context, private val onChange
 
     private fun update(caps: NetworkCapabilities?) {
         val next = from(caps)
-        if (next != state) {
-            if (next.validated && !state.validated) validationEpoch++
-            state = next
+        if (next != system) {
+            if (next.validated && !system.validated) validationEpoch++
+            system = next
             onChange()
         }
     }

@@ -359,6 +359,15 @@ internal fun SettingsScreen(c: BrowserController, onBack: () -> Unit = { c.scree
                     RadioButton(p.newWindowAction == a, { set { it.copy(newWindowAction = a) } }); Text(stringResource(label))
                 }
             }
+            SectionTitle(stringResource(R.string.uq_visits_title))
+            SwitchRow(stringResource(R.string.uq_visits_on), p.keepVisits, stringResource(R.string.uq_visits_on_sub)) { v -> set { it.copy(keepVisits = v) } }
+            if (p.keepVisits) {
+                androidx.compose.material3.OutlinedTextField(p.keepVisitsNever, { v -> set { it.copy(keepVisitsNever = v.take(4000)) } }, label = { Text(stringResource(R.string.uq_visits_never)) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
+                Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    for (mb in listOf(200, 500, 2000)) { RadioButton(p.keepVisitsMb == mb, { set { it.copy(keepVisitsMb = mb) } }); Text(stringResource(R.string.uq_visits_mb, mb)) }
+                }
+            }
+            SwitchRow(stringResource(R.string.uq_call_on), p.recordCalls, stringResource(R.string.uq_call_on_sub)) { v -> set { it.copy(recordCalls = v) }; c.reapplyAll() }
             SectionTitle(stringResource(R.string.set_layout))
             SwitchRow(stringResource(R.string.set_bottom_address_bar), p.bottomAddressBar) { v -> set { it.copy(bottomAddressBar = v) } }
             SwitchRow(stringResource(R.string.set_swap_menus), p.swapSideMenus) { v -> set { it.copy(swapSideMenus = v) } }

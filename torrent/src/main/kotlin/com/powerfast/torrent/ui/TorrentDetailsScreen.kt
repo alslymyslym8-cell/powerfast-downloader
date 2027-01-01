@@ -21,7 +21,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -63,7 +62,7 @@ fun TorrentDetailsScreen(api: TorrentApi, id: String, onRemoved: () -> Unit, mod
     val meta by remember(id) { api.metadata(id) }.collectAsState(initial = null)
     var tab by rememberSaveable { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
-    val tabs = listOf(R.string.pft_tab_info, R.string.pft_tab_files, R.string.pft_tab_peers, R.string.pft_tab_trackers, R.string.pft_tab_pieces)
+    val tabs = listOf(R.string.pft_tab_info, R.string.pft_tab_files, R.string.pft_tab_peers, R.string.pft_tab_trackers, R.string.pft_tab_pieces, R.string.pft_uq_tab)
     Column(modifier.fillMaxSize()) {
         val it = item
         if (it != null) Header(it)
@@ -74,7 +73,7 @@ fun TorrentDetailsScreen(api: TorrentApi, id: String, onRemoved: () -> Unit, mod
             onAnnounce = { scope.launch { runCatching { api.announce(id) } } },
             onRemove = { withData -> scope.launch { runCatching { api.remove(id, withData) }; onRemoved() } },
         )
-        TabRow(selectedTabIndex = tab) {
+        androidx.compose.material3.ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
             tabs.forEachIndexed { i, label -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(label)) }) }
         }
         when (tab) {
@@ -82,7 +81,8 @@ fun TorrentDetailsScreen(api: TorrentApi, id: String, onRemoved: () -> Unit, mod
             1 -> FilesTab(api, id, meta)
             2 -> PeersTab(api, id)
             3 -> TrackersTab(api, id)
-            else -> PiecesTab(api, id)
+            4 -> PiecesTab(api, id)
+            else -> ToolsTab(api, id)
         }
     }
 }

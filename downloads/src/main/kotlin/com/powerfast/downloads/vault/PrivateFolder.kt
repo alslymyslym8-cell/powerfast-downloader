@@ -1,11 +1,12 @@
 package com.powerfast.downloads.vault
 
 import android.content.Context
-import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
 import android.os.SystemClock
 import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
 import com.powerfast.core.util.FileNames
@@ -143,10 +144,14 @@ class PrivateFolder private constructor(private val context: Context) {
             files.remove(id)
             throw IOException("Android did not allow deleting the public copy")
         }
-        // Android 8–9: the gallery keeps an entry until the old place is scanned again.
-        @Suppress("DEPRECATION")
-        val old = File(File(Environment.getExternalStorageDirectory(), t.destinationLabel), t.displayName)
-        MediaScannerConnection.scanFile(context, arrayOf(old.path), null, null)
+        if (Build.VERSION.SDK_INT <= 28) {
+            // The file went, but the gallery still lists its name; scanning a missing file does not remove the entry.
+            // The path comes from our own FileProvider address (pf_download_paths.xml), so it is right for every folder.
+            val root = if (uri.pathSegments.firstOrNull() == "downloads") "Download/PowerFast" else "Download"
+            val old = File(File(Environment.getExternalStorageDirectory(), root), uri.pathSegments.drop(1).joinToString("/"))
+            @Suppress("DEPRECATION")
+            runCatching { context.contentResolver.delete(MediaStore.Files.getContentUri("external"), MediaStore.MediaColumns.DATA + " = ?", arrayOf(old.path)) }
+        }
         rt.api.delete(downloadId, deleteFile = false)
         rt.events.forget(downloadId)
         changed()

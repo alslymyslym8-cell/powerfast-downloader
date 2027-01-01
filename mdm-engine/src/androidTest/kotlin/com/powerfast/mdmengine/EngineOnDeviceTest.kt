@@ -40,13 +40,16 @@ class EngineOnDeviceTest {
 
     private fun waitFor(what: String, seconds: Int = 60, test: () -> Boolean) {
         repeat(seconds * 10) { if (test()) return; Thread.sleep(100) }
-        throw AssertionError("timed out waiting for $what\n" + diagnosis())
+        // One line: the Gradle log keeps only the start of a failure's message.
+        throw AssertionError(("timed out waiting for $what\n" + diagnosis()).replace("\n", " ¦ "))
     }
 
     /** What the engine left behind, for a failure's message: its files and the tail of its logs. No tokens. */
     private fun diagnosis(): String = buildString {
         appendLine("data folder: " + (data.list()?.sorted()?.joinToString() ?: "missing"))
         appendLine("ipc.json exists: " + File(data, "ipc.json").exists())
+        appendLine("ipc.json keys: " + runCatching { Regex("\"(\\w+)\"\\s*:").findAll(File(data, "ipc.json").readText()).map { it.groupValues[1] }.joinToString() }.getOrElse { "unreadable: $it" })
+        appendLine("a list question now: " + runCatching { MdmClient(data).ask(mapOf("query" to "list")).keys.toString() }.getOrElse { "${it.javaClass.simpleName}: ${it.message} (cause: ${it.cause})" })
         data.walkTopDown().filter { it.isFile && (it.extension == "log" || it.parentFile?.name == "logs") }.forEach { f ->
             appendLine("--- ${f.relativeTo(data)} (${f.length()} bytes)")
             appendLine(runCatching { f.readText().takeLast(6000) }.getOrElse { "unreadable: $it" })

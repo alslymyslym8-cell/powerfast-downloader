@@ -58,7 +58,7 @@ class MdmClient(private val dataDir: File, private val timeoutMillis: Int = 20_0
         } catch (e: MdmException) {
             throw e
         } catch (e: IOException) {
-            throw MdmException("The engine did not answer: ${e.javaClass.simpleName}", "not-running")
+            throw MdmException("The engine did not answer: ${e.javaClass.simpleName}: ${e.message}", "not-running")
         }
         return when (val text = line.trim()) {
             "ok" -> mapOf("ok" to true)

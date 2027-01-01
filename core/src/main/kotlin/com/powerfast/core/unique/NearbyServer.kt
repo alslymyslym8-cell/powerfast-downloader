@@ -19,9 +19,9 @@ abstract class NearbyServer(private val maxClients: Int = 16) : AutoCloseable {
     private val slots = Semaphore(maxClients)
     val port: Int get() = server.localPort
 
-    fun start(): Int {
+    fun start(port: Int = 0): Int {
         server.reuseAddress = true
-        server.bind(InetSocketAddress(0))
+        server.bind(InetSocketAddress(port))
         pool.execute {
             while (!server.isClosed) {
                 val s = try { server.accept() } catch (e: IOException) { break }
@@ -41,7 +41,7 @@ abstract class NearbyServer(private val maxClients: Int = 16) : AutoCloseable {
                 }
             }
         }
-        return port
+        return server.localPort
     }
 
     /** Only the local network may talk to this server. */

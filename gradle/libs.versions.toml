@@ -9,6 +9,7 @@ agp = "8.11.1"                 # needs Gradle 8.13+ (wrapper: 8.14.3); supports 
 kotlin = "2.2.20"              # also the Compose compiler plugin version
 okhttp = "5.1.0"               # ADR-002 (Apache-2.0)
 zxing = "3.5.3"                   # Apache-2.0, pure Java: QR codes and Reed-Solomon (docs/UNIQUE_FEATURES.md R19, X13)
+jsoup = "1.18.3"                  # MIT: reading pages (docs/UNIQUE_FEATURES.md R14, X24)
 junit = "5.12.2"
 coreKtx = "1.16.0"
 activityCompose = "1.10.1"
@@ -31,6 +32,7 @@ jsch = "0.2.16"                # :protocols-core SFTP/SCP: com.github.mwiede:jsc
 sshd = "2.12.1"                # :protocols-core tests only: Apache MINA SSHD as the in-process SFTP test server (Apache-2.0)
 
 [libraries]
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }

@@ -101,6 +101,9 @@ class NearbyLinks internal constructor(private val rt: DownloadsRuntime, private
 
     internal fun transportFor(url: String): Transport? = if (networks.isEmpty()) null else runCatching { java.net.URI(url) }.getOrNull()?.let { networks["${it.host?.trim('[', ']')}:${it.port}"] }
 
+    /** For addresses in the same network. */
+    fun direct(): Transport = OkHttpTransport(rt.http, ProxyRoute.Direct, connectTimeoutMs = 4_000)
+
     /** Addresses of this phone in local networks: Wi-Fi, cable and its own hotspot, never the mobile operator's or a VPN's. */
     fun localAddresses(): List<String> {
         @Suppress("DEPRECATION")

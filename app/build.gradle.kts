@@ -118,6 +118,10 @@ dependencies {
     add(ocrModels.name, "tessdata:ara:1@traineddata")
     add(ocrModels.name, "tessdata:eng:1@traineddata")
     implementation(project(":core"))
+    implementation(project(":protocols-core"))
+    implementation(libs.jsoup)
+    implementation(libs.vosk) { exclude(group = "net.java.dev.jna") }
+    implementation(libs.jna) { artifact { type = "aar" } }
     implementation(project(":model"))
     implementation(project(":downloads"))
     // R1b (D-104): torrent (libtorrent4j), HLS/DASH streams, built-in browser (process ":browser").

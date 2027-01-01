@@ -32,6 +32,9 @@ jsch = "0.2.16"                # :protocols-core SFTP/SCP: com.github.mwiede:jsc
 sshd = "2.12.1"                # :protocols-core tests only: Apache MINA SSHD as the in-process SFTP test server (Apache-2.0)
 
 [libraries]
+# Apache-2.0: speech to text on the phone (docs/UNIQUE_FEATURES.md R17). JNA is used under its Apache-2.0 option.
+vosk = { module = "com.alphacephei:vosk-android", version = "0.3.75" }
+jna = { module = "net.java.dev.jna:jna", version = "5.18.1" }
 bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version = "1.80" }  # tests only
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }

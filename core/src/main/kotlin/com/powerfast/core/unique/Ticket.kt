@@ -12,7 +12,7 @@ import java.util.Base64
  * code, a short sound or a Bluetooth message. [hosts] are the addresses of the sender; [wifi] is its own hotspot.
  */
 data class Ticket(val kind: Kind, val name: String, val hosts: List<String>, val port: Int, val code: String, val size: Long = 0, val wifi: Wifi? = null) {
-    enum class Kind { FILE, LANE }
+    enum class Kind { FILE, LANE, TEAM }
     data class Wifi(val ssid: String, val pass: String)
 
     fun root(host: String): String = "http://${if (':' in host) "[$host]" else host}:$port/${Sealed.door(code)}"

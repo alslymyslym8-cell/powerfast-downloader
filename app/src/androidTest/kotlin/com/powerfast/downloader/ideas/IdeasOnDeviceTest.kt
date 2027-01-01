@@ -124,7 +124,12 @@ class IdeasOnDeviceTest {
     @After fun end() { screen.close(); site.close(); IdeaApp.core.allowLocalLinks = false }
 
     private fun add(path: String, body: ByteArray): Long { site.files[path] = body; return runBlocking { AppGraph.api.add(AddRequest(site.url(path), onDuplicate = ConflictPolicy.RENAME)) } }
-    private fun wait(id: Long, s: DownloadState = DownloadState.COMPLETED) = runBlocking { withTimeout(90_000) { AppGraph.api.downloads.first { l -> l.firstOrNull { it.id == id }.let { i -> if (i?.state == DownloadState.FAILED && s != DownloadState.FAILED) throw AssertionError("failed: ${i.failure} ${i.failureDetail}"); i?.state == s } }.first { it.id == id } } }
+    private fun wait(id: Long, s: DownloadState = DownloadState.COMPLETED) = until("$id is not $s", 90_000) { l -> l.firstOrNull { it.id == id }.let { i -> if (i?.state == DownloadState.FAILED && s != DownloadState.FAILED) throw AssertionError("failed: ${i.failure} ${i.failureDetail}"); i?.state == s } }.first { it.id == id }
+    /** A time-out alone says nothing about the reason. */
+    private fun until(what: String, ms: Long = 60_000, ok: (List<com.powerfast.model.DownloadItem>) -> Boolean) = runBlocking {
+        kotlinx.coroutines.withTimeoutOrNull(ms) { AppGraph.api.downloads.first(ok) } ?: throw AssertionError(
+            "$what; site sent ${site.sent.get()}; " + AppGraph.api.downloads.first().joinToString { "${it.id} ${it.fileName} ${it.state} ${it.waitReason} ${it.failureDetail} ${it.downloadedBytes}/${it.totalBytes}" })
+    }
     private fun bytes(id: Long) = runBlocking { app.contentResolver.openInputStream(Lab.uriOf(id))!!.use { it.readBytes() } }
 
     @Test fun nine_pictures_are_shown_without_the_film() {
@@ -196,7 +201,7 @@ class IdeasOnDeviceTest {
         val body = noise(4_000_000, 5)
         site.slow = 250_000
         val id = add("/grow.bin", body)
-        runBlocking { withTimeout(60_000) { AppGraph.api.downloads.first { l -> l.any { it.id == id && it.downloadedBytes > 300_000 } } } }
+        until("no first part") { l -> l.any { it.id == id && it.downloadedBytes > 300_000 } }
         runBlocking {
             val o = Nearby.offerGrowing(id)
             try {
@@ -215,7 +220,8 @@ class IdeasOnDeviceTest {
         val id = add("/exam.txt", a.toByteArray())
         wait(id)
         site.files["/exam.txt"] = a.replace("Monday", "Thursday").toByteArray()
-        runBlocking { AppGraph.api.redownload(id); withTimeout(60_000) { AppGraph.api.downloads.first { l -> l.first { it.id == id }.state != DownloadState.COMPLETED } } }
+        runBlocking { AppGraph.api.redownload(id) }
+        until("not started again") { l -> l.first { it.id == id }.state != DownloadState.COMPLETED }
         val i = wait(id)
         val r = runBlocking { IdeaApp.changes(i) }
         assertTrue(r.changes.toString(), r.changes.any { "Monday" in it.before && "Thursday" in it.after })
@@ -321,8 +327,15 @@ class IdeasOnDeviceTest {
     @Test fun every_screen_opens_in_arabic_and_english() {
         for (language in listOf("ar", "en")) {
             ins.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language)) }
+            // Android 13+ changes the language in the background and builds open screens anew; let it finish.
+            val end = System.currentTimeMillis() + 15_000
+            var now = ""
+            while (now != language && System.currentTimeMillis() < end) { Thread.sleep(250); screen.onActivity { now = it.resources.configuration.locales[0].language } }
+            assertEquals(language, now)
+            Thread.sleep(1_000); ins.waitForIdleSync()
             for (i in listOf<Idea?>(null) + Idea.entries) ActivityScenario.launch<R1abActivity>(R1ab.screenIntent(app, R1ab.ROUTE_IDEAS).putExtra(R1ab.EXTRA_TEXT, i?.name)).use { s ->
                 ins.waitForIdleSync(); Thread.sleep(400)
+                assertEquals("$language $i", androidx.lifecycle.Lifecycle.State.RESUMED, s.state)
                 s.onActivity { assertFalse("$language $i", it.isFinishing) }
                 ins.uiAutomation.takeScreenshot()?.let { b -> File(app.getExternalFilesDir(null), "screens").apply { mkdirs() }.resolve("$language-${i ?: "list"}.png").outputStream().use { o -> b.compress(Bitmap.CompressFormat.PNG, 90, o) } }
             }

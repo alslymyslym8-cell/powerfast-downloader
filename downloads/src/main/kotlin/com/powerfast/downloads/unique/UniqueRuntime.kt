@@ -171,7 +171,7 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
     fun globalLimit(configured: Long): Long =
         rt.ideas.brake.limit(IdleBoost.limit(configured, rt.extras.now().unique.fullSpeedWhenIdle, screenOn, SystemClock.elapsedRealtime() - screenOffAt))
 
-    private fun applyGlobalLimit() {
+    internal fun applyGlobalLimit() {
         val want = globalLimit(rt.settingsNow().globalSpeedLimitBytesPerSecond ?: 0)
         if (rt.globalLimiter.bytesPerSecond != want) rt.globalLimiter.bytesPerSecond = want
     }

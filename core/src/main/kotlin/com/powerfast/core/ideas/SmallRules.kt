@@ -202,7 +202,7 @@ object BalanceText {
 }
 
 /** Idea 12: for ten minutes the downloads make room. The time is counted here; the page only asks. */
-class FamilyBrake(private val now: () -> Long, val minutes: Int = 10, private val perHour: Int = 6) {
+class FamilyBrake(private val now: () -> Long, val minutes: Int = 10, private val perHour: Int = 6, private val onChange: () -> Unit = {}) {
     private val asked = ArrayDeque<Long>()
     @Volatile var until = 0L
         private set
@@ -220,10 +220,11 @@ class FamilyBrake(private val now: () -> Long, val minutes: Int = 10, private va
         asked += t
         val was = active
         until = t + minutes * 60_000L
+        onChange()
         return if (was) Answer.LONGER else Answer.STARTED
     }
 
-    @Synchronized fun release() { until = 0 }
+    @Synchronized fun release() { until = 0; onChange() }
     val active: Boolean get() = now() < until
     val leftSeconds: Long get() = ((until - now()) / 1000).coerceAtLeast(0)
     /** The limit while the brake is on; a stricter limit of the owner stays. 0 = no limit. */

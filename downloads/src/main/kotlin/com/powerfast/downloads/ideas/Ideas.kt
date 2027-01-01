@@ -44,7 +44,8 @@ class Ideas internal constructor(private val rt: DownloadsRuntime) {
 
     // ---- 12: family brake ----
 
-    val brake = FamilyBrake(System::currentTimeMillis)
+    /** Works at once, also for a small file that starts right after the press. */
+    val brake = FamilyBrake(System::currentTimeMillis, onChange = { rt.unique.applyGlobalLimit() })
 
     // ---- 4: what this phone's line can do at each hour ----
 

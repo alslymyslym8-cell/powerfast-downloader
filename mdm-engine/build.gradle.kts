@@ -14,6 +14,7 @@ android {
 
     defaultConfig {
         minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // libpfmdm.so calls MdmNative and org.rustls.platformverifier by name.
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -36,6 +37,13 @@ dependencies {
     // rustls-platform-verifier-0.2.0.aar, the version upstream/Cargo.lock pins
     // (rustls-platform-verifier-android 0.2.0); MIT OR Apache-2.0, licences beside it in libs/.
     implementation(files("libs/rustls-platform-verifier-0.2.0.jar"))
+
+    // EngineOnDeviceTest: the library on an emulator or device (.github/workflows/mdm-emulator.yml).
+    androidTestImplementation(project(":mdm-bridge"))
+    androidTestImplementation(libs.junit4)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }
 
 // Rebuilds src/main/jniLibs/<abi>/libpfmdm.so (and libc++_shared.so) from ffi/ and upstream/ with

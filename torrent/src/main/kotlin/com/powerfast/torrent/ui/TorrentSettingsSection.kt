@@ -102,6 +102,9 @@ fun TorrentSettingsSection(api: TorrentApi, onPickWatchFolder: (((String) -> Uni
         if (!s.randomPort) NumberField(R.string.pft_set_port, s.listenPort.toString()) { t -> t.toIntOrNull()?.takeIf { it in 1024..65535 }?.let { v -> update { it.copy(listenPort = v) } } }
         Text(stringResource(R.string.pft_set_proxy_note), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
 
+        Section(R.string.pft_uq_section)
+        UniqueSettings(api, s, ::update)
+
         Section(R.string.pft_set_privacy)
         SwitchRow(stringResource(R.string.pft_set_anonymous), s.anonymousMode, { v -> update { it.copy(anonymousMode = v) } }, stringResource(R.string.pft_set_anonymous_sub))
         Text(stringResource(R.string.pft_set_encryption), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodyLarge)
@@ -122,7 +125,7 @@ private fun Section(title: Int) {
 }
 
 @Composable
-private fun NumberField(label: Int, value: String, decimal: Boolean = false, onCommit: (String) -> Unit) {
+internal fun NumberField(label: Int, value: String, decimal: Boolean = false, onCommit: (String) -> Unit) {
     // Audit UI-6: remember(value) reset the field on every commit ("1." became "1.0", so typing 1.5 gave 1.05).
     // Keep the typed text; take the stored value only when it means a different number.
     var text by remember { mutableStateOf(value) }

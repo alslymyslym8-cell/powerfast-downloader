@@ -69,6 +69,7 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
 
     // ADR-007 / S3: libtorrent4j 2.1.0-38 (libtorrent 2.1.0.0, NDK r28c, API 24+). Java API + one native jar per ABI.
     implementation(libs.libtorrent4j)
@@ -88,6 +89,7 @@ dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
+    testRuntimeOnly(libs.libtorrent4j.linux)
 }
 
 licenseReport {

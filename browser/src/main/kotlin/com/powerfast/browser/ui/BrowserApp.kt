@@ -107,6 +107,7 @@ fun BrowserTab(c: BrowserController, embedded: Boolean = true) {
                 Screen.SETTINGS -> SettingsScreen(c)
                 Screen.NETWORK -> NetworkScreen(c)
                 Screen.ABOUT -> AboutScreen(c)
+                Screen.VISITS -> VisitsScreen(c)
             }
             SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
         }

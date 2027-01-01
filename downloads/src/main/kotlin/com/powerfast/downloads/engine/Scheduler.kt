@@ -113,10 +113,16 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         val runningCandidates = running.keys.filter { !rt.overrides.isForced(it) }.mapNotNull { byId[it] }.map { QueueSelector.Candidate(it.id, it.queuePosition, true) }
         QueueSelector.excess(runningCandidates, maxParallel).forEach { running[it]?.stop(TaskRunner.Stop.YIELD) }
 
+        // R10: bytes that running downloads still have to write are promised, not free (a real reservation is already gone from [free]).
+        fun rest(t: TaskEntity): Long = if (t.dataComplete) 0 else t.totalBytes?.let { it - t.doneBytes }?.coerceAtLeast(0) ?: 0
+        val promised = ArrayList<Long>()
+        if (!opts.preallocate) running.keys.forEach { id -> byId[id]?.let { promised += rest(it) } }
+        fun unpromised() = com.powerfast.core.unique.StorageReserve.uncommitted(free, promised)
+
         // 1b. Tasks paused for low space resume when space returns (API §2.2).
         for (t in lowSpacePaused) {
             val remaining = t.totalBytes?.let { it - t.doneBytes }
-            if (SpaceRule.canResume(free, threshold, remaining)) {
+            if (SpaceRule.canResume(free, threshold, remaining) && SpaceRule.canResume(unpromised(), 0, remaining)) {
                 rt.mutate(t.id, { it.state == DownloadState.PAUSED.name && it.waitReason == WaitReason.LOW_SPACE.name }) {
                     it.copy(state = DownloadState.QUEUED.name, waitReason = null, errorDetail = null)
                 }
@@ -215,6 +221,14 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
             }
             for (id in toStart) {
                 val t = byId[id] ?: continue
+                if (rest(t) > 0 && SpaceRule.shouldPause(unpromised(), 0, rest(t))) {
+                    rt.mutate(id, { it.state == DownloadState.QUEUED.name || it.state == t.state }) {
+                        it.copy(state = DownloadState.PAUSED.name, waitReason = WaitReason.LOW_SPACE.name, errorDetail = "the free space is needed by the downloads that are already running")
+                    }
+                    rt.spaceWatch = true
+                    continue
+                }
+                if (!opts.preallocate) promised += rest(t)
                 val first = if (t.probed || t.dataComplete) DownloadState.RUNNING else DownloadState.PROBING
                 val marked = rt.mutate(id, { it.state == DownloadState.QUEUED.name || it.state == t.state }) {
                     it.copy(state = first.name, stateReason = null, nextRetryAt = null, waitReason = null)

@@ -92,7 +92,7 @@ class WebDavEngineTest {
 
     @Test fun pauseResumeAndChangedFile() {
         val s = server()
-        s.throttleMsPerChunk = 15
+        s.throttleMsPerChunk = 60 // slow enough that a slow disk cannot let the file finish before the pause
         val dir = TestSupport.tempDir()
         val url = "dav://127.0.0.1:${s.port}/dav/file.bin"
         val events = TestSupport.Events()
@@ -105,7 +105,7 @@ class WebDavEngineTest {
         assertEquals(Integrity.VERIFIED, second.integrity)
 
         val dir2 = TestSupport.tempDir()
-        s.throttleMsPerChunk = 15
+        s.throttleMsPerChunk = 60 // slow enough that a slow disk cannot let the file finish before the pause
         val events2 = TestSupport.Events()
         val third = TestSupport.download(engine(), url, dir2, events = events2) { d -> events2.onProgressAt = 300_000L to { d.pause() } }
         assertEquals(DownloadStatus.PAUSED, third.download.status)

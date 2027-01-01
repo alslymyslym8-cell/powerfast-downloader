@@ -38,6 +38,7 @@ class FakeFtpServer(
     // Behaviour switches
     @Volatile var allowAnonymous = false
     @Volatile var supportEpsv = true
+    @Volatile var supportPort = true
     @Volatile var supportRest = true
     @Volatile var supportMdtm = true
     @Volatile var supportMlsd = true
@@ -104,6 +105,7 @@ class FakeFtpServer(
         private var pendingUser: String? = null
         private var passive: ServerSocket? = null
         private var restart = 0L
+        private var active: Pair<String, Int>? = null
         private var tls = false
         private var protP = false
         private var utf8 = false
@@ -172,6 +174,12 @@ class FakeFtpServer(
                 "REST" -> if (supportRest && arg.toLongOrNull() != null) { restart = arg.toLong(); reply("350 restarting at $restart") } else reply("502 REST not implemented")
                 "EPSV" -> if (supportEpsv) { val p = newPassive(); reply("229 Entering Extended Passive Mode (|||$p|)") } else reply("500 EPSV not understood")
                 "PASV" -> { val p = newPassive(); reply("227 Entering Passive Mode ($pasvAddress,${p / 256},${p % 256})") }
+                "PORT" -> if (!supportPort) reply("500 illegal PORT") else { val n = arg.split(',').map { it.toInt() }; active = n.take(4).joinToString(".") to n[4] * 256 + n[5]; reply("200 ok") }
+                "STOR" -> active?.let { (h, p) ->
+                    reply("150 opening data connection")
+                    files[arg] = RemoteFile(Socket(h, p).use { it.getInputStream().readBytes() })
+                    reply("226 stored")
+                } ?: reply("425 no address")
                 "RETR" -> retr(arg)
                 "MLSD" -> if (supportMlsd) listing(arg, machine = true) else reply("500 MLSD not understood")
                 "LIST" -> listing(arg, machine = false)

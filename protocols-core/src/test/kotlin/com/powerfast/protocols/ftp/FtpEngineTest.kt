@@ -88,7 +88,7 @@ class FtpEngineTest {
 
     @Test fun pauseThenResumeContinuesFromTheJournal() {
         val s = server()
-        s.throttleMsPerChunk = 15
+        s.throttleMsPerChunk = 60 // slow enough that a slow disk cannot let the file finish before the pause
         val dir = TestSupport.tempDir()
         val url = "ftp://127.0.0.1:${s.port}/pub/file.bin"
         val events = TestSupport.Events()
@@ -106,7 +106,7 @@ class FtpEngineTest {
 
     @Test fun changedRemoteFileIsNotResumed() {
         val s = server()
-        s.throttleMsPerChunk = 15
+        s.throttleMsPerChunk = 60 // slow enough that a slow disk cannot let the file finish before the pause
         val dir = TestSupport.tempDir()
         val url = "ftp://127.0.0.1:${s.port}/pub/file.bin"
         val events = TestSupport.Events()

@@ -40,6 +40,10 @@ data class BrowserPrefs(
     val adblockIntervalDays: Int = 4,                // BrowserAdblock artboard: every 4 days
     val blockedTotal: Long = 0,
     val blockedSinceMillis: Long = 0,
+    val recordCalls: Boolean = false,                // X25
+    val keepVisits: Boolean = false,                 // R22
+    val keepVisitsMb: Int = 500,
+    val keepVisitsNever: String = "",
     val incognitoNoticeShown: Boolean = false,
     val firstRunNoticeShown: Boolean = false,
 )
@@ -93,6 +97,10 @@ class BrowserSettings private constructor(context: Context) {
             ),
             customSearchTemplate = p.getString("customSearchTemplate", "") ?: "",
             homePage = p.getString("homePage", d.homePage) ?: d.homePage,
+            recordCalls = p.getBoolean("recordCalls", false),
+            keepVisits = p.getBoolean("keepVisits", false),
+            keepVisitsMb = p.getInt("keepVisitsMb", 500),
+            keepVisitsNever = p.getString("keepVisitsNever", "").orEmpty(),
             captureMedia = p.getBoolean("captureMedia", d.captureMedia),
             tappedLinksToEditor = p.getBoolean("tappedLinksToEditor", d.tappedLinksToEditor),
             adblockEnabled = p.getBoolean("adblockEnabled", d.adblockEnabled),
@@ -129,6 +137,10 @@ class BrowserSettings private constructor(context: Context) {
             .putBoolean("googleDefaultApplied", true)
             .putString("customSearchTemplate", s.customSearchTemplate)
             .putString("homePage", s.homePage)
+            .putBoolean("recordCalls", s.recordCalls)
+            .putBoolean("keepVisits", s.keepVisits)
+            .putInt("keepVisitsMb", s.keepVisitsMb)
+            .putString("keepVisitsNever", s.keepVisitsNever)
             .putBoolean("captureMedia", s.captureMedia)
             .putBoolean("tappedLinksToEditor", s.tappedLinksToEditor)
             .putBoolean("adblockEnabled", s.adblockEnabled)

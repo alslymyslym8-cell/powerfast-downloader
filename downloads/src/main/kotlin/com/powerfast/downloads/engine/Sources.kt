@@ -71,7 +71,9 @@ internal class SourceSwitcher(private val rt: DownloadsRuntime) {
         sources.firstOrNull { it.url == t.url }?.let {
             rt.dao.updateSource(it.copy(failureCount = it.failureCount + 1, lastStatus = lastStatus))
         }
-        val candidates = sources.filter { it.url != t.url && it.failureCount < MAX_FAILURES }.sortedWith(compareBy({ it.mirrorRank }, { it.id }))
+        val candidates = sources.filter { it.url != t.url && it.failureCount < MAX_FAILURES }
+            // R07: the mirror on the fastest known site first, then the user's order.
+            .sortedWith(compareBy({ -rt.unique.knownSpeed(it.url) }, { it.mirrorRank }, { it.id }))
         for (c in candidates) {
             val transport = try {
                 rt.transportFor(t, c.url)

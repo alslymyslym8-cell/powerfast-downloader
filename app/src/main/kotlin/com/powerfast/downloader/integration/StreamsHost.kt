@@ -145,6 +145,9 @@ class StreamsHost(context: Context) {
 
     private val transport = DownloadsShared.transport(app)
 
+    /** R15: a better version of a saved stream. */
+    private val qualityWatch = QualityWatch(app, this, scope).also { it.start() }
+
     suspend fun probe(url: String, headers: Map<String, String>): StreamProbe =
         try {
             engine.probe(url, headers)
@@ -189,6 +192,7 @@ class StreamsHost(context: Context) {
         val name = FileNames.sanitize(fileName.ifBlank { defaultName(url) })
         val id = engine.start(variant, audio, subtitles, name)
         store.put(StreamRequest(id, url, variant.id, variant.qualityLabel, audio?.id, subtitles.map { it.id }, name, headers, paused = false))
+        qualityWatch.started(url, headers, variant, name)
         return id
     }
 

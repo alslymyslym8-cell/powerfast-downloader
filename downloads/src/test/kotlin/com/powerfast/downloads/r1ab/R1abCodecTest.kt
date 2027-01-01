@@ -51,6 +51,28 @@ class R1abCodecTest {
     }
 
     @Test
+    fun uniqueOptionsRoundTripAndOldSettingsGetTheDefaults() {
+        val u = com.powerfast.model.UniqueOptions(false, false, false, true, true, true, 5L shl 30)
+        val o = EngineOptions(unique = u)
+        assertEquals(o, OptionsCodec.fromJson(OptionsCodec.toJson(o)))
+        assertEquals(com.powerfast.model.UniqueOptions(), OptionsCodec.fromJson("{\"quickAdd\":true}").unique)
+        assertEquals(0L, OptionsCodec.fromJson("{\"unique\":{\"bondingCap\":-5}}").unique.bondingMonthlyCapBytes)
+        // Nothing that costs money or lifts a limit of the user is on by default.
+        val d = com.powerfast.model.UniqueOptions()
+        assertFalse(d.bonding || d.fullSpeedWhenIdle || d.politeSpeed || d.betterQuality)
+    }
+
+    @Test
+    fun syncFieldsOfATaskRoundTrip() {
+        val r = TaskRecord(syncTag = "W/\"a\"", keepInSync = true, syncCheckedAt = 7, syncSame = 3, timeProof = "AE9w")
+        assertEquals(r, OptionsCodec.taskFromJson(OptionsCodec.taskToJson(r)))
+        val tag = com.powerfast.downloads.unique.UniqueRuntime.Companion::tagOf
+        assertEquals("W/\"a\"", tag(mapOf("etag" to listOf("W/\"a\""), "Last-Modified" to listOf("x"))))
+        assertEquals("x", tag(mapOf("last-modified" to listOf("x"))))
+        assertNull(tag(emptyMap()))
+    }
+
+    @Test
     fun taskRecordRoundTrip() {
         val r = TaskRecord("A/B", "OPEN_FOLDER", "https://page.example/x", true, mapOf("md5" to "ab", "sha256" to "cd"), true, 1234)
         assertEquals(r, OptionsCodec.taskFromJson(OptionsCodec.taskToJson(r)))

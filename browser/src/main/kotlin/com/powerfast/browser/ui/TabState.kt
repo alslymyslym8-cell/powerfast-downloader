@@ -15,6 +15,8 @@ data class PageError(val kind: ErrorKind, val url: String?, val description: Str
 
 /** UI state of one tab. Fields marked @Volatile are read on WebView request threads. */
 class TabState(val id: String, val incognito: Boolean, initialUrl: String, initialTitle: String = "") {
+    /** X25: tracks of a web call in this page. */
+    var callTracks by mutableStateOf(0)
     var url by mutableStateOf(initialUrl)
     var title by mutableStateOf(initialTitle)
     var progress by mutableIntStateOf(100)

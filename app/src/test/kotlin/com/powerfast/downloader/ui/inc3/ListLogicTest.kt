@@ -191,6 +191,8 @@ class RowMenuLogicTest {
         assertFalse(MenuAction.MOVE_UP in a)
         val missing = RowMenuLogic.actionsFor(item(1, DownloadState.COMPLETED), emptyList(), fileMissing = true)
         assertFalse(MenuAction.OPEN in missing)
+        assertTrue(MenuAction.MOVE_PRIVATE in a)
+        assertFalse(MenuAction.MOVE_PRIVATE in missing)
         assertTrue(MenuAction.REDOWNLOAD in missing)
         assertEquals(MenuAction.DELETE, missing.last())
     }

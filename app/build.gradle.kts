@@ -111,7 +111,13 @@ val prepareOcrAssets by tasks.registering(Sync::class) {
     }
 }
 android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/ocrAssets"))
-tasks.named("preBuild") { dependsOn(prepareOcrAssets) }
+// The program for the home computer (docs/ORIGINAL_IDEAS.md 22) travels inside the app.
+val prepareShrinker by tasks.registering(Sync::class) {
+    from(rootProject.file("tools/shrinker/powerfast_shrink.py"))
+    into(layout.buildDirectory.dir("generated/shrinkerAssets"))
+}
+android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/shrinkerAssets"))
+tasks.named("preBuild") { dependsOn(prepareOcrAssets, prepareShrinker) }
 
 dependencies {
     implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0@aar")
@@ -121,6 +127,11 @@ dependencies {
     // Only the FTP part is used (X15); its SFTP library would bring duplicate files and licences to check.
     implementation(project(":protocols-core")) { exclude(group = "com.github.mwiede") }
     implementation(libs.jsoup)
+    // The player for "whole film first, sharp later" (docs/ORIGINAL_IDEAS.md 3).
+    implementation(libs.media3.common)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.exoplayer.hls)
+    implementation(libs.media3.ui)
     implementation(libs.vosk) { exclude(group = "net.java.dev.jna") }
     implementation(libs.jna) { artifact { type = "aar" } }
     implementation(project(":model"))

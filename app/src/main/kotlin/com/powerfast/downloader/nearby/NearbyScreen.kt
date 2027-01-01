@@ -287,7 +287,7 @@ internal fun TicketView(t: Ticket, onPlay: (() -> Unit)?, busy: Boolean) {
 
 /** Black on white in every theme, because cameras read it better. */
 @Composable
-private fun CodePicture(code: Qr.Code) {
+internal fun CodePicture(code: Qr.Code) {
     val label = stringResource(R.string.uq_near_code)
     Canvas(Modifier.widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1f).background(Color.White).semantics { contentDescription = label }) {
         val k = size.width / code.size
@@ -305,7 +305,7 @@ private fun CodePicture(code: Qr.Code) {
 }
 
 @Composable
-private fun KeepScreenOn() {
+internal fun KeepScreenOn() {
     val window = LocalActivity.current?.window
     DisposableEffect(window) {
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -358,6 +358,6 @@ internal fun CameraView(onText: (String) -> Unit, onFile: (MovingCode.Result) ->
 }
 
 @Composable
-private fun isWide(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
+internal fun isWide(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
 
 private const val MOVING_MS = 110L

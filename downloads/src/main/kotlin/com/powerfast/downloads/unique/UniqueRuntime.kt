@@ -169,7 +169,7 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
 
     /** The global limit that applies now: [configured], or none while the phone is idle and the user allowed it. */
     fun globalLimit(configured: Long): Long =
-        IdleBoost.limit(configured, rt.extras.now().unique.fullSpeedWhenIdle, screenOn, SystemClock.elapsedRealtime() - screenOffAt)
+        rt.ideas.brake.limit(IdleBoost.limit(configured, rt.extras.now().unique.fullSpeedWhenIdle, screenOn, SystemClock.elapsedRealtime() - screenOffAt))
 
     private fun applyGlobalLimit() {
         val want = globalLimit(rt.settingsNow().globalSpeedLimitBytesPerSecond ?: 0)

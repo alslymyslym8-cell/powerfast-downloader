@@ -167,7 +167,8 @@ private fun decodePage(resolver: ContentResolver, uri: Uri): Bitmap {
     })
 }
 
-private suspend fun recognizeImages(app: Context, pages: List<Uri>): String {
+/** A reader for [languages]; the caller recycles it. */
+internal fun ocrEngine(app: Context, languages: String): TessBaseAPI {
     // Tesseract needs a filesystem path. Publish only complete files across simultaneous screens.
     val root = File(app.noBackupFilesDir, "ocr-fast-v1")
     val data = File(root, "tessdata")
@@ -186,8 +187,13 @@ private suspend fun recognizeImages(app: Context, pages: List<Uri>): String {
         }
     }
     val engine = TessBaseAPI()
+    if (!engine.init(root.absolutePath, languages)) { engine.recycle(); throw IllegalStateException("text reader") }
+    return engine
+}
+
+private suspend fun recognizeImages(app: Context, pages: List<Uri>): String {
+    val engine = ocrEngine(app, "ara+eng")
     try {
-        check(engine.init(root.absolutePath, "ara+eng"))
         val results = mutableListOf<String>()
         for (uri in pages) {
             currentCoroutineContext().ensureActive()

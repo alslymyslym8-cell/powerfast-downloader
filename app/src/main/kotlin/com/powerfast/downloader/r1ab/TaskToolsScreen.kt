@@ -95,6 +95,7 @@ fun TaskToolsScreen(id: Long, onBack: () -> Unit) {
         message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }) }
 
         UniqueTaskTools(item = item, extras = ex, onChanged = { refresh++ })
+        com.powerfast.downloader.ideas.IdeaTaskTools(item, ex?.hashes?.get("sha256"), onChanged = { refresh++ })
         FilePartTools(item = item, onChanged = { refresh++ })
 
         if (!finished) {

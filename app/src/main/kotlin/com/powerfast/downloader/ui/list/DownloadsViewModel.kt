@@ -88,6 +88,12 @@ class DownloadsViewModel : ViewModel() {
 
     suspend fun openTarget(id: Long): String? = api.openTarget(id)
 
+    /** For a file the user opens or sends. A ghost (docs/ORIGINAL_IDEAS.md 1) is fetched first, and this waits for it. */
+    suspend fun targetForUser(id: Long, context: android.content.Context): String? {
+        if (com.powerfast.downloader.ideas.IdeaApp.core.isGhost(id)) com.powerfast.downloader.r1ab.R1ab.toast(context, context.getString(com.powerfast.downloader.R.string.id_ghost_coming))
+        return com.powerfast.downloader.ideas.IdeaApp.openTarget(id)
+    }
+
     // ---- R1a increment 3: row menu, edit, queue order, missing files ----
 
     /** Finished downloads whose file is gone (C-0122). Re-checked when the finished set changes. */

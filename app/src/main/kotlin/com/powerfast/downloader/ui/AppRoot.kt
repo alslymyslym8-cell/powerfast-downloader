@@ -220,7 +220,7 @@ fun AppRoot(
 
         val openItem: (DownloadItem) -> Unit = { item ->
             scope.launch {
-                val target = runCatching { downloadsVm.openTarget(item.id) }.getOrNull()
+                val target = runCatching { downloadsVm.targetForUser(item.id, context) }.getOrNull()
                 Platform.openFile(context, target, item.mimeType)
             }
         }

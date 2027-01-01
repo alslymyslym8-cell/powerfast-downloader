@@ -72,7 +72,7 @@ private enum class Tool(val title: Int, val note: Int) {
 }
 
 /** One action at a time, off the main thread, with its outcome shown on the screen. */
-private class Doer(private val scope: CoroutineScope, private val say: (Throwable) -> String) {
+internal class Doer(private val scope: CoroutineScope, private val say: (Throwable) -> String) {
     var busy by mutableStateOf(false)
     var message by mutableStateOf<String?>(null)
     fun run(block: suspend () -> String?) {
@@ -97,7 +97,7 @@ internal fun explain(message: String?): String = when (message) {
 }
 
 @Composable
-private fun rememberDoer(): Doer {
+internal fun rememberDoer(): Doer {
     val scope = rememberCoroutineScope()
     val wifi = explain("wifi"); val failed = stringResource(R.string.r1ab_action_failed); val busy = explain("busy")
     return remember { Doer(scope) { e -> when (e.message) { "wifi" -> wifi; "busy" -> busy; else -> "$failed: ${e.message ?: e.javaClass.simpleName}" } } }
@@ -107,7 +107,7 @@ private fun rememberDoer(): Doer {
 internal fun Said(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite })
 
 @Composable
-private fun Field(value: String, label: Int, ltr: Boolean = true, lines: Int = 1, hidden: Boolean = false, onChange: (String) -> Unit) = OutlinedTextField(
+internal fun Field(value: String, label: Int, ltr: Boolean = true, lines: Int = 1, hidden: Boolean = false, onChange: (String) -> Unit) = OutlinedTextField(
     value, onChange, label = { Text(stringResource(label)) }, singleLine = lines == 1, minLines = minOf(lines, 4), maxLines = lines,
     textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = if (ltr) TextDirection.Ltr else TextDirection.Content),
     visualTransformation = if (hidden) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
@@ -116,10 +116,10 @@ private fun Field(value: String, label: Int, ltr: Boolean = true, lines: Int = 1
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Buttons(content: @Composable () -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+internal fun Buttons(content: @Composable () -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 
 @Composable
-private fun Action(label: Int, enabled: Boolean = true, main: Boolean = false, onClick: () -> Unit) {
+internal fun Action(label: Int, enabled: Boolean = true, main: Boolean = false, onClick: () -> Unit) {
     if (main) Button(onClick, enabled = enabled) { Text(stringResource(label)) } else OutlinedButton(onClick, enabled = enabled) { Text(stringResource(label)) }
 }
 

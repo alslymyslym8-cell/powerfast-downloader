@@ -7,6 +7,10 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
+    <!-- Android 8 opens shared storage for writing only to an app that also holds the read permission. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <!-- "Phones nearby" (X13, X14, R19). Each one is asked for only when its button is pressed. -->
     <uses-permission android:name="android.permission.CAMERA" />

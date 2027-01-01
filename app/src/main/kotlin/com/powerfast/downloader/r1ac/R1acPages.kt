@@ -676,10 +676,10 @@ internal fun ReadinessPage(onBack: () -> Unit) {
     val unrestricted = remember(tick) { runCatching { pm.isIgnoringBatteryOptimizations(context.packageName) }.getOrDefault(false) }
     val saver = remember(tick) { runCatching { pm.isPowerSaveMode }.getOrDefault(false) }
     val storageOk = remember(tick) {
-        Build.VERSION.SDK_INT >= 29 || ContextCompat.checkSelfPermission(context, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+        Build.VERSION.SDK_INT >= 29 || com.powerfast.downloader.ui.legacyStorageGranted(context)
     }
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (!granted) Platform.openNotificationSettings(context); tick++ }
-    val storagePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { tick++ }
+    val storagePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { tick++ }
     fun start(intent: Intent) {
         runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { Platform.toast(context, context.getString(R.string.no_app_to_open)) }
     }
@@ -694,7 +694,7 @@ internal fun ReadinessPage(onBack: () -> Unit) {
             if (Build.VERSION.SDK_INT >= 31) start(Intent(SystemSettings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName)))
         }
         Check(storageOk, stringResource(R.string.r1ac_r_storage), stringResource(R.string.r1ac_r_storage_why)) {
-            if (Build.VERSION.SDK_INT < 29) storagePermission.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            if (Build.VERSION.SDK_INT < 29) storagePermission.launch(com.powerfast.downloader.ui.LEGACY_STORAGE)
         }
         Check(unrestricted, stringResource(R.string.r1ac_r_battery), stringResource(R.string.r1ac_r_battery_why)) {
             start(Intent(SystemSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))

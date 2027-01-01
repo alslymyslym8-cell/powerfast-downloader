@@ -112,7 +112,10 @@ class IdeasOnDeviceTest {
     }
 
     @Before fun start() {
-        if (Build.VERSION.SDK_INT < 29) ins.uiAutomation.executeShellCommand("pm grant ${app.packageName} android.permission.WRITE_EXTERNAL_STORAGE").close()
+        if (Build.VERSION.SDK_INT < 29) for (p in com.powerfast.downloader.ui.LEGACY_STORAGE) {
+            // Read to the end: the command is done then.
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(ins.uiAutomation.executeShellCommand("pm grant ${app.packageName} $p")).use { it.readBytes() }
+        }
         IdeaApp.core.allowLocalLinks = true
         // An open screen lets the app start its download service.
         screen = ActivityScenario.launch(R1ab.screenIntent(app, R1ab.ROUTE_IDEAS))
@@ -228,22 +231,24 @@ class IdeasOnDeviceTest {
             val until = System.currentTimeMillis() + 60_000
             while ((Sharp.now.value?.progress?.small ?: 0) < 1 && fail.get() == null && System.currentTimeMillis() < until) Thread.sleep(50)
             fail.get()?.let { throw it }
-            val end = CountDownLatch(1); val error = AtomicReference<PlaybackException?>(); val widths = java.util.Collections.synchronizedSet(HashSet<Int>())
+            val end = CountDownLatch(1); val error = AtomicReference<PlaybackException?>()
             val p = AtomicReference<ExoPlayer>()
+            val view = AtomicReference<androidx.media3.ui.PlayerView>()
+            screen.onActivity { a -> view.set(androidx.media3.ui.PlayerView(a).also { a.addContentView(it, android.view.ViewGroup.LayoutParams(640, 360)) }) }
             ins.runOnMainSync {
                 p.set(ExoPlayer.Builder(app).build().apply {
                     addListener(object : Player.Listener {
                         override fun onPlaybackStateChanged(s: Int) { if (s == Player.STATE_ENDED) end.countDown() }
                         override fun onPlayerError(e: PlaybackException) { error.set(e); end.countDown() }
                     })
-                    setVideoSurface(android.view.Surface(android.graphics.SurfaceTexture(0).apply { setDefaultBufferSize(640, 360) }))
+                    view.get().player = this
                     setMediaItem(MediaItem.Builder().setUri(Sharp.now.value!!.url).setMimeType(MimeTypes.APPLICATION_M3U8).build())
                     prepare(); play()
                 })
             }
             val done = end.await(60, TimeUnit.SECONDS)
             var at = 0L
-            ins.runOnMainSync { at = p.get().currentPosition; p.get().release() }
+            ins.runOnMainSync { at = p.get().currentPosition; view.get().player = null; p.get().release(); (view.get().parent as android.view.ViewGroup).removeView(view.get()) }
             error.get()?.let { throw AssertionError("$kind: player", it) }
             assertTrue("$kind: the film did not end, it is at $at", done)
             assertTrue("$kind: $at", at > 11_000)

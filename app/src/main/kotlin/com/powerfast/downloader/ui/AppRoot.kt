@@ -449,23 +449,27 @@ fun AppRoot(
     }
 }
 
+/** Android 8 mounts shared storage for writing only when both are granted; they are one question to the person. */
+internal val LEGACY_STORAGE = arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE)
+internal fun legacyStorageGranted(c: Context) = LEGACY_STORAGE.all { ContextCompat.checkSelfPermission(c, it) == PackageManager.PERMISSION_GRANTED }
+
 /** Android 8–9 (API 26–28): publishing to Download/PowerFast needs WRITE_EXTERNAL_STORAGE (maxSdkVersion 28). Asked once. */
 @Composable
 private fun LegacyStoragePermissionGate(context: Context, waiting: Boolean): Boolean {
     if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P || waiting) return false
     val prefs = remember { context.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE) }
     var pending by rememberSaveable {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
-            PackageManager.PERMISSION_GRANTED
-        mutableStateOf(!granted && !prefs.getBoolean(KEY_STORAGE_ASKED, false))
+        // Write without read: an older version asked for one only. Android adds the other without a question.
+        val half = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+        mutableStateOf(!legacyStorageGranted(context) && (half || !prefs.getBoolean(KEY_STORAGE_ASKED, false)))
     }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         pending = false
     }
     LaunchedEffect(Unit) {
-        if (pending && !prefs.getBoolean(KEY_STORAGE_ASKED, false)) {
+        if (pending) {
             try {
-                launcher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                launcher.launch(LEGACY_STORAGE)
                 prefs.edit().putBoolean(KEY_STORAGE_ASKED, true).apply()
             } catch (_: IllegalStateException) {
                 pending = false

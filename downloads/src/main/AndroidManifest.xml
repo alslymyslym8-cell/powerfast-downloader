@@ -39,6 +39,13 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- R27: archives are read here, without files, network or permissions. -->
+        <service
+            android:name="com.powerfast.downloads.unique.UnpackService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":unpack" />
+
         <receiver
             android:name="com.powerfast.downloads.engine.ScheduleAlarmReceiver"
             android:exported="false">

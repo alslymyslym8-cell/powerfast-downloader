@@ -13,8 +13,8 @@ import com.powerfast.core.unique.HttpRangeReader
 import com.powerfast.core.unique.Mp4Clip
 import com.powerfast.core.unique.PngWriter
 import com.powerfast.core.unique.RemoteZip
-import com.powerfast.core.unique.TarStream
 import com.powerfast.core.unique.TimeProof
+import com.powerfast.core.unique.Unpacker
 import com.powerfast.core.unique.ZipDelta
 import com.powerfast.core.unique.ZipList
 import com.powerfast.core.unique.Zsync
@@ -167,42 +167,20 @@ internal class FileTools(private val rt: DownloadsRuntime) {
         val s = source(id)
         val reader = ForwardReader(s.reader)
         val name = s.task.displayName
-        val lower = name.lowercase()
         val base = listOf(Publisher.subOf(s.task.destinationLabel), name.replace(Regex("\\.(?:tar\\.gz|tgz|tar|zip|\\w{2,5})$", RegexOption.IGNORE_CASE), "")).filter { it.isNotEmpty() }.joinToString("/")
-        var files = 0
-        fun save(entry: String, size: Long, write: (FileOutputStream) -> Unit) {
-            val path = RemoteZip.safePath(entry) ?: throw IOException("unsafe name in the archive: ${entry.take(80)}")
-            needSpace(size)
-            val f = temp("unpack")
-            try {
-                FileOutputStream(f).use(write)
-                val folder = path.substringBeforeLast('/', "")
-                publish(f, path.substringAfterLast('/'), null, s.task, com.powerfast.core.r1ab.FolderNames.clean(if (folder.isEmpty()) base else "$base/$folder"))
-                files++
-            } finally {
-                f.delete()
-            }
+        var f: File? = null
+        // R27: the archive is read in a process without rights; names and sizes are checked here.
+        val sink = Unpacker.Checked({ _, size -> needSpace(size); FileOutputStream(temp("unpack").also { f = it }) }, { path ->
+            val folder = path.substringBeforeLast('/', "")
+            publish(f!!, path.substringAfterLast('/'), null, s.task, com.powerfast.core.r1ab.FolderNames.clean(if (folder.isEmpty()) base else "$base/$folder"))
+        })
+        try {
+            reader.use { UnpackService.unpack(rt.context, Unpacker.kindOf(name), reader, sink) { report(it, reader.size) } }
+        } finally {
+            sink.close()
+            f?.delete()
         }
-        reader.use {
-            if (TAR_ENDS.any { lower.endsWith(it) }) {
-                var seen = 0L
-                val counted = object : java.io.FilterInputStream(reader.open(0, reader.size)) {
-                    override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) { seen += it; report(seen, reader.size) } }
-                }
-                val tar = TarStream(if (lower.endsWith("gz")) java.util.zip.GZIPInputStream(counted, 64 * 1024) else java.io.BufferedInputStream(counted, 64 * 1024))
-                while (true) {
-                    val e = tar.next() ?: break
-                    if (e.isFile) save(e.name, e.size) { out -> tar.copyTo(out) }
-                }
-            } else {
-                val list = ZipList.read(reader)
-                val all = list.items.filter { !it.isFolder }.sortedBy { it.headerAt }
-                all.firstOrNull { !it.readable }?.let { throw IOException("${it.name} is encrypted or packed in an unsupported way") }
-                val total = all.sumOf { it.size }
-                var done = 0L
-                for (e in all) save(e.name, e.size) { out -> RemoteZip.extract(reader, list, e, out) { n -> done += n; report(done, total) } }
-            }
-        }
+        val files = sink.files
         if (files == 0) throw IOException("the archive is empty")
         "$files"
     }
@@ -405,10 +383,6 @@ internal class FileTools(private val rt: DownloadsRuntime) {
         } finally {
             f.delete()
         }
-    }
-
-    private companion object {
-        val TAR_ENDS = listOf(".tar", ".tar.gz", ".tgz")
     }
 
     /** Closes what a killed process left behind. */

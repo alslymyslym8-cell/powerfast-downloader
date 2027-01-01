@@ -42,6 +42,8 @@ object AppGraph {
 class PowerFastApp : Application(), BrowserHost {
     override fun onCreate() {
         super.onCreate()
+        // The process that reads archives (R27) has no rights and needs nothing of the app.
+        if (android.os.Process.myUid() % 100_000 >= 90_000) return // isIsolated() needs Android 9
         if (isBrowserProcess(this)) {
             // ":browser" (ADR-008): no database, no engines here; downloads go to the main process.
             BrowserDeps.host = this

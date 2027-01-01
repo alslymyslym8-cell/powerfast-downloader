@@ -52,10 +52,7 @@ import kotlin.concurrent.thread
 /** The real app on an emulator: the choice, the password, and where the files of a private download are. */
 @RunWith(AndroidJUnit4::class)
 class PrivateFolderOnDeviceTest {
-    // The default dispatcher of the rule goes on wherever a coroutine ended: after the password was hashed in the
-    // background it recomposed there while the UI thread did the same, and Compose broke (API 26 and 35). This one waits for the UI thread.
-    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
-    @get:Rule val ui = createEmptyComposeRule(kotlinx.coroutines.test.StandardTestDispatcher())
+    @get:Rule val ui = createEmptyComposeRule()
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val app = inst.targetContext.applicationContext
     private val folder get() = PrivateFolder.get(app)
@@ -86,7 +83,12 @@ class PrivateFolderOnDeviceTest {
     /** File names are read out whole, so they are a description, not a text. */
     private fun waitForFile(name: String) = ui.waitUntil("the file $name shows", 20_000) { ui.onAllNodesWithContentDescription(name).fetchSemanticsNodes().isNotEmpty() }
     /** Right after typing, the keyboard slides in and moves the button, so a touch at its old place can miss it. */
-    private fun press(label: Int) = ui.onNodeWithText(text(label)).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+    private fun press(label: Int) {
+        ui.onNodeWithText(text(label)).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+        // The password is hashed in the background, and the rule's dispatcher goes on in that same thread. Nothing else may
+        // drive Compose meanwhile, or both do it at once and it breaks (seen on Android 8). The real app goes on in the UI thread.
+        Thread.sleep(3_000)
+    }
     private fun type(label: Int, value: String) = ui.onNode(hasText(text(label)) and hasSetTextAction()).performTextInput(value)
 
     /** Names with [part] that other apps can see: the media index, and the shared and app folders on shared storage. */

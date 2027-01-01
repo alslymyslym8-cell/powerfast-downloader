@@ -98,7 +98,7 @@ internal object OptionsCodec {
                 linkedMapOf<String, Any?>(
                     "hedgeTail" to it.hedgeTail, "learnSites" to it.learnSites, "edgesFirst" to it.edgesFirst,
                     "fullSpeedWhenIdle" to it.fullSpeedWhenIdle, "politeSpeed" to it.politeSpeed,
-                    "bonding" to it.bonding, "bondingCap" to it.bondingMonthlyCapBytes, "betterQuality" to it.betterQuality,
+                    "bonding" to it.bonding, "bondingCap" to it.bondingMonthlyCapBytes, "betterQuality" to it.betterQuality, "allServers" to it.allServers,
                 )
             },
         ),
@@ -164,6 +164,7 @@ internal object OptionsCodec {
                         bonding = flag("bonding", d.unique.bonding),
                         bondingMonthlyCapBytes = (u["bondingCap"] as? Number)?.toLong() ?: d.unique.bondingMonthlyCapBytes,
                         betterQuality = flag("betterQuality", d.unique.betterQuality),
+                        allServers = flag("allServers", d.unique.allServers),
                     )
                 },
             ),

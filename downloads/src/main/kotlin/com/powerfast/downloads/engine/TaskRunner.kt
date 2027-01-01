@@ -86,6 +86,8 @@ internal class TaskRunner(
     @Volatile var refusals = 0
         private set
     @Volatile var bonded = false
+    @Volatile private var extraConnections = 0
+    @Volatile private var manyPaths = false
         private set
 
     fun stop(reason: Stop, wait: DownloadState? = null) {
@@ -136,8 +138,10 @@ internal class TaskRunner(
         val taskLimiter = RateLimiter(rt.effectiveTaskLimit(t) ?: 0)
         // R02 / X18: Wi-Fi and mobile data together when the user allowed it; otherwise just [base].
         val lanes = rt.unique.lanesFor(t, base, route, opts.unique)
-        bonded = lanes != null
-        val transport: Transport = DecoratingTransport(lanes ?: base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter, rt.unique.politeLimiter)) {
+        bonded = lanes?.mobile == true
+        extraConnections = lanes?.extraConnections ?: 0
+        manyPaths = lanes != null
+        val transport: Transport = DecoratingTransport(lanes?.transport ?: base, rt.headersFor(t, t.url), listOf(taskLimiter, rt.globalLimiter, rt.unique.politeLimiter)) {
             live.session.addAndGet(it.toLong())
         }
         val committedBefore = t.doneBytes
@@ -247,7 +251,7 @@ internal class TaskRunner(
                 ?: return endStopped(null)
             val allowed = HostLimits.connectionsFor(t.url, t.maxConnections, settings.hostRules.map { HostLimits.HostRule(it.pattern, it.maxConnections) })
             // R04 / R05: what this site accepted and what was fastest last time; the second path gets connections of its own.
-            val connections = rt.unique.connectionsFor(t.url, allowed, opts.unique) + if (bonded) com.powerfast.downloads.unique.UniqueRuntime.MOBILE_CONNECTIONS else 0
+            val connections = rt.unique.connectionsFor(t.url, allowed, opts.unique) + extraConnections
             if (trickle && !record.trickle) {
                 rt.extras.putTask(taskId) { it.copy(trickle = true) }
                 rt.events.info(taskId, "TRICKLE", "slow link (${record.lastSpeed} B/s): one connection, small checkpoints")
@@ -316,7 +320,7 @@ internal class TaskRunner(
                 }
             }
             pauseHook = null
-            if (opts.unique.learnSites && !bonded && refusals == 0 && floorBytesPerSec > 0 && result.totalSize > 0) {
+            if (opts.unique.learnSites && !manyPaths && refusals == 0 && floorBytesPerSec > 0 && result.totalSize > 0) {
                 rt.unique.measured(t.url, config.connections, result.bytesReceived, System.currentTimeMillis() - transferStarted)
             }
             if (result.status != DownloadStatus.COMPLETE && stopped) return endStopped(temp)

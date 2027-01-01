@@ -9,6 +9,9 @@ The same text is in the app: More → Privacy and about (Arabic and English, `r1
   archive.org gets a dead link only when the user presses "Look for a copy"; links with a token or login are never sent.
   The OpenTimestamps servers get a salted fingerprint of a file, never the file, only when the user asks for a time proof.
   "Polite speed" times a connection to the server the download already uses, never another one.
+  "Phones nearby" sends files straight to a phone in the same network, its hotspot or its camera; each transfer needs a
+  secret code shown on the sending phone. Camera, microphone and Bluetooth are used only after a press and nothing they
+  hear or see is stored. A phone that lends mobile data sees the names of sites (https only), never the content.
 - **Never:** ads, trackers, analytics, accounts, personal-data collection, automatic crash upload.
 - **Data collected:** none. **Data shared:** none. **In transit:** https with certificate validation always;
   http only for links the user chose, and it can be switched off.

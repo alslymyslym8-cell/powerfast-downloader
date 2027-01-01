@@ -89,6 +89,9 @@ object DownloadsShared {
     fun mobileAllowed(context: Context): Boolean = Downloads.runtime(context).unique.mobileLeft()
     fun mobileUsed(context: Context, bytes: Long) = Downloads.runtime(context).unique.mobileUsed(bytes)
 
+    /** Lent mobile data and transfers over another phone's hotspot (X14, X27). */
+    fun nearby(context: Context): com.powerfast.downloads.unique.NearbyLinks = Downloads.runtime(context).unique.nearby
+
     /** AES-GCM under the app's Keystore key; null when the Keystore is unusable (keep the secret in memory then). */
     fun encrypt(plain: String): String? = SecretBox.encrypt(plain)
 

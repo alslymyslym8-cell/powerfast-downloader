@@ -44,21 +44,21 @@ Code is written for PowerFast from the idea, or ported from permissive licences 
 | R12 | Proof of when a file was saved | [gildas-lormeau/single-file-cli](https://github.com/gildas-lormeau/single-file-cli) | `core/unique/TimeProof.kt`: OpenTimestamps file next to the download. Tested against the reference Python library; the public servers could not be reached from the build machine. |
 | X21 | Assemble an app update from files already installed | [open-ani/animeko](https://github.com/open-ani/animeko) | `AppDelta`, `app/integration/DeltaDownloader.kt`: must match the SHA-256 of the update manifest, otherwise the whole file is fetched. |
 
-## Group 3: devices and torrents
+## Group 3: devices and torrents (in this pull request)
 
 | Id | Feature | Seen in | Note |
 |---|---|---|---|
-| X27 | Phones as shared internet lanes with their own budgets | [InfoDiveLabs/braid](https://github.com/InfoDiveLabs/braid) | Another phone on the same Wi-Fi lends its mobile data as one more lane of `LaneTransport` |
-| X14 | Ad hoc Wi-Fi hotspot with credentials agreed over Bluetooth | [spieglt/FlyingCarpet](https://github.com/spieglt/FlyingCarpet) | Needs two phones to verify |
-| X13 | Connect two devices by sound, then transfer the file directly | [ggerganov/wave-share](https://github.com/ggerganov/wave-share) | Needs two phones to verify |
-| R19 | Files carried by animated QR codes | [infrost/RaptorQR](https://github.com/infrost/RaptorQR) | Needs a screen and a camera to verify |
-| X19 | Several CDN servers of the same host used at once (FluxDown and its derivative RinaDown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) | One more lane per server address; fits `LaneTransport` |
-| X04 | Adopt another app's half-finished torrent files on Android | [Kaos599/Maglev](https://github.com/Kaos599/Maglev) | Needs the other app's folder through the file picker |
-| X01 | Swarm merging: torrents that contain the same file feed each other | [BiglySoftware/BiglyBT](https://github.com/BiglySoftware/BiglyBT) | Two torrents that hold the same file |
-| R35 | Torrent peers spread over Wi-Fi and mobile data | [Kaos599/Maglev](https://github.com/Kaos599/Maglev) | libtorrent outgoing interfaces |
-| R34 | Use torrent, eD2k, Gnutella and Soulseek sources for one single file | [robtacconelli/OctoMX](https://github.com/robtacconelli/OctoMX) | Needs extra network engines; HTTP plus torrent first |
-| X23 | Blocking torrent peers by several behaviours together, written as user expressions | [PBH-BTN/PeerBanHelper](https://github.com/PBH-BTN/PeerBanHelper) | Peer rules on top of libtorrent |
-| R21 | Search the torrent network from your own index | [bitmagnet-io/bitmagnet](https://github.com/bitmagnet-io/bitmagnet) | DHT index, heavy on battery, so off by default |
+| X01 | Swarm merging: torrents that contain the same file feed each other | [BiglySoftware/BiglyBT](https://github.com/BiglySoftware/BiglyBT) | `torrent/logic/SwarmMerge.kt`: files with the same size and piece layout are passed between two torrents; every piece is checked by hash. Tested with real libtorrent sessions. |
+| X04 | Adopt another app's half-finished torrent files on Android | [Kaos599/Maglev](https://github.com/Kaos599/Maglev) | `AdoptFiles`, `TreeFiles`: the user picks the folder of the other app; files of the same size are copied in and checked by hash. Tested. |
+| R34 | Use torrent, eD2k, Gnutella and Soulseek sources for one single file | [robtacconelli/OctoMX](https://github.com/robtacconelli/OctoMX) | An HTTP link becomes one more source of a torrent, and a torrent is checked piece by piece. HTTP and torrent only: eD2k, Gnutella and Soulseek are not included. Tested. |
+| R35 | Torrent peers spread over Wi-Fi and mobile data | [Kaos599/Maglev](https://github.com/Kaos599/Maglev) | Torrents on Wi-Fi and mobile data together, inside the same monthly limit as R02. Plan tested; whether Android lets libtorrent use both is not. |
+| X23 | Blocking torrent peers by several behaviours together, written as user expressions | [PBH-BTN/PeerBanHelper](https://github.com/PBH-BTN/PeerBanHelper) | `PeerRules.kt`: rules in plain lines decide which peers are blocked and for how long. Tested. |
+| R21 | Search the torrent network from your own index | [bitmagnet-io/bitmagnet](https://github.com/bitmagnet-io/bitmagnet) | `DhtIndex.kt`: a private search index built from the public DHT (BEP 51), off by default. Query rules tested; the public DHT could not be reached from the build machine. |
+| X19 | Several CDN servers of the same host used at once (FluxDown and its derivative RinaDown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) | `downloads/unique/ServerLanes.kt`: one path per server address. Off by default. Tested. |
+| X27 | Phones as shared internet lanes with their own budgets | [InfoDiveLabs/braid](https://github.com/InfoDiveLabs/braid) | `DataLender`: a phone on the same Wi-Fi lends its mobile data with a code and a limit, for https links only. Tested over a local connection, not with two phones. |
+| X14 | Ad hoc Wi-Fi hotspot with credentials agreed over Bluetooth | [spieglt/FlyingCarpet](https://github.com/spieglt/FlyingCarpet) | `app/nearby`: a hotspot of the sending phone; its name and password travel over Bluetooth, sound or a QR code. Ticket and file server tested; radios need two phones. |
+| X13 | Connect two devices by sound, then transfer the file directly | [ggerganov/wave-share](https://github.com/ggerganov/wave-share) | `core/unique/SoundCode.kt`: own sound code with error correction, then a direct transfer. Tested with simulated noise and an echo. |
+| R19 | Files carried by animated QR codes | [infrost/RaptorQR](https://github.com/infrost/RaptorQR) | `core/unique/MovingCode.kt`: files up to 1 MB, and missed pictures do not matter. Tested with a third of the codes lost; the camera itself is not. |
 
 ## Group 4: recognition, archiving and large engines
 

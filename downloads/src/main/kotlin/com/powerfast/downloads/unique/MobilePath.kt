@@ -9,9 +9,6 @@ import android.os.Build
 import com.powerfast.core.net.ProxyRoute
 import com.powerfast.core.transport.OkHttpTransport
 import com.powerfast.core.transport.Transport
-import java.util.concurrent.TimeUnit
-import okhttp3.ConnectionPool
-import okhttp3.Dns
 import okhttp3.OkHttpClient
 
 /**
@@ -36,6 +33,8 @@ internal class MobilePath(private val context: Context, private val client: () -
 
     /** Null while the mobile network is not up, or when the phone is roaming. */
     fun transport(): Transport? = ready?.second?.takeIf { suitable() }
+
+    fun network(): Network? = ready?.first?.takeIf { suitable() }
 
     fun hold() = synchronized(lock) {
         users++
@@ -72,14 +71,6 @@ internal class MobilePath(private val context: Context, private val client: () -
     }
 
     /** Its own pool and its own DNS: a connection or an address learned over Wi-Fi is never reused on mobile data. */
-    private fun transportOn(network: Network): Transport {
-        val c = client().newBuilder()
-            .socketFactory(network.socketFactory)
-            .dns(object : Dns {
-                override fun lookup(hostname: String) = network.getAllByName(hostname).toList()
-            })
-            .connectionPool(ConnectionPool(4, 30, TimeUnit.SECONDS))
-            .build()
-        return OkHttpTransport(c, ProxyRoute.Direct, connectTimeoutMs = 8_000)
-    }
+    private fun transportOn(network: Network): Transport =
+        OkHttpTransport(NearbyLinks.clientOn(client(), network), ProxyRoute.Direct, connectTimeoutMs = 8_000)
 }

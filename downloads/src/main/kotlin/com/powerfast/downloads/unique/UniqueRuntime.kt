@@ -78,23 +78,41 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
 
     // ---- two networks (R02, R34, X18) ----
 
-    /** Lanes for [t], or null when the download must stay on the default network. [endLanes] must follow. */
-    fun lanesFor(t: TaskEntity, base: Transport, route: ProxyRoute, o: UniqueOptions): Transport? {
+    val nearby = NearbyLinks(rt, mobile)
+    private val laneSpeeds = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    class Lanes(val transport: Transport, val extraConnections: Int, val mobile: Boolean)
+
+    /** Lanes for [t], or null when the download uses only [base]. [endLanes] must follow when [Lanes.mobile] is set. */
+    fun lanesFor(t: TaskEntity, base: Transport, route: ProxyRoute, o: UniqueOptions): Lanes? {
         dataCap.limitBytes = if (o.bonding) o.bondingMonthlyCapBytes else 0
         val host = UrlKey.host(t.url)
-        // Fail closed: a download with a proxy or a Wi-Fi-only rule never touches the mobile network.
-        if (!o.bonding || host == null || route !is ProxyRoute.Direct || t.networkPolicy != NetworkRule.ANY.name) return null
-        if (!dataCap.allows(LaneTransport.MIN_PIECE) || !mobile.suitable()) return null
-        mobile.hold()
-        return LaneTransport(
-            listOf(
-                Lane(WIFI) { base },
-                Lane(MOBILE, maxCalls = MOBILE_CONNECTIONS, budget = { dataCap.left() }) { if (dataCap.allows()) mobile.transport() else null },
-            ),
-            speedOf = { memory.pathSpeed(host, it) },
+        // Fail closed: a download with a proxy never uses another path.
+        if (host == null || route !is ProxyRoute.Direct) return null
+        nearby.transportFor(host)?.let { return Lanes(it, 0, false) }
+        val lanes = ArrayList<Lane>()
+        // A Wi-Fi-only download never touches this phone's mobile network.
+        val withMobile = o.bonding && t.networkPolicy == NetworkRule.ANY.name && dataCap.allows(LaneTransport.MIN_PIECE) && mobile.suitable()
+        if (withMobile) {
+            mobile.hold()
+            lanes += Lane(MOBILE, maxCalls = MOBILE_CONNECTIONS, budget = { dataCap.left() }) { if (dataCap.allows()) mobile.transport() else null }
+        }
+        // X27: mobile data lent by phones nearby. The amount is counted and limited by the lender.
+        nearby.lanesFor(t.url).forEach { (name, tr) -> lanes += Lane(name, maxCalls = MOBILE_CONNECTIONS) { tr } }
+        val extra = lanes.size * MOBILE_CONNECTIONS
+        // X19: the other servers behind the same name.
+        if (o.allServers) ServerLanes.find(host, rt.http).forEach { (name, tr) -> lanes += Lane(name) { tr } }
+        if (lanes.isEmpty()) return null
+        val transport = LaneTransport(
+            listOf(Lane(WIFI) { base }) + lanes,
+            speedOf = { if (it == WIFI || it == MOBILE) memory.pathSpeed(host, it) else laneSpeeds["$host $it"] },
             onBytes = { lane, n -> if (lane == MOBILE) dataCap.add(n.toLong()) },
-            onSpeed = { lane, v -> memory.measuredPath(host, lane, v) },
+            onSpeed = { lane, v ->
+                if (lane == WIFI || lane == MOBILE) memory.measuredPath(host, lane, v)
+                else { if (laneSpeeds.size > 500) laneSpeeds.clear(); laneSpeeds.merge("$host $lane", v) { a, b -> (a * 2 + b) / 3 } }
+            },
         )
+        return Lanes(transport, extra, withMobile)
     }
 
     fun endLanes() {

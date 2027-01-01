@@ -68,6 +68,8 @@ fun SmartFeaturesScreen(onBack: () -> Unit) {
         SwitchRow(stringResource(R.string.uq_quality), u.betterQuality, supporting = stringResource(R.string.uq_quality_note)) { v -> update { it.copy(betterQuality = v) } }
         ClickRow(stringResource(R.string.uq_look_title), supporting = stringResource(R.string.uq_look_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_LOOKS)) }
 
+        SwitchRow(stringResource(R.string.uq_servers), u.allServers, supporting = stringResource(R.string.uq_servers_note)) { v -> update { it.copy(allServers = v) } }
+
         SectionTitle(stringResource(R.string.uq_group_bond))
         SwitchRow(stringResource(R.string.uq_bond), u.bonding, supporting = stringResource(R.string.uq_bond_note)) { v -> update { it.copy(bonding = v) } }
         ClickRow(
@@ -76,6 +78,7 @@ fun SmartFeaturesScreen(onBack: () -> Unit) {
             stringResource(R.string.uq_cap_note, Fmt.bytes(used)),
             enabled = u.bonding,
         ) { askCap = true }
+        ClickRow(stringResource(R.string.uq_near_title), supporting = stringResource(R.string.uq_near_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_NEARBY)) }
     }
     if (askCap) {
         val range = 0L..1_000_000L
@@ -148,6 +151,9 @@ internal fun UniqueTaskTools(item: DownloadItem, extras: TaskExtras?, onChanged:
     }
 
     if (item.state == DownloadState.COMPLETED) {
+        ClickRow(stringResource(R.string.uq_near_send_this), supporting = stringResource(R.string.uq_near_send_this_note)) {
+            R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_NEARBY).putExtra(R1ab.EXTRA_ID, item.id))
+        }
         var state by remember(item.id) { mutableStateOf<UpdateState?>(null) }
         var error by remember(item.id) { mutableStateOf<String?>(null) }
         SectionTitle(stringResource(R.string.uq_sync_title))

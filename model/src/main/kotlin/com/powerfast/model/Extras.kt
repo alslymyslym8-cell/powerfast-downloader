@@ -115,6 +115,8 @@ data class UniqueOptions(
     val bondingMonthlyCapBytes: Long = 1L shl 30,
     /** R15: look again at saved streams and download a better version when the site adds one. */
     val betterQuality: Boolean = false,
+    /** X19: use all servers behind the name of a site at once. */
+    val allServers: Boolean = false,
 )
 
 /** R11: one reason why a download is slow. [cause] is a code of core SpeedDiagnosis.Cause; [value] is its number. */

@@ -53,6 +53,7 @@ class PowerFastApp : Application(), BrowserHost {
         AppGraph.api = com.powerfast.downloader.r1ac.R1acApp.init(this, Downloads.api(this))
         AppGraph.torrentWork = TorrentWork(this).also { Downloads.register(this, it) }
         AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
+        com.powerfast.downloader.nearby.Nearby.init(this)
         BrowserDeps.host = this
         // r1b (C-0176): the floating window also lists torrents and stream jobs.
         BrowserDeps.extraTransfers = com.powerfast.downloader.integration.OverlayTransfers.flow(AppGraph.torrentWork.engine.torrents, AppGraph.streams.entries)

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -55,9 +56,15 @@ class PrivateFolderOnDeviceTest {
     private val server = PictureServer()
 
     @Before fun setUp() {
-        for (p in listOf("android.permission.POST_NOTIFICATIONS".takeIf { Build.VERSION.SDK_INT >= 33 }, "android.permission.WRITE_EXTERNAL_STORAGE".takeIf { Build.VERSION.SDK_INT <= 28 })) {
+        // Android 8 and 9 give shared storage only to an app with both storage permissions (the system dialog grants both).
+        val permissions = when {
+            Build.VERSION.SDK_INT >= 33 -> listOf("android.permission.POST_NOTIFICATIONS")
+            Build.VERSION.SDK_INT <= 28 -> listOf("android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE")
+            else -> emptyList()
+        }
+        for (p in permissions) {
             // UiAutomation.grantRuntimePermission needs Android 9. Reading to the end waits for the command.
-            if (p != null) ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand("pm grant ${app.packageName} $p")).use { it.readBytes() }
+            ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand("pm grant ${app.packageName} $p")).use { it.readBytes() }
         }
         inst.runOnMainSync { R1acNav.firstLaunchPending = false }
         runBlocking { folder.eraseEverything() }
@@ -70,6 +77,8 @@ class PrivateFolderOnDeviceTest {
 
     private fun text(id: Int, vararg a: Any) = app.getString(id, *a)
     private fun waitFor(text: String, ms: Long = 20_000) = ui.waitUntil(ms) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    /** File names are read out whole, so they are a description, not a text. */
+    private fun waitForFile(name: String) = ui.waitUntil(20_000) { ui.onAllNodesWithContentDescription(name).fetchSemanticsNodes().isNotEmpty() }
     private fun type(label: Int, value: String) = ui.onNode(hasText(text(label)) and hasSetTextAction()).performTextInput(value)
 
     /** Names with [part] that other apps can see: the media index, and the shared and app folders on shared storage. */
@@ -110,11 +119,11 @@ class PrivateFolderOnDeviceTest {
             assertFalse(folder.unlocked.value)
             type(R.string.private_password, "1234")
             ui.onNodeWithText(text(R.string.private_unlock)).performClick()
-            waitFor("holiday-private.png")
+            waitForFile("holiday-private.png")
             assertEquals(server.picture.size.toLong(), folder.items.value.single().size)
 
             // The app's own viewer shows the picture.
-            ui.onNodeWithText("holiday-private.png").performClick()
+            ui.onNodeWithContentDescription("holiday-private.png").performClick()
             ui.onNodeWithContentDescription(text(R.string.action_close)).assertIsDisplayed()
             Thread.sleep(1_500)
             ui.onAllNodesWithText(text(R.string.private_cannot_show)).fetchSemanticsNodes().let { assertTrue("the picture is shown", it.isEmpty()) }
@@ -125,7 +134,7 @@ class PrivateFolderOnDeviceTest {
             assertFalse(folder.unlocked.value)
             activity.moveToState(Lifecycle.State.RESUMED)
             waitFor(text(R.string.private_unlock))
-            assertTrue(ui.onAllNodesWithText("holiday-private.png").fetchSemanticsNodes().isEmpty())
+            assertTrue(ui.onAllNodesWithContentDescription("holiday-private.png").fetchSemanticsNodes().isEmpty())
         }
     }
 
@@ -135,7 +144,8 @@ class PrivateFolderOnDeviceTest {
                 folder.createPassword("1234")
                 folder.unlock("1234")
                 val id = AppGraph.api.add(AddRequest(server.url("moving.png")))
-                withTimeout(60_000) { AppGraph.api.downloads.first { l -> l.any { it.id == id && it.state == DownloadState.COMPLETED } } }
+                val end = withTimeout(60_000) { AppGraph.api.downloads.first { l -> l.any { it.id == id && it.state in setOf(DownloadState.COMPLETED, DownloadState.FAILED) } } }.first { it.id == id }
+                assertEquals("${end.failure} ${end.failureDetail}", DownloadState.COMPLETED, end.state)
                 assertTrue("a public download is visible", visible("moving").isNotEmpty())
 
                 folder.moveIn(id)

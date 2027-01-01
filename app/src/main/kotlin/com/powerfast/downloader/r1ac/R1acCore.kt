@@ -153,7 +153,11 @@ object R1acApp {
         R1acLive.start(application)
         CrashNotes.install(application)
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
-            override fun onActivityCreated(a: Activity, b: Bundle?) { synchronized(activities) { activities += WeakReference(a) } }
+            override fun onActivityCreated(a: Activity, b: Bundle?) {
+                synchronized(activities) { activities += WeakReference(a) }
+                // Android often keeps the process after 'Exit': opening the app again must then resume too.
+                if (R1acControl.others != null) scope.launch { runCatching { R1acControl.resumeAfterExit(application) } }
+            }
             override fun onActivityDestroyed(a: Activity) { synchronized(activities) { activities.removeAll { it.get() == null || it.get() === a } } }
             override fun onActivityResumed(a: Activity) { resumed++ }
             override fun onActivityPaused(a: Activity) { resumed = (resumed - 1).coerceAtLeast(0) }
@@ -167,16 +171,13 @@ object R1acApp {
                 for (a in list) runCatching { a.finishAndRemoveTask() }
             }
         }
-        R1acControl.onStopOthers = {
-            // Torrents: the session is paused so that 'Exit' really stops every transfer.
-            if (AppGraph.torrentWork.needsHost.value) runCatching { AppGraph.torrents.pauseAll() }
-        }
         val wrapped = R1acApi(application, api)
-        scope.launch { runCatching { R1acControl.resumeAfterExit(application) } }
         scope.launch { runCatching { watch(application, wrapped) } }
         runCatching { ConnectionProfiles.start(application, wrapped, scope) }
         return wrapped
     }
+
+    fun resumeAfterExit() { scope.launch { runCatching { R1acControl.resumeAfterExit(app) } } }
 
     /** Completions (auto-open, exit after finishing) and the widget, from the one download list flow. */
     private suspend fun watch(context: Context, api: DownloadsApi) {
@@ -198,7 +199,7 @@ object R1acApp {
             if (active > 0) hadActive = true
             if (active == 0 && hadActive) {
                 hadActive = false
-                if (prefs.getBoolean(K.EXIT_ON_DONE, false)) scope.launch { runCatching { R1acControl.exit(context) } }
+                if (prefs.getBoolean(K.EXIT_ON_DONE, false)) exitWhenAllDone(context)
             }
             val now = android.os.SystemClock.elapsedRealtime()
             if (now - lastWidget >= 1_000) {
@@ -206,6 +207,17 @@ object R1acApp {
                 runCatching { com.powerfast.downloader.r1ac.widget.DownloadsWidget.update(context, list) }
                 runCatching { com.powerfast.downloader.r1ac.widget.Tiles.requestUpdate(context) }
             }
+        }
+    }
+
+    private var exitWait: kotlinx.coroutines.Job? = null
+
+    /** The file downloads are done; torrents, streams and MDM may not be. 'Exit' would stop them, so it waits for them. */
+    private fun exitWhenAllDone(context: Context) {
+        exitWait?.cancel()
+        exitWait = scope.launch {
+            while ((R1acControl.others as? com.powerfast.downloader.integration.EngineControl)?.anyDownloading() == true) kotlinx.coroutines.delay(3_000)
+            if (AppGraph.api.downloads.first().none { it.state in ACTIVE }) runCatching { R1acControl.exit(context) }
         }
     }
 

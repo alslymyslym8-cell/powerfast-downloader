@@ -151,19 +151,25 @@ internal class HostManager(private val context: Context, private val onAttached:
         runCatching { context.getSystemService(JobScheduler::class.java).cancel(JOB_WAKE) }
     }
 
-    private var lastWake: Pair<Boolean, Long?>? = null
+    /** The wake-up of torrents and streams that wait for a network; null = none is needed. */
+    fun worksWake(plan: com.powerfast.downloads.engine.WakePlan?) {
+        if (plan != null) scheduleJob(JOB_WORKS, plan.unmeteredOnly, plan.delayMs)
+        else runCatching { context.getSystemService(JobScheduler::class.java).let { if (it.getPendingJob(JOB_WORKS) != null && !ready) it.cancel(JOB_WORKS) } }
+    }
+
+    private val lastWake = HashMap<Int, Pair<Boolean, Long?>>()
 
     private fun scheduleJob(jobId: Int, unmeteredOnly: Boolean, delayMs: Long?) {
         try {
             val js = context.getSystemService(JobScheduler::class.java)
             val pending = js.getPendingJob(jobId)
             if (jobId == JOB_RUN && (pending != null && jobId in asked || ready)) return // one run job at a time; rescheduling would stop it
-            if (jobId == JOB_WAKE) {
+            if (jobId == JOB_WAKE || jobId == JOB_WORKS) {
                 // Avoid excessive scheduling: same constraint and about the same time as the pending wake → keep it.
                 val at = delayMs?.let { (System.currentTimeMillis() + it) / 30_000 }
                 val key = unmeteredOnly to at
-                if (pending != null && key == lastWake) return
-                lastWake = key
+                if (pending != null && key == lastWake[jobId]) return
+                lastWake[jobId] = key
             }
             val b = JobInfo.Builder(jobId, ComponentName(context, DownloadsJobService::class.java))
                 .setRequiredNetworkType(if (unmeteredOnly) JobInfo.NETWORK_TYPE_UNMETERED else JobInfo.NETWORK_TYPE_ANY)
@@ -190,5 +196,6 @@ internal class HostManager(private val context: Context, private val onAttached:
         const val JOB_RUN = 0x5046_0001
         const val JOB_WAKE = 0x5046_0002
         const val JOB_UIDT = 0x5046_0003
+        const val JOB_WORKS = 0x5046_0004
     }
 }

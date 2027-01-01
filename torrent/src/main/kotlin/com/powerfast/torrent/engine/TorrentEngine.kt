@@ -113,6 +113,7 @@ class TorrentEngine(
     private val prefs = app.getSharedPreferences("pf_torrent_settings", Context.MODE_PRIVATE)
     private val settingsState = MutableStateFlow(SettingsCodec.decode(prefs.all.mapValues { it.value.toString() }))
     override val settings: Flow<TorrentSettings> = settingsState.asStateFlow()
+    val networkRule: com.powerfast.model.NetworkRule get() = settingsState.value.networkRule
 
     // r1b: records live in Room (torrent.db); the file store stays the fallback if the database cannot be opened.
     private val store = TorrentStore(
@@ -1189,6 +1190,33 @@ class TorrentEngine(
             errors.remove(id)
             store.delete(id)
             publishItems()
+        }
+    }
+
+    /** Torrents that would run now if the session ran: not paused by the user and not stopped by a seeding rule. */
+    fun runnableIds(): List<String> = records.values.filter { !it.userPaused && !it.stoppedBySeedRule }.map { it.id }
+
+    /** Torrents the user (or [hold]) paused. */
+    fun pausedIds(): List<String> = records.values.filter { it.userPaused }.map { it.id }
+
+    /** Pauses [ids] also when the session is not running (then they stay paused when it starts). */
+    suspend fun hold(ids: Collection<String>) = withContext(lt) {
+        for (id in ids) {
+            updateRecord(id) { it.copy(userPaused = true) } ?: continue
+            val th = handles[id]?.takeIf { it.isValid } ?: continue
+            runCatching {
+                th.unsetFlags(TorrentFlags.AUTO_MANAGED)
+                th.pause()
+                requestSave(th)
+            }
+        }
+    }
+
+    /** Undoes [hold]. A torrent that a seeding rule stopped stays stopped. */
+    suspend fun release(ids: Collection<String>) = withContext(lt) {
+        for (id in ids) {
+            val rec = updateRecord(id) { it.copy(userPaused = false) } ?: continue
+            handles[id]?.takeIf { it.isValid }?.let { th -> runCatching { applyPerTorrent(th, rec, keepRunState = false) } }
         }
     }
 

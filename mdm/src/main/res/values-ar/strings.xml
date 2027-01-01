@@ -65,6 +65,9 @@
     <string name="mdm_resume">استئناف</string>
     <string name="mdm_redownload">تنزيل من جديد</string>
     <string name="mdm_remove">إزالة من القائمة (مع إبقاء الملف)</string>
+    <string name="mdm_open">فتح</string>
+    <string name="mdm_saved_public">محفوظ في Download/PowerFast</string>
+    <string name="mdm_saved_failed">تعذّر نسخ الملف إلى Download/PowerFast. سيُعاد المحاولة؛ تأكد من وجود مساحة فارغة.</string>
     <string name="mdm_delete">حذف مع الملف</string>
     <string name="mdm_delete_title">حذف؟</string>
     <string name="mdm_delete_body">سيُزال %1$s من القائمة ويُحذف ملفه. لا يمكن التراجع عن ذلك.</string>

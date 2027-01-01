@@ -214,4 +214,62 @@ class DatabaseTest {
         publicId = publicId, state = "QUEUED", queuePosition = 0, displayName = "x.bin", destinationLabel = "Download/PowerFast",
         url = url, networkPolicy = "ANY", maxConnections = 8, createdAt = 1,
     )
+
+    /** main.db with one task, closed again. */
+    private fun withOneTask(name: String): File {
+        DownloadsDatabase.builder(ctx, name).build().also { db ->
+            bg { db.tasks().insertWithSources(task("keep", "https://a.example/x"), emptyList(), 1) }
+            db.close()
+        }
+        return ctx.getDatabasePath(name)
+    }
+
+    private fun asides(f: File) = f.parentFile!!.list()!!.filter { it.startsWith(f.name + ".corrupt-") }
+
+    @Test
+    fun aFullPhoneIsWaitedForAndTheListIsKept() {
+        val f = withOneTask("full.db")
+        var fails = 20 // more than the tries of any other failure
+        var told = 0
+        var free = 1L shl 20
+        val waiting = OpenWait(tries = 3, freeBytes = { free }, onFull = { told++ }, sleep = { if (--fails == 0) free = 1L shl 30 })
+        val (db, report) = bg {
+            DownloadsDatabase.openWithRecovery(ctx, f.name, waiting, check = { if (fails > 0) android.database.sqlite.SQLiteCantOpenDatabaseException("no space") else null })
+        }
+        assertFalse(report.corrupt)
+        assertEquals(1, told)
+        assertEquals("keep", bg { db.tasks().all().single().publicId })
+        assertTrue(asides(f).isEmpty())
+        db.close()
+    }
+
+    @Test
+    fun aFullPhoneWhenRoomOpensIsWaitedForToo() {
+        val f = withOneTask("full2.db")
+        var fails = 10
+        val (db, report) = bg {
+            DownloadsDatabase.openWithRecovery(ctx, f.name, OpenWait(tries = 3, sleep = { fails-- }), open = {
+                if (fails > 0) throw IllegalStateException(android.database.sqlite.SQLiteFullException("database or disk is full"))
+                DownloadsDatabase.builder(ctx, f.name).build()
+            })
+        }
+        assertFalse(report.corrupt)
+        assertEquals("keep", bg { db.tasks().all().single().publicId })
+        assertTrue(asides(f).isEmpty())
+        db.close()
+    }
+
+    @Test
+    fun aFileThatStaysUnreadableWithFreeSpaceIsSetAsideAndKept() {
+        val f = withOneTask("io.db")
+        var tries = 0
+        val (db, report) = bg {
+            DownloadsDatabase.openWithRecovery(ctx, f.name, OpenWait(tries = 3, freeBytes = { 1L shl 30 }, sleep = { }), check = { tries++; android.database.sqlite.SQLiteDiskIOException("disk I/O error") })
+        }
+        assertEquals(3, tries)
+        assertTrue(report.corrupt)
+        assertEquals(1, asides(f).count { !it.endsWith("-wal") && !it.endsWith("-shm") })
+        assertEquals(0, bg { db.tasks().count() })
+        db.close()
+    }
 }

@@ -21,6 +21,11 @@ plugins {
 // No key is stored in this repository.
 val releaseKeystore: String? = System.getenv("PF_KEYSTORE_FILE")
 
+// Test APKs: with one fixed key, a new test APK installs over the old one and the app's data stays. ci.yml decodes
+// the key from the repository secret TEST_KEYSTORE_BASE64. Without it the debug key of the building machine is used,
+// which is a new one on every CI run.
+val testKeystore: String? = System.getenv("PF_TEST_KEYSTORE_FILE")
+
 android {
     namespace = "com.powerfast.downloader"
     compileSdk = 36
@@ -36,6 +41,15 @@ android {
     }
 
     signingConfigs {
+        if (testKeystore != null) {
+            create("test") {
+                storeFile = file(testKeystore)
+                storeType = "PKCS12"
+                storePassword = "powerfast-test" // not a secret: the whole keystore file is the secret
+                keyAlias = "powerfast-test"
+                keyPassword = "powerfast-test"
+            }
+        }
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
@@ -51,6 +65,7 @@ android {
     buildTypes {
         debug {
             versionNameSuffix = "-pf2.5.3"
+            if (testKeystore != null) signingConfig = signingConfigs.getByName("test")
             if (providers.gradleProperty("pfPreview").orNull == "true") {
                 applicationIdSuffix = ".preview253"
                 manifestPlaceholders["powerFastLabel"] = "PowerFast Preview"

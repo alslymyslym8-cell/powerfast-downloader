@@ -6,8 +6,8 @@
 # 1. Python 3.12 and QuickJS: the native files of youtubedl-android's AAR on Maven Central, checked
 #    against the SHA-256 pinned below. Only jni/<abi>/libpython.so, libpython.zip.so and libqjs.so
 #    are taken (not its Java code, not its aria2c, not its own yt-dlp).
-# 2. yt-dlp: the release's zipapp, checked against the SHA-256 pinned below (the one upstream's
-#    android/app/build.gradle.kts pins), as libytdlp.zip.so.
+# 2. yt-dlp: the release's zipapp, checked against the SHA-256 pinned below (update-ytdlp.sh
+#    --pin writes it), as libytdlp.zip.so.
 # 3. ffmpeg: built from source by upstream's own recipe (upstream/tools/ffmpeg/build.sh, every
 #    source pinned by SHA-256 there). PFMDM_FFMPEG_GITHUB=1 builds from a copy of the recipe with
 #    helpers/ffmpeg-build.diff applied: ffmpeg, Opus and dav1d from their projects' GitHub tags
@@ -24,9 +24,9 @@ here="$(cd "$(dirname "$0")" && pwd)"
 AAR_VERSION=0.18.1
 AAR_URL="https://repo1.maven.org/maven2/io/github/junkfood02/youtubedl-android/library/$AAR_VERSION/library-$AAR_VERSION.aar"
 AAR_SHA256=579b5fb480892b1abc2b218c2089699d52759cc8d7ba256bf876453f0365faef
-YTDLP_VERSION=2026.11.23
+YTDLP_VERSION=2026.12.12
 YTDLP_URL="https://github.com/yt-dlp/yt-dlp/releases/download/$YTDLP_VERSION/yt-dlp"
-YTDLP_SHA256=e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256
+YTDLP_SHA256=64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf
 
 ffmpeg=1
 abis=()

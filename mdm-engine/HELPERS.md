@@ -14,7 +14,7 @@ comes only with a new build of the app.
 |---|---|---|
 | `libpython.so`, `libpython.zip.so` | Python 3.12.11: the program, and a zip of its standard library, its libraries (OpenSSL, SQLite, readline…), mutagen, pycryptodomex and a CA list | youtubedl-android 0.18.1, Maven Central `io.github.junkfood02.youtubedl-android:library:0.18.1` (the AAR's `jni/<abi>/`), the same artifact and version upstream takes |
 | `libqjs.so` | QuickJS 2025-04-26, the JavaScript runtime yt-dlp is told of (`--js-runtimes quickjs:`) | the same AAR |
-| `libytdlp.zip.so` | yt-dlp 2026.11.23, the release's zipapp (Python code; it carries yt-dlp-ejs) | `github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp`, SHA-256 `e8665ed6…4c5256`, the version and digest upstream pins for its Google Play edition |
+| `libytdlp.zip.so` | yt-dlp 2026.12.12, the release's zipapp (Python code; it carries yt-dlp-ejs) | `github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp`, SHA-256 `64dc23fc…9a07cf`, from the release's own `SHA2-256SUMS` (upstream pins 2026.11.23). The CI build of the app takes a newer stable release when there is one (`helpers/update-ytdlp.sh`) |
 | `libffmpeg.so`, `libffprobe.so`, `libavcodec.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libswresample.so`, `libswscale.so` | ffmpeg 9.1 with only the parts MDM uses (`upstream/tools/ffmpeg/components.txt`), LAME 3.100, Opus 1.6.1, libvpx 1.16.0, OpenH264 2.7.0, dav1d 1.5.5 and OpenSSL 3.5.10 linked in | built here from source with NDK 28.2.13676358 by upstream's recipe `upstream/tools/ffmpeg/build.sh`, with `helpers/ffmpeg-build.diff` applied (below) |
 
 `helpers/SHA256SUMS` lists every file. `helpers/get-helpers.sh` fetches and builds them again.
@@ -124,5 +124,7 @@ jobs:
           path: mdm-engine/helpers/
 ```
 
-To move to a newer yt-dlp: change `YTDLP_VERSION` and `YTDLP_SHA256` in `get-helpers.sh` (the digest
-from the release's `SHA2-256SUMS`), run it with `--no-ffmpeg`, and write `SHA256SUMS` again.
+To move to a newer yt-dlp: run `helpers/update-ytdlp.sh --pin`. It takes the newest stable release, checks it
+against the release's `SHA2-256SUMS`, and writes the version, the digest and `SHA256SUMS`. `ci.yml` runs the
+same script (without `--pin`) before it builds the APK, so each new APK starts with the current yt-dlp; when
+the script fails, the committed one is used. The app itself still downloads no program.

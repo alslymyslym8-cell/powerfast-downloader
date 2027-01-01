@@ -8,6 +8,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -51,7 +52,10 @@ import kotlin.concurrent.thread
 /** The real app on an emulator: the choice, the password, and where the files of a private download are. */
 @RunWith(AndroidJUnit4::class)
 class PrivateFolderOnDeviceTest {
-    @get:Rule val ui = createEmptyComposeRule()
+    // The default dispatcher of the rule goes on wherever a coroutine ended: after the password was hashed in the
+    // background it recomposed there while the UI thread did the same, and Compose broke (API 26 and 35). This one waits for the UI thread.
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+    @get:Rule val ui = createEmptyComposeRule(kotlinx.coroutines.test.StandardTestDispatcher())
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val app = inst.targetContext.applicationContext
     private val folder get() = PrivateFolder.get(app)
@@ -78,9 +82,11 @@ class PrivateFolderOnDeviceTest {
     }
 
     private fun text(id: Int, vararg a: Any) = app.getString(id, *a)
-    private fun waitFor(text: String, ms: Long = 20_000) = ui.waitUntil(ms) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitFor(text: String, ms: Long = 20_000) = ui.waitUntil("\"$text\" shows", ms) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
     /** File names are read out whole, so they are a description, not a text. */
-    private fun waitForFile(name: String) = ui.waitUntil(20_000) { ui.onAllNodesWithContentDescription(name).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitForFile(name: String) = ui.waitUntil("the file $name shows", 20_000) { ui.onAllNodesWithContentDescription(name).fetchSemanticsNodes().isNotEmpty() }
+    /** Right after typing, the keyboard slides in and moves the button, so a touch at its old place can miss it. */
+    private fun press(label: Int) = ui.onNodeWithText(text(label)).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
     private fun type(label: Int, value: String) = ui.onNode(hasText(text(label)) and hasSetTextAction()).performTextInput(value)
 
     /** Names with [part] that other apps can see: the media index, and the shared and app folders on shared storage. */
@@ -101,8 +107,9 @@ class PrivateFolderOnDeviceTest {
             waitFor(text(R.string.private_create))
             type(R.string.private_password, "1234")
             type(R.string.private_password_again, "1234")
-            ui.onNodeWithText(text(R.string.action_save)).performSemanticsAction(SemanticsActions.OnClick) // the keyboard may still be moving the dialog
-            ui.waitUntil(20_000) { folder.hasPassword && ui.onAllNodesWithText(text(R.string.private_create)).fetchSemanticsNodes().isEmpty() }
+            press(R.string.action_save)
+            ui.waitUntil("the password is saved", 20_000) { folder.hasPassword }
+            ui.waitUntil("the password dialog closes", 20_000) { ui.onAllNodesWithText(text(R.string.private_create)).fetchSemanticsNodes().isEmpty() }
             ui.onNodeWithText(text(R.string.add_confirm)).performScrollTo().performClick()
 
             runBlocking { withTimeout(60_000) { while (File(app.filesDir, "private/files").listFiles().orEmpty().none { it.name.endsWith(".bin") }) kotlinx.coroutines.delay(100) } }
@@ -116,11 +123,11 @@ class PrivateFolderOnDeviceTest {
             ui.onNodeWithContentDescription(text(R.string.private_title)).performClick()
             waitFor(text(R.string.private_unlock))
             type(R.string.private_password, "9999")
-            ui.onNodeWithText(text(R.string.private_unlock)).performClick()
+            press(R.string.private_unlock)
             waitFor(text(R.string.private_wrong))
             assertFalse(folder.unlocked.value)
             type(R.string.private_password, "1234")
-            ui.onNodeWithText(text(R.string.private_unlock)).performClick()
+            press(R.string.private_unlock)
             waitForFile("holiday-private.png")
             assertEquals(server.picture.size.toLong(), folder.items.value.single().size)
 

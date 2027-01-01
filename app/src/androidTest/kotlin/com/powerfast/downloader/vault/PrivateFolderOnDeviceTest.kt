@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
@@ -99,7 +101,7 @@ class PrivateFolderOnDeviceTest {
             waitFor(text(R.string.private_create))
             type(R.string.private_password, "1234")
             type(R.string.private_password_again, "1234")
-            ui.onNodeWithText(text(R.string.action_save)).performClick()
+            ui.onNodeWithText(text(R.string.action_save)).performSemanticsAction(SemanticsActions.OnClick) // the keyboard may still be moving the dialog
             ui.waitUntil(20_000) { folder.hasPassword && ui.onAllNodesWithText(text(R.string.private_create)).fetchSemanticsNodes().isEmpty() }
             ui.onNodeWithText(text(R.string.add_confirm)).performScrollTo().performClick()
 

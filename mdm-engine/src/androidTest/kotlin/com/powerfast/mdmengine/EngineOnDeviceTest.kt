@@ -64,7 +64,7 @@ class EngineOnDeviceTest {
 
     /** A one-file HTTP server on loopback: GET and HEAD, no ranges. */
     private fun serve(payload: ByteArray): String {
-        val s = ServerSocket(0, 16, InetAddress.getLoopbackAddress()).also { server = it }
+        val s = ServerSocket(0, 16, InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))).also { server = it }
         thread(isDaemon = true) {
             while (!s.isClosed) {
                 try {

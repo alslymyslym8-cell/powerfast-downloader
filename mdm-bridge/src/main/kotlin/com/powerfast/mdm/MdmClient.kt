@@ -48,7 +48,7 @@ class MdmClient(private val dataDir: File, private val timeoutMillis: Int = 20_0
         val line = try {
             Socket().use { socket ->
                 socket.soTimeout = timeoutMillis
-                socket.connect(InetSocketAddress(InetAddress.getLoopbackAddress(), port), timeoutMillis)
+                socket.connect(InetSocketAddress(LOOPBACK_V4, port), timeoutMillis)
                 socket.getOutputStream().apply {
                     write((Json.stringify(fields.filterValues { it != null } + ("token" to token)) + "\n").toByteArray())
                     flush()
@@ -97,5 +97,8 @@ class MdmClient(private val dataDir: File, private val timeoutMillis: Int = 20_0
     private companion object {
         const val MAX_ANSWER_BYTES = 32 * 1024 * 1024
         const val API_OFF = "api-off"
+
+        /** The engine listens on 127.0.0.1 only; Android's getLoopbackAddress() is ::1. */
+        val LOOPBACK_V4: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
     }
 }

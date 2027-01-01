@@ -30,7 +30,9 @@ class OkHttpPort(
                 .readTimeout(readTimeoutMs, TimeUnit.MILLISECONDS)
                 .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS)
                 .followRedirects(true)
-                .followSslRedirects(false),
+                .followSslRedirects(false)
+                // Integration R1 (audit SECURITY S-18): the same redirect credential guard as OkHttpTransport.
+                .apply { if (networkInterceptors().none { it === com.powerfast.core.net.CredentialScope.RedirectGuard }) addNetworkInterceptor(com.powerfast.core.net.CredentialScope.RedirectGuard) },
             route,
         ).build()
     }

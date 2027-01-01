@@ -337,7 +337,7 @@
     <string name="settings_torrent">إعدادات التورنت</string>
     <string name="settings_torrent_note">البذر، الحدود، المتتبعات، مجلد المراقبة</string>
     <string name="settings_browser">المتصفح المدمج</string>
-    <string name="settings_browser_note">فتح المتصفح لالتقاط الروابط والوسائط</string>
+    <string name="settings_browser_note">محرك البحث والتبويبات وأذونات المواقع والتقاط الملفات</string>
     <string name="settings_overlay">نافذة التقدم العائمة</string>
     <string name="settings_overlay_note">تعرض تقدم التنزيلات فوق التطبيقات الأخرى</string>
     <string name="streams_title">البث (HLS / DASH)</string>
@@ -354,4 +354,17 @@
     <string name="stream_parts">%1$s من %2$s جزء</string>
     <string name="stream_reading">جارٍ قراءة البث…</string>
     <string name="stream_added">بدأ تنزيل البث: %1$s</string>
+    <string name="recover_browser">البحث عن رابط بديل في المتصفح</string>
+    <string name="images_pdf">الصور إلى PDF أو نص</string>
+    <string name="images_pdf_note">اختر الصور بترتيب الصفحات لإنشاء ملف PDF أو استخراج النص العربي والإنجليزي على جهازك.</string>
+    <string name="ocr_extract">استخراج النص (OCR)</string>
+    <string name="ocr_failed">تعذّر استخراج النص. جرّب صورة أخرى.</string>
+    <string name="ocr_empty">لم يتم العثور على نص واضح.</string>
+    <string name="ocr_save">حفظ النص بصيغة TXT</string>
+    <string name="ocr_saved">تم حفظ النص.</string>
+    <string name="ocr_save_failed">تعذّر حفظ النص.</string>
+    <string name="images_pick">اختيار الصور</string>
+    <string name="images_save">حفظ PDF (%1$d صفحة)</string>
+    <string name="images_saved">تم حفظ ملف PDF</string>
+    <string name="images_failed">تعذّر إنشاء الملف. تحقّق من الصور والمساحة المتاحة.</string>
 </resources>

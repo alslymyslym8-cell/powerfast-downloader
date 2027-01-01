@@ -17,6 +17,10 @@ import org.junit.Test
 
 class BrowserRulesTest {
     private class FakeApi : DownloadsApi {
+        var refreshed: Triple<Long, String, Map<String, String>>? = null
+        override suspend fun refreshLink(id: Long, newUrl: String, headers: Map<String, String>) {
+            refreshed = Triple(id, newUrl, headers)
+        }
         val added = ArrayList<AddRequest>()
         override val downloads: Flow<List<DownloadItem>> = flowOf(emptyList())
         override val settings: Flow<Settings> = flowOf(Settings())
@@ -44,6 +48,18 @@ class BrowserRulesTest {
         assertEquals(mapOf("Referer" to "https://files.example/page", "User-Agent" to "UA/1"), api.added[0].headers)
         assertEquals("sid=1", api.added[1].headers["Cookie"])
         assertEquals("a.zip", api.added[1].fileName)
+    }
+
+    @Test
+    fun recoveryKeepsTaskAndRequiresCookieConsent() = runBlocking {
+        val api = FakeApi()
+        val handoff = DownloadHandOff(api)
+        val candidate = DownloadCandidate("https://example.org/new", "test.pdf", "application/pdf", 20, null, null)
+        handoff.recover(77, candidate, "session=test", false)
+        assertEquals(Triple(77L, candidate.url, emptyMap<String, String>()), api.refreshed)
+        handoff.recover(77, candidate, "session=test", true)
+        assertEquals("session=test", api.refreshed?.third?.get("Cookie"))
+        assertTrue(api.added.isEmpty())
     }
 
     @Test

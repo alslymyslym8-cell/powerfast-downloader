@@ -11,7 +11,13 @@ plugins {
     id("com.android.library")
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)   // r1b: Room table for torrent records
+    alias(libs.plugins.room)
     alias(libs.plugins.license.report)
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 android {
@@ -69,6 +75,10 @@ dependencies {
     implementation(libs.libtorrent4j.android.arm64)
     implementation(libs.libtorrent4j.android.arm)
     implementation(libs.libtorrent4j.android.x64)
+
+    // r1b: torrent.db (torrent_meta). Same Room version as :downloads and :browser.
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

@@ -8,6 +8,66 @@ import org.junit.Test
 
 class MediaClassifierTest {
     @Test
+    fun viewerDiagnosticsAreTransientAndDoNotCreateDownloadCandidates() {
+        val report = ScriptReports.parse(
+            """{"t":"viewer","pages":2,"first":7,"last":8,"flags":"canvas,text,virtual,preview"}"""
+        )!!
+        val store = SnifferStore()
+        store.updateViewer(report.viewer, 10)
+        store.resetForNavigation(9)
+        assertEquals(ViewerSummary(2, 7, 8, setOf("canvas", "text", "virtual", "preview")), store.viewer)
+        assertEquals(0, store.size())
+        store.resetForNavigation(11)
+        assertNull(store.viewer)
+        assertNull(ScriptReports.parse("""{"t":"viewer","pages":-1}""")?.viewer)
+    }
+
+    @Test
+    fun citationMetadataMergesIntoNetworkDocument() {
+        val report = ScriptReports.parse(
+            """{"t":"doc","u":"https://books.example/1.pdf#page=3","title":"البحث/الأول","author":"A. Smith","pages":8,"mime":"application/pdf"}"""
+        )!!
+        val store = SnifferStore()
+        store.add("https://books.example/1.pdf", null, "", "", DetectionMethod.NETWORK_REQUEST, 0)
+        store.add(report.url, report.mime, "", "", DetectionMethod.DOCUMENT_ELEMENT, 1, document = report.document)
+        val item = store.snapshot().single()
+        assertEquals("البحث_الأول.pdf", item.documentName)
+        assertEquals("A. Smith", item.document?.author)
+        assertEquals(8, item.document?.pages)
+        assertEquals(1, store.documentCount())
+    }
+
+    @Test
+    fun untrustedLabelsCannotReplaceTheDocumentType() {
+        assertEquals("Book.apk.pdf", FileNames.documentName("https://library.example/export", "application/pdf", "Book.apk"))
+        assertEquals("Book.pdf", FileNames.documentName("https://library.example/book.PDF?x=7", null, "Book.pdf"))
+        val mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        assertEquals("Book.docx", FileNames.documentName("https://library.example/export", mime, "Book"))
+        assertEquals(null, ScriptReports.parse("""{"t":"doc","u":"https://books.example/1.pdf","pages":-2}""")?.document)
+        assertEquals(null, ScriptReports.parse("""{"t":"net","u":"https://books.example/1.pdf","title":"Other"}""")?.document)
+    }
+
+    @Test
+    fun documentsUseMimeOrExtensionWithoutCountingAsMedia() {
+        assertEquals(MediaKind.DOCUMENT, MediaClassifier.classify("https://library.example/download?id=1", "application/pdf; charset=binary"))
+        assertEquals(MediaKind.DOCUMENT, MediaClassifier.classify("https://library.example/guide.DOCX?download=1", "application/octet-stream"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("https://library.example/guide.pdf", "text/html"))
+        assertEquals(MediaKind.NONE, MediaClassifier.classify("blob:https://library.example/pdf", "application/pdf"))
+
+        val sniffer = SnifferStore()
+        val url = "https://library.example/guide.pdf"
+        sniffer.add(url, "application/pdf", "https://library.example", "Library", DetectionMethod.DOCUMENT_ELEMENT, 10)
+        sniffer.add("$url#page=2", "application/pdf", "https://library.example", "Library", DetectionMethod.NETWORK_REQUEST, 11)
+        assertEquals(1, sniffer.documentCount())
+        assertEquals(0, sniffer.badgeCount())
+        assertEquals(true, MediaFilter.DOCUMENTS.accepts(sniffer.snapshot().single()))
+
+        val report = ScriptReports.parse("""{"t":"doc","u":"https://library.example/download","mime":"application/pdf"}""")
+        assertEquals(MediaKind.DOCUMENT, report?.kind())
+        assertEquals(null, ScriptReports.parse("""{"t":"doc","u":"file:///sdcard/guide.pdf"}"""))
+    }
+
+    @Test
     fun byExtension() {
         assertEquals(MediaKind.HLS, MediaClassifier.classify("https://cdn.example/v/12/master.m3u8"))
         assertEquals(MediaKind.HLS, MediaClassifier.classify("https://cdn.example/v/master.M3U8?token=abc&x=1#t=3"))

@@ -3,6 +3,7 @@ package com.powerfast.torrent.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -96,6 +97,7 @@ fun TorrentSettingsSection(api: TorrentApi, onPickWatchFolder: (((String) -> Uni
         SwitchRow(stringResource(R.string.pft_set_utp), s.utp, { v -> update { it.copy(utp = v) } })
         SwitchRow(stringResource(R.string.pft_set_upnp), s.portMapping, { v -> update { it.copy(portMapping = v) } })
         SwitchRow(stringResource(R.string.pft_set_incoming), s.incomingConnections, { v -> update { it.copy(incomingConnections = v) } })
+        ListeningStatusRow(api)
         SwitchRow(stringResource(R.string.pft_set_random_port), s.randomPort, { v -> update { it.copy(randomPort = v) } })
         if (!s.randomPort) NumberField(R.string.pft_set_port, s.listenPort.toString()) { t -> t.toIntOrNull()?.takeIf { it in 1024..65535 }?.let { v -> update { it.copy(listenPort = v) } } }
         Text(stringResource(R.string.pft_set_proxy_note), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
@@ -106,6 +108,7 @@ fun TorrentSettingsSection(api: TorrentApi, onPickWatchFolder: (((String) -> Uni
         Choice(listOf(EncryptionMode.PREFER to R.string.pft_enc_prefer, EncryptionMode.REQUIRE to R.string.pft_enc_require,
             EncryptionMode.DISABLE to R.string.pft_enc_disable), s.encryption) { v -> update { it.copy(encryption = v) } }
         Text(stringResource(R.string.pft_set_ip_note), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
+        SiteProfilesSection(api)
     }
 }
 
@@ -120,7 +123,12 @@ private fun Section(title: Int) {
 
 @Composable
 private fun NumberField(label: Int, value: String, decimal: Boolean = false, onCommit: (String) -> Unit) {
-    var text by remember(value) { mutableStateOf(value) }
+    // Audit UI-6: remember(value) reset the field on every commit ("1." became "1.0", so typing 1.5 gave 1.05).
+    // Keep the typed text; take the stored value only when it means a different number.
+    var text by remember { mutableStateOf(value) }
+    androidx.compose.runtime.LaunchedEffect(value) {
+        if (text.toDoubleOrNull() != value.toDoubleOrNull()) text = value
+    }
     OutlinedTextField(
         value = text,
         onValueChange = { t ->
@@ -139,7 +147,7 @@ private fun <T> Choice(options: List<Pair<T, Int>>, selected: T, onSelect: (T) -
     Column(Modifier.padding(horizontal = 8.dp)) {
         options.forEach { (v, label) ->
             Row(
-                Modifier.fillMaxWidth().selectable(selected = v == selected, role = Role.RadioButton, onClick = { onSelect(v) }).padding(8.dp),
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected = v == selected, role = Role.RadioButton, onClick = { onSelect(v) }).padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RadioButton(selected = v == selected, onClick = null)

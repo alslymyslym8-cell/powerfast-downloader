@@ -332,7 +332,7 @@
     <string name="settings_torrent">Torrent settings</string>
     <string name="settings_torrent_note">Seeding, limits, trackers, watch folder</string>
     <string name="settings_browser">Built-in browser</string>
-    <string name="settings_browser_note">Open the browser to catch links and media</string>
+    <string name="settings_browser_note">Search engine, tabs, site permissions and capture</string>
     <string name="settings_overlay">Floating progress window</string>
     <string name="settings_overlay_note">Shows download progress over other apps</string>
     <string name="streams_title">Streams (HLS / DASH)</string>
@@ -349,4 +349,17 @@
     <string name="stream_parts">%1$s of %2$s parts</string>
     <string name="stream_reading">Reading the stream…</string>
     <string name="stream_added">Stream download started: %1$s</string>
+    <string name="recover_browser">Find a replacement in the browser</string>
+    <string name="images_pdf">Images to PDF or text</string>
+    <string name="images_pdf_note">Choose images in page order to create a PDF or extract Arabic and English text on this device.</string>
+    <string name="ocr_extract">Extract text (OCR)</string>
+    <string name="ocr_failed">Could not extract text. Try another image.</string>
+    <string name="ocr_empty">No readable text found.</string>
+    <string name="ocr_save">Save text as TXT</string>
+    <string name="ocr_saved">Text saved.</string>
+    <string name="ocr_save_failed">Could not save text.</string>
+    <string name="images_pick">Select images</string>
+    <string name="images_save">Save PDF (%1$d pages)</string>
+    <string name="images_saved">PDF saved</string>
+    <string name="images_failed">Could not create the PDF. Check the images and available space.</string>
 </resources>

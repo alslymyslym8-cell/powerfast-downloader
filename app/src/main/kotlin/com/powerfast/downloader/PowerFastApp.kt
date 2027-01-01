@@ -47,11 +47,15 @@ class PowerFastApp : Application(), BrowserHost {
             BrowserDeps.host = this
             return
         }
+        if (Build.VERSION.SDK_INT >= 28) android.webkit.WebView.setDataDirectorySuffix("browser")
         // Real download service (:downloads). The in-memory demo stays available for UI work only.
-        AppGraph.api = Downloads.api(this)
+        // R1a Team C: the service behind a decorator for the add-time rules (site profiles, folders, list position).
+        AppGraph.api = com.powerfast.downloader.r1ac.R1acApp.init(this, Downloads.api(this))
         AppGraph.torrentWork = TorrentWork(this).also { Downloads.register(this, it) }
         AppGraph.streams = StreamsHost(this).also { Downloads.register(this, it.hostedWork) }
         BrowserDeps.host = this
+        // r1b (C-0176): the floating window also lists torrents and stream jobs.
+        BrowserDeps.extraTransfers = com.powerfast.downloader.integration.OverlayTransfers.flow(AppGraph.torrentWork.engine.torrents, AppGraph.streams.entries)
         // FR-221 floating window: start or stop the overlay service according to its saved setting.
         runCatching { OverlayControl.sync(this) }
         // R1a team B: completion actions, link-handler switch, clipboard offer, digit style.
@@ -62,7 +66,11 @@ class PowerFastApp : Application(), BrowserHost {
 
     /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */
     override fun browserDownloads(context: Context): DownloadsApi? =
-        if (isBrowserProcess(this)) BrowserBridgeClient.get(context) else AppGraph.api
+        if (isBrowserProcess(this)) BrowserBridgeClient.get(context) else com.powerfast.downloader.integration.LocalBrowserDownloads(context, AppGraph.api)
+
+    override fun browserIntent(context: Context, url: String?): android.content.Intent =
+        android.content.Intent(context, MainActivity::class.java).setAction(MainActivity.ACTION_OPEN_BROWSER)
+            .apply { if (url != null) data = android.net.Uri.parse(url) }
 
     companion object {
         fun processName(context: Context): String? =

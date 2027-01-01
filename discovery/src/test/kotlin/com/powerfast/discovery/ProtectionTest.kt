@@ -121,6 +121,18 @@ class ProtectionTest {
     }
 
     @Test
+    fun strayChallengeOnADeliveredFileIsNotARefusal() {
+        // bug-discovery 0.3.0: some servers send WWW-Authenticate with every answer; a 2xx answer delivered the file.
+        val zip = Fixtures.zipOf("a.txt", "b.txt")
+        for (status in listOf(200, 206)) {
+            val id = identify(zip, url = "https://example.org/f.zip", status = status, headers = h("WWW-Authenticate" to "Negotiate", "Content-Type" to "application/zip"))
+            assertFalse(id.protection.primary == ProtectionClass.AUTHENTICATION_REQUIRED, "status $status")
+        }
+        val challenged = identify(zip, url = "https://example.org/f.zip", status = 500, headers = h("WWW-Authenticate" to "Basic"))
+        assertEquals(ProtectionClass.AUTHENTICATION_REQUIRED, challenged.protection.primary)
+    }
+
+    @Test
     fun unsupportedEncryption() {
         val id = identify(utf8(hlsKey("AES-512-XYZ")))
         assertEquals(ProtectionClass.UNSUPPORTED_ENCRYPTION, id.protection.primary)

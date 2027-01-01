@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :media declares no service and no permission. Long operations run inside the host the app passes
+  as MediaWorkHost; the app's own foreground service must declare
+  android:foregroundServiceType="mediaProcessing" (Android 15+, ADR-005) — see MediaForeground.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

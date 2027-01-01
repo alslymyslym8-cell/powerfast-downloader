@@ -14,7 +14,12 @@ enum class SearchEngine(val id: String, val label: String, val template: String)
     CUSTOM("custom", "Custom", "");
 
     companion object {
-        fun byId(id: String?): SearchEngine = entries.firstOrNull { it.id == id } ?: DUCKDUCKGO
+        fun byId(id: String?): SearchEngine = entries.firstOrNull { it.id == id } ?: GOOGLE
+
+        fun fromPreferences(id: String?, legacy: Boolean): SearchEngine {
+            // Previous builds saved the default alongside unrelated settings changes.
+            return if (legacy && id == DUCKDUCKGO.id) GOOGLE else byId(id)
+        }
     }
 }
 

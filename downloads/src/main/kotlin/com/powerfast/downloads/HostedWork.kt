@@ -33,6 +33,14 @@ interface HostedWork {
 
     /** Settings.proxy at registration and on every change (ADR-019, fail-closed in the engine). */
     suspend fun onProxy(proxy: String?)
+
+    // ---- added by r1b (defaults keep older adapters compiling) ----
+
+    /** Transfers this work is running now; added to the count in the foreground notification. */
+    fun activeCount(): Int = 0
+
+    /** Download speed of this work in bytes per second; added to the speed in the foreground notification. */
+    fun bytesPerSecond(): Long = 0L
 }
 
 /** A file published to public Download/PowerFast by the same [com.powerfast.downloads.storage.Publisher] as HTTP downloads. */

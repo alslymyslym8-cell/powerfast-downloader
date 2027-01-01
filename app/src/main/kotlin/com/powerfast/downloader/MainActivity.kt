@@ -17,17 +17,27 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * also works below Android 13. Shared and opened links arrive here (B-0001, B-0003) and open the add sheet;
  * magnet: links and .torrent files open the torrent add dialog; streams from the browser open the quality picker.
  */
+class BrowserOpenRequest(val url: String?)
+
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var browser: com.powerfast.browser.ui.BrowserSession
+    private val browserRequest = MutableStateFlow<BrowserOpenRequest?>(null)
     private val captured = MutableStateFlow<CaptureRequest?>(null)
     private val incoming = MutableStateFlow<Incoming?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) handle(intent)
+        browser = com.powerfast.browser.ui.BrowserSession(this, edgeToEdge = true)
+        // Reopened from Recents: the system replays the intent that first created the task (a share, a magnet, a
+        // stream hand-off). It was handled then; handling it again would reopen an old sheet (audit ANDROID-5).
+        if (savedInstanceState == null && !launchedFromHistory(intent)) handle(intent)
         setContent {
             AppRoot(
+                browser = browser,
+                browserRequest = browserRequest,
+                onBrowserConsumed = { browserRequest.value = null },
                 captured = captured,
                 onCaptureConsumed = { captured.value = null },
                 incoming = incoming,
@@ -42,10 +52,44 @@ class MainActivity : AppCompatActivity() {
         handle(intent)
     }
 
+    override fun onResume() {
+        super.onResume()
+        browser.setResumed(true)
+    }
+
+    override fun onPause() {
+        browser.setResumed(false)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        browser.destroy(isFinishing)
+        super.onDestroy()
+    }
+
     private fun handle(intent: Intent?) {
+        if (intent?.action == ACTION_OPEN_BROWSER ||
+            intent?.action == com.powerfast.downloads.r1ac.R1acActions.OPEN_BROWSER) {
+            val url = intent.dataString?.takeIf { it.length < 8192 && com.powerfast.browser.logic.Urls.isHttp(it) }
+            browserRequest.value = BrowserOpenRequest(url)
+            return
+        }
         // Tapped update notification: open the update sheet.
         if (com.powerfast.downloader.integration.AppUpdater.consumeShowRequest(intent)) return
-        val r1b = IncomingCapture.fromIntent(intent)
+        // Integration R1 (B-0002 / C-0447, audit S-13): the one SEND_MULTIPLE filter is here; team B's batch screen
+        // (links and shared link-list files, sort, de-duplicate, confirm) shows it. R1abActivity is not exported.
+        if (intent?.action == Intent.ACTION_SEND_MULTIPLE) {
+            val forward = Intent(intent).setClass(this, com.powerfast.downloader.r1ab.R1abActivity::class.java)
+                .putExtra(com.powerfast.downloader.r1ab.R1ab.EXTRA_ROUTE, com.powerfast.downloader.r1ab.R1ab.ROUTE_BATCH)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            forward.setPackage(null)
+            runCatching { startActivity(forward) }
+            return
+        }
+        // R1a Team C: notification commands, the tile, the add API with extras, several shared links.
+        if (com.powerfast.downloader.r1ac.R1acIntents.handle(this, intent)) return
+        val debuggable = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val r1b = IncomingCapture.fromIntent(intent, debuggable)
         if (r1b != null) {
             incoming.value = r1b
             return
@@ -56,6 +100,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        const val ACTION_OPEN_BROWSER = "com.powerfast.downloader.action.OPEN_BROWSER_TAB"
+        fun launchedFromHistory(intent: Intent?): Boolean =
+            intent != null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+
         /** From the browser bridge (main process): open the quality picker for a handed-over HLS/DASH link. */
         const val ACTION_PICK_STREAM = "com.powerfast.downloader.action.PICK_STREAM"
         const val EXTRA_STREAM_TOKEN = "stream_token"

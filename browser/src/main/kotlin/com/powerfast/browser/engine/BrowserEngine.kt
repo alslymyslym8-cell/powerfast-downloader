@@ -17,6 +17,9 @@ interface BrowserEngine {
     /** WebView proxy override from ProxyResolver / Settings.proxy (ADR-019). Callback false = not applied (fail closed). */
     fun setProxy(rule: String?, onResult: (Boolean) -> Unit)
 
+    /** ADR-019: refuse every request until the next successful [setProxy] (the proxy setting is unknown). */
+    fun blockAllRequests()
+
     /** Cookie export for one origin, used only after per-site consent (ADR-008 consequence 2). */
     fun cookiesFor(url: String, incognito: Boolean): String?
 
@@ -27,6 +30,12 @@ interface BrowserEngine {
     fun clearIncognitoData(onDone: () -> Unit)
 
     val defaultUserAgent: String?
+
+    /**
+     * Requests made by service workers never reach a tab's WebViewClient (BUG-BROWSER-0.3.0 #4). They are
+     * reported to this listener (the selected tab's) for ad blocking, fail-closed proxy and the sniffer.
+     */
+    fun setServiceWorkerListener(listener: EngineTabListener?) {}
 }
 
 data class EngineCapabilities(
@@ -53,6 +62,7 @@ class EngineUnavailableException(message: String, cause: Throwable? = null) : Ex
 interface EngineTab {
     val id: String
     val view: View
+    val hasCertificate: Boolean get() = false
     val incognito: Boolean
     fun load(url: String)
     fun goBack()
@@ -71,7 +81,8 @@ interface EngineTab {
     fun destroy()
 }
 
-data class HitInfo(val linkUrl: String?, val imageUrl: String?, val pageUrl: String?)
+/** What a long press hit. [mediaUrl]: a `<video>`/`<audio>` source found by the script hit test (http(s) or blob:). */
+data class HitInfo(val linkUrl: String?, val imageUrl: String?, val pageUrl: String?, val mediaUrl: String? = null)
 
 data class DownloadInfo(
     val url: String,

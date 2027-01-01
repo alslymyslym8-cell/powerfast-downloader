@@ -26,22 +26,52 @@ class DownloadsService : Service(), HostManager.Host {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val rt = Downloads.runtime(this)
-        try {
+        // Promote before opening the runtime or resolving actions for the full notification.
+        val promoted = try {
             val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
-            ServiceCompat.startForeground(this, Notifier.FOREGROUND_ID, rt.notifier.foreground(rt.activeCount(), 0), type)
-        } catch (e: Exception) {
-            // Restricted start (e.g. ForegroundServiceStartNotAllowedException): no foreground, no crash; a job takes over.
-            rt.hosts.onForegroundStartFailed()
+            ServiceCompat.startForeground(this, Notifier.FOREGROUND_ID, minimalNotification(), type)
+            true
+        } catch (_: Exception) {
+            false
+        }
+        val rt = try {
+            Downloads.runtime(this)
+        } catch (_: Exception) {
+            null
+        }
+        if (!promoted) {
+            rt?.hosts?.onForegroundStartFailed()
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
+        if (rt == null) {
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
             return START_NOT_STICKY
         }
+        runCatching { rt.notifier.updateForeground(rt.activeCount(), 0) }
         rt.notifier.clearContinueNotice()
         if (!attached) {
             attached = true
             rt.hosts.attach(this)
         }
         return START_STICKY
+    }
+
+    /** A notification that needs nothing but a channel, for the start path when the normal one cannot be built. */
+    private fun minimalNotification(): android.app.Notification {
+        if (Build.VERSION.SDK_INT >= 26) {
+            val nm = getSystemService(android.app.NotificationManager::class.java)
+            if (nm.getNotificationChannel(Notifier.CH_SERVICE) == null) {
+                nm.createNotificationChannel(android.app.NotificationChannel(Notifier.CH_SERVICE, getString(com.powerfast.downloads.R.string.pf_channel_service), android.app.NotificationManager.IMPORTANCE_LOW))
+            }
+        }
+        return android.app.Notification.Builder(this, Notifier.CH_SERVICE)
+            .setContentTitle(getString(com.powerfast.downloads.R.string.pf_service_title))
+            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .build()
     }
 
     override fun release() {

@@ -15,7 +15,6 @@
     <string name="r1ab_entry_more_links">عدة روابط وخيارات أخرى</string>
     <string name="r1ab_open_in_browser">فتح الصفحة في المتصفح المدمج</string>
     <string name="r1ab_html_note">هذا الرابط يعرض صفحة ويب وليس ملفاً. افتح الصفحة لتحصل على الرابط المباشر.</string>
-    <string name="r1ab_tile_label">إضافة تنزيل</string>
     <string name="r1ab_share_browser_label">فتح في متصفح PowerFast</string>
     <string name="r1ab_batch_share_label">تنزيل الروابط بـ PowerFast</string>
     <string name="r1ab_shortcut_batch_short">عدة روابط</string>

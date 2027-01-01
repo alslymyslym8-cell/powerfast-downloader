@@ -120,6 +120,41 @@ class ProtectionTest {
     }
 
     @Test
+    fun liveMasterOffersOnlyAValidSourcePageWithoutStartingSegments() {
+        TestHttpServer().use { s ->
+            s.put("/master.m3u8", "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nvariant.m3u8\n")
+            s.put("/variant.m3u8", "#EXTM3U\n#EXT-X-TARGETDURATION:3\n#EXTINF:3,\na.ts\n")
+            val manifest = StreamResolver(OkHttpTransport(OkHttpClient())).probe(s.url("/master.m3u8"))
+            assertEquals(RefusalReason.LIVE_NOT_SUPPORTED, manifest.refusal?.reason)
+            assertEquals(0, s.hitCount("/a.ts"))
+            assertFalse(manifest.downloadable)
+            val source = "https://example.net/watch?id=12"
+            val headers = mapOf("referer" to "$source#time", "Cookie" to "unused")
+            assertEquals(source, manifest.liveSourcePage(headers).toString())
+            assertNull(manifest.copy(live = false).liveSourcePage(headers))
+            assertNull(manifest.liveSourcePage(emptyMap()))
+            for (ref in listOf("javascript:test", "file:///tmp/show", "https://u:p@example.net", "https://example.net/movie.mpd?x=1", s.url("/master.m3u8"))) {
+                assertNull(manifest.liveSourcePage(mapOf("Referer" to ref)))
+            }
+        }
+    }
+
+    @Test
+    fun liveClipUsesCompleteSegmentsWithinSelectedLimit() {
+        TestHttpServer().use { server ->
+            val segments = (1..20).joinToString("") { "#EXTINF:5,\n$it.ts\n" }
+            server.put("/live.m3u8", "#EXTM3U\n#EXT-X-TARGETDURATION:5\n$segments")
+            val resolver = StreamResolver(OkHttpTransport(OkHttpClient()))
+            val manifest = resolver.probe(server.url("/live.m3u8"))
+            fun count(seconds: Int) = resolver.planLiveClip(manifest, maxSeconds = seconds).tracks.single().segments.size
+            assertEquals(3, count(16))
+            assertEquals(12, count(60))
+            assertEquals(20, count(300))
+            assertThrows<IllegalArgumentException> { count(301) }
+        }
+    }
+
+    @Test
     fun liveRefusedAndExpiredOrAuthDetected() {
         TestHttpServer().use { s ->
             s.put("/live.m3u8", "#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXTINF:2,\na.ts\n#EXTINF:2,\nb.ts\n")

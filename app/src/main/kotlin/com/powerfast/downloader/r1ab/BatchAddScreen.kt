@@ -72,6 +72,12 @@ private const val MAX_FILE_BYTES = 2 * 1024 * 1024
 
 /** Reads a link-list file through the content resolver (A-0208: no storage permission), at most 2 MiB. */
 internal fun readLinkFile(context: Context, uri: Uri): String? = runCatching {
+    // SECURITY: a file:// URI from another app must not make us read our own private files.
+    if (uri.scheme.equals("file", ignoreCase = true)) {
+        val path = java.io.File(uri.path ?: return@runCatching null).canonicalPath
+        val own = java.io.File(context.applicationInfo.dataDir).canonicalPath
+        if (path == own || path.startsWith(own + java.io.File.separator)) return@runCatching null
+    }
     context.contentResolver.openInputStream(uri)?.use { input ->
         val out = java.io.ByteArrayOutputStream()
         val buf = ByteArray(16 * 1024)
@@ -97,8 +103,7 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
     val api = remember { R1ab.extras(context) }
     val o by api.options.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val arabic = o.numerals == "arabic"
-    fun n(v: Int): String = Numerals.localize(v.toString(), arabic)
+    fun n(v: Int): String = com.powerfast.downloader.ui.common.Fmt.num(v) // D-118: Team C's digit style
 
     var text by rememberSaveable { mutableStateOf("") }
     var names by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
@@ -229,7 +234,8 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
         Text(
             "Download/PowerFast" + when {
                 effectiveFolder != null && effectiveFolder.isNotEmpty() -> "/$effectiveFolder"
-                effectiveFolder == null && o.catalogByType -> "/" + stringResource(R.string.r1ab_folder_by_type)
+                // D-118: Team C's cataloguing decides the type folder.
+                effectiveFolder == null && com.powerfast.downloads.r1ac.R1acStore.cataloguing(context) -> "/" + stringResource(R.string.r1ab_folder_by_type)
                 effectiveFolder == null && o.defaultFolder.isNotEmpty() -> "/${o.defaultFolder}"
                 else -> ""
             },
@@ -245,8 +251,10 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = folder == null, onClick = { folder = null }, label = { Text(stringResource(R.string.r1ab_folder_default)) })
-            Categories.Category.entries.forEach { c ->
-                FilterChip(selected = folder == c.folder, onClick = { folder = c.folder }, label = { Text(categoryLabel(c)) })
+            // D-118: the chips are Team C's categories (custom ones first, then the built-in list and "Others").
+            val cats = remember { com.powerfast.downloads.r1ac.R1acStore.customCategories(context) + com.powerfast.downloads.r1ac.Categories.builtIn + com.powerfast.downloads.r1ac.Categories.others }
+            cats.forEach { c ->
+                FilterChip(selected = folder == c.folder, onClick = { folder = c.folder }, label = { Text(com.powerfast.downloader.r1ac.categoryName(context, c)) })
             }
         }
         if (o.recentFolders.isNotEmpty()) {
@@ -344,10 +352,22 @@ fun BatchAddScreen(intent: Intent?, settings: Settings, onBack: () -> Unit) {
                         var skipped = 0
                         var failed = 0
                         progress = 0 to todo.size
+                        var pickerOpened = false
                         for ((i, line) in todo.withIndex()) {
                             if (!isActive) break
                             val url = line.url ?: continue
                             try {
+                                // Integration R1 (bug-streams open point): an HLS/DASH link never skips the quality picker.
+                                // The first one opens the picker; later ones are queued and end as "Choose quality" in
+                                // Details (bug-discovery STREAM_DETAIL), never as a plain playlist file.
+                                if (line.kind != LinkLines.Kind.MAGNET && !pickerOpened &&
+                                    com.powerfast.downloader.integration.StreamHandoff.isManifest(url, null, line.fileName)) {
+                                    com.powerfast.downloader.integration.StreamHandoff.openPicker(context, com.powerfast.downloader.integration.StreamHandoff.Pending(url, request(url).headers, line.fileName))
+                                    pickerOpened = true
+                                    added++
+                                    progress = (i + 1) to todo.size
+                                    continue
+                                }
                                 if (line.kind == LinkLines.Kind.MAGNET) AppGraph.torrents.add(TorrentSource.Magnet(url)) else api.add(request(url), options)
                                 added++
                             } catch (e: DuplicateLinkException) {

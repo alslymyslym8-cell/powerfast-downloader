@@ -2,8 +2,11 @@ package com.powerfast.browser.logic
 
 import java.net.URI
 
+/** Bounded, untrusted metadata declared by the HTML page for a linked document. */
+data class DocumentInfo(val title: String?, val author: String?, val pages: Int?)
+
 /** How an item was found (D-105 §6.5 "Detection method"). */
-enum class DetectionMethod { NETWORK_REQUEST, MEDIA_ELEMENT, FETCH_XHR, DOWNLOAD_LISTENER, MANIFEST, BYTE_RANGE, SOURCE_BUFFER }
+enum class DetectionMethod { NETWORK_REQUEST, MEDIA_ELEMENT, FETCH_XHR, DOWNLOAD_LISTENER, MANIFEST, BYTE_RANGE, SOURCE_BUFFER, DOCUMENT_ELEMENT }
 
 /** Role of an item inside its group (D-105 §6.3 correlation). */
 enum class MediaRole { MAIN, VARIANT, AUDIO_TRACK, SUBTITLE_TRACK, PREVIEW }
@@ -36,6 +39,7 @@ data class CapturedItem(
     val segmentCount: Int = 0,
     val rangeRequests: Int = 0,
     val sourceBufferCodecs: Set<String> = emptySet(),
+    val document: DocumentInfo? = null,
 ) {
     /** D-105 §7.5 class. */
     val drmClass: DrmClass get() = when {
@@ -53,6 +57,7 @@ data class CapturedItem(
 
     val isLive: Boolean get() = manifest?.isLive == true
     val qualityLabel: String? get() = manifest?.bestHeight?.let { "${it}p" } ?: height?.takeIf { it > 0 }?.let { "${it}p" }
+    val documentName: String? get() = if (kind == MediaKind.DOCUMENT) FileNames.documentName(url, mimeType, document?.title) else null
     val displaySize: Long? get() = sizeBytes ?: manifest?.estimatedBytes
     val protocol: String get() = (if (url.startsWith("https", true)) "HTTPS" else "HTTP") + when (kind) { MediaKind.HLS -> " · HLS"; MediaKind.DASH -> " · DASH"; else -> "" }
     val container: String? get() = Containers.of(url, mimeType, kind)
@@ -70,7 +75,7 @@ data class CapturedItem(
 }
 
 /** Filters of the media panel (D-105 §6.5). */
-enum class MediaFilter { ALL_MEDIA, VIDEO, AUDIO, SUBTITLES, IMAGES, MANIFESTS, OTHER;
+enum class MediaFilter { ALL_MEDIA, VIDEO, AUDIO, SUBTITLES, IMAGES, MANIFESTS, DOCUMENTS, OTHER;
     fun accepts(i: CapturedItem): Boolean = when (this) {
         ALL_MEDIA -> i.kind.isMedia && i.role != MediaRole.PREVIEW
         VIDEO -> (i.kind == MediaKind.VIDEO || (i.kind.isManifest && !i.audioOnly))
@@ -78,6 +83,7 @@ enum class MediaFilter { ALL_MEDIA, VIDEO, AUDIO, SUBTITLES, IMAGES, MANIFESTS, 
         SUBTITLES -> i.kind == MediaKind.SUBTITLE || i.role == MediaRole.SUBTITLE_TRACK
         IMAGES -> i.kind == MediaKind.IMAGE
         MANIFESTS -> i.kind.isManifest
+        DOCUMENTS -> i.kind == MediaKind.DOCUMENT
         OTHER -> i.kind == MediaKind.FILE || i.role == MediaRole.PREVIEW
     }
 }
@@ -106,6 +112,15 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
         private set
     var blobMediaSeen: Boolean = false
         private set
+    var viewer: ViewerSummary? = null
+        private set
+    private var viewerAtMillis = 0L
+
+    @Synchronized fun updateViewer(summary: ViewerSummary?, now: Long) {
+        viewer = summary
+        viewerAtMillis = now
+    }
+
     private val pageCodecs = LinkedHashSet<String>()
 
     @Synchronized fun snapshot(): List<CapturedItem> = items.values.toList()
@@ -114,13 +129,38 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
     @Synchronized fun offerableCount(): Int = items.values.count { it.parentUrl == null && it.kind.isMedia && it.role != MediaRole.PREVIEW && it.downloadable }
     /** Badge count (B-0198): media groups found, protected ones included (they are shown, not offered). */
     @Synchronized fun badgeCount(): Int = items.values.count { it.parentUrl == null && it.kind.isMedia && it.role != MediaRole.PREVIEW }
+    @Synchronized fun documentCount(): Int = items.values.count { it.kind == MediaKind.DOCUMENT }
     @Synchronized fun size(): Int = items.size
     @Synchronized fun segmentTotal(): Int = orphanSegments + items.values.sumOf { it.segmentCount }
     @Synchronized fun codecsSeen(): Set<String> = pageCodecs.toSet()
 
+    /** When EME was last seen (millis); kept by [resetForNavigation] if it belongs to the new page. */
+    private var emeAtMillis: Long = 0
+
     @Synchronized
     fun clear() {
-        items.clear(); childOf.clear(); orphanSegments = 0; pageUsesEme = false; emeSystems = emptySet(); mseSeen = false; blobMediaSeen = false; pageCodecs.clear()
+        viewer = null
+        items.clear(); childOf.clear(); orphanSegments = 0; pageUsesEme = false; emeSystems = emptySet(); emeAtMillis = 0; mseSeen = false; blobMediaSeen = false; pageCodecs.clear()
+    }
+
+    /**
+     * A new main-frame page started (BUG-BROWSER-0.3.0 #3). WebView reports `onPageStarted` on the main thread
+     * after the new document already began loading, so its first media requests and script reports can arrive
+     * before it. Clearing everything there dropped them. Instead, everything first seen at or after
+     * [navigationStartMillis] (the moment the main-frame request was observed) is kept, and older entries go.
+     * EME seen on the new page is kept as well, so its media stays refused (NFR-LEG-01).
+     */
+    @Synchronized
+    fun resetForNavigation(navigationStartMillis: Long) {
+        val keep = items.filterValues { it.firstSeenMillis >= navigationStartMillis }
+        val emeKept = pageUsesEme && emeAtMillis >= navigationStartMillis
+        val systems = emeSystems
+        val recentViewer = viewer.takeIf { viewerAtMillis >= navigationStartMillis }
+        clear()
+        viewer = recentViewer
+        items.putAll(keep)
+        for (v in keep.values) if (v.parentUrl != null) childOf[v.url] = v.parentUrl to v.role
+        if (emeKept) { pageUsesEme = true; emeSystems = systems; emeAtMillis = navigationStartMillis }
     }
 
     /** Collapses byte-range variants of one file ("…?range=0-1000", "…&bytes=…") into one key. */
@@ -152,6 +192,7 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
         inFrame: Boolean = false,
         hasRangeHeader: Boolean = false,
         forceKind: MediaKind? = null,
+        document: DocumentInfo? = null,
     ): Boolean {
         val kind = forceKind ?: MediaClassifier.classify(url, mimeType)
         if (kind == MediaKind.SEGMENT) { attributeSegment(url); return false }
@@ -162,14 +203,21 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
         val existing = items[key]
         if (existing != null) {
             val merged = existing.copy(
-                mimeType = existing.mimeType ?: mimeType,
+                mimeType = existing.mimeType?.takeIf { it.isNotBlank() } ?: mimeType,
+                document = if (existing.kind == MediaKind.DOCUMENT && document != null) {
+                    DocumentInfo(
+                        existing.document?.title ?: document.title,
+                        existing.document?.author ?: document.author,
+                        existing.document?.pages ?: document.pages,
+                    )
+                } else existing.document,
                 sizeBytes = existing.sizeBytes ?: sizeBytes,
                 methods = existing.methods + m,
                 rangeRequests = existing.rangeRequests + if (ranged) 1 else 0,
             )
             if (merged == existing) return false
             items[key] = merged
-            return merged.methods != existing.methods || merged.sizeBytes != existing.sizeBytes || merged.mimeType != existing.mimeType
+            return merged.document != existing.document || merged.methods != existing.methods || merged.sizeBytes != existing.sizeBytes || merged.mimeType != existing.mimeType
         }
         if (kind == MediaKind.IMAGE && items.values.count { it.kind == MediaKind.IMAGE } >= maxImages) return false
         if (items.size >= maxItems) items.remove(items.keys.first())
@@ -177,6 +225,7 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
         val role = link?.second ?: if (PREVIEW.containsMatchIn(url.substringBefore('?'))) MediaRole.PREVIEW else if (kind == MediaKind.SUBTITLE) MediaRole.SUBTITLE_TRACK else MediaRole.MAIN
         items[key] = CapturedItem(
             url = key, kind = kind, mimeType = mimeType, sizeBytes = sizeBytes, pageUrl = pageUrl, pageTitle = pageTitle,
+            document = document.takeIf { kind == MediaKind.DOCUMENT },
             methods = m, firstSeenMillis = nowMillis, inFrame = inFrame,
             protection = if (pageUsesEme && kind.isMedia) Protection.DRM else Protection.NONE,
             drmSystems = if (pageUsesEme && kind.isMedia) emeSystems else emptySet(),
@@ -260,7 +309,8 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
 
     /** EME observed on this page: every media item (now and later) is protected and needs a licence. */
     @Synchronized
-    fun markEme(keySystem: String?): Boolean {
+    fun markEme(keySystem: String?, nowMillis: Long = System.currentTimeMillis()): Boolean {
+        emeAtMillis = maxOf(emeAtMillis, nowMillis)
         val name = keySystem?.takeIf { it.isNotBlank() && it != "setMediaKeys" && it != "encrypted" }?.let { ManifestInspector.systemName(it) }
         val changed = !pageUsesEme || (name != null && name !in emeSystems)
         pageUsesEme = true
@@ -285,11 +335,35 @@ class SnifferStore(private val maxItems: Int = 300, private val maxImages: Int =
     }
 }
 
+data class ViewerSummary(val pages: Int, val first: Int?, val last: Int?, val flags: Set<String>)
+
 /** One message from the injected page script (assets/pf_sniffer.js). */
-data class ScriptReport(val type: String, val url: String, val keySystem: String?, val mime: String?, val width: Int?, val height: Int?, val duration: Double?)
+data class ScriptReport(
+    val type: String, val url: String, val keySystem: String?, val mime: String?, val width: Int?, val height: Int?, val duration: Double?,
+    /** "video" / "audio" when the report comes from a media element (BUG-BROWSER-0.3.0 #2). */
+    val tag: String? = null,
+    val document: DocumentInfo? = null,
+    val viewer: ViewerSummary? = null,
+) {
+    /**
+     * Kind of the reported resource. A `<video>`/`<audio>` element's own source is a whole playable resource,
+     * so an URL without a media extension (".../stream?id=1", signed CDN links) is still video or audio; before
+     * 0.3.1 such URLs classified as NONE and were silently dropped. Manifests and images keep their own kind.
+     */
+    fun kind(): MediaKind {
+        val k = MediaClassifier.classify(url, mime)
+        if (type != "el" && type != "meta") return k
+        if (k.isManifest || k == MediaKind.VIDEO || k == MediaKind.AUDIO || k == MediaKind.SUBTITLE) return k
+        return when (tag) {
+            "video" -> MediaKind.VIDEO
+            "audio" -> MediaKind.AUDIO
+            else -> k
+        }
+    }
+}
 
 object ScriptReports {
-    private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb")
+    private val TYPES = setOf("eme", "mse", "net", "el", "meta", "blob", "sb", "doc", "viewer")
 
     /** Minimal JSON-object reader for the flat messages our script sends; anything else is dropped. */
     fun parse(json: String): ScriptReport? {
@@ -300,11 +374,27 @@ object ScriptReports {
         val type = map["t"] ?: return null
         if (type !in TYPES) return null
         val url = map["u"].orEmpty()
-        if (type in setOf("net", "el", "meta")) {
+        if (type in setOf("net", "el", "meta", "doc")) {
             val l = url.lowercase()
             if (!(l.startsWith("http://") || l.startsWith("https://")) || url.length > 4096) return null
         }
-        return ScriptReport(type, url, map["ks"]?.take(100), map["mime"]?.take(200), map["w"]?.toDoubleOrNull()?.toInt(), map["h"]?.toDoubleOrNull()?.toInt(), map["d"]?.toDoubleOrNull())
+        if (type == "viewer") {
+            fun number(key: String) = map[key]?.toIntOrNull()?.takeIf { it in 1..100000 }
+            val pages = number("pages")
+            val first = number("first")
+            val last = number("last")?.takeIf { first != null && it >= first }
+            val flags = map["flags"].orEmpty().take(100).split(',').toSet()
+            val summary = pages?.let { ViewerSummary(it, first, last, flags) }
+            return ScriptReport(type, "", null, null, null, null, null, viewer = summary)
+        }
+        val tag = map["tag"]?.lowercase()?.takeIf { it == "video" || it == "audio" }
+        fun metadata(key: String): String? = map[key]?.trim()?.takeIf { it.isNotBlank() && it != "null" }
+            ?.take(160)?.let(FileNames::sanitize)
+        val document = if (type == "doc") {
+            DocumentInfo(metadata("title"), metadata("author"), map["pages"]?.toIntOrNull()?.takeIf { it in 1..100000 })
+                .takeIf { it.title != null || it.author != null || it.pages != null }
+        } else null
+        return ScriptReport(type, url, map["ks"]?.take(100), map["mime"]?.take(200), map["w"]?.toDoubleOrNull()?.toInt(), map["h"]?.toDoubleOrNull()?.toInt(), map["d"]?.toDoubleOrNull(), tag, document)
     }
 
     private fun unescape(s: String): String {

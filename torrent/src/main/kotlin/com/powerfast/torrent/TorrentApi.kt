@@ -210,6 +210,10 @@ data class EngineStatus(
     val downloadRate: Long = 0,
     val uploadRate: Long = 0,
     val libtorrentVersion: String? = null,
+    /** ADM-0226: why the listening socket could not be opened (null when it is open or not wanted). Added by r1b. */
+    val listenError: String? = null,
+    /** ADM-0226: false when incoming connections are off (setting, or a proxy is in use). Added by r1b. */
+    val incomingWanted: Boolean = true,
 )
 
 /** Everything the UI may ask of the torrent engine. */
@@ -246,6 +250,30 @@ interface TorrentApi {
 
     /** Content URI or path of the published folder/file; null until completed and published. */
     suspend fun openTarget(id: String): String?
+
+    // ---- added by r1b (defaults keep other implementations compiling) ----
+
+    /** Site profiles for torrents (A-0391), in match order. */
+    val siteProfiles: Flow<List<com.powerfast.torrent.logic.TorrentSiteProfile>>
+        get() = kotlinx.coroutines.flow.flowOf(emptyList())
+
+    suspend fun setSiteProfiles(profiles: List<com.powerfast.torrent.logic.TorrentSiteProfile>) {}
+}
+
+/**
+ * Where finished torrent files are published (r1b). The default is [com.powerfast.torrent.android.TorrentPublisher];
+ * the app passes one backed by the shared Publisher of the downloads module so that torrents and HTTP downloads
+ * land in Download/PowerFast by the same rules.
+ */
+interface TorrentFilePublisher {
+    /** One file: [source] on disk (kept: libtorrent seeds from it), [relativePath] already sanitised. */
+    data class Item(val source: java.io.File, val relativePath: String)
+
+    /** Returns one URI per item, in order. Throws java.io.IOException when a file cannot be published. */
+    fun publish(items: List<Item>): List<String>
+
+    /** Deletes published copies (remove with data). Errors are ignored. */
+    fun unpublish(uris: List<String>)
 }
 
 /**

@@ -11,6 +11,7 @@ import com.powerfast.torrent.TorrentApi
 import com.powerfast.torrent.TorrentMetadata
 import com.powerfast.torrent.TorrentSource
 import com.powerfast.torrent.engine.TorrentEngine
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,6 +24,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * The one [TorrentEngine] of the main process (ADR-007) and its adapter to the downloads host (D-104):
@@ -36,12 +39,23 @@ import kotlinx.coroutines.launch
 class TorrentWork(context: Context) : HostedWork {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val engine = TorrentEngine(app)
+    // r1b: finished files are published by the downloads module (same rules as HTTP downloads).
+    val engine = TorrentEngine(app, publisherOverride = SharedTorrentPublisher(app))
 
     private val pinned = MutableStateFlow(false)
     @Volatile private var pinnedUntil = 0L
     private var pinTimer: Job? = null
     @Volatile private var hostAttached = false
+
+    /**
+     * Completed by the first [onProxy] (the downloads runtime delivers Settings.proxy right after registration).
+     * Until then the session must not start: the engine's proxy is still unset, which would mean "direct" and
+     * leak the device's address to peers, trackers and DHT before the user's proxy is applied (ADR-019, MODULES-01).
+     */
+    private val proxyKnown = CompletableDeferred<Unit>()
+
+    /** UI calls in progress (a magnet's metadata fetch takes up to 60 s, longer than [GRACE_MS]; MODULES-04). */
+    private val inFlight = AtomicInteger(0)
 
     override val needsHost: StateFlow<Boolean> =
         combine(engine.hasActiveWork, pinned) { active, pin -> active || pin }
@@ -53,12 +67,15 @@ class TorrentWork(context: Context) : HostedWork {
     init {
         // Torrents from an earlier run: give the session a chance to restore and resume them.
         scope.launch { if (engine.torrents.first().isNotEmpty()) ensureRunning() }
+        scope.launch { engine.torrents.collect { list -> activeTorrents = list.count { it.state in COUNTED } } }
     }
 
     /** Keeps the host for a while, asks the queue for it, and starts the session at once (start is idempotent). */
     suspend fun ensureRunning() {
         pin()
         DownloadsShared.kick(app)
+        // Fail closed: without the proxy setting the session does not start; the call then reports NOT_STARTED.
+        withTimeoutOrNull(PROXY_WAIT_MS) { proxyKnown.await() } ?: return
         engine.start()
     }
 
@@ -69,8 +86,12 @@ class TorrentWork(context: Context) : HostedWork {
         pinTimer = scope.launch {
             while (true) {
                 val left = pinnedUntil - SystemClock.elapsedRealtime()
-                if (left <= 0) break
-                delay(left)
+                when {
+                    left > 0 -> delay(left)
+                    // A call is still running (e.g. a magnet metadata fetch): keep the host until it ends.
+                    inFlight.get() > 0 -> delay(1_000)
+                    else -> break
+                }
             }
             pinned.value = false
             // No host and nothing to do: do not leave a session running without the service.
@@ -80,13 +101,15 @@ class TorrentWork(context: Context) : HostedWork {
 
     override suspend fun onHostAttached() {
         hostAttached = true
+        // Proxy not known (its delivery failed): stay stopped; the next proxy delivery or user action starts it.
+        if (!proxyKnown.isCompleted) return
         engine.start()
     }
 
     override suspend fun onHostReleased() {
         hostAttached = false
         // A pending user action keeps the session until its grace time ends (then the timer stops it).
-        if (!pinned.value) engine.stop()
+        if (!pinned.value && inFlight.get() == 0) engine.stop()
     }
 
     override suspend fun checkpoint() {
@@ -99,12 +122,27 @@ class TorrentWork(context: Context) : HostedWork {
 
     override suspend fun onProxy(proxy: String?) {
         engine.setProxy(proxy)
+        proxyKnown.complete(Unit)
+        if (hostAttached) engine.start() // a host that attached before the proxy was known
     }
+
+    // r1b: torrents show in the foreground notification.
+    @Volatile private var activeTorrents = 0
+
+    override fun activeCount(): Int = activeTorrents
+
+    override fun bytesPerSecond(): Long = if (activeTorrents > 0) engine.status.value.downloadRate else 0L
 
     private inner class HostedTorrentApi : TorrentApi by engine {
         private suspend fun <T> run(block: suspend () -> T): T {
-            ensureRunning()
-            return block()
+            inFlight.incrementAndGet()
+            try {
+                ensureRunning()
+                return block()
+            } finally {
+                inFlight.decrementAndGet()
+                pin() // the grace time starts again when the call ends
+            }
         }
 
         override suspend fun inspect(source: TorrentSource, metadataTimeoutSeconds: Int): TorrentMetadata =
@@ -126,5 +164,12 @@ class TorrentWork(context: Context) : HostedWork {
 
     companion object {
         const val GRACE_MS = 45_000L
+        const val PROXY_WAIT_MS = 10_000L
+
+        /** States that count as a running transfer in the foreground notification. */
+        val COUNTED = setOf(
+            com.powerfast.torrent.TorrentState.DOWNLOADING, com.powerfast.torrent.TorrentState.SEEDING,
+            com.powerfast.torrent.TorrentState.FETCHING_METADATA, com.powerfast.torrent.TorrentState.CHECKING,
+        )
     }
 }

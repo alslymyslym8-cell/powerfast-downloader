@@ -30,7 +30,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -53,14 +58,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.powerfast.browser.BrowserDeps
+import com.powerfast.browser.ui.BrowserSession
+import com.powerfast.browser.ui.BrowserTab
+import com.powerfast.browser.ui.BrowserSettingsSection
+import com.powerfast.browser.ui.BrowserSettingsPage
+import com.powerfast.downloader.BrowserOpenRequest
+import com.powerfast.downloader.r1ac.HOME_BROWSER
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.R
 import com.powerfast.downloader.capture.Incoming
 import com.powerfast.downloader.ui.add.AddRoute
 import com.powerfast.downloader.ui.streams.StreamPick
 import com.powerfast.downloader.ui.streams.StreamPickerHost
-import com.powerfast.downloader.ui.streams.StreamsSection
 import com.powerfast.downloader.ui.torrent.TorrentDetailsRoute
 import com.powerfast.downloader.ui.torrent.TorrentSettingsRoute
 import com.powerfast.downloader.ui.torrent.TorrentsScreen
@@ -87,6 +97,7 @@ import kotlinx.coroutines.launch
 
 /** Simple state-based navigation: a saveable back stack of routes. */
 sealed interface Route {
+    data class BrowserSettings(val section: BrowserSettingsSection) : Route
     data object Home : Route
     data class Details(val id: Long) : Route
     data object About : Route
@@ -95,6 +106,7 @@ sealed interface Route {
 
     companion object {
         fun encode(r: Route): String = when (r) {
+            is BrowserSettings -> "browser:" + r.section.name
             Home -> "home"
             About -> "about"
             is Details -> "details:${r.id}"
@@ -103,6 +115,9 @@ sealed interface Route {
         }
 
         fun decode(s: String): Route = when {
+            s.startsWith("browser:") -> BrowserSettings(BrowserSettingsSection.entries.firstOrNull {
+                it.name == s.substringAfter(':')
+            } ?: BrowserSettingsSection.GENERAL)
             s == "about" -> About
             s == "tsettings" -> TorrentSettings
             s.startsWith("details:") -> s.removePrefix("details:").toLongOrNull()?.let { Details(it) } ?: Home
@@ -122,6 +137,9 @@ private const val TAB_MORE = 2
 
 @Composable
 fun AppRoot(
+    browser: BrowserSession,
+    browserRequest: StateFlow<BrowserOpenRequest?>,
+    onBrowserConsumed: () -> Unit,
     captured: StateFlow<CaptureRequest?>,
     onCaptureConsumed: () -> Unit,
     incoming: StateFlow<Incoming?>,
@@ -148,9 +166,8 @@ fun AppRoot(
         ) { mutableStateListOf<Route>(Route.Home) }
         var homeTab by rememberSaveable { mutableIntStateOf(0) }
         var addOpen by rememberSaveable { mutableStateOf(false) }
-        // R1b sheets: not saveable (a TorrentSource or the stream headers must not go into the saved state).
-        var torrentAdd by remember { mutableStateOf<TorrentSource?>(null) }
-        var streamPick by remember { mutableStateOf<StreamPick?>(null) }
+        // R1b sheets: not saveable (a TorrentSource or the stream headers must not go into the saved state). They live in
+        // the activity-scoped AddViewModel so a rotation keeps them open (Audit UI-5: they used to close on rotation).
         val torrentSettings by AppGraph.torrents.settings.collectAsStateWithLifecycle(initialValue = TorrentSettings())
         val snackbar = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
@@ -158,10 +175,46 @@ fun AppRoot(
 
         fun push(r: Route) { stack.add(r) }
         fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
+        fun selectHome(tab: Int) {
+            while (stack.size > 1) pop()
+            homeTab = tab
+        }
+        val tabState = rememberSaveableStateHolder()
+        val browserVisible = stack.last() == Route.Home && homeTab == HOME_BROWSER
+        DisposableEffect(browserVisible) {
+            browser.setVisible(browserVisible)
+            onDispose { if (browserVisible) browser.setVisible(false) }
+        }
+        androidx.compose.runtime.SideEffect {
+            browser.onRecovered = { id ->
+                selectHome(TAB_DOWNLOADS)
+                push(Route.Details(id))
+            }
+            browser.onExit = { selectHome(TAB_DOWNLOADS) }
+            browser.onSettings = { section ->
+                val destination = Route.BrowserSettings(section)
+                if (stack.last() != destination) push(destination)
+            }
+        }
+        // Keep incoming links in their StateFlows until startup dialogs have finished.
+        val firstLaunchOpen = com.powerfast.downloader.r1ac.R1acNav.firstLaunchPending
+        NotificationPermissionGate(context, waiting = firstLaunchOpen)
+        val waitingForStorage = LegacyStoragePermissionGate(context, waiting = firstLaunchOpen)
+        val startupPending = firstLaunchOpen || waitingForStorage
+        val browserOpen by browserRequest.collectAsStateWithLifecycle()
+        LaunchedEffect(browserOpen, startupPending) {
+            if (startupPending) return@LaunchedEffect
+            val request = browserOpen ?: return@LaunchedEffect
+            browser.recovery = null
+            selectHome(HOME_BROWSER)
+            request.url?.let(browser::open)
+            onBrowserConsumed()
+        }
 
         fun openAdd(prefill: String?, shared: Boolean) {
             val url = prefill ?: if (settings.clipboardOnOpen) Platform.clipboardUrl(context) else null
-            addVm.open(url, shared, settings)
+            addVm.open(url, shared, settings, com.powerfast.downloads.r1ac.R1acStore.siteProfiles(context))
+            com.powerfast.downloader.r1ac.R1acIntents.applyTo(addVm, context) // R1a Team C: extras, folder, defaults
             addOpen = true
         }
 
@@ -174,7 +227,8 @@ fun AppRoot(
 
         // Links from the share sheet, "open with" and the launcher shortcut (B1).
         val capture by captured.collectAsStateWithLifecycle()
-        LaunchedEffect(capture) {
+        LaunchedEffect(capture, startupPending) {
+            if (startupPending) return@LaunchedEffect
             val c = capture ?: return@LaunchedEffect
             while (stack.size > 1) stack.removeAt(stack.lastIndex)
             homeTab = 0
@@ -184,20 +238,34 @@ fun AppRoot(
 
         // magnet: / .torrent from outside, and HLS/DASH links handed over by the browser.
         val inc by incoming.collectAsStateWithLifecycle()
-        LaunchedEffect(inc) {
+        LaunchedEffect(inc, startupPending) {
+            if (startupPending) return@LaunchedEffect
             when (val i = inc ?: return@LaunchedEffect) {
-                is Incoming.Torrent -> { addOpen = false; torrentAdd = i.source }
-                is Incoming.Stream -> { addOpen = false; streamPick = i.pick }
+                is Incoming.Torrent -> { addOpen = false; addVm.torrentAdd = i.source }
+                is Incoming.Stream -> { addOpen = false; addVm.streamPick = i.pick }
             }
             onIncomingConsumed()
         }
 
         // The add sheet hands a magnet link or a manifest to the torrent / streams sheet.
         val addRoute = addVm.route
-        LaunchedEffect(addRoute) {
+        LaunchedEffect(addRoute, startupPending) {
+            if (startupPending) return@LaunchedEffect
             when (val r = addRoute ?: return@LaunchedEffect) {
-                is AddRoute.Magnet -> torrentAdd = TorrentSource.Magnet(r.uri)
-                is AddRoute.Stream -> streamPick = StreamPick(r.url, r.headers, r.fileName)
+                is AddRoute.Magnet -> addVm.torrentAdd = TorrentSource.Magnet(r.uri)
+                is AddRoute.Stream -> addVm.streamPick = StreamPick(r.url, r.headers, r.fileName)
+                is AddRoute.TorrentLink -> scope.launch {
+                    // r1b (A-0293): fetch the .torrent through the shared transport, then show the torrent dialog.
+                    launch { snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_fetching), duration = SnackbarDuration.Short) }
+                    try {
+                        addVm.torrentAdd = com.powerfast.downloader.integration.TorrentUrl.fetch(context, r.url, r.headers)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        snackbar.currentSnackbarData?.dismiss()
+                        snackbar.showSnackbar(context.getString(R.string.r1b_torrent_link_failed))
+                    }
+                }
             }
             addOpen = false
             addVm.consumeRoute()
@@ -218,73 +286,70 @@ fun AppRoot(
             }
         }
 
-        NotificationPermissionGate(context)
-        LegacyStoragePermissionGate(context)
-
+        // R1a Team C: keep screen on, spoken progress, first-launch notice, exit, shared lists, command intents.
+        com.powerfast.downloader.r1ac.R1acRootEffects(
+            items = items ?: emptyList(),
+            onOpenSettings = {
+                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                homeTab = TAB_MORE
+            },
+            onOpenAdd = { url ->
+                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                homeTab = TAB_DOWNLOADS
+                openAdd(url, shared = true)
+            },
+        )
         BackHandler(enabled = stack.size > 1) { pop() }
         BackHandler(enabled = stack.size == 1 && homeTab != TAB_DOWNLOADS) { homeTab = TAB_DOWNLOADS }
 
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-            // Tablet.dc.html (C-0239): from 840 dp the list stays visible beside the details.
+            // Integration R1: one tablet layout. Team A's two panes (Tablet.dc.html, C-0239, PaneLogic ≥ 840 dp) hold
+            // Team C's adaptive home (bottom bar on phones, permanent side menu C-0246, "Show in menu" ADM-0347).
+            // R1acTwoPane is not used here so that the list is never shown twice.
             val widthDp = LocalConfiguration.current.screenWidthDp
             val twoPane = PaneLogic.twoPane(widthDp)
-            val homeContent: @Composable (Modifier) -> Unit = { paneModifier ->
-                Column(paneModifier) {
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        when (homeTab) {
-                            TAB_DOWNLOADS -> DownloadsScreen(
-                                vm = downloadsVm,
-                                snackbarHostState = snackbar,
-                                onDetails = { id ->
-                                    // Two panes: choosing another row replaces the open details instead of stacking them.
-                                    if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
-                                },
-                                onAdd = { openAdd(null, shared = false) },
-                                onOpen = openItem,
-                                header = { StreamsSection() },
-                            )
-                            TAB_TORRENTS -> TorrentsScreen(
-                                onDetails = { push(Route.TorrentDetails(it)) },
-                                onAdd = { torrentAdd = it },
-                            )
-                            else -> SettingsScreen(
-                                settingsVm,
-                                onLicences = { push(Route.About) },
-                                onTorrentSettings = { push(Route.TorrentSettings) },
-                            )
-                        }
-                    }
-                    NavigationBar {
-                        NavigationBarItem(
-                            selected = homeTab == TAB_DOWNLOADS,
-                            onClick = { homeTab = TAB_DOWNLOADS },
-                            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_downloads)) },
+            val tabContent: @Composable () -> Unit = {
+                tabState.SaveableStateProvider(homeTab) {
+                    when (homeTab) {
+                        HOME_BROWSER -> BrowserTab(remember(browser) { browser.controller() }, embedded = true)
+                        TAB_DOWNLOADS -> DownloadsScreen(
+                            vm = downloadsVm,
+                            snackbarHostState = snackbar,
+                            onDetails = { id ->
+                                // Two panes: choosing another row replaces the open details instead of stacking them.
+                                if (stack.last() is Route.Details) stack[stack.lastIndex] = Route.Details(id) else push(Route.Details(id))
+                            },
+                            onAdd = { openAdd(null, shared = false) },
+                            onOpen = openItem,
+                            onTorrentDetails = { push(Route.TorrentDetails(it)) },
                         )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_TORRENTS,
-                            onClick = { homeTab = TAB_TORRENTS },
-                            icon = { Icon(Icons.Filled.Hub, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_torrents)) },
+                        TAB_TORRENTS -> TorrentsScreen(
+                            onDetails = { push(Route.TorrentDetails(it)) },
+                            onAdd = { addVm.torrentAdd = it },
+                            onSettings = { push(Route.TorrentSettings) },
                         )
-                        NavigationBarItem(
-                            selected = false,
-                            onClick = { runCatching { context.startActivity(BrowserDeps.openIntent(context)) } },
-                            icon = { Icon(Icons.Filled.Public, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_browser)) },
-                        )
-                        NavigationBarItem(
-                            selected = homeTab == TAB_MORE,
-                            onClick = { homeTab = TAB_MORE },
-                            icon = { Icon(Icons.Filled.MoreHoriz, contentDescription = null) },
-                            label = { Text(stringResource(R.string.nav_more)) },
+                        else -> com.powerfast.downloader.r1ac.R1acMoreHost(
+                            settingsVm,
+                            dark = dark,
+                            onLicences = { push(Route.About) },
+                            onTorrentSettings = { push(Route.TorrentSettings) },
+                            onBrowserSettings = { push(Route.BrowserSettings(BrowserSettingsSection.GENERAL)) },
                         )
                     }
-                
                 }
             }
+            val adaptiveHome: @Composable (@Composable () -> Unit) -> Unit = { body ->
+                com.powerfast.downloader.r1ac.R1acAdaptiveHome(
+                    selected = homeTab,
+                    dark = dark,
+                    onSelect = ::selectHome,
+                    content = body,
+                )
+            }
             when (val route = stack.last()) {
-                Route.Home -> homeContent(Modifier.fillMaxSize())
+                is Route.BrowserSettings -> BrowserSettingsPage(remember(browser) { browser.controller() }, route.section, onBack = ::pop)
+                Route.Home -> if (browserVisible && browser.activeController?.fullscreen != null) tabContent()
+                    else adaptiveHome { tabContent() }
                 is Route.Details -> {
                     val detailsPane: @Composable () -> Unit = {
                         DetailsScreen(
@@ -293,6 +358,14 @@ fun AppRoot(
                             snackbarHostState = snackbar,
                             onBack = { pop() },
                             onOpen = openItem,
+                            onRecover = { task ->
+                                val source = task.headers.entries.firstOrNull {
+                                    it.key.equals("Referer", ignoreCase = true)
+                                }?.value?.takeIf { com.powerfast.browser.logic.Urls.isHttp(it) }
+                                selectHome(HOME_BROWSER)
+                                browser.recovery = task
+                                if (source != null) browser.open(source)
+                            },
                             onOpenSettings = {
                                 while (stack.size > 1) stack.removeAt(stack.lastIndex)
                                 homeTab = TAB_MORE
@@ -300,11 +373,13 @@ fun AppRoot(
                         )
                     }
                     if (twoPane) {
-                        Row(Modifier.fillMaxSize()) {
-                            val listWeight = PaneLogic.listWeight(widthDp)
-                            homeContent(Modifier.weight(listWeight).fillMaxHeight())
-                            VerticalDivider()
-                            Box(Modifier.weight(1f - listWeight).fillMaxHeight()) { detailsPane() }
+                        adaptiveHome {
+                            Row(Modifier.fillMaxSize()) {
+                                val listWeight = PaneLogic.listWeight(widthDp)
+                                Box(Modifier.weight(listWeight).fillMaxHeight()) { tabContent() }
+                                VerticalDivider()
+                                Box(Modifier.weight(1f - listWeight).fillMaxHeight()) { detailsPane() }
+                            }
                         }
                     } else {
                         detailsPane()
@@ -314,9 +389,25 @@ fun AppRoot(
                 is Route.TorrentDetails -> TorrentDetailsRoute(route.id, onBack = { pop() })
                 Route.TorrentSettings -> TorrentSettingsRoute(onBack = { pop() })
             }
+            // Audit UI-4: only the downloads list and the details screen show [snackbar]. Elsewhere (Torrents, More,
+            // About, torrent screens) "Torrent added" and the completion snackbars were never shown, and because
+            // showSnackbar waits for a host they queued up and blocked every later one. This host covers those screens.
+            val top = stack.last()
+            val hosted = top is Route.Details || (top == Route.Home && homeTab == TAB_DOWNLOADS)
+            if (!hosted) {
+                Box(Modifier.fillMaxSize()) {
+                    SnackbarHost(
+                        snackbar,
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = if (top == Route.Home) 80.dp else 0.dp),
+                    )
+                }
+            }
         }
 
-        if (addOpen) {
+        if (addOpen && !startupPending) {
             AddSheet(
                 vm = addVm,
                 existing = items ?: emptyList(),
@@ -327,13 +418,13 @@ fun AppRoot(
             )
         }
 
-        torrentAdd?.let { source ->
+        addVm.torrentAdd?.let { source ->
             TorrentAddDialog(
                 api = AppGraph.torrents,
                 source = source,
-                onDismiss = { torrentAdd = null },
+                onDismiss = { addVm.torrentAdd = null },
                 onAdded = {
-                    torrentAdd = null
+                    addVm.torrentAdd = null
                     while (stack.size > 1) stack.removeAt(stack.lastIndex)
                     homeTab = TAB_TORRENTS
                     scope.launch { snackbar.showSnackbar(context.getString(R.string.torrent_added)) }
@@ -344,10 +435,10 @@ fun AppRoot(
 
         com.powerfast.downloader.ui.settings.UpdateSheetHost()
 
-        streamPick?.let { pick ->
+        addVm.streamPick?.let { pick ->
             StreamPickerHost(
                 pick = pick,
-                onDismiss = { streamPick = null },
+                onDismiss = { addVm.streamPick = null },
                 onStarted = { name ->
                     while (stack.size > 1) stack.removeAt(stack.lastIndex)
                     homeTab = TAB_DOWNLOADS
@@ -360,23 +451,35 @@ fun AppRoot(
 
 /** Android 8–9 (API 26–28): publishing to Download/PowerFast needs WRITE_EXTERNAL_STORAGE (maxSdkVersion 28). Asked once. */
 @Composable
-private fun LegacyStoragePermissionGate(context: Context) {
-    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) return
+private fun LegacyStoragePermissionGate(context: Context, waiting: Boolean): Boolean {
+    if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P || waiting) return false
     val prefs = remember { context.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    var pending by rememberSaveable {
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
+            PackageManager.PERMISSION_GRANTED
+        mutableStateOf(!granted && !prefs.getBoolean(KEY_STORAGE_ASKED, false))
+    }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        pending = false
+    }
     LaunchedEffect(Unit) {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
-        if (!granted && !prefs.getBoolean(KEY_STORAGE_ASKED, false)) {
-            prefs.edit().putBoolean(KEY_STORAGE_ASKED, true).apply()
-            runCatching { launcher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) }
+        if (pending && !prefs.getBoolean(KEY_STORAGE_ASKED, false)) {
+            try {
+                launcher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                prefs.edit().putBoolean(KEY_STORAGE_ASKED, true).apply()
+            } catch (_: IllegalStateException) {
+                pending = false
+            }
         }
     }
+    return pending
 }
 
 /** Permissions.dc.html: explain once, then ask for POST_NOTIFICATIONS (Android 13+). */
 @Composable
-private fun NotificationPermissionGate(context: Context) {
+private fun NotificationPermissionGate(context: Context, waiting: Boolean = false) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (waiting) return
     val prefs = remember { context.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE) }
     var show by remember {
         mutableStateOf(

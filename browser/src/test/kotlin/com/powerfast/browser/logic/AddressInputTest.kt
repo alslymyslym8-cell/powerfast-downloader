@@ -6,6 +6,21 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AddressInputTest {
+    @Test
+    fun googleDefaultAndLegacySearchChoices() {
+        assertEquals(SearchEngine.GOOGLE, SearchEngine.fromPreferences(null, legacy = true))
+        assertEquals(SearchEngine.GOOGLE, SearchEngine.fromPreferences("duckduckgo", legacy = true))
+        assertEquals(SearchEngine.DUCKDUCKGO, SearchEngine.fromPreferences("duckduckgo", legacy = false))
+        assertEquals(SearchEngine.CUSTOM, SearchEngine.fromPreferences("custom", legacy = true))
+        assertEquals(SearchEngine.BING, SearchEngine.fromPreferences("bing", legacy = true))
+    }
+
+    @Test
+    fun defaultSearchEncodesArabicForGoogle() {
+        val result = AddressInput.parse("بحث عربي", SearchEngine.byId(null)) as AddressResult.Search
+        assertEquals("https://www.google.com/search?q=%D8%A8%D8%AD%D8%AB+%D8%B9%D8%B1%D8%A8%D9%8A", result.url)
+    }
+
     private fun parse(s: String) = AddressInput.parse(s, SearchEngine.DUCKDUCKGO)
 
     @Test

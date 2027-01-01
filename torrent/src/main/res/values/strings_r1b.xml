@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team r1b strings (A-0387, A-0389, A-0391, ADM-0226). -->
+<resources>
+    <string name="pft_filter_all">الكل</string>
+    <string name="pft_filter_downloading">قيد التنزيل</string>
+    <string name="pft_filter_seeding">قيد الرفع</string>
+    <string name="pft_filter_completed">مكتمل</string>
+    <string name="pft_filter_paused">متوقف</string>
+    <string name="pft_filter_errors">أخطاء</string>
+    <string name="pft_filter_chip">%1$s (%2$d)</string>
+    <string name="pft_filter_empty">لا توجد تورنتات في هذا القسم.</string>
+    <string name="pft_listen_title">مقبس الاستماع</string>
+    <string name="pft_listen_not_running">محرك التورنت لا يعمل الآن.</string>
+    <string name="pft_listen_off">الاتصالات الواردة متوقفة (من الإعداد أو بسبب الوكيل).</string>
+    <string name="pft_listen_open">مفتوح على المنفذ %1$d</string>
+    <string name="pft_listen_failed">تعذّر فتح منفذ الاستماع. جرّب منفذًا آخر أو المنفذ العشوائي.</string>
+    <string name="pft_listen_opening">جارٍ فتح المنفذ…</string>
+    <string name="pft_quick_title">خيارات التورنت السريعة</string>
+    <string name="pft_quick_rates">تنزيل %1$s · رفع %2$s</string>
+    <string name="pft_quick_pause_all">إيقاف الكل</string>
+    <string name="pft_quick_resume_all">متابعة الكل</string>
+    <string name="pft_quick_all_settings">كل إعدادات التورنت</string>
+    <string name="pft_sites_title">ملفات تعريف المواقع</string>
+    <string name="pft_sites_sub">قيم افتراضية للتورنتات حسب موقع المتتبّع. ما تختاره عند الإضافة له الأولوية.</string>
+    <string name="pft_sites_add">إضافة ملف تعريف</string>
+    <string name="pft_sites_edit">تعديل ملف التعريف</string>
+    <string name="pft_sites_name">الاسم</string>
+    <string name="pft_sites_host">موقع المتتبّع</string>
+    <string name="pft_sites_host_hint">مثال: tracker.example.org أو ‎*.example.org</string>
+    <string name="pft_sites_no_seed">لا ترفع بعد الاكتمال</string>
+    <string name="pft_sites_delete">حذف</string>
+</resources>

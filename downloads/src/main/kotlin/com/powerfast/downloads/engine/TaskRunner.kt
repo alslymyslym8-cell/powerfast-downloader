@@ -78,6 +78,8 @@ internal class TaskRunner(
 
     private val stopped: Boolean get() = stop.get() != null
 
+    @Volatile private var tempRef: File? = null
+
     fun stop(reason: Stop, wait: DownloadState? = null) {
         while (true) {
             val cur = stop.get()
@@ -128,6 +130,7 @@ internal class TaskRunner(
         }
         val committedBefore = t.doneBytes
         val temp = rt.publisher.tempFile(t.publicId)
+        tempRef = temp
         val portal = PortalGuard(transport)
 
         // 1. Probe (FR-035: size, name, type, resumability before the transfer).
@@ -158,20 +161,30 @@ internal class TaskRunner(
                 else -> return failOrFailover(FailureKind.HTTP, "HTTP ${p.code}", p.code)
             }
             // Universal Resource Discovery (D-105, architecture §8): identify the resource and let the engine selection decide.
-            val dv = Discovery.run(transport, t.url, p) { c ->
+            val inspection = Discovery.inspect(transport, t.url, p) { c ->
                 pauseHook = { c.cancel() }
                 if (stopped) c.cancel()
             }
             if (stopped) return endStopped(null)
+            val dv = inspection.verdict
+            // The identification is kept for the details screen (cache + durable event-log record), also without a verdict.
+            Discovery.cache[taskId] = inspection.identification
+            rt.events.log(taskId, EventLog.Level.INFO, Discovery.EVENT_CODE, Discovery.encode(inspection.identification), maxLength = 4096)
+            if (dv == null) rt.events.warn(taskId, "DISCOVERY_FAILED", inspection.error)
             if (dv != null) {
                 rt.events.log(taskId, EventLog.Level.INFO, "DISCOVERY", dv.reportJson, maxLength = EventLog.MAX_REPORT)
+                dv.warning?.let { rt.events.warn(taskId, "DISCOVERY_WARNING", it) }
                 if (dv.htmlInsteadOfFile) {
                     val net = rt.network.state
                     if (net.captivePortal || !net.validated || t.probed) return portalWait("discovery: HTML instead of the file")
                     return fail(FailureKind.CAPTIVE_PORTAL, "a web page came back instead of the file (${dv.conflicts.firstOrNull() ?: "HTML"}); sign in or open the link in a browser")
                 }
-                // Refused (e.g. DRM, expired signed URL) or NotAvailable (e.g. a streaming manifest until R1b): never overridden.
+                // Refused only (DRM / protection, authorization, expired signed URL): never overridden, never circumvented.
                 if (dv.blockReason != null) return fail(Discovery.failureKind(dv), "not downloaded — ${dv.blockReason}")
+                // HLS / DASH: the stream engine downloads it after the user picks a quality; the details screen offers the picker.
+                // (The add sheet routes manifests to the picker before a task exists; this covers imports and other adds.)
+                if (dv.streamManifest) return fail(FailureKind.UNSUPPORTED_RESOURCE, Discovery.STREAM_DETAIL)
+                // Everything else — Unknown types and resources without a dedicated adapter included — is a plain file.
             }
             val suggested = dv?.suggestedFileName?.let { com.powerfast.core.util.FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = if (t.nameFromUser) t.displayName else suggested?.let { rt.pretty(it) } ?: rt.resolveName(p.contentDisposition, p.finalUrl, t.url, p.contentType)
@@ -331,10 +344,13 @@ internal class TaskRunner(
         }
         // B-0069 / B-0551: the download's own folder, else the type folder, else the default folder.
         val publishSub = com.powerfast.core.r1ab.FolderNames.resolve(
-            rt.extras.task(taskId).folder, opts.defaultFolder, opts.catalogByType, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
+            // D-118: cataloguing by type is Team C's (StorageRouter); team B's catalogByType is migrated into it.
+            rt.extras.task(taskId).folder, opts.defaultFolder, false, t.displayName, rt.publisher.mimeFor(t.displayName, t.mimeType),
         )
         val published = try {
-            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub)
+            // Integration R1: team B's folder (B-0069 / B-0551) when it is set, else Team C's router (FR-242…FR-244);
+            // the temp file is deleted only after the COMPLETED write (audit ENGINE-6).
+            rt.publisher.publish(temp, t.displayName, t.mimeType, settings.fileExistsPolicy, publishSub, taskId, keepSource = true)
         } catch (e: Publisher.PublishException) {
             if (e.kind == FailureKind.NO_SPACE) return lowSpace(e.message ?: "no space")
             return fail(e.kind, e.message)
@@ -356,6 +372,7 @@ internal class TaskRunner(
                 nextRetryAt = null,
             )
         }
+        temp.delete() // only now that the task row says COMPLETED (audit ENGINE-6)
         if (done != null) {
             rt.notifier.completed(done, published.uri, rt.publisher.mimeFor(published.name, done.mimeType))
             // B-0640 / B-0653: the completion action runs once, here, and never on failure.
@@ -400,7 +417,8 @@ internal class TaskRunner(
     /** A transient failure: back-off within the retry budget (API §2.1c); no network = wait, budget untouched. */
     private fun transient(rawDetail: String, retryAfterMs: Long, committedBefore: Long, sessionBytes: Long) {
         if (stopped) return endStopped(null)
-        val detail = explainTls(rawDetail)
+        // Exception texts can quote a URL with its token: the row, the UI and notifications get the redacted form.
+        val detail = explainTls(com.powerfast.core.util.Redactor.redact(rawDetail))
         if (!rt.network.state.connected) {
             rt.mutateRunning(taskId) { it.copy(state = DownloadState.WAITING_NETWORK.name, errorDetail = detail) }
             return
@@ -408,7 +426,9 @@ internal class TaskRunner(
         val now = System.currentTimeMillis()
         val policy = RetryPolicy(budgetMs = settings.retryBudgetMinutes.coerceAtLeast(1) * 60_000L)
         val latest = rt.dao.get(taskId) ?: return
-        val progressed = latest.doneBytes > committedBefore || (!latest.resumable && sessionBytes >= PROGRESS_BYTES)
+        // Audit ENGINE-12: without ranges every run starts from zero, so bytes received are never progress; counting
+        // them reset the episode on every run and a link that always drops never failed (endless re-downloads).
+        val progressed = latest.resumable && latest.doneBytes > committedBefore
         val attempts = (if (progressed) 0 else latest.retryCount) + 1
         val episode = (if (progressed) null else latest.retryEpisodeStartedAt) ?: now
         // A-0065: an exact retry count, when set, replaces the time budget (0 = no retries).
@@ -443,8 +463,9 @@ internal class TaskRunner(
         }
     }
 
-    private fun fail(kind: FailureKind, detail: String?) {
+    private fun fail(kind: FailureKind, rawDetail: String?) {
         if (stopped) return endStopped(null)
+        val detail = rawDetail?.let { com.powerfast.core.util.Redactor.redact(it) }
         val t = rt.mutateRunning(taskId) {
             it.copy(state = DownloadState.FAILED.name, stateReason = kind.name, errorDetail = detail, nextRetryAt = null, waitReason = null)
         }
@@ -519,7 +540,8 @@ internal class TaskRunner(
     private fun endStopped(temp: File?) {
         when (stop.get()) {
             Stop.CANCEL, Stop.DELETE -> {
-                (temp ?: rt.dao.get(taskId)?.let { rt.publisher.tempFile(it.publicId) })?.delete()
+                // Audit ENGINE-8: after a delete the row is gone, so the partial file is found through [tempRef].
+                (temp ?: tempRef ?: rt.dao.get(taskId)?.let { rt.publisher.tempFile(it.publicId) })?.delete()
                 if (stop.get() == Stop.CANCEL) rt.dao.clearJournal(taskId)
                 rt.notifier.cancelProgress(taskId)
             }

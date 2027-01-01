@@ -23,10 +23,8 @@ object Fmt {
     private const val MB = KB * 1024
     private const val GB = MB * 1024
 
-    /** R1a team B, N-084: digit style chosen in Advanced settings ("١٢٣" instead of "123"); numbers only. */
-    @Volatile var arabicDigits: Boolean = false
-
-    private fun digits(text: String): String = com.powerfast.core.r1ab.Numerals.localize(text, arabicDigits)
+    /** D-118: one digit style, Team C's Appearance setting (C-0238 Western / Arabic-Indic / Persian; covers N-084). */
+    private fun digits(text: String): String = com.powerfast.downloader.r1ac.R1acLive.digits(text)
 
     /** C-0020 / C-0021 (set by ListPrefsStore): "binary" (KB = 1024), "iec" (KiB) or "decimal" (kB = 1000); speed in bits. */
     @Volatile var sizeUnits: String = "binary"
@@ -37,6 +35,11 @@ object Fmt {
     private fun bytesLatin(value: Long): String {
         if (sizeUnits != "binary") return com.powerfast.downloader.ui.inc3.UnitFormat.bytes(value, decimal = sizeUnits == "decimal", iec = sizeUnits == "iec")
         val b = value.coerceAtLeast(0)
+        // R1a Team C (C-0238): digits are converted once, in bytes() through digits().
+        return bytesWestern(b)
+    }
+
+    private fun bytesWestern(b: Long): String {
         return when {
             b < KB -> "$b B"
             b < MB -> "${b / KB} KB"

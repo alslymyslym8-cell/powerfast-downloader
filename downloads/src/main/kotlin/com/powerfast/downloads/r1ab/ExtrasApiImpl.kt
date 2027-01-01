@@ -35,7 +35,7 @@ import kotlinx.coroutines.withContext
 
 /** [DownloadsExtrasApi] over the same runtime as the main API. All work runs off the caller's thread. */
 internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtrasApi {
-    private val dao = rt.dao
+    private val dao get() = rt.dao
     private val store = rt.extras
 
     override val options: StateFlow<EngineOptions> get() = store.options

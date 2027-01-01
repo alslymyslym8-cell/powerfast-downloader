@@ -37,6 +37,13 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- r1b, B-0224: daily background update of the ad-block lists; same process as browser.db. -->
+        <service
+            android:name="com.powerfast.browser.adblock.AdListUpdateJob"
+            android:process=":browser"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- FR-221 overlay: main process (it reads the download list), not ":browser". -->
         <service
             android:name="com.powerfast.browser.overlay.OverlayService"

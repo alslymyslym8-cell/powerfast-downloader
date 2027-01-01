@@ -1,6 +1,7 @@
 package com.powerfast.streams.android
 
 import android.content.Context
+import com.powerfast.core.net.CredentialScope
 import com.powerfast.core.transport.Transport
 import com.powerfast.streams.android.media.Media3Processor
 import com.powerfast.streams.android.service.ForegroundMergeHost
@@ -17,6 +18,7 @@ import com.powerfast.streams.model.StreamPolicy
 import com.powerfast.streams.model.StreamRefusedException
 import com.powerfast.streams.model.StreamRendition
 import com.powerfast.streams.model.StreamVariant
+import com.powerfast.streams.plan.StreamPlan
 import com.powerfast.streams.plan.StreamResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -69,9 +71,12 @@ class StreamsEngine(
         val audio: StreamRendition?,
         val subtitles: List<StreamRendition>,
         val fileName: String,
+        val frozenClip: StreamPlan? = null,
+        val recording: Boolean = false,
     )
 
     private class Running(val request: Request) {
+        val stopPolling = kotlinx.coroutines.CompletableDeferred<Unit>()
         @Volatile var downloader: StreamDownloader? = null
         @Volatile var job: Job? = null
         @Volatile var cancelled = false
@@ -90,13 +95,52 @@ class StreamsEngine(
     override fun progress(id: Long): Flow<StreamJob?> = state.map { list -> list.firstOrNull { it.id == id } }.distinctUntilChanged()
 
     override suspend fun probe(url: String, headers: Map<String, String>): StreamProbe = withContext(Dispatchers.IO) {
-        try {
-            val m = resolver.probe(url, headers)
-            probed[url] = m to headers
+        val result = try {
+            // Cookie/Authorization go only to the manifest's own site (playlists may list segments, keys and
+            // variants on any host): bound here, applied by the transport for every request (CredentialScope, S-02).
+            val bound = CredentialScope.bind(url, headers)
+            val m = resolver.probe(url, bound)
+            probed[url] = m to bound
             StreamProbe(m, m.refusal)
         } catch (e: StreamRefusedException) {
             StreamProbe(null, e.toRefusal())
+        } catch (e: Exception) {
+            // Never swallowed: the picker shows the reason and this detail (bug-streams 0.3.0).
+            StreamProbe(null, com.powerfast.streams.model.Refusal(com.powerfast.streams.model.RefusalReason.MALFORMED, e.message ?: e.javaClass.simpleName))
         }
+        logProbe(url, result)
+        result
+    }
+
+    /** One logcat line per probe for the emulator tests (e2e-media): host, outcome and reason only — no path, query or headers. */
+    private fun logProbe(url: String, p: StreamProbe) {
+        val host = runCatching { java.net.URI(url).host }.getOrNull() ?: "?"
+        val m = p.manifest
+        val line = if (p.refusal == null && m != null) {
+            "probe ok host=$host protocol=${m.protocol} variants=${m.variants.size} audio=${m.audio.size} subs=${m.subtitles.size}"
+        } else {
+            "probe refused host=$host reason=${p.refusal?.reason}"
+        }
+        runCatching { android.util.Log.i(LOG_TAG, line) }
+    }
+
+    companion object {
+        const val LOG_TAG = "PfStreams"
+    }
+
+    /** A moving playlist cannot safely be restored from a persisted VOD request. */
+    suspend fun startLiveClip(manifest: StreamManifest, fileName: String, maxSeconds: Int? = 60): Long {
+        val (cached, headers) = probed[manifest.sourceUrl] ?: error("Probe the live stream again")
+        require(cached === manifest) { "The live stream changed. Open it again." }
+        val variant = requireNotNull(manifest.clipVariant)
+        val clip = if (maxSeconds == null) null else withContext(Dispatchers.IO) { resolver.planLiveClip(manifest, headers, maxSeconds) }
+        val id = ids.incrementAndGet()
+        val request = Request(manifest, headers, variant, null, emptyList(), fileName, frozenClip = clip, recording = maxSeconds == null)
+        val active = Running(request)
+        running[id] = active
+        put(StreamJob(id, manifest.sourceUrl, fileName, variant.qualityLabel, StreamJobState.QUEUED, recording = request.recording))
+        launch(id, active)
+        return id
     }
 
     override suspend fun start(variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String): Long =
@@ -123,11 +167,30 @@ class StreamsEngine(
         return id
     }
 
+    /**
+     * r1b: starts job [jobId] again from a freshly probed manifest (its signed links expired). The work folder
+     * and the segment journal are kept, so parts already downloaded are not fetched again.
+     * @throws IllegalStateException if the job is still running.
+     */
+    suspend fun restart(jobId: Long, variant: StreamVariant, audio: StreamRendition?, subtitles: List<StreamRendition>, fileName: String): Long {
+        val old = running[jobId]
+        if (old != null) {
+            check(old.job?.isActive != true) { "job $jobId is still running" }
+            running.remove(jobId)
+        }
+        return start(variant, audio, subtitles, fileName, jobId)
+    }
+
     override suspend fun pause(id: Long) {
         val r = running[id] ?: return
         r.pauseRequested = true
-        r.downloader?.pause()
+        if (state.value.firstOrNull { it.id == id }?.state == StreamJobState.QUEUED) {
+            if (r.request.recording) return cancel(id)
+            r.job?.cancel()
+        }
+        if (r.request.recording) r.stopPolling.complete(Unit) else r.downloader?.pause()
         r.job?.join()
+        if (r.request.recording) return
         edit(id) { if (it.state == StreamJobState.COMPLETED) it else it.copy(state = StreamJobState.PAUSED, bytesPerSecond = 0) }
     }
 
@@ -135,7 +198,7 @@ class StreamsEngine(
         val r = running[id] ?: return
         val s = state.value.firstOrNull { it.id == id }?.state
         if (s != StreamJobState.PAUSED && s != StreamJobState.FAILED) return
-        if (r.job?.isActive == true) return
+        if (r.job?.isActive == true || r.request.recording) return
         r.pauseRequested = false
         r.downloader = null
         edit(id) { it.copy(state = StreamJobState.QUEUED, failure = null, failureCode = null) }
@@ -144,7 +207,11 @@ class StreamsEngine(
 
     override suspend fun cancel(id: Long) {
         val r = running[id] ?: return
+        val status = state.value.firstOrNull { it.id == id }?.state
+        if (status == StreamJobState.MERGING) return
         r.cancelled = true
+        r.stopPolling.complete(Unit)
+        if (status == StreamJobState.QUEUED) r.job?.cancel()
         r.downloader?.cancel()
         r.job?.join()
         workDir(id).deleteRecursively()
@@ -165,7 +232,12 @@ class StreamsEngine(
         val req = r.request
         try {
             edit(id) { it.copy(state = StreamJobState.RESOLVING) }
-            val plan = resolver.plan(req.manifest, req.variant, req.audio, req.subtitles, req.headers)
+            if (r.cancelled) return
+            if (req.recording) {
+                recordLive(id, r)
+                return
+            }
+            val plan = req.frozenClip ?: resolver.plan(req.manifest, req.variant, req.audio, req.subtitles, req.headers)
             if (r.cancelled) return
             if (r.pauseRequested) {
                 edit(id) { it.copy(state = StreamJobState.PAUSED) }
@@ -204,6 +276,80 @@ class StreamsEngine(
             edit(id) { it.copy(state = StreamJobState.FAILED, failure = e.message, failureCode = e.reason.name) }
         } catch (e: Exception) {
             edit(id) { it.copy(state = StreamJobState.FAILED, failure = e.message ?: e.toString(), failureCode = "UNKNOWN") }
+        }
+    }
+
+    /** Stop saves complete MPEG-TS segments. Cancel discards the private staging file. */
+    private suspend fun recordLive(id: Long, r: Running) {
+        val req = r.request
+        val dir = workDir(id)
+        val batch = File(dir, "window")
+        val staging = File(dir, "recording.ts")
+        var sequence: Long? = null
+        var parts = 0
+        var duration = 0.0
+        var firstPlan: StreamPlan? = null
+        var interrupted = false
+        try {
+            check(dir.mkdirs() || dir.isDirectory)
+            staging.outputStream().buffered().use { output ->
+                while (!r.cancelled) {
+                    val window = try {
+                        resolver.nextLiveWindow(req.manifest, req.headers, sequence)
+                    } catch (e: Exception) {
+                        if (e is kotlinx.coroutines.CancellationException || sequence == null) throw e
+                        interrupted = true
+                        break
+                    }
+                    if (r.cancelled) return
+                    val plan = window.plan
+                    if (plan != null) {
+                        val downloader = StreamDownloader(
+                            plan, transport, batch, req.headers, config.download, policy = config.policy,
+                        )
+                        r.downloader = downloader
+                        if (r.cancelled) return
+                        val result = downloader.run()
+                        if (r.cancelled) return
+                        if (result.status != StreamStatus.COMPLETE || result.gaps != 0) {
+                            if (sequence == null) error(result.message ?: "Incomplete live window")
+                            interrupted = true
+                            break
+                        }
+                        if (firstPlan == null) firstPlan = plan
+                        result.trackFiles.single().inputStream().use { it.copyTo(output) }
+                        output.flush()
+                        check(batch.deleteRecursively())
+                        sequence = window.lastSequence
+                        parts += plan.tracks.single().segments.size
+                        duration += plan.tracks.single().durationSec
+                        edit(id) {
+                            it.copy(state = StreamJobState.DOWNLOADING, partsDone = parts, bytes = staging.length())
+                        }
+                    }
+                    if (window.ended || r.pauseRequested) break
+                    kotlinx.coroutines.withTimeoutOrNull(window.delayMillis) { r.stopPolling.await() }
+                    if (r.pauseRequested) break
+                }
+            }
+            if (r.cancelled) return
+            val track = requireNotNull(firstPlan).tracks.single()
+            val summary = track.copy(segments = listOf(track.segments.first().copy(durationSec = duration)))
+            edit(id) { it.copy(state = StreamJobState.MERGING) }
+            val out = mergeHost.run(req.fileName) {
+                StreamFinisher(processor).finish(StreamPlan(listOf(summary)), listOf(staging), config.outputDir, req.fileName)
+            }
+            edit(id) {
+                it.copy(
+                    state = StreamJobState.COMPLETED,
+                    outputFiles = out.files.map { file -> file.absolutePath },
+                    notes = out.notes,
+                    recordingInterrupted = interrupted,
+                )
+            }
+            running.remove(id, r)
+        } finally {
+            dir.deleteRecursively()
         }
     }
 

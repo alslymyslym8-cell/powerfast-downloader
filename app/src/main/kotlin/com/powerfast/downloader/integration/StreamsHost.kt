@@ -9,6 +9,7 @@ import com.powerfast.streams.android.StreamJobState
 import com.powerfast.streams.android.StreamProbe
 import com.powerfast.streams.android.StreamsConfig
 import com.powerfast.streams.android.StreamsEngine
+import com.powerfast.streams.job.StreamRefreshRules
 import com.powerfast.streams.model.Refusal
 import com.powerfast.streams.model.RefusalReason
 import com.powerfast.streams.model.StreamPolicy
@@ -21,7 +22,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -39,6 +39,8 @@ data class StreamEntry(
     val publishFailed: Boolean = false,
     /** True when the job could not be started again after a restart (link expired, refused, offline). */
     val restoreFailed: Boolean = false,
+    /** r1b: the signed links expired and the playlist was fetched again at least once. */
+    val linkRefreshed: Boolean = false,
 )
 
 /**
@@ -72,24 +74,52 @@ class StreamsHost(context: Context) {
     private val orphans = MutableStateFlow<List<StreamRequest>>(emptyList())
     private val handled = ConcurrentHashMap.newKeySet<Long>()
 
+    // r1b: expired signed links are refreshed from the manifest (finished jobs: finishedStore above).
+    private val refreshed = MutableStateFlow<Set<Long>>(emptySet())
+    private val refreshCounts = ConcurrentHashMap<Long, Pair<Int, Int>>()
+    private val refreshing = ConcurrentHashMap.newKeySet<Long>()
+
     private val entriesState = MutableStateFlow<List<StreamEntry>>(emptyList())
     val entries: StateFlow<List<StreamEntry>> = entriesState.asStateFlow()
 
-    /** Keeps the downloads host (foreground service) while a stream job runs. */
+    /** Jobs paused because the downloads host went away (Android 15 dataSync limit, stopped job); resumed on the next attach. */
+    private val hostPaused = MutableStateFlow<Set<Long>>(emptySet())
+
+    /**
+     * Keeps the downloads host (foreground service) while a stream job runs. When the host is lost, downloading
+     * jobs are paused at their segment journal (no unprotected background work) and still ask for a host, so the
+     * scheduler brings one back when Android allows it; they resume on that attach. A running merge is not
+     * paused: it has its own mediaProcessing service ([com.powerfast.streams.android.service.StreamMergeService]).
+     */
     val hostedWork: HostedWork = object : HostedWork {
-        override val needsHost: StateFlow<Boolean> = engine.jobs
-            .map { list -> list.any { it.state in ACTIVE } }
-            .stateIn(scope, SharingStarted.Eagerly, false)
-        override suspend fun onHostAttached() {}
-        override suspend fun onHostReleased() {}
+        override val needsHost: StateFlow<Boolean> = kotlinx.coroutines.flow.combine(engine.jobs, hostPaused) { list, paused ->
+            HostLossPolicy.needsHost(list, paused)
+        }.stateIn(scope, SharingStarted.Eagerly, false)
+
+        override suspend fun onHostAttached() {
+            val ids = hostPaused.value
+            if (ids.isEmpty()) return
+            hostPaused.value = emptySet()
+            for (id in ids) runCatching { engine.resume(id) }
+        }
+
+        override suspend fun onHostReleased() {
+            val ids = HostLossPolicy.toPause(engine.jobs.value)
+            if (ids.isEmpty()) return
+            hostPaused.update { it + ids }
+            for (id in ids) scope.launch { runCatching { engine.pause(id) } } // in parallel: a queued job's pause waits for its slot
+        }
         override suspend fun checkpoint() {} // the segment journal commits itself
         override fun applyRateBudget(downloadBytesPerSecond: Long?) {} // the shared transport uses the global limiter
         override suspend fun onProxy(proxy: String?) {} // the shared transport follows Settings.proxy
+        // r1b: stream jobs show in the foreground notification.
+        override fun activeCount(): Int = engine.jobs.value.count { it.state in ACTIVE }
+        override fun bytesPerSecond(): Long = engine.jobs.value.sumOf { if (it.state == StreamJobState.DOWNLOADING) it.bytesPerSecond else 0L }
     }
 
     init {
         scope.launch {
-            kotlinx.coroutines.flow.combine(engine.jobs, published, publishFailed, orphans, finished) { jobs, pub, failed, orph, fin ->
+            val listed = kotlinx.coroutines.flow.combine(engine.jobs, published, publishFailed, orphans, finished) { jobs, pub, failed, orph, fin ->
                 val live = jobs.map { StreamEntry(it, pub[it.id].orEmpty(), it.id in failed) }
                 // Finished jobs of earlier runs (kept after a restart).
                 val old = fin.filter { f -> jobs.none { it.id == f.id } }.map { f ->
@@ -103,11 +133,17 @@ class StreamsHost(context: Context) {
                     StreamEntry(StreamJob(o.id, o.url, o.fileName, o.qualityLabel, StreamJobState.FAILED, failureCode = "RESTORE"), restoreFailed = true)
                 }
                 (live + dead + old).sortedByDescending { it.job.id }
+            }
+            // r1b: mark jobs whose playlist was refreshed after their links expired.
+            kotlinx.coroutines.flow.combine(listed, refreshed) { list, refr ->
+                if (refr.isEmpty()) list else list.map { if (it.job.id in refr) it.copy(linkRefreshed = true) else it }
             }.collect { entriesState.value = it }
         }
         scope.launch { engine.jobs.collect { onJobs(it) } }
         scope.launch { restore() }
     }
+
+    private val transport = DownloadsShared.transport(app)
 
     suspend fun probe(url: String, headers: Map<String, String>): StreamProbe =
         try {
@@ -115,6 +151,31 @@ class StreamsHost(context: Context) {
         } catch (e: Exception) {
             StreamProbe(null, Refusal(RefusalReason.MALFORMED, e.message ?: e.javaClass.simpleName))
         }
+
+    /**
+     * Reads the first 4 KiB of [url] (Range 0-4095; a server that ignores ranges is read up to that size and
+     * closed) and says whether it is an HLS playlist or a DASH MPD by its signature. Null on any error.
+     * Used when the Content-Type says nothing (text/plain, octet-stream) — bug-streams 0.3.0.
+     */
+    suspend fun sniff(url: String, headers: Map<String, String>): StreamRouting.Kind? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val call = transport.newCall(com.powerfast.core.transport.TransportRequest(url, 0, SNIFF_BYTES - 1L, headers = headers))
+        try {
+            call.execute().use { r ->
+                if (r.code !in 200..299) return@withContext null
+                val out = java.io.ByteArrayOutputStream(SNIFF_BYTES)
+                val buf = ByteArray(4096)
+                while (out.size() < SNIFF_BYTES) {
+                    val n = r.body.read(buf, 0, minOf(buf.size, SNIFF_BYTES - out.size()))
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                }
+                call.cancel()
+                StreamRouting.kindOfBody(out.toByteArray())
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
 
     /** Starts the chosen streams and persists the request. Returns the job id. */
     suspend fun start(
@@ -131,7 +192,11 @@ class StreamsHost(context: Context) {
         return id
     }
 
-    suspend fun pause(id: Long) { engine.pause(id); store.update(id) { it.copy(paused = true) } }
+    suspend fun pause(id: Long) {
+        hostPaused.update { it - id } // the user's pause wins over an automatic resume
+        engine.pause(id)
+        store.update(id) { it.copy(paused = true) }
+    }
 
     suspend fun resume(id: Long) {
         val orphan = orphans.value.firstOrNull { it.id == id }
@@ -140,11 +205,17 @@ class StreamsHost(context: Context) {
             restoreOne(orphan.copy(paused = false))
             return
         }
-        engine.resume(id)
         store.update(id) { it.copy(paused = false) }
+        val job = engine.jobs.value.firstOrNull { it.id == id }
+        if (job != null && job.state == StreamJobState.FAILED && job.failureCode == StreamRefreshRules.LINK_EXPIRED) {
+            // The old links are dead: fetch the playlist again instead of asking them once more.
+            if (refreshFromManifest(id)) return
+        }
+        engine.resume(id)
     }
 
     suspend fun cancel(id: Long) {
+        hostPaused.update { it - id }
         orphans.update { l -> l.filterNot { it.id == id } }
         runCatching { engine.cancel(id) }
         File(app.filesDir, "streams/work/stream-$id").deleteRecursively()
@@ -166,6 +237,7 @@ class StreamsHost(context: Context) {
             when (j.state) {
                 StreamJobState.COMPLETED -> if (handled.add(j.id)) scope.launch { publish(j) }
                 StreamJobState.CANCELLED -> store.remove(j.id)
+                StreamJobState.FAILED -> maybeRefresh(j)
                 else -> {}
             }
         }
@@ -185,10 +257,44 @@ class StreamsHost(context: Context) {
         }
         published.update { it + (j.id to uris) }
         if (failed) publishFailed.update { it + j.id }
+        refreshCounts.remove(j.id)
         store.remove(j.id)
-        val record = FinishedStream(j.id, j.manifestUrl, j.fileName, j.qualityLabel, uris, failed, j.bytes, System.currentTimeMillis())
+        // The stored address has no query string or user-info (signed tokens are never kept, FinishedStreamCodec).
+        val record = FinishedStream(j.id, StreamRefreshRules.redactUrl(j.manifestUrl), j.fileName, j.qualityLabel, uris, failed, j.bytes, System.currentTimeMillis())
         finishedStore.put(record)
         finished.update { l -> FinishedStreamCodec.trim(l.filterNot { it.id == j.id } + record) }
+    }
+
+    /** Automatic refresh of expired signed links ([StreamRefreshRules]); bounded, and never for a paused job. */
+    private fun maybeRefresh(j: StreamJob) {
+        val (count, partsAt) = refreshCounts[j.id] ?: (0 to 0)
+        val effective = if (j.partsDone > partsAt) 0 else count
+        if (!StreamRefreshRules.shouldRefresh(j.failureCode, effective)) return
+        if (j.id in refreshing) return
+        refreshCounts[j.id] = StreamRefreshRules.nextCount(count, partsAt, j.partsDone) to j.partsDone
+        scope.launch { refreshFromManifest(j.id) }
+    }
+
+    /** Probes the manifest again and restarts job [id] on its journal. False when that was not possible. */
+    private suspend fun refreshFromManifest(id: Long): Boolean {
+        if (!refreshing.add(id)) return false
+        try {
+            val r = store.get(id) ?: return false
+            if (r.paused) return false
+            val probe = engine.probe(r.url, r.headers)
+            val m = probe.manifest
+            if (m == null || probe.refusal != null) return false
+            val variant = m.variants.firstOrNull { it.id == r.variantId } ?: return false
+            val audio = r.audioId?.let { a -> m.audio.firstOrNull { it.id == a } }
+            val subs = m.subtitles.filter { it.id in r.subtitleIds }
+            engine.restart(r.id, variant, audio, subs, r.fileName)
+            refreshed.update { it + id }
+            return true
+        } catch (e: Exception) {
+            return false
+        } finally {
+            refreshing.remove(id)
+        }
     }
 
     /** After process death: probe again and start each persisted request with its old id (journal resume). */
@@ -212,6 +318,8 @@ class StreamsHost(context: Context) {
     }
 
     companion object {
+        private const val SNIFF_BYTES = 4096
+
         val ACTIVE = setOf(StreamJobState.QUEUED, StreamJobState.RESOLVING, StreamJobState.DOWNLOADING, StreamJobState.MERGING)
 
         fun defaultName(url: String): String {
@@ -242,6 +350,10 @@ internal class StreamRequestStore(context: Context) {
 
     fun all(): List<StreamRequest> = synchronized(lock) {
         prefs.all.values.mapNotNull { v -> (v as? String)?.let { runCatching { decode(it) }.getOrNull() } }.sortedBy { it.id }
+    }
+
+    fun get(id: Long): StreamRequest? = synchronized(lock) {
+        prefs.getString(id.toString(), null)?.let { runCatching { decode(it) }.getOrNull() }
     }
 
     fun update(id: Long, f: (StreamRequest) -> StreamRequest) {

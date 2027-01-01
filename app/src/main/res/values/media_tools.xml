@@ -1,0 +1,9 @@
+<resources>
+    <string name="media_tools_inspect">جارٍ فحص الوسائط…</string>
+    <string name="media_tools_convert">جارٍ تجهيز نسخة جديدة…</string>
+    <string name="media_tools_publish">جارٍ حفظ النسخة الجديدة…</string>
+    <string name="media_tools_saved">تم حفظ %1$s</string>
+    <string name="media_tools_failure">تعذّر تصدير الملف. تحقّق من المساحة المتاحة وصلاحية الوصول إلى الملف.</string>
+    <string name="media_tools_merge">هل تريد إنشاء ملف %1$s جديد باستخدام أول مسار فيديو وأول مسار صوت من الملف المحدد؟</string>
+    <string name="media_tools_duration_mismatch">مدة مسار الصوت تختلف عن مدة الفيديو.</string>
+</resources>

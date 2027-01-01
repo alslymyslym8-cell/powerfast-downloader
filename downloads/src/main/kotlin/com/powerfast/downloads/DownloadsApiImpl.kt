@@ -38,6 +38,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -47,18 +48,21 @@ import java.security.SecureRandom
 
 /** [DownloadsApi] backed by Room flows plus live in-memory progress. All work runs off the caller's thread. */
 internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi {
-    private val dao = rt.dao
+    private val dao get() = rt.dao
 
-    override val downloads: Flow<List<DownloadItem>> =
+    // Built when collected (off the main thread): creating the Room flows opens main.db (audit ENGINE-13).
+    override val downloads: Flow<List<DownloadItem>> = kotlinx.coroutines.flow.flow<List<DownloadItem>> { emitAll(
         combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow, rt.overrides.version) { tasks, segs, sources, live, _ ->
             val byTask = segs.groupBy { it.taskId }
             val srcByTask = sources.groupBy { it.taskId }
             tasks.map { t -> toItem(t, byTask[t.id].orEmpty(), live[t.id], srcByTask[t.id].orEmpty().filter { it.url != t.url }.map { it.url }) }
-        }.distinctUntilChanged().flowOn(Dispatchers.Default)
+        }) }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     override val settings: Flow<Settings> =
-        rt.settingsDao.observe()
-            .map { e -> Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: rt.memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
+        // Audit ENGINE-13: the Room flow is built when collected (the database opens off the main thread);
+        // audit MODULES-06: an unreadable stored proxy reads as ProxySecret.UNREADABLE (fail-closed), never as direct.
+        kotlinx.coroutines.flow.flow<com.powerfast.downloads.db.SettingsEntity?> { emitAll(rt.settingsDao.observe()) }
+            .map { e -> Mapping.settingsFrom(e, ProxySecret.plain(e?.proxyCipher, rt.memoryProxy) { SecretBox.decrypt(it) }, SecretBox.decrypt(e?.proxiesCipher) ?: rt.memoryProxies) }
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
 
@@ -113,7 +117,20 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             val clean = cleanHeaders(headers)
             val transport = DecoratingTransport(OkHttpTransport(rt.http, route), mapOf("User-Agent" to com.powerfast.core.r1ab.UserAgents.resolve(rt.hostProfile(u)?.userAgent ?: rt.extras.now().userAgent, DownloadsRuntime.DEFAULT_USER_AGENT)) + clean)
             val p = Probe(transport).probe(u)
-            val dv = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.run(transport, u, p) else null
+            val inspection = if (p.code in 200..299) com.powerfast.downloads.engine.Discovery.inspect(transport, u, p) else null
+            val dv = inspection?.verdict
+            val ident = inspection?.identification
+            // Debug seam (emulator team, e2e-media): one logcat line per probe; no URL, no header, no byte.
+            inspection?.let { ins ->
+                // Never silent: a failed discovery is logged (EventLog redacts secrets) and shown as the warning.
+                ins.error?.let { rt.events.warn(null, "DISCOVERY_FAILED", it) }
+                val x = ins.identification
+                runCatching {
+                    android.util.Log.i("PF-DISCOVERY", "format=${x.formatId} verdict=${x.verdict} confidence=${x.confidencePercent} " +
+                        "stream=${x.streamManifest} html=${x.htmlInsteadOfFile} blocked=${x.blockedReason != null} head=${ins.headBytesRead} " +
+                        "rangeFallback=${ins.rangeFallback} error=${ins.error != null}")
+                }
+            }
             val suggested = dv?.suggestedFileName?.let { FileNames.sanitize(it) }?.takeIf { it.isNotBlank() }
             val name = suggested ?: rt.resolveName(p.contentDisposition, p.finalUrl, u, p.contentType)
             ProbeResult(
@@ -127,6 +144,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                 supportStatus = dv?.supportStatus,
                 conflicts = dv?.conflicts.orEmpty(),
                 blockedReason = dv?.blockReason,
+                identification = ident,
             )
         } catch (e: ProxySpec.InvalidProxyException) {
             err("proxy setting is invalid (downloads are blocked until it is fixed): ${e.message}")
@@ -146,13 +164,18 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
      * replaces the old entry (and deletes its finished file).
      */
     private suspend fun addInternal(request: AddRequest, interactive: Boolean): Long {
-        val url = request.url.trim()
-        require(isHttpUrl(url)) { "only http:// and https:// links are supported" }
+        val typed = request.url.trim()
+        require(isHttpUrl(typed)) { "only http:// and https:// links are supported" }
+        // user:password@ in a link: moved into an encrypted Authorization header, never kept in the stored URL,
+        // the export or the event log (Directive §16; OkHttp does not send URL credentials by itself either).
+        val (url, urlAuth) = splitUserInfo(typed)
         val checksum = request.checksum?.takeIf { it.isNotBlank() }?.let {
             Checksums.parse(it) ?: throw IllegalArgumentException("checksum must be <algo>:<hex> with algo sha256, sha512, sha1 or md5")
         }
         val s = rt.settingsNow()
-        val headers = cleanHeaders(request.headers)
+        val headers = cleanHeaders(request.headers).let { h ->
+            if (urlAuth != null && h.keys.none { it.equals("Authorization", ignoreCase = true) }) h + ("Authorization" to urlAuth) else h
+        }
         val secret = headers.filterKeys { Mapping.isSecretHeader(it) }
         val plain = headers.filterKeys { !Mapping.isSecretHeader(it) }
         val secretCipher = if (secret.isEmpty()) null else SecretBox.encrypt(Mapping.toJson(secret)!!)
@@ -351,11 +374,15 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     override suspend fun forceStart(id: Long) = withContext(Dispatchers.IO) { startOverride(id, force = true) }
 
     private fun startOverride(id: Long, force: Boolean) {
-        rt.overrides.add(id, force)
-        val t = rt.mutate(id, { it.state in START_NOW_STATES }) {
-            it.copy(state = DownloadState.QUEUED.name, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null, scheduledAt = null, waitReason = null)
+        synchronized(rt.dbLock) {
+            if (dao.get(id)?.state !in START_NOW_STATES) return
+            rt.overrides.add(id, force)
+            rt.mutate(id) {
+                it.copy(state = DownloadState.QUEUED.name, retryCount = 0, retryEpisodeStartedAt = null,
+                    nextRetryAt = null, scheduledAt = null, waitReason = null)
+            }
         }
-        if (t == null) rt.overrides.remove(id) else rt.events.info(id, if (force) "FORCE_START" else "START_NOW", "daily window ignored for this task")
+        rt.events.info(id, if (force) "FORCE_START" else "START_NOW", "daily window ignored for this task")
         rt.kick()
     }
 
@@ -428,6 +455,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         n
     }
 
+    override suspend fun identification(id: Long): com.powerfast.model.Identification? = withContext(Dispatchers.IO) {
+        com.powerfast.downloads.engine.Discovery.cache[id] ?: run {
+            rt.events.sync()
+            com.powerfast.downloads.engine.Discovery.decode(rt.db.events().latest(id, com.powerfast.downloads.engine.Discovery.EVENT_CODE)?.message)
+                ?.also { com.powerfast.downloads.engine.Discovery.cache[id] = it }
+        }
+    }
+
     override suspend fun fileExists(id: Long): Boolean? = withContext(Dispatchers.IO) {
         val t = dao.get(id)?.takeIf { it.state == DownloadState.COMPLETED.name } ?: return@withContext null
         rt.publisher.exists(t.destinationRef)
@@ -452,8 +487,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         }
         val t = dao.get(id) ?: throw IllegalArgumentException("no such download")
         val clean = cleanHeaders(headers)
+        val sameOrigin = runCatching {
+            val previous = java.net.URI(t.url)
+            val next = java.net.URI(url)
+            previous.scheme.equals(next.scheme, true) && previous.host != null &&
+                previous.host.equals(next.host, true) && previous.port == next.port
+        }.getOrDefault(false)
         val transport = try {
-            rt.transportFor(t.copy(url = url), url, clean)
+            rt.transportFor(t, url, clean, includeTaskSecrets = headers.isEmpty() && sameOrigin)
         } catch (e: IllegalArgumentException) {
             throw IllegalStateException("proxy setting is invalid: ${e.message}")
         }
@@ -463,6 +504,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                 val plain = clean.filterKeys { !Mapping.isSecretHeader(it) }
                 synchronized(rt.dbLock) {
                     val cur = dao.get(id) ?: return@synchronized
+                    check(cur.url == t.url && cur.journalSeq == t.journalSeq && cur.state == t.state) {
+                        "Download changed during verification"
+                    }
+                    val replaceSecrets = !sameOrigin || headers.isNotEmpty()
+                    val stored = if (!replaceSecrets) cur.secretHeaders else
+                        Mapping.toJson(secret)?.let { SecretBox.encrypt(it) }
                     val progress = cur.journalSeq > 0 && cur.doneBytes > 0
                     dao.update(
                         cur.copy(
@@ -470,12 +517,16 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
                             validator = if (progress) r.validator else cur.validator,
                             probed = progress || cur.dataComplete,
                             headersJson = if (plain.isEmpty()) cur.headersJson else Mapping.toJson(Mapping.fromJson(cur.headersJson) + plain),
-                            secretHeaders = if (secret.isEmpty()) cur.secretHeaders else SecretBox.encrypt(Mapping.toJson(Mapping.fromJson(SecretBox.decrypt(cur.secretHeaders)) + secret)!!) ?: cur.secretHeaders,
+                            secretHeaders = stored,
                             state = if (wasActive || cur.state == DownloadState.FAILED.name) DownloadState.QUEUED.name else cur.state,
                             stateReason = null, errorDetail = null, retryCount = 0, retryEpisodeStartedAt = null, nextRetryAt = null,
                             sizeRechecks = 0, waitReason = null,
                         ),
                     )
+                    if (replaceSecrets) {
+                        if (stored == null && secret.isNotEmpty()) rt.memorySecrets[id] = secret
+                        else rt.memorySecrets.remove(id)
+                    }
                     val primary = dao.sources(id).firstOrNull { it.mirrorRank == 0 }
                     if (primary != null) dao.updateSource(primary.copy(url = url, validatorValue = r.validator, contentLength = r.total, failureCount = 0, lastStatus = 200))
                     else dao.insertSource(SourceEntity(taskId = id, url = url, mirrorRank = 0, createdAt = System.currentTimeMillis()))
@@ -580,6 +631,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             .map { it.key.trim() to it.value.trim() }
             .filter { (k, v) -> Mapping.validHeader(k, v) && !com.powerfast.core.transport.DecoratingTransport.isReserved(k) }
             .toMap()
+
+    /** The URL without user info, and a Basic credential for it (null when the URL has none). */
+    private fun splitUserInfo(u: String): Pair<String, String?> {
+        val parsed = u.toHttpUrlOrNull() ?: return u to null
+        if (parsed.username.isEmpty() && parsed.password.isEmpty()) return u to null
+        val bare = parsed.newBuilder().username("").password("").build().toString()
+        return bare to okhttp3.Credentials.basic(parsed.username, parsed.password)
+    }
 
     private fun isHttpUrl(u: String): Boolean {
         val lower = u.lowercase()

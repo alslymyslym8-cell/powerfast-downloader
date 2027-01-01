@@ -1,0 +1,9 @@
+<resources>
+    <string name="media_tools_inspect">Inspecting media…</string>
+    <string name="media_tools_convert">Preparing a new copy…</string>
+    <string name="media_tools_publish">Saving the new copy…</string>
+    <string name="media_tools_saved">Saved %1$s</string>
+    <string name="media_tools_failure">The export failed. Check available space and file access.</string>
+    <string name="media_tools_merge">Create a new %1$s file with the first video track and the first audio track from the selected file?</string>
+    <string name="media_tools_duration_mismatch">The tracks differ in duration.</string>
+</resources>

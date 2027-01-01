@@ -60,6 +60,7 @@ dependencies {
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit4)
+    testImplementation(libs.okhttp.mockwebserver3)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
 }

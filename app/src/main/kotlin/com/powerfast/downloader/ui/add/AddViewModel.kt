@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.integration.StreamHandoff
+import com.powerfast.downloader.integration.StreamRouting
+import com.powerfast.downloads.r1ac.SiteProfile
+import com.powerfast.downloads.r1ac.SiteProfiles
 import com.powerfast.model.AddRequest
 import com.powerfast.model.DownloadItem
 import com.powerfast.model.DownloadsApi
@@ -14,6 +17,8 @@ import com.powerfast.model.NetworkRule
 import com.powerfast.model.ProbeResult
 import com.powerfast.model.Settings
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -28,6 +33,9 @@ sealed interface ProbeUi {
 sealed interface AddRoute {
     data class Magnet(val uri: String) : AddRoute
     data class Stream(val url: String, val headers: Map<String, String>, val fileName: String?) : AddRoute
+
+    /** r1b (A-0293): an http(s) link to a .torrent file; fetched, then opened in the torrent add dialog. */
+    data class TorrentLink(val url: String, val headers: Map<String, String>) : AddRoute
 }
 
 /** Hash algorithms offered in the add sheet; [hexLength] validates the pasted value. */
@@ -76,10 +84,18 @@ class AddViewModel : ViewModel() {
 
     fun consumeRoute() { route = null }
 
+    /** Torrent add dialog and stream quality picker opened over any screen (memory only, survive rotation). */
+    var torrentAdd by mutableStateOf<com.powerfast.torrent.TorrentSource?>(null)
+    var streamPick by mutableStateOf<com.powerfast.downloader.ui.streams.StreamPick?>(null)
+
     private var probeJob: Job? = null
+    private var profiles = emptyList<SiteProfile>()
+    private var autoNamed = false
 
     /** Called each time the sheet opens. [prefill] comes from a share/VIEW intent or the clipboard. */
-    fun open(prefill: String?, shared: Boolean, settings: Settings) {
+    fun open(prefill: String?, shared: Boolean, settings: Settings, sites: List<SiteProfile> = emptyList()) {
+        profiles = sites
+        autoNamed = false
         probeJob?.cancel()
         url = ""
         name = ""
@@ -101,6 +117,7 @@ class AddViewModel : ViewModel() {
         duplicate = null
         busy = false
         route = null
+        streamKind = null
         if (prefill != null) onUrlChange(prefill)
     }
 
@@ -112,9 +129,16 @@ class AddViewModel : ViewModel() {
             return v.isEmpty() || (v.length == checksumAlgo.hexLength && v.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' })
         }
 
-    val canSubmit: Boolean get() = urlValid && checksumValid && extraHeadersValid && !busy && probe !is ProbeUi.Loading
+    val canSubmit: Boolean get() = urlValid && checksumValid && extraHeadersValid && !busy && probe !is ProbeUi.Loading &&
+        // Only DRM / protected / authorization-required resources are refused; everything else stays downloadable.
+        !com.powerfast.downloader.ui.discovery.IdentificationLogic.blocks((probe as? ProbeUi.Done)?.result?.identification)
 
     fun onUrlChange(value: String) {
+        if (value.trim() != url.trim()) {
+            if (autoNamed) name = ""
+            autoNamed = false
+            probe = ProbeUi.Idle
+        }
         url = value
         probeJob?.cancel()
         if (com.powerfast.downloader.ui.torrent.isMagnet(value)) {
@@ -128,9 +152,15 @@ class AddViewModel : ViewModel() {
         // C-0110: connect as soon as a link is there, after a short pause in typing.
         probeJob = viewModelScope.launch {
             delay(500)
-            // .m3u8 / .mpd: no plain probe, the quality picker reads the manifest (FR-143).
+            // .m3u8 / .mpd (also with a query string, format=m3u8, manifest(format=…)): no plain probe,
+            // the quality picker reads the manifest (FR-143).
             if (StreamHandoff.isManifest(url.trim(), null)) {
+                streamKind = StreamRouting.kindOfUrl(url.trim())
                 route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
+                return@launch
+            }
+            if (com.powerfast.torrent.logic.TorrentLinkRules.looksLikeTorrentLink(url, null)) {
+                route = AddRoute.TorrentLink(url.trim(), headers())
                 return@launch
             }
             runProbe()
@@ -144,24 +174,63 @@ class AddViewModel : ViewModel() {
 
     private suspend fun runProbe() {
         probe = ProbeUi.Loading
-        val result = runCatching { api.probe(url.trim(), headers()) }
-        probe = result.fold(
+        val link = url.trim()
+        val result = runCatching { api.probe(link, headers()) }
+        currentCoroutineContext().ensureActive()
+        val outcome = result.fold(
             onSuccess = { r -> r.error?.let { ProbeUi.Failed(it) } ?: ProbeUi.Done(r) },
             onFailure = { e -> ProbeUi.Failed(e.message ?: e.javaClass.simpleName) },
         )
-        val done = probe as? ProbeUi.Done
-        if (done != null && StreamHandoff.isManifest(done.result.finalUrl, done.result.mimeType)) {
-            // Content-Type says HLS / DASH (application/vnd.apple.mpegurl, application/x-mpegURL, application/dash+xml).
-            route = AddRoute.Stream(url.trim(), headers(), name.trim().ifBlank { null })
+        // bug-streams 0.3.0: decide HLS / DASH before the result is shown as a plain file. Content-Type (any case,
+        // with parameters), discovery's verdict, the final URL after redirects — and, when the type says nothing
+        // (text/plain, octet-stream, none) or the probe failed, the first bytes (#EXTM3U, <MPD).
+        val r = (outcome as? ProbeUi.Done)?.result
+        // Integration R1: bug-discovery's identification is one input of the same StreamRouting decision.
+        var kind = r?.let {
+            val identified = it.identification?.let { id -> StreamRouting.kindOfIdentification(id.formatId, id.streamManifest) }
+            StreamRouting.kindAfterProbe(link, it.finalUrl, it.mimeType, it.detectedType, identified = identified)
+        }
+        val small = r?.totalBytes?.let { it <= SNIFF_MAX_SIZE } ?: true
+        if (kind == null && small && (r == null || StreamRouting.isGenericMime(r.mimeType))) {
+            kind = runCatching { AppGraph.streams.sniff(link, headers()) }.getOrNull()
+        }
+        currentCoroutineContext().ensureActive()
+        if (kind != null) {
+            streamKind = kind
+            route = AddRoute.Stream(link, headers(), name.trim().ifBlank { null })
+            probe = ProbeUi.Idle
             return
         }
-        if (done != null && name.isBlank()) name = done.result.fileName
+        probe = outcome
+        val done = outcome as? ProbeUi.Done
+        if (done != null && (com.powerfast.torrent.logic.TorrentLinkRules.looksLikeTorrentLink(done.result.finalUrl, done.result.mimeType) ||
+                isTorrentContent(done.result.identification))) {
+            // Content-Type application/x-bittorrent, a redirect that ends in .torrent, or (integration R1, bug-discovery
+            // open point) the bytes identify a BitTorrent metainfo file: the torrent sheet, not a plain file download.
+            route = AddRoute.TorrentLink(link, headers())
+            return
+        }
+        if (done != null && (name.isBlank() || autoNamed)) {
+            name = SiteProfiles.suggestName(profiles, link, done.result.fileName)
+            autoNamed = true
+        }
     }
 
-    fun onNameChange(value: String) { name = value }
+    /** The discovery engine identified a BitTorrent metainfo file (registry format id "torrent"). */
+    private fun isTorrentContent(id: com.powerfast.model.Identification?): Boolean =
+        id != null && id.blockedReason == null && id.formatId.equals("torrent", ignoreCase = true)
+
+    /** Set when the last probe routed the link to the streams engine (tests and the e2e-media team read it). */
+    var streamKind by mutableStateOf<StreamRouting.Kind?>(null)
+        private set
+
+    fun onNameChange(value: String) {
+        autoNamed = false
+        name = value
+    }
 
     fun keepOriginalName() {
-        (probe as? ProbeUi.Done)?.let { name = it.result.fileName }
+        (probe as? ProbeUi.Done)?.let { onNameChange(it.result.fileName) }
     }
 
     fun headers(): Map<String, String> = buildMap {
@@ -175,16 +244,32 @@ class AddViewModel : ViewModel() {
      * Adds the download. If the same link or file name is already in [existing], the duplicate dialog
      * is shown instead (B-0087) unless [force] is set. [onAdded] gets the final file name.
      */
-    fun submit(existing: List<DownloadItem>, force: Boolean = false, onAdded: (String) -> Unit, onError: (String) -> Unit) {
+    fun submit(
+        existing: List<DownloadItem>,
+        force: Boolean = false,
+        onAdded: (String) -> Unit,
+        onError: (String) -> Unit,
+        policy: com.powerfast.model.ConflictPolicy = com.powerfast.model.ConflictPolicy.ASK,
+    ) {
         if (!canSubmit) return
         val cleanUrl = url.trim()
         val finalName = name.trim()
-        if (StreamHandoff.isManifest(cleanUrl, (probe as? ProbeUi.Done)?.result?.mimeType)) {
+        val probed = (probe as? ProbeUi.Done)?.result
+        if (StreamHandoff.isManifest(cleanUrl, probed?.mimeType, finalName) || StreamRouting.kindOfDetectedType(probed?.detectedType) != null ||
+            probed?.identification?.let { StreamRouting.kindOfIdentification(it.formatId, it.streamManifest) } != null) {
             route = AddRoute.Stream(cleanUrl, headers(), finalName.ifBlank { null })
             return
         }
+        if (isTorrentContent(probed?.identification)) {
+            // Integration R1: a .torrent reached over HTTP goes to the torrent add dialog (AddRoute.TorrentLink).
+            route = AddRoute.TorrentLink(cleanUrl, headers())
+            return
+        }
         if (!force) {
-            val dup = existing.firstOrNull { it.url == cleanUrl } ?: existing.firstOrNull { finalName.isNotEmpty() && it.fileName.equals(finalName, ignoreCase = true) }
+            // Audit UI-3: with a duplicate policy other than "Ask" the engine decides for a repeated link (Settings);
+            // the dialog is only shown for "Ask" (and for a repeated file name, which the engine does not check here).
+            val byUrl = if (policy == com.powerfast.model.ConflictPolicy.ASK) existing.firstOrNull { it.url == cleanUrl } else null
+            val dup = byUrl ?: existing.firstOrNull { finalName.isNotEmpty() && it.url != cleanUrl && it.fileName.equals(finalName, ignoreCase = true) }
             if (dup != null) {
                 duplicate = dup
                 return
@@ -201,6 +286,9 @@ class AddViewModel : ViewModel() {
             scheduledAtMillis = scheduledAtMillis,
             checksum = checksumValue.trim().takeIf { it.isNotEmpty() }?.let { "${checksumAlgo.prefix}:${it.lowercase()}" },
             speedLimitBytesPerSecond = speedLimitKb.trim().toLongOrNull()?.takeIf { it > 0 }?.times(1024),
+            // Audit UI-3: the user already chose in the duplicate dialog ("new name" / "add anyway"); without this the
+            // engine applied the setting again (OVERWRITE deleted the old file, SKIP refused the add).
+            onDuplicate = if (force) com.powerfast.model.ConflictPolicy.ASK else null,
         )
         viewModelScope.launch {
             runCatching { api.add(request) }
@@ -232,7 +320,7 @@ class AddViewModel : ViewModel() {
             n++
             candidate = "$stem ($n)$ext"
         }
-        name = candidate
+        onNameChange(candidate)
         duplicate = null
     }
 
@@ -251,6 +339,9 @@ class AddViewModel : ViewModel() {
     }
 
     companion object {
+        /** Playlists and MPDs are small; a larger body of a generic type is not read again just to look at it. */
+        const val SNIFF_MAX_SIZE = 16L shl 20
+
         fun isHttpUrl(text: String): Boolean {
             val t = text.trim()
             if (t.contains(' ')) return false

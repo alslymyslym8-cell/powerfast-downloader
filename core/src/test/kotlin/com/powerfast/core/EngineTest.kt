@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.Timeout
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /** Engine behaviour against the fault-injection server (not one of OT-1…OT-6). */
@@ -24,6 +25,32 @@ class EngineTest {
     @TempDir lateinit var dir: File
 
     private val transport get() = OkHttpTransport(OkHttpClient(), readTimeoutMs = 5_000)
+
+    @Test
+    fun hundredQueuedDownloadsShareTransportWithoutMixingFiles() {
+        val pool = Executors.newFixedThreadPool(8)
+        val shared = transport
+        try {
+            FaultServer().use { server ->
+                val jobs = (1..100).map { index ->
+                    pool.submit {
+                        val id = "queue$index"
+                        val size = 65536L + index * 31
+                        val folder = File(dir, id)
+                        check(folder.mkdir())
+                        val (result, output) = TestSupport.download(
+                            folder, server.url("/f/$id/$size"), shared, taskId = id,
+                        )
+                        assertEquals(DownloadStatus.COMPLETE, result.status, id)
+                        assertEquals(TestSupport.expected(size), TestSupport.sha256(output), id)
+                    }
+                }
+                jobs.forEach { it.get() }
+            }
+        } finally {
+            pool.shutdownNow()
+        }
+    }
 
     @Test
     fun cleanDownloadIsByteExact() {

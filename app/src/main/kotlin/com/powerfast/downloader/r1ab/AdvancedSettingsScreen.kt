@@ -110,8 +110,8 @@ fun AdvancedSettingsScreen(onBack: () -> Unit) {
     var text by remember { mutableStateOf<TextAsk?>(null) }
     var days by remember { mutableStateOf(false) }
     val off = stringResource(R.string.r1ab_off)
-    val arabic = o.numerals == "arabic"
-    fun n(v: Long): String = Numerals.localize(v.toString(), arabic)
+    // D-118: numbers in Team C's digit style (Appearance), the one digit setting of the app.
+    fun n(v: Long): String = com.powerfast.downloader.ui.common.Fmt.num(v)
     fun mb(bytes: Long): String = if (bytes <= 0) off else context.getString(R.string.r1ab_value_mb, n(bytes shr 20))
 
     R1abScaffold(title = stringResource(R.string.r1ab_settings_title), onBack = onBack) {
@@ -193,7 +193,7 @@ fun AdvancedSettingsScreen(onBack: () -> Unit) {
 
         // ---- files (B5) ----
         SectionTitle(stringResource(R.string.r1ab_group_files))
-        SwitchRow(stringResource(R.string.r1ab_catalog), o.catalogByType, supporting = stringResource(R.string.r1ab_catalog_note)) { v -> update { it.copy(catalogByType = v) } }
+        // D-118: cataloguing by type is Team C's (Settings › Storage › Categories); no second switch here.
         SwitchRow(stringResource(R.string.r1ab_beautify), o.beautifyNames, supporting = stringResource(R.string.r1ab_beautify_note)) { v -> update { it.copy(beautifyNames = v) } }
         val folderTitle = stringResource(R.string.r1ab_default_folder)
         ClickRow(folderTitle, "Download/PowerFast" + if (o.defaultFolder.isEmpty()) "" else "/${o.defaultFolder}", stringResource(R.string.r1ab_default_folder_note), ltrValue = true) {
@@ -204,12 +204,7 @@ fun AdvancedSettingsScreen(onBack: () -> Unit) {
             choice = ChoiceAsk(hashTitle, listOf("" to off, "md5" to "MD5", "sha1" to "SHA-1", "sha256" to "SHA-256"), o.autoHash ?: "") { v -> update { it.copy(autoHash = v.ifEmpty { null }) } }
         }
 
-        // ---- interface (N-084) ----
-        SectionTitle(stringResource(R.string.r1ab_group_interface))
-        val numeralsTitle = stringResource(R.string.r1ab_numerals)
-        ClickRow(numeralsTitle, if (arabic) "١٢٣" else "123") {
-            choice = ChoiceAsk(numeralsTitle, listOf("latin" to "123", "arabic" to "١٢٣"), o.numerals) { v -> update { it.copy(numerals = v) } }
-        }
+        // D-118: the digit style (N-084) is chosen in Settings › Appearance (Team C); no second setting here.
 
         if (o.expertMode) {
             // ---- engine (A1) ----

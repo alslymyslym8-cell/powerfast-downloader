@@ -128,7 +128,7 @@ internal fun TabsPanel(c: BrowserController) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
                     IconButton(onClick = { c.newTab(null, false, false); c.tabsPanel = false }) { Icon(Icons.Filled.Add, stringResource(R.string.new_tab)) }
                     IconButton(onClick = { c.confirmCloseAll = true }) { Icon(Icons.Filled.Delete, stringResource(R.string.close_all)) }
-                    IconButton(onClick = { c.screen = Screen.SETTINGS; c.tabsPanel = false }) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
+                    IconButton(onClick = { c.openSettings(); c.tabsPanel = false }) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                 }
             }
         }
@@ -169,9 +169,9 @@ internal fun OptionsPanel(c: BrowserController) {
         MenuRow(stringResource(R.string.new_incognito_tab)) { c.newTab(null, true, false); close() }
         MenuRow(stringResource(R.string.bookmarks)) { c.screen = Screen.BOOKMARKS; close() }
         MenuRow(stringResource(R.string.history)) { c.screen = Screen.HISTORY; close() }
-        MenuRow(stringResource(R.string.adblock_title), stringResource(R.string.blocked_total, prefs.blockedTotal)) { c.screen = Screen.ADBLOCK; close() }
-        MenuRow(stringResource(R.string.site_permissions)) { c.screen = Screen.SITES; close() }
-        MenuRow(stringResource(R.string.settings)) { c.screen = Screen.SETTINGS; close() }
+        MenuRow(stringResource(R.string.adblock_title), stringResource(R.string.blocked_total, prefs.blockedTotal)) { c.openSettings(BrowserSettingsSection.ADBLOCK); close() }
+        MenuRow(stringResource(R.string.site_permissions)) { c.openSettings(BrowserSettingsSection.SITES); close() }
+        MenuRow(stringResource(R.string.settings)) { c.openSettings(); close() }
         MenuRow(stringResource(R.string.about_browser)) { c.screen = Screen.ABOUT; close() }
         MenuRow(stringResource(R.string.exit_browser)) { close(); c.finishActivity() }
     }
@@ -193,6 +193,7 @@ private fun kindText(i: CapturedItem): String = stringResource(when (i.kind) {
     MediaKind.HLS -> R.string.kind_hls; MediaKind.DASH -> R.string.kind_dash
     MediaKind.VIDEO -> R.string.kind_video; MediaKind.AUDIO -> R.string.kind_audio
     MediaKind.SUBTITLE -> R.string.kind_subtitle; MediaKind.IMAGE -> R.string.kind_image
+    MediaKind.DOCUMENT -> R.string.filter_documents
     else -> R.string.kind_file
 })
 
@@ -202,18 +203,39 @@ private fun kindText(i: CapturedItem): String = stringResource(when (i.kind) {
 internal fun MediaSheet(c: BrowserController) {
     val t = c.tab ?: return
     @Suppress("UNUSED_VARIABLE") val v = t.snifferVersion
-    var filter by remember { mutableStateOf(MediaFilter.ALL_MEDIA) }
+    var filter by remember(t) {
+        mutableStateOf(if (t.sniffer.badgeCount() == 0 && t.sniffer.documentCount() > 0) MediaFilter.DOCUMENTS else MediaFilter.ALL_MEDIA)
+    }
     var expanded by remember { mutableStateOf<String?>(null) }
     ModalBottomSheet(onDismissRequest = { c.mediaSheet = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         val all = t.sniffer.snapshot()
         val shown = all.filter { filter.accepts(it) && (it.parentUrl == null || filter != MediaFilter.ALL_MEDIA) }
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-            Text(stringResource(R.string.media_panel_title, t.sniffer.badgeCount()), style = MaterialTheme.typography.titleMedium)
+            val documents = t.sniffer.documentCount()
+            val title = if (documents > 0) stringResource(R.string.captured_resources, t.sniffer.badgeCount() + documents)
+                else stringResource(R.string.media_panel_title, t.sniffer.badgeCount())
+            Text(title, style = MaterialTheme.typography.titleMedium)
             Text(t.title.ifBlank { Urls.host(t.url) ?: "" }, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (f in MediaFilter.entries) FilterChip(selected = filter == f, onClick = { filter = f }, label = { Text(filterText(f)) })
             }
             val diag = buildList {
+                t.sniffer.viewer?.let { viewer ->
+                    add(stringResource(R.string.viewer_pages, viewer.pages))
+                    if (viewer.first != null && viewer.last != null) {
+                        add(stringResource(R.string.viewer_range, viewer.first, viewer.last))
+                    }
+                    if ("preview" in viewer.flags) add(stringResource(R.string.viewer_preview))
+                    if ("virtual" in viewer.flags) add(stringResource(R.string.viewer_virtual))
+                    if ("pdf" in viewer.flags) add("PDF")
+                    if ("canvas" in viewer.flags) add("Canvas")
+                    if ("svg" in viewer.flags) add("SVG")
+                    if ("html" in viewer.flags) add("HTML")
+                    if ("text" in viewer.flags) add(stringResource(R.string.viewer_text))
+                    if ("images" in viewer.flags) add(stringResource(R.string.viewer_images))
+                    if ("tiles" in viewer.flags) add(stringResource(R.string.viewer_tiles))
+                    if ("fonts" in viewer.flags) add(stringResource(R.string.viewer_fonts))
+                }
                 if (t.sniffer.pageUsesEme) add(stringResource(R.string.diag_eme, t.sniffer.emeSystems.joinToString().ifBlank { "EME" }))
                 if (t.sniffer.mseSeen) add(stringResource(R.string.diag_mse))
                 if (t.sniffer.blobMediaSeen) add(stringResource(R.string.diag_blob))
@@ -236,13 +258,14 @@ internal fun MediaSheet(c: BrowserController) {
 private fun filterText(f: MediaFilter): String = stringResource(when (f) {
     MediaFilter.ALL_MEDIA -> R.string.filter_media; MediaFilter.VIDEO -> R.string.filter_video; MediaFilter.AUDIO -> R.string.filter_audio
     MediaFilter.SUBTITLES -> R.string.filter_subtitles; MediaFilter.IMAGES -> R.string.filter_images; MediaFilter.MANIFESTS -> R.string.filter_manifests
+    MediaFilter.DOCUMENTS -> R.string.filter_documents
     MediaFilter.OTHER -> R.string.filter_other
 })
 
 @Composable
 private fun MediaRowView(c: BrowserController, t: TabState, item: CapturedItem, open: Boolean, toggle: () -> Unit) {
-    val name = FileNames.fromUrl(item.url)?.take(80) ?: Urls.host(item.url) ?: item.url.take(40)
-    val parts = listOfNotNull(kindText(item), item.qualityLabel, FileNames.formatBytes(item.displaySize)?.let { "~$it" }, item.durationSeconds?.let { fmtDuration(it) } ?: item.manifest?.durationSeconds?.let { fmtDuration(it) })
+    val name = item.documentName ?: FileNames.fromUrl(item.url)?.take(80) ?: Urls.host(item.url) ?: item.url.take(40)
+    val parts = listOfNotNull(kindText(item), item.qualityLabel, FileNames.formatBytes(item.displaySize)?.let { if (item.sizeBytes == null) "~$it" else it }, item.durationSeconds?.let { fmtDuration(it) } ?: item.manifest?.durationSeconds?.let { fmtDuration(it) })
     Column(Modifier.fillMaxWidth().clickable(onClick = toggle).padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -266,6 +289,10 @@ private fun MediaDetails(c: BrowserController, t: TabState, i: CapturedItem) {
     Column(Modifier.fillMaxWidth().padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         line(R.string.f_source, Urls.host(i.url) + if (i.inFrame) " (" + stringResource(R.string.f_in_frame) + ")" else "")
         line(R.string.f_url, Redact.url(i.url))
+        i.document?.let { info ->
+            line(R.string.document_author, info.author)
+            line(R.string.document_pages, info.pages?.toString())
+        }
         line(R.string.f_type, kindText(i) + if (i.role != MediaRole.MAIN) " · " + roleText(i.role) else "")
         line(R.string.f_method, i.methods.map { methodText(it) }.joinToString())
         line(R.string.f_protocol, i.protocol)
@@ -308,6 +335,7 @@ private fun roleText(r: MediaRole): String = stringResource(when (r) {
 
 @Composable
 private fun methodText(m: com.powerfast.browser.logic.DetectionMethod): String = stringResource(when (m) {
+    com.powerfast.browser.logic.DetectionMethod.DOCUMENT_ELEMENT -> R.string.method_document_element
     com.powerfast.browser.logic.DetectionMethod.NETWORK_REQUEST -> R.string.method_network
     com.powerfast.browser.logic.DetectionMethod.MEDIA_ELEMENT -> R.string.method_element
     com.powerfast.browser.logic.DetectionMethod.FETCH_XHR -> R.string.method_fetch
@@ -355,6 +383,13 @@ internal fun LongPressSheet(c: BrowserController, hit: HitInfo) {
                 add(Action(stringResource(R.string.copy_image_link)) { c.copy(img) })
             } else if (img.startsWith("data:")) add(Action(stringResource(R.string.download_data_unsupported)) {})
         }
+        // BUG-BROWSER-0.3.0 #5: long press on a <video>/<audio> (found by the script hit test).
+        hit.mediaUrl?.let { media ->
+            if (Urls.isHttp(media)) {
+                add(Action(stringResource(R.string.bb_download_media)) { t?.let { c.offerMediaUrl(it, media) } })
+                add(Action(stringResource(R.string.bb_copy_media_link)) { c.copy(media) })
+            } else add(Action(stringResource(R.string.bb_media_stream_use_list)) { c.mediaSheet = true; t?.let { c.probeSizes(it) } })
+        }
     }
     ModalBottomSheet(onDismissRequest = dismiss) {
         Text(Redact.url(hit.linkUrl ?: hit.imageUrl ?: ""), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -377,18 +412,23 @@ internal fun DownloadSheet(c: BrowserController, p: PendingDownload) {
     var remember by remember(p) { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = { c.pendingDownload = null }) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.download_confirm_title), style = MaterialTheme.typography.titleMedium)
-            OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.file_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            val target = c.session.recovery
+            val title = if (target == null) stringResource(R.string.download_confirm_title)
+                else stringResource(R.string.recovery_target, target.fileName)
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(name, { name = it }, readOnly = target != null, label = { Text(stringResource(R.string.file_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Text(listOfNotNull(Urls.host(p.candidate.url), FileNames.formatBytes(p.candidate.sizeBytes), p.candidate.mimeType).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.send_cookies, p.origin), cookies, stringResource(R.string.send_cookies_sub)) { cookies = it }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = remember, onCheckedChange = { remember = it })
-                Text(stringResource(R.string.remember_for_site))
+            if (p.site != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = remember, onCheckedChange = { remember = it })
+                    Text(stringResource(R.string.remember_for_site))
+                }
             }
             if (!c.downloadsConnected) Text(stringResource(R.string.downloads_not_connected), color = MaterialTheme.colorScheme.error)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { c.pendingDownload = null }) { Text(stringResource(R.string.cancel)) }
-                Button(onClick = { c.confirmDownload(p, name.ifBlank { p.candidate.fileName }, cookies, remember) }, enabled = c.downloadsConnected) { Text(stringResource(R.string.download)) }
+                Button(onClick = { c.confirmDownload(p, name.ifBlank { p.candidate.fileName }, cookies, remember) }, enabled = c.downloadsConnected && !c.recovering) { Text(stringResource(if (target == null) R.string.download else R.string.recovery_check)) }
             }
         }
     }

@@ -11,3 +11,7 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+
+# Python bytecode (e2e-media tools)
+__pycache__/
+*.pyc

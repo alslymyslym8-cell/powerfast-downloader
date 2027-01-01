@@ -65,6 +65,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.powerfast.downloader.R
+import com.powerfast.downloader.ui.inc3.FileKind
 import com.powerfast.downloader.ui.common.DeleteConfirmDialog
 import com.powerfast.downloader.ui.common.ErrorAction
 import com.powerfast.downloader.ui.common.FileNameText
@@ -96,6 +97,7 @@ fun DetailsScreen(
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
     onOpen: (DownloadItem) -> Unit,
+    onRecover: (DownloadItem) -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     val items by vm.items.collectAsStateWithLifecycle()
@@ -117,6 +119,7 @@ fun DetailsScreen(
                 },
                 actions = {
                     if (item != null) {
+                        com.powerfast.downloader.r1ac.R1acFileAction(item) // R1a Team C: rename / change folder (C-0297, C-0299)
                         IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete)) }
                         IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.r1a_row_menu)) }
                     }
@@ -177,11 +180,22 @@ fun DetailsScreen(
                 Text(stringResource(R.string.r1a_row_missing), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }
             if (item.failure == com.powerfast.model.FailureKind.LINK_EXPIRED && item.state == DownloadState.FAILED) {
+                OutlinedButton(onClick = { onRecover(item) }) {
+                    Text(stringResource(R.string.recover_browser))
+                }
                 // ExpiredLink.dc.html: the saved part stays; a fresh link for the same file continues it.
                 OutlinedButton(onClick = { dialog = ListDialog.RefreshLink(item.id) }) { Text(stringResource(R.string.r1a_menu_refresh_link)) }
             }
 
             ActionButtons(item, vm, onOpen)
+            if (item.state == DownloadState.COMPLETED && item.id !in missing) {
+                val kind = FileKind.of(item.fileName, item.mimeType)
+                if (kind == FileKind.AUDIO || kind == FileKind.VIDEO) {
+                    androidx.compose.runtime.key(item.id) {
+                        MediaTools(item.fileName) { vm.openTarget(item.id) }
+                    }
+                }
+            }
 
             SectionTitle(stringResource(R.string.details_segments))
             if (item.segments.isEmpty()) {
@@ -193,6 +207,8 @@ fun DetailsScreen(
             SectionTitle(stringResource(R.string.details_overview))
             Properties(item)
             ExtraProperties(item)
+            // bug-discovery 0.3.0: the recorded content identification (and "Choose quality" for a stream manifest).
+            com.powerfast.downloader.ui.discovery.DetailsIdentification(item)
         }
     }
 

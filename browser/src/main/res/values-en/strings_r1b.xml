@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Team r1b strings (ADR-019 browser fail-closed). -->
+<resources>
+    <string name="r1b_proxy_settings_unknown">The proxy setting could not be read from the app, so pages are not loaded (no direct connection). Reload to try again.</string>
+</resources>

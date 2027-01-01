@@ -40,4 +40,14 @@
 
     <string name="pf_streams_merge_channel">دمج الفيديو والصوت</string>
     <string name="pf_streams_merge_title">تجهيز الملف</string>
+    <string name="pf_streams_live">بث مباشر · %1$s</string>
+    <string name="pf_streams_live_window">مدة البث المتاحة حاليًا %1$s</string>
+    <string name="pf_streams_open_source">فتح صفحة المصدر على %1$s</string>
+    <string name="pf_streams_clip_note">يمكن حفظ آخر المقاطع المكتملة المتاحة الآن ضمن المدة المختارة أدناه. أبقِ التطبيق قيد التشغيل حتى ينتهي حفظ المقطع.</string>
+    <string name="pf_streams_clip_save">حفظ المقطع الأخير</string>
+    <string name="pf_streams_clip_preparing">جارٍ تجهيز المقطع…</string>
+    <string name="pf_streams_clip_failed">تعذّر تجهيز المقطع. أعد فتح البث للتحقق من توفره الآن.</string>
+    <string name="pf_record_start">تسجيل مباشر (MPEG-TS)</string>
+    <string name="pf_record_stop">إيقاف وحفظ</string>
+    <string name="pf_record_interrupted">انقطع التسجيل. حُفظت المقاطع المكتملة فقط.</string>
 </resources>

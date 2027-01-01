@@ -114,9 +114,46 @@ data class ProbeResult(
     val supportStatus: String? = null,
     /** Identification conflicts, e.g. "HTML_INSTEAD_OF_FILE: …" (a login page or captive portal). */
     val conflicts: List<String> = emptyList(),
-    /** Why the resource will not be downloaded (Refused / NotAvailable), when it will not. */
+    /** Why the resource will not be downloaded (Refused: DRM / protection / authorization only), when it will not. */
     val blockedReason: String? = null,
+    /** Full content identification for the add sheet (bug-discovery 0.3.0 fix; defaulted, keep new fields last). */
+    val identification: Identification? = null,
 )
+
+/**
+ * What the Universal Resource Discovery Engine (D-105) found out about a link from its bytes and headers, shown as
+ * "Detected: <type> (<confidence>)" in the add sheet and the details screen. Added by the bug-discovery fix (0.3.0).
+ */
+data class Identification(
+    /** Human name of the best candidate, e.g. "MPEG-4 Part 14"; null = type not identified (Unknown). */
+    val typeName: String? = null,
+    /** Registry format id, e.g. "mp4", "jpeg", "pdf", "zip", "apk", "docx", "mp3", "hls". */
+    val formatId: String? = null,
+    /** Registry category: video, audio, image, document, archive, installer, streaming-manifest, … */
+    val category: String? = null,
+    /** IDENTIFIED (content verified), PROBABLE, or UNKNOWN. */
+    val verdict: String = UNKNOWN,
+    /** Confidence of the best candidate, 0..100. */
+    val confidencePercent: Int = 0,
+    /** Directive §22 status of DOWNLOAD for this resource, e.g. "Partially Supported". */
+    val supportStatus: String? = null,
+    /** Declared metadata against content, e.g. "HTML_INSTEAD_OF_FILE: expected mp4 but received a 'html' page: …". */
+    val conflicts: List<String> = emptyList(),
+    /** A web page (login, captive portal, landing page) came back where a file was expected. */
+    val htmlInsteadOfFile: Boolean = false,
+    /** HLS / DASH manifest: it goes to the stream quality picker, never to the plain file engine. */
+    val streamManifest: Boolean = false,
+    /** The resource is downloaded, but with this caution (type unknown, no dedicated engine, bytes not readable…). */
+    val warning: String? = null,
+    /** Non-null only for DRM / protected / authorization-required resources: they are not downloaded. */
+    val blockedReason: String? = null,
+) {
+    companion object {
+        const val IDENTIFIED = "IDENTIFIED"
+        const val PROBABLE = "PROBABLE"
+        const val UNKNOWN = "UNKNOWN"
+    }
+}
 
 data class AddRequest(
     val url: String,
@@ -227,4 +264,7 @@ interface DownloadsApi {
 
     /** "Force start" (A-0518, C-0124): this task runs now even when the parallel limit is reached, until it stops. */
     suspend fun forceStart(id: Long): Unit = startNow(id)
+
+    /** Content identification recorded when the task was probed (bug-discovery fix); null = none recorded. */
+    suspend fun identification(id: Long): Identification? = null
 }

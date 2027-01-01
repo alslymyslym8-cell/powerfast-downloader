@@ -95,7 +95,28 @@ object R1ab {
             override fun onActivityStopped(activity: Activity) = Unit
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
         })
-        scope.launch { api.options.map { it.numerals == "arabic" }.distinctUntilChanged().collect { com.powerfast.downloader.ui.common.Fmt.arabicDigits = it } }
+        // D-118: the digit style is Team C's Appearance setting only. A team-B "١٢٣" choice made before is carried over
+        // once into it (when Team C's setting was never set), then team B's option is reset.
+        scope.launch {
+            // Waits until the stored options say "arabic" (never, for most users); StateFlow may start with defaults.
+            api.options.map { it.numerals }.first { it == "arabic" }
+            run {
+                val p = com.powerfast.downloads.r1ac.R1acStore.prefs(application)
+                if (!p.contains(com.powerfast.downloader.r1ac.K.NUMERALS)) {
+                    p.edit().putString(com.powerfast.downloader.r1ac.K.NUMERALS, com.powerfast.downloads.r1ac.Numerals.ARABIC_INDIC).apply()
+                }
+                runCatching { api.updateOptions { it.copy(numerals = "latin") } }
+            }
+        }
+        // D-118: team B's "catalogue by type" switch is carried over once into Team C's cataloguing, then reset.
+        scope.launch {
+            api.options.map { it.catalogByType }.first { it }
+            val p = com.powerfast.downloads.r1ac.R1acStore.prefs(application)
+            if (!p.contains(com.powerfast.downloads.r1ac.R1acStore.K_CATALOGUING)) {
+                p.edit().putBoolean(com.powerfast.downloads.r1ac.R1acStore.K_CATALOGUING, true).apply()
+            }
+            runCatching { api.updateOptions { it.copy(catalogByType = false) } }
+        }
         scope.launch { api.completions.collect { e -> runCatching { onCompletion(application, e) } } }
         scope.launch { api.scheduledStops.collect { if (api.options.value.closeAfterScheduledStop) exitApp() } }
         scope.launch {

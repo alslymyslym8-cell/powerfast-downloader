@@ -1,5 +1,6 @@
 package com.powerfast.core.transport
 
+import com.powerfast.core.net.CredentialScope
 import com.powerfast.core.net.ProxyRoute
 import com.powerfast.core.net.RemoteResolutionDns
 import com.powerfast.core.net.Socks5SocketFactory
@@ -7,6 +8,9 @@ import okhttp3.Authenticator
 import okhttp3.Call
 import okhttp3.ConnectionPool
 import okhttp3.Credentials
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
@@ -46,7 +50,10 @@ class OkHttpTransport(
     private val routedClient: OkHttpClient = applyRoute(
         baseClient.newBuilder()
             .readTimeout(readTimeoutMs, TimeUnit.MILLISECONDS) // SR-4: every call has a body read timeout
-            .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS),
+            .connectTimeout(connectTimeoutMs, TimeUnit.MILLISECONDS)
+            // Credentials never follow a redirect to another host / site or from https to http (Directive §16;
+            // audit SECURITY S-01 + ENGINE-5, one guard: CredentialScope.RedirectGuard).
+            .apply { if (CredentialScope.RedirectGuard !in baseClient.networkInterceptors) addNetworkInterceptor(CredentialScope.RedirectGuard) },
         route,
     ).build()
 
@@ -74,7 +81,15 @@ class OkHttpTransport(
             builder.header("Range", "bytes=${request.rangeStart}-$end")
         }
         request.ifRange?.let { builder.header("If-Range", it) }
-        request.headers.forEach { (k, v) -> builder.header(k, v) }
+        // Audit ENGINE-5: raw bytes only. Without this OkHttp asks for gzip on plain GETs and unpacks it, so a file
+        // served with Content-Encoding would be saved unpacked (and its length would not match the probe).
+        if (request.headers.keys.none { it.equals("Accept-Encoding", ignoreCase = true) }) builder.header("Accept-Encoding", "identity")
+        // Engines that fan out to URLs read from a document bind their credentials to an origin (CredentialScope, S-02);
+        // the marker header is removed here and never sent.
+        CredentialScope.scoped(request.url, request.headers).forEach { (k, v) ->
+            // Only the configured proxy authenticator may supply proxy credentials.
+            if (!k.trim().equals("Proxy-Authorization", ignoreCase = true)) builder.header(k, v)
+        }
         val call = clientFor(request).newCall(builder.build())
         return OkHttpTransportCall(call)
     }
@@ -96,6 +111,9 @@ class OkHttpTransport(
 
         override fun cancel() = call.cancel()
     }
+
+    // Integration R1: audit ENGINE-5's CrossOriginHeaderGuard (and its Origin tag) is merged into
+    // CredentialScope.RedirectGuard (union of rules); see core/net/CredentialScope.kt.
 
     companion object {
         /**

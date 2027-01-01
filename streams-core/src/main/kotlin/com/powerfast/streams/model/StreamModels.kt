@@ -1,5 +1,7 @@
 package com.powerfast.streams.model
 
+import java.net.URI
+
 /** Manifest family (FR-384: A-0156 HLS, A-0157 MPEG-DASH). */
 enum class StreamProtocol { HLS, DASH }
 
@@ -145,8 +147,32 @@ data class StreamManifest(
     val warnings: List<String> = emptyList(),
     /** Why this manifest is analysed but not downloaded (D-105 §13: detectable ≠ downloadable); null = downloadable. */
     val refusal: Refusal? = null,
+    /** HLS: the master playlist's EXT-X-DEFINE variables, for IMPORT in its media playlists. */
+    val hlsDefines: Map<String, String> = emptyMap(),
 ) {
     val downloadable: Boolean get() = refusal == null
+
+    /** Only an explicit one-off clip may use the current clear, self-contained HLS playlist. */
+    val clipVariant: StreamVariant?
+        get() {
+            if (!live || protocol != StreamProtocol.HLS || refusal?.reason != RefusalReason.LIVE_NOT_SUPPORTED ||
+                protection.cls != ProtectionClass.UNENCRYPTED
+            ) return null
+            return variants.firstOrNull { it.kind == MediaKind.MUXED && it.playlistUrl != null }
+        }
+
+    /** Return only a declared watch page, never credentials, a raw manifest, or a custom intent. */
+    fun liveSourcePage(headers: Map<String, String>): URI? {
+        if (!live || refusal?.reason != RefusalReason.LIVE_NOT_SUPPORTED) return null
+        val ref = headers.entries.firstOrNull { it.key.equals("Referer", ignoreCase = true) }?.value ?: return null
+        if (ref.length >= 8192) return null
+        val page = runCatching { URI(ref.substringBefore('#')) }.getOrNull() ?: return null
+        if (!page.scheme.equals("https", true) && !page.scheme.equals("http", true)) return null
+        if (page.host.isNullOrBlank() || page.rawUserInfo != null || page.port > 65535) return null
+        if (page.path.endsWith(".m3u8", true) || page.path.endsWith(".mpd", true)) return null
+        if (page.toString() == sourceUrl.substringBefore('#')) return null
+        return page
+    }
 
     /** Audio renditions usable with [variant] (its HLS group, or every DASH audio set). */
     fun audioFor(variant: StreamVariant): List<StreamRendition> = when (protocol) {
@@ -188,6 +214,9 @@ enum class RefusalReason {
 
     /** The playlist or MPD could not be parsed. */
     MALFORMED,
+
+    /** The manifest could not be fetched: no connection, DNS, TLS, timeout, proxy refused (message has the cause). */
+    NETWORK,
 }
 
 data class Refusal(val reason: RefusalReason, val message: String, val protection: Protection? = null) {
@@ -233,6 +262,7 @@ object RefusalMessages {
         RefusalReason.UNSUPPORTED -> "This stream's format cannot be saved as one file in this version."
         RefusalReason.NOT_A_STREAM -> "This link is not an HLS or DASH stream."
         RefusalReason.MALFORMED -> "The stream's playlist could not be read."
+        RefusalReason.NETWORK -> "The stream could not be reached. Check the connection and try again."
     }
 
     fun arabic(reason: RefusalReason): String = when (reason) {
@@ -245,5 +275,6 @@ object RefusalMessages {
         RefusalReason.UNSUPPORTED -> "لا يمكن حفظ صيغة هذا البث كملف واحد في هذا الإصدار."
         RefusalReason.NOT_A_STREAM -> "هذا الرابط ليس بث HLS أو DASH."
         RefusalReason.MALFORMED -> "تعذّرت قراءة قائمة تشغيل البث."
+        RefusalReason.NETWORK -> "تعذّر الوصول إلى البث. تحقّق من الاتصال وحاول مرة أخرى."
     }
 }

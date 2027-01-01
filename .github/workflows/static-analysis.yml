@@ -1,0 +1,142 @@
+# STATIC audit (D-114): real static analysers over the whole codebase, report-only.
+#   1. Android Lint (lintDebug) on :app (checkDependencies: also the library and JVM modules), :spikes and
+#      every Android library module, with extra security/crash checks (config/static/static-analysis.init.gradle).
+#   2. detekt CLI, no baseline: default rules + every potential-bugs, coroutines and exceptions rule.
+#   3. :app:assembleRelease with R8 switched on and the runner's throwaway DEBUG key (only in this job;
+#      no key is stored in the repository), -printconfiguration/-printusage/-printseeds and missing rules.
+# Artifact storage is exhausted, so reports are committed to branch `audit-reports` under static/<run>/
+# (and static/latest/), and a summary is printed to the job log.
+# Findings never fail the job; a broken analyser run does (so a green run means every analyser ran).
+name: Static analysis
+
+on:
+  push:
+    branches: [audit-static]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # pushes reports to branch audit-reports
+
+concurrency:
+  group: static-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DETEKT_VERSION: '1.23.8'
+  INIT: config/static/static-analysis.init.gradle
+
+jobs:
+  analyse:
+    name: Lint, detekt, R8 release
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && mkdir -p "$RUNNER_TEMP/out"
+
+      - name: detekt (CLI, no baseline)
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/detekt.jar" \
+            "https://github.com/detekt/detekt/releases/download/v${DETEKT_VERSION}/detekt-cli-${DETEKT_VERSION}-all.jar"
+          INPUT=$(find . -path ./.git -prune -o -type d -path '*/src/main' -print | sed 's|^\./||' | sort | paste -sd, -)
+          echo "detekt input: $INPUT"
+          set +e
+          java -jar "$RUNNER_TEMP/detekt.jar" --input "$INPUT" \
+            --config config/detekt/detekt-audit.yml --build-upon-default-config \
+            --excludes '**/build/**,**/test/**,**/androidTest/**' \
+            --report "xml:$RUNNER_TEMP/out/detekt.xml" --report "txt:$RUNNER_TEMP/out/detekt.txt" \
+            --report "md:$RUNNER_TEMP/out/detekt.md"
+          rc=$?
+          echo "detekt exit code $rc (0 = clean, 2 = findings)"
+          [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ] || exit "$rc"
+
+      - name: Android Lint (lintDebug, report-only)
+        run: |
+          ./gradlew --init-script "$INIT" --continue --stacktrace \
+            :app:lintDebug :spikes:lintDebug :downloads:lintDebug :browser:lintDebug :torrent:lintDebug \
+            :streams:lintDebug :updater:lintDebug 2>&1 | tee "$RUNNER_TEMP/out/lint-gradle.log"
+          status=${PIPESTATUS[0]}
+          for f in */build/reports/static/lint-*.xml */build/reports/static/lint-*.txt; do
+            [ -f "$f" ] && cp "$f" "$RUNNER_TEMP/out/"
+          done
+          ls -la "$RUNNER_TEMP/out"
+          echo "lint_status=$status" >> "$GITHUB_ENV"
+
+      - name: R8 release build (throwaway debug key, CI only)
+        run: |
+          mkdir -p build/static/r8
+          sed "s|@OUT@|$PWD/build/static/r8|" config/static/r8-audit.pro > build/static/r8-audit.pro
+          run_r8() {
+            ./gradlew --init-script "$INIT" -PpfR8Audit=true --stacktrace :app:assembleRelease 2>&1 | tee "$RUNNER_TEMP/out/r8-$1.log"
+            return ${PIPESTATUS[0]}
+          }
+          MISSING=app/build/outputs/mapping/release/missing_rules.txt
+          if run_r8 pass1; then status=0; else status=1; fi
+          if [ "$status" -ne 0 ] && [ -f "$MISSING" ]; then
+            echo "::warning::R8 reported missing classes; rerunning with the generated -dontwarn rules to see what else breaks"
+            cp "$MISSING" "$RUNNER_TEMP/out/r8-missing_rules.txt"
+            cp "$MISSING" build/static/r8-missing-rules.pro
+            if run_r8 pass2; then status=0; else status=1; fi
+          fi
+          [ -f "$MISSING" ] && cp "$MISSING" "$RUNNER_TEMP/out/r8-missing_rules.txt"
+          for f in configuration.txt seeds.txt usage.txt; do
+            [ -f "build/static/r8/$f" ] && gzip -c "build/static/r8/$f" > "$RUNNER_TEMP/out/r8-$f.gz"
+          done
+          [ -f app/build/outputs/mapping/release/mapping.txt ] && gzip -c app/build/outputs/mapping/release/mapping.txt > "$RUNNER_TEMP/out/r8-mapping.txt.gz"
+          ls -la app/build/outputs/apk/release/ || true
+          grep -nE "^(e|w): |R8: |Missing class|ERROR:|WARNING:" "$RUNNER_TEMP"/out/r8-pass*.log | head -300 || true
+          echo "r8_status=$status" >> "$GITHUB_ENV"
+
+      - name: Summary (printed to the log)
+        if: always()
+        run: |
+          python3 -I config/static/summarize.py "$RUNNER_TEMP/out" | tee -a "$GITHUB_STEP_SUMMARY"
+          for f in "$RUNNER_TEMP"/out/lint-*.txt; do
+            [ -f "$f" ] || continue
+            echo "::group::$(basename "$f")"; cat "$f"; echo "::endgroup::"
+          done
+          if [ -f "$RUNNER_TEMP/out/detekt.txt" ]; then echo "::group::detekt.txt"; cat "$RUNNER_TEMP/out/detekt.txt"; echo "::endgroup::"; fi
+
+      - name: Commit reports to branch audit-reports
+        if: always()
+        run: |
+          set -e
+          git config user.name "static-analysis[bot]"
+          git config user.email "static-analysis@users.noreply.github.com"
+          DEST="static/${GITHUB_RUN_ID}-${GITHUB_SHA::7}"
+          WT="$RUNNER_TEMP/reports"
+          if git fetch --depth=1 origin audit-reports; then
+            git worktree add -B audit-reports "$WT" FETCH_HEAD
+          else
+            git worktree add --detach "$WT" HEAD
+            git -C "$WT" checkout --orphan audit-reports
+            git -C "$WT" rm -rfq .
+          fi
+          mkdir -p "$WT/$DEST"
+          cp -r "$RUNNER_TEMP"/out/. "$WT/$DEST/"
+          rm -rf "$WT/static/latest" && mkdir -p "$WT/static/latest" && cp -r "$RUNNER_TEMP"/out/. "$WT/static/latest/"
+          echo "${GITHUB_REF_NAME} ${GITHUB_SHA} run ${GITHUB_RUN_ID}" > "$WT/static/latest/SOURCE.txt"
+          cd "$WT"
+          git add -A static
+          git commit -qm "Static analysis reports: run ${GITHUB_RUN_ID} (${GITHUB_REF_NAME} ${GITHUB_SHA::7})"
+          for i in 1 2 3; do
+            git push origin HEAD:audit-reports && break
+            git fetch --depth=1 origin audit-reports && git rebase -X theirs FETCH_HEAD || true
+          done
+          echo "Reports: https://github.com/${GITHUB_REPOSITORY}/tree/audit-reports/$DEST"
+
+      - name: Fail if an analyser run failed (findings alone never fail)
+        if: always()
+        run: |
+          if [ "${lint_status:-1}" != "0" ]; then echo "::error::a lintDebug task failed to run (see lint-gradle.log in audit-reports)"; fail=1; fi
+          if [ "${r8_status:-1}" != "0" ]; then echo "::error:::app:assembleRelease with R8 failed (see r8-pass*.log in audit-reports)"; fail=1; fi
+          exit "${fail:-0}"

@@ -40,3 +40,14 @@ FTP/FTPS, WebDAV and Metalink add no library (own code on JDK sockets/JSSE, OkHt
 `:protocols-core` is checked against `protocols-core/allowed-licenses.json`: the project allow-list plus the
 licence names JSch declares ("Revised BSD", "BSD", "ISC"), all permissive (D-076).
 R1a team B (branch `r1a-team-b`, D-110) adds no dependency: the new code uses the Kotlin standard library, OkHttp (already in `:core`), AndroidX core and Compose Material 3 (already in `:app`).
+Team r1b (R1b completion) adds no new library: `:torrent` now also uses androidx.room 2.8.3 (runtime, compiler
+via KSP; Apache-2.0, already used by `:downloads` and `:browser`) for `torrent.db`.
+## R1a Team C (r1ac)
+
+No new dependency. The widget, tiles, SAF folders, notifications and settings pages use the Android framework and the
+libraries already listed (AndroidX Core, Activity, Lifecycle, Compose Material 3, Material Icons).
+`:media-core` and `:media` (D-109, Directive §10) add no shipped dependency: `:media-core` uses the Kotlin stdlib and
+`:discovery`; `:media` uses androidx.media3 transformer + common 1.8.0 (Apache-2.0), already shipped through `:streams`,
+plus core-ktx, coroutines-android and the Compose BOM above. Test-only (androidTest classpath of `:media`, never in the
+APK): androidx.test:runner 1.6.2 and androidx.test.ext:junit 1.2.1 (Apache-2.0), junit 4.13.2 (EPL-1.0),
+androidx.test:core 1.6.1. FFmpeg is **not** a dependency (ADR-011: optional, separately signed LGPL module, not built).

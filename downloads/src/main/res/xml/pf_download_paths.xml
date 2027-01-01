@@ -2,4 +2,6 @@
 <!-- Android 8–9 (API 26–28) only: finished files in public Download/PowerFast are shared through this provider. -->
 <paths>
     <external-path name="downloads" path="Download/PowerFast/" />
+    <!-- R1a Team C: other folders under public Download (default folder, category folders). -->
+    <external-path name="public" path="Download/" />
 </paths>

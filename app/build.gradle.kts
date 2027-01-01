@@ -1,3 +1,8 @@
+import java.security.MessageDigest
+import com.github.jk1.license.License
+import com.github.jk1.license.PomData
+import com.github.jk1.license.ProjectData
+import com.github.jk1.license.filter.DependencyFilter
 import com.github.jk1.license.filter.LicenseBundleNormalizer
 import com.github.jk1.license.render.InventoryHtmlReportRenderer
 import com.github.jk1.license.render.JsonReportRenderer
@@ -21,11 +26,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        manifestPlaceholders["powerFastLabel"] = "@string/app_name"
         applicationId = "com.powerfast.downloader" // permanent (D-094)
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
-        versionName = "0.4.0-r1a.3"
+        versionName = "0.9.0-rc1"
     }
 
     signingConfigs {
@@ -42,6 +48,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            versionNameSuffix = "-pf2.5.3"
+            if (providers.gradleProperty("pfPreview").orNull == "true") {
+                applicationIdSuffix = ".preview253"
+                manifestPlaceholders["powerFastLabel"] = "PowerFast Preview"
+            }
+        }
         release {
             isMinifyEnabled = false // R0 shell; R8 rules come with features
             if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
@@ -60,6 +73,9 @@ android {
 
     lint {
         abortOnError = false
+        // Audit (ANDROID): lint the merged manifest and every library module (NewApi below minSdk 26, exported components).
+        checkDependencies = true
+        textReport = true
     }
 
     packaging {
@@ -75,13 +91,39 @@ kotlin {
     }
 }
 
+// Bundle both languages at build time so recognition never needs network access.
+val ocrModels by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+val prepareOcrAssets by tasks.registering(Sync::class) {
+    from(ocrModels)
+    into(layout.buildDirectory.dir("generated/ocrAssets"))
+    val checksums = mapOf(
+        "ara" to "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+        "eng" to "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    )
+    eachFile {
+        val language = name.substringBefore('-').substringBefore('.')
+        val digest = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
+        check(digest.joinToString("") { "%02x".format(it) } == checksums.getValue(language))
+        path = "tessdata/$language.traineddata"
+    }
+}
+android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/ocrAssets"))
+tasks.named("preBuild") { dependsOn(prepareOcrAssets) }
+
 dependencies {
+    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0@aar")
+    add(ocrModels.name, "tessdata:ara:1@traineddata")
+    add(ocrModels.name, "tessdata:eng:1@traineddata")
     implementation(project(":core"))
     implementation(project(":model"))
     implementation(project(":downloads"))
     // R1b (D-104): torrent (libtorrent4j), HLS/DASH streams, built-in browser (process ":browser").
     implementation(project(":torrent"))
     implementation(project(":streams"))
+    implementation(project(":media"))
     implementation(project(":browser"))
     // Self-update (ADR-015): manifest check, verification, PackageInstaller session, update sheet.
     implementation(project(":updater"))
@@ -100,9 +142,26 @@ dependencies {
     testImplementation(libs.junit4)
 }
 
+// The JitPack AAR omits license metadata. Use the license from the exact upstream tag.
+class TesseractLicenseMetadata : DependencyFilter {
+    override fun filter(data: ProjectData): ProjectData {
+        val module = data.allDependencies.singleOrNull {
+            it.group == "com.github.adaptech-cz.Tesseract4Android" &&
+                it.name == "tesseract4android" && it.version == "4.8.0"
+        } ?: return data
+        if (module.poms.none { it.licenses.isNotEmpty() }) {
+            val source = "https://github.com/adaptech-cz/Tesseract4Android/blob/4.8.0/LICENSE"
+            val metadata = PomData()
+            metadata.licenses.add(License("Apache-2.0", source))
+            module.poms.add(metadata)
+        }
+        return data
+    }
+}
+
 licenseReport {
     configurations = arrayOf("releaseRuntimeClasspath")
-    filters = arrayOf(LicenseBundleNormalizer())
+    filters = arrayOf(TesseractLicenseMetadata(), LicenseBundleNormalizer())
     renderers = arrayOf(InventoryHtmlReportRenderer("index.html"), JsonReportRenderer())
     allowedLicensesFile = rootProject.file("config/licence/allowed-licenses.json")
 }

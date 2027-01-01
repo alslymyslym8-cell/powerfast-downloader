@@ -115,7 +115,10 @@ class ProtectionAssessor(private val registries: Registries = Registries.default
         val schemes = LinkedHashSet<String>()
         val all = ArrayList(signals)
 
-        if (httpStatus == 401 || httpStatus == 407 || headers.has("www-authenticate") || headers.has("proxy-authenticate")) {
+        // A 2xx answer delivered the resource: a stray WWW-Authenticate on it (some servers send one with every
+        // response) is not a refusal (bug-discovery 0.3.0: such files were refused as "authorization required").
+        val delivered = httpStatus != null && httpStatus in 200..299
+        if (httpStatus == 401 || httpStatus == 407 || (!delivered && (headers.has("www-authenticate") || headers.has("proxy-authenticate")))) {
             classes += ProtectionClass.AUTHENTICATION_REQUIRED
             all += EncryptionSignal(SignalSource.HTTP_STATUS, null, null, null, null, false, false, "HTTP ${httpStatus ?: "?"} with an authentication challenge")
             notes += "access needs the user's own authorization; nothing is bypassed"

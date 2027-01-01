@@ -39,15 +39,20 @@ import java.util.concurrent.Executors
  * caller's thread: start-up work (default settings, recovery after process death) runs on the scheduler thread.
  */
 internal class DownloadsRuntime(val context: Context) {
-    private val opened = DownloadsDatabase.openWithRecovery(context)
-    val db: DownloadsDatabase = opened.first
+    /**
+     * Audit ENGINE-13 (ANDROID-3): main.db is checked (quick_check), opened and migrated on first use, never in the
+     * constructor: the runtime is created on the main thread (Application.onCreate, receivers, services). [start]
+     * touches it first on the scheduler thread; every other caller waits for that open (synchronized lazy).
+     */
+    private val opened by lazy { DownloadsDatabase.openWithRecovery(context) }
+    val db: DownloadsDatabase get() = opened.first
     /** AR-10: what the start-up database check found (corrupt main.db moved aside, queue rebuilt). */
-    val openReport: DownloadsDatabase.OpenReport = opened.second
+    val openReport: DownloadsDatabase.OpenReport get() = opened.second
     @Volatile var recoveryNote: String? = null
         private set
-    val dao = db.tasks()
-    val settingsDao = db.settings()
-    val events = EventLog(db.events())
+    val dao: com.powerfast.downloads.db.TaskDao by lazy { db.tasks() }
+    val settingsDao: com.powerfast.downloads.db.SettingsDao by lazy { db.settings() }
+    val events: EventLog by lazy { EventLog(db.events()) }
     val alarms = Alarms(context)
     val sources = SourceSwitcher(this)
     val overrides = OverrideStore(context)
@@ -112,28 +117,30 @@ internal class DownloadsRuntime(val context: Context) {
     /** Other engines hosted by the service (torrent; R1b). */
     val works = CopyOnWriteArrayList<HostedWork>()
 
+    /** Hosted-work callbacks in the order they happened (attach / release / proxy; MODULES-03). */
+    private val workCalls by lazy { SerialRunner(scope) }
+
     fun registerWork(work: HostedWork) {
         if (!works.addIfAbsent(work)) return
-        scope.launch {
-            runCatching { work.onProxy(settingsNow().proxy) }
-            if (hosts.ready) runCatching { work.onHostAttached() }
-        }
+        // The proxy is delivered first, so a hosted engine never starts before it knows the route (ADR-019).
+        workCalls.submit { work.onProxy(settingsNow().proxy) }
+        workCalls.submit { if (hosts.ready) work.onHostAttached() }
         scope.launch { work.needsHost.collect { scheduler.kick() } }
     }
 
     fun worksNeedHost(): Boolean = works.any { it.needsHost.value }
 
     private fun worksAttached() {
-        for (w in works) scope.launch { runCatching { w.onHostAttached() } }
+        for (w in works) workCalls.submit { w.onHostAttached() }
     }
 
     private fun worksReleased() {
-        for (w in works) scope.launch { runCatching { w.onHostReleased() } }
+        for (w in works) workCalls.submit { w.onHostReleased() }
     }
 
     /** Settings changed: proxy to hosted work (ADR-019); the budget follows on the next tick. */
     fun onSettingsChanged(old: Settings, next: Settings) {
-        if (old.proxy != next.proxy) for (w in works) scope.launch { runCatching { w.onProxy(next.proxy) } }
+        if (old.proxy != next.proxy) for (w in works) workCalls.submit { w.onProxy(next.proxy) }
     }
 
     /**
@@ -235,11 +242,11 @@ internal class DownloadsRuntime(val context: Context) {
     }
 
     /** Transport for [t] fetching [url] with the task's route; secret headers only to the task's primary host. */
-    fun transportFor(t: TaskEntity, url: String = t.url, extraHeaders: Map<String, String> = emptyMap()): com.powerfast.core.transport.Transport {
+    fun transportFor(t: TaskEntity, url: String = t.url, extraHeaders: Map<String, String> = emptyMap(), includeTaskSecrets: Boolean = true): com.powerfast.core.transport.Transport {
         val s = settingsNow()
         val route = com.powerfast.core.net.ProxyChooser.route(t.proxyName, s.proxy, s.proxies.map { com.powerfast.core.net.NamedProxy(it.name, it.spec) })
         val base = com.powerfast.core.transport.OkHttpTransport(http, route)
-        return com.powerfast.core.transport.DecoratingTransport(base, headersFor(t, url) + extraHeaders)
+        return com.powerfast.core.transport.DecoratingTransport(base, headersFor(t, url, includeTaskSecrets) + extraHeaders)
     }
 
     fun kick() = scheduler.kick()
@@ -275,7 +282,7 @@ internal class DownloadsRuntime(val context: Context) {
 
     fun loadSettings(): Settings {
         val e = settingsDao.get()
-        val s = Mapping.settingsFrom(e, SecretBox.decrypt(e?.proxyCipher) ?: memoryProxy, SecretBox.decrypt(e?.proxiesCipher) ?: memoryProxies)
+        val s = Mapping.settingsFrom(e, ProxySecret.plain(e?.proxyCipher, memoryProxy) { SecretBox.decrypt(it) }, SecretBox.decrypt(e?.proxiesCipher) ?: memoryProxies)
         cachedSettings = s
         return s
     }
@@ -291,7 +298,7 @@ internal class DownloadsRuntime(val context: Context) {
         val list = Mapping.proxiesJson(s.proxies)
         val listCipher = list?.let { SecretBox.encrypt(it) }
         memoryProxies = if (list != null && listCipher == null) list else null
-        settingsDao.put(Mapping.entityFrom(s, cipher, listCipher))
+        settingsDao.put(Mapping.entityFrom(s, ProxySecret.stored(s.proxy, cipher), listCipher))
         cachedSettings = s
     }
 
@@ -299,7 +306,7 @@ internal class DownloadsRuntime(val context: Context) {
      * Request headers of [t]. Cookie/Authorization go only to the host of the task's primary source: a mirror on
      * another host never receives the user's login (credentials stay with the site they belong to).
      */
-    fun headersFor(t: TaskEntity, url: String = t.url): Map<String, String> {
+    fun headersFor(t: TaskEntity, url: String = t.url, includeTaskSecrets: Boolean = true): Map<String, String> {
         val out = LinkedHashMap<String, String>()
         // A-0268/A-0027: host profile, else the global choice, else the app's own value; the task's own header wins.
         val profile = hostProfile(url)
@@ -310,7 +317,7 @@ internal class DownloadsRuntime(val context: Context) {
         out.putAll(Mapping.fromJson(t.headersJson))
         val primary = runCatching { dao.sources(t.id).firstOrNull { it.mirrorRank == 0 }?.url }.getOrNull() ?: t.url
         val sameHost = com.powerfast.core.util.UrlKey.host(primary) == com.powerfast.core.util.UrlKey.host(url)
-        if (sameHost) {
+        if (sameHost && includeTaskSecrets) {
             out.putAll(Mapping.fromJson(SecretBox.decrypt(t.secretHeaders)))
             memorySecrets[t.id]?.let { out.putAll(it) }
         }
@@ -342,14 +349,27 @@ internal class DownloadsRuntime(val context: Context) {
     private fun tickNotifications() {
         live.tick()
         val ids = live.activeIds()
-        if (hosts.hasForegroundService) notifier.updateForeground(ids.size, live.totalSpeed())
+        runCatching { com.powerfast.downloads.r1ac.R1acRuntimeHooks.tick(this, ids) }
+        if (hosts.hasForegroundService) {
+            // r1b: torrents and stream jobs count too (HostedWork.activeCount / bytesPerSecond).
+            var hostedActive = 0
+            var hostedSpeed = 0L
+            for (w in works) {
+                hostedActive += runCatching { w.activeCount() }.getOrDefault(0).coerceAtLeast(0)
+                hostedSpeed += runCatching { w.bytesPerSecond() }.getOrDefault(0L).coerceAtLeast(0L)
+            }
+            notifier.updateForeground(ids.size + hostedActive, live.totalSpeed() + hostedSpeed, com.powerfast.downloads.r1ac.R1acRuntimeHooks.stats(this, ids))
+        }
         if (ids.isEmpty()) return
         for (id in ids) {
             val t = dao.get(id) ?: continue
             val e = live.get(id) ?: continue
             val state = Mapping.enumOr(t.state, DownloadState.RUNNING)
-            if (state == DownloadState.PAUSED || state == DownloadState.CANCELLED) continue
+            if (state.name !in com.powerfast.downloads.engine.Scheduler.RUNNING_STATES) continue
             notifier.progress(t, state, e.downloaded(), e.bps)
+            // Audit ENGINE-9: the runner may have ended (and cancelled its notification) while this one was built;
+            // an ongoing notification posted after that would stay forever.
+            if (live.get(id) !== e) notifier.cancelProgress(id)
         }
     }
 

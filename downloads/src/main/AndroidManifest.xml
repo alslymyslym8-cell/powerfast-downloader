@@ -58,6 +58,21 @@
             android:name="com.powerfast.downloads.notify.NotificationActionReceiver"
             android:exported="false" />
 
+        <!-- R1a Team C: Start all / Stop all / Exit from the notification, widget and tile. -->
+        <receiver
+            android:name="com.powerfast.downloads.r1ac.R1acCommandReceiver"
+            android:exported="false" />
+
+        <!-- C-0459: start-all / pause-all for other apps and adb; acts only when the user allowed it in Settings. -->
+        <receiver
+            android:name="com.powerfast.downloads.r1ac.ExternalControlReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.powerfast.downloader.action.START_ALL" />
+                <action android:name="com.powerfast.downloader.action.PAUSE_ALL" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="com.powerfast.downloads.storage.PfFileProvider"
             android:authorities="${applicationId}.powerfast.downloads"

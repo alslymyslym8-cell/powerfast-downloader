@@ -26,6 +26,9 @@ interface Storage : Closeable {
     /** Sparse pre-size (ADR-006: never zero-fill). */
     fun presize(size: Long)
 
+    /** Cuts the file to [size] bytes (a fresh plan over a longer leftover file). Back-ends that cannot, ignore it. */
+    fun truncate(size: Long) {}
+
     val isOpen: Boolean
 }
 
@@ -60,6 +63,10 @@ open class FileChannelStorage(
         if (size > 0 && channel.size() < size) {
             channel.write(ByteBuffer.wrap(byteArrayOf(0)), size - 1)
         }
+    }
+
+    override fun truncate(size: Long) {
+        if (size >= 0 && channel.size() > size) channel.truncate(size)
     }
 
     override val isOpen: Boolean get() = channel.isOpen

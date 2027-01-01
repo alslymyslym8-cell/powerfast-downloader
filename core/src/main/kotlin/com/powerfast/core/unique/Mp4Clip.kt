@@ -18,13 +18,13 @@ object Mp4Clip {
         val size: Long get() = head.size + pieces.sumOf { it.length }
     }
 
-    private class Box(val type: String, val data: ByteArray, val from: Int, val to: Int) {
+    internal class Box(val type: String, val data: ByteArray, val from: Int, val to: Int) {
         fun children(skip: Int = 0): List<Box> = boxes(data, from + skip, to)
         fun find(path: String): Box? = path.split('/').fold(this as Box?) { b, t -> b?.children()?.firstOrNull { it.type == t } }
         fun bytes(): ByteArray = data.copyOfRange(from, to)
     }
 
-    private fun boxes(b: ByteArray, from: Int, to: Int): List<Box> {
+    internal fun boxes(b: ByteArray, from: Int, to: Int): List<Box> {
         val out = ArrayList<Box>()
         var p = from
         while (p + 8 <= to) {
@@ -39,7 +39,7 @@ object Mp4Clip {
         return out
     }
 
-    private class Track(val trak: Box, val timescale: Long, val kind: String, val offset: LongArray, val size: LongArray, val dts: LongArray, val cts: IntArray, val desc: IntArray, val sync: BooleanArray?) {
+    internal class Track(val trak: Box, val timescale: Long, val kind: String, val offset: LongArray, val size: LongArray, val dts: LongArray, val cts: IntArray, val desc: IntArray, val sync: BooleanArray?) {
         val count get() = size.size
         /** Presentation time shift of the track's edit list, in its own timescale. */
         var shift = 0L
@@ -68,6 +68,21 @@ object Mp4Clip {
         throw IOException("no MP4 index found")
     }
 
+    /** The index of a video that is somewhere else; read once, then used for clips, pictures, sound and subtitles. */
+    class Movie internal constructor(internal val mvhd: Box, internal val scale: Long, internal val tracks: List<Track>, val durationMs: Long, val indexBytes: Int) {
+        internal val picture: Track? get() = tracks.firstOrNull { it.kind == "vide" }
+        internal val sound: Track? get() = tracks.firstOrNull { it.kind == "soun" }
+    }
+
+    fun open(r: RangeReader): Movie {
+        val moov = index(r)
+        val top = boxes(moov, 0, moov.size)
+        if (top.any { it.type == "mvex" }) throw IOException("this is a fragmented stream file; use the stream downloader")
+        val mvhd = top.firstOrNull { it.type == "mvhd" } ?: throw IOException("damaged video index")
+        val (scale, length) = times(mvhd)
+        return Movie(mvhd, scale, top.filter { it.type == "trak" }.mapNotNull { track(it, scale, r.size) }, length * 1000 / scale, moov.size)
+    }
+
     fun durationMs(r: RangeReader): Long = index(r).let { b ->
         val mvhd = boxes(b, 0, b.size).firstOrNull { it.type == "mvhd" } ?: throw IOException("damaged video index")
         val (scale, dur) = times(mvhd)
@@ -84,12 +99,12 @@ object Mp4Clip {
 
     fun plan(r: RangeReader, startMs: Long, endMs: Long): Plan {
         require(startMs in 0 until endMs) { "the end must be after the start" }
-        val moov = index(r)
-        val top = boxes(moov, 0, moov.size)
-        if (top.any { it.type == "mvex" }) throw IOException("this is a fragmented stream file; use the stream downloader")
-        val mvhd = top.firstOrNull { it.type == "mvhd" } ?: throw IOException("damaged video index")
-        val movieScale = times(mvhd).first
-        val tracks = top.filter { it.type == "trak" }.mapNotNull { track(it, movieScale, r.size) }
+        return plan(open(r), startMs, endMs)
+    }
+
+    fun plan(m: Movie, startMs: Long, endMs: Long): Plan {
+        require(startMs in 0 until endMs) { "the end must be after the start" }
+        val tracks = m.tracks.filter { it.kind == "vide" || it.kind == "soun" }
         if (tracks.isEmpty()) throw IOException("no video or sound track")
         // The picture decides where the clip can begin.
         val lead = tracks.firstOrNull { it.kind == "vide" } ?: tracks.first()
@@ -98,13 +113,21 @@ object Mp4Clip {
         val key = (0 until lead.count).lastOrNull { (lead.sync == null || lead.sync[it]) && lead.pts(it) <= want } ?: 0
         val realStartMs = (lead.pts(key) * 1000 / lead.timescale).coerceAtLeast(0)
 
-        class Cut(val t: Track, val first: Int, val last: Int)
         val cuts = tracks.mapNotNull { t ->
             val first = if (t === lead) key else (0 until t.count).firstOrNull { t.pts(it) * 1000 >= realStartMs * t.timescale } ?: return@mapNotNull null
             val last = (first until t.count).lastOrNull { t.dts[it] - t.shift < endMs * t.timescale / 1000 } ?: return@mapNotNull null
             Cut(t, first, last)
         }
         if (cuts.none { it.t === lead }) throw IOException("the video ends before the chosen time")
+        return build(m, cuts, realStartMs, GAP)
+    }
+
+    internal class Cut(val t: Track, val first: Int, val last: Int)
+
+    /** A new file with the samples of [cuts]. With [gap] 0 the pieces hold nothing else. */
+    internal fun build(m: Movie, cuts: List<Cut>, realStartMs: Long, gap: Long): Plan {
+        val mvhd = m.mvhd
+        val movieScale = m.scale
 
         // Samples keep the order of the original file, so neighbouring ones become one request and playback stays interleaved.
         class S(val cut: Int, val i: Int, val at: Long, val len: Long)
@@ -115,7 +138,7 @@ object Mp4Clip {
         var runFrom = -1L; var runTo = -1L
         for (s in all) {
             // A small gap is fetched along with its neighbours: cheaper than another request.
-            if (runFrom < 0 || s.at > runTo + GAP || s.at < runTo) {
+            if (runFrom < 0 || s.at > runTo + gap || s.at < runTo) {
                 if (runFrom >= 0) { pieces += Piece(runFrom, runTo - runFrom); out += runTo - runFrom }
                 runFrom = s.at; runTo = s.at
             }
@@ -160,7 +183,7 @@ object Mp4Clip {
     private fun track(trak: Box, movieScale: Long, fileSize: Long): Track? {
         val mdia = trak.find("mdia") ?: return null
         val kind = mdia.find("hdlr")?.let { String(it.data, it.from + 8, 4, Charsets.ISO_8859_1) } ?: return null
-        if (kind != "vide" && kind != "soun") return null
+        if (kind !in setOf("vide", "soun", "text", "sbtl", "subt")) return null
         val scale = times(mdia.find("mdhd") ?: return null).first
         val stbl = mdia.find("minf/stbl") ?: return null
         val t = stbl.children().associateBy { it.type }

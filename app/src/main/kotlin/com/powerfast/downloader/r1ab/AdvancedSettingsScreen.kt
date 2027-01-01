@@ -116,6 +116,7 @@ fun AdvancedSettingsScreen(onBack: () -> Unit) {
 
     R1abScaffold(title = stringResource(R.string.r1ab_settings_title), onBack = onBack) {
         SwitchRow(stringResource(R.string.r1ab_expert_mode), o.expertMode, supporting = stringResource(R.string.r1ab_expert_mode_note)) { v -> update { it.copy(expertMode = v) } }
+        ClickRow(stringResource(R.string.uq_title), supporting = stringResource(R.string.uq_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_SMART)) }
         ClickRow(stringResource(R.string.r1ab_help_title), supporting = stringResource(R.string.r1ab_help_note)) { R1ab.open(context, R1ab.helpIntent(context)) }
         ClickRow(stringResource(R.string.r1ab_forensics_title), supporting = stringResource(R.string.r1ab_forensics_note)) {
             R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_FORENSICS))

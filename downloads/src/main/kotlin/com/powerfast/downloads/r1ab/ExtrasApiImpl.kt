@@ -137,6 +137,8 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
             speedLimitBytesPerSecond = t.speedLimit,
             headers = Mapping.fromJson(t.headersJson) + secretNames.associateWith { HIDDEN },
             trickle = r.trickle,
+            keepInSync = r.keepInSync,
+            syncCheckedAtMillis = r.syncCheckedAt.takeIf { it > 0 },
         )
     }
 
@@ -187,6 +189,17 @@ internal class ExtrasApiImpl(private val rt: DownloadsRuntime) : DownloadsExtras
         store.putTask(id) { it.copy(hashes = it.hashes + (key to hex)) }
         hex
     }
+
+    // ---- unique features ----
+    override suspend fun whySlow(id: Long) = withContext(Dispatchers.IO) { rt.unique.whySlow(id) }
+    override suspend fun archivedCopies(id: Long) = withContext(Dispatchers.IO) { rt.unique.archivedCopies(id) }
+    override suspend fun checkForUpdate(id: Long) = withContext(Dispatchers.IO) { rt.unique.checkForUpdate(id) }
+    override suspend fun setKeepInSync(id: Long, on: Boolean) = withContext(Dispatchers.IO) {
+        store.putTask(id) { it.copy(keepInSync = on, syncSame = 0) }
+        Unit
+    }
+    override suspend fun bondingUsedBytes(): Long = withContext(Dispatchers.IO) { rt.unique.dataCap.usedBytes() }
+    override suspend fun forgetSites() = withContext(Dispatchers.IO) { rt.unique.forgetSites() }
 
     override suspend fun killReport(): List<ForensicLine> = withContext(Dispatchers.IO) { rt.forensics.report() }
 

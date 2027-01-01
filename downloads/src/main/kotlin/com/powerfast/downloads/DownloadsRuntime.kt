@@ -67,6 +67,8 @@ internal class DownloadsRuntime(val context: Context) {
     val extras = com.powerfast.downloads.r1ab.ExtrasStore(context)
     val power = com.powerfast.downloads.r1ab.PowerMonitor(context) { kick() }
     val forensics = com.powerfast.downloads.r1ab.KillForensics(context, extras)
+    /** Unique features: learned sites, second network path, idle and polite speed, keep in sync. */
+    val unique = com.powerfast.downloads.unique.UniqueRuntime(this)
     val extrasApi: com.powerfast.model.DownloadsExtrasApi by lazy { com.powerfast.downloads.r1ab.ExtrasApiImpl(this) }
 
     private val baseHttp: OkHttpClient = OkHttpClient.Builder().followRedirects(true).followSslRedirects(true).build()
@@ -148,7 +150,7 @@ internal class DownloadsRuntime(val context: Context) {
      * (the HTTP transfers share the other half through [globalLimiter]). Null = no limit.
      */
     private fun hostedBudget(): Long? {
-        val limit = cachedSettings?.globalSpeedLimitBytesPerSecond?.takeIf { it > 0 } ?: return null
+        val limit = unique.globalLimit(cachedSettings?.globalSpeedLimitBytesPerSecond ?: 0).takeIf { it > 0 } ?: return null
         return if (activeCount() > 0) (limit / 2).coerceAtLeast(1024) else limit
     }
     val api: DownloadsApi by lazy { DownloadsApiImpl(this) }
@@ -169,6 +171,7 @@ internal class DownloadsRuntime(val context: Context) {
             startSnapshots()
             network.start()
             power.start()
+            unique.start()
             runCatching { extras.prune(dao.all().map { it.id }.toSet()) }
             scheduler.start()
             scheduler.kick()
@@ -178,6 +181,7 @@ internal class DownloadsRuntime(val context: Context) {
             while (true) {
                 delay(1_000)
                 runCatching { tickNotifications() }
+                runCatching { unique.tick() }
                 // Low-space watch (StatFs) and window/portal re-checks while there is work: a cheap periodic kick.
                 if (++n % SPACE_WATCH_SECONDS == 0 && (activeCount() > 0 || spaceWatch)) scheduler.kick()
             }
@@ -241,6 +245,13 @@ internal class DownloadsRuntime(val context: Context) {
         events.error(null, "DB_RECOVERED", note)
     }
 
+    /** The task's network route with none of its headers, cookies or login. */
+    fun plainTransport(t: TaskEntity): com.powerfast.core.transport.Transport {
+        val s = settingsNow()
+        val route = com.powerfast.core.net.ProxyChooser.route(t.proxyName, s.proxy, s.proxies.map { com.powerfast.core.net.NamedProxy(it.name, it.spec) })
+        return com.powerfast.core.transport.OkHttpTransport(http, route)
+    }
+
     /** Transport for [t] fetching [url] with the task's route; secret headers only to the task's primary host. */
     fun transportFor(t: TaskEntity, url: String = t.url, extraHeaders: Map<String, String> = emptyMap(), includeTaskSecrets: Boolean = true): com.powerfast.core.transport.Transport {
         val s = settingsNow()
@@ -268,7 +279,7 @@ internal class DownloadsRuntime(val context: Context) {
             if (settingsDao.get() == null) settingsDao.put(Mapping.entityFrom(Settings(), null))
         }
         val s = loadSettings()
-        globalLimiter.bytesPerSecond = s.globalSpeedLimitBytesPerSecond ?: 0
+        globalLimiter.bytesPerSecond = unique.globalLimit(s.globalSpeedLimitBytesPerSecond ?: 0)
     }
 
     /** A task that was running when the process died is queued again; its journal holds the resume point (A-0048). */

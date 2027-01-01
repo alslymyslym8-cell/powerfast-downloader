@@ -8,6 +8,7 @@ import com.powerfast.model.EngineOptions
 import com.powerfast.model.HostProfile
 import com.powerfast.model.SplitMode
 import com.powerfast.model.TrickleMode
+import com.powerfast.model.UniqueOptions
 
 /** Per-download record kept beside the task row (no Room change): choices of the add sheet and engine notes. */
 internal data class TaskRecord(
@@ -18,6 +19,11 @@ internal data class TaskRecord(
     val hashes: Map<String, String> = emptyMap(),
     val trickle: Boolean = false,
     val lastSpeed: Long? = null,
+    /** X06: ETag or Last-Modified of the downloaded version, even a weak one (it is only compared, never resumed from). */
+    val syncTag: String? = null,
+    val keepInSync: Boolean = false,
+    val syncCheckedAt: Long = 0,
+    val syncSame: Int = 0,
 ) {
     val isEmpty: Boolean get() = this == EMPTY
 
@@ -57,6 +63,7 @@ internal object OptionsCodec {
         windowDays = o.windowDays.filter { it in 1..7 }.toSet(),
         pauseBelowBatteryPercent = o.pauseBelowBatteryPercent.coerceIn(0, 90),
         numerals = if (o.numerals == "arabic") "arabic" else "latin",
+        unique = o.unique.copy(bondingMonthlyCapBytes = o.unique.bondingMonthlyCapBytes.coerceIn(0, 1L shl 40)),
     )
 
     val HASHES = setOf("md5", "sha1", "sha256")
@@ -85,6 +92,13 @@ internal object OptionsCodec {
             "closeAfterScheduledStop" to o.closeAfterScheduledStop, "pauseBelowBattery" to o.pauseBelowBatteryPercent,
             "onlyWhenCharging" to o.onlyWhenCharging, "onComplete" to o.onComplete.name, "exitWhenAllDone" to o.exitWhenAllDone,
             "soundOnComplete" to o.soundOnComplete, "numerals" to o.numerals, "expertMode" to o.expertMode,
+            "unique" to o.unique.let {
+                linkedMapOf<String, Any?>(
+                    "hedgeTail" to it.hedgeTail, "learnSites" to it.learnSites, "edgesFirst" to it.edgesFirst,
+                    "fullSpeedWhenIdle" to it.fullSpeedWhenIdle, "politeSpeed" to it.politeSpeed,
+                    "bonding" to it.bonding, "bondingCap" to it.bondingMonthlyCapBytes,
+                )
+            },
         ),
     )
 
@@ -137,6 +151,18 @@ internal object OptionsCodec {
                 soundOnComplete = bool("soundOnComplete", false),
                 numerals = str("numerals") ?: "latin",
                 expertMode = bool("expertMode", false),
+                unique = (m["unique"] as? Map<*, *>).orEmpty().let { u ->
+                    fun flag(k: String, def: Boolean) = u[k] as? Boolean ?: def
+                    UniqueOptions(
+                        hedgeTail = flag("hedgeTail", d.unique.hedgeTail),
+                        learnSites = flag("learnSites", d.unique.learnSites),
+                        edgesFirst = flag("edgesFirst", d.unique.edgesFirst),
+                        fullSpeedWhenIdle = flag("fullSpeedWhenIdle", d.unique.fullSpeedWhenIdle),
+                        politeSpeed = flag("politeSpeed", d.unique.politeSpeed),
+                        bonding = flag("bonding", d.unique.bonding),
+                        bondingMonthlyCapBytes = (u["bondingCap"] as? Number)?.toLong() ?: d.unique.bondingMonthlyCapBytes,
+                    )
+                },
             ),
         )
     }
@@ -156,6 +182,7 @@ internal object OptionsCodec {
         linkedMapOf<String, Any?>(
             "folder" to r.folder, "onComplete" to r.onComplete, "pageUrl" to r.pageUrl, "forced" to r.forced,
             "hashes" to r.hashes, "trickle" to r.trickle, "lastSpeed" to r.lastSpeed,
+            "syncTag" to r.syncTag, "keepInSync" to r.keepInSync, "syncCheckedAt" to r.syncCheckedAt, "syncSame" to r.syncSame,
         ),
     )
 
@@ -169,6 +196,10 @@ internal object OptionsCodec {
             hashes = (m["hashes"] as? Map<*, *>).orEmpty().entries.mapNotNull { (k, v) -> if (k is String && v is String) k to v else null }.toMap(),
             trickle = m["trickle"] as? Boolean ?: false,
             lastSpeed = (m["lastSpeed"] as? Number)?.toLong(),
+            syncTag = m["syncTag"] as? String,
+            keepInSync = m["keepInSync"] as? Boolean ?: false,
+            syncCheckedAt = (m["syncCheckedAt"] as? Number)?.toLong() ?: 0,
+            syncSame = (m["syncSame"] as? Number)?.toInt() ?: 0,
         )
     }
 

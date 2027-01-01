@@ -3,7 +3,7 @@ package com.powerfast.core.unique
 /** R11: why a download is slow, from what the app already measures. Codes are stable; the UI turns them into text. */
 object SpeedDiagnosis {
     enum class Cause {
-        NOT_RUNNING, WAITING_FOR_NETWORK, APP_LIMIT, TASK_LIMIT, POLITE_LIMIT, SERVER_REFUSED, SERVER_LIMIT, ONE_CONNECTION,
+        NOT_RUNNING, WAITING_FOR_NETWORK, APP_LIMIT, TASK_LIMIT, POLITE_LIMIT, SERVER_REFUSED, SERVER_CAP, SERVER_SLOW, ONE_CONNECTION,
         NO_RESUME, SHARED_WITH_OTHERS, WEAK_NETWORK, HIGH_DELAY, TRICKLE, NOTHING_FOUND,
     }
 
@@ -44,7 +44,7 @@ object SpeedDiagnosis {
         if (atLimit(i.totalSpeed, i.politeLimit)) out += Finding(Cause.POLITE_LIMIT, i.politeLimit, true)
         if (i.trickle) out += Finding(Cause.TRICKLE, 1, true)
         if (i.refusals > 0) out += Finding(Cause.SERVER_REFUSED, i.refusals.toLong())
-        if (i.learnedCap != null && i.learnedCap < i.connectionsWanted) out += Finding(Cause.SERVER_LIMIT, i.learnedCap.toLong())
+        if (i.learnedCap != null && i.learnedCap < i.connectionsWanted) out += Finding(Cause.SERVER_CAP, i.learnedCap.toLong())
         if (!i.resumable) out += Finding(Cause.NO_RESUME, 1)
         else if (i.connectionsUsed <= 1 && !i.trickle && i.learnedCap != 1) out += Finding(Cause.ONE_CONNECTION, 1, true)
         // The download gets less than half of what moves in total: others take the rest.
@@ -53,7 +53,7 @@ object SpeedDiagnosis {
         if (i.delayMs != null && i.delayMs >= 400) out += Finding(Cause.HIGH_DELAY, i.delayMs)
         if (out.isEmpty() && i.linkEstimate > 0 && i.speed * 4 < i.linkEstimate) {
             // No limit on this side and the network could carry far more: the site itself is the slow part.
-            out += Finding(Cause.SERVER_LIMIT, i.bestFromHost)
+            out += Finding(Cause.SERVER_SLOW, i.bestFromHost)
         }
         return out.ifEmpty { listOf(Finding(Cause.NOTHING_FOUND)) }
     }

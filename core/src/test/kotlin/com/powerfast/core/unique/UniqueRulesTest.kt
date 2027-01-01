@@ -145,7 +145,7 @@ class UniqueRulesTest {
     @Test fun `the explanation names what holds the download back`() {
         assertEquals(listOf(SpeedDiagnosis.Cause.WAITING_FOR_NETWORK), causes(SpeedDiagnosis.Input(running = true, networkOk = false)))
         assertEquals(SpeedDiagnosis.Cause.APP_LIMIT, causes(SpeedDiagnosis.Input(true, speed = 95, totalSpeed = 95, globalLimit = 100, connectionsUsed = 4)).first())
-        assertEquals(listOf(SpeedDiagnosis.Cause.SERVER_LIMIT), causes(SpeedDiagnosis.Input(true, speed = 10, totalSpeed = 10, linkEstimate = 1000, connectionsUsed = 4)))
+        assertEquals(listOf(SpeedDiagnosis.Cause.SERVER_SLOW), causes(SpeedDiagnosis.Input(true, speed = 10, totalSpeed = 10, linkEstimate = 1000, connectionsUsed = 4)))
         assertEquals(listOf(SpeedDiagnosis.Cause.NOTHING_FOUND), causes(SpeedDiagnosis.Input(true, speed = 10, totalSpeed = 10, connectionsUsed = 4)))
         assertTrue(SpeedDiagnosis.Cause.SHARED_WITH_OTHERS in causes(SpeedDiagnosis.Input(true, speed = 10, totalSpeed = 100, runningCount = 3, connectionsUsed = 4)))
         assertTrue(SpeedDiagnosis.Cause.WEAK_NETWORK in causes(SpeedDiagnosis.Input(true, speed = 90, totalSpeed = 90, linkEstimate = 100, connectionsUsed = 4)))

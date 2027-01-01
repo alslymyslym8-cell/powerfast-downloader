@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Environment
+import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
@@ -55,7 +56,8 @@ class PrivateFolderOnDeviceTest {
 
     @Before fun setUp() {
         for (p in listOf("android.permission.POST_NOTIFICATIONS".takeIf { Build.VERSION.SDK_INT >= 33 }, "android.permission.WRITE_EXTERNAL_STORAGE".takeIf { Build.VERSION.SDK_INT <= 28 })) {
-            if (p != null) inst.uiAutomation.grantRuntimePermission(app.packageName, p)
+            // UiAutomation.grantRuntimePermission needs Android 9. Reading to the end waits for the command.
+            if (p != null) ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand("pm grant ${app.packageName} $p")).use { it.readBytes() }
         }
         inst.runOnMainSync { R1acNav.firstLaunchPending = false }
         runBlocking { folder.eraseEverything() }
@@ -76,7 +78,7 @@ class PrivateFolderOnDeviceTest {
             .use { c -> generateSequence { if (c.moveToNext()) c.getString(0) else null }.toList() }
         @Suppress("DEPRECATION")
         val dirs = listOfNotNull(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), app.getExternalFilesDir(null))
-        return indexed + dirs.flatMap { d -> d.walkTopDown().filter { it.isFile && (part in it.name || it.length() == server.picture.size.toLong()) }.map { it.path }.toList() }
+        return indexed + dirs.flatMap { d -> d.walkTopDown().filter { it.isFile && (part in it.name || it.readBytes().contentEquals(server.picture)) }.map { it.path }.toList() }
     }
 
     @Test fun aPrivateDownloadShowsOnlyInTheAppAfterThePassword() {
@@ -154,7 +156,7 @@ class PrivateFolderOnDeviceTest {
 /** One picture over http on the phone itself, with ranges. */
 private class PictureServer : AutoCloseable {
     val picture: ByteArray = ByteArrayOutputStream().also { out ->
-        val r = java.util.Random(7)
+        val r = java.util.Random() // another picture for each test
         Bitmap.createBitmap(IntArray(200 * 150) { r.nextInt() or (0xFF shl 24) }, 200, 150, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, out)
     }.toByteArray()
     private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))

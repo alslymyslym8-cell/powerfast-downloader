@@ -44,7 +44,7 @@ jobs:
           target: ${{ matrix.api >= 34 && 'google_apis' || 'default' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: chmod +x gradlew && ./gradlew :app:connectedDebugAndroidTest
+          script: chmod +x gradlew && ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.package=com.powerfast.downloader.ideas
       - name: Say what failed on the page of the run
         if: always()
         run: |

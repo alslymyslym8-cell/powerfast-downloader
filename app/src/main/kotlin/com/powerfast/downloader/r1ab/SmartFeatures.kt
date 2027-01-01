@@ -54,6 +54,7 @@ fun SmartFeaturesScreen(onBack: () -> Unit) {
 
     R1abScaffold(title = stringResource(R.string.uq_title), onBack = onBack) {
         Note(stringResource(R.string.uq_note))
+        ClickRow(stringResource(R.string.uq_lab), supporting = stringResource(R.string.uq_lab_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_LAB)) }
         SectionTitle(stringResource(R.string.uq_group_speed))
         SwitchRow(stringResource(R.string.uq_hedge), u.hedgeTail, supporting = stringResource(R.string.uq_hedge_note)) { v -> update { it.copy(hedgeTail = v) } }
         SwitchRow(stringResource(R.string.uq_edges), u.edgesFirst, supporting = stringResource(R.string.uq_edges_note)) { v -> update { it.copy(edgesFirst = v) } }
@@ -154,6 +155,7 @@ internal fun UniqueTaskTools(item: DownloadItem, extras: TaskExtras?, onChanged:
         ClickRow(stringResource(R.string.uq_near_send_this), supporting = stringResource(R.string.uq_near_send_this_note)) {
             R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_NEARBY).putExtra(R1ab.EXTRA_ID, item.id))
         }
+        com.powerfast.downloader.lab.SoundTools(item)
         var state by remember(item.id) { mutableStateOf<UpdateState?>(null) }
         var error by remember(item.id) { mutableStateOf<String?>(null) }
         SectionTitle(stringResource(R.string.uq_sync_title))

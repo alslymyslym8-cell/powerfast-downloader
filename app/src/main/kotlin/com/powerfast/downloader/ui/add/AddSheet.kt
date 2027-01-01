@@ -131,6 +131,8 @@ fun AddSheet(
 
             // R25: a release page offers the file that fits this phone.
             com.powerfast.downloader.r1ab.ReleaseFinder(vm.url, vm::onUrlChange)
+            // R26 and X20: model pages and the user's own site recipes.
+            com.powerfast.downloader.lab.AddressHelpers(vm.url, vm::onUrlChange)
             // R23: the description of a zoomable picture.
             com.powerfast.downloader.r1ab.PictureJoiner(vm.url)
 

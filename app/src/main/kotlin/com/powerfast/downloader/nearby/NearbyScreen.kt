@@ -278,11 +278,11 @@ fun NearbyScreen(file: Long?, onBack: () -> Unit) {
 }
 
 @Composable
-private fun TicketView(t: Ticket, onPlay: () -> Unit, busy: Boolean) {
+internal fun TicketView(t: Ticket, onPlay: (() -> Unit)?, busy: Boolean) {
     Note(stringResource(R.string.uq_near_show))
     val code = remember(t) { Qr.make(t.toText()) }
     CodePicture(code)
-    OutlinedButton(enabled = !busy, onClick = onPlay) { Text(stringResource(R.string.uq_near_play)) }
+    if (onPlay != null) OutlinedButton(enabled = !busy, onClick = onPlay) { Text(stringResource(R.string.uq_near_play)) }
 }
 
 /** Black on white in every theme, because cameras read it better. */

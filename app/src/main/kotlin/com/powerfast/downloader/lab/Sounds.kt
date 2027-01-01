@@ -119,7 +119,7 @@ object Sounds {
     // ---- R18 ----
 
     fun recognise(d: DownloadItem) = start(d.id, Kind.SONG) { report ->
-        val key = Lab.get("acoustid_key").ifEmpty { throw IOException("key") }
+        val key = Lab.secret("acoustid_key").ifEmpty { throw IOException("key") }
         var all = ShortArray(0); var n = 0; var hz = 0; var ch = 0
         val uri = Lab.uriOf(d.id)
         decode(uri, SoundPrint.SECONDS + 5, {}) { s, rate, channels ->

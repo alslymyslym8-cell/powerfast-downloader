@@ -19,6 +19,9 @@ The same text is in the app: More → Privacy and about (Arabic and English, `r1
   regularly until the user removes it. The game update store and the recording team work inside the home network only.
   Visited pages (never private tabs or pages with a password field) and web calls are kept only when switched on, on the
   phone only. Keys and passwords of these services are encrypted like all sign-in data.
+  "Text your home phone" (off by default) reads an arriving SMS only to see whether it comes from a number you trust and
+  begins with your secret word; other messages are not kept, logged or sent anywhere. Its answers are SMS to that number
+  and contain file names. The numbers and the word are encrypted on the phone.
 - **Never:** ads, trackers, analytics, accounts, personal-data collection, automatic crash upload.
 - **Data collected:** none. **Data shared:** none. **In transit:** https with certificate validation always;
   http only for links the user chose, and it can be switched off.

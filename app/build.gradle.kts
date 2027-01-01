@@ -30,6 +30,7 @@ android {
         applicationId = "com.powerfast.downloader" // permanent (D-094)
         minSdk = 26
         targetSdk = 36
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
         versionName = "0.9.0-rc1"
     }
@@ -114,6 +115,11 @@ android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("ge
 tasks.named("preBuild") { dependsOn(prepareOcrAssets) }
 
 dependencies {
+    // The app on an emulator (.github/workflows/home-phone-emulator.yml).
+    androidTestImplementation(libs.junit4)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0@aar")
     add(ocrModels.name, "tessdata:ara:1@traineddata")
     add(ocrModels.name, "tessdata:eng:1@traineddata")

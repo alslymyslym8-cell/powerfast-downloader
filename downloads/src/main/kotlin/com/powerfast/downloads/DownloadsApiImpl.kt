@@ -439,6 +439,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     override suspend fun redownload(id: Long) = withContext(Dispatchers.IO) {
         stopForChange(id)
         val t = dao.get(id) ?: return@withContext
+        rt.ideas.keepOld(t)
         rt.publisher.tempFile(t.publicId).delete()
         synchronized(rt.dbLock) {
             dao.clearJournal(id)

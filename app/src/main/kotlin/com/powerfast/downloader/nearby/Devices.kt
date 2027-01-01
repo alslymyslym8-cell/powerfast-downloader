@@ -76,7 +76,15 @@ object Sound {
 
 /** Camera preview that reads QR codes. [onText] is called on a camera thread for every picture with a code. */
 @SuppressLint("MissingPermission", "ViewConstructor")
-class CodeCamera(context: Context, private val onText: (String) -> Unit, private val onFail: (String) -> Unit) : TextureView(context), TextureView.SurfaceTextureListener {
+class CodeCamera(
+    context: Context,
+    private val onText: (String) -> Unit,
+    /** When set, gets the grey picture instead of the codes in it: bytes, line length, width, height, turn to upright. */
+    private val onPicture: ((ByteArray, Int, Int, Int, Int) -> Unit)? = null,
+    /** Runs on the camera thread after the last picture. */
+    private val onEnd: () -> Unit = {},
+    private val onFail: (String) -> Unit,
+) : TextureView(context), TextureView.SurfaceTextureListener {
     private val thread = HandlerThread("pf-camera").apply { start() }
     private val handler = Handler(thread.looper)
     private var device: CameraDevice? = null
@@ -104,10 +112,14 @@ class CodeCamera(context: Context, private val onText: (String) -> Unit, private
         setTransform(m)
     }
 
+    private fun screenDegrees() = when (display?.rotation) { Surface.ROTATION_90 -> 90; Surface.ROTATION_180 -> 180; Surface.ROTATION_270 -> 270; else -> 0 }
+    @Volatile private var turned = 90
+
     private fun open(texture: SurfaceTexture) {
         try {
             val cm = context.getSystemService(CameraManager::class.java)
             val id = cm.cameraIdList.firstOrNull { cm.getCameraCharacteristics(it)[CameraCharacteristics.LENS_FACING] == CameraCharacteristics.LENS_FACING_BACK } ?: cm.cameraIdList.firstOrNull() ?: return onFail("camera")
+            turned = cm.getCameraCharacteristics(id)[CameraCharacteristics.SENSOR_ORIENTATION] ?: 90
             val sizes = cm.getCameraCharacteristics(id)[CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP]?.getOutputSizes(ImageFormat.YUV_420_888).orEmpty()
             // 16:9 and about 720 lines: fine enough for one code, small enough to read many pictures a second.
             val size = sizes.filter { it.width * 9 == it.height * 16 && it.height >= 720 }.minByOrNull { it.width } ?: sizes.filter { it.height >= 480 }.minByOrNull { it.width } ?: return onFail("camera")
@@ -121,7 +133,8 @@ class CodeCamera(context: Context, private val onText: (String) -> Unit, private
                     // The last line may be shorter than the others.
                     val y = ByteArray(p.rowStride * it.height)
                     p.buffer.get(y, 0, minOf(y.size, p.buffer.remaining()))
-                    Qr.readLuma(y, p.rowStride, it.width, it.height)
+                    if (onPicture != null) { onPicture.invoke(y, p.rowStride, it.width, it.height, (turned - screenDegrees() + 360) % 360); null }
+                    else Qr.readLuma(y, p.rowStride, it.width, it.height)
                 }
                 if (text != null && !closed) onText(text)
             }, handler)
@@ -161,6 +174,6 @@ class CodeCamera(context: Context, private val onText: (String) -> Unit, private
         if (closed) return
         closed = true
         runCatching { device?.close() }
-        handler.post { runCatching { reader?.close() }; thread.quitSafely() }
+        handler.post { runCatching { reader?.close() }; runCatching(onEnd); thread.quitSafely() }
     }
 }

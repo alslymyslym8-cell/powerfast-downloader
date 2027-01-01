@@ -70,6 +70,7 @@ object R1ab {
     const val ROUTE_LOOKS = "looks"
     const val ROUTE_NEARBY = "nearby"
     const val ROUTE_LAB = "lab"
+    const val ROUTE_IDEAS = "ideas"
     const val ROUTE_HOME_PHONE = "homePhone"
     private const val LINK_HANDLER_ALIAS = "com.powerfast.downloader.LinkHandler"
 

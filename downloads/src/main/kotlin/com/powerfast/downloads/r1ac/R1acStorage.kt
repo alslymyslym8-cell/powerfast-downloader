@@ -377,7 +377,8 @@ object R1acFileOps {
     suspend fun missingFiles(context: Context): Set<Long> = withContext(Dispatchers.IO) {
         val rt = Downloads.runtime(context)
         rt.dao.inStates(listOf(DownloadState.COMPLETED.name))
-            .filter { t -> t.destinationRef?.let { !StorageRouter.exists(context, it) } ?: false }
+            // A ghost (docs/ORIGINAL_IDEAS.md 1) let its file go on purpose.
+            .filter { t -> !rt.ideas.isGhost(t.id) && t.destinationRef?.let { !StorageRouter.exists(context, it) } ?: false }
             .map { it.id }.toSet()
     }
 

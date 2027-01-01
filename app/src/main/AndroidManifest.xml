@@ -7,6 +7,10 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
+    <!-- Android 8 opens shared storage for writing only to an app that also holds the read permission. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <!-- Opening the private folder with a fingerprint (optional, switched on by the user). -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -30,12 +34,21 @@
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
+    <!-- Original ideas (docs/ORIGINAL_IDEAS.md). Calendar and phone are asked for only when their button is pressed. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
+
     <!-- "Text your home phone" (docs/HOME_PHONE.md). Asked for only when the user turns it on. -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <!-- Android 8.0 alone refuses to send an SMS without it. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" android:maxSdkVersion="26" />
-    <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <application
         android:name=".PowerFastApp"
@@ -437,6 +450,53 @@
         </service>
 
         <!-- D-118: team B's tile (B-0167) removed; Team C's two tiles above are the app's Quick Settings tiles. -->
+        <!-- Original ideas 1, 3, 10, 15, 18 (docs/ORIGINAL_IDEAS.md). -->
+        <provider
+            android:name=".ideas.GhostProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+        <activity
+            android:name=".ideas.SharpPlayerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:label="@string/id_sharp" />
+        <service
+            android:name=".ideas.CalendarJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name=".ideas.DevelopWallpaper"
+            android:exported="true"
+            android:label="@string/id_wall"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/ideas_wallpaper" />
+        </service>
+        <!-- A sticker can start or pause the queue, or show the add sheet; it can never start a new download by itself. -->
+        <activity
+            android:name=".ideas.StickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/id_sticker"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.powerfast.sticker" />
+            </intent-filter>
+        </activity>
+
     </application>
 
     <!-- R1a team B, B-0587: "Install" uses REQUEST_INSTALL_PACKAGES, declared by :updater (merged manifest). -->

@@ -326,6 +326,7 @@ internal class FileTools(private val rt: DownloadsRuntime) {
         val t = s.task
         val probe = Probe(rt.transportFor(t)).probe(t.url)
         needSpace(s.reader.size)
+        rt.ideas.keepOld(t)
         val f = temp("update")
         try {
             val plan = withFile(finished(t), "r") { old ->

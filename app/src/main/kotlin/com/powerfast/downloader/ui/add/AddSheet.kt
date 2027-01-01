@@ -150,6 +150,9 @@ fun AddSheet(
                 TextButton(onClick = vm::keepOriginalName) { Text(stringResource(R.string.add_keep_original)) }
             }
 
+            // Original ideas (docs/ORIGINAL_IDEAS.md) 2, 6, 7, 8, 9, 18, 22.
+            if (!vm.privateFolder) com.powerfast.downloader.ideas.IdeaAddHelpers(vm.url, probed) { vm.checksumAlgo = com.powerfast.downloader.ui.add.ChecksumAlgo.SHA256; vm.checksumValue = it; vm.advancedOpen = true }
+
             com.powerfast.downloader.vault.SaveChoice(vm.privateFolder) { vm.privateFolder = it }
 
             // Folder (C-0100; picker comes with the storage increment)

@@ -39,11 +39,18 @@ internal class HostManager(private val context: Context, private val onAttached:
     /** False after the system refused a user-initiated job (e.g. the app was not visible); FGS is used then. */
     @Volatile private var uidtRefused = false
 
+    /**
+     * Jobs that were asked for and have not started. A job that just said it is finished is still listed by the system
+     * for a moment; taking it for one that is on its way left a download that started right then waiting for ever.
+     */
+    private val asked = java.util.Collections.synchronizedSet(HashSet<Int>())
+
     val ready: Boolean get() = synchronized(hosts) { hosts.isNotEmpty() }
     val hasForegroundService: Boolean get() = synchronized(hosts) { hosts.any { it.isForegroundService } }
 
     fun attach(h: Host) {
         synchronized(hosts) { hosts += h }
+        asked.clear()
         if (h.isForegroundService) fgsRequestedAt = 0
         onAttached()
     }
@@ -65,7 +72,7 @@ internal class HostManager(private val context: Context, private val onAttached:
     fun request(fromBoot: Boolean) {
         if (hasForegroundService) return
         val now = SystemClock.elapsedRealtime()
-        if (fgsRequestedAt != 0L && now - fgsRequestedAt < 10_000) return // a start is already on its way
+        if (fgsRequestedAt != 0L && now - fgsRequestedAt < START_MS) return // a start is already on its way
         val visible = appInForeground()
         if (fgsBlocked && visible) fgsBlocked = false
         // Android 14+: a user-initiated data transfer job is the preferred long-running host (ADR-005); it may only
@@ -106,14 +113,14 @@ internal class HostManager(private val context: Context, private val onAttached:
         if (Build.VERSION.SDK_INT < 34) return false
         return try {
             val js = context.getSystemService(JobScheduler::class.java)
-            if (js.getPendingJob(JOB_UIDT) != null) return true
+            if (JOB_UIDT in asked && js.getPendingJob(JOB_UIDT) != null) return true
             val info = JobInfo.Builder(JOB_UIDT, ComponentName(context, UserInitiatedJobService::class.java))
                 .setUserInitiated(true)
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setEstimatedNetworkBytes(estimateBytes().coerceAtLeast(0), 0)
                 .build()
             val ok = js.schedule(info) == JobScheduler.RESULT_SUCCESS
-            if (!ok) uidtRefused = true
+            if (ok) asked += JOB_UIDT else uidtRefused = true
             ok
         } catch (e: Exception) {
             // Not visible, permission missing or quota: fall back to the dataSync service.
@@ -156,7 +163,7 @@ internal class HostManager(private val context: Context, private val onAttached:
         try {
             val js = context.getSystemService(JobScheduler::class.java)
             val pending = js.getPendingJob(jobId)
-            if (jobId == JOB_RUN && (pending != null || ready)) return // one run job at a time; rescheduling would stop it
+            if (jobId == JOB_RUN && (pending != null && jobId in asked || ready)) return // one run job at a time; rescheduling would stop it
             if (jobId == JOB_WAKE || jobId == JOB_WORKS) {
                 // Avoid excessive scheduling: same constraint and about the same time as the pending wake → keep it.
                 val at = delayMs?.let { (System.currentTimeMillis() + it) / 30_000 }
@@ -168,7 +175,7 @@ internal class HostManager(private val context: Context, private val onAttached:
                 .setRequiredNetworkType(if (unmeteredOnly) JobInfo.NETWORK_TYPE_UNMETERED else JobInfo.NETWORK_TYPE_ANY)
                 .setPersisted(true)
             if (delayMs != null && delayMs > 0) b.setMinimumLatency(delayMs)
-            js.schedule(b.build())
+            if (js.schedule(b.build()) == JobScheduler.RESULT_SUCCESS && jobId == JOB_RUN) asked += jobId
         } catch (e: Exception) {
             // JobScheduler refused (quota or a misconfigured manifest): the next app start recovers the queue.
         }
@@ -184,6 +191,8 @@ internal class HostManager(private val context: Context, private val onAttached:
     }
 
     companion object {
+        /** After this time without a host it is asked for again. */
+        const val START_MS = 10_000L
         const val JOB_RUN = 0x5046_0001
         const val JOB_WAKE = 0x5046_0002
         const val JOB_UIDT = 0x5046_0003

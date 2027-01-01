@@ -83,7 +83,12 @@ class PrivateFolderOnDeviceTest {
     /** File names are read out whole, so they are a description, not a text. */
     private fun waitForFile(name: String) = ui.waitUntil("the file $name shows", 20_000) { ui.onAllNodesWithContentDescription(name).fetchSemanticsNodes().isNotEmpty() }
     /** Right after typing, the keyboard slides in and moves the button, so a touch at its old place can miss it. */
-    private fun press(label: Int) = ui.onNodeWithText(text(label)).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+    private fun press(label: Int) {
+        ui.onNodeWithText(text(label)).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+        // The password is hashed in the background, and the rule's dispatcher goes on in that same thread. Nothing else may
+        // drive Compose meanwhile, or both do it at once and it breaks (seen on Android 8). The real app goes on in the UI thread.
+        Thread.sleep(3_000)
+    }
     private fun type(label: Int, value: String) = ui.onNode(hasText(text(label)) and hasSetTextAction()).performTextInput(value)
 
     /** Names with [part] that other apps can see: the media index, and the shared and app folders on shared storage. */

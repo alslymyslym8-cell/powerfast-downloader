@@ -103,9 +103,18 @@ object Nearby {
     }
 
     /** Offers [uri] in the current Wi-Fi, or over a hotspot of this phone when [ownHotspot] is set. */
-    suspend fun offer(uri: Uri, ownHotspot: Boolean): Offer = withContext(Dispatchers.IO) {
+    suspend fun offer(uri: Uri, ownHotspot: Boolean): Offer = withContext(Dispatchers.IO) { val (name, size) = nameAndSize(uri); give(name, size, uri, ownHotspot) { from -> open(uri, from) } }
+
+    private var growing: AutoCloseable? = null
+
+    /** docs/ORIGINAL_IDEAS.md 5: a download that is still coming in; the other phone gets each part as soon as it is here. */
+    suspend fun offerGrowing(id: Long): Offer = withContext(Dispatchers.IO) {
+        val g = DownloadsShared.ideas(app).growing(id)
+        try { give(g.name, g.file.size, Uri.EMPTY, false) { from -> g.file.open(from) }.also { growing = g } } catch (e: Exception) { g.close(); throw e }
+    }
+
+    private suspend fun give(name: String, size: Long, uri: Uri, ownHotspot: Boolean, source: (Long) -> java.io.InputStream): Offer = withContext(Dispatchers.IO) {
         stopOffer()
-        val (name, size) = nameAndSize(uri)
         val wifi = if (ownHotspot) startHotspot() else null
         try {
             // The interface of a new hotspot gets its address a moment later.
@@ -114,7 +123,7 @@ object Nearby {
             if (hosts.isEmpty()) throw IOException("wifi")
             val code = Ticket.newCode()
             val sent = AtomicLong()
-            val s = FileShare(code, size, open = { from -> open(uri, from) }, onBytes = { n ->
+            val s = FileShare(code, size, open = source, onBytes = { n ->
                 val v = sent.addAndGet(n)
                 _offer.value?.let { o -> if (v - o.sent > 256 * 1024 || v >= size) _offer.value = o.copy(sent = v) }
             })
@@ -129,6 +138,7 @@ object Nearby {
     fun stopOffer() {
         stopBluetooth()
         share?.close(); share = null
+        growing?.let { runCatching { it.close() } }; growing = null
         hotspot?.close(); hotspot = null
         _offer.value = null
     }

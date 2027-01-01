@@ -74,13 +74,15 @@ fun QualityPickerSheet(
     onOpenLivePage: (() -> Unit)? = null,
     onSaveLiveClip: ((Int?) -> Unit)? = null,
     preparingClip: Boolean = false,
+    /** More ways to get this stream, above the download button. */
+    more: @Composable () -> Unit = {},
     /** Shown above the download button: where the file goes. */
     saveChoice: @Composable () -> Unit = {},
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         QualityPickerContent(
             manifest, refusal, onDownload, onDismiss, showSubtitles, preferredLanguages, onRetry,
-            liveSourceHost, onOpenLivePage, onSaveLiveClip, preparingClip, saveChoice,
+            liveSourceHost, onOpenLivePage, onSaveLiveClip, preparingClip, more, saveChoice,
         )
     }
 }
@@ -144,6 +146,8 @@ fun QualityPickerContent(
     onOpenLivePage: (() -> Unit)? = null,
     onSaveLiveClip: ((Int?) -> Unit)? = null,
     preparingClip: Boolean = false,
+    /** More ways to get this stream, above the download button. */
+    more: @Composable () -> Unit = {},
     /** Shown above the download button: where the file goes. */
     saveChoice: @Composable () -> Unit = {},
 ) {
@@ -295,6 +299,7 @@ fun QualityPickerContent(
 
         saveChoice()
         val size = sizeOf(selected)
+        more()
         Button(
             onClick = { onDownload(QualityChoice(selected, audio, subs.toList())) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(QualityPickerTags.DOWNLOAD),

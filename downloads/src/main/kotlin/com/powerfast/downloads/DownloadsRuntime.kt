@@ -78,6 +78,7 @@ internal class DownloadsRuntime(val context: Context) {
     val forensics = com.powerfast.downloads.r1ab.KillForensics(context, extras)
     /** Unique features: learned sites, second network path, idle and polite speed, keep in sync. */
     val unique = com.powerfast.downloads.unique.UniqueRuntime(this)
+    val ideas = com.powerfast.downloads.ideas.Ideas(this)
     /** Jobs on parts of files: pick from a remote ZIP, repair, update, clip. */
     val files = com.powerfast.downloads.unique.FileTools(this)
     val extrasApi: com.powerfast.model.DownloadsExtrasApi by lazy { com.powerfast.downloads.r1ab.ExtrasApiImpl(this) }
@@ -190,7 +191,7 @@ internal class DownloadsRuntime(val context: Context) {
             power.start()
             unique.start()
             runCatching { files.cleanUp() }
-            runCatching { extras.prune(dao.all().map { it.id }.toSet()) }
+            runCatching { dao.all().map { it.id }.toSet().let { extras.prune(it); ideas.pruneGhosts(it); ideas.pruneOld(it) } }
             scheduler.start()
             scheduler.kick()
         }
@@ -200,6 +201,7 @@ internal class DownloadsRuntime(val context: Context) {
                 delay(1_000)
                 runCatching { tickNotifications() }
                 runCatching { unique.tick() }
+                runCatching { ideas.tick() }
                 // Low-space watch (StatFs) and window/portal re-checks while there is work: a cheap periodic kick.
                 if (++n % SPACE_WATCH_SECONDS == 0 && (activeCount() > 0 || spaceWatch)) scheduler.kick()
             }

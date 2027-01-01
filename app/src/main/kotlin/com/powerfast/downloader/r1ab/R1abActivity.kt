@@ -68,6 +68,7 @@ class R1abActivity : AppCompatActivity() {
                         R1ab.ROUTE_LOOKS -> LookAlikeScreen(onBack = { finish() })
                         R1ab.ROUTE_NEARBY -> com.powerfast.downloader.nearby.NearbyScreen(file = i?.getLongExtra(R1ab.EXTRA_ID, -1)?.takeIf { it >= 0 }, onBack = { finish() })
                         R1ab.ROUTE_LAB -> com.powerfast.downloader.lab.LabScreen(onBack = { finish() })
+                        R1ab.ROUTE_IDEAS -> com.powerfast.downloader.ideas.IdeasScreen(start = i?.getStringExtra(R1ab.EXTRA_TEXT), id = i?.getLongExtra(R1ab.EXTRA_ID, -1)?.takeIf { it >= 0 }, link = i?.getStringExtra(R1ab.EXTRA_PAGE), onBack = { finish() })
                         R1ab.ROUTE_HOME_PHONE -> com.powerfast.downloader.sms.HomePhoneScreen(onBack = { finish() })
                         R1ab.ROUTE_FORENSICS -> ForensicsScreen(onBack = { finish() })
                         else -> BatchAddScreen(intent = i, settings = settings, onBack = { finish() })

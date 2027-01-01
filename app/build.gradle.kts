@@ -34,6 +34,7 @@ android {
         manifestPlaceholders["powerFastLabel"] = "@string/app_name"
         applicationId = "com.powerfast.downloader" // permanent (D-094)
         minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = (System.getenv("PF_VERSION_CODE") ?: "1").toInt()
@@ -127,10 +128,19 @@ val prepareOcrAssets by tasks.registering(Sync::class) {
     }
 }
 android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/ocrAssets"))
-tasks.named("preBuild") { dependsOn(prepareOcrAssets) }
+// The program for the home computer (docs/ORIGINAL_IDEAS.md 22) travels inside the app.
+val prepareShrinker by tasks.registering(Sync::class) {
+    from(rootProject.file("tools/shrinker/powerfast_shrink.py"))
+    into(layout.buildDirectory.dir("generated/shrinkerAssets"))
+}
+android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/shrinkerAssets"))
+tasks.named("preBuild") { dependsOn(prepareOcrAssets, prepareShrinker) }
+
+// IdeasOnDeviceTest (.github/workflows/ideas-emulator.yml) uses the same small files as the tests of :core.
+android.sourceSets.getByName("androidTest").assets.srcDir("../core/src/test/resources/ideas")
 
 dependencies {
-    // The app on an emulator (.github/workflows/home-phone-emulator.yml).
+    // The app on an emulator (.github/workflows/*-emulator.yml).
     androidTestImplementation(libs.junit4)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)
@@ -142,6 +152,11 @@ dependencies {
     // Only the FTP part is used (X15); its SFTP library would bring duplicate files and licences to check.
     implementation(project(":protocols-core")) { exclude(group = "com.github.mwiede") }
     implementation(libs.jsoup)
+    // The player for "whole film first, sharp later" (docs/ORIGINAL_IDEAS.md 3).
+    implementation(libs.media3.common)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.exoplayer.hls)
+    implementation(libs.media3.ui)
     implementation(libs.vosk) { exclude(group = "net.java.dev.jna") }
     implementation(libs.jna) { artifact { type = "aar" } }
     implementation(project(":model"))

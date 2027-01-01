@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
@@ -88,6 +89,7 @@ internal fun MenuAction.labelRes(): Int = when (this) {
     MenuAction.EDIT -> R.string.r1a_menu_edit
     MenuAction.REFRESH_LINK -> R.string.r1a_menu_refresh_link
     MenuAction.ADD_MIRROR -> R.string.r1a_menu_add_mirror
+    MenuAction.MOVE_PRIVATE -> R.string.private_move_in
     MenuAction.HASH -> R.string.r1a_menu_hash
     MenuAction.COPY_LINK -> R.string.action_copy_link
     MenuAction.SHARE_LINK -> R.string.action_share_link
@@ -112,6 +114,7 @@ private fun MenuAction.icon(): ImageVector = when (this) {
     MenuAction.EDIT -> Icons.Filled.Edit
     MenuAction.REFRESH_LINK -> Icons.Filled.Link
     MenuAction.ADD_MIRROR -> Icons.Filled.Add
+    MenuAction.MOVE_PRIVATE -> Icons.Filled.Lock
     MenuAction.HASH -> Icons.Filled.Tag
     MenuAction.COPY_LINK -> Icons.Filled.ContentCopy
     MenuAction.MOVE_TOP -> Icons.Filled.VerticalAlignTop

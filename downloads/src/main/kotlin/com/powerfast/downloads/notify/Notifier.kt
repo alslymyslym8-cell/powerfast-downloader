@@ -16,6 +16,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.powerfast.downloads.R
 import com.powerfast.downloads.db.TaskEntity
+import com.powerfast.downloads.vault.PrivateId
 import com.powerfast.downloads.r1ac.NotifyCommand
 import com.powerfast.downloads.r1ac.NotifyConfig
 import com.powerfast.downloads.r1ac.NotifyEvent
@@ -272,7 +273,7 @@ internal class Notifier(private val context: Context) {
         val b = NotificationCompat.Builder(context, taskChannel(c))
             .setVisibility(lockOf(c.taskLock))
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle(t.displayName)
+            .setContentTitle(nameOf(t))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
@@ -313,6 +314,11 @@ internal class Notifier(private val context: Context) {
         nm.cancel(TAG_DONE, id.toInt())
     }
 
+    /** Private downloads show no name, no address and no picture in notifications. */
+    private fun nameOf(t: TaskEntity): String = if (PrivateId.isPrivate(t.publicId)) context.getString(R.string.pf_private_name) else t.displayName
+
+    fun completedPrivate(t: TaskEntity) = completed(t, null, null)
+
     fun completed(t: TaskEntity, uri: String?, mime: String?) {
         cancelProgress(t.id)
         val c = config()
@@ -322,7 +328,7 @@ internal class Notifier(private val context: Context) {
             .setSilent(quiet(c))
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle(context.getString(R.string.pf_done_title))
-            .setContentText(t.displayName)
+            .setContentText(nameOf(t))
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
         val open = uri?.let { openIntent(it, mime, t.id) }
@@ -340,8 +346,9 @@ internal class Notifier(private val context: Context) {
         val c = config()
         if (!NotifyRules.posts(c, NotifyEvent.FAILED)) return
         // C-0434: the help text the user wrote for this site, when there is one.
-        val siteNote = runCatching { com.powerfast.downloads.r1ac.SiteProfiles.find(R1acStore.siteProfiles(context), t.url)?.note }.getOrNull()
-        val body = listOfNotNull(t.displayName, detail).joinToString(" — ")
+        val private = PrivateId.isPrivate(t.publicId)
+        val siteNote = if (private) null else runCatching { com.powerfast.downloads.r1ac.SiteProfiles.find(R1acStore.siteProfiles(context), t.url)?.note }.getOrNull()
+        val body = listOfNotNull(nameOf(t), detail.takeUnless { private }).joinToString(" — ")
         val b = NotificationCompat.Builder(context, eventChannel(c, NotifyEvent.FAILED))
             .setVisibility(lockOf(c.taskLock))
             .setSilent(quiet(c))

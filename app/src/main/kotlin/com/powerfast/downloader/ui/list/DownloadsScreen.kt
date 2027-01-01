@@ -95,6 +95,7 @@ import com.powerfast.downloader.ui.inc3.QuickOptionsSheet
 import com.powerfast.downloader.ui.inc3.RowMenuLogic
 import com.powerfast.downloader.ui.inc3.RowMenuSheet
 import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import com.powerfast.downloader.ui.streams.StreamTransferRow
@@ -191,6 +192,9 @@ fun DownloadsScreen(
                         }
                         IconButton(onClick = { searchOpen = true }) {
                             Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.action_search))
+                        }
+                        IconButton(onClick = { com.powerfast.downloader.vault.PrivateNav.open = true }) {
+                            Icon(Icons.Filled.Lock, contentDescription = stringResource(R.string.private_title))
                         }
                         val filterLabel = stringResource(R.string.r1a_filter_title)
                         IconButton(onClick = { filterOpen = true }) {

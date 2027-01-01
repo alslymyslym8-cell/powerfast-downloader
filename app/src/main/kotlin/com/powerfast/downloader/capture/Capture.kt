@@ -81,7 +81,7 @@ object IncomingCapture {
             com.powerfast.downloader.MainActivity.ACTION_PICK_STREAM -> {
                 val token = intent.getLongExtra(com.powerfast.downloader.MainActivity.EXTRA_STREAM_TOKEN, -1)
                 val p = com.powerfast.downloader.integration.StreamHandoff.take(token) ?: return null
-                return Incoming.Stream(com.powerfast.downloader.ui.streams.StreamPick(p.url, p.headers, p.fileName))
+                return Incoming.Stream(com.powerfast.downloader.ui.streams.StreamPick(p.url, p.headers, p.fileName, privateFolder = p.privateFolder))
             }
             Intent.ACTION_VIEW -> {
                 val data = intent.data ?: return null

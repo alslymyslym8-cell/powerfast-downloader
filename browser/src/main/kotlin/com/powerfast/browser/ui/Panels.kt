@@ -435,6 +435,7 @@ internal fun DownloadSheet(c: BrowserController, p: PendingDownload) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(name, { name = it }, readOnly = target != null, label = { Text(stringResource(R.string.file_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Text(listOfNotNull(Urls.host(p.candidate.url), FileNames.formatBytes(p.candidate.sizeBytes), p.candidate.mimeType).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+            if (target == null) com.powerfast.browser.BrowserDeps.saveChoice?.invoke(c.savePrivate) { c.savePrivate = it }
             SwitchRow(stringResource(R.string.send_cookies, p.origin), cookies, stringResource(R.string.send_cookies_sub)) { cookies = it; c.linkProblem = null }
             if (p.site != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

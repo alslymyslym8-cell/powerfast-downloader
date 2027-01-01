@@ -14,6 +14,7 @@ import com.powerfast.downloads.engine.TaskRunner
 import com.powerfast.downloads.engine.SourceSwitcher
 import com.powerfast.downloads.db.SourceEntity
 import com.powerfast.downloads.ops.Reports
+import com.powerfast.downloads.vault.PrivateId
 import com.powerfast.core.ops.LinkListParser
 import com.powerfast.core.net.ProxyChooser
 import com.powerfast.core.util.Conflict
@@ -51,11 +52,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     private val dao get() = rt.dao
 
     // Built when collected (off the main thread): creating the Room flows opens main.db (audit ENGINE-13).
-    override val downloads: Flow<List<DownloadItem>> = kotlinx.coroutines.flow.flow<List<DownloadItem>> { emitAll(
+    override val downloads: Flow<List<DownloadItem>> = items(private = false)
+    override val privateDownloads: Flow<List<DownloadItem>> = items(private = true)
+
+    private fun items(private: Boolean): Flow<List<DownloadItem>> = kotlinx.coroutines.flow.flow<List<DownloadItem>> { emitAll(
         combine(dao.observeAll(), dao.observeSegments(), dao.observeSources(), rt.live.flow, rt.overrides.version) { tasks, segs, sources, live, _ ->
             val byTask = segs.groupBy { it.taskId }
             val srcByTask = sources.groupBy { it.taskId }
-            tasks.map { t -> toItem(t, byTask[t.id].orEmpty(), live[t.id], srcByTask[t.id].orEmpty().filter { it.url != t.url }.map { it.url }) }
+            tasks.filter { PrivateId.isPrivate(it.publicId) == private }.map { t -> toItem(t, byTask[t.id].orEmpty(), live[t.id], srcByTask[t.id].orEmpty().filter { it.url != t.url }.map { it.url }) }
         }) }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     override val settings: Flow<Settings> =
@@ -182,7 +186,8 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val now = System.currentTimeMillis()
         var userName = request.fileName?.takeIf { it.isNotBlank() }?.let { FileNames.sanitize(it) }
         val key = UrlKey.normalize(url)
-        val all = dao.all()
+        // A private and a public download never answer for each other: a warning would give the private one away.
+        val all = dao.all().filter { PrivateId.isPrivate(it.publicId) == request.privateFolder }
         val existing = all.firstOrNull { UrlKey.normalize(it.url) == key }
         val policy = request.onDuplicate ?: s.duplicatePolicy
         when (val d = ConflictRules.onDuplicateLink(Conflict.valueOf(policy.name), existing?.id, interactive)) {
@@ -212,7 +217,7 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         val id = synchronized(rt.dbLock) {
             dao.insertWithSources(
                 TaskEntity(
-                    publicId = newPublicId(),
+                    publicId = if (request.privateFolder) PrivateId.new() else newPublicId(),
                     state = state.name,
                     queuePosition = dao.maxPosition() + 1,
                     displayName = userName ?: FileNames.sanitize(FileNames.fromUrl(url)),
@@ -323,14 +328,17 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
         }
         rt.memorySecrets.remove(id)
         rt.overrides.remove(id)
+        if (PrivateId.isPrivate(t.publicId)) rt.events.forget(id)
         rt.notifier.cancelAll(id)
         rt.kick()
     }
 
     override suspend fun move(id: Long, toPosition: Int) = withContext(Dispatchers.IO) {
         synchronized(rt.dbLock) {
-            val ordered = dao.all().map { it.id }
-            dao.applyPositions(com.powerfast.core.engine.QueueSelector.move(ordered, id, toPosition))
+            // [toPosition] counts the downloads the list shows; the private ones keep their places.
+            val all = dao.all()
+            val hidden = all.filter { PrivateId.isPrivate(it.publicId) }.map { it.id }.toSet()
+            dao.applyPositions(com.powerfast.core.engine.QueueSelector.moveVisible(all.map { it.id }, hidden, id, toPosition))
         }
         rt.kick()
     }
@@ -590,12 +598,12 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
     }
 
     override suspend fun exportJson(): String = withContext(Dispatchers.IO) {
-        val out = Reports.exportJson(System.currentTimeMillis(), appVersion(), SCHEMA_VERSION, rt.loadSettings(), dao.all(), dao.allSources())
+        val out = Reports.exportJson(System.currentTimeMillis(), appVersion(), SCHEMA_VERSION, rt.loadSettings(), publicTasks(), dao.allSources())
         rt.events.info(null, "EXPORT", "tasks=${dao.count()}")
         out
     }
 
-    override suspend fun exportLinks(): String = withContext(Dispatchers.IO) { Reports.linksText(dao.all()) }
+    override suspend fun exportLinks(): String = withContext(Dispatchers.IO) { Reports.linksText(publicTasks()) }
 
     override suspend fun diagnosticReport(): String = withContext(Dispatchers.IO) {
         val ctx = rt.context
@@ -617,8 +625,14 @@ internal class DownloadsApiImpl(private val rt: DownloadsRuntime) : DownloadsApi
             "databaseRecovery" to rt.recoveryNote,
             "schemaVersion" to SCHEMA_VERSION,
         )
-        Reports.diagnostic(System.currentTimeMillis(), app, device, state, rt.loadSettings(), dao.all(), rt.events.recent(DIAGNOSTIC_EVENTS))
+        Reports.diagnostic(System.currentTimeMillis(), app, device, state, rt.loadSettings(), publicTasks(), run {
+            val hidden = dao.all().filter { PrivateId.isPrivate(it.publicId) }.map { it.id }.toSet()
+            rt.events.recent(DIAGNOSTIC_EVENTS).filter { it.taskId == null || it.taskId !in hidden }
+        })
     }
+
+    /** Exports and reports leave the app, so private downloads are not in them. */
+    private fun publicTasks() = dao.all().filterNot { PrivateId.isPrivate(it.publicId) }
 
     private fun appVersion(): String = try {
         rt.context.packageManager.getPackageInfo(rt.context.packageName, 0).versionName ?: "?"

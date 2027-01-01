@@ -60,6 +60,8 @@ class AddViewModel : ViewModel() {
         private set
     var networkRule by mutableStateOf(NetworkRule.ANY)
     var startPaused by mutableStateOf(false)
+    /** Save into the private folder instead of public storage. Off again each time the sheet opens. */
+    var privateFolder by mutableStateOf(false)
     var connections by mutableStateOf(8)
     var speedLimitKb by mutableStateOf("")
     var referer by mutableStateOf("")
@@ -103,6 +105,7 @@ class AddViewModel : ViewModel() {
         fromShare = shared
         networkRule = settings.networkRule
         startPaused = false
+        privateFolder = false
         connections = settings.defaultConnections
         speedLimitKb = ""
         referer = ""
@@ -265,7 +268,8 @@ class AddViewModel : ViewModel() {
             route = AddRoute.TorrentLink(cleanUrl, headers())
             return
         }
-        if (!force) {
+        // A private download is never compared with the public list.
+        if (!force && !privateFolder) {
             // Audit UI-3: with a duplicate policy other than "Ask" the engine decides for a repeated link (Settings);
             // the dialog is only shown for "Ask" (and for a repeated file name, which the engine does not check here).
             val byUrl = if (policy == com.powerfast.model.ConflictPolicy.ASK) existing.firstOrNull { it.url == cleanUrl } else null
@@ -288,7 +292,8 @@ class AddViewModel : ViewModel() {
             speedLimitBytesPerSecond = speedLimitKb.trim().toLongOrNull()?.takeIf { it > 0 }?.times(1024),
             // Audit UI-3: the user already chose in the duplicate dialog ("new name" / "add anyway"); without this the
             // engine applied the setting again (OVERWRITE deleted the old file, SKIP refused the add).
-            onDuplicate = if (force) com.powerfast.model.ConflictPolicy.ASK else null,
+            onDuplicate = if (force || privateFolder) com.powerfast.model.ConflictPolicy.ASK else null,
+            privateFolder = privateFolder,
         )
         viewModelScope.launch {
             runCatching { api.add(request) }

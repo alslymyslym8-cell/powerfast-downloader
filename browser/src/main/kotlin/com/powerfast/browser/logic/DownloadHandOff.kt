@@ -41,8 +41,8 @@ class DownloadHandOff(private val api: DownloadsApi) {
      * Called only after the user tapped "Download" on the confirmation sheet (no silent start, NFR-SAF-04).
      * Protected items are refused here as a second line of defence (NFR-LEG-01).
      */
-    suspend fun add(candidate: DownloadCandidate, cookie: String?, cookieConsent: Boolean): Long {
-        val request = request(candidate, cookie, cookieConsent)
+    suspend fun add(candidate: DownloadCandidate, cookie: String?, cookieConsent: Boolean, privateFolder: Boolean = false): Long {
+        val request = request(candidate, cookie, cookieConsent).copy(privateFolder = privateFolder)
         return if (api is MimeAwareDownloads) api.add(request, candidate.mimeType) else api.add(request)
     }
 

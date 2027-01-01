@@ -56,6 +56,7 @@ fun SmartFeaturesScreen(onBack: () -> Unit) {
         Note(stringResource(R.string.uq_note))
         ClickRow(stringResource(R.string.id_title), supporting = stringResource(R.string.id_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_IDEAS)) }
         ClickRow(stringResource(R.string.uq_lab), supporting = stringResource(R.string.uq_lab_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_LAB)) }
+        ClickRow(stringResource(R.string.hp_title), supporting = stringResource(R.string.hp_entry_note)) { R1ab.open(context, R1ab.screenIntent(context, R1ab.ROUTE_HOME_PHONE)) }
         SectionTitle(stringResource(R.string.uq_group_speed))
         SwitchRow(stringResource(R.string.uq_hedge), u.hedgeTail, supporting = stringResource(R.string.uq_hedge_note)) { v -> update { it.copy(hedgeTail = v) } }
         SwitchRow(stringResource(R.string.uq_edges), u.edgesFirst, supporting = stringResource(R.string.uq_edges_note)) { v -> update { it.copy(edgesFirst = v) } }

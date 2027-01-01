@@ -44,6 +44,12 @@
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
 
+    <!-- "Text your home phone" (docs/HOME_PHONE.md). Asked for only when the user turns it on. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Android 8.0 alone refuses to send an SMS without it. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" android:maxSdkVersion="26" />
+
     <application
         android:name=".PowerFastApp"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -380,6 +386,17 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!-- "Text your home phone": enabled only while the feature is on; BROADCAST_SMS means only the system can call it. -->
+        <receiver
+            android:name=".sms.SmsReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
 
         <!-- R1a Team C (C-0170, C-0199): home-screen widget and its configuration screen. -->
         <receiver

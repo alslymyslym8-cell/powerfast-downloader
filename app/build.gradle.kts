@@ -140,6 +140,7 @@ tasks.named("preBuild") { dependsOn(prepareOcrAssets, prepareShrinker) }
 android.sourceSets.getByName("androidTest").assets.srcDir("../core/src/test/resources/ideas")
 
 dependencies {
+    // The app on an emulator (.github/workflows/*-emulator.yml).
     androidTestImplementation(libs.junit4)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)
@@ -185,9 +186,6 @@ dependencies {
     // PrivateFolderOnDeviceTest: the app on an emulator (.github/workflows/private-folder-emulator.yml).
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.test.core)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.ext.junit)
 }
 
 // The JitPack AAR omits license metadata. Use the license from the exact upstream tag.

@@ -267,6 +267,10 @@ internal class Scheduler(private val rt: DownloadsRuntime, private val scope: Co
         } else if (tasks.isEmpty()) {
             rt.hosts.cancelWake()
         }
+        // Torrents and streams that wait for a network have a wake-up of their own. While a host is there they see
+        // the network themselves.
+        val works = if (wantHost) com.powerfast.downloads.NetworkWait.NONE else rt.worksWait()
+        rt.hosts.worksWake(WakePlan.of(works, net.connected, net.unmetered))
         // In-process timer for the nearest start time, back-off end or portal re-check.
         timer?.cancel()
         wake?.let { at ->

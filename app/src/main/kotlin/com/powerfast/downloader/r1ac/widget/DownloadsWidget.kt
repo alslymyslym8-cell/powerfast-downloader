@@ -260,11 +260,12 @@ abstract class BaseTile(private val number: Int, private val defaultAction: Tile
         scope.launch {
             val items = runCatching { withTimeoutOrNull(2_000) { AppGraph.api.downloads.first() } }.getOrNull() ?: emptyList()
             val active = items.count { it.state in R1acApp.ACTIVE }
+            val anything = active > 0 || R1acControl.othersActive()
             runCatching {
                 val tile = qsTile ?: return@runCatching
                 if (a == TileAction.TOGGLE) {
-                    tile.state = if (active > 0) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-                    tile.label = getString(if (active > 0) R.string.action_stop_all else R.string.action_start_all)
+                    tile.state = if (anything) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+                    tile.label = getString(if (anything) R.string.action_stop_all else R.string.action_start_all)
                 } else {
                     tile.state = Tile.STATE_INACTIVE
                     tile.label = getString(a.label)
@@ -283,7 +284,7 @@ abstract class BaseTile(private val number: Int, private val defaultAction: Tile
             TileAction.TOGGLE -> scope.launch {
                 runCatching {
                     val items = withTimeoutOrNull(2_000) { AppGraph.api.downloads.first() } ?: emptyList()
-                    if (items.any { it.state in R1acApp.ACTIVE }) R1acControl.stopAll(applicationContext) else R1acControl.startAll(applicationContext)
+                    if (items.any { it.state in R1acApp.ACTIVE } || R1acControl.othersActive()) R1acControl.stopAll(applicationContext) else R1acControl.startAll(applicationContext)
                 }
                 Tiles.requestUpdate(applicationContext)
             }

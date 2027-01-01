@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.powerfast.downloader.AppGraph
 import com.powerfast.downloader.R
 import com.powerfast.downloader.integration.StreamEntry
+import com.powerfast.downloader.integration.StreamGate
 import com.powerfast.downloader.integration.StreamsHost
 import com.powerfast.downloader.ui.common.FileNameText
 import com.powerfast.downloader.ui.common.Fmt
@@ -72,6 +73,9 @@ internal fun StreamTransferRow(e: StreamEntry) {
 @Composable
 private fun stateText(e: StreamEntry): String = stringResource(
     when {
+        e.waitsFor == StreamGate.NETWORK_RULE -> R.string.stream_state_wait_wifi
+        e.waitsFor == StreamGate.OFFLINE -> R.string.stream_state_wait_network
+        e.waitsFor == StreamGate.LOW_SPACE -> R.string.stream_state_wait_space
         e.restoreFailed -> R.string.stream_restore_failed
         else -> when (e.job.state) {
             StreamJobState.QUEUED -> R.string.stream_state_queued

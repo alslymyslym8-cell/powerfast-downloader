@@ -37,12 +37,20 @@ data class MdmVideo(
     val subtitles: List<MdmSubtitle>,
 )
 
+/**
+ * Where a finished download is: its file, or a torrent's (or gallery's) folder. [kind]: `video`, `torrent`, `gallery`,
+ * or null for a plain file. [finishedAt]: seconds since 1970, 0 when the list does not know.
+ */
+data class MdmFile(val path: String, val kind: String?, val finishedAt: Long)
+
 data class MdmSnapshot(
     val downloads: List<DownloadItem>,
     val bytesPerSecond: Long,
     val queues: List<MdmQueue>,
     val categories: List<String>,
     val freeBytes: Long?,
+    /** The finished downloads' files, by download id. */
+    val files: Map<Long, MdmFile> = emptyMap(),
 )
 
 /**
@@ -61,6 +69,11 @@ class MdmDownloads(private val client: MdmClient) {
             },
             categories = answer.objects("categories").mapNotNull { it.str("key") },
             freeBytes = answer.long("free"),
+            files = answer.objects("downloads").filter { it.str("status") == "Complete" }.mapNotNull { d ->
+                val id = d.long("id") ?: return@mapNotNull null
+                val path = d.str("path")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                id to MdmFile(path, d.str("kind"), d.long("finished") ?: 0)
+            }.toMap(),
         )
     }
 

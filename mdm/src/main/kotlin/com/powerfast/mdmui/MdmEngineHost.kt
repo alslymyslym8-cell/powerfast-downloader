@@ -55,6 +55,8 @@ class MdmEngineHost(
     private val idleMs: Long = MdmPolling.IDLE_MS,
     private val settings: MdmSettingsPort? = null,
     private val gate: MdmNetworkGate = MdmNetworkGate(),
+    /** Each list as it is read (collecting [snapshot] instead would count as a screen and keep the fast poll). */
+    private val onList: (MdmSnapshot) -> Unit = {},
 ) {
     val state: StateFlow<MdmEngineState> get() = core.state
     val folders: MdmFolders get() = core.folders
@@ -267,6 +269,41 @@ class MdmEngineHost(
         r
     }
 
+    /**
+     * Stops every queue and pauses every download that transfers; returns what was stopped, for [resume]. What the
+     * network rule holds is taken along, so it does not start by itself when Wi-Fi returns.
+     */
+    suspend fun pauseAll(): MdmResume = withContext(io) {
+        synchronized(reading) {
+            val held = gate.take()
+            if (core.state.value != MdmEngineState.Running) return@synchronized held
+            try {
+                val running = MdmResume.of(downloads.snapshot())
+                running.queues.forEach { downloads.stopQueue(it) }
+                if (running.ids.isNotEmpty()) downloads.pause(running.ids)
+                held + running
+            } catch (e: Exception) {
+                errorState.value = e.message ?: e.javaClass.simpleName
+                held
+            }
+        }
+    }.also { refresh() }
+
+    /** Starts again what [pauseAll] stopped: now, or when the engine runs and the network rule allows it. Kept over a restart. */
+    suspend fun resume(what: MdmResume) {
+        gate.remember(what)
+        refresh()
+    }
+
+    /** Starts every paused download of the list. */
+    suspend fun startAll() {
+        val paused = withContext(io) {
+            if (core.state.value != MdmEngineState.Running) emptyList()
+            else downloads.snapshot().downloads.filter { it.state == com.powerfast.model.DownloadState.PAUSED && it.id >= 0 }.map { it.id }
+        }
+        resume(MdmResume(ids = paused))
+    }
+
     /** Reads the list now (also done by the poll). */
     suspend fun refresh() = withContext(io) { readOnce() }
 
@@ -281,6 +318,7 @@ class MdmEngineHost(
             if (core.state.value != MdmEngineState.Running) return
             snapshotState.value = s
             activeState.value = MdmRows.activeCount(s)
+            onList(s)
             if (enforceNetwork(s)) {
                 val after = downloads.snapshot()
                 if (core.state.value != MdmEngineState.Running) return

@@ -15,6 +15,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -55,11 +56,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.powerfast.mdm.MdmQueue
 import com.powerfast.mdmui.MdmEngineHost
+import com.powerfast.mdmui.MdmExport
 import com.powerfast.mdmui.MdmFormat
 import com.powerfast.mdmui.MdmLinks
 import com.powerfast.mdmui.MdmRow
 import com.powerfast.mdmui.MdmRows
 import com.powerfast.mdmui.R
+import com.powerfast.mdmui.android.Mdm
 import com.powerfast.model.DownloadState
 
 @Composable
@@ -89,6 +92,9 @@ private fun etaText(seconds: Long, digits: (String) -> String): String {
 @Composable
 private fun queueName(q: MdmQueue): String = q.name.ifBlank { stringResource(R.string.mdm_queue_main) }
 
+private val NO_EXPORTS = kotlinx.coroutines.flow.MutableStateFlow<Map<Long, MdmExport>>(emptyMap())
+private val NO_FAILURES = kotlinx.coroutines.flow.MutableStateFlow<Set<Long>>(emptySet())
+
 /** What a confirmed delete applies to. */
 private data class DeleteAsk(val ids: List<Long>, val name: String?)
 
@@ -98,6 +104,8 @@ internal fun DownloadsTab(vm: MdmViewModel, host: MdmEngineHost, digits: (String
     // Collected only while the screen is started: the host polls once a second for as long as this runs.
     val snapshot by host.snapshot.collectAsStateWithLifecycle()
     val rows = remember(snapshot) { MdmRows.rows(snapshot) }
+    val exports by (Mdm.exports?.exported ?: NO_EXPORTS).collectAsStateWithLifecycle()
+    val exportFailed by (Mdm.exports?.failed ?: NO_FAILURES).collectAsStateWithLifecycle()
     var deleteAsk by remember { mutableStateOf<DeleteAsk?>(null) }
     val present = remember(rows) { rows.map { it.id }.toSet() }
     val selected = vm.selected.filter { it in present }
@@ -143,7 +151,7 @@ internal fun DownloadsTab(vm: MdmViewModel, host: MdmEngineHost, digits: (String
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(onClick = { vm.engine { it.pause(selected) } }, enabled = !vm.busy) { Text(stringResource(R.string.mdm_pause)) }
                         TextButton(onClick = { vm.engine { it.start(selected) } }, enabled = !vm.busy) { Text(stringResource(R.string.mdm_resume)) }
-                        TextButton(onClick = { vm.selected = emptySet(); vm.engine { it.remove(selected) } }, enabled = !vm.busy) { Text(stringResource(R.string.mdm_remove)) }
+                        TextButton(onClick = { vm.selected = emptySet(); vm.takeOff(selected, files = false) }, enabled = !vm.busy) { Text(stringResource(R.string.mdm_remove)) }
                         TextButton(onClick = { deleteAsk = DeleteAsk(selected, null) }, enabled = !vm.busy) { Text(stringResource(R.string.mdm_delete)) }
                         TextButton(onClick = { vm.selected = emptySet() }) { Text(stringResource(R.string.mdm_sel_clear)) }
                     }
@@ -153,7 +161,7 @@ internal fun DownloadsTab(vm: MdmViewModel, host: MdmEngineHost, digits: (String
             }
         }
         items(rows, key = { it.id }) { row ->
-            DownloadRow(row, vm, digits, checked = row.id in vm.selected, onDelete = { deleteAsk = DeleteAsk(listOf(row.id), row.name) })
+            DownloadRow(row, exports, exportFailed, vm, digits, checked = row.id in vm.selected, onDelete = { deleteAsk = DeleteAsk(listOf(row.id), row.name) })
             HorizontalDivider()
         }
         item(key = "foot") { Column(Modifier.padding(bottom = 24.dp)) {} }
@@ -173,7 +181,7 @@ internal fun DownloadsTab(vm: MdmViewModel, host: MdmEngineHost, digits: (String
                 TextButton(onClick = {
                     deleteAsk = null
                     vm.selected = vm.selected - ask.ids.toSet()
-                    vm.engine { it.delete(ask.ids) }
+                    vm.takeOff(ask.ids, files = true)
                 }) { Text(stringResource(R.string.mdm_delete_confirm)) }
             },
             dismissButton = { TextButton(onClick = { deleteAsk = null }) { Text(stringResource(R.string.mdm_cancel)) } },
@@ -182,7 +190,7 @@ internal fun DownloadsTab(vm: MdmViewModel, host: MdmEngineHost, digits: (String
 }
 
 @Composable
-private fun DownloadRow(row: MdmRow, vm: MdmViewModel, digits: (String) -> String, checked: Boolean, onDelete: () -> Unit) {
+private fun DownloadRow(row: MdmRow, exports: Map<Long, MdmExport>, exportFailed: Set<Long>, vm: MdmViewModel, digits: (String) -> String, checked: Boolean, onDelete: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val selectLabel = stringResource(R.string.mdm_select, isolate(row.name))
@@ -208,12 +216,22 @@ private fun DownloadRow(row: MdmRow, vm: MdmViewModel, digits: (String) -> Strin
         row.error?.let {
             Text(isolate(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp).testTag("mdm_row_error"))
         }
+        val export = exports[row.id]?.takeIf { row.state == DownloadState.COMPLETED && it.addresses.isNotEmpty() }
+        if (export != null) {
+            Text(stringResource(R.string.mdm_saved_public), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (row.id in exportFailed && row.state == DownloadState.COMPLETED) {
+            Text(stringResource(R.string.mdm_saved_failed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        }
         Row {
             val one = listOf(row.id)
+            val context = androidx.compose.ui.platform.LocalContext.current
+            if (export != null) IconButton(onClick = { Mdm.opener?.invoke(context, export.addresses.first()) }) {
+                Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = stringResource(R.string.mdm_open))
+            }
             if (row.canPause) IconButton(onClick = { vm.engine { it.pause(one) } }, enabled = !vm.busy) { Icon(Icons.Filled.Pause, contentDescription = stringResource(R.string.mdm_pause)) }
             if (row.canStart) IconButton(onClick = { vm.engine { it.start(one) } }, enabled = !vm.busy) { Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.mdm_resume)) }
             if (row.canRedownload) IconButton(onClick = { vm.engine { it.redownload(row.id) } }, enabled = !vm.busy) { Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.mdm_redownload)) }
-            IconButton(onClick = { vm.selected = vm.selected - row.id; vm.engine { it.remove(one) } }, enabled = !vm.busy) {
+            IconButton(onClick = { vm.selected = vm.selected - row.id; vm.takeOff(one, files = false) }, enabled = !vm.busy) {
                 Icon(Icons.Filled.RemoveCircleOutline, contentDescription = stringResource(R.string.mdm_remove))
             }
             IconButton(onClick = onDelete, enabled = !vm.busy) { Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.mdm_delete)) }

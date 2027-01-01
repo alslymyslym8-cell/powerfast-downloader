@@ -10,11 +10,13 @@ import com.powerfast.mdm.MdmSettingsFile
 import com.powerfast.mdmengine.MdmNative
 import com.powerfast.mdmui.MdmEngineCore
 import com.powerfast.mdmui.MdmEngineHost
+import com.powerfast.mdmui.MdmExports
 import com.powerfast.mdmui.MdmFolders
 import com.powerfast.mdmui.MdmNativePort
 import com.powerfast.mdmui.MdmNetworkGate
 import com.powerfast.mdmui.MdmPageGate
 import com.powerfast.mdmui.MdmPageVerdict
+import com.powerfast.mdmui.MdmPublicFolder
 import com.powerfast.mdmui.MdmSettingsPort
 import com.powerfast.mdmui.MdmWanted
 import com.powerfast.model.NetworkRule
@@ -56,9 +58,17 @@ object Mdm {
      */
     @Volatile var pageGate: MdmPageGate = MdmPageGate { MdmPageVerdict.Unknown("no gate") }
 
-    /** [settings]: the SharedPreferences the app keeps its other settings in. */
+    @Volatile private var exportsInstance: MdmExports? = null
+
+    /** Finished downloads in the public folder; null until [init], or when the app gave no folder. */
+    val exports: MdmExports? get() = exportsInstance
+
+    /** Opens a public copy in another app; set by :app. */
+    @Volatile var opener: ((Context, String) -> Unit)? = null
+
+    /** [settings]: the SharedPreferences the app keeps its other settings in. [public]: where finished downloads go. */
     @Synchronized
-    fun init(context: Context, settings: SharedPreferences): MdmEngineHost {
+    fun init(context: Context, settings: SharedPreferences, public: MdmPublicFolder? = null): MdmEngineHost {
         instance?.let { return it }
         val app = context.applicationContext
         val folders = folders(app)
@@ -73,6 +83,17 @@ object Mdm {
             isRunning = client::isRunning,
             turnApiOn = client::turnApiOn,
         )
+        val exports = public?.let { target ->
+            val list = app.getSharedPreferences("pf_mdm_exports", Context.MODE_PRIVATE)
+            MdmExports(
+                folders.downloads, target,
+                load = { list.getString("list", null) },
+                save = { list.edit().putString("list", it).commit() },
+                // Send to device hands over the engine's own file.
+                keepOriginals = { remoteState.value },
+            ).also { it.start(CoroutineScope(SupervisorJob() + Dispatchers.IO)) }
+        }
+        exportsInstance = exports
         val file = MdmSettingsFile(folders.data)
         val host = MdmEngineHost(
             core,
@@ -83,6 +104,7 @@ object Mdm {
                 override fun apply(settings: MdmEngineSettings) = file.apply(settings)
             },
             gate = MdmNetworkGate(File(folders.data, "powerfast-network-hold.txt")),
+            onList = { exports?.onList(it) },
         )
         prefs = settings
         instance = host
@@ -132,7 +154,8 @@ object Mdm {
 
     /**
      * Data: files/mdm-data. Cache: cache/mdm. Downloads: the app's own external folder Download/PowerFast-MDM
-     * (needs no permission on any Android version; removed with the app), or files/mdm-downloads when the
+     * (needs no permission on any Android version; removed with the app, so [MdmExports] moves each finished
+     * download to the public Download/PowerFast), or files/mdm-downloads when the
      * device has no external storage mounted. The engine writes with plain file paths, so the app's MediaStore
      * publisher (public Download/PowerFast) cannot be its destination.
      */

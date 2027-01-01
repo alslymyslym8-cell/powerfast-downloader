@@ -15,7 +15,8 @@ data class Ticket(val kind: Kind, val name: String, val hosts: List<String>, val
     enum class Kind { FILE, LANE }
     data class Wifi(val ssid: String, val pass: String)
 
-    fun url(host: String): String = "http://${if (':' in host) "[$host]" else host}:$port/$code/" + java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20")
+    fun root(host: String): String = "http://${if (':' in host) "[$host]" else host}:$port/${Sealed.door(code)}"
+    fun url(host: String): String = root(host) + "/" + java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20")
 
     fun toBytes(): ByteArray = ByteArrayOutputStream().also { o ->
         DataOutputStream(o).run {

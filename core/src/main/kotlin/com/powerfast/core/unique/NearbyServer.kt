@@ -94,26 +94,38 @@ abstract class NearbyServer(private val maxClients: Int = 16) : AutoCloseable {
 class FileShare(private val code: String, private val size: Long, private val local: Boolean = true, private val open: (from: Long) -> InputStream, private val onBytes: (Long) -> Unit = {}) : NearbyServer() {
     override fun allowed(a: InetAddress) = super.allowed(a) || (!local && a.isLoopbackAddress)
 
+    private val sessions = java.util.Collections.synchronizedMap(object : LinkedHashMap<String, Sealed.Session>() { override fun removeEldestEntry(e: Map.Entry<String, Sealed.Session>) = size > 50 })
+    private val door = Sealed.door(code)
+
+    /** `POST /door/k` agrees on a key, `GET /door/s/session/first-last` gives locked pieces; nothing leaves this phone unlocked. */
     override fun serve(r: Request, s: Socket) {
-        if (r.method != "GET" && r.method != "HEAD") return answer(s, "405 Method Not Allowed")
-        val path = r.target.removePrefix("/").substringBefore('/')
-        if (!same(path, code)) return answer(s, "404 Not Found")
-        val m = r.header("Range")?.let { Regex("^bytes=(\\d+)-(\\d*)$").find(it.trim()) }
-        val from = m?.groupValues?.get(1)?.toLongOrNull() ?: 0
-        val to = m?.groupValues?.get(2)?.toLongOrNull()?.coerceAtMost(size - 1) ?: (size - 1)
-        if (m != null && (from >= size || to < from)) return answer(s, "416 Range Not Satisfiable", listOf("Content-Range: bytes */$size"))
-        val head = listOf("Content-Type: application/octet-stream", "Accept-Ranges: bytes", "ETag: \"$code-$size\"", "Content-Length: ${to - from + 1}")
-        if (m != null) answer(s, "206 Partial Content", head + "Content-Range: bytes $from-$to/$size") else answer(s, "200 OK", head)
-        if (r.method == "HEAD") return
+        val p = r.target.removePrefix("/").split('/')
+        if (!same(p[0], door)) return answer(s, "404 Not Found")
+        if (r.method == "POST" && p.getOrNull(1) == "k") {
+            val n = r.header("Content-Length")?.toIntOrNull()?.takeIf { it in 1..4096 } ?: return answer(s, "400 Bad Request")
+            val b = ByteArray(n).also { java.io.DataInputStream(r.rest).readFully(it) }
+            val (a, session) = Sealed.answer(code, b) ?: return answer(s, "403 Forbidden")
+            sessions[session.id] = session
+            answer(s, "200 OK", listOf("Content-Length: ${a.size}"))
+            s.getOutputStream().write(a)
+            return
+        }
+        if (r.method != "GET" || p.size != 4 || p[1] != "s") return answer(s, "404 Not Found")
+        val session = sessions[p[2]] ?: return answer(s, "410 Gone")
+        val m = Regex("^(\\d{1,12})-(\\d{1,12})$").find(p[3]) ?: return answer(s, "400 Bad Request")
+        val first = m.groupValues[1].toLong(); val last = m.groupValues[2].toLong()
+        val from = first * Sealed.CHUNK; val to = minOf((last + 1) * Sealed.CHUNK, size)
+        if (from >= size || last < first) return answer(s, "416 Range Not Satisfiable")
+        answer(s, "200 OK", listOf("Content-Length: ${to - from + ((to - from + Sealed.CHUNK - 1) / Sealed.CHUNK) * Sealed.TAG}"))
         open(from).use { i ->
-            val b = ByteArray(64 * 1024)
-            var left = to - from + 1
-            while (left > 0) {
-                val n = i.read(b, 0, minOf(b.size.toLong(), left).toInt())
-                if (n < 0) break
-                s.getOutputStream().write(b, 0, n)
-                left -= n
-                onBytes(n.toLong())
+            val b = ByteArray(Sealed.CHUNK)
+            for (n in first..last) {
+                val want = minOf(Sealed.CHUNK.toLong(), to - n * Sealed.CHUNK).toInt()
+                if (want <= 0) break
+                var k = 0
+                while (k < want) { val x = i.read(b, k, want - k); if (x < 0) throw IOException("the file became shorter"); k += x }
+                s.getOutputStream().write(session.lock(n, b, want))
+                onBytes(want.toLong())
             }
         }
     }

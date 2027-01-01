@@ -30,8 +30,6 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.FileInputStream
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.resume
@@ -65,7 +63,6 @@ object Nearby {
     private var share: FileShare? = null
     private var hotspot: WifiManager.LocalOnlyHotspotReservation? = null
     private var bluetooth: BluetoothServerSocket? = null
-    private val joined = HashMap<String, ConnectivityManager.NetworkCallback>()
     private val links get() = DownloadsShared.nearby(app)
     private val SERVICE: UUID = UUID.fromString("6f1d7c0e-52a4-4b0b-9a63-7f0c5d3b9e21")
 
@@ -213,17 +210,13 @@ object Nearby {
         val wifi = t.wifi
         val net = if (wifi != null && Build.VERSION.SDK_INT >= 29) join(wifi) else null
         try {
-            val host = t.hosts.firstOrNull { answers(t, it, net?.first) } ?: throw IOException("unreachable")
-            if (net != null) links.route(host, net.first)
+            val host = t.hosts.firstOrNull { h -> runCatching { links.open(t, h, net?.first) }.isSuccess } ?: throw IOException("unreachable")
             val id = AppGraph.api.add(AddRequest(url = t.url(host), fileName = t.name, onDuplicate = com.powerfast.model.ConflictPolicy.RENAME))
-            if (net != null) {
-                joined[host] = net.second
-                // The phone leaves the hotspot when the file is complete or the download was removed.
-                scope.launch {
-                    AppGraph.api.downloads.first { l -> l.firstOrNull { it.id == id }.let { it == null || it.state == DownloadState.COMPLETED } }
-                    links.route(host, null)
-                    joined.remove(host)?.let(::leave)
-                }
+            // The way is closed, and the hotspot left, when the file is complete or the download was removed.
+            scope.launch {
+                AppGraph.api.downloads.first { l -> l.firstOrNull { it.id == id }.let { it == null || it.state == DownloadState.COMPLETED } }
+                links.close(t, host)
+                net?.second?.let(::leave)
             }
             id
         } catch (e: Exception) {
@@ -233,19 +226,6 @@ object Nearby {
     }
 
     private fun leave(cb: ConnectivityManager.NetworkCallback) { runCatching { app.getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(cb) } }
-
-    private fun answers(t: Ticket, host: String, network: Network?): Boolean = try {
-        val u = URL(t.url(host))
-        val c = (if (network != null) network.openConnection(u, java.net.Proxy.NO_PROXY) else u.openConnection(java.net.Proxy.NO_PROXY)) as HttpURLConnection
-        try {
-            c.requestMethod = "HEAD"; c.connectTimeout = 3_000; c.readTimeout = 3_000
-            c.responseCode == 200 && c.contentLengthLong == t.size
-        } finally {
-            c.disconnect()
-        }
-    } catch (e: IOException) {
-        false
-    }
 
     @androidx.annotation.RequiresApi(29)
     private suspend fun join(w: Ticket.Wifi): Pair<Network, ConnectivityManager.NetworkCallback> {

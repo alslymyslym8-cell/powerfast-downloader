@@ -95,18 +95,47 @@ class NearbyTest {
     }
 
     @Test
-    fun `a shared file is given in ranges and only with its code`() {
+    fun `a shared file travels locked, in ranges, and only to who knows the code`() {
         val file = ByteArray(300_000).also { Random(2).nextBytes(it) }
         val code = Ticket.newCode()
         FileShare(code, file.size.toLong(), local = false, open = { from -> ByteArrayInputStream(file, from.toInt(), file.size) }).use { srv ->
-            val port = srv.start()
-            val t = OkHttpTransport(OkHttpClient(), ProxyRoute.Direct)
-            t.newCall(TransportRequest("http://127.0.0.1:$port/$code/x", 1000, 200_999)).execute().use {
+            val t = ticket.copy(hosts = listOf("192.168.1.5"), port = srv.start(), code = code, size = file.size.toLong())
+            val plain = OkHttpTransport(OkHttpClient(), ProxyRoute.Direct)
+            val sealed = SealedTransport(plain, t, t.root("127.0.0.1"))
+            val url = t.url("127.0.0.1")
+            assertTrue(code !in url)
+            sealed.newCall(TransportRequest(url, 1000, 200_999)).execute().use {
                 assertEquals(206, it.code)
+                assertEquals("bytes 1000-200999/300000", it.header("content-range"))
                 assertArrayEquals(file.copyOfRange(1000, 201_000), it.body.readBytes())
             }
-            t.newCall(TransportRequest("http://127.0.0.1:$port/wrongcode/x")).execute().use { assertEquals(404, it.code) }
-            t.newCall(TransportRequest("http://127.0.0.1:$port/$code/x", 300_000, 300_010)).execute().use { assertEquals(416, it.code) }
+            sealed.newCall(TransportRequest(url)).execute().use { assertArrayEquals(file, it.body.readBytes()) }
+            assertEquals(416, sealed.newCall(TransportRequest(url, 300_000, 300_010)).execute().use { it.code })
+            assertEquals(404, plain.newCall(TransportRequest(url)).execute().use { it.code })
+            assertTrue(runCatching { SealedTransport(plain, t.copy(code = Ticket.newCode()), t.root("127.0.0.1")).hello() }.isFailure)
+        }
+    }
+
+    @Test
+    fun `the quantum-safe exchange agrees with another implementation`() {
+        val r = java.security.SecureRandom()
+        repeat(5) {
+            val k = Kem.keys(r)
+            val params = org.bouncycastle.pqc.crypto.mlkem.MLKEMParameters.ml_kem_768
+            // They wrap for our key, we open.
+            val w = org.bouncycastle.pqc.crypto.mlkem.MLKEMGenerator(r).generateEncapsulated(org.bouncycastle.pqc.crypto.mlkem.MLKEMPublicKeyParameters(params, k.public))
+            assertArrayEquals(w.secret, Kem.unwrap(k.secret, w.encapsulation))
+            // We wrap for their key, they open.
+            val g = org.bouncycastle.pqc.crypto.mlkem.MLKEMKeyPairGenerator().apply { init(org.bouncycastle.pqc.crypto.mlkem.MLKEMKeyGenerationParameters(r, params)) }.generateKeyPair()
+            val (c, s) = Kem.wrap((g.public as org.bouncycastle.pqc.crypto.mlkem.MLKEMPublicKeyParameters).encoded, r)
+            val x = org.bouncycastle.pqc.crypto.mlkem.MLKEMExtractor(g.private as org.bouncycastle.pqc.crypto.mlkem.MLKEMPrivateKeyParameters)
+            assertArrayEquals(s, x.extractSecret(c))
+            // A changed message gives the secret that the standard prescribes, and both agree on it.
+            c[5] = (c[5] + 1).toByte()
+            assertTrue(!s.contentEquals(x.extractSecret(c)))
+            val bad = w.encapsulation.also { it[9] = (it[9] + 1).toByte() }
+            val own = org.bouncycastle.pqc.crypto.mlkem.MLKEMPrivateKeyParameters(params, k.secret)
+            assertArrayEquals(org.bouncycastle.pqc.crypto.mlkem.MLKEMExtractor(own).extractSecret(bad), Kem.unwrap(k.secret, bad))
         }
     }
 

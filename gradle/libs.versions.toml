@@ -32,6 +32,7 @@ jsch = "0.2.16"                # :protocols-core SFTP/SCP: com.github.mwiede:jsc
 sshd = "2.12.1"                # :protocols-core tests only: Apache MINA SSHD as the in-process SFTP test server (Apache-2.0)
 
 [libraries]
+bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version = "1.80" }  # tests only
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }

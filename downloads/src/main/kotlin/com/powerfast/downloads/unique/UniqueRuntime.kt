@@ -86,10 +86,11 @@ internal class UniqueRuntime(private val rt: DownloadsRuntime) {
     /** Lanes for [t], or null when the download uses only [base]. [endLanes] must follow when [Lanes.mobile] is set. */
     fun lanesFor(t: TaskEntity, base: Transport, route: ProxyRoute, o: UniqueOptions): Lanes? {
         dataCap.limitBytes = if (o.bonding) o.bondingMonthlyCapBytes else 0
+        // A file from a phone next to this one never goes through a proxy.
+        nearby.transportFor(t.url)?.let { return Lanes(it, 0, false) }
         val host = UrlKey.host(t.url)
         // Fail closed: a download with a proxy never uses another path.
         if (host == null || route !is ProxyRoute.Direct) return null
-        nearby.transportFor(host)?.let { return Lanes(it, 0, false) }
         val lanes = ArrayList<Lane>()
         // A Wi-Fi-only download never touches this phone's mobile network.
         val withMobile = o.bonding && t.networkPolicy == NetworkRule.ANY.name && dataCap.allows(LaneTransport.MIN_PIECE) && mobile.suitable()

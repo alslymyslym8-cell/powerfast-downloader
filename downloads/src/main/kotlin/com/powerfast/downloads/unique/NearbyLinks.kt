@@ -8,6 +8,7 @@ import com.powerfast.core.net.ProxyRoute
 import com.powerfast.core.transport.OkHttpTransport
 import com.powerfast.core.transport.Transport
 import com.powerfast.core.unique.DataLender
+import com.powerfast.core.unique.SealedTransport
 import com.powerfast.core.unique.Ticket
 import com.powerfast.downloads.DownloadsRuntime
 import java.io.IOException
@@ -84,13 +85,21 @@ class NearbyLinks internal constructor(private val rt: DownloadsRuntime, private
 
     private val networks = ConcurrentHashMap<String, Transport>()
 
-    /** Requests to [host] use [network] from now on; null ends it. */
-    fun route(host: String, network: Network?) {
-        if (network == null) networks.remove(host) else networks[host] = OkHttpTransport(clientOn(rt.http, network), ProxyRoute.Direct, connectTimeoutMs = 5_000)
+    /** Opens the way to the phone that offers [t] at [host]; fails when it does not answer or does not know the code. */
+    fun open(t: Ticket, host: String, network: Network?) {
+        val plain = OkHttpTransport(if (network == null) rt.http else clientOn(rt.http, network), ProxyRoute.Direct, connectTimeoutMs = 4_000)
+        val way = SealedTransport(plain, t, t.root(host))
+        way.hello()
+        networks["$host:${t.port}"] = way
         rt.network.nearby = networks.isNotEmpty()
     }
 
-    internal fun transportFor(host: String?): Transport? = host?.let { networks[it] }
+    fun close(t: Ticket, host: String) {
+        networks.remove("$host:${t.port}")
+        rt.network.nearby = networks.isNotEmpty()
+    }
+
+    internal fun transportFor(url: String): Transport? = if (networks.isEmpty()) null else runCatching { java.net.URI(url) }.getOrNull()?.let { networks["${it.host?.trim('[', ']')}:${it.port}"] }
 
     /** Addresses of this phone in local networks: Wi-Fi, cable and its own hotspot, never the mobile operator's or a VPN's. */
     fun localAddresses(): List<String> {

@@ -257,6 +257,7 @@ internal class DownloadsRuntime(val context: Context) {
 
     /** Transport for [t] fetching [url] with the task's route; secret headers only to the task's primary host. */
     fun transportFor(t: TaskEntity, url: String = t.url, extraHeaders: Map<String, String> = emptyMap(), includeTaskSecrets: Boolean = true): com.powerfast.core.transport.Transport {
+        unique.nearby.transportFor(url)?.let { return it }
         val s = settingsNow()
         val route = com.powerfast.core.net.ProxyChooser.route(t.proxyName, s.proxy, s.proxies.map { com.powerfast.core.net.NamedProxy(it.name, it.spec) })
         val base = com.powerfast.core.transport.OkHttpTransport(http, route)

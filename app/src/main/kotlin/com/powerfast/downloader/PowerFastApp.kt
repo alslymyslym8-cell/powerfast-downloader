@@ -69,6 +69,9 @@ class PowerFastApp : Application(), BrowserHost {
         runCatching { com.powerfast.downloader.integration.AppUpdater.init(this) }
         // MDM engine (:mdm): opt-in, off by default; hosted by the downloads service while it has active downloads.
         runCatching { com.powerfast.downloader.integration.MdmWiring.init(this) }
+        // Start all, Stop all and Exit reach every engine; what 'Exit' stopped goes on now that all engines are there.
+        com.powerfast.downloads.r1ac.R1acControl.others = com.powerfast.downloader.integration.EngineControl(this)
+        com.powerfast.downloader.r1ac.R1acApp.resumeAfterExit()
     }
 
     /** Main process: the in-process API (the overlay service reads the list). ":browser": the bridge client. */

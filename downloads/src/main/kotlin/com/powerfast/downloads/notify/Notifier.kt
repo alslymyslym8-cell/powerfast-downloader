@@ -393,6 +393,19 @@ internal class Notifier(private val context: Context) {
         post(TAG_FGS, ALARM_ID, b.build())
     }
 
+    /** The phone is full, so the download list cannot be opened yet; it opens by itself when there is space again. */
+    fun storageFullNotice() {
+        val text = context.getString(R.string.pf_storage_full_text)
+        val b = NotificationCompat.Builder(context, noticeChannel())
+            .setSmallIcon(android.R.drawable.stat_notify_error)
+            .setContentTitle(context.getString(R.string.pf_storage_full_title))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setContentIntent(launchIntent())
+        post(TAG_FGS, STORAGE_ID, b.build())
+    }
+
     /** C-0151 "queued": a download was added and waits for its turn. */
     fun queued(id: Long, name: String) {
         val c = config()
@@ -445,6 +458,10 @@ internal class Notifier(private val context: Context) {
         runCatching { nm.cancelAll() }
     }
 
+    fun clearStorageFullNotice() {
+        nm.cancel(TAG_FGS, STORAGE_ID)
+    }
+
     fun clearContinueNotice() {
         nm.cancel(TAG_FGS, CONTINUE_ID)
     }
@@ -468,6 +485,7 @@ internal class Notifier(private val context: Context) {
         const val GROUP = "pf_downloads_group"
         const val FOREGROUND_ID = 0x5046
         const val ALARM_ID = 0x5048
+        const val STORAGE_ID = 0x504B
         const val CONTINUE_ID = 0x5047
         private const val TAG_FGS = "pf_service"
         private const val TAG_TASK = "pf_task"

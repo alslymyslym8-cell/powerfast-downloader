@@ -339,6 +339,9 @@
     <string name="stream_state_queued">Queued</string>
     <string name="stream_state_resolving">Reading the stream</string>
     <string name="stream_state_downloading">Downloading</string>
+    <string name="stream_state_wait_wifi">Waiting for Wi-Fi</string>
+    <string name="stream_state_wait_network">Waiting for a connection</string>
+    <string name="stream_state_wait_space">Waiting for free space</string>
     <string name="stream_state_paused">Paused</string>
     <string name="stream_state_merging">Merging</string>
     <string name="stream_state_completed">Completed</string>

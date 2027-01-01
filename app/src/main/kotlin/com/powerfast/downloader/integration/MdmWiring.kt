@@ -37,7 +37,8 @@ import kotlinx.coroutines.flow.stateIn
  */
 object MdmWiring {
     fun init(app: Context) {
-        val host = Mdm.init(app, R1acStore.prefs(app))
+        val host = Mdm.init(app, R1acStore.prefs(app), PublicMdmFolder(app.applicationContext))
+        Mdm.opener = { c, address -> com.powerfast.downloader.ui.common.Platform.openFile(c, address, null) }
         Mdm.pageGate = AppPageGate(app.applicationContext)
         // Delivers Settings.proxy first (onProxy), then attaches; the engine cannot start before the proxy is known.
         Downloads.register(app, MdmWork(host))
@@ -58,7 +59,7 @@ object MdmWiring {
 class MdmWork(private val host: MdmEngineHost) : HostedWork {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    override val needsHost: StateFlow<Boolean> = host.activeCount.map { it > 0 }.stateIn(scope, SharingStarted.Eagerly, false)
+    override val needsHost: StateFlow<Boolean> = combine(host.activeCount, Mdm.exports?.busy ?: kotlinx.coroutines.flow.flowOf(false)) { active, copying -> active > 0 || copying }.stateIn(scope, SharingStarted.Eagerly, false)
 
     // The engine's lifetime follows the user's setting, not the service: it keeps its own list and journal.
     override suspend fun onHostAttached() = Unit
@@ -77,6 +78,18 @@ class MdmWork(private val host: MdmEngineHost) : HostedWork {
     override fun activeCount(): Int = host.activeCount.value
 
     override fun bytesPerSecond(): Long = if (host.activeCount.value > 0) host.snapshot.value?.bytesPerSecond ?: 0L else 0L
+}
+
+/** Finished MDM downloads go to Download/PowerFast by the same rules as torrents (same folder, names and MediaStore handling). */
+private class PublicMdmFolder(private val app: Context) : com.powerfast.mdmui.MdmPublicFolder {
+    override fun copy(source: java.io.File, relativePath: String): String =
+        com.powerfast.downloads.storage.TreePublish.publishCopy(app, source, relativePath, null).uri
+
+    override fun delete(address: String) = com.powerfast.downloads.storage.TreePublish.deletePublished(app, address)
+
+    @Suppress("DEPRECATION")
+    override fun freeBytes(): Long =
+        runCatching { android.os.StatFs(android.os.Environment.getExternalStorageDirectory().path).availableBytes }.getOrDefault(-1)
 }
 
 /** Pure rules of [AppPageGate] (JVM-tested in MdmPageRulesTest). */

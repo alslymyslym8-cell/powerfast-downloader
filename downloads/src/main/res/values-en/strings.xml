@@ -20,6 +20,8 @@
     <string name="pf_failed_title">Download failed</string>
     <string name="pf_continue_title">Downloads paused by Android</string>
     <string name="pf_continue_text">Tap to continue your downloads</string>
+    <string name="pf_storage_full_title">Your phone is full</string>
+    <string name="pf_storage_full_text">PowerFast cannot open your download list until there is free space. Delete some files and your list comes back as it was.</string>
     <string name="pf_alarm_inexact_title">Scheduled starts may be late</string>
     <string name="pf_alarm_inexact_text">Android does not allow exact alarms for PowerFast, so a scheduled download can start a few minutes late. Tap to allow "Alarms &amp; reminders".</string>
     <string name="pf_private_name">Private download</string>

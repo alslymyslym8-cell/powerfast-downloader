@@ -41,7 +41,17 @@ data class MdmResume(val ids: List<Long> = emptyList(), val queues: List<String>
 
     operator fun plus(other: MdmResume): MdmResume = MdmResume((ids + other.ids).distinct(), (queues + other.queues).distinct())
 
+    fun encode(): String = (ids.map { "d:$it" } + queues.filter { '\n' !in it && '\r' !in it }.map { "q:$it" }).joinToString("\n")
+
     companion object {
+        fun decode(text: String): MdmResume {
+            val lines = text.lines()
+            return MdmResume(
+                ids = lines.filter { it.startsWith("d:") }.mapNotNull { it.substring(2).toLongOrNull() },
+                queues = lines.filter { it.startsWith("q:") }.map { it.substring(2) },
+            )
+        }
+
         /**
          * The queues that run (the engine starts their downloads itself once the queue is started again; it
          * does not remember that a queue ran) and the downloads that transfer outside them.
@@ -120,16 +130,23 @@ class MdmNetworkGate(private val file: File? = null) {
         save()
     }
 
+    /** Empties the memory and returns it: the user stopped everything, so nothing here may start by itself any more. */
+    @Synchronized
+    fun take(): MdmResume {
+        val held = MdmResume(ids.toList(), queues.toList())
+        ids.clear()
+        queues.clear()
+        save()
+        return held
+    }
+
     private fun load() {
         val f = file ?: return
         try {
             if (!f.isFile) return
-            for (line in f.readLines()) {
-                when {
-                    line.startsWith("d:") -> line.substring(2).toLongOrNull()?.let { ids += it }
-                    line.startsWith("q:") -> queues += line.substring(2)
-                }
-            }
+            val held = MdmResume.decode(f.readText())
+            ids += held.ids
+            queues += held.queues
         } catch (_: Exception) {
             // An unreadable memory: nothing is started by itself; the user starts it.
         }
@@ -144,7 +161,7 @@ class MdmNetworkGate(private val file: File? = null) {
             }
             f.parentFile?.mkdirs()
             val temp = File(f.path + ".tmp")
-            temp.writeText((ids.map { "d:$it" } + queues.filter { '\n' !in it && '\r' !in it }.map { "q:$it" }).joinToString("\n"))
+            temp.writeText(MdmResume(ids.toList(), queues.toList()).encode())
             if (!temp.renameTo(f)) {
                 f.delete()
                 temp.renameTo(f)

@@ -97,6 +97,11 @@ class MdmViewModel : ViewModel() {
 
     fun engine(done: MdmNotice? = null, block: (MdmDownloads) -> Unit) = act(onDone = { if (done != null) notice = done }) { h -> h.call(block) }
 
+    /** Takes [ids] off the list; [files]: with their files, also the copies in Download/PowerFast. */
+    fun takeOff(ids: List<Long>, files: Boolean) = act { h ->
+        h.call { if (files) it.delete(ids) else it.remove(ids); Mdm.exports?.forget(ids, files) }
+    }
+
     private class Refused(val notice: MdmNotice)
 
     /** One action at a time; a failure becomes a notice with the engine's own words. */

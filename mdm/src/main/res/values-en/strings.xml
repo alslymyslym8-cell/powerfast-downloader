@@ -65,6 +65,9 @@
     <string name="mdm_resume">Resume</string>
     <string name="mdm_redownload">Download again</string>
     <string name="mdm_remove">Remove from the list (keep the file)</string>
+    <string name="mdm_open">Open</string>
+    <string name="mdm_saved_public">Saved in Download/PowerFast</string>
+    <string name="mdm_saved_failed">Could not copy the file to Download/PowerFast. It is tried again; check that there is free space.</string>
     <string name="mdm_delete">Delete with the file</string>
     <string name="mdm_delete_title">Delete?</string>
     <string name="mdm_delete_body">%1$s is removed from the list and its file is deleted. This cannot be undone.</string>
